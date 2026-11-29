@@ -109,7 +109,11 @@
     const [live, published] = await Promise.allSettled([getLive('GET'),getJson(`news-data.json?t=${version}`).catch(() => getJson(`${remote}?t=${version}`))]);
     const candidates = [live,published].filter(result => result.status === 'fulfilled' && result.value?.feeds).map(result => result.value);
     if (!candidates.length) throw Error('Нет доступной ленты');
-    return candidates.sort((a,b) => Date.parse(b.updatedAt || 0)-Date.parse(a.updatedAt || 0))[0];
+    const recent = candidates.filter(data => Date.now() - Date.parse(data.updatedAt || 0) < 2 * 60 * 60 * 1000);
+    return (recent.length ? recent : candidates).sort((a,b) => {
+      const available = data => Array.isArray(data.sources) ? data.sources.filter(item => item.ok).length : 0;
+      return available(b) - available(a) || Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0);
+    })[0];
   };
   const waitForFullSync = async since => {
     for (let attempt = 0; attempt < 12; attempt++) {
@@ -134,14 +138,24 @@
     if (manual) updated.textContent = `Проверяю ${sourceCount || 'все'} каналы сбора…`;
     try {
       const snapshot = manual ? await getLive('POST') : await latestSnapshot();
-      setData(snapshot);
+      const quickAvailable = Array.isArray(snapshot.sources) ? snapshot.sources.filter(item => item.ok).length : null;
+      let display = snapshot;
+      if (manual && quickAvailable !== null && quickAvailable < snapshot.sources.length) {
+        try {
+          const published = await getJson(`news-data.json?t=${Date.now()}`);
+          const publishedAvailable = Array.isArray(published.sources) ? published.sources.filter(item => item.ok).length : 0;
+          if (publishedAvailable > quickAvailable) display = published;
+        } catch { /* Показываем результат моментальной проверки. */ }
+      }
+      setData(display);
       const newCount = items.filter(item => !previousIds.has(item.id)).length;
       const checkedAt = timeFormat.format(new Date());
-      const checked = Array.isArray(snapshot.sources) ? snapshot.sources.filter(item => item.ok).length : null;
+      const checked = quickAvailable;
       const failed = Array.isArray(snapshot.sources) ? snapshot.sources.filter(item => !item.ok).map(item => item.name) : [];
-      const fullSyncMessage = ['started','pending'].includes(snapshot.fullSync) ? ' Полная проверка запущена в GitHub Actions; ожидаю новую выгрузку.' : '';
-      updated.textContent = `${manual ? (newCount ? `Новых публикаций: ${newCount}. ` : 'Новых публикаций нет. ') : ''}${checked === null ? '' : `Доступно каналов сбора: ${checked} из ${snapshot.sources.length}. `}${failed.length ? `Недоступны: ${failed.join(', ')}. ` : ''}Сбор: ${formatDate(lastSnapshotAt)} · открыто в ${checkedAt}.${fullSyncMessage}`;
-      if (manual && fullSyncMessage) void waitForFullSync(snapshot.updatedAt);
+      const fullSyncStarted = ['started','pending'].includes(snapshot.fullSync);
+      const fullSyncMessage = !manual ? '' : fullSyncStarted ? ' Полная проверка запущена; ожидаю новую выгрузку.' : snapshot.fullSync === 'not_configured' ? ' Запуск полной проверки кнопкой не настроен; плановая проверка выполняется каждый час.' : snapshot.fullSync === 'failed' ? ' Не удалось запустить полную проверку; плановая проверка выполняется каждый час.' : '';
+      updated.textContent = `${manual ? (newCount ? `Новых публикаций: ${newCount}. ` : 'Новых публикаций нет. ') : ''}${checked === null ? '' : `${manual ? 'Моментальная проверка' : 'Доступно каналов сбора'}: ${checked} из ${snapshot.sources.length}. `}${failed.length ? `Недоступны сейчас: ${failed.join(', ')}. ` : ''}${display !== snapshot ? `Показана последняя полная выгрузка: ${formatDate(lastSnapshotAt)}. ` : `Сбор: ${formatDate(lastSnapshotAt)}. `}Открыто в ${checkedAt}.${fullSyncMessage}`;
+      if (manual && fullSyncStarted) void waitForFullSync(snapshot.updatedAt);
     }
     catch {
       if (!hadData) {updated.textContent = 'Не удалось загрузить новости.';render()}
