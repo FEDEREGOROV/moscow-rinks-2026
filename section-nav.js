@@ -11,7 +11,7 @@
     const header = document.querySelector('.topbar');
     if (!header) return;
     const primary = document.createElement('nav');
-    primary.className = 'primary-nav wrap';
+    primary.className = 'primary-nav has-sections wrap';
     primary.setAttribute('aria-label', 'Главные разделы');
     const sections = document.createElement('div');
     sections.className = 'primary-sections';

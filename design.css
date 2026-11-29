@@ -20,13 +20,16 @@ button, input, select { font: inherit; }
 
 /* Главные разделы остаются доступны и на средней ширине экрана. */
 .primary-nav {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
   gap: 14px;
   min-height: 68px;
-  overflow: visible;
   padding-block: 10px;
+}
+.primary-nav.has-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  overflow: visible;
 }
 .primary-sections {
   display: flex;
