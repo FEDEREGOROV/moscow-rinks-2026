@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import datetime as dt
+import difflib
 from functools import lru_cache
 import hashlib
 import html
@@ -35,6 +36,7 @@ TIME = re.compile(r"\b(?:[01]?\d|2[0-3])[:.]\d\d\b")
 PROMO = re.compile(r"\b(?:акци\w*|скидк\w*|промокод\w*|бесплатн\w*)\b|\d+\s*%", re.I)
 SCHEDULE = re.compile(r"\b(?:расписани\w*|режим\w*|сеанс\w*|время\s+работы|часы\s+работы|ежедневно|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|будни|выходные)\b", re.I)
 STATUS = re.compile(r"\b(?:открыти\w*|закрыт\w*|не\s+работа\w*|временно\s+не\s+работа\w*)\b", re.I)
+OBJECT = re.compile(r"\b(?:каток|катка|катке|катки|л[её]д|арена|арены|арене|стадион|корт|кортов|теннис|аквапарк|аквакомплекс|бассейн|прокат|посещение|билет)\b", re.I)
 NOISE = re.compile(r"captcha|access denied|cloudflare|enable javascript|проверка браузера|доступ ограничен", re.I)
 BLOCKS = {"address", "article", "blockquote", "br", "dd", "div", "dl", "dt", "h1", "h2", "h3", "h4", "h5", "h6", "li", "main", "p", "section", "td", "th", "tr"}
 SKIP = {"script", "style", "svg", "nav", "footer", "header", "form", "noscript"}
@@ -84,7 +86,13 @@ def extract_html(body: str) -> list[str]:
     parser = VisibleLines()
     parser.feed(body)
     parser.flush()
-    return select_facts(parser.lines)
+    return select_facts(parser.lines) or select_content(parser.lines)
+
+
+def select_content(lines: list[str]) -> list[str]:
+    """Fallback for object pages with useful text but no explicit tariff lines."""
+    found = {clean(line) for line in lines if 35 <= len(clean(line)) <= 260 and OBJECT.search(line) and re.search(r"[.,!?;:—–]", line) and not NOISE.search(line)}
+    return sorted(found, key=lambda value: (value.casefold(), value))[:80]
 
 
 def select_facts(lines: list[str]) -> list[str]:
@@ -215,7 +223,9 @@ def category(line: str) -> str:
         return "Акция"
     if TIME.search(line) or SCHEDULE.search(line):
         return "Расписание"
-    return "Статус"
+    if STATUS.search(line):
+        return "Статус"
+    return "Содержимое"
 
 
 def comparable(line: str) -> str:
@@ -239,6 +249,11 @@ def make_diff(before: list[str], after: list[str]) -> list[dict]:
         same = [new for new in added if category(old) == category(new) and comparable(old) == comparable(new)]
         old_same = [other for other in removed if comparable(other) == comparable(old)]
         match = same[0] if len(same) == len(old_same) == 1 else None
+        if not match and category(old) == "Содержимое":
+            similar = [(difflib.SequenceMatcher(None, old, new).ratio(), new) for new in added if category(new) == "Содержимое"]
+            similar.sort(reverse=True)
+            if similar and similar[0][0] >= 0.86 and (len(similar) == 1 or similar[0][0] - similar[1][0] >= 0.08):
+                match = similar[0][1]
         if match:
             added.remove(match)
             changes.append({"type": category(old), "before": old, "after": match})

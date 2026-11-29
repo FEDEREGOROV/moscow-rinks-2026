@@ -21,6 +21,16 @@ class MonitorSourcesTest(unittest.TestCase):
         changes = make_diff(["Взрослый билет — 500 ₽"], ["Взрослый билет — 700 ₽"])
         self.assertEqual(changes, [{"type": "Цена", "before": "Взрослый билет — 500 ₽", "after": "Взрослый билет — 700 ₽"}])
 
+    def test_object_text_fallback(self):
+        page = '<main><p>Большая спортивная арена принимает футбольные матчи и концерты.</p></main>'
+        self.assertEqual(extract_html(page), ["Большая спортивная арена принимает футбольные матчи и концерты."])
+
+    def test_content_paragraph_before_after(self):
+        old = 'Большая спортивная арена принимает футбольные матчи и концерты.'
+        new = 'Большая спортивная арена принимает футбольные матчи, концерты и выставки.'
+        changes = make_diff([old], [new])
+        self.assertEqual(changes, [{"type": "Содержимое", "before": old, "after": new}])
+
     def test_different_sessions_are_not_mispaired(self):
         changes = make_diff(["09:00–11:00: от 300 ₽"], ["12:00–14:00: от 800 ₽"])
         self.assertEqual(changes, [

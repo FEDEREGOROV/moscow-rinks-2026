@@ -1,6 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const formatDate = value => value ? new Date(value).toLocaleString('ru-RU', {timeZone:'Europe/Moscow', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'}) + ' МСК' : '—';
+  const plural = (count, one, few, many) => count % 10 === 1 && count % 100 !== 11 ? one : [2,3,4].includes(count % 10) && ![12,13,14].includes(count % 100) ? few : many;
   const text = (tag, value, className) => {const element = document.createElement(tag); element.textContent = value; if (className) element.className = className; return element;};
   const link = (url, label) => {const element = text('a', label); element.href = url; element.target = '_blank'; element.rel = 'noopener noreferrer'; return element;};
   let data = null;
@@ -46,7 +47,7 @@
       card.append(link(change.url, 'Открыть официальный источник ↗'));
       list.append(card);
     }
-    $('changes-count').textContent = `${matches.length} записей`;
+    $('changes-count').textContent = `${matches.length} ${plural(matches.length, 'запись', 'записи', 'записей')}`;
     $('changes-empty').hidden = matches.length > 0;
   }
 
@@ -70,7 +71,7 @@
     $('sources-count').textContent = `${matches.length} из ${sources.length}`;
     const missing = (data.venues || []).filter(venue => !venue.monitored);
     $('sources-missing').hidden = missing.length === 0;
-    $('sources-missing-title').textContent = `Без актуального официального источника: ${missing.length} объектов`;
+    $('sources-missing-title').textContent = `Без актуального официального источника: ${missing.length} ${plural(missing.length, 'объект', 'объекта', 'объектов')}`;
     $('sources-missing-list').replaceChildren(...missing.map(venue => text('li', `${venue.name} · ${venue.section}`)));
   }
 
