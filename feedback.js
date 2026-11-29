@@ -1,5 +1,6 @@
 (() => {
-  const endpoint = 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/feedback';
+  const legacySite = location.hostname === 'federegorov.github.io';
+  const endpoint = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/feedback' : '/api/feedback';
   const passwordKey = 'luzhniki-market-password-v1';
   const form = document.getElementById('feedback-form');
   const input = document.getElementById('feedback-text');
@@ -14,7 +15,7 @@
     const response = await fetch(id ? `${endpoint}?id=${encodeURIComponent(id)}` : endpoint, {
       method,
       headers: {
-        'X-Luzhniki-Password': sessionStorage.getItem(passwordKey) || '',
+        ...(legacySite ? {'X-Luzhniki-Password': sessionStorage.getItem(passwordKey) || ''} : {}),
         ...(data ? {'Content-Type':'application/json'} : {})
       },
       ...(data ? {body:JSON.stringify(data)} : {}),

@@ -1,0 +1,24 @@
+.source-health-summary {
+  margin: 0.45rem 0 0;
+  color: #526979;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.source-health-summary strong { font-weight: 600; }
+.source-health-summary[data-status="error"],
+.source-health-summary[data-status="no_data"] { color: #a64732; }
+.source-health-summary[data-status="ok"] { color: #27745c; }
+.source-health-detail {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #d7e2e7;
+  border-radius: 0.6rem;
+  background: #f7fafb;
+  color: #314b5a;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.source-health-detail h4 { margin: 0 0 0.45rem; }
+.source-health-detail p { margin: 0.35rem 0 0; }
+.source-health-detail[data-status="error"],
+.source-health-detail[data-status="no_data"] { border-color: #e6c8bf; }

@@ -12,8 +12,9 @@
   const empty = document.getElementById('news-empty');
   const healthList = document.getElementById('news-health-list');
   const healthSummary = document.getElementById('news-health-summary');
+  const legacySite = location.hostname === 'federegorov.github.io';
   const remote = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/news-data.json';
-  const liveApi = 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/news';
+  const liveApi = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/news' : '/api/news';
   const passwordKey = 'luzhniki-market-password-v1';
   const dateFormat = new Intl.DateTimeFormat('ru-RU', {timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
   const dayFormat = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
@@ -98,7 +99,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), method === 'POST' ? 90000 : 12000);
     try {
-      const response = await fetch(liveApi, {method, headers:{'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''},cache:'no-store',signal:controller.signal});
+      const response = await fetch(liveApi, {method, headers:legacySite ? {'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''} : {},cache:'no-store',signal:controller.signal});
       if (!response.ok) throw Error(`HTTP ${response.status}`);
       const body = await response.json();
       return body.data;
@@ -106,7 +107,7 @@
   };
   const latestSnapshot = async () => {
     const version = Date.now();
-    const [live, published] = await Promise.allSettled([getLive('GET'),getJson(`news-data.json?t=${version}`).catch(() => getJson(`${remote}?t=${version}`))]);
+    const [live, published] = await Promise.allSettled([getLive('GET'),getJson(`news-data.json?t=${version}`).catch(error => legacySite ? getJson(`${remote}?t=${version}`) : Promise.reject(error))]);
     const candidates = [live,published].filter(result => result.status === 'fulfilled' && result.value?.feeds).map(result => result.value);
     if (!candidates.length) throw Error('Нет доступной ленты');
     const recent = candidates.filter(data => Date.now() - Date.parse(data.updatedAt || 0) < 2 * 60 * 60 * 1000);
@@ -154,7 +155,8 @@
       const failed = Array.isArray(snapshot.sources) ? snapshot.sources.filter(item => !item.ok).map(item => item.name) : [];
       const fullSyncStarted = ['started','pending'].includes(snapshot.fullSync);
       const fullSyncMessage = !manual ? '' : fullSyncStarted ? ' Полная проверка запущена; ожидаю новую выгрузку.' : snapshot.fullSync === 'not_configured' ? ' Запуск полной проверки кнопкой не настроен; плановая проверка выполняется каждый час.' : snapshot.fullSync === 'failed' ? ' Не удалось запустить полную проверку; плановая проверка выполняется каждый час.' : '';
-      updated.textContent = `${manual ? (newCount ? `Новых публикаций: ${newCount}. ` : 'Новых публикаций нет. ') : ''}${checked === null ? '' : `${manual ? 'Моментальная проверка' : 'Доступно каналов сбора'}: ${checked} из ${snapshot.sources.length}. `}${failed.length ? `Недоступны сейчас: ${failed.join(', ')}. ` : ''}${display !== snapshot ? `Показана последняя полная выгрузка: ${formatDate(lastSnapshotAt)}. ` : `Сбор: ${formatDate(lastSnapshotAt)}. `}Открыто в ${checkedAt}.${fullSyncMessage}`;
+      const pendingFullSync = manual && !legacySite && fullSyncStarted;
+      updated.textContent = `${manual && !pendingFullSync ? (newCount ? `Новых публикаций: ${newCount}. ` : 'Новых публикаций нет. ') : ''}${checked === null ? '' : `${pendingFullSync ? 'Каналов в последней выгрузке' : manual ? 'Моментальная проверка' : 'Доступно каналов сбора'}: ${checked} из ${snapshot.sources.length}. `}${failed.length ? `Недоступны сейчас: ${failed.join(', ')}. ` : ''}${display !== snapshot ? `Показана последняя полная выгрузка: ${formatDate(lastSnapshotAt)}. ` : `Сбор: ${formatDate(lastSnapshotAt)}. `}Открыто в ${checkedAt}.${fullSyncMessage}`;
       if (manual && fullSyncStarted) void waitForFullSync(snapshot.updatedAt);
     }
     catch {

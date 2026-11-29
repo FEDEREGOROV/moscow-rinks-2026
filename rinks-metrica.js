@@ -1,5 +1,6 @@
 (() => {
-  const endpoint = 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/metrica';
+  const legacySite = location.hostname === 'federegorov.github.io';
+  const endpoint = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/metrica' : '/api/metrica';
   const passwordKey = 'luzhniki-market-password-v1';
   const period = document.getElementById('metrica-period');
   const refresh = document.getElementById('metrica-refresh');
@@ -96,7 +97,7 @@
     status.textContent = 'Загрузка данных…';
     try {
       const response = await fetch(`${endpoint}?days=${period.value}`, {
-        headers:{'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''},
+        headers:legacySite ? {'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''} : {},
         cache:'no-store'
       });
       if (!response.ok) {
