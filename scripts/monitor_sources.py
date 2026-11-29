@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import datetime as dt
+from functools import lru_cache
 import hashlib
 import html
 from html.parser import HTMLParser
@@ -14,9 +15,12 @@ import io
 import json
 from pathlib import Path
 import re
+import ssl
 import subprocess
 import tempfile
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +28,8 @@ OUTPUT = ROOT / "updates-data.json"
 MAX_BYTES = 5_000_000
 MAX_FACTS = 1000
 USER_AGENT = "Mozilla/5.0 (compatible; LuzhnikiMarketMonitor/1.0; +https://github.com/FEDEREGOROV/moscow-rinks-2026)"
+GLOBAL_SIGN_INTERMEDIATE = "https://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt"
+GLOBAL_SIGN_SHA256 = "d160e2de4e56cb10b66c1cb0adcb79cf93c78dcd9db30c2018220262c04063f9"
 MONEY = re.compile(r"(?:\d[\d\s\u00a0]*\s*(?:₽|руб\.?|р\./|р\b))", re.I)
 TIME = re.compile(r"\b(?:[01]?\d|2[0-3])[:.]\d\d\b")
 PROMO = re.compile(r"\b(?:акци\w*|скидк\w*|промокод\w*|бесплатн\w*)\b|\d+\s*%", re.I)
@@ -134,13 +140,42 @@ def ocr_pdf(raw: bytes) -> list[str]:
         return lines
 
 
+@lru_cache(maxsize=1)
+def luzhniki_tls_context() -> ssl.SSLContext:
+    # The operator currently serves only the leaf certificate. Supply its
+    # published intermediate while retaining normal hostname/TLS verification.
+    der = urllib.request.urlopen(GLOBAL_SIGN_INTERMEDIATE, timeout=12).read()
+    if hashlib.sha256(der).hexdigest() != GLOBAL_SIGN_SHA256:
+        raise ValueError("Изменился сертификат GlobalSign; нужна проверка цепочки")
+    context = ssl.create_default_context()
+    context.load_verify_locations(cadata=ssl.DER_cert_to_PEM_cert(der))
+    return context
+
+
+def open_verified(request: urllib.request.Request, url: str) -> tuple[str, bytes]:
+    hostname = urllib.parse.urlparse(url).hostname or ""
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=18) as response:
+                return response.headers.get("Content-Type", "").lower(), response.read(MAX_BYTES + 1)
+        except urllib.error.URLError as error:
+            if isinstance(error.reason, ssl.SSLCertVerificationError) and (hostname == "luzhniki.ru" or hostname.endswith(".luzhniki.ru")):
+                context = luzhniki_tls_context()
+                with urllib.request.urlopen(request, timeout=18, context=context) as response:
+                    return response.headers.get("Content-Type", "").lower(), response.read(MAX_BYTES + 1)
+            if isinstance(error, urllib.error.HTTPError) and error.code not in (408, 429, 500, 502, 503, 504):
+                raise
+            if attempt == 2:
+                raise
+            time.sleep(attempt + 1)
+    raise RuntimeError("Не удалось загрузить источник")
+
+
 def read_source(source: dict) -> tuple[str, list[str], str]:
     url = source["url"]
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf,application/json;q=0.9,*/*;q=0.7", "Accept-Language": "ru-RU,ru;q=0.9"})
     try:
-        with urllib.request.urlopen(request, timeout=18) as response:
-            content_type = response.headers.get("Content-Type", "").lower()
-            raw = response.read(MAX_BYTES + 1)
+        content_type, raw = open_verified(request, url)
         if len(raw) > MAX_BYTES:
             return "error", [], "Документ больше 5 МБ"
         if url.lower().split("?")[0].endswith(".pdf") or "application/pdf" in content_type:
