@@ -13,6 +13,8 @@
     const primary = document.createElement('nav');
     primary.className = 'primary-nav wrap';
     primary.setAttribute('aria-label', 'Главные разделы');
+    const sections = document.createElement('div');
+    sections.className = 'primary-sections';
     for (const [label, href, active] of [
       ['Катки', 'index.html', !aqua && !bsa && !tennis && !news && !updates && !feedback],
       ['Аквакомплексы', 'aquaparks.html', aqua],
@@ -25,12 +27,14 @@
       item.href = href;
       item.textContent = label;
       if (active) item.setAttribute('aria-current', 'page');
-      primary.append(item);
+      sections.append(item);
     }
+    primary.append(sections);
     const feedbackLink = document.createElement('a');
     feedbackLink.href = 'feedback.html';
     feedbackLink.className = 'feedback-link';
-    feedbackLink.textContent = 'Вопросы и предложения';
+    feedbackLink.setAttribute('aria-label', 'Вопросы и предложения');
+    feedbackLink.innerHTML = '<span class="feedback-full">Вопросы и предложения</span><span class="feedback-short" aria-hidden="true">Предложения</span>';
     if (feedback) feedbackLink.setAttribute('aria-current', 'page');
     primary.append(feedbackLink);
     header.before(primary);
@@ -49,7 +53,7 @@
         }
       }).catch(() => {});
     }
-    for (const nav of [primary, header.querySelector('nav')]) {
+    for (const nav of [sections, header.querySelector('nav')]) {
       const current = nav?.querySelector('[aria-current="page"]');
       if (!current || nav.scrollWidth <= nav.clientWidth) continue;
       nav.scrollLeft += current.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - current.clientWidth) / 2;
