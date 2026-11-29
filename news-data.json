@@ -1,173 +1,167 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T11:21:49Z",
+  "updatedAt": "2026-11-29T11:30:20Z",
   "sources": [
     {
       "name": "Лужники",
       "url": "https://www.luzhniki.ru/sitemap.xml",
-      "ok": false,
-      "count": 0,
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
-      "checkedAt": "2026-11-29T11:21:49Z"
+      "ok": true,
+      "count": 29,
+      "checkedAt": "2026-11-29T11:30:24Z"
     },
     {
       "name": "Аквакомплекс «Лужники»",
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
-      "ok": false,
-      "count": 0,
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
-      "checkedAt": "2026-11-29T11:21:50Z"
+      "ok": true,
+      "count": 35,
+      "checkedAt": "2026-11-29T11:30:37Z"
     },
     {
       "name": "Google News: Лужники when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 45,
-      "checkedAt": "2026-11-29T11:21:50Z"
+      "count": 44,
+      "checkedAt": "2026-11-29T11:30:41Z"
     },
     {
       "name": "Google News: каток when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 89,
-      "checkedAt": "2026-11-29T11:21:52Z"
+      "count": 98,
+      "checkedAt": "2026-11-29T11:30:42Z"
     },
     {
       "name": "Google News: катки when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 99,
-      "checkedAt": "2026-11-29T11:21:53Z"
+      "checkedAt": "2026-11-29T11:30:44Z"
     },
     {
       "name": "Google News: каток Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 70,
-      "checkedAt": "2026-11-29T11:21:55Z"
+      "count": 69,
+      "checkedAt": "2026-11-29T11:30:45Z"
     },
     {
       "name": "Google News: катки Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 57,
-      "checkedAt": "2026-11-29T11:21:56Z"
+      "count": 80,
+      "checkedAt": "2026-11-29T11:30:47Z"
     },
     {
       "name": "Google News: ледовая площадка Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 26,
-      "checkedAt": "2026-11-29T11:21:57Z"
+      "checkedAt": "2026-11-29T11:30:48Z"
     },
     {
       "name": "Google News: ГУМ-каток when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 30,
-      "checkedAt": "2026-11-29T11:21:59Z"
+      "count": 28,
+      "checkedAt": "2026-11-29T11:30:50Z"
     },
     {
       "name": "Москва 24",
       "url": "https://www.m24.ru/rss.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-11-29T11:22:01Z"
+      "checkedAt": "2026-11-29T11:30:53Z"
     },
     {
       "name": "РИА Новости",
       "url": "https://ria.ru/export/rss2/index.xml",
       "ok": true,
       "count": 20,
-      "checkedAt": "2026-11-29T11:22:02Z"
+      "checkedAt": "2026-11-29T11:30:54Z"
     },
     {
       "name": "Российская газета",
       "url": "https://rg.ru/xml/index.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-11-29T11:22:03Z"
+      "checkedAt": "2026-11-29T11:30:57Z"
     },
     {
       "name": "Агентство «Москва»",
       "url": "https://www.mskagency.ru/rss/index.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-11-29T11:22:05Z"
+      "checkedAt": "2026-11-29T11:31:00Z"
     },
     {
       "name": "Агентство «Москва»: общество",
       "url": "https://www.mskagency.ru/rss/society.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-11-29T11:22:08Z"
+      "checkedAt": "2026-11-29T11:31:02Z"
     },
     {
       "name": "Агентство «Москва»: культура",
       "url": "https://www.mskagency.ru/rss/culture.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-11-29T11:22:10Z"
+      "checkedAt": "2026-11-29T11:31:04Z"
     },
     {
       "name": "Ведомости",
       "url": "https://www.vedomosti.ru/rss/news",
       "ok": true,
       "count": 200,
-      "checkedAt": "2026-11-29T11:22:10Z"
+      "checkedAt": "2026-11-29T11:31:05Z"
     },
     {
       "name": "Коммерсантъ",
       "url": "https://www.kommersant.ru/rss/news.xml",
       "ok": true,
       "count": 382,
-      "checkedAt": "2026-11-29T11:22:11Z"
+      "checkedAt": "2026-11-29T11:31:06Z"
     },
     {
       "name": "РБК",
       "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
-      "ok": false,
-      "count": 0,
-      "error": "The read operation timed out",
-      "checkedAt": "2026-11-29T11:22:32Z"
+      "ok": true,
+      "count": 30,
+      "checkedAt": "2026-11-29T11:31:10Z"
     },
     {
       "name": "Вечерняя Москва",
       "url": "https://vm.ru/rss",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 504: Gateway Time-out",
-      "checkedAt": "2026-11-29T11:22:38Z"
+      "ok": true,
+      "count": 60,
+      "checkedAt": "2026-11-29T11:31:11Z"
     },
     {
       "name": "РИАМО",
       "url": "https://riamo.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-11-29T11:22:41Z"
+      "checkedAt": "2026-11-29T11:31:12Z"
     },
     {
       "name": "Московский комсомолец",
       "url": "https://www.mk.ru/rss/index.xml",
-      "ok": false,
-      "count": 0,
-      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>",
-      "checkedAt": "2026-11-29T11:23:02Z"
+      "ok": true,
+      "count": 75,
+      "checkedAt": "2026-11-29T11:31:14Z"
     },
     {
       "name": "360.ru",
       "url": "https://360.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-11-29T11:23:03Z"
+      "checkedAt": "2026-11-29T11:31:15Z"
     },
     {
       "name": "Известия",
       "url": "https://iz.ru/xml/rss/all.xml",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 403: Forbidden",
-      "checkedAt": "2026-11-29T11:23:03Z"
+      "ok": true,
+      "count": 50,
+      "checkedAt": "2026-11-29T11:31:17Z"
     }
   ],
   "feeds": {
@@ -1400,6 +1394,15 @@
       }
     ],
     "rinks": [
+      {
+        "id": "fda98a688a183f3bcd63",
+        "title": "Ледовые шоу и музыка ждут гостей катка Северного речного вокзала 1 декабря",
+        "url": "https://www.mskagency.ru/materials/3576773",
+        "source": "Агентство «Москва»",
+        "sourceUrl": "https://www.mskagency.ru/",
+        "publishedAt": "2026-11-29T11:24:25Z",
+        "via": "Агентство «Москва» RSS"
+      },
       {
         "id": "515682b88ea7905c5848",
         "title": "Москвичи встретят первый день зимы на катке у Северного речного вокзала в Москве",
