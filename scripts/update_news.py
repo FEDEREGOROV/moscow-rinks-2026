@@ -68,7 +68,7 @@ def https_url(value: str | None) -> str | None:
 
 
 def fetch(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "MoscowRinksNews/1.0 (+https://github.com/FEDEREGOROV/moscow-rinks-2026)", "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+    request = urllib.request.Request(url, headers={"User-Agent": "PublicFeedReader/1.0", "Accept": "application/rss+xml, application/xml, text/xml, */*"})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
