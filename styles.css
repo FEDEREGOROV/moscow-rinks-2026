@@ -162,3 +162,7 @@ dialog,.aqua-dialog{border-radius:14px;padding:24px}
 .access-form{border-radius:14px;box-shadow:0 12px 40px rgba(28,53,67,.09)}
 @media(max-width:900px){.wrap{width:calc(100% - 36px)}.cards{gap:14px}}
 @media(max-width:620px){.wrap{width:calc(100% - 28px)}.primary-nav{min-height:54px}.primary-nav a{min-height:36px;padding:0 12px}.topbar{min-height:60px}.site-title{font-size:18px}.topbar nav a{font-size:13px}.page-heading{padding:24px 0 17px;flex-wrap:wrap;gap:8px}.page-heading>div{min-width:0;width:100%}.page-heading h1{font-size:27px}.page-heading>span{display:block;width:100%;white-space:normal;font-size:12px}.filters,.table-tools,.map-tools{padding:12px}.chips{gap:7px}.chip{font-size:13px}.card-visual{height:180px}.card-body{padding:16px}.market-table th,.market-table td,.promo-table th,.promo-table td{padding:12px 10px}dialog,.aqua-dialog{padding:18px}.dialog-grid{gap:6px}.dialog-fact{padding:9px}}
+.primary-nav a[href="updates.html"]{--nav-bg:#ececf5;--nav-fg:#4d5574;--nav-border:#d6d9ea;--nav-accent:#596581;--nav-active-fg:#fff}
+html[data-section="updates"]{--section-accent:#596581}
+.nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;margin-left:7px;padding:0 5px;border-radius:99px;background:#a73b45;color:#fff;font-size:11px;font-weight:800}
+.primary-nav a[aria-current=page] .nav-badge{background:#fff;color:#a73b45}

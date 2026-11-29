@@ -5,19 +5,21 @@
     const bsa = page.startsWith('bsa');
     const tennis = page.startsWith('tennis');
     const news = page.startsWith('news');
+    const updates = page === 'updates.html';
     const feedback = page === 'feedback.html';
-    document.documentElement.dataset.section = aqua ? 'aquaparks' : bsa ? 'bsa' : tennis ? 'tennis' : news ? 'news' : feedback ? 'feedback' : 'rinks';
+    document.documentElement.dataset.section = aqua ? 'aquaparks' : bsa ? 'bsa' : tennis ? 'tennis' : news ? 'news' : updates ? 'updates' : feedback ? 'feedback' : 'rinks';
     const header = document.querySelector('.topbar');
     if (!header) return;
     const primary = document.createElement('nav');
     primary.className = 'primary-nav wrap';
     primary.setAttribute('aria-label', 'Главные разделы');
     for (const [label, href, active] of [
-      ['Катки', 'index.html', !aqua && !bsa && !tennis && !news && !feedback],
+      ['Катки', 'index.html', !aqua && !bsa && !tennis && !news && !updates && !feedback],
       ['Аквакомплексы', 'aquaparks.html', aqua],
       ['БСА', 'bsa.html', bsa],
       ['Дворец тенниса', 'tennis.html', tennis],
-      ['Новости', 'news.html', news]
+      ['Новости', 'news.html', news],
+      ['Обновления', 'updates.html', updates]
     ]) {
       const item = document.createElement('a');
       item.href = href;
@@ -32,6 +34,21 @@
     if (feedback) feedbackLink.setAttribute('aria-current', 'page');
     primary.append(feedbackLink);
     header.before(primary);
+    const updatesLink = primary.querySelector('a[href="updates.html"]');
+    if (!updates) {
+      fetch('updates-data.json', {cache:'no-store'}).then(response => response.ok ? response.json() : null).then(data => {
+        if (!data) return;
+        const seen = localStorage.getItem('luzhniki-updates-seen') || '';
+        const count = (data.changes || []).filter(change => change.detectedAt > seen).length;
+        if (count) {
+          const badge = document.createElement('span');
+          badge.className = 'nav-badge';
+          badge.textContent = count > 99 ? '99+' : String(count);
+          badge.setAttribute('aria-label', `${count} новых изменений`);
+          updatesLink.append(badge);
+        }
+      }).catch(() => {});
+    }
     for (const nav of [primary, header.querySelector('nav')]) {
       const current = nav?.querySelector('[aria-current="page"]');
       if (!current || nav.scrollWidth <= nav.clientWidth) continue;

@@ -1,0 +1,278 @@
+"""Check official catalog sources and publish confirmed before/after changes.
+
+The first successful read establishes a baseline. A changed snapshot must be seen
+twice before it is published; failed requests never replace the baseline.
+"""
+from __future__ import annotations
+
+import concurrent.futures
+import datetime as dt
+import hashlib
+import html
+from html.parser import HTMLParser
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import urllib.error
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "updates-data.json"
+MAX_BYTES = 5_000_000
+MAX_FACTS = 1000
+USER_AGENT = "Mozilla/5.0 (compatible; LuzhnikiMarketMonitor/1.0; +https://github.com/FEDEREGOROV/moscow-rinks-2026)"
+MONEY = re.compile(r"(?:\d[\d\s\u00a0]*\s*(?:₽|руб\.?|р\./|р\b))", re.I)
+TIME = re.compile(r"\b(?:[01]?\d|2[0-3])[:.]\d\d\b")
+PROMO = re.compile(r"\b(?:акци\w*|скидк\w*|промокод\w*|бесплатн\w*)\b|\d+\s*%", re.I)
+SCHEDULE = re.compile(r"\b(?:расписани\w*|режим\w*|сеанс\w*|время\s+работы|часы\s+работы|ежедневно|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|будни|выходные)\b", re.I)
+STATUS = re.compile(r"\b(?:открыти\w*|закрыт\w*|не\s+работа\w*|временно\s+не\s+работа\w*)\b", re.I)
+NOISE = re.compile(r"captcha|access denied|cloudflare|enable javascript|проверка браузера|доступ ограничен", re.I)
+BLOCKS = {"address", "article", "blockquote", "br", "dd", "div", "dl", "dt", "h1", "h2", "h3", "h4", "h5", "h6", "li", "main", "p", "section", "td", "th", "tr"}
+SKIP = {"script", "style", "svg", "nav", "footer", "header", "form", "noscript"}
+
+
+def now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def clean(value: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(value).replace("\u200b", " ")).strip(" ·|—-\n\t")[:300]
+
+
+class VisibleLines(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.lines: list[str] = []
+        self.skipped: list[str] = []
+
+    def flush(self) -> None:
+        line = clean(" ".join(self.parts))
+        if line and (not self.lines or line != self.lines[-1]):
+            self.lines.append(line)
+        self.parts = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in SKIP:
+            self.skipped.append(tag)
+        if not self.skipped and tag in BLOCKS:
+            self.flush()
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.skipped:
+            if tag == self.skipped[-1]:
+                self.skipped.pop()
+            return
+        if tag in BLOCKS:
+            self.flush()
+
+    def handle_data(self, data: str) -> None:
+        if not self.skipped:
+            self.parts.append(data)
+
+
+def extract_html(body: str) -> list[str]:
+    parser = VisibleLines()
+    parser.feed(body)
+    parser.flush()
+    return select_facts(parser.lines)
+
+
+def select_facts(lines: list[str]) -> list[str]:
+    facts: set[str] = set()
+    heading = ""
+    prior = ""
+    for raw in lines:
+        line = clean(raw)
+        if not line or len(line) > 260 or NOISE.search(line):
+            continue
+        if (SCHEDULE.search(line) or re.search(r"(?:стоимость|тариф|прайс|цены|акции|скидки|прокат)", line, re.I)) and len(line) < 90:
+            heading = line
+        has_money = bool(MONEY.search(line))
+        has_time = bool(TIME.search(line) and (SCHEDULE.search(line) or SCHEDULE.search(heading)))
+        has_promo = bool(PROMO.search(line) and ("%" in line or "промокод" in line.lower() or "бесплатн" in line.lower()))
+        has_status = bool(STATUS.search(line) and ("2026" in line or "2027" in line or len(line) < 90))
+        if has_money or has_time or has_promo or has_status:
+            if len(line) < 22 and prior and len(prior) < 100 and not MONEY.search(prior) and not TIME.search(prior):
+                line = f"{prior}: {line}"
+            elif has_time and not SCHEDULE.search(line) and heading:
+                line = f"{heading}: {line}"
+            facts.add(line)
+        prior = clean(raw)
+    return sorted(facts, key=lambda value: (value.casefold(), value))[:MAX_FACTS]
+
+
+def extract_gum(data: dict) -> list[str]:
+    facts = []
+    for item in data.get("items", []):
+        title = clean(str(item.get("title", "")))
+        prices = item.get("prices")
+        if not title or prices in (-1, None):
+            continue
+        if isinstance(prices, list):
+            price = " / ".join("бесплатно" if p is None else f"{p} ₽" for p in prices)
+        else:
+            price = clean(str(prices))
+        facts.append(f"{title} · категория {item.get('type', 'общая')}: {price}")
+    return sorted(set(facts), key=lambda value: (value.casefold(), value))
+
+
+def ocr_pdf(raw: bytes) -> list[str]:
+    """Read image-only official price lists when the runner has OCR installed."""
+    with tempfile.TemporaryDirectory() as directory:
+        document = Path(directory) / "source.pdf"
+        document.write_bytes(raw)
+        prefix = Path(directory) / "page"
+        subprocess.run(["pdftoppm", "-f", "1", "-l", "5", "-r", "160", "-png", str(document), str(prefix)], check=True, capture_output=True, timeout=90)
+        lines = []
+        for image in sorted(Path(directory).glob("page-*.png")):
+            result = subprocess.run(["tesseract", str(image), "stdout", "-l", "rus+eng"], check=True, capture_output=True, timeout=45)
+            lines.extend(result.stdout.decode("utf-8", errors="replace").splitlines())
+        return lines
+
+
+def read_source(source: dict) -> tuple[str, list[str], str]:
+    url = source["url"]
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf,application/json;q=0.9,*/*;q=0.7", "Accept-Language": "ru-RU,ru;q=0.9"})
+    try:
+        with urllib.request.urlopen(request, timeout=18) as response:
+            content_type = response.headers.get("Content-Type", "").lower()
+            raw = response.read(MAX_BYTES + 1)
+        if len(raw) > MAX_BYTES:
+            return "error", [], "Документ больше 5 МБ"
+        if url.lower().split("?")[0].endswith(".pdf") or "application/pdf" in content_type:
+            try:
+                from pypdf import PdfReader
+            except ImportError:
+                return "error", [], "Не установлен модуль чтения PDF"
+            reader = PdfReader(io.BytesIO(raw))
+            lines = []
+            for page in reader.pages[:30]:
+                lines.extend((page.extract_text() or "").splitlines())
+            if not any(clean(line) for line in lines):
+                try:
+                    lines = ocr_pdf(raw)
+                except (OSError, subprocess.SubprocessError):
+                    pass
+            facts = select_facts(lines)
+        elif "api/?date=" in url and "gum-katok.ru" in url:
+            facts = extract_gum(json.loads(raw.decode("utf-8-sig")))
+        else:
+            charset = re.search(r"charset=([\w-]+)", content_type)
+            page = raw.decode(charset.group(1) if charset else "utf-8", errors="replace")
+            if NOISE.search(page[:10000]) and len(page) < 25000:
+                return "error", [], "Сайт ограничил доступ к странице"
+            facts = extract_html(page)
+        if not facts:
+            return "no_data", [], "Не удалось извлечь цены, расписание или условия"
+        return "ok", facts, ""
+    except Exception as error:
+        return "error", [], str(error)[:180]
+
+
+def category(line: str) -> str:
+    if MONEY.search(line) or "₽" in line:
+        return "Цена"
+    if PROMO.search(line):
+        return "Акция"
+    if TIME.search(line) or SCHEDULE.search(line):
+        return "Расписание"
+    return "Статус"
+
+
+def comparable(line: str) -> str:
+    kind = category(line)
+    if kind == "Цена":
+        line = MONEY.sub("# ₽", line)
+    elif kind == "Расписание":
+        line = TIME.sub("##:##", line)
+    elif kind == "Акция":
+        line = re.sub(r"\d+\s*%", "#%", line)
+    return clean(line).casefold()
+
+
+def make_diff(before: list[str], after: list[str]) -> list[dict]:
+    removed = sorted(set(before) - set(after))
+    added = sorted(set(after) - set(before))
+    changes = []
+    for old in removed:
+        # Pair only an unambiguous tariff/session label. A generic "from 300 ₽"
+        # must never be paired with a different session merely by similarity.
+        same = [new for new in added if category(old) == category(new) and comparable(old) == comparable(new)]
+        old_same = [other for other in removed if comparable(other) == comparable(old)]
+        match = same[0] if len(same) == len(old_same) == 1 else None
+        if match:
+            added.remove(match)
+            changes.append({"type": category(old), "before": old, "after": match})
+        else:
+            changes.append({"type": category(old), "before": old, "after": None})
+    changes.extend({"type": category(new), "before": None, "after": new} for new in added)
+    return changes
+
+
+def update_state(previous: dict, sources: list[dict], results: dict, checked_at: str) -> dict:
+    prior_sources = previous.get("sources", {})
+    history = previous.get("changes", [])
+    current = {}
+    for source in sources:
+        url = source["url"]
+        key = hashlib.sha256(url.encode()).hexdigest()[:16]
+        old = prior_sources.get(key, {})
+        status, facts, error = results[url]
+        record = {**source, "status": status, "checkedAt": checked_at, "lastSuccessAt": old.get("lastSuccessAt"), "error": error, "facts": old.get("facts", []), "candidate": old.get("candidate")}
+        if status == "ok":
+            record["lastSuccessAt"] = checked_at
+            if not old.get("facts"):
+                record["facts"] = facts
+                record["candidate"] = None
+            elif set(facts) == set(old["facts"]):
+                record["candidate"] = None
+            elif set((old.get("candidate") or {}).get("facts", [])) == set(facts):
+                differences = make_diff(old["facts"], facts)
+                if differences:
+                    history.insert(0, {"id": hashlib.sha256((url + checked_at).encode()).hexdigest()[:16], "detectedAt": checked_at, "firstSeenAt": old["candidate"]["firstSeenAt"], "url": url, "sections": source["sections"], "venues": source["venues"], "roles": source["roles"], "differences": differences})
+                record["facts"] = facts
+                record["candidate"] = None
+            else:
+                record["candidate"] = {"facts": facts, "firstSeenAt": checked_at}
+        current[key] = record
+    return {"version": 1, "generatedAt": checked_at, "firstRunAt": previous.get("firstRunAt", checked_at), "venues": previous.get("venues", []), "sources": current, "changes": history}
+
+
+def write_feed(data: dict) -> None:
+    from xml.etree.ElementTree import Element, SubElement, ElementTree
+    channel = Element("rss", version="2.0")
+    feed = SubElement(channel, "channel")
+    for key, value in [("title", "Изменения официальных сайтов — обзор Лужников"), ("link", "https://federegorov.github.io/moscow-rinks-2026/updates.html"), ("description", "Подтверждённые изменения цен, расписания и условий на официальных сайтах объектов"), ("language", "ru")]:
+        SubElement(feed, key).text = value
+    for change in data["changes"][:100]:
+        item = SubElement(feed, "item")
+        SubElement(item, "title").text = f"{', '.join(change['venues'][:2])}: изменение на официальной странице"
+        SubElement(item, "link").text = change["url"]
+        SubElement(item, "guid", isPermaLink="false").text = change["id"]
+        date = dt.datetime.fromisoformat(change["detectedAt"].replace("Z", "+00:00"))
+        SubElement(item, "pubDate").text = date.strftime("%a, %d %b %Y %H:%M:%S +0000")
+        SubElement(item, "description").text = "\n".join(f"{d['type']}: {d['before'] or '—'} → {d['after'] or '—'}" for d in change["differences"])
+    ElementTree(channel).write(ROOT / "updates.xml", encoding="utf-8", xml_declaration=True)
+
+
+def main() -> None:
+    catalog = json.loads(subprocess.check_output(["node", str(ROOT / "scripts/export_monitor_sources.js")], cwd=ROOT))
+    previous = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
+    checked_at = now()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        values = list(pool.map(read_source, catalog["sources"]))
+    results = {source["url"]: value for source, value in zip(catalog["sources"], values)}
+    data = update_state(previous, catalog["sources"], results, checked_at)
+    data["venues"] = catalog["venues"]
+    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    write_feed(data)
+    counts = {status: sum(value["status"] == status for value in data["sources"].values()) for status in ("ok", "no_data", "error")}
+    print(f"Checked {len(catalog['sources'])} official URLs, {len(catalog['venues'])} venues: {counts}; confirmed changes: {len(data['changes'])}")
+
+
+if __name__ == "__main__":
+    main()

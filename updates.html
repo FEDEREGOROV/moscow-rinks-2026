@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru" class="access-locked">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f8">
+  <meta name="description" content="Автоматические изменения на официальных сайтах катков, аквакомплексов, стадионов и теннисных центров Москвы.">
+  <title>Обновления объектов — обзор Лужников</title>
+  <link rel="alternate" type="application/rss+xml" title="Обновления официальных сайтов" href="updates.xml">
+  <script src="access.js?v=6"></script>
+  <script src="section-nav.js?v=7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=77">
+  <link rel="stylesheet" href="updates.css?v=1">
+  <script src="updates.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#updates-content">К изменениям</a>
+  <header class="topbar wrap"><span class="site-title">Обновления объектов</span><nav aria-label="Разделы обновлений"><a href="#changes" aria-current="page">Изменения</a><a href="#sources">Источники</a></nav></header>
+  <main class="wrap" id="updates-content">
+    <div class="page-heading updates-heading"><div><h1>Изменения на сайтах объектов</h1><p>Официальные страницы · цены, часы, акции и условия</p></div><a class="updates-rss" href="updates.xml" type="application/rss+xml">Подписаться на RSS ↗</a></div>
+    <p class="updates-checked" id="updates-checked" role="status">Загрузка данных проверки…</p>
+    <section class="updates-stats" aria-label="Статистика проверки">
+      <div><strong id="stat-venues">—</strong><span>объектов в каталоге</span></div>
+      <div><strong id="stat-sources">—</strong><span>официальных страниц</span></div>
+      <div><strong id="stat-ok">—</strong><span>прочитано</span></div>
+      <div><strong id="stat-changes">—</strong><span>изменений подтверждено</span></div>
+    </section>
+    <section id="changes" aria-labelledby="changes-title">
+      <div class="updates-section-title"><div><h2 id="changes-title">Подтверждённые изменения</h2><p>История начинается с первого успешного чтения источника.</p></div><span id="changes-count"></span></div>
+      <div class="updates-tools">
+        <label class="searchbox"><span class="sr-only">Поиск объекта или изменения</span><input id="updates-search" type="search" placeholder="Объект, источник, цена…"></label>
+        <label>Раздел <select id="updates-section"><option value="all">Все объекты</option><option>Катки</option><option>Аквакомплексы</option><option>Арены</option><option>Теннис</option></select></label>
+        <label>Тип <select id="updates-type"><option value="all">Все изменения</option><option>Цена</option><option>Расписание</option><option>Акция</option><option>Статус</option></select></label>
+      </div>
+      <div id="changes-list" class="changes-list" aria-live="polite"></div>
+      <p id="changes-empty" class="updates-empty" hidden>Подтверждённых изменений по выбранным условиям пока нет.</p>
+    </section>
+    <section id="sources" aria-labelledby="sources-title">
+      <div class="updates-section-title"><div><h2 id="sources-title">Проверка источников</h2><p>Здесь видны недоступные страницы и объекты без актуального источника.</p></div><span id="sources-count"></span></div>
+      <div class="updates-source-filter"><label>Статус <select id="source-status"><option value="all">Все источники</option><option value="ok">Прочитано</option><option value="no_data">Нет извлекаемых данных</option><option value="error">Ошибка доступа</option></select></label></div>
+      <div class="updates-source-list" id="sources-list"></div>
+      <details id="sources-missing" class="updates-missing" hidden><summary id="sources-missing-title"></summary><ul id="sources-missing-list"></ul></details>
+    </section>
+  </main>
+</body>
+</html>
