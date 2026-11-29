@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T21:07:19Z",
+  "updatedAt": "2026-11-29T02:21:34Z",
   "sources": [
     {
       "name": "Лужники",
@@ -8,7 +8,7 @@
       "ok": false,
       "count": 0,
       "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
-      "checkedAt": "2026-11-28T21:07:20Z"
+      "checkedAt": "2026-11-29T02:21:35Z"
     },
     {
       "name": "Аквакомплекс «Лужники»",
@@ -16,154 +16,155 @@
       "ok": false,
       "count": 0,
       "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
-      "checkedAt": "2026-11-28T21:07:21Z"
+      "checkedAt": "2026-11-29T02:21:36Z"
     },
     {
       "name": "Google News: Лужники when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 64,
-      "checkedAt": "2026-11-28T21:07:21Z"
+      "count": 46,
+      "checkedAt": "2026-11-29T02:21:36Z"
     },
     {
       "name": "Google News: каток when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 90,
-      "checkedAt": "2026-11-28T21:07:23Z"
+      "count": 97,
+      "checkedAt": "2026-11-29T02:21:38Z"
     },
     {
       "name": "Google News: катки when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 99,
-      "checkedAt": "2026-11-28T21:07:24Z"
+      "checkedAt": "2026-11-29T02:21:39Z"
     },
     {
       "name": "Google News: каток Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 81,
-      "checkedAt": "2026-11-28T21:07:26Z"
+      "count": 80,
+      "checkedAt": "2026-11-29T02:21:52Z"
     },
     {
       "name": "Google News: катки Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 55,
-      "checkedAt": "2026-11-28T21:07:27Z"
+      "count": 58,
+      "checkedAt": "2026-11-29T02:21:53Z"
     },
     {
       "name": "Google News: ледовая площадка Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 47,
-      "checkedAt": "2026-11-28T21:07:29Z"
+      "count": 25,
+      "checkedAt": "2026-11-29T02:21:55Z"
     },
     {
       "name": "Google News: ГУМ-каток when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 29,
-      "checkedAt": "2026-11-28T21:07:30Z"
+      "count": 28,
+      "checkedAt": "2026-11-29T02:21:56Z"
     },
     {
       "name": "Москва 24",
       "url": "https://www.m24.ru/rss.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-11-28T21:07:32Z"
+      "checkedAt": "2026-11-29T02:21:59Z"
     },
     {
       "name": "РИА Новости",
       "url": "https://ria.ru/export/rss2/index.xml",
       "ok": true,
       "count": 20,
-      "checkedAt": "2026-11-28T21:07:33Z"
+      "checkedAt": "2026-11-29T02:22:00Z"
     },
     {
       "name": "Российская газета",
       "url": "https://rg.ru/xml/index.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-11-28T21:07:34Z"
+      "checkedAt": "2026-11-29T02:22:02Z"
     },
     {
       "name": "Агентство «Москва»",
       "url": "https://www.mskagency.ru/rss/index.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-11-28T21:07:36Z"
+      "checkedAt": "2026-11-29T02:22:04Z"
     },
     {
       "name": "Агентство «Москва»: общество",
       "url": "https://www.mskagency.ru/rss/society.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-11-28T21:07:37Z"
+      "checkedAt": "2026-11-29T02:22:06Z"
     },
     {
       "name": "Агентство «Москва»: культура",
       "url": "https://www.mskagency.ru/rss/culture.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-11-28T21:07:39Z"
+      "checkedAt": "2026-11-29T02:22:08Z"
     },
     {
       "name": "Ведомости",
       "url": "https://www.vedomosti.ru/rss/news",
       "ok": true,
       "count": 200,
-      "checkedAt": "2026-11-28T21:07:39Z"
+      "checkedAt": "2026-11-29T02:22:10Z"
     },
     {
       "name": "Коммерсантъ",
       "url": "https://www.kommersant.ru/rss/news.xml",
       "ok": true,
-      "count": 327,
-      "checkedAt": "2026-11-28T21:07:40Z"
+      "count": 342,
+      "checkedAt": "2026-11-29T02:22:11Z"
     },
     {
       "name": "РБК",
       "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
       "ok": true,
       "count": 30,
-      "checkedAt": "2026-11-28T21:07:43Z"
+      "checkedAt": "2026-11-29T02:22:15Z"
     },
     {
       "name": "Вечерняя Москва",
       "url": "https://vm.ru/rss",
       "ok": true,
       "count": 60,
-      "checkedAt": "2026-11-28T21:07:44Z"
+      "checkedAt": "2026-11-29T02:22:16Z"
     },
     {
       "name": "РИАМО",
       "url": "https://riamo.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-11-28T21:07:45Z"
+      "checkedAt": "2026-11-29T02:22:18Z"
     },
     {
       "name": "Московский комсомолец",
       "url": "https://www.mk.ru/rss/index.xml",
       "ok": true,
       "count": 75,
-      "checkedAt": "2026-11-28T21:07:47Z"
+      "checkedAt": "2026-11-29T02:22:20Z"
     },
     {
       "name": "360.ru",
       "url": "https://360.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-11-28T21:07:47Z"
+      "checkedAt": "2026-11-29T02:22:21Z"
     },
     {
       "name": "Известия",
       "url": "https://iz.ru/xml/rss/all.xml",
-      "ok": true,
-      "count": 50,
-      "checkedAt": "2026-11-28T21:07:48Z"
+      "ok": false,
+      "count": 0,
+      "error": "HTTP Error 403: Forbidden",
+      "checkedAt": "2026-11-29T02:22:22Z"
     }
   ],
   "feeds": {
@@ -501,6 +502,15 @@
         "via": "Google News RSS"
       },
       {
+        "id": "b437d2e5662cbd844b9d",
+        "title": "Мультимедийный Каток «Лужники» открывает новый сезон",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxON1d3NGJTOTJHQ1pxdWVwVTYwX1RFbU1RSzlhNV9zbUhIOGRLOWN5UlpXWTVybElFdHFCRWZqRnk2MWhmTEZNalp4VS1lbWF2VWRTbGJrQ0F1d2ZSaVNOS2ZSU045RGFlODJtYTk1RElPdnFpcXdLR2I3cGNZQ0xCUDZjSlE1am9aT2hZd3BOclJldG41Rl9zOWJNTWEtOHBMY2lj?oc=5",
+        "source": "Матч ТВ",
+        "sourceUrl": "https://matchtv.ru",
+        "publishedAt": "2026-11-25T14:12:38Z",
+        "via": "Google News RSS"
+      },
+      {
         "id": "e2ef6372f7b598f728a8",
         "title": "В \"Лужниках\" в феврале состоится лыжный фестиваль \"Гонка Легкова – 2027\"",
         "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxORGxndW1SYlgwdE41WXpVTlFkY1Rmb2Z4ZmVSYjBBR29ObFZrY2lzRk9sSlg2VzJIM2FocHAzNkdTSUJRNXpRSW4zU3daVGNMWXdXNFBlRGlQeVo2RjRHNXpDLTB2ejRRLVNZUXVjMkM5TzduLUM5SDIwOE9ZRzZpYm4tNGlzWkFWNnVYQVVGVm1RbTlrc1BIOWhudHk?oc=5",
@@ -561,15 +571,6 @@
         "source": "mos.ru",
         "sourceUrl": "https://www.mos.ru",
         "publishedAt": "2026-11-25T06:01:02Z",
-        "via": "Google News RSS"
-      },
-      {
-        "id": "b437d2e5662cbd844b9d",
-        "title": "Мультимедийный Каток «Лужники» открывает новый сезон",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxON1d3NGJTOTJHQ1pxdWVwVTYwX1RFbU1RSzlhNV9zbUhIOGRLOWN5UlpXWTVybElFdHFCRWZqRnk2MWhmTEZNalp4VS1lbWF2VWRTbGJrQ0F1d2ZSaVNOS2ZSU045RGFlODJtYTk1RElPdnFpcXdLR2I3cGNZQ0xCUDZjSlE1am9aT2hZd3BOclJldG41Rl9zOWJNTWEtOHBMY2lj?oc=5",
-        "source": "Матч ТВ",
-        "sourceUrl": "https://matchtv.ru",
-        "publishedAt": "2026-11-25T02:16:20Z",
         "via": "Google News RSS"
       },
       {
@@ -1375,36 +1376,34 @@
         "publishedAt": "2026-08-04",
         "sourceModifiedAt": "2026-08-04",
         "via": "Лужники sitemap"
-      },
-      {
-        "id": "549d48a3b390a252c77b",
-        "title": "Первые шаги в хоккее — в Лужниках",
-        "url": "https://www.luzhniki.ru/news/otkryt-nabor-v-akademiyu-hokkeya-luzhniki/",
-        "source": "Лужники",
-        "sourceUrl": "https://www.luzhniki.ru/",
-        "publishedAt": "2026-07-31",
-        "sourceModifiedAt": "2026-11-03",
-        "via": "Лужники sitemap"
-      },
-      {
-        "id": "69431b640d9d82d62398",
-        "title": "Лужникам — 70 лет",
-        "url": "https://www.luzhniki.ru/news/segodnya-luzhniki-otmechayut-svoj-yubilej/",
-        "source": "Лужники",
-        "sourceUrl": "https://www.luzhniki.ru/",
-        "publishedAt": "2026-07-31",
-        "sourceModifiedAt": "2026-11-06",
-        "via": "Лужники sitemap"
       }
     ],
     "rinks": [
+      {
+        "id": "44845220df642482bf4d",
+        "title": "Посетители не смогли покататься на катке в Коломенском в день открытия - обсуждение новости | МСК1.ру",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9YS2ZUNmZaYklNSGx0eUlFTk91Z2J6SWc4dnlXTklGV0U0dDcxcW10Mko0aWpLQTRMbVdkY1IxNzUwaHQzemZhVXVCMVpmZzhTcjlBajRVSUlKaEx0bXg0UktQRnZHNzV4?oc=5",
+        "source": "MSK1.RU",
+        "sourceUrl": "https://msk1.ru",
+        "publishedAt": "2026-11-28T20:46:43Z",
+        "via": "Google News RSS"
+      },
+      {
+        "id": "9669efffa4684c08b4f7",
+        "title": "На Красной площади открыли главный каток Москвы с бесплатными сеансами по будням",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1EaE4wVEdWelNmUzk4eENLSE9zQjUxdGQwdDVzRm9QRnZ3RzUxdVhqcDJrMHk5Sms5NG9URVJJMzJJYlFna3RKWXhMcGlGQ2JF?oc=5",
+        "source": "Т—Ж",
+        "sourceUrl": "https://t-j.ru",
+        "publishedAt": "2026-11-28T19:30:00Z",
+        "via": "Google News RSS"
+      },
       {
         "id": "c9261ade5eba77ed3418",
         "title": "Часть нового ледового шоу Татьяны Навки представили на открытии ГУМ-катка на Красной площади",
         "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPUThJNi10M2U2TXpoN0ExbklCaHhBYk9NMHczcWN5cmJSTzdFbFRQd3B5OExtZWtmMy1hbk5FcGhtSnhGTHR6NnU2enRuZjZWMkFVdy10RUlBZmVsbTQ1TWhmeDJUOHZub3pJcFNZcjBNakNqQTdscFZobEpRR1FYVmRLLUIzQ2Rkdk9OeWkzV014YUVZWDlmZ1RiV05zdThDUno0WERieUpjSDFoZzREQTRRTGpwbF9LdDJ3ajFGVkJESTZGMWVoTml6RQ?oc=5",
         "source": "spbdnevnik.ru",
         "sourceUrl": "https://spbdnevnik.ru",
-        "publishedAt": "2026-11-28T19:11:35Z",
+        "publishedAt": "2026-11-28T19:12:26Z",
         "via": "Google News RSS"
       },
       {
@@ -1453,6 +1452,15 @@
         "via": "Google News RSS"
       },
       {
+        "id": "dde59daa340705103f48",
+        "title": "В Москве открыли ГУМ-каток, звёзды шоу-бизнеса приняли участие в торжестве",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBvTnBNVW5McTFTQkZZdWJFQ1BHY2NNb0Vrc05aQlprRkVlUUV0bFhXNm55eHhRZW1JQ0NfS004R3F4cGV0RjFfdlc5MGpJSk44dC1mbEI2ZmZJc0FTcjNqck9zdkNYa1E?oc=5",
+        "source": "MSK1.RU",
+        "sourceUrl": "https://msk1.ru",
+        "publishedAt": "2026-11-28T17:30:00Z",
+        "via": "Google News RSS"
+      },
+      {
         "id": "7aee1aa15fc3a23fcff4",
         "title": "В Москве открылся ГУМ-каток - https://mos.news/",
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5FMVFLTDdNcmtsQmt4VEtJcl85MEY5eHRkU1dnS1VUbEtyVFJocGdsM0c4elFmTk1LeWRsRlV1bEQ5SHplZm1JYlBCLWNqb2poRFB5dktXcEdNalFON1NXSFBEV3ZwNW9ZM01F?oc=5",
@@ -1469,6 +1477,24 @@
         "sourceUrl": "https://360.ru/",
         "publishedAt": "2026-11-28T16:00:00Z",
         "via": "360.ru RSS"
+      },
+      {
+        "id": "34b8b560db73dd581181",
+        "title": "Ледовые катки в Ростове: где можно покататься в 2026 году и по какой цене?",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOTTFZMEdCVWNUUVlnM3d0RFBXMElJblU4djl4ejhHWFZRVW54LURCUzZWTUpNdldaMnlJSGFHaXB5VmxrbC0yZWo4NmVlbm4wSGxySjBlbThBaDh2RDZZZnd1RXNseHMtZ1dYNGhiQzdSckNkTnlLRzY3NnBoMVpoMDFRaUFEUGxLTTBwTDAzVjZNa2p3bjVYbTJJSFdVWUhsVkFmRy1kdkVxUnlJVXNPM1YzbkhLbXpRc2pLS2tfMA?oc=5",
+        "source": "rostovgazeta.ru",
+        "sourceUrl": "https://rostovgazeta.ru",
+        "publishedAt": "2026-11-28T15:21:02Z",
+        "via": "Google News RSS"
+      },
+      {
+        "id": "d8ec39185d25a3ca3f0f",
+        "title": "«Этот гул — как пытка, слышен даже при закрытых окнах»: жители корпуса 936 коллективно жалуются на каток у дома, на котором обновили оборудование для наморозки льда",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9lZDRQX2pmSC1hWFpuVWtuZzdscFdDQU40ajd6Y3UzV0kzUVlKMjY5TlFtNmlUQWdOZEtBOTZDRGFCc3VtZUExVGViN3UxQQ?oc=5",
+        "source": "Zelenograd.ru",
+        "sourceUrl": "https://www.zelenograd.ru",
+        "publishedAt": "2026-11-28T15:14:00Z",
+        "via": "Google News RSS"
       },
       {
         "id": "5dc7580efd9dc67e1c28",
@@ -1827,7 +1853,7 @@
         "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdDNURTYtZW5vWnZtckdNWktFTTF1RWF6RWxPZG5GOVZwZERxMXNUbXZlVXZTWXpJZXBIa19kdURvOENUM3VnSmltd3lPQWJDeEVUX1E2TjNDYXJlZ2IxVjM5NjBUVzhudVMyYU5tbnZGOXlaQlY2aUdsZGpHWGdyTNIBiAFBVV95cUxOTmN5ZjdOdEphWlU5RFgwMVRhT3NfZ3pybTZoa01vUUtJSTNxU0VTOVUyZTFIZFd6Z214SG96Wi1VcDZILXFzSDlTLTNjeHJTekJQdHVoSHN1TUJUYmQ0SXhpYTViU25WUEpwVnkwUVI2VDJmRjMyY2VKc0Q0OXhkdTdWUnQ4S3dS?oc=5",
         "source": "Enter",
         "sourceUrl": "https://entermedia.io",
-        "publishedAt": "2026-11-27T10:24:14Z",
+        "publishedAt": "2026-11-27T10:28:26Z",
         "via": "Google News RSS"
       },
       {
@@ -2679,6 +2705,15 @@
         "via": "Google News RSS"
       },
       {
+        "id": "b437d2e5662cbd844b9d",
+        "title": "Мультимедийный Каток «Лужники» открывает новый сезон",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxON1d3NGJTOTJHQ1pxdWVwVTYwX1RFbU1RSzlhNV9zbUhIOGRLOWN5UlpXWTVybElFdHFCRWZqRnk2MWhmTEZNalp4VS1lbWF2VWRTbGJrQ0F1d2ZSaVNOS2ZSU045RGFlODJtYTk1RElPdnFpcXdLR2I3cGNZQ0xCUDZjSlE1am9aT2hZd3BOclJldG41Rl9zOWJNTWEtOHBMY2lj?oc=5",
+        "source": "Матч ТВ",
+        "sourceUrl": "https://matchtv.ru",
+        "publishedAt": "2026-11-25T14:12:38Z",
+        "via": "Google News RSS"
+      },
+      {
         "id": "63184a75635009739ecd",
         "title": "Катки с искусственным льдом готовят в Красногорске",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcnFDLXlnaFFlcW9MbHBzMUZLZHN1SFFyU0c5QTYyLTNPcUF0aGI2MGVYbklla0JFM2dIVzlncENvQk5GZmRLTm9BYXRMRTdncXkzMTJsRC03NXByeHZHTmVnX2REOGk2MWp4YklobkJDeF9zbGRNTTgyaTB3VUhlX05WVzUxN1dHYl9UTmFqSS0?oc=5",
@@ -2883,15 +2918,6 @@
         "source": "Иркутск Сегодня",
         "sourceUrl": "https://irk.today",
         "publishedAt": "2026-11-25T02:53:05Z",
-        "via": "Google News RSS"
-      },
-      {
-        "id": "b437d2e5662cbd844b9d",
-        "title": "Мультимедийный Каток «Лужники» открывает новый сезон",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxON1d3NGJTOTJHQ1pxdWVwVTYwX1RFbU1RSzlhNV9zbUhIOGRLOWN5UlpXWTVybElFdHFCRWZqRnk2MWhmTEZNalp4VS1lbWF2VWRTbGJrQ0F1d2ZSaVNOS2ZSU045RGFlODJtYTk1RElPdnFpcXdLR2I3cGNZQ0xCUDZjSlE1am9aT2hZd3BOclJldG41Rl9zOWJNTWEtOHBMY2lj?oc=5",
-        "source": "Матч ТВ",
-        "sourceUrl": "https://matchtv.ru",
-        "publishedAt": "2026-11-25T02:16:20Z",
         "via": "Google News RSS"
       },
       {
@@ -4202,21 +4228,21 @@
         "via": "Google News RSS"
       },
       {
+        "id": "32a2d435e8024870fa77",
+        "title": "В Москве откроют гигантский каток на Северном речном вокзале",
+        "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBWcWxqM19DMzdSOUx4STBGSFJMRXphUUlTbm4yOFVvS2VPWFI4WUNwNHRzNTBxM2UyY3MtcHJzbDJYTWdaM0FB?oc=5",
+        "source": "URA.RU",
+        "sourceUrl": "https://ura.news",
+        "publishedAt": "2026-11-18T08:00:00Z",
+        "via": "Google News RSS"
+      },
+      {
         "id": "0a25595727ab297b6715",
         "title": "Каток на Северном речном вокзале Москвы откроется 20 ноября",
         "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOd05CbmJQMDNnMTFYcHVuRXoyY0JGdHhIbjF3RjVaWmxOcGc4cXh0eGI3Y3YzUF9hcVFidm4wMF9rbGZWM2R3YURwR2YzbUV2OG9VUWF6WERKLWdrRjRoSjVVcUNNbW5ZcnRPeFdfblpKT0IwRzNEUWo3OTBrUHk2UW5PajN1ZVR3bmppU1pCQy1FQ1Rob2M1Nmp4ZXotYzFv?oc=5",
         "source": "MSK News",
         "sourceUrl": "https://msknovosti.ru",
         "publishedAt": "2026-11-18T07:42:03Z",
-        "via": "Google News RSS"
-      },
-      {
-        "id": "32a2d435e8024870fa77",
-        "title": "В Москве откроют гигантский каток на Северном речном вокзале",
-        "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBWcWxqM19DMzdSOUx4STBGSFJMRXphUUlTbm4yOFVvS2VPWFI4WUNwNHRzNTBxM2UyY3MtcHJzbDJYTWdaM0FB?oc=5",
-        "source": "URA.RU",
-        "sourceUrl": "https://ura.news",
-        "publishedAt": "2026-11-18T07:30:00Z",
         "via": "Google News RSS"
       },
       {
