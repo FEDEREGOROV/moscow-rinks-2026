@@ -7,6 +7,8 @@ import hashlib
 import html
 import json
 import re
+import socket
+import ssl
 import sys
 import time
 import urllib.error
@@ -18,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
+from functools import lru_cache
 
 
 OUTPUT = Path(__file__).resolve().parents[1] / "news-data.json"
@@ -54,6 +57,19 @@ OFFICIAL_SITEMAPS = (
     ("Лужники", "https://www.luzhniki.ru/", "https://www.luzhniki.ru/sitemap.xml"),
     ("Аквакомплекс «Лужники»", "https://aqua.luzhniki.ru/", "https://aqua.luzhniki.ru/sitemap.xml"),
 )
+GLOBAL_SIGN_INTERMEDIATE = "https://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt"
+GLOBAL_SIGN_SHA256 = "d160e2de4e56cb10b66c1cb0adcb79cf93c78dcd9db30c2018220262c04063f9"
+
+
+@lru_cache(maxsize=1)
+def luzhniki_tls_context() -> ssl.SSLContext:
+    # Supply the operator's published intermediate; keep certificate validation enabled.
+    der = urllib.request.urlopen(GLOBAL_SIGN_INTERMEDIATE, timeout=12).read()
+    if hashlib.sha256(der).hexdigest() != GLOBAL_SIGN_SHA256:
+        raise ValueError("Изменился сертификат GlobalSign; нужна проверка цепочки")
+    context = ssl.create_default_context()
+    context.load_verify_locations(cadata=ssl.DER_cert_to_PEM_cert(der))
+    return context
 
 
 def clean_text(value: str | None) -> str:
@@ -68,15 +84,25 @@ def https_url(value: str | None) -> str | None:
 
 
 def fetch(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "PublicFeedReader/1.0", "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+    hostname = urllib.parse.urlparse(url).hostname or ""
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
                 return response.read(2_000_000)
         except urllib.error.HTTPError as error:
-            if error.code != 429 or attempt == 2:
+            if error.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
                 raise
-            time.sleep(3 * (attempt + 1))
+        except urllib.error.URLError as error:
+            if isinstance(error.reason, ssl.SSLCertVerificationError) and (hostname == "luzhniki.ru" or hostname.endswith(".luzhniki.ru")):
+                with urllib.request.urlopen(request, timeout=20, context=luzhniki_tls_context()) as response:
+                    return response.read(2_000_000)
+            if attempt == 2:
+                raise
+        except (socket.timeout, TimeoutError):
+            if attempt == 2:
+                raise
+        time.sleep(2 * (attempt + 1))
     raise RuntimeError("RSS-запрос не выполнен")
 
 
