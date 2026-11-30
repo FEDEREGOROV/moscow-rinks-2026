@@ -154,9 +154,16 @@
       const checked = quickAvailable;
       const failed = Array.isArray(snapshot.sources) ? snapshot.sources.filter(item => !item.ok).map(item => item.name) : [];
       const fullSyncStarted = ['started','pending'].includes(snapshot.fullSync);
-      const fullSyncMessage = !manual ? '' : fullSyncStarted ? ' Полная проверка запущена; ожидаю новую выгрузку.' : snapshot.fullSync === 'not_configured' ? ' Запуск полной проверки кнопкой не настроен; плановая проверка выполняется каждый час.' : snapshot.fullSync === 'failed' ? ' Не удалось запустить полную проверку; плановая проверка выполняется каждый час.' : '';
-      const pendingFullSync = manual && !legacySite && fullSyncStarted;
-      updated.textContent = `${manual && !pendingFullSync ? (newCount ? `Новых публикаций: ${newCount}. ` : 'Новых публикаций нет. ') : ''}${checked === null ? '' : `${pendingFullSync ? 'Каналов в последней выгрузке' : manual ? 'Моментальная проверка' : 'Доступно каналов сбора'}: ${checked} из ${snapshot.sources.length}. `}${failed.length ? `Недоступны сейчас: ${failed.join(', ')}. ` : ''}${display !== snapshot ? `Показана последняя полная выгрузка: ${formatDate(lastSnapshotAt)}. ` : `Сбор: ${formatDate(lastSnapshotAt)}. `}Открыто в ${checkedAt}.${fullSyncMessage}`;
+      const pendingFullSync = manual && fullSyncStarted;
+      if (manual && snapshot.fullSync === 'not_configured') {
+        updated.textContent = `Полный сбор не запущен: на сервере не настроен GitHub-токен для запуска проверки. Быстрая проверка прочитала ${checked} из ${snapshot.sources.length} каналов. Показана последняя полная выгрузка: ${formatDate(lastSnapshotAt)}. Плановый сбор задан раз в час.`;
+      } else if (manual && snapshot.fullSync === 'failed') {
+        updated.textContent = `Полный сбор не запущен: GitHub отклонил запрос на запуск. Быстрая проверка прочитала ${checked} из ${snapshot.sources.length} каналов. Показана выгрузка: ${formatDate(lastSnapshotAt)}.`;
+      } else if (pendingFullSync) {
+        updated.textContent = `Полная проверка запущена для всех ${snapshot.sources.length} каналов; ожидаю публикацию новой выгрузки. Показаны данные от ${formatDate(lastSnapshotAt)}.`;
+      } else {
+        updated.textContent = `${manual ? (newCount ? `Новых публикаций: ${newCount}. ` : 'Новых публикаций нет. ') : ''}${checked === null ? '' : `${manual ? 'Проверено каналов' : 'Доступно каналов сбора'}: ${checked} из ${snapshot.sources.length}. `}${manual && failed.length ? `Недоступны: ${failed.join(', ')}. ` : ''}Сбор: ${formatDate(lastSnapshotAt)}. Открыто в ${checkedAt}.`;
+      }
       if (manual && fullSyncStarted) void waitForFullSync(snapshot.updatedAt);
     }
     catch {
