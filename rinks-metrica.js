@@ -2,6 +2,7 @@
   const legacySite = location.hostname === 'federegorov.github.io';
   const endpoint = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/metrica' : '/api/metrica';
   const passwordKey = 'luzhniki-market-password-v1';
+  const cachePrefix = 'luzhniki-metrica-cache-v1-';
   const period = document.getElementById('metrica-period');
   const refresh = document.getElementById('metrica-refresh');
   const status = document.getElementById('metrica-status');
@@ -20,6 +21,41 @@
   const svgNamespace = 'http://www.w3.org/2000/svg';
   let dailyRows = [];
   let requestId = 0;
+  let visiblePeriod = null;
+
+  const toBase64 = bytes => btoa(String.fromCharCode(...bytes));
+  const fromBase64 = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
+
+  async function cacheKey(password, salt) {
+    const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'}, material, {name:'AES-GCM',length:256}, false, ['encrypt','decrypt']);
+  }
+
+  async function saveCache(days, data) {
+    const password = sessionStorage.getItem(passwordKey);
+    if (!password) return;
+    try {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await cacheKey(password, salt);
+      const ciphertext = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv}, key, new TextEncoder().encode(JSON.stringify(data))));
+      localStorage.setItem(`${cachePrefix}${days}`, JSON.stringify({salt:toBase64(salt),iv:toBase64(iv),data:toBase64(ciphertext)}));
+    } catch { /* Storage may be disabled or full; the live report still works. */ }
+  }
+
+  async function loadCache(days) {
+    const password = sessionStorage.getItem(passwordKey);
+    if (!password) return null;
+    try {
+      const cache = JSON.parse(localStorage.getItem(`${cachePrefix}${days}`));
+      if (!cache) return null;
+      const iv = fromBase64(cache.iv);
+      const key = await cacheKey(password, fromBase64(cache.salt));
+      const plaintext = await crypto.subtle.decrypt({name:'AES-GCM',iv}, key, fromBase64(cache.data));
+      const data = JSON.parse(new TextDecoder().decode(plaintext));
+      return data.counterId === '114182652' && Number(data.days) === Number(days) && Array.isArray(data.rows) && data.totals ? data : null;
+    } catch { return null; }
+  }
 
   function renderReport(name, data, cells) {
     const body = document.getElementById(`metrica-${name}-rows`);
@@ -90,25 +126,7 @@
     }
   }
 
-  async function load() {
-    const currentRequest = ++requestId;
-    refresh.disabled = true;
-    status.hidden = false;
-    status.textContent = 'Загрузка данных…';
-    try {
-      const response = await fetch(`${endpoint}?days=${period.value}`, {
-        headers:legacySite ? {'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''} : {},
-        cache:'no-store'
-      });
-      if (!response.ok) {
-        const error = await response.json().catch(() => ({}));
-        if (response.status === 503) throw new Error('Доступ к данным Яндекс Метрики ещё не подключён.');
-        if (response.status === 401) throw new Error('Сессия истекла. Обновите страницу и войдите снова.');
-        if (error.error === 'No access to Yandex Metrica counter') throw new Error('Нет доступа к счётчику Яндекс Метрики.');
-        throw new Error('Не удалось загрузить данные Яндекс Метрики.');
-      }
-      const data = await response.json();
-      if (currentRequest !== requestId) return;
+  function renderData(data) {
       document.getElementById('metrica-visits').textContent = format(data.totals.visits);
       document.getElementById('metrica-users').textContent = format(data.totals.users);
       document.getElementById('metrica-pageviews').textContent = format(data.totals.pageviews);
@@ -141,11 +159,50 @@
       if (data.sampled) sampling.textContent = `Данные рассчитаны по выборке${data.sampleShare ? ` (${Math.round(data.sampleShare * 100)} %)` : ''}.`;
       updated.textContent = `Обновлено ${new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'}).format(new Date(data.updatedAt))}`;
       results.hidden = false;
+      visiblePeriod = String(data.days);
+  }
+
+  async function load() {
+    const currentRequest = ++requestId;
+    const days = period.value;
+    refresh.disabled = true;
+    if (visiblePeriod !== days) results.hidden = true;
+    status.hidden = false;
+    status.textContent = 'Загрузка данных…';
+    let cached = null;
+    try {
+      cached = await loadCache(days);
+      if (currentRequest !== requestId) return;
+      if (cached) {
+        renderData(cached);
+        status.textContent = 'Показан сохранённый отчёт. Проверяем новые данные…';
+      }
+      const response = await fetch(`${endpoint}?days=${days}`, {
+        headers:legacySite ? {'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''} : {},
+        cache:'no-store',
+        signal:AbortSignal.timeout(12000)
+      });
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        if (response.status === 503) throw new Error('Доступ к данным Яндекс Метрики ещё не подключён.');
+        if (response.status === 401) throw new Error('Сессия истекла. Обновите страницу и войдите снова.');
+        if (error.error === 'No access to Yandex Metrica counter') throw new Error('Нет доступа к счётчику Яндекс Метрики.');
+        throw new Error('Не удалось загрузить данные Яндекс Метрики.');
+      }
+      const data = await response.json();
+      if (currentRequest !== requestId) return;
+      if (data.counterId !== '114182652' || Number(data.days) !== Number(days) || !Array.isArray(data.rows) || !data.totals) throw new Error('Сервер вернул неполный отчёт.');
+      renderData(data);
       status.hidden = true;
+      await saveCache(days, data);
     } catch (error) {
       if (currentRequest !== requestId) return;
-      results.hidden = true;
-      status.textContent = error.message;
+      if (cached || (visiblePeriod === days && !results.hidden)) {
+        status.textContent = 'Нет связи с сервером аналитики. Показан последний сохранённый отчёт; дата обновления указана выше.';
+      } else {
+        results.hidden = true;
+        status.textContent = error.name === 'TimeoutError' || error.name === 'TypeError' ? 'Нет связи с сервером аналитики. Для первого открытия отчёта подключитесь к VPN.' : error.message;
+      }
     } finally {
       if (currentRequest === requestId) refresh.disabled = false;
     }
