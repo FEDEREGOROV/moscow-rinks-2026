@@ -28,7 +28,7 @@
   function mapPage() {
     root.innerHTML = heading('Стадионы на карте','Адреса площадок') + `<div class="bsa-map-layout"><div id="bsa-map" role="region" aria-label="Карта стадионов Москвы"></div><div class="bsa-map-list">${arenas.map(a=>`<button type="button" data-id="${a.id}"><strong>${esc(a.name)}</strong><span>${esc(a.address)}</span></button>`).join('')}</div></div><p class="table-note">Картографическая основа — ${link('https://www.openstreetmap.org/copyright','OpenStreetMap')}.</p>`;
     if (!window.L) {document.getElementById('bsa-map').textContent='Не удалось загрузить карту.';return}
-    const map=L.map('bsa-map').setView([55.77,37.59],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:18}).addTo(map);
+    const map=L.map('bsa-map').setView([55.77,37.59],11);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:18}).addTo(map);
     const markers=new Map();for(const a of arenas){const m=L.marker(a.coords).addTo(map).bindPopup(`<strong>${esc(a.name)}</strong><br>${esc(a.address)}<br>${link(a.site,'Официальный сайт')}`);markers.set(a.id,m)}
     document.querySelector('.bsa-map-list').addEventListener('click',e=>{const btn=e.target.closest('[data-id]');if(!btn)return;const a=arenas.find(x=>x.id===btn.dataset.id);map.setView(a.coords,14);markers.get(a.id).openPopup()});
   }

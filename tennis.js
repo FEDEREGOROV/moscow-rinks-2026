@@ -32,7 +32,7 @@
   function mapPage() {
     root.innerHTML = heading('Теннисные центры на карте','Адреса объектов') + `<div class="tennis-map-layout"><div id="tennis-map" role="region" aria-label="Карта теннисных центров Москвы"></div><div class="tennis-map-list">${venues.map(v=>`<button type="button" data-id="${esc(v.id)}"><strong>${esc(v.name)}</strong><small>${esc(v.address)}</small></button>`).join('')}</div></div><p class="table-note">Точки на карте ориентировочные. Основа: ${link('https://www.openstreetmap.org/copyright','OpenStreetMap')}.</p>`;
     if (!window.L) {document.getElementById('tennis-map').textContent='Карта не загрузилась.';return}
-    const map=L.map('tennis-map').setView([55.76,37.56],10);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:18}).addTo(map);
+    const map=L.map('tennis-map').setView([55.76,37.56],10);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:18}).addTo(map);
     const markers=new Map();for(const v of venues){markers.set(v.id,L.marker(v.coords).addTo(map).bindPopup(`<strong>${esc(v.name)}</strong><br>${esc(v.address)}<br>${link(v.site,'Официальный сайт')}`))}
     document.querySelector('.tennis-map-list').addEventListener('click',e=>{const btn=e.target.closest('[data-id]');if(!btn)return;const v=venues.find(x=>x.id===btn.dataset.id);map.setView(v.coords,14);markers.get(v.id).openPopup()});
   }

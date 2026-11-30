@@ -33,7 +33,7 @@
   function setupMap() {
     root.innerHTML=heading('Аквакомплексы на карте','Адреса площадок · официальные сайты')+`<div class="aqua-map-layout"><div id="aqua-map" role="region" aria-label="Карта аквапарков Москвы"></div><div class="aqua-map-list">${parks.map(p=>`<button type="button" data-id="${p.id}"><strong>${esc(p.name)}</strong><span>${esc(p.region)} · ${esc(p.address)}</span></button>`).join('')}</div></div><p class="table-note">Картографическая основа — ${link('https://www.openstreetmap.org/copyright','OpenStreetMap')}. Координаты обозначают площадки приблизительно.</p>`;
     if(!window.L){document.getElementById('aqua-map').textContent='Не удалось загрузить карту.';return}
-    const map=L.map('aqua-map').setView([55.72,37.63],10);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:18}).addTo(map);
+    const map=L.map('aqua-map').setView([55.72,37.63],10);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:18}).addTo(map);
     const markers=new Map();for(const p of parks){const m=L.marker(p.coords).addTo(map).bindPopup(`<strong>${esc(p.name)}</strong><br>${esc(p.address)}<br>${link(p.site,'Официальный сайт')}`);markers.set(p.id,m)}
     document.querySelector('.aqua-map-list').onclick=e=>{const btn=e.target.closest('[data-id]');if(!btn)return;const p=parks.find(x=>x.id===btn.dataset.id);map.setView(p.coords,14);markers.get(p.id).openPopup()};
   }
