@@ -59,4 +59,5 @@ const rinkCoordinates = [
   {lat:55.810685,lon:37.468277,approx:true}, // 56
   {lat:55.888668,lon:37.691778,approx:true}, // 57
   {lat:55.706427,lon:37.764456,approx:true}, // 58
+  {lat:55.669584,lon:37.676664,approx:true}, // 59 — Фестивальная площадь Коломенского, приблизительно
 ];
