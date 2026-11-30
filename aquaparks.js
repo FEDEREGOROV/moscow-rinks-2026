@@ -31,11 +31,12 @@
     const render=()=>{const q=document.getElementById('aqua-search').value.trim().toLocaleLowerCase('ru');rows.innerHTML=parks.filter(p=>`${p.name} ${p.region}`.toLocaleLowerCase('ru').includes(q)).map(p=>{const wd=p.tariffs[p.compare[0]],we=p.tariffs[p.compare[1]];return `<tr><th><strong>${esc(p.name)}</strong><small>${esc(p.region)} · ${esc(p.address)}</small></th><td>${esc(p.status)}</td><td>${esc(wd[2])}<small>${esc(wd[1])} · ${esc(wd[0])}</small></td><td>${esc(we[2])}<small>${esc(we[1])} · ${esc(we[0])}</small></td><td>${esc(p.childRule)}</td><td>${esc(p.hours)}</td><td>${esc(p.features)}</td><td>${link(p.prices,'Тарифы')}<br>${link(p.site,'Официальный сайт')}</td></tr><tr class="aqua-full-row"><td colspan="8"><details><summary>Все тарифы · ${esc(p.name)}</summary>${tariffTable(p)}</details></td></tr>`}).join('')};document.getElementById('aqua-search').addEventListener('input',render);render();
   }
   function setupMap() {
-    root.innerHTML=heading('Аквакомплексы на карте','Адреса площадок · официальные сайты')+`<div class="aqua-map-layout"><div id="aqua-map" role="region" aria-label="Карта аквапарков Москвы"></div><div class="aqua-map-list">${parks.map(p=>`<button type="button" data-id="${p.id}"><strong>${esc(p.name)}</strong><span>${esc(p.region)} · ${esc(p.address)}</span></button>`).join('')}</div></div><p class="table-note">Картографическая основа — ${link('https://www.openstreetmap.org/copyright','OpenStreetMap')}. Координаты обозначают площадки приблизительно.</p>`;
-    if(!window.L){document.getElementById('aqua-map').textContent='Не удалось загрузить карту.';return}
-    const map=L.map('aqua-map').setView([55.72,37.63],10);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:18}).addTo(map);
-    const markers=new Map();for(const p of parks){const m=L.marker(p.coords).addTo(map).bindPopup(`<strong>${esc(p.name)}</strong><br>${esc(p.address)}<br>${link(p.site,'Официальный сайт')}`);markers.set(p.id,m)}
-    document.querySelector('.aqua-map-list').onclick=e=>{const btn=e.target.closest('[data-id]');if(!btn)return;const p=parks.find(x=>x.id===btn.dataset.id);map.setView(p.coords,14);markers.get(p.id).openPopup()};
+    root.innerHTML=heading('Аквакомплексы на карте','Адреса площадок · официальные сайты')+`<div class="aqua-map-layout"><div id="aqua-map" role="region" aria-label="Карта аквапарков Москвы"></div><div class="aqua-map-list">${parks.map(p=>`<button type="button" data-id="${p.id}"><strong>${esc(p.name)}</strong><span>${esc(p.region)} · ${esc(p.address)}</span></button>`).join('')}</div></div><p class="table-note">Карта — ${link('https://evamaps.ru/','EvaMaps')} (серверы в России); данные карты — ${link('https://www.openstreetmap.org/copyright','OpenStreetMap')}. Координаты обозначают площадки приблизительно.</p>`;
+    const map=VenueMap.create('aqua-map',[55.72,37.63],10);
+    if(!map)return;
+    const markers=new Map();
+    for(const p of parks)markers.set(p.id,VenueMap.addPoint(map,p.coords,{title:p.name,lines:[p.address],href:p.site,color:'#355fb8'}));
+    document.querySelector('.aqua-map-list').onclick=e=>{const btn=e.target.closest('[data-id]');if(!btn)return;const p=parks.find(x=>x.id===btn.dataset.id);VenueMap.focus(map,markers.get(p.id))};
   }
   function setupPromotions() {
     const promos=window.AQUAPARK_PROMOTIONS||[];
