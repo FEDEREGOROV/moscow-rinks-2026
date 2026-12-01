@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T11:55:47Z",
+  "updatedAt": "2026-12-01T11:58:00Z",
   "sources": [
     {
       "name": "Лужники",
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "ok": true,
       "count": 29,
-      "checkedAt": "2026-12-01T11:55:48Z",
+      "checkedAt": "2026-12-01T11:58:02Z",
       "type": "Официальный сайт"
     },
     {
@@ -15,7 +15,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "ok": true,
       "count": 35,
-      "checkedAt": "2026-12-01T11:55:52Z",
+      "checkedAt": "2026-12-01T11:58:09Z",
       "type": "Официальный сайт"
     },
     {
@@ -23,7 +23,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 44,
-      "checkedAt": "2026-12-01T11:55:54Z",
+      "checkedAt": "2026-12-01T11:58:12Z",
       "type": "Google News"
     },
     {
@@ -31,23 +31,23 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 98,
-      "checkedAt": "2026-12-01T11:55:58Z",
+      "checkedAt": "2026-12-01T11:58:13Z",
       "type": "Google News"
     },
     {
       "name": "Google News: катки when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 97,
-      "checkedAt": "2026-12-01T11:56:00Z",
+      "count": 96,
+      "checkedAt": "2026-12-01T11:58:15Z",
       "type": "Google News"
     },
     {
       "name": "Google News: каток Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 98,
-      "checkedAt": "2026-12-01T11:56:03Z",
+      "count": 60,
+      "checkedAt": "2026-12-01T11:58:16Z",
       "type": "Google News"
     },
     {
@@ -55,7 +55,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 51,
-      "checkedAt": "2026-12-01T11:56:05Z",
+      "checkedAt": "2026-12-01T11:58:17Z",
       "type": "Google News"
     },
     {
@@ -63,15 +63,15 @@
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 48,
-      "checkedAt": "2026-12-01T11:56:07Z",
+      "checkedAt": "2026-12-01T11:58:19Z",
       "type": "Google News"
     },
     {
       "name": "Google News: ГУМ-каток when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 50,
-      "checkedAt": "2026-12-01T11:56:08Z",
+      "count": 46,
+      "checkedAt": "2026-12-01T11:58:20Z",
       "type": "Google News"
     },
     {
@@ -79,7 +79,7 @@
       "url": "https://www.m24.ru/rss.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:56:10Z",
+      "checkedAt": "2026-12-01T11:58:22Z",
       "lastPublishedAt": "2026-12-01T11:54:00Z",
       "type": "СМИ / RSS"
     },
@@ -88,8 +88,8 @@
       "url": "https://ria.ru/export/rss2/index.xml",
       "ok": true,
       "count": 20,
-      "checkedAt": "2026-12-01T11:56:10Z",
-      "lastPublishedAt": "2026-12-01T11:54:39Z",
+      "checkedAt": "2026-12-01T11:58:23Z",
+      "lastPublishedAt": "2026-12-01T11:56:50Z",
       "type": "СМИ / RSS"
     },
     {
@@ -97,8 +97,8 @@
       "url": "https://rg.ru/xml/index.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:56:10Z",
-      "lastPublishedAt": "2026-12-01T11:55:03Z",
+      "checkedAt": "2026-12-01T11:58:24Z",
+      "lastPublishedAt": "2026-12-01T11:57:04Z",
       "type": "СМИ / RSS"
     },
     {
@@ -106,7 +106,7 @@
       "url": "https://www.mskagency.ru/rss/index.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:56:11Z",
+      "checkedAt": "2026-12-01T11:58:25Z",
       "lastPublishedAt": "2026-12-01T11:52:03Z",
       "type": "СМИ / RSS"
     },
@@ -115,7 +115,7 @@
       "url": "https://www.mskagency.ru/rss/society.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:56:12Z",
+      "checkedAt": "2026-12-01T11:58:27Z",
       "lastPublishedAt": "2026-12-01T11:52:03Z",
       "type": "СМИ / RSS"
     },
@@ -124,7 +124,7 @@
       "url": "https://www.mskagency.ru/rss/culture.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:56:12Z",
+      "checkedAt": "2026-12-01T11:58:28Z",
       "lastPublishedAt": "2026-12-01T11:05:03Z",
       "type": "СМИ / RSS"
     },
@@ -133,7 +133,7 @@
       "url": "https://www.vedomosti.ru/rss/news",
       "ok": true,
       "count": 200,
-      "checkedAt": "2026-12-01T11:56:12Z",
+      "checkedAt": "2026-12-01T11:58:29Z",
       "lastPublishedAt": "2026-12-01T11:55:02Z",
       "type": "СМИ / RSS"
     },
@@ -141,18 +141,18 @@
       "name": "Коммерсантъ",
       "url": "https://www.kommersant.ru/rss/news.xml",
       "ok": true,
-      "count": 472,
-      "checkedAt": "2026-12-01T11:56:13Z",
-      "lastPublishedAt": "2026-12-01T11:50:31Z",
+      "count": 474,
+      "checkedAt": "2026-12-01T11:58:30Z",
+      "lastPublishedAt": "2026-12-01T11:55:44Z",
       "type": "СМИ / RSS"
     },
     {
       "name": "РБК",
       "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
-      "ok": true,
-      "count": 30,
-      "checkedAt": "2026-12-01T11:56:13Z",
-      "lastPublishedAt": "2026-12-01T11:53:58Z",
+      "ok": false,
+      "count": 0,
+      "error": "The read operation timed out",
+      "checkedAt": "2026-12-01T11:59:37Z",
       "type": "СМИ / RSS"
     },
     {
@@ -160,8 +160,8 @@
       "url": "https://vm.ru/rss",
       "ok": true,
       "count": 60,
-      "checkedAt": "2026-12-01T11:56:13Z",
-      "lastPublishedAt": "2026-12-01T11:55:35Z",
+      "checkedAt": "2026-12-01T11:59:38Z",
+      "lastPublishedAt": "2026-12-01T11:56:53Z",
       "type": "СМИ / RSS"
     },
     {
@@ -169,17 +169,17 @@
       "url": "https://riamo.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:56:13Z",
-      "lastPublishedAt": "2026-12-01T11:51:00Z",
+      "checkedAt": "2026-12-01T11:59:39Z",
+      "lastPublishedAt": "2026-12-01T11:58:00Z",
       "type": "СМИ / RSS"
     },
     {
       "name": "Московский комсомолец",
       "url": "https://www.mk.ru/rss/index.xml",
-      "ok": true,
-      "count": 75,
-      "checkedAt": "2026-12-01T11:56:14Z",
-      "lastPublishedAt": "2026-12-01T13:14:33Z",
+      "ok": false,
+      "count": 0,
+      "error": "The read operation timed out",
+      "checkedAt": "2026-12-01T12:00:47Z",
       "type": "СМИ / RSS"
     },
     {
@@ -187,7 +187,7 @@
       "url": "https://360.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:56:14Z",
+      "checkedAt": "2026-12-01T12:00:48Z",
       "lastPublishedAt": "2026-12-01T11:50:00Z",
       "type": "СМИ / RSS"
     },
@@ -196,7 +196,7 @@
       "url": "https://iz.ru/xml/rss/all.xml",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:56:14Z",
+      "checkedAt": "2026-12-01T12:00:49Z",
       "lastPublishedAt": "2026-12-01T11:52:02Z",
       "type": "СМИ / RSS"
     },
@@ -205,7 +205,7 @@
       "url": "https://t.me/s/luzhniki_life",
       "ok": true,
       "count": 12,
-      "checkedAt": "2026-12-01T11:56:15Z",
+      "checkedAt": "2026-12-01T12:00:50Z",
       "lastPublishedAt": "2026-12-01T09:25:35Z",
       "type": "Telegram"
     },
@@ -214,7 +214,7 @@
       "url": "https://t.me/s/vdnh_moscow",
       "ok": true,
       "count": 18,
-      "checkedAt": "2026-12-01T11:56:16Z",
+      "checkedAt": "2026-12-01T12:00:51Z",
       "lastPublishedAt": "2026-12-01T10:21:27Z",
       "type": "Telegram"
     },
@@ -223,7 +223,7 @@
       "url": "https://t.me/s/gorkyparkmsk",
       "ok": true,
       "count": 9,
-      "checkedAt": "2026-12-01T11:56:17Z",
+      "checkedAt": "2026-12-01T12:00:52Z",
       "lastPublishedAt": "2026-12-01T06:00:58Z",
       "type": "Telegram"
     },
@@ -232,7 +232,7 @@
       "url": "https://t.me/s/infomoscow24",
       "ok": true,
       "count": 48,
-      "checkedAt": "2026-12-01T11:56:20Z",
+      "checkedAt": "2026-12-01T12:00:54Z",
       "lastPublishedAt": "2026-12-01T11:50:05Z",
       "type": "Telegram"
     },
@@ -241,7 +241,7 @@
       "url": "https://t.me/s/moscownewsagency",
       "ok": true,
       "count": 46,
-      "checkedAt": "2026-12-01T11:56:22Z",
+      "checkedAt": "2026-12-01T12:00:56Z",
       "lastPublishedAt": "2026-12-01T11:37:01Z",
       "type": "Telegram"
     },
@@ -250,7 +250,7 @@
       "url": "https://t.me/s/parksokolniki",
       "ok": true,
       "count": 9,
-      "checkedAt": "2026-12-01T11:56:23Z",
+      "checkedAt": "2026-12-01T12:00:57Z",
       "lastPublishedAt": "2026-12-01T09:40:21Z",
       "type": "Telegram"
     },
@@ -259,7 +259,7 @@
       "url": "https://t.me/s/DtRoad",
       "ok": true,
       "count": 29,
-      "checkedAt": "2026-12-01T11:56:25Z",
+      "checkedAt": "2026-12-01T12:00:59Z",
       "lastPublishedAt": "2026-12-01T11:01:01Z",
       "type": "Telegram"
     },
@@ -268,7 +268,7 @@
       "url": "https://t.me/s/ostorozhno_moskva",
       "ok": true,
       "count": 28,
-      "checkedAt": "2026-12-01T11:56:27Z",
+      "checkedAt": "2026-12-01T12:01:00Z",
       "lastPublishedAt": "2026-12-01T11:33:03Z",
       "type": "Telegram"
     },
@@ -277,7 +277,7 @@
       "url": "https://t.me/s/moscowafishi",
       "ok": true,
       "count": 20,
-      "checkedAt": "2026-12-01T11:56:27Z",
+      "checkedAt": "2026-12-01T12:01:01Z",
       "lastPublishedAt": "2026-12-01T10:04:31Z",
       "type": "Telegram"
     },
@@ -286,7 +286,7 @@
       "url": "https://t.me/s/Mosgul",
       "ok": true,
       "count": 21,
-      "checkedAt": "2026-12-01T11:56:30Z",
+      "checkedAt": "2026-12-01T12:01:02Z",
       "lastPublishedAt": "2026-12-01T10:12:01Z",
       "type": "Telegram"
     },
@@ -295,7 +295,7 @@
       "url": "https://t.me/s/privetpoidem",
       "ok": true,
       "count": 8,
-      "checkedAt": "2026-12-01T11:56:30Z",
+      "checkedAt": "2026-12-01T12:01:03Z",
       "lastPublishedAt": "2026-12-01T09:25:45Z",
       "type": "Telegram"
     },
@@ -304,7 +304,7 @@
       "url": "https://t.me/s/moysportrayon",
       "ok": true,
       "count": 16,
-      "checkedAt": "2026-12-01T11:56:31Z",
+      "checkedAt": "2026-12-01T12:01:03Z",
       "lastPublishedAt": "2026-12-01T07:32:29Z",
       "type": "Telegram"
     },
@@ -313,7 +313,7 @@
       "url": "https://t.me/s/moscowfests",
       "ok": true,
       "count": 4,
-      "checkedAt": "2026-12-01T11:56:32Z",
+      "checkedAt": "2026-12-01T12:01:04Z",
       "lastPublishedAt": "2026-11-30T13:40:44Z",
       "type": "Telegram"
     },
@@ -322,7 +322,7 @@
       "url": "https://t.me/s/mskseasons",
       "ok": true,
       "count": 7,
-      "checkedAt": "2026-12-01T11:56:33Z",
+      "checkedAt": "2026-12-01T12:01:04Z",
       "lastPublishedAt": "2026-12-01T11:52:01Z",
       "type": "Telegram"
     },
@@ -331,7 +331,7 @@
       "url": "https://t.me/s/MoscowMap",
       "ok": true,
       "count": 39,
-      "checkedAt": "2026-12-01T11:56:34Z",
+      "checkedAt": "2026-12-01T12:01:05Z",
       "lastPublishedAt": "2026-12-01T11:27:33Z",
       "type": "Telegram"
     },
@@ -340,7 +340,7 @@
       "url": "https://t.me/s/moskwatch",
       "ok": true,
       "count": 14,
-      "checkedAt": "2026-12-01T11:56:35Z",
+      "checkedAt": "2026-12-01T12:01:06Z",
       "lastPublishedAt": "2026-12-01T11:14:10Z",
       "type": "Telegram"
     },
@@ -349,8 +349,8 @@
       "url": "https://vk.ru/vdnh",
       "ok": true,
       "count": 7,
-      "checkedAt": "2026-12-01T11:56:36Z",
-      "lastPublishedAt": "2026-12-01T08:00:01Z",
+      "checkedAt": "2026-12-01T12:01:07Z",
+      "lastPublishedAt": "2026-12-01T12:00:01Z",
       "type": "VK"
     },
     {
@@ -358,7 +358,7 @@
       "url": "https://vk.ru/sokolpark",
       "ok": true,
       "count": 8,
-      "checkedAt": "2026-12-01T11:56:36Z",
+      "checkedAt": "2026-12-01T12:01:08Z",
       "lastPublishedAt": "2026-12-01T09:41:04Z",
       "type": "VK"
     },
@@ -367,7 +367,7 @@
       "url": "https://vk.ru/m24",
       "ok": true,
       "count": 10,
-      "checkedAt": "2026-12-01T11:56:37Z",
+      "checkedAt": "2026-12-01T12:01:09Z",
       "lastPublishedAt": "2026-12-01T11:49:20Z",
       "type": "VK"
     },
@@ -376,7 +376,7 @@
       "url": "https://vk.ru/luzhniki",
       "ok": true,
       "count": 9,
-      "checkedAt": "2026-12-01T11:56:38Z",
+      "checkedAt": "2026-12-01T12:01:10Z",
       "lastPublishedAt": "2026-12-01T09:41:12Z",
       "type": "VK"
     },
@@ -385,7 +385,7 @@
       "url": "https://vk.ru/gorkypark",
       "ok": true,
       "count": 9,
-      "checkedAt": "2026-12-01T11:56:38Z",
+      "checkedAt": "2026-12-01T12:01:11Z",
       "lastPublishedAt": "2026-12-01T06:00:03Z",
       "type": "VK"
     },
@@ -394,8 +394,8 @@
       "url": "https://vk.ru/mskagency",
       "ok": true,
       "count": 10,
-      "checkedAt": "2026-12-01T11:56:39Z",
-      "lastPublishedAt": "2026-12-01T11:00:01Z",
+      "checkedAt": "2026-12-01T12:01:12Z",
+      "lastPublishedAt": "2026-12-01T12:00:01Z",
       "type": "VK"
     },
     {
@@ -403,7 +403,7 @@
       "url": "https://vk.ru/moscowseasons",
       "ok": true,
       "count": 8,
-      "checkedAt": "2026-12-01T11:56:40Z",
+      "checkedAt": "2026-12-01T12:01:13Z",
       "lastPublishedAt": "2026-11-30T12:29:03Z",
       "type": "VK"
     },
@@ -412,7 +412,7 @@
       "url": "https://vk.ru/dtroad",
       "ok": true,
       "count": 10,
-      "checkedAt": "2026-12-01T11:56:40Z",
+      "checkedAt": "2026-12-01T12:01:14Z",
       "lastPublishedAt": "2026-12-01T11:00:00Z",
       "type": "VK"
     },
@@ -421,7 +421,7 @@
       "url": "https://vk.ru/mos",
       "ok": true,
       "count": 8,
-      "checkedAt": "2026-12-01T11:56:42Z",
+      "checkedAt": "2026-12-01T12:01:15Z",
       "lastPublishedAt": "2026-12-01T11:50:00Z",
       "type": "VK"
     },
@@ -430,7 +430,7 @@
       "url": "https://vk.ru/moysportrayon",
       "ok": true,
       "count": 10,
-      "checkedAt": "2026-12-01T11:56:42Z",
+      "checkedAt": "2026-12-01T12:01:16Z",
       "lastPublishedAt": "2026-12-01T07:52:02Z",
       "type": "VK"
     },
@@ -439,7 +439,7 @@
       "url": "https://vk.ru/mosmetro",
       "ok": true,
       "count": 9,
-      "checkedAt": "2026-12-01T11:56:43Z",
+      "checkedAt": "2026-12-01T12:01:17Z",
       "lastPublishedAt": "2026-12-01T10:00:02Z",
       "type": "VK"
     }
@@ -465,7 +465,7 @@
         "publishedAt": "2026-12-01T09:41:12Z",
         "via": "VK",
         "engagement": {
-          "views": 116,
+          "views": 117,
           "reactions": 2,
           "forwards": 0,
           "comments": 0
@@ -481,7 +481,7 @@
         "publishedAt": "2026-12-01T09:25:35Z",
         "via": "Telegram",
         "engagement": {
-          "views": 723,
+          "views": 729,
           "reactions": 10
         },
         "sentiment": "neutral"
@@ -515,7 +515,7 @@
         "publishedAt": "2026-12-01T07:52:02Z",
         "via": "VK",
         "engagement": {
-          "views": 302,
+          "views": 312,
           "reactions": 8,
           "forwards": 3,
           "comments": 0
@@ -531,7 +531,7 @@
         "publishedAt": "2026-12-01T07:32:29Z",
         "via": "Telegram",
         "engagement": {
-          "views": 7350,
+          "views": 7540,
           "reactions": 69
         },
         "sentiment": "positive"
@@ -603,7 +603,7 @@
         "publishedAt": "2026-11-29T07:00:02Z",
         "via": "VK",
         "engagement": {
-          "views": 42817,
+          "views": 42839,
           "reactions": 131,
           "forwards": 52,
           "comments": 74
@@ -779,7 +779,7 @@
         "publishedAt": "2026-11-27T16:16:08Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2460,
+          "views": 2470,
           "reactions": 32
         },
         "sentiment": "neutral"
@@ -953,7 +953,7 @@
         "publishedAt": "2026-11-27T06:01:40Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2960,
+          "views": 2970,
           "reactions": 12
         },
         "sentiment": "neutral"
@@ -1030,7 +1030,7 @@
         "publishedAt": "2026-11-26T13:18:31Z",
         "via": "VK",
         "engagement": {
-          "views": 4037,
+          "views": 4039,
           "reactions": 15,
           "forwards": 4,
           "comments": 1
@@ -1321,7 +1321,7 @@
         "publishedAt": "2026-11-25T10:35:59Z",
         "via": "Telegram",
         "engagement": {
-          "views": 5200,
+          "views": 5210,
           "reactions": 35
         },
         "sentiment": "neutral"
@@ -1546,7 +1546,7 @@
       {
         "id": "018c585f3a1ddd233cbf",
         "title": "Чёрная пятница: отдыхайте со скидкой до 50%",
-        "url": "https://aqua.luzhniki.ru/news/news/chyornaya-pyatnica-otdyhajte-so-skidkoj-do-50/",
+        "url": "https://aqua.luzhniki.ru/news/promo/chyornaya-pyatnica-otdyhajte-so-skidkoj-do-50/",
         "source": "Аквакомплекс «Лужники»",
         "sourceUrl": "https://aqua.luzhniki.ru/",
         "publishedAt": "2026-11-20",
@@ -2271,6 +2271,22 @@
     ],
     "rinks": [
       {
+        "id": "84d251334a122cc276ac",
+        "title": "🐴 Маленькая лошадка с большим сердцем: «Шелдон спасает Новый год» в Конном театре на ВДНХ! Что будет, если волшебные часы остановятся и Новый год окажется под угрозой? Можно ли повернуть время вспять и кто им вообще упра…",
+        "url": "https://vk.ru/wall-18517041_138419",
+        "source": "ВДНХ · VK",
+        "sourceUrl": "https://vk.ru/vdnh",
+        "publishedAt": "2026-12-01T12:00:01Z",
+        "via": "VK",
+        "engagement": {
+          "views": 3,
+          "reactions": 0,
+          "forwards": 0,
+          "comments": 0
+        },
+        "sentiment": "positive"
+      },
+      {
         "id": "fb278241ebaa35836ca9",
         "title": "🙂 Начинаем этот зимний сезон с добра: 5 и 6 декабря на Болотной площади пройдёт благотворительный фестиваль «Город неравнодушных» ❤️ 🎁 Центром притяжения станет ярмарка, на которой некоммерческие организации представят т…",
         "url": "https://t.me/mskseasons/9829",
@@ -2279,10 +2295,20 @@
         "publishedAt": "2026-12-01T11:52:01Z",
         "via": "Telegram",
         "engagement": {
-          "views": 80,
+          "views": 102,
           "reactions": 1
         },
         "sentiment": "positive"
+      },
+      {
+        "id": "977dbd633e8b6e69eab7",
+        "title": "Новый год в Рязани 2027: катки, ёлки и Резиденция Деда Мороза",
+        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQSUdJV3Y2NGNKNzd2enlDdmtZa3RKN0pJVEM5cThJZkxYQlZKMVpfVVFkNHBHeEl5T0h5NS1xeDBiQWFIMzZVYU9fN09sYXFWdEkwTUVzamYwMklGZFRwVEUycVZndFVKUzlfcjFEekJrVk9GQmFHTTRia0V2VWhQQ1d0d21kX1ZHMFo0OEZBWm55Z0Ytck9CWUlIc0pSQ1VUTXYxUGZaZ2dlVWJsZVJDRkdtWVZKVUU2dl85MmNn?oc=5",
+        "source": "РИА «7 новостей»",
+        "sourceUrl": "https://7info.ru",
+        "publishedAt": "2026-12-01T11:50:03Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "66fc091e7e3734a37c99",
@@ -2353,7 +2379,7 @@
         "publishedAt": "2026-12-01T10:31:01Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2700,
+          "views": 2730,
           "reactions": 34
         },
         "sentiment": "neutral"
@@ -2377,7 +2403,7 @@
         "publishedAt": "2026-12-01T10:26:59Z",
         "via": "Telegram",
         "engagement": {
-          "views": 120000,
+          "views": 122000,
           "reactions": 0
         },
         "sentiment": "neutral"
@@ -2391,7 +2417,7 @@
         "publishedAt": "2026-12-01T10:21:27Z",
         "via": "Telegram",
         "engagement": {
-          "views": 763,
+          "views": 773,
           "reactions": 16
         },
         "sentiment": "neutral"
@@ -2415,7 +2441,7 @@
         "publishedAt": "2026-12-01T10:04:31Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2940,
+          "views": 2990,
           "reactions": 14
         },
         "sentiment": "positive"
@@ -2439,7 +2465,7 @@
         "publishedAt": "2026-12-01T09:41:12Z",
         "via": "VK",
         "engagement": {
-          "views": 116,
+          "views": 117,
           "reactions": 2,
           "forwards": 0,
           "comments": 0
@@ -2465,7 +2491,7 @@
         "publishedAt": "2026-12-01T09:25:35Z",
         "via": "Telegram",
         "engagement": {
-          "views": 723,
+          "views": 729,
           "reactions": 10
         },
         "sentiment": "neutral"
@@ -2519,7 +2545,7 @@
         "publishedAt": "2026-12-01T07:52:02Z",
         "via": "VK",
         "engagement": {
-          "views": 302,
+          "views": 312,
           "reactions": 8,
           "forwards": 3,
           "comments": 0
@@ -2555,7 +2581,7 @@
         "publishedAt": "2026-12-01T07:32:29Z",
         "via": "Telegram",
         "engagement": {
-          "views": 7350,
+          "views": 7540,
           "reactions": 69
         },
         "sentiment": "positive"
@@ -2589,8 +2615,8 @@
         "publishedAt": "2026-12-01T06:00:58Z",
         "via": "Telegram",
         "engagement": {
-          "views": 692,
-          "reactions": 48
+          "views": 693,
+          "reactions": 50
         },
         "sentiment": "neutral"
       },
@@ -2603,7 +2629,7 @@
         "publishedAt": "2026-12-01T06:00:03Z",
         "via": "VK",
         "engagement": {
-          "views": 515,
+          "views": 519,
           "reactions": 14,
           "forwards": 0,
           "comments": 0
@@ -2719,7 +2745,7 @@
         "publishedAt": "2026-11-30T17:15:46Z",
         "via": "VK",
         "engagement": {
-          "views": 931,
+          "views": 932,
           "reactions": 3,
           "forwards": 1,
           "comments": 0
@@ -2789,7 +2815,7 @@
         "publishedAt": "2026-11-30T16:01:01Z",
         "via": "Telegram",
         "engagement": {
-          "views": 8420,
+          "views": 8430,
           "reactions": 30
         },
         "sentiment": "positive"
@@ -2823,7 +2849,7 @@
         "publishedAt": "2026-11-30T15:10:32Z",
         "via": "Telegram",
         "engagement": {
-          "views": 7700,
+          "views": 7710,
           "reactions": 18
         },
         "sentiment": "positive"
@@ -2881,7 +2907,7 @@
         "publishedAt": "2026-11-30T14:39:00Z",
         "via": "VK",
         "engagement": {
-          "views": 9000,
+          "views": 9019,
           "reactions": 24,
           "forwards": 4,
           "comments": 3
@@ -2907,7 +2933,7 @@
         "publishedAt": "2026-11-30T14:06:10Z",
         "via": "Telegram",
         "engagement": {
-          "views": 1470,
+          "views": 1480,
           "reactions": 12
         },
         "sentiment": "neutral"
@@ -2945,7 +2971,7 @@
         "publishedAt": "2026-11-30T13:40:44Z",
         "via": "Telegram",
         "engagement": {
-          "views": 4320,
+          "views": 4330,
           "reactions": 35
         },
         "sentiment": "neutral"
@@ -3073,9 +3099,9 @@
         "publishedAt": "2026-11-30T12:30:00Z",
         "via": "VK",
         "engagement": {
-          "views": 798,
-          "reactions": 7,
-          "forwards": 2,
+          "views": 803,
+          "reactions": 8,
+          "forwards": 3,
           "comments": 0
         },
         "sentiment": "neutral"
@@ -3089,7 +3115,7 @@
         "publishedAt": "2026-11-30T12:29:03Z",
         "via": "VK",
         "engagement": {
-          "views": 1591,
+          "views": 1603,
           "reactions": 21,
           "forwards": 4,
           "comments": 2
@@ -3373,7 +3399,7 @@
         "publishedAt": "2026-11-30T10:00:28Z",
         "via": "VK",
         "engagement": {
-          "views": 23217,
+          "views": 23222,
           "reactions": 27,
           "forwards": 2,
           "comments": 1
@@ -3499,7 +3525,7 @@
         "publishedAt": "2026-11-30T08:32:36Z",
         "via": "Telegram",
         "engagement": {
-          "views": 835,
+          "views": 839,
           "reactions": 4
         },
         "sentiment": "neutral"
@@ -3513,7 +3539,7 @@
         "publishedAt": "2026-11-30T08:26:07Z",
         "via": "VK",
         "engagement": {
-          "views": 6304,
+          "views": 6312,
           "reactions": 126,
           "forwards": 13,
           "comments": 0
@@ -3747,7 +3773,7 @@
       {
         "id": "0c33d798a26a15846cc7",
         "title": "В Центральном парке Тулы начали заливать катки",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPN0EweWZNUnNnQXFBSmtCR1I0STROZU5URmpnczd6UlA4T2NsMDNucm9wOHJaUVlzRDAzcXBNeEFfTG9vSEFkakhQVEZuYmdwVUozdnAtYktZUkVlemR4eXpCSTRhOEV4d1ZiWkZBNG9nanFjSzk4SHVOT1JxLUJhMFd3clVRV3BFcXJ5eXRtUG9PQdIBkgFBVV95cUxPN0EweWZNUnNnQXFBSmtCR1I0STROZU5URmpnczd6UlA4T2NsMDNucm9wOHJaUVlzRDAzcXBNeEFfTG9vSEFkakhQVEZuYmdwVUozdnAtYktZUkVlemR4eXpCSTRhOEV4d1ZiWkZBNG9nanFjSzk4SHVOT1JxLUJhMFd3clVRV3BFcXJ5eXRtUG9PQQ?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQajUwQjZMa1RpV3FjODFubUpGQ0IzRFlwTFFSMkxwZWpIcVVOWlhtOURuMGlMV1lOMkNMZV9na2ZDZUlVeUJtcFUzbUdVWjBLUUY2WmJLYTFMczhvOFhwbVllYy14Zm9SQWpIWGZFUTZlaUYydXFfVTg3M0xvWDBvVW9WX1FNNXZ4cjlrR9IBkgFBVV95cUxPN0EweWZNUnNnQXFBSmtCR1I0STROZU5URmpnczd6UlA4T2NsMDNucm9wOHJaUVlzRDAzcXBNeEFfTG9vSEFkakhQVEZuYmdwVUozdnAtYktZUkVlemR4eXpCSTRhOEV4d1ZiWkZBNG9nanFjSzk4SHVOT1JxLUJhMFd3clVRV3BFcXJ5eXRtUG9PQQ?oc=5",
         "source": "MySlo",
         "sourceUrl": "https://myslo.ru",
         "publishedAt": "2026-11-29T14:34:00Z",
@@ -3855,7 +3881,7 @@
         "publishedAt": "2026-11-29T11:50:00Z",
         "via": "VK",
         "engagement": {
-          "views": 1365,
+          "views": 1370,
           "reactions": 21,
           "forwards": 3,
           "comments": 0
@@ -3945,7 +3971,7 @@
         "publishedAt": "2026-11-29T08:09:31Z",
         "via": "VK",
         "engagement": {
-          "views": 1073,
+          "views": 1074,
           "reactions": 14,
           "forwards": 1,
           "comments": 4
@@ -4589,7 +4615,7 @@
         "publishedAt": "2026-11-27T16:16:08Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2460,
+          "views": 2470,
           "reactions": 32
         },
         "sentiment": "neutral"
@@ -4623,7 +4649,7 @@
         "publishedAt": "2026-11-27T15:43:39Z",
         "via": "Telegram",
         "engagement": {
-          "views": 405,
+          "views": 406,
           "reactions": 0
         },
         "sentiment": "positive"
@@ -4693,7 +4719,7 @@
         "publishedAt": "2026-11-27T14:00:56Z",
         "via": "VK",
         "engagement": {
-          "views": 4227,
+          "views": 4230,
           "reactions": 36,
           "forwards": 10,
           "comments": 26
@@ -5574,7 +5600,7 @@
         "id": "1d1a0b45eb4292aa33ea",
         "title": "В Петербурге зимой будут работать больше десяти катков",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcTZCOFZGWUR5dGZKZk12WnJtbzVSRkx4T1ZVeFFxNnNVZHA4bkw0QUNDQjlMOXpsaGEtaHBlMVNpbWhjeUhpVE9ObVgxWGtaRFBzRnhKX181b2RjTjJXX0FXMGxsUlU2ODZGWE1fVFN5SVBmaXZzUmt1WVR2V3ZKb2pjR2JhcnBSd3NBOF9R?oc=5",
-        "source": "Газета.спб.ру",
+        "source": "Газета.СПб",
         "sourceUrl": "https://gazeta.spb.ru",
         "publishedAt": "2026-11-26T08:30:10Z",
         "via": "Google News RSS",
@@ -5969,7 +5995,7 @@
         "publishedAt": "2026-11-25T11:37:22Z",
         "via": "VK",
         "engagement": {
-          "views": 17197,
+          "views": 17205,
           "reactions": 359,
           "forwards": 91,
           "comments": 367
@@ -6041,7 +6067,7 @@
         "publishedAt": "2026-11-25T10:35:59Z",
         "via": "Telegram",
         "engagement": {
-          "views": 5200,
+          "views": 5210,
           "reactions": 35
         },
         "sentiment": "neutral"
