@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01T07:10:32Z",
+  "checkedAt": "2026-12-01T07:11:04Z",
   "items": [
     {
       "id": "f8b9ef7f677b9c8a7a6f",
@@ -10,7 +10,7 @@
       "source": "https://kva-kva.ru/actions/abonementy-v-kva-kva-park/",
       "origin": "https://kva-kva.ru/actions/",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -24,7 +24,7 @@
       "source": "https://kva-kva.ru/actions/deti-do-130-sm-poseshchayut-akvapark-besplatno/",
       "origin": "https://kva-kva.ru/actions/",
       "expiresOn": "2026-12-31",
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -38,7 +38,7 @@
       "source": "https://kva-kva.ru/actions/podarochnye-sertifikaty-v-akvapark/",
       "origin": "https://kva-kva.ru/actions/",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -52,7 +52,7 @@
       "source": "https://kva-kva.ru/actions/skidka-10-uchastnikam-kluba-kva-kva/",
       "origin": "https://kva-kva.ru/actions/",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -66,7 +66,7 @@
       "source": "https://kva-kva.ru/actions/skidka-50-pri-zakaze-animatsii-/",
       "origin": "https://kva-kva.ru/actions/",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -80,7 +80,7 @@
       "source": "https://kva-kva.ru/actions/skidka-dlya-mnogodetnykh-semey/",
       "origin": "https://kva-kva.ru/actions/",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -94,7 +94,7 @@
       "source": "https://kva-kva.ru/actions/skidka-imeninnikam-pri-zakaze-banketa-v-restorane-kipros/",
       "origin": "https://kva-kva.ru/actions/",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -108,7 +108,7 @@
       "source": "https://kva-kva.ru/actions/aktsiya-dlya-imeninnikov/",
       "origin": "https://kva-kva.ru/actions/",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -122,7 +122,7 @@
       "source": "https://kva-kva.ru/actions/molodezhnyy/",
       "origin": "https://kva-kva.ru/actions/",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -136,7 +136,7 @@
       "source": "https://kva-kva.ru/actions/tarif-schastlivyy-malysh/",
       "origin": "https://kva-kva.ru/actions/",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -150,7 +150,7 @@
       "source": "https://kva-kva.ru/actions/usloviya-poseshcheniya-akvaparka-po-aktsii-bilety-v-leto/",
       "origin": "https://kva-kva.ru/actions/",
       "expiresOn": "2026-12-30",
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -178,7 +178,7 @@
       "source": "https://aqua.luzhniki.ru/news/promo/akvapark-so-skidkoj-do-27-akcii-utrom-i-vecherom/",
       "origin": "https://aqua.luzhniki.ru/news/promo/",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -234,7 +234,7 @@
       "source": "https://aqua.luzhniki.ru/news/promo/semejnaya-sreda/",
       "origin": "https://aqua.luzhniki.ru/news/promo/",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -264,7 +264,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -278,7 +278,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -292,7 +292,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -306,7 +306,7 @@
       "expiresOn": "2026-12-31",
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -320,7 +320,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -334,7 +334,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -348,7 +348,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -362,7 +362,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -376,7 +376,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -390,7 +390,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -404,7 +404,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -418,7 +418,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -432,7 +432,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -446,7 +446,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -460,7 +460,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -474,7 +474,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -488,7 +488,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -502,7 +502,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -516,7 +516,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -530,7 +530,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -542,7 +542,7 @@
       "source": "https://spartak.com/more/subscriptions/abonements-spartak",
       "origin": "https://spartak.com/more/subscriptions/abonements-spartak",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -556,7 +556,7 @@
       "source": "https://spartak.com/more/subscriptions/abonements-spartak",
       "origin": "https://spartak.com/more/subscriptions/abonements-spartak",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -570,7 +570,7 @@
       "source": "https://spartak.com/more/subscriptions/abonements-spartak",
       "origin": "https://spartak.com/more/subscriptions/abonements-spartak",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -584,7 +584,7 @@
       "source": "https://spartak.com/more/subscriptions/abonements-spartak",
       "origin": "https://spartak.com/more/subscriptions/abonements-spartak",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -598,7 +598,7 @@
       "source": "https://spartak.com/more/subscriptions/abonements-spartak",
       "origin": "https://spartak.com/more/subscriptions/abonements-spartak",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -612,7 +612,7 @@
       "source": "https://spartak.com/more/subscriptions/abonements-spartak",
       "origin": "https://spartak.com/more/subscriptions/abonements-spartak",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -626,7 +626,7 @@
       "source": "https://spartak.com/more/subscriptions/abonements-spartak",
       "origin": "https://spartak.com/more/subscriptions/abonements-spartak",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -640,7 +640,7 @@
       "source": "https://spartak.com/more/subscriptions/abonements-spartak",
       "origin": "https://spartak.com/more/subscriptions/abonements-spartak",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -654,7 +654,7 @@
       "source": "https://spartak.com/more/subscriptions/abonements-spartak",
       "origin": "https://spartak.com/more/subscriptions/abonements-spartak",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -668,7 +668,7 @@
       "source": "https://spartak.com/more/subscriptions/abonements-spartak",
       "origin": "https://spartak.com/more/subscriptions/abonements-spartak",
       "expiresOn": null,
-      "state": "on-page",
+      "state": "unavailable",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-01T07:10:32Z",
       "missingChecks": 0
@@ -684,7 +684,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -698,7 +698,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -712,7 +712,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -726,7 +726,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -740,7 +740,7 @@
       "expiresOn": "2027-02-27",
       "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -754,7 +754,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -768,7 +768,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -782,7 +782,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -796,7 +796,7 @@
       "expiresOn": "2027-02-27",
       "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -810,7 +810,7 @@
       "expiresOn": "2027-02-27",
       "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -824,7 +824,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -838,7 +838,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -852,7 +852,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -866,7 +866,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -880,7 +880,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -894,7 +894,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     },
     {
@@ -908,7 +908,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-01T07:10:32Z",
+      "lastSeen": "2026-12-01T07:11:04Z",
       "missingChecks": 0
     }
   ],
@@ -941,7 +941,7 @@
       "section": "aquaparks",
       "venue": "Аквакомплекс «Лужники»",
       "url": "https://aqua.luzhniki.ru/news/promo/",
-      "status": "checked"
+      "status": "unavailable"
     },
     {
       "section": "aquaparks",
@@ -965,13 +965,13 @@
       "section": "aquaparks",
       "venue": "«Ква-Ква парк»",
       "url": "https://kva-kva.ru/actions/",
-      "status": "checked"
+      "status": "unavailable"
     },
     {
       "section": "bsa",
       "venue": "«ЛУКОЙЛ Арена»",
       "url": "https://spartak.com/more/subscriptions/abonements-spartak",
-      "status": "checked"
+      "status": "unavailable"
     },
     {
       "section": "bsa",
