@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T11:58:00Z",
+  "updatedAt": "2026-12-01T21:38:42Z",
   "sources": [
     {
       "name": "Лужники",
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "ok": true,
       "count": 29,
-      "checkedAt": "2026-12-01T11:58:02Z",
+      "checkedAt": "2026-12-01T21:38:45Z",
       "type": "Официальный сайт"
     },
     {
@@ -15,63 +15,63 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "ok": true,
       "count": 35,
-      "checkedAt": "2026-12-01T11:58:09Z",
+      "checkedAt": "2026-12-01T21:38:58Z",
       "type": "Официальный сайт"
     },
     {
       "name": "Google News: Лужники when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 44,
-      "checkedAt": "2026-12-01T11:58:12Z",
+      "count": 54,
+      "checkedAt": "2026-12-01T21:39:03Z",
       "type": "Google News"
     },
     {
       "name": "Google News: каток when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 98,
-      "checkedAt": "2026-12-01T11:58:13Z",
+      "count": 87,
+      "checkedAt": "2026-12-01T21:39:05Z",
       "type": "Google News"
     },
     {
       "name": "Google News: катки when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 96,
-      "checkedAt": "2026-12-01T11:58:15Z",
+      "count": 99,
+      "checkedAt": "2026-12-01T21:39:06Z",
       "type": "Google News"
     },
     {
       "name": "Google News: каток Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 60,
-      "checkedAt": "2026-12-01T11:58:16Z",
+      "count": 58,
+      "checkedAt": "2026-12-01T21:39:08Z",
       "type": "Google News"
     },
     {
       "name": "Google News: катки Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 51,
-      "checkedAt": "2026-12-01T11:58:17Z",
+      "count": 53,
+      "checkedAt": "2026-12-01T21:39:09Z",
       "type": "Google News"
     },
     {
       "name": "Google News: ледовая площадка Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 48,
-      "checkedAt": "2026-12-01T11:58:19Z",
+      "count": 27,
+      "checkedAt": "2026-12-01T21:39:10Z",
       "type": "Google News"
     },
     {
       "name": "Google News: ГУМ-каток when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 46,
-      "checkedAt": "2026-12-01T11:58:20Z",
+      "count": 50,
+      "checkedAt": "2026-12-01T21:39:12Z",
       "type": "Google News"
     },
     {
@@ -79,8 +79,8 @@
       "url": "https://www.m24.ru/rss.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:58:22Z",
-      "lastPublishedAt": "2026-12-01T11:54:00Z",
+      "checkedAt": "2026-12-01T21:39:15Z",
+      "lastPublishedAt": "2026-12-01T20:52:00Z",
       "type": "СМИ / RSS"
     },
     {
@@ -88,8 +88,8 @@
       "url": "https://ria.ru/export/rss2/index.xml",
       "ok": true,
       "count": 20,
-      "checkedAt": "2026-12-01T11:58:23Z",
-      "lastPublishedAt": "2026-12-01T11:56:50Z",
+      "checkedAt": "2026-12-01T21:39:16Z",
+      "lastPublishedAt": "2026-12-01T21:27:16Z",
       "type": "СМИ / RSS"
     },
     {
@@ -97,8 +97,8 @@
       "url": "https://rg.ru/xml/index.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:58:24Z",
-      "lastPublishedAt": "2026-12-01T11:57:04Z",
+      "checkedAt": "2026-12-01T21:39:19Z",
+      "lastPublishedAt": "2026-12-01T21:29:09Z",
       "type": "СМИ / RSS"
     },
     {
@@ -106,8 +106,8 @@
       "url": "https://www.mskagency.ru/rss/index.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:58:25Z",
-      "lastPublishedAt": "2026-12-01T11:52:03Z",
+      "checkedAt": "2026-12-01T21:39:21Z",
+      "lastPublishedAt": "2026-12-01T21:21:50Z",
       "type": "СМИ / RSS"
     },
     {
@@ -115,8 +115,8 @@
       "url": "https://www.mskagency.ru/rss/society.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:58:27Z",
-      "lastPublishedAt": "2026-12-01T11:52:03Z",
+      "checkedAt": "2026-12-01T21:39:23Z",
+      "lastPublishedAt": "2026-12-01T21:00:04Z",
       "type": "СМИ / RSS"
     },
     {
@@ -124,8 +124,8 @@
       "url": "https://www.mskagency.ru/rss/culture.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:58:28Z",
-      "lastPublishedAt": "2026-12-01T11:05:03Z",
+      "checkedAt": "2026-12-01T21:39:25Z",
+      "lastPublishedAt": "2026-12-01T12:45:32Z",
       "type": "СМИ / RSS"
     },
     {
@@ -133,26 +133,26 @@
       "url": "https://www.vedomosti.ru/rss/news",
       "ok": true,
       "count": 200,
-      "checkedAt": "2026-12-01T11:58:29Z",
-      "lastPublishedAt": "2026-12-01T11:55:02Z",
+      "checkedAt": "2026-12-01T21:39:26Z",
+      "lastPublishedAt": "2026-12-01T21:38:15Z",
       "type": "СМИ / RSS"
     },
     {
       "name": "Коммерсантъ",
       "url": "https://www.kommersant.ru/rss/news.xml",
       "ok": true,
-      "count": 474,
-      "checkedAt": "2026-12-01T11:58:30Z",
-      "lastPublishedAt": "2026-12-01T11:55:44Z",
+      "count": 445,
+      "checkedAt": "2026-12-01T21:39:28Z",
+      "lastPublishedAt": "2026-12-01T21:07:52Z",
       "type": "СМИ / RSS"
     },
     {
       "name": "РБК",
       "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
-      "ok": false,
-      "count": 0,
-      "error": "The read operation timed out",
-      "checkedAt": "2026-12-01T11:59:37Z",
+      "ok": true,
+      "count": 30,
+      "checkedAt": "2026-12-01T21:39:31Z",
+      "lastPublishedAt": "2026-12-01T21:27:20Z",
       "type": "СМИ / RSS"
     },
     {
@@ -160,8 +160,8 @@
       "url": "https://vm.ru/rss",
       "ok": true,
       "count": 60,
-      "checkedAt": "2026-12-01T11:59:38Z",
-      "lastPublishedAt": "2026-12-01T11:56:53Z",
+      "checkedAt": "2026-12-01T21:39:33Z",
+      "lastPublishedAt": "2026-12-01T21:30:51Z",
       "type": "СМИ / RSS"
     },
     {
@@ -169,17 +169,17 @@
       "url": "https://riamo.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:59:39Z",
-      "lastPublishedAt": "2026-12-01T11:58:00Z",
+      "checkedAt": "2026-12-01T21:39:34Z",
+      "lastPublishedAt": "2026-12-01T21:22:00Z",
       "type": "СМИ / RSS"
     },
     {
       "name": "Московский комсомолец",
       "url": "https://www.mk.ru/rss/index.xml",
-      "ok": false,
-      "count": 0,
-      "error": "The read operation timed out",
-      "checkedAt": "2026-12-01T12:00:47Z",
+      "ok": true,
+      "count": 75,
+      "checkedAt": "2026-12-01T21:39:36Z",
+      "lastPublishedAt": "2026-12-01T21:38:41Z",
       "type": "СМИ / RSS"
     },
     {
@@ -187,8 +187,8 @@
       "url": "https://360.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T12:00:48Z",
-      "lastPublishedAt": "2026-12-01T11:50:00Z",
+      "checkedAt": "2026-12-01T21:39:37Z",
+      "lastPublishedAt": "2026-12-01T21:26:00Z",
       "type": "СМИ / RSS"
     },
     {
@@ -196,16 +196,16 @@
       "url": "https://iz.ru/xml/rss/all.xml",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T12:00:49Z",
-      "lastPublishedAt": "2026-12-01T11:52:02Z",
+      "checkedAt": "2026-12-01T21:39:39Z",
+      "lastPublishedAt": "2026-12-01T21:35:00Z",
       "type": "СМИ / RSS"
     },
     {
       "name": "Лужники · Telegram",
       "url": "https://t.me/s/luzhniki_life",
       "ok": true,
-      "count": 12,
-      "checkedAt": "2026-12-01T12:00:50Z",
+      "count": 11,
+      "checkedAt": "2026-12-01T21:39:40Z",
       "lastPublishedAt": "2026-12-01T09:25:35Z",
       "type": "Telegram"
     },
@@ -213,36 +213,36 @@
       "name": "ВДНХ · Telegram",
       "url": "https://t.me/s/vdnh_moscow",
       "ok": true,
-      "count": 18,
-      "checkedAt": "2026-12-01T12:00:51Z",
-      "lastPublishedAt": "2026-12-01T10:21:27Z",
+      "count": 17,
+      "checkedAt": "2026-12-01T21:39:42Z",
+      "lastPublishedAt": "2026-12-01T16:32:48Z",
       "type": "Telegram"
     },
     {
       "name": "Парк Горького · Telegram",
       "url": "https://t.me/s/gorkyparkmsk",
       "ok": true,
-      "count": 9,
-      "checkedAt": "2026-12-01T12:00:52Z",
-      "lastPublishedAt": "2026-12-01T06:00:58Z",
+      "count": 6,
+      "checkedAt": "2026-12-01T21:39:43Z",
+      "lastPublishedAt": "2026-12-01T17:22:04Z",
       "type": "Telegram"
     },
     {
       "name": "Москва 24 · Telegram",
       "url": "https://t.me/s/infomoscow24",
       "ok": true,
-      "count": 48,
-      "checkedAt": "2026-12-01T12:00:54Z",
-      "lastPublishedAt": "2026-12-01T11:50:05Z",
+      "count": 47,
+      "checkedAt": "2026-12-01T21:39:47Z",
+      "lastPublishedAt": "2026-12-01T20:40:21Z",
       "type": "Telegram"
     },
     {
       "name": "Агентство «Москва» · Telegram",
       "url": "https://t.me/s/moscownewsagency",
       "ok": true,
-      "count": 46,
-      "checkedAt": "2026-12-01T12:00:56Z",
-      "lastPublishedAt": "2026-12-01T11:37:01Z",
+      "count": 50,
+      "checkedAt": "2026-12-01T21:39:50Z",
+      "lastPublishedAt": "2026-12-01T20:54:51Z",
       "type": "Telegram"
     },
     {
@@ -250,26 +250,26 @@
       "url": "https://t.me/s/parksokolniki",
       "ok": true,
       "count": 9,
-      "checkedAt": "2026-12-01T12:00:57Z",
-      "lastPublishedAt": "2026-12-01T09:40:21Z",
+      "checkedAt": "2026-12-01T21:39:51Z",
+      "lastPublishedAt": "2026-12-01T13:56:38Z",
       "type": "Telegram"
     },
     {
       "name": "Дептранс Москвы · Telegram",
       "url": "https://t.me/s/DtRoad",
       "ok": true,
-      "count": 29,
-      "checkedAt": "2026-12-01T12:00:59Z",
-      "lastPublishedAt": "2026-12-01T11:01:01Z",
+      "count": 26,
+      "checkedAt": "2026-12-01T21:39:55Z",
+      "lastPublishedAt": "2026-12-01T17:31:01Z",
       "type": "Telegram"
     },
     {
       "name": "Осторожно, Москва · Telegram",
       "url": "https://t.me/s/ostorozhno_moskva",
       "ok": true,
-      "count": 28,
-      "checkedAt": "2026-12-01T12:01:00Z",
-      "lastPublishedAt": "2026-12-01T11:33:03Z",
+      "count": 37,
+      "checkedAt": "2026-12-01T21:39:58Z",
+      "lastPublishedAt": "2026-12-01T20:52:47Z",
       "type": "Telegram"
     },
     {
@@ -277,44 +277,44 @@
       "url": "https://t.me/s/moscowafishi",
       "ok": true,
       "count": 20,
-      "checkedAt": "2026-12-01T12:01:01Z",
-      "lastPublishedAt": "2026-12-01T10:04:31Z",
+      "checkedAt": "2026-12-01T21:39:59Z",
+      "lastPublishedAt": "2026-12-01T18:01:15Z",
       "type": "Telegram"
     },
     {
       "name": "Московские гуляки · Telegram",
       "url": "https://t.me/s/Mosgul",
       "ok": true,
-      "count": 21,
-      "checkedAt": "2026-12-01T12:01:02Z",
-      "lastPublishedAt": "2026-12-01T10:12:01Z",
+      "count": 19,
+      "checkedAt": "2026-12-01T21:40:01Z",
+      "lastPublishedAt": "2026-12-01T16:25:20Z",
       "type": "Telegram"
     },
     {
       "name": "Привет, не хочешь сходить? · Telegram",
       "url": "https://t.me/s/privetpoidem",
       "ok": true,
-      "count": 8,
-      "checkedAt": "2026-12-01T12:01:03Z",
-      "lastPublishedAt": "2026-12-01T09:25:45Z",
+      "count": 11,
+      "checkedAt": "2026-12-01T21:40:03Z",
+      "lastPublishedAt": "2026-12-01T13:34:36Z",
       "type": "Telegram"
     },
     {
       "name": "Мой спортивный район · Telegram",
       "url": "https://t.me/s/moysportrayon",
       "ok": true,
-      "count": 16,
-      "checkedAt": "2026-12-01T12:01:03Z",
-      "lastPublishedAt": "2026-12-01T07:32:29Z",
+      "count": 17,
+      "checkedAt": "2026-12-01T21:40:04Z",
+      "lastPublishedAt": "2026-12-01T13:52:18Z",
       "type": "Telegram"
     },
     {
       "name": "Зима в Москве · Telegram",
       "url": "https://t.me/s/moscowfests",
       "ok": true,
-      "count": 4,
-      "checkedAt": "2026-12-01T12:01:04Z",
-      "lastPublishedAt": "2026-11-30T13:40:44Z",
+      "count": 12,
+      "checkedAt": "2026-12-01T21:40:06Z",
+      "lastPublishedAt": "2026-12-01T14:55:43Z",
       "type": "Telegram"
     },
     {
@@ -322,7 +322,7 @@
       "url": "https://t.me/s/mskseasons",
       "ok": true,
       "count": 7,
-      "checkedAt": "2026-12-01T12:01:04Z",
+      "checkedAt": "2026-12-01T21:40:07Z",
       "lastPublishedAt": "2026-12-01T11:52:01Z",
       "type": "Telegram"
     },
@@ -331,16 +331,16 @@
       "url": "https://t.me/s/MoscowMap",
       "ok": true,
       "count": 39,
-      "checkedAt": "2026-12-01T12:01:05Z",
-      "lastPublishedAt": "2026-12-01T11:27:33Z",
+      "checkedAt": "2026-12-01T21:40:08Z",
+      "lastPublishedAt": "2026-12-01T18:45:56Z",
       "type": "Telegram"
     },
     {
       "name": "Москвач · Telegram",
       "url": "https://t.me/s/moskwatch",
       "ok": true,
-      "count": 14,
-      "checkedAt": "2026-12-01T12:01:06Z",
+      "count": 13,
+      "checkedAt": "2026-12-01T21:40:10Z",
       "lastPublishedAt": "2026-12-01T11:14:10Z",
       "type": "Telegram"
     },
@@ -349,8 +349,8 @@
       "url": "https://vk.ru/vdnh",
       "ok": true,
       "count": 7,
-      "checkedAt": "2026-12-01T12:01:07Z",
-      "lastPublishedAt": "2026-12-01T12:00:01Z",
+      "checkedAt": "2026-12-01T21:40:12Z",
+      "lastPublishedAt": "2026-12-01T16:30:00Z",
       "type": "VK"
     },
     {
@@ -358,25 +358,25 @@
       "url": "https://vk.ru/sokolpark",
       "ok": true,
       "count": 8,
-      "checkedAt": "2026-12-01T12:01:08Z",
-      "lastPublishedAt": "2026-12-01T09:41:04Z",
+      "checkedAt": "2026-12-01T21:40:13Z",
+      "lastPublishedAt": "2026-12-01T13:57:58Z",
       "type": "VK"
     },
     {
       "name": "Москва 24 · VK",
       "url": "https://vk.ru/m24",
       "ok": true,
-      "count": 10,
-      "checkedAt": "2026-12-01T12:01:09Z",
-      "lastPublishedAt": "2026-12-01T11:49:20Z",
+      "count": 9,
+      "checkedAt": "2026-12-01T21:40:15Z",
+      "lastPublishedAt": "2026-12-01T21:21:09Z",
       "type": "VK"
     },
     {
       "name": "Лужники · VK",
       "url": "https://vk.ru/luzhniki",
       "ok": true,
-      "count": 9,
-      "checkedAt": "2026-12-01T12:01:10Z",
+      "count": 8,
+      "checkedAt": "2026-12-01T21:40:16Z",
       "lastPublishedAt": "2026-12-01T09:41:12Z",
       "type": "VK"
     },
@@ -384,9 +384,9 @@
       "name": "Парк Горького · VK",
       "url": "https://vk.ru/gorkypark",
       "ok": true,
-      "count": 9,
-      "checkedAt": "2026-12-01T12:01:11Z",
-      "lastPublishedAt": "2026-12-01T06:00:03Z",
+      "count": 8,
+      "checkedAt": "2026-12-01T21:40:18Z",
+      "lastPublishedAt": "2026-12-01T17:24:54Z",
       "type": "VK"
     },
     {
@@ -394,8 +394,8 @@
       "url": "https://vk.ru/mskagency",
       "ok": true,
       "count": 10,
-      "checkedAt": "2026-12-01T12:01:12Z",
-      "lastPublishedAt": "2026-12-01T12:00:01Z",
+      "checkedAt": "2026-12-01T21:40:19Z",
+      "lastPublishedAt": "2026-12-01T19:00:00Z",
       "type": "VK"
     },
     {
@@ -403,17 +403,17 @@
       "url": "https://vk.ru/moscowseasons",
       "ok": true,
       "count": 8,
-      "checkedAt": "2026-12-01T12:01:13Z",
-      "lastPublishedAt": "2026-11-30T12:29:03Z",
+      "checkedAt": "2026-12-01T21:40:21Z",
+      "lastPublishedAt": "2026-12-01T15:39:13Z",
       "type": "VK"
     },
     {
       "name": "Дептранс Москвы · VK",
       "url": "https://vk.ru/dtroad",
       "ok": true,
-      "count": 10,
-      "checkedAt": "2026-12-01T12:01:14Z",
-      "lastPublishedAt": "2026-12-01T11:00:00Z",
+      "count": 9,
+      "checkedAt": "2026-12-01T21:40:22Z",
+      "lastPublishedAt": "2026-12-01T16:00:02Z",
       "type": "VK"
     },
     {
@@ -421,8 +421,8 @@
       "url": "https://vk.ru/mos",
       "ok": true,
       "count": 8,
-      "checkedAt": "2026-12-01T12:01:15Z",
-      "lastPublishedAt": "2026-12-01T11:50:00Z",
+      "checkedAt": "2026-12-01T21:40:24Z",
+      "lastPublishedAt": "2026-12-01T14:30:00Z",
       "type": "VK"
     },
     {
@@ -430,7 +430,7 @@
       "url": "https://vk.ru/moysportrayon",
       "ok": true,
       "count": 10,
-      "checkedAt": "2026-12-01T12:01:16Z",
+      "checkedAt": "2026-12-01T21:40:25Z",
       "lastPublishedAt": "2026-12-01T07:52:02Z",
       "type": "VK"
     },
@@ -439,13 +439,71 @@
       "url": "https://vk.ru/mosmetro",
       "ok": true,
       "count": 9,
-      "checkedAt": "2026-12-01T12:01:17Z",
-      "lastPublishedAt": "2026-12-01T10:00:02Z",
+      "checkedAt": "2026-12-01T21:40:27Z",
+      "lastPublishedAt": "2026-12-01T14:00:02Z",
       "type": "VK"
     }
   ],
   "feeds": {
     "luzhniki": [
+      {
+        "id": "7e935ecb1251b0c0e54b",
+        "title": "Звёзды фигурного катания проведут бесплатные мастер-классы в \"Лужниках\"",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTnJmU3Zhd05JRVN3emF3dWVqRGpZRnlLV2JsVkp2clhCRTE0aDZFRzNtclZBN3RTS3oxSnJnYlI1U2lydUNEUWtiS1VPYks3a2VYdHk1X0ZTUEpQWWZOSU9DeExreHAwbk9VQzRJNVNRR3d4QVh6NkFRMXpHMVdwQndjSms2czdheWZpbExHSXJWNWZrdi1sWkdR?oc=5",
+        "source": "Ветеранские вести",
+        "sourceUrl": "https://vvesti.com",
+        "publishedAt": "2026-12-01T13:02:40Z",
+        "via": "Google News RSS",
+        "sentiment": "positive"
+      },
+      {
+        "id": "e26b9b3839e2ade412d6",
+        "title": "«Хитмейкер и идол»: Зачем Криду концерт с Тимати в «Лужниках»",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNUF9HbkJkbzVzZXNQZlZUb1o5OTFrTEVoQXo4blBkak5xY1ZWb3A1VWlpbnF1Vl8zVkJTelhDdGNPeXdXY0VLc3hPMld3TVdvakdPQUJzaGplRTNCOFhDNEotWVl0TW9pSjdHX3AxSXFOMDB4SElBZ2lzd0RrNmk2Ujg2MHlmdUHSAYwBQVVfeXFMTk41TTlKU2F4Wk5abU5URU5semp2SjdOTnF2T04yNzdvUmlQWVlrVWhjSkFhdEttRklWZE5mYTlGdmtMT2lvQU5IWW92RGV5UjNPT0MyeEF5M3FnRERqSWV6dG1FWDJDeklRYUFLS3h0RGIwTjJWZ25HcE45Uk05UG5ZcHFsSnY5bVlHU1g?oc=5",
+        "source": "Национальная Служба Новостей",
+        "sourceUrl": "https://nsn.fm",
+        "publishedAt": "2026-12-01T12:40:05Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "12fa8c703cb29c2076e8",
+        "title": "Зимний сезон стартует уже сегодня! Этой зимой вас ждет 8 спортивных направлений, 110+ локаций, из них 65+ катков! Все мы с нетерпением ждали начала тренировок по катанию на коньках. Погода не подвела, и уже сегодня мы вы…",
+        "url": "https://t.me/moscowfests/12466",
+        "source": "Зима в Москве · Telegram",
+        "sourceUrl": "https://t.me/moscowfests",
+        "publishedAt": "2026-12-01T12:34:44Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 3600,
+          "reactions": 21
+        },
+        "sentiment": "positive"
+      },
+      {
+        "id": "7474ddf1f0eb8ef1193a",
+        "title": "⛸ Звёзды фигурного катания проведут бесплатные мастер-классы в Лужниках С 5 декабря по 28 февраля на южном катке пройдут 17 занятий с известными фигуристами. Первые мастер-классы проведут Алина Загитова и Евгения Медведе…",
+        "url": "https://t.me/moscowmap/80154",
+        "source": "MoscowMap · Telegram",
+        "sourceUrl": "https://t.me/MoscowMap",
+        "publishedAt": "2026-12-01T12:18:02Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 248000,
+          "reactions": 0
+        },
+        "sentiment": "positive"
+      },
+      {
+        "id": "58073bd5e123dab440fa",
+        "title": "5 декабря — Фестиваль настольного тенниса «Народные игры» в «Лужниках»",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdXVxUTJsUUtJUlFPZVFMUHE1NHI1blpGY0hlbnU1RUFvOVlpQVRHTmh0MHVoamZxdW1uZTk2ZGpvM0ZkUFBFZlJlQ0JheHluS1ZCY3o3a0R3bzBlQlBmYTJiSEw4WC1WY0Jzd3h2UGY1c0lyRFBhZER3VWxFajMtNTRmTkZ2QTdpTTVKQVQ5RVZEN2ljdGUtdXFGSDNFM3d5b2RTZmwzVXB4aGduTWh5S2tR?oc=5",
+        "source": "МосИнформ",
+        "sourceUrl": "https://xn--h1ahbddcoe3a.xn--p1ai",
+        "publishedAt": "2026-12-01T12:00:25Z",
+        "via": "Google News RSS",
+        "sentiment": "positive"
+      },
       {
         "id": "4d6c46b19f82b0b880f7",
         "title": "Тренер Роман Ротенберг назвал ВДНХ, \"Лужники\" и Парк Горького лучшими катками столицы",
@@ -465,8 +523,8 @@
         "publishedAt": "2026-12-01T09:41:12Z",
         "via": "VK",
         "engagement": {
-          "views": 117,
-          "reactions": 2,
+          "views": 803,
+          "reactions": 3,
           "forwards": 0,
           "comments": 0
         },
@@ -481,8 +539,8 @@
         "publishedAt": "2026-12-01T09:25:35Z",
         "via": "Telegram",
         "engagement": {
-          "views": 729,
-          "reactions": 10
+          "views": 1190,
+          "reactions": 12
         },
         "sentiment": "neutral"
       },
@@ -515,9 +573,9 @@
         "publishedAt": "2026-12-01T07:52:02Z",
         "via": "VK",
         "engagement": {
-          "views": 312,
-          "reactions": 8,
-          "forwards": 3,
+          "views": 1130,
+          "reactions": 22,
+          "forwards": 6,
           "comments": 0
         },
         "sentiment": "positive"
@@ -531,8 +589,8 @@
         "publishedAt": "2026-12-01T07:32:29Z",
         "via": "Telegram",
         "engagement": {
-          "views": 7540,
-          "reactions": 69
+          "views": 19800,
+          "reactions": 92
         },
         "sentiment": "positive"
       },
@@ -555,7 +613,7 @@
         "publishedAt": "2026-11-30T14:06:10Z",
         "via": "Telegram",
         "engagement": {
-          "views": 1520,
+          "views": 1670,
           "reactions": 11
         },
         "sentiment": "neutral"
@@ -589,7 +647,7 @@
         "publishedAt": "2026-11-29T09:06:01Z",
         "via": "Telegram",
         "engagement": {
-          "views": 5010,
+          "views": 5190,
           "reactions": 41
         },
         "sentiment": "neutral"
@@ -619,8 +677,8 @@
         "publishedAt": "2026-11-29T06:00:29Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2630,
-          "reactions": 11
+          "views": 2730,
+          "reactions": 13
         },
         "sentiment": "neutral"
       },
@@ -633,7 +691,7 @@
         "publishedAt": "2026-11-29T06:00:00Z",
         "via": "VK",
         "engagement": {
-          "views": 250,
+          "views": 274,
           "reactions": 3,
           "forwards": 0,
           "comments": 0
@@ -669,7 +727,7 @@
         "publishedAt": "2026-11-28T13:31:09Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2160,
+          "views": 2260,
           "reactions": 32
         },
         "sentiment": "neutral"
@@ -693,8 +751,8 @@
         "publishedAt": "2026-11-28T12:30:37Z",
         "via": "VK",
         "engagement": {
-          "views": 638,
-          "reactions": 9,
+          "views": 665,
+          "reactions": 10,
           "forwards": 0,
           "comments": 1
         },
@@ -779,7 +837,7 @@
         "publishedAt": "2026-11-27T16:16:08Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2470,
+          "views": 2530,
           "reactions": 32
         },
         "sentiment": "neutral"
@@ -803,10 +861,10 @@
         "publishedAt": "2026-11-27T14:29:13Z",
         "via": "VK",
         "engagement": {
-          "views": 1135,
+          "views": 1277,
           "reactions": 7,
           "forwards": 1,
-          "comments": 1
+          "comments": 3
         },
         "sentiment": "positive"
       },
@@ -819,7 +877,7 @@
         "publishedAt": "2026-11-27T13:53:51Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2550,
+          "views": 2600,
           "reactions": 8
         },
         "sentiment": "positive"
@@ -913,7 +971,7 @@
         "publishedAt": "2026-11-27T12:17:43Z",
         "via": "VK",
         "engagement": {
-          "views": 482,
+          "views": 519,
           "reactions": 41,
           "forwards": 7,
           "comments": 0
@@ -929,7 +987,7 @@
         "publishedAt": "2026-11-27T12:01:01Z",
         "via": "Telegram",
         "engagement": {
-          "views": 4220,
+          "views": 4400,
           "reactions": 26
         },
         "sentiment": "neutral"
@@ -953,7 +1011,7 @@
         "publishedAt": "2026-11-27T06:01:40Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2970,
+          "views": 3060,
           "reactions": 12
         },
         "sentiment": "neutral"
@@ -1030,7 +1088,7 @@
         "publishedAt": "2026-11-26T13:18:31Z",
         "via": "VK",
         "engagement": {
-          "views": 4039,
+          "views": 4403,
           "reactions": 15,
           "forwards": 4,
           "comments": 1
@@ -1046,7 +1104,7 @@
         "publishedAt": "2026-11-26T12:55:37Z",
         "via": "Telegram",
         "engagement": {
-          "views": 3450,
+          "views": 3500,
           "reactions": 71
         },
         "sentiment": "neutral"
@@ -1070,8 +1128,8 @@
         "publishedAt": "2026-11-26T07:46:22Z",
         "via": "VK",
         "engagement": {
-          "views": 2372,
-          "reactions": 5,
+          "views": 2476,
+          "reactions": 6,
           "forwards": 3,
           "comments": 0
         },
@@ -1086,7 +1144,7 @@
         "publishedAt": "2026-11-26T07:31:12Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2860,
+          "views": 2890,
           "reactions": 23
         },
         "sentiment": "neutral"
@@ -1215,8 +1273,8 @@
         "publishedAt": "2026-11-25T14:26:04Z",
         "via": "VK",
         "engagement": {
-          "views": 2489,
-          "reactions": 6,
+          "views": 2611,
+          "reactions": 7,
           "forwards": 1,
           "comments": 1
         },
@@ -1251,7 +1309,7 @@
         "publishedAt": "2026-11-25T14:06:48Z",
         "via": "Telegram",
         "engagement": {
-          "views": 4270,
+          "views": 4350,
           "reactions": 6
         },
         "sentiment": "neutral"
@@ -1306,7 +1364,7 @@
         "id": "af342a92f89314e0e731",
         "title": "Звезды фигурного катания проведут мастер-классы в «Лужниках» / Новости города / Сайт Москвы",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE53WTJPdk4xUTVZaE5YQklWdWlpTnQwOXdUWWFhX2tYVlRuWlNnQ1p2MS05VUNzd3FNT0h0NjBLUlBSOGFza2V2Ri1hRHVLd3Mw?oc=5",
-        "source": "Официальный сайт Мэра Москвы",
+        "source": "mos.ru",
         "sourceUrl": "https://www.mos.ru",
         "publishedAt": "2026-11-25T11:00:00Z",
         "via": "Google News RSS",
@@ -1365,7 +1423,7 @@
         "publishedAt": "2026-11-25T06:00:12Z",
         "via": "Telegram",
         "engagement": {
-          "views": 3390,
+          "views": 3460,
           "reactions": 18
         },
         "sentiment": "neutral"
@@ -1546,7 +1604,7 @@
       {
         "id": "018c585f3a1ddd233cbf",
         "title": "Чёрная пятница: отдыхайте со скидкой до 50%",
-        "url": "https://aqua.luzhniki.ru/news/promo/chyornaya-pyatnica-otdyhajte-so-skidkoj-do-50/",
+        "url": "https://aqua.luzhniki.ru/news/news/chyornaya-pyatnica-otdyhajte-so-skidkoj-do-50/",
         "source": "Аквакомплекс «Лужники»",
         "sourceUrl": "https://aqua.luzhniki.ru/",
         "publishedAt": "2026-11-20",
@@ -2271,6 +2329,226 @@
     ],
     "rinks": [
       {
+        "id": "cffed9408f2db07a569f",
+        "title": "Новый год к нам мчится: ловим праздничное настроение на катках и улицах Москвы уже сегодня",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9rV3hsZFNlZUI5c19waWIxek05UGl4RzZjS3psaGZIdDl5N0JlWmlOZ3QxM3BUZmU4OW1GZ3hRSzhxQjgwRVRDTUIyX01XWFU?oc=5",
+        "source": "Московская правда",
+        "sourceUrl": "https://mospravda.ru",
+        "publishedAt": "2026-12-01T18:22:30Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "c49b6f67a12ec5fa2959",
+        "title": "В эти выходные в Перми откроются первые катки",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE56cmladVl4czNXLVdqUGY2ZVNnZnNQbW4xQ09UMVdjdUdLREl6ejE2X1BjNmJyaDlSaVZtTkNPYVBYMHFRSXJzYlVzN2EwMlFrUEpqdQ?oc=5",
+        "source": "NewsKo.ru",
+        "sourceUrl": "https://www.newsko.ru",
+        "publishedAt": "2026-12-01T18:09:42Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "934fd49c820fef33a80e",
+        "title": "В Уфе готовят к открытию катки и площадки для активного отдыха [ВИДЕО]",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxORWhpZjNPMmNvZUVnbUl0R2dadEh3aDlnWlFBa3Y5NGdkdTBvUUFVSzlpTVd5b0JLb2JhZ2ZobEJqcFJ0cWtRcUo1M0VkaS00V25SbmI3NmpBc3NCN19TbGhFTEZadXRXVjFUazdibFJjX0Y2SGdOU0djNVNURGJoMnlPT2FTdm4xbmEtYWhsTGNNaXRPQlNza0Jid3JaUQ?oc=5",
+        "source": "Bash.News",
+        "sourceUrl": "https://bash.news",
+        "publishedAt": "2026-12-01T16:35:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "f03b73328d626c3b3da1",
+        "title": "⛸ Огромный каток с ледовыми шоу, бесплатным керлингом и мастер-классами открылся на Болотной площади Вас ждут: 🔹 Театрализованные шоу на катке в 9:00-9:20, 12:30-12:50, 16:00-16:20, 19:30-19:50 🔹 Бесплатный кёрлинг без з…",
+        "url": "https://t.me/mosgul/26659",
+        "source": "Московские гуляки · Telegram",
+        "sourceUrl": "https://t.me/Mosgul",
+        "publishedAt": "2026-12-01T16:25:20Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 2650,
+          "reactions": 33
+        },
+        "sentiment": "positive"
+      },
+      {
+        "id": "fc132e1fa6afd18265a8",
+        "title": "Настоящее волшебство на катке Северного речного вокзала ✨ Сейчас здесь показывают ледовое шоу, а совсем скоро проведут мастер-класс. Присоединяйтесь, если рядом 🤍",
+        "url": "https://t.me/DtRoad/66113",
+        "source": "Дептранс Москвы · Telegram",
+        "sourceUrl": "https://t.me/DtRoad",
+        "publishedAt": "2026-12-01T16:14:31Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 2790,
+          "reactions": 32
+        },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "2abe7baab325d9855a84",
+        "title": "В Подмосковье откроют 48 катков с искусственным льдом, пять из них новые",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBxMmxUMWY5NEtvNzF2Tzg3dXE0Yk5BOVNaWG85WXNQSlZLNWR5b3p1ZmRvNFR1MnFpS3Z1WlQ2em9nT1JDb0dmMDJ0OGgtbzM5cWZVOGRSSDB2NVFoVkJMdUFkNGZueHkx?oc=5",
+        "source": "Newsroom24",
+        "sourceUrl": "https://newsroom24.ru",
+        "publishedAt": "2026-12-01T15:51:47Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "de3b45b3be9de19537ab",
+        "title": "Под бой курантов на коньках: В Казани впервые откроют огромный круговой каток у «Чаши»",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeWIzdk8tWktoYU1oLTdDNno4TEJETm1YbGF0VkpMQ1k1TTBHbjZZczFKajNtNzRHZ0pkMHk4c3ZLcTRzcXZUWWFTeGtqMUZITGJ0ZDJyMmwtY0RzeVlNbGdUc3h6Y0FsYjBYa3VwRDhJN19UOURTcHpCSkFoLXBLbVYyLWpvdnI0TXh2ZDhkZDBKUnNLMkpQNC1NTHQ?oc=5",
+        "source": "Life.ru",
+        "sourceUrl": "https://life.ru",
+        "publishedAt": "2026-12-01T15:32:34Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "b48aeb375eb9580eae77",
+        "title": "❄️ Площадки проекта «Зима в Москве» открылись! 🐱 Мы успели побывать на некоторых из них и посмотреть, чем проект будет радовать этой зимой. Тебя ждут путешествие по XIX веку, катки, праздничные фестивальные площадки, нов…",
+        "url": "https://t.me/moscowfests/12476",
+        "source": "Зима в Москве · Telegram",
+        "sourceUrl": "https://t.me/moscowfests",
+        "publishedAt": "2026-12-01T14:55:43Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 3310,
+          "reactions": 37
+        },
+        "sentiment": "positive"
+      },
+      {
+        "id": "7ff749cc2215028c7fe3",
+        "title": "Первый вице-президент Федерации хоккея России Роман Ротенберг назвал любимые катки Москвы",
+        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWWtnX1NJTWVLTnhMdXBBU1FnVzlNamN3N2tnakczbzdLa1hBcXlVQ3N0aHFUMzJWeXl5QlRfVmlNODloTy1fQjVEaWF4bmJxVkFMRUFheHVvODIyOC1uUndXWUxNSXdWd0VHdHRsVnN6ZHR0eWpZdEVvdTR6SXQteWlGTVVDODljNTBfR05kRm1LbTdGRGZndEZmV212c0J3TDZ3MWpYbHpIQngzY0VtcVBjeFQtMHV3YWNwLUwyRkxTV0dqY21qdlhLWkk?oc=5",
+        "source": "МосИнформ",
+        "sourceUrl": "https://xn--h1ahbddcoe3a.xn--p1ai",
+        "publishedAt": "2026-12-01T14:39:32Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "2b07f29964fd71db3399",
+        "title": "Каток у дворца и почта Деда Мороза: что ждет гостей в усадьбе «Архангельское» этой зимой",
+        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNRkMzRnl3LTQyZkZJbWl1S0dKN242V2JGejRXU29iUERCeW45RUh0eU5OdkdDVUdfTDdfLXk1ejdad0haclZWTUVpbHBoUjE2S1BZUXVuNTVkeVJLNTI3LWYxa2l1MlJ0OWtYdXZqRTdlRWdpM0NvN2dPMUJWMmVBdzNOWEpnWTJ2Nks0MEtocmNMS1Y4Tjg0Y0k4ZlZxVlBUd253MHZOdjR2R1ZodHNPdGdpR0MtVHVQaEpCNjVKWFFlWjlDUHV0amlJRUJqZzRsRVgwOVJ6cE4?oc=5",
+        "source": "Официальный сайт Правительства и Губернатора Московской области",
+        "sourceUrl": "https://mosreg.ru",
+        "publishedAt": "2026-12-01T14:22:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "34691eba353419d7b5ab",
+        "title": "❗ Изменения в расписании и локациях ❗ 1. Замена катка Занятия будут проходить по адресу ул. Сумская, д. 8 (вместо катка по адресу ул. Кировоградская, д.5) 🎟 Билеты, оформленные на каток на Кировоградской, действительны н…",
+        "url": "https://t.me/moysportrayon/4322",
+        "source": "Мой спортивный район · Telegram",
+        "sourceUrl": "https://t.me/moysportrayon",
+        "publishedAt": "2026-12-01T13:52:18Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 2120,
+          "reactions": 11
+        },
+        "sentiment": "negative"
+      },
+      {
+        "id": "077f56b44af5e488d5c2",
+        "title": "Приглашаем отпраздновать 1-й день зимы на катке Северного речного вокзала! Уже сегодня, 1 декабря, вас ждут: 🔹 театрализованные шоу на льду 🔹 музыкальные выступления 🔹 катания в свете гирлянд Старт специальной программы …",
+        "url": "https://vk.ru/wall-96196967_293055",
+        "source": "Дептранс Москвы · VK",
+        "sourceUrl": "https://vk.ru/dtroad",
+        "publishedAt": "2026-12-01T13:00:02Z",
+        "via": "VK",
+        "engagement": {
+          "views": 2849,
+          "reactions": 13,
+          "forwards": 1,
+          "comments": 0
+        },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "91784625eb8da1b578fb",
+        "title": "❤ В парке «Яуза» открывается зимний сезон. 4 декабря в 18:00 на катке «Певческого поля» пройдет большой праздник с карнавальными масками, эстафетами, конкурсами, игрой в снежки и дискотекой на льду. Завершится вечер огне…",
+        "url": "https://vk.ru/wall-106849164_219196",
+        "source": "Город Москва · VK",
+        "sourceUrl": "https://vk.ru/mos",
+        "publishedAt": "2026-12-01T12:50:00Z",
+        "via": "VK",
+        "engagement": {
+          "views": 1291,
+          "reactions": 9,
+          "forwards": 1,
+          "comments": 0
+        },
+        "sentiment": "positive"
+      },
+      {
+        "id": "70f15ea765221b013c05",
+        "title": "Морозко на льду: В Москве откроют каток с цифровой ёлкой и показами советских киносказок",
+        "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTFAtQWUxM2lybWlsLUNVZlhTNFl5b0RWeWhVRW9EWnowZWxXa3ptWTBmRElkQnRILVV3LU1LdUdR?oc=5",
+        "source": "Life.ru",
+        "sourceUrl": "https://life.ru",
+        "publishedAt": "2026-12-01T12:36:42Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "12fa8c703cb29c2076e8",
+        "title": "Зимний сезон стартует уже сегодня! Этой зимой вас ждет 8 спортивных направлений, 110+ локаций, из них 65+ катков! Все мы с нетерпением ждали начала тренировок по катанию на коньках. Погода не подвела, и уже сегодня мы вы…",
+        "url": "https://t.me/moscowfests/12466",
+        "source": "Зима в Москве · Telegram",
+        "sourceUrl": "https://t.me/moscowfests",
+        "publishedAt": "2026-12-01T12:34:44Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 3600,
+          "reactions": 21
+        },
+        "sentiment": "positive"
+      },
+      {
+        "id": "ea677b0086d585e97190",
+        "title": "Информация про каток в Городском парке",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5rN2l0YmwzdUtyYm1CdVZBRFZMdnF1M3Z6TlMyNEhzUzVPVWMzUWp6dDRJU0l3cEdNbURLdUFMcVBEOG4ycnJxN1lVNk1pZ1RLa1dvWGhaNm54NjQ?oc=5",
+        "source": "vkrasnoznamenske.ru",
+        "sourceUrl": "https://vkrasnoznamenske.ru",
+        "publishedAt": "2026-12-01T12:25:50Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "7474ddf1f0eb8ef1193a",
+        "title": "⛸ Звёзды фигурного катания проведут бесплатные мастер-классы в Лужниках С 5 декабря по 28 февраля на южном катке пройдут 17 занятий с известными фигуристами. Первые мастер-классы проведут Алина Загитова и Евгения Медведе…",
+        "url": "https://t.me/moscowmap/80154",
+        "source": "MoscowMap · Telegram",
+        "sourceUrl": "https://t.me/MoscowMap",
+        "publishedAt": "2026-12-01T12:18:02Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 248000,
+          "reactions": 0
+        },
+        "sentiment": "positive"
+      },
+      {
+        "id": "c3a16910eb4047f0be18",
+        "title": "🐴 Маленькая лошадка с большим сердцем: «Шелдон спасает Новый год» в Конном театре на ВДНХ! Что будет, если волшебные часы остановятся и Новый год окажется под угрозой? Можно ли повернуть время вспять и кто им вообще упра…",
+        "url": "https://t.me/vdnh_moscow/24574",
+        "source": "ВДНХ · Telegram",
+        "sourceUrl": "https://t.me/vdnh_moscow",
+        "publishedAt": "2026-12-01T12:03:46Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 2420,
+          "reactions": 26
+        },
+        "sentiment": "positive"
+      },
+      {
         "id": "84d251334a122cc276ac",
         "title": "🐴 Маленькая лошадка с большим сердцем: «Шелдон спасает Новый год» в Конном театре на ВДНХ! Что будет, если волшебные часы остановятся и Новый год окажется под угрозой? Можно ли повернуть время вспять и кто им вообще упра…",
         "url": "https://vk.ru/wall-18517041_138419",
@@ -2279,12 +2557,22 @@
         "publishedAt": "2026-12-01T12:00:01Z",
         "via": "VK",
         "engagement": {
-          "views": 3,
-          "reactions": 0,
-          "forwards": 0,
+          "views": 1692,
+          "reactions": 40,
+          "forwards": 2,
           "comments": 0
         },
         "sentiment": "positive"
+      },
+      {
+        "id": "313562a99bcb9f14f4a1",
+        "title": "Роман Ротенберг назвал любимыми катки на ВДНХ, в Лужниках и Парке Горького",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9pMmlvcmpPSUxkZ0swRDBUdzFMTy1GaVk3aTkxM25ITk9TSTgzM1QtWV95QmhtR2U5UHRmVXJVZEx1Sm1mZ3gyVlNOdlhOQnVVdlJvUENnb3FXZDZBenJkOTl5ZF93ZWZs?oc=5",
+        "source": "Newsroom24",
+        "sourceUrl": "https://newsroom24.ru",
+        "publishedAt": "2026-12-01T11:59:44Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "fb278241ebaa35836ca9",
@@ -2295,8 +2583,8 @@
         "publishedAt": "2026-12-01T11:52:01Z",
         "via": "Telegram",
         "engagement": {
-          "views": 102,
-          "reactions": 1
+          "views": 524,
+          "reactions": 4
         },
         "sentiment": "positive"
       },
@@ -2318,6 +2606,16 @@
         "sourceUrl": "https://360.ru/",
         "publishedAt": "2026-12-01T11:47:00Z",
         "via": "360.ru RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "46b93f84c25edca820fd",
+        "title": "Метшину показали строительство катка вокруг «Чаши» — открытие запланировано на конец декабря",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE40bXZQRzZRMHZQNlAwb01RVU81NW9OY3g3WUxlX2NlY2UxUThCZEVZOWN0eXlhZENsV0FQR0I3Z2NpLXNlaHN3Y1ItSnROM1J2QThCddIBU0FVX3lxTFA4Q2FqMlVkWTR5bUhJU3VsUjlyaXRsQy1fN0lRUmNTM1NLQzd1YWNfU2hhTm1fRm5yVzVfY3BPRUctVnlXSmpHcHM5a0p3LVoyYkVJ?oc=5",
+        "source": "БИЗНЕС Online — Новости Казани",
+        "sourceUrl": "https://www.business-gazeta.ru",
+        "publishedAt": "2026-12-01T11:46:00Z",
+        "via": "Google News RSS",
         "sentiment": "neutral"
       },
       {
@@ -2379,9 +2677,19 @@
         "publishedAt": "2026-12-01T10:31:01Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2730,
-          "reactions": 34
+          "views": 4390,
+          "reactions": 48
         },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "95f4e0ee3a666bd6660e",
+        "title": "❄Последний месяц этого года обещает быть насыщенным на яркие события! В Москве начинается сезон зимних ярмарок, катки подготовили лёд для... 2026",
+        "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBBc0dKZ3BBbXR4MHJOb1ZVcEN2UjkxNnRYV2ZrMGtuOHVBMFEtRkcySUMyVkthU2tBQ0NrSmVjUTJGYWp4ZWptbFBB?oc=5",
+        "source": "ВКонтакте",
+        "sourceUrl": "https://vk.ru",
+        "publishedAt": "2026-12-01T10:30:00Z",
+        "via": "Google News RSS",
         "sentiment": "neutral"
       },
       {
@@ -2403,7 +2711,7 @@
         "publishedAt": "2026-12-01T10:26:59Z",
         "via": "Telegram",
         "engagement": {
-          "views": 122000,
+          "views": 237000,
           "reactions": 0
         },
         "sentiment": "neutral"
@@ -2417,19 +2725,9 @@
         "publishedAt": "2026-12-01T10:21:27Z",
         "via": "Telegram",
         "engagement": {
-          "views": 773,
-          "reactions": 16
+          "views": 1670,
+          "reactions": 22
         },
-        "sentiment": "neutral"
-      },
-      {
-        "id": "7ff749cc2215028c7fe3",
-        "title": "Первый вице-президент Федерации хоккея России Роман Ротенберг назвал любимые катки Москвы",
-        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWWtnX1NJTWVLTnhMdXBBU1FnVzlNamN3N2tnakczbzdLa1hBcXlVQ3N0aHFUMzJWeXl5QlRfVmlNODloTy1fQjVEaWF4bmJxVkFMRUFheHVvODIyOC1uUndXWUxNSXdWd0VHdHRsVnN6ZHR0eWpZdEVvdTR6SXQteWlGTVVDODljNTBfR05kRm1LbTdGRGZndEZmV212c0J3TDZ3MWpYbHpIQngzY0VtcVBjeFQtMHV3YWNwLUwyRkxTV0dqY21qdlhLWkk?oc=5",
-        "source": "МосИнформ",
-        "sourceUrl": "https://xn--h1ahbddcoe3a.xn--p1ai",
-        "publishedAt": "2026-12-01T10:12:00Z",
-        "via": "Google News RSS",
         "sentiment": "neutral"
       },
       {
@@ -2441,8 +2739,8 @@
         "publishedAt": "2026-12-01T10:04:31Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2990,
-          "reactions": 14
+          "views": 7350,
+          "reactions": 22
         },
         "sentiment": "positive"
       },
@@ -2465,8 +2763,8 @@
         "publishedAt": "2026-12-01T09:41:12Z",
         "via": "VK",
         "engagement": {
-          "views": 117,
-          "reactions": 2,
+          "views": 803,
+          "reactions": 3,
           "forwards": 0,
           "comments": 0
         },
@@ -2491,8 +2789,8 @@
         "publishedAt": "2026-12-01T09:25:35Z",
         "via": "Telegram",
         "engagement": {
-          "views": 729,
-          "reactions": 10
+          "views": 1190,
+          "reactions": 12
         },
         "sentiment": "neutral"
       },
@@ -2503,6 +2801,16 @@
         "source": "Вечерний Санкт-Петербург",
         "sourceUrl": "https://vecherka-spb.ru",
         "publishedAt": "2026-12-01T09:17:25Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "c7519e3bbbd959d0f2bd",
+        "title": "Кольцевой каток у центра семьи «Казан» будет называться «Шугалак»",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNE9yT0U2c29ldHZSS0R4VF9zYW14cWY0VThveUZWQ19COHZESUNsR2EweXlrVVlIZVNVLWVZQnBycmQ1S1JPSmxKZi1aUzh4ekNLQ1owemU3dzZpSXJ4RGdwVmhiX1dtZFZBWDhWNm02eFN0eVVSbXJoV2VTaTlLWmVhZlJLSGFiU2JiaXJheTBOb01IbHNHZlplTndodw?oc=5",
+        "source": "Реальное время",
+        "sourceUrl": "https://realnoevremya.ru",
+        "publishedAt": "2026-12-01T09:11:00Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
       },
@@ -2545,9 +2853,9 @@
         "publishedAt": "2026-12-01T07:52:02Z",
         "via": "VK",
         "engagement": {
-          "views": 312,
-          "reactions": 8,
-          "forwards": 3,
+          "views": 1130,
+          "reactions": 22,
+          "forwards": 6,
           "comments": 0
         },
         "sentiment": "positive"
@@ -2581,8 +2889,8 @@
         "publishedAt": "2026-12-01T07:32:29Z",
         "via": "Telegram",
         "engagement": {
-          "views": 7540,
-          "reactions": 69
+          "views": 19800,
+          "reactions": 92
         },
         "sentiment": "positive"
       },
@@ -2615,8 +2923,8 @@
         "publishedAt": "2026-12-01T06:00:58Z",
         "via": "Telegram",
         "engagement": {
-          "views": 693,
-          "reactions": 50
+          "views": 1170,
+          "reactions": 65
         },
         "sentiment": "neutral"
       },
@@ -2629,9 +2937,9 @@
         "publishedAt": "2026-12-01T06:00:03Z",
         "via": "VK",
         "engagement": {
-          "views": 519,
-          "reactions": 14,
-          "forwards": 0,
+          "views": 786,
+          "reactions": 26,
+          "forwards": 1,
           "comments": 0
         },
         "sentiment": "neutral"
@@ -2673,6 +2981,26 @@
         "source": "МосИнформ",
         "sourceUrl": "https://xn--h1ahbddcoe3a.xn--p1ai",
         "publishedAt": "2026-12-01T04:37:20Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "01bcc4eed103886154ef",
+        "title": "Филипп Янковский, Юлия Пересильд и Владислав Третьяк: чем удивляли звезд на открытии «ГУМ-Катка» в этом году",
+        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNVTJLWDAwTlBWM2k4LXVQSG5qSUpSU0tGX2htSEhoendBaWMxdDdwOE9GWVBOaE5EOHNUVjNoeU9FZWl0c3VqdFcycUFvZGhGQWxGbGdrNlo0b1V3MWZqbEx1eEtUWjliUTVmZmlMZm1IY0Q3RWxSb2p2TU1STlJvX3BuaDFGeld0amItNVdiNVUwNGh0YjIxNnVNRmFQT1NoOGpQdmt4VENHQVlvV0ZibFh1LWQ2NUJ6SGMtR0ZEOUxhdDNxOEt4b2lGdVBEamplanhuWlU3R2NTUno5WExkc01HM0o?oc=5",
+        "source": "МосИнформ",
+        "sourceUrl": "https://news.google.com/",
+        "publishedAt": "2026-12-01T04:37:20Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "d918d44ee9ca54f2417e",
+        "title": "Стало известно, сколько в Кемерове зальют катков нынешней зимой",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1Pa1ZwM2FOMHZfQVdwRGlBeS1tamNvaGlTYThlLU05ejBRckMyREJWVC1TWjlwUnJOUlVFNFNtRFZra2s1ZEV6b2ZJMExvSFJoTUZ5VWlaUQ?oc=5",
+        "source": "РИА «Кузбасс",
+        "sourceUrl": "https://kuzbass.media",
+        "publishedAt": "2026-12-01T03:47:32Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
       },
@@ -2745,9 +3073,9 @@
         "publishedAt": "2026-11-30T17:15:46Z",
         "via": "VK",
         "engagement": {
-          "views": 932,
-          "reactions": 3,
-          "forwards": 1,
+          "views": 1430,
+          "reactions": 4,
+          "forwards": 2,
           "comments": 0
         },
         "sentiment": "neutral"
@@ -2791,8 +3119,8 @@
         "publishedAt": "2026-11-30T16:35:17Z",
         "via": "Telegram",
         "engagement": {
-          "views": 1630,
-          "reactions": 8
+          "views": 1840,
+          "reactions": 10
         },
         "sentiment": "neutral"
       },
@@ -2815,8 +3143,8 @@
         "publishedAt": "2026-11-30T16:01:01Z",
         "via": "Telegram",
         "engagement": {
-          "views": 8430,
-          "reactions": 30
+          "views": 9430,
+          "reactions": 32
         },
         "sentiment": "positive"
       },
@@ -2849,8 +3177,8 @@
         "publishedAt": "2026-11-30T15:10:32Z",
         "via": "Telegram",
         "engagement": {
-          "views": 7710,
-          "reactions": 18
+          "views": 8560,
+          "reactions": 19
         },
         "sentiment": "positive"
       },
@@ -2883,8 +3211,8 @@
         "publishedAt": "2026-11-30T14:59:58Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2010,
-          "reactions": 10
+          "views": 2300,
+          "reactions": 11
         },
         "sentiment": "positive"
       },
@@ -2907,8 +3235,8 @@
         "publishedAt": "2026-11-30T14:39:00Z",
         "via": "VK",
         "engagement": {
-          "views": 9019,
-          "reactions": 24,
+          "views": 10126,
+          "reactions": 37,
           "forwards": 4,
           "comments": 3
         },
@@ -2925,6 +3253,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "de0a0bfad3d5ae2715cf",
+        "title": "В Воронеже главную новогоднюю ёлку откроют 21 декабря, а каток – 19 декабря",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9HNFZTMFJDU3JVMjM5SHdYb2pxaXN2R0gtSy1PM3pMY05sd2pBcC1xU2d5ZUUtVkw2bHVsWHRPdWlKdlJqZm9KN3RVcldTLURreWdFWWtlQ0k?oc=5",
+        "source": "Новости Воронежа интернет-газета",
+        "sourceUrl": "https://novostivoronezha.ru",
+        "publishedAt": "2026-11-30T14:23:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "10cebc8223aad2bebf8e",
         "title": "Вы часто спрашиваете про Каток «Южный», рассказываем 👇🏻 Посетить его можно в рамках спортивных мастер-классов и мероприятий, подробная информация и расписание событий — на сайте В карточках показан маршрут, как добраться…",
         "url": "https://t.me/luzhniki_life/5331",
@@ -2933,8 +3271,8 @@
         "publishedAt": "2026-11-30T14:06:10Z",
         "via": "Telegram",
         "engagement": {
-          "views": 1480,
-          "reactions": 12
+          "views": 1610,
+          "reactions": 14
         },
         "sentiment": "neutral"
       },
@@ -2947,7 +3285,7 @@
         "publishedAt": "2026-11-30T14:06:10Z",
         "via": "Telegram",
         "engagement": {
-          "views": 1520,
+          "views": 1670,
           "reactions": 11
         },
         "sentiment": "neutral"
@@ -2971,8 +3309,8 @@
         "publishedAt": "2026-11-30T13:40:44Z",
         "via": "Telegram",
         "engagement": {
-          "views": 4330,
-          "reactions": 35
+          "views": 5520,
+          "reactions": 37
         },
         "sentiment": "neutral"
       },
@@ -3085,8 +3423,8 @@
         "publishedAt": "2026-11-30T12:32:41Z",
         "via": "Telegram",
         "engagement": {
-          "views": 1460,
-          "reactions": 22
+          "views": 1820,
+          "reactions": 26
         },
         "sentiment": "neutral"
       },
@@ -3099,9 +3437,9 @@
         "publishedAt": "2026-11-30T12:30:00Z",
         "via": "VK",
         "engagement": {
-          "views": 803,
-          "reactions": 8,
-          "forwards": 3,
+          "views": 1411,
+          "reactions": 12,
+          "forwards": 5,
           "comments": 0
         },
         "sentiment": "neutral"
@@ -3115,9 +3453,9 @@
         "publishedAt": "2026-11-30T12:29:03Z",
         "via": "VK",
         "engagement": {
-          "views": 1603,
-          "reactions": 21,
-          "forwards": 4,
+          "views": 1984,
+          "reactions": 23,
+          "forwards": 6,
           "comments": 2
         },
         "sentiment": "neutral"
@@ -3231,8 +3569,8 @@
         "publishedAt": "2026-11-30T11:40:16Z",
         "via": "VK",
         "engagement": {
-          "views": 349,
-          "reactions": 4,
+          "views": 390,
+          "reactions": 5,
           "forwards": 0,
           "comments": 0
         },
@@ -3247,8 +3585,8 @@
         "publishedAt": "2026-11-30T11:39:21Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2450,
-          "reactions": 16
+          "views": 2670,
+          "reactions": 17
         },
         "sentiment": "neutral"
       },
@@ -3331,8 +3669,8 @@
         "publishedAt": "2026-11-30T10:20:43Z",
         "via": "Telegram",
         "engagement": {
-          "views": 4580,
-          "reactions": 20
+          "views": 5260,
+          "reactions": 21
         },
         "sentiment": "positive"
       },
@@ -3355,15 +3693,15 @@
         "publishedAt": "2026-11-30T10:13:05Z",
         "via": "Telegram",
         "engagement": {
-          "views": 849,
-          "reactions": 25
+          "views": 929,
+          "reactions": 26
         },
         "sentiment": "positive"
       },
       {
         "id": "e29630f60291b1005ffa",
-        "title": "Каток вокруг Чаши в Казани будет работать вне зависимости от погоды",
-        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSlhPS1dPSE9MU2d6UGV0WF90N0xOQlg4MG94X3dyQ25uZkxZbkJaUnJzUnFMUEhvUHU4NnFQUkV6a2ZJNHVpNEJnam9ieU5xZHRpYnVEM2kwZ25PSkVjTFlzYTVxUnlTd25TVmQyS1FPODlfZWREd1dSOGNrOFpzYkpHUndqNlhOUFozay1FMkt5WUdyRGlfb0pNZDZDc2diZXdnV0FkTUVncGJrLWhtV3dGMURaNVdUbkRB0gHAAUFVX3lxTE5UY1k3VXVlb0x2S2xCOFZ6cDJFR1VMYm1uLU4zTjFCaEE0WUMyQXhxOGdSZnY4WEpJQTJXQUlITDA1UTlJcS14akFCV29WS3BJVmJlWm5lbW9kcjUxaV9MVDJBaXV1SkJBV0E0X0VBZWREVVNUblo3VXJRSjN6Z2tHMXdIVG9XRm1PYV9yTmxFUVQ5aDBocThmbE5aWVpuSXRkdWlDTTRPcXdmODBzN3h4VENpRS1hMVpvTW9ZVnBJVA?oc=5",
+        "title": "Каток вокруг «Чаши» в Казани будет работать вне зависимости от погоды",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYm1tLS1IdUNTWU1XNDJiSnVxaThmU01ZQzQyS196enhHMW1fYndOdHB5dFZnZEVpVHh3WXVtVXZMeVQtNTRVRDFVSEtzc3VFaVBlM3NTUG5EZjQ5ZTh6UWhXQlJyejNjTjdCY3UyQ21IRW5uVVdCRFhxUHpNYzc4MFlaaGFhM3BJOHJqMXNnbDVZUWVObXlyM3Z5QzAtX3Q1eUM1UmNCUEdtVV8xRkdFUndqTWRPakRQWVZKdzdFTF_SAcYBQVVfeXFMUElpRllNQVRqbXRwa1pXajVaYU83T0F5Yk56U2VHUzl1eDhIMW1RR3hRQWlTUDlDM3BVYkZrTjBKMWtkaVIyeGVaZWE5SUV4OEIyWkZYUDQxa3hLTnBzWE5lS0Y0ZzJKZ1FZV1hFd3A5MXlqbGRiekk0R09hcnAxM214elM0Q3FjeHQ4UG5fRG1MbHZKLXBLRkJ0RWlZY3pEWEk3YURwNVZDQjltTDFEcmhyc1J6Q0lsUzZ2V0tNVzBscHRsdTFn?oc=5",
         "source": "evening-kazan",
         "sourceUrl": "https://www.evening-kazan.ru",
         "publishedAt": "2026-11-30T10:13:00Z",
@@ -3399,10 +3737,10 @@
         "publishedAt": "2026-11-30T10:00:28Z",
         "via": "VK",
         "engagement": {
-          "views": 23222,
-          "reactions": 27,
-          "forwards": 2,
-          "comments": 1
+          "views": 23899,
+          "reactions": 37,
+          "forwards": 3,
+          "comments": 2
         },
         "sentiment": "neutral"
       },
@@ -3525,7 +3863,7 @@
         "publishedAt": "2026-11-30T08:32:36Z",
         "via": "Telegram",
         "engagement": {
-          "views": 839,
+          "views": 910,
           "reactions": 4
         },
         "sentiment": "neutral"
@@ -3555,10 +3893,20 @@
         "publishedAt": "2026-11-30T08:20:49Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2180,
-          "reactions": 20
+          "views": 2400,
+          "reactions": 22
         },
         "sentiment": "positive"
+      },
+      {
+        "id": "c667fc20e973ca22687b",
+        "title": "Приглашаете на каток в Зауралку: Солнцев отреагировал на доклад мэра Оренбурга",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZkx0OEkzYjlra2Z0X2daMUhJakZPRUNVNy1NZ0RqaEhUUl9MRWJka3B4QWNYeHVDcFdOT2gzd3E4VWdUQkk5TXdHdGM4dEpyQzNrN3NGb3dQYlV0QU04Q2hrNE5WRWJwWE9UUFV1Ri05UHNOdDVsTmk2RFlDUEphU1V0YWh6ejVwN242S0hLMU5pOGhSUjE4Zk5QY0N0Z0JFbjg0Rkpn?oc=5",
+        "source": "RIA56",
+        "sourceUrl": "https://ria56.ru",
+        "publishedAt": "2026-11-30T08:09:55Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "dcc0ad7e4515642fdf45",
@@ -3619,8 +3967,8 @@
         "publishedAt": "2026-11-30T06:03:50Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2220,
-          "reactions": 46
+          "views": 2420,
+          "reactions": 47
         },
         "sentiment": "neutral"
       },
@@ -3773,7 +4121,7 @@
       {
         "id": "0c33d798a26a15846cc7",
         "title": "В Центральном парке Тулы начали заливать катки",
-        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQajUwQjZMa1RpV3FjODFubUpGQ0IzRFlwTFFSMkxwZWpIcVVOWlhtOURuMGlMV1lOMkNMZV9na2ZDZUlVeUJtcFUzbUdVWjBLUUY2WmJLYTFMczhvOFhwbVllYy14Zm9SQWpIWGZFUTZlaUYydXFfVTg3M0xvWDBvVW9WX1FNNXZ4cjlrR9IBkgFBVV95cUxPN0EweWZNUnNnQXFBSmtCR1I0STROZU5URmpnczd6UlA4T2NsMDNucm9wOHJaUVlzRDAzcXBNeEFfTG9vSEFkakhQVEZuYmdwVUozdnAtYktZUkVlemR4eXpCSTRhOEV4d1ZiWkZBNG9nanFjSzk4SHVOT1JxLUJhMFd3clVRV3BFcXJ5eXRtUG9PQQ?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPN0EweWZNUnNnQXFBSmtCR1I0STROZU5URmpnczd6UlA4T2NsMDNucm9wOHJaUVlzRDAzcXBNeEFfTG9vSEFkakhQVEZuYmdwVUozdnAtYktZUkVlemR4eXpCSTRhOEV4d1ZiWkZBNG9nanFjSzk4SHVOT1JxLUJhMFd3clVRV3BFcXJ5eXRtUG9PQdIBkgFBVV95cUxPN0EweWZNUnNnQXFBSmtCR1I0STROZU5URmpnczd6UlA4T2NsMDNucm9wOHJaUVlzRDAzcXBNeEFfTG9vSEFkakhQVEZuYmdwVUozdnAtYktZUkVlemR4eXpCSTRhOEV4d1ZiWkZBNG9nanFjSzk4SHVOT1JxLUJhMFd3clVRV3BFcXJ5eXRtUG9PQQ?oc=5",
         "source": "MySlo",
         "sourceUrl": "https://myslo.ru",
         "publishedAt": "2026-11-29T14:34:00Z",
@@ -3853,7 +4201,7 @@
         "publishedAt": "2026-11-29T12:06:46Z",
         "via": "Telegram",
         "engagement": {
-          "views": 7370,
+          "views": 7680,
           "reactions": 38
         },
         "sentiment": "neutral"
@@ -3867,8 +4215,8 @@
         "publishedAt": "2026-11-29T12:06:31Z",
         "via": "Telegram",
         "engagement": {
-          "views": 1700,
-          "reactions": 47
+          "views": 1900,
+          "reactions": 49
         },
         "sentiment": "neutral"
       },
@@ -3881,9 +4229,9 @@
         "publishedAt": "2026-11-29T11:50:00Z",
         "via": "VK",
         "engagement": {
-          "views": 1370,
+          "views": 1504,
           "reactions": 21,
-          "forwards": 3,
+          "forwards": 4,
           "comments": 0
         },
         "sentiment": "neutral"
@@ -3957,7 +4305,7 @@
         "publishedAt": "2026-11-29T09:06:01Z",
         "via": "Telegram",
         "engagement": {
-          "views": 5010,
+          "views": 5190,
           "reactions": 41
         },
         "sentiment": "neutral"
@@ -4168,7 +4516,7 @@
         "id": "520ac1a630b9757754bd",
         "title": "Песков, Навка, Малахов, Пересильд и другие звезды. Как прошло открытие ГУМ-катка на Красной площади: фоторепортаж",
         "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMV2w4MnFMZ1lfaUZMSVNNXzEtTnNKQ0x0aHBSWC12bmp0Zll4eENPTnY2cFpkdWROelQ3djY1X1ZJcFhjTDhLVl9XQmRHb0hYazktMS1XWUZSSFE?oc=5",
-        "source": "MSK1.RU",
+        "source": "МСК1.ру",
         "sourceUrl": "https://msk1.ru",
         "publishedAt": "2026-11-28T17:30:00Z",
         "via": "Google News RSS",
@@ -4245,6 +4593,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "8e08997516cdc047b797",
+        "title": "Чем разочаровывает каток в Коломенском: залог за прокат коньков, цена билетов, качество льда - 28 ноября 2026",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE43ZFpkbUhPVWhXLW1veDBkemdramw4djRjTENONnQ1cnRLcm01eWdGcWZZaFVFU3F6SldwYmJiWkplaHJwcHpfeTJnN3pWUHc5Q1ZyQ0NKQk01bENE?oc=5",
+        "source": "МСК1.ру",
+        "sourceUrl": "https://msk1.ru",
+        "publishedAt": "2026-11-28T14:45:33Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "51a52a6c47fd75729f30",
         "title": "На Рязанской ВДНХ начали монтировать каток",
         "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ZcnNUVTY3MThFbnFPTmtkYXVqemp6czBRMFZPaHAzQVcyWjJvcGRvSHBqRUJfMFhodzVfWDdubU1BYUdTa0VsSzdVSHlYMmJiMUVyLUlIWFJOUQ?oc=5",
@@ -4273,7 +4631,7 @@
         "publishedAt": "2026-11-28T13:31:09Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2160,
+          "views": 2260,
           "reactions": 32
         },
         "sentiment": "neutral"
@@ -4495,7 +4853,7 @@
       {
         "id": "bf9aa719c29e8fcc2f71",
         "title": "В музее-заповеднике «Коломенское» открылся каток длиной 1,7 километра / Новости города / Сайт Москвы",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9yekJjUkpXRENQR3E4RGZYbms5RV82MmdGUHZIcTRwc0JiQW9vc3dYNXRZbG52aXlqa2Z4anRLNmVoZjNGc21UMzE4STNGTnRk?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5CbUtfTXpxOFZPbnFEVkhsRFBaV2FRdzlfVWtoVlJNVDRJMlU1ZTEtMU9EdFBBTHRDYm00Qi00eV9nZmpORzFLMnVwbGNraHc?oc=5",
         "source": "Официальный сайт Мэра Москвы",
         "sourceUrl": "https://www.mos.ru",
         "publishedAt": "2026-11-28T07:01:01Z",
@@ -4615,7 +4973,7 @@
         "publishedAt": "2026-11-27T16:16:08Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2470,
+          "views": 2530,
           "reactions": 32
         },
         "sentiment": "neutral"
@@ -4649,7 +5007,7 @@
         "publishedAt": "2026-11-27T15:43:39Z",
         "via": "Telegram",
         "engagement": {
-          "views": 406,
+          "views": 421,
           "reactions": 0
         },
         "sentiment": "positive"
@@ -4675,6 +5033,20 @@
         "sentiment": "neutral"
       },
       {
+        "id": "ddc31e61488814f89c25",
+        "title": "🎉 Первые катки в Парках Москвы открыты! Сегодня вечером, 27 ноября, посетителей ждёт специальная программа: 🔹 Усадьба Воронцово , «Лайв!Каток» — иммерсивный исторический экскурс «Дворянский лёд» (19:00-21:00) 🔹 Сад «Эрми…",
+        "url": "https://t.me/moscowfests/12437",
+        "source": "Зима в Москве · Telegram",
+        "sourceUrl": "https://t.me/moscowfests",
+        "publishedAt": "2026-11-27T14:34:28Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 5300,
+          "reactions": 29
+        },
+        "sentiment": "positive"
+      },
+      {
         "id": "9dffa3c3418ede96043b",
         "title": "Всё самое яркое в Лужниках 28 и 29 ноября 🔥 28 - 29 ноября ⛸ Каток «Лужники» Гостей ждут более 16 000 квадратных метров льда, 16-метровая новогодняя ёлка со световым оформлением и подлёдный экран с подсветкой, мультимеди…",
         "url": "https://vk.ru/wall-29357706_18550",
@@ -4683,10 +5055,10 @@
         "publishedAt": "2026-11-27T14:29:13Z",
         "via": "VK",
         "engagement": {
-          "views": 1135,
+          "views": 1277,
           "reactions": 7,
           "forwards": 1,
-          "comments": 1
+          "comments": 3
         },
         "sentiment": "positive"
       },
@@ -4719,7 +5091,7 @@
         "publishedAt": "2026-11-27T14:00:56Z",
         "via": "VK",
         "engagement": {
-          "views": 4230,
+          "views": 4533,
           "reactions": 36,
           "forwards": 10,
           "comments": 26
@@ -4755,7 +5127,7 @@
         "publishedAt": "2026-11-27T13:53:51Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2550,
+          "views": 2600,
           "reactions": 8
         },
         "sentiment": "positive"
@@ -4823,7 +5195,7 @@
         "publishedAt": "2026-11-27T12:17:43Z",
         "via": "VK",
         "engagement": {
-          "views": 482,
+          "views": 519,
           "reactions": 41,
           "forwards": 7,
           "comments": 0
@@ -4863,7 +5235,7 @@
         "publishedAt": "2026-11-27T12:01:01Z",
         "via": "Telegram",
         "engagement": {
-          "views": 4220,
+          "views": 4400,
           "reactions": 26
         },
         "sentiment": "neutral"
@@ -5675,8 +6047,8 @@
         "publishedAt": "2026-11-26T07:46:22Z",
         "via": "VK",
         "engagement": {
-          "views": 2372,
-          "reactions": 5,
+          "views": 2476,
+          "reactions": 6,
           "forwards": 3,
           "comments": 0
         },
@@ -5701,7 +6073,7 @@
         "publishedAt": "2026-11-26T07:31:12Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2860,
+          "views": 2890,
           "reactions": 23
         },
         "sentiment": "neutral"
@@ -5740,7 +6112,7 @@
         "id": "4ab1e09d956b43925c9d",
         "title": "Игры, хороводы и фотосессии: на катках ЗАО откроют ледовый сезон / Новости города / Сайт Москвы",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBQS3ZZTTBDQXVHUngzeGd6ZWd1WFowNmd6SWRMa0VsZTNlV19PVGtIYXFkUlN1dmFsUWFYZUd3RzVrMmdHeHZWdmh5TnFmWk5h?oc=5",
-        "source": "Официальный сайт Мэра Москвы",
+        "source": "mos.ru",
         "sourceUrl": "https://www.mos.ru",
         "publishedAt": "2026-11-26T07:01:02Z",
         "via": "Google News RSS",
@@ -7440,7 +7812,7 @@
         "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE94dm4wQ1E2Y290cDlBTlJyd180NmRGWTFGVWZRRGhuQ1hZX09Yck1IWmxmcnZSRlR0R0M5V0VGNFNGa010MGFsWDFpMHpLanlVR0dRWjdqWQ?oc=5",
         "source": "Новгородские ведомости",
         "sourceUrl": "https://novvedomosti.ru",
-        "publishedAt": "2026-11-19T07:16:00Z",
+        "publishedAt": "2026-11-19T08:00:00Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
       },
@@ -8110,6 +8482,16 @@
         "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQMktDdFU2NTJxQlZZa0ZGdFc5T3JnUmZ5b2o1VkF6VUc5czFHcHExZndVVUROZnkxcUZsVTZCMXB5TUdReWVtdVhHemc2UDR3OVZtYU1pTVJ5akFhV0lpZmpfaG1DSnFNNm9tc2tBY1lWRUo4bEdUSEJxQmg3cjBWelF0VnhFT09uUkNF?oc=5",
         "source": "Москва. Северо-Запад",
         "sourceUrl": "https://szaopressa.ru",
+        "publishedAt": "2026-11-12T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "cef97d7733906b51d92c",
+        "title": "Каток в Новой Голландии в Петербурге откроется в ноябре",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1pOTI4VE54YkN6UGt6UTBuOExzUmZ4ODRyU0ZyaVNUZ05MN1lKX3VaSVk1RzZ0Nmk1SG1WWFpIQ3F2dk9oZG1NNGpaQ3BST0J3NW9VVkdpcw?oc=5",
+        "source": "Т—Ж",
+        "sourceUrl": "https://t-j.ru",
         "publishedAt": "2026-11-12T08:00:00Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
