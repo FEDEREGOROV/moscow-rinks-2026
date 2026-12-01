@@ -149,7 +149,7 @@
     const recent = candidates.filter(data => Date.now() - Date.parse(data.updatedAt || 0) < 2 * 60 * 60 * 1000);
     return (recent.length ? recent : candidates).sort((a,b) => {
       const available = data => Array.isArray(data.sources) ? data.sources.filter(item => item.ok).length : 0;
-      return available(b) - available(a) || Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0);
+      return Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0) || available(b) - available(a);
     })[0];
   };
   const waitForFullSync = async since => {
