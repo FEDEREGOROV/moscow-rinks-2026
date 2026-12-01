@@ -243,7 +243,9 @@ def update(previous: dict, found: list[dict], successful: set[str], failed_detai
         if offer_id in result:
             continue
         keep = dict(prior)
-        if prior["origin"] in successful and prior["source"] not in failed_details:
+        if prior.get("expiresOn") and prior["expiresOn"] < now[:10]:
+            keep["state"] = "expired"
+        elif prior["origin"] in successful and prior["source"] not in failed_details:
             keep["missingChecks"] = prior.get("missingChecks", 0) + 1
             keep["state"] = "removed" if keep["missingChecks"] >= 2 else "unconfirmed"
         else:

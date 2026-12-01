@@ -58,6 +58,11 @@ class PromotionParserTests(unittest.TestCase):
         self.assertEqual(result["items"][0]["details"], "Скидка 20%")
         self.assertEqual(result["items"][0]["firstSeen"], "2026-11-30T00:00:00Z")
 
+    def test_expired_offer_stays_archived_if_source_fails(self):
+        prior = promotions.item("aquaparks", "Аквапарк", "https://example.ru/actions/one/", "https://example.ru/actions/", "Акция в октябре", "Действует по 2 октября 2026 года", "2026-11-30T00:00:00Z")
+        result = promotions.update({"items": [prior]}, [], set(), set(), "2026-12-01T00:00:00Z")
+        self.assertEqual(result["items"][0]["state"], "expired")
+
 
 if __name__ == "__main__":
     unittest.main()
