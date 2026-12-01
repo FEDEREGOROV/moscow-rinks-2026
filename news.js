@@ -63,13 +63,14 @@
       toneLabel.className = `news-tone-label is-${item.sentiment}`;
       toneLabel.textContent = {positive:'Позитивная',negative:'Негативная',neutral:'Нейтральная'}[item.sentiment] || 'Нейтральная';
       meta.append(toneLabel);
-      if (item.via === 'Telegram' && item.engagement) {
+      if (['Telegram', 'VK'].includes(item.via) && item.engagement) {
         const stats = document.createElement('span');
         stats.className = 'news-engagement';
         const parts = [];
         if (Number.isFinite(item.engagement.views)) parts.push(`${item.engagement.views.toLocaleString('ru-RU')} просмотров`);
         if (Number.isFinite(item.engagement.reactions)) parts.push(`${item.engagement.reactions.toLocaleString('ru-RU')} реакций`);
         if (Number.isFinite(item.engagement.forwards)) parts.push(`${item.engagement.forwards.toLocaleString('ru-RU')} пересылок`);
+        if (Number.isFinite(item.engagement.comments)) parts.push(`${item.engagement.comments.toLocaleString('ru-RU')} комментариев`);
         stats.textContent = parts.join(' · ');
         if (parts.length) meta.append(stats);
       }
@@ -91,7 +92,16 @@
       sourceCount = data.sources.length;
       const available = data.sources.filter(item => item.ok).length;
       healthSummary.textContent = `· ${available} из ${sourceCount} доступны`;
-      healthList.replaceChildren(...data.sources.map(item => {
+      const sourceType = item => item.type || (item.url?.includes('t.me/') ? 'Telegram' : item.url?.includes('vk.ru/') ? 'VK' : item.url?.includes('news.google.com') ? 'Google News' : item.url?.includes('sitemap.xml') ? 'Официальный сайт' : 'СМИ / RSS');
+      const groups = ['Официальный сайт', 'СМИ / RSS', 'Google News', 'Telegram', 'VK'];
+      healthList.replaceChildren(...groups.map(type => {
+        const groupItems = data.sources.filter(item => sourceType(item) === type);
+        if (!groupItems.length) return null;
+        const section = document.createElement('section');
+        section.className = 'news-health-group';
+        const heading = document.createElement('h3');
+        heading.textContent = `${type} · ${groupItems.filter(item => item.ok).length} из ${groupItems.length} доступны`;
+        section.append(heading, ...groupItems.map(item => {
         const row = document.createElement('div');
         row.className = `news-health-row ${item.ok ? 'is-ok' : 'is-failed'}`;
         const link = document.createElement('a');
@@ -100,12 +110,15 @@
         link.rel = 'noopener noreferrer';
         link.textContent = item.name;
         const result = document.createElement('span');
-        result.textContent = item.ok ? `Доступен · ${item.count ?? 0} записей` : `Недоступен${item.error ? ` · ${item.error}` : ''}`;
+        const stale = item.lastPublishedAt && Date.now() - Date.parse(item.lastPublishedAt) > 30 * 86400000;
+        result.textContent = item.ok ? `Доступен · ${item.count ?? 0} записей${item.lastPublishedAt ? ` · последняя: ${formatDate(item.lastPublishedAt)}` : ''}${stale ? ' · давно не обновлялся' : ''}` : `Недоступен${item.error ? ` · ${item.error}` : ''}`;
         const checked = document.createElement('time');
         if (item.checkedAt) {checked.dateTime = item.checkedAt;checked.textContent = formatDate(item.checkedAt)}
         row.append(link,result,checked);
         return row;
-      }));
+        }));
+        return section;
+      }).filter(Boolean));
     }
     const chosen = source.value;
     source.replaceChildren(new Option('Все источники', 'all'), ...[...new Set(items.map(item => item.source))].sort((a,b) => a.localeCompare(b,'ru')).map(name => new Option(name,name)));

@@ -66,6 +66,30 @@ TELEGRAM_CHANNELS = (
     ("Парк Горького · Telegram", "gorkyparkmsk"),
     ("Москва 24 · Telegram", "infomoscow24"),
     ("Агентство «Москва» · Telegram", "moscownewsagency"),
+    ("Парк «Сокольники» · Telegram", "parksokolniki"),
+    ("Дептранс Москвы · Telegram", "DtRoad"),
+    ("Осторожно, Москва · Telegram", "ostorozhno_moskva"),
+    ("Бесплатная Москва · Telegram", "moscowafishi"),
+    ("Московские гуляки · Telegram", "Mosgul"),
+    ("Привет, не хочешь сходить? · Telegram", "privetpoidem"),
+    ("Мой спортивный район · Telegram", "moysportrayon"),
+    ("Зима в Москве · Telegram", "moscowfests"),
+    ("Московские сезоны · Telegram", "mskseasons"),
+    ("MoscowMap · Telegram", "MoscowMap"),
+    ("Москвач · Telegram", "moskwatch"),
+)
+VK_COMMUNITIES = (
+    ("ВДНХ · VK", "vdnh"),
+    ("Парк «Сокольники» · VK", "sokolpark"),
+    ("Москва 24 · VK", "m24"),
+    ("Лужники · VK", "luzhniki"),
+    ("Парк Горького · VK", "gorkypark"),
+    ("Агентство «Москва» · VK", "mskagency"),
+    ("Московские сезоны · VK", "moscowseasons"),
+    ("Дептранс Москвы · VK", "dtroad"),
+    ("Город Москва · VK", "mos"),
+    ("Мой спортивный район · VK", "moysportrayon"),
+    ("Московское метро · VK", "mosmetro"),
 )
 GLOBAL_SIGN_INTERMEDIATE = "https://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt"
 GLOBAL_SIGN_SHA256 = "d160e2de4e56cb10b66c1cb0adcb79cf93c78dcd9db30c2018220262c04063f9"
@@ -235,6 +259,46 @@ def collect_telegram_channel(label: str, channel: str, recent_cutoff: datetime) 
     return list(articles.values())
 
 
+def parse_vk_page(html_data: bytes, label: str, community: str) -> list[dict]:
+    page = html_data.decode("utf-8", "replace")
+    marker = "window.cur.apiPrefetchCache = "
+    start = page.find(marker)
+    if start < 0:
+        raise ValueError("Лента VK не найдена в открытой странице")
+    cache, _ = json.JSONDecoder().raw_decode(page[start + len(marker):])
+    wall = next((entry.get("response") for entry in cache if entry.get("method") == "wall.get"), None)
+    if not isinstance(wall, dict) or not isinstance(wall.get("items"), list):
+        raise ValueError("VK не отдал записи сообщества")
+    result = []
+    for post in wall["items"]:
+        content = clean_text(post.get("text"))
+        if not content or not isinstance(post.get("owner_id"), int) or not isinstance(post.get("id"), int):
+            continue
+        try:
+            published = datetime.fromtimestamp(post["date"], timezone.utc)
+        except (KeyError, ValueError, TypeError, OverflowError):
+            continue
+        url = f'https://vk.ru/wall{post["owner_id"]}_{post["id"]}'
+        engagement = {
+            "views": post.get("views", {}).get("count"),
+            "reactions": post.get("reactions", {}).get("count", post.get("likes", {}).get("count")),
+            "forwards": post.get("reposts", {}).get("count"),
+            "comments": post.get("comments", {}).get("count"),
+        }
+        result.append({
+            "id": hashlib.sha256(url.encode()).hexdigest()[:20],
+            "title": content[:220] + ("…" if len(content) > 220 else ""),
+            "url": url,
+            "source": label,
+            "sourceUrl": f"https://vk.ru/{community}",
+            "publishedAt": published.isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "via": "VK",
+            "engagement": engagement,
+            "matchText": content,
+        })
+    return result
+
+
 def parse_sitemap(xml_data: bytes, site: str, cutoff_date: str) -> list[tuple[str, str]]:
     root = ET.fromstring(xml_data)
     host = urllib.parse.urlparse(site).netloc
@@ -373,7 +437,7 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
                     feeds["luzhniki"].append(article)
                 if RINK_WORD.search(article["title"]):
                     feeds["rinks"].append(article)
-            sources.append({"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
+            sources.append({"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), "lastPublishedAt": max((article["publishedAt"] for article in found), default=None)})
             print(f"{label} RSS: {len(found)}", file=sys.stderr)
         except (OSError, ET.ParseError, ValueError) as error:
             sources.append({"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
@@ -393,10 +457,32 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
                     feeds["luzhniki"].append(article)
                 if RINK_WORD.search(content):
                     feeds["rinks"].append(article)
-            sources.append({"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
+            sources.append({"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), "lastPublishedAt": max(article["publishedAt"] for article in found)})
         except (OSError, ValueError) as error:
             sources.append({"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
             print(f"Не удалось получить Telegram {channel}: {error}", file=sys.stderr)
+    for label, community in VK_COMMUNITIES:
+        url = f"https://vk.ru/{community}"
+        try:
+            found = parse_vk_page(fetch(url), label, community)
+            if not found:
+                raise ValueError("В открытой ленте нет текстовых постов")
+            for article in found:
+                if article["publishedAt"] < cutoff:
+                    continue
+                content = article.pop("matchText")
+                article["sentiment"] = classify_sentiment(content)
+                if LUZHNIKI_WORD.search(content):
+                    feeds["luzhniki"].append(article)
+                if RINK_WORD.search(content):
+                    feeds["rinks"].append(article)
+            sources.append({"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), "lastPublishedAt": max(article["publishedAt"] for article in found)})
+        except (OSError, ValueError, json.JSONDecodeError) as error:
+            sources.append({"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
+            print(f"Не удалось получить VK {community}: {error}", file=sys.stderr)
+    for source in sources:
+        host = urllib.parse.urlparse(source["url"]).hostname or ""
+        source["type"] = "Telegram" if host == "t.me" else "VK" if host == "vk.ru" else "Google News" if host == "news.google.com" else "Официальный сайт" if source["url"].endswith("sitemap.xml") else "СМИ / RSS"
     return feeds, sources
 
 
@@ -411,7 +497,7 @@ def merge(old: list[dict], new: list[dict], cutoff: str) -> list[dict]:
         title = re.sub(r"\W+", " ", article.get("title", "").casefold()).strip()
         if not title:
             continue
-        key = ("telegram", article["url"]) if article.get("via") == "Telegram" else (publisher, title)
+        key = ("social", article["url"]) if article.get("via") in {"Telegram", "VK"} else (publisher, title)
         previous = by_story.get(key)
         priority = lambda item: 2 if str(item.get("via", "")).endswith(" sitemap") else 1 if item.get("via") != "Google News RSS" else 0
         if previous is None or priority(article) > priority(previous) or (priority(article) == priority(previous) and article["publishedAt"] >= previous["publishedAt"]):

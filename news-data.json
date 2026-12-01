@@ -1,203 +1,447 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T11:45:32Z",
+  "updatedAt": "2026-12-01T11:55:47Z",
   "sources": [
     {
       "name": "Лужники",
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "ok": true,
       "count": 29,
-      "checkedAt": "2026-12-01T11:45:35Z"
+      "checkedAt": "2026-12-01T11:55:48Z",
+      "type": "Официальный сайт"
     },
     {
       "name": "Аквакомплекс «Лужники»",
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "ok": true,
       "count": 35,
-      "checkedAt": "2026-12-01T11:45:49Z"
+      "checkedAt": "2026-12-01T11:55:52Z",
+      "type": "Официальный сайт"
     },
     {
       "name": "Google News: Лужники when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 44,
-      "checkedAt": "2026-12-01T11:45:55Z"
+      "checkedAt": "2026-12-01T11:55:54Z",
+      "type": "Google News"
     },
     {
       "name": "Google News: каток when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 98,
-      "checkedAt": "2026-12-01T11:45:57Z"
+      "checkedAt": "2026-12-01T11:55:58Z",
+      "type": "Google News"
     },
     {
       "name": "Google News: катки when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 96,
-      "checkedAt": "2026-12-01T11:45:58Z"
+      "count": 97,
+      "checkedAt": "2026-12-01T11:56:00Z",
+      "type": "Google News"
     },
     {
       "name": "Google News: каток Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 58,
-      "checkedAt": "2026-12-01T11:45:59Z"
+      "count": 98,
+      "checkedAt": "2026-12-01T11:56:03Z",
+      "type": "Google News"
     },
     {
       "name": "Google News: катки Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 75,
-      "checkedAt": "2026-12-01T11:46:01Z"
+      "count": 51,
+      "checkedAt": "2026-12-01T11:56:05Z",
+      "type": "Google News"
     },
     {
       "name": "Google News: ледовая площадка Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 49,
-      "checkedAt": "2026-12-01T11:46:02Z"
+      "count": 48,
+      "checkedAt": "2026-12-01T11:56:07Z",
+      "type": "Google News"
     },
     {
       "name": "Google News: ГУМ-каток when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 48,
-      "checkedAt": "2026-12-01T11:46:04Z"
+      "count": 50,
+      "checkedAt": "2026-12-01T11:56:08Z",
+      "type": "Google News"
     },
     {
       "name": "Москва 24",
       "url": "https://www.m24.ru/rss.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:46:07Z"
+      "checkedAt": "2026-12-01T11:56:10Z",
+      "lastPublishedAt": "2026-12-01T11:54:00Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "РИА Новости",
       "url": "https://ria.ru/export/rss2/index.xml",
       "ok": true,
       "count": 20,
-      "checkedAt": "2026-12-01T11:46:08Z"
+      "checkedAt": "2026-12-01T11:56:10Z",
+      "lastPublishedAt": "2026-12-01T11:54:39Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "Российская газета",
       "url": "https://rg.ru/xml/index.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:46:10Z"
+      "checkedAt": "2026-12-01T11:56:10Z",
+      "lastPublishedAt": "2026-12-01T11:55:03Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "Агентство «Москва»",
       "url": "https://www.mskagency.ru/rss/index.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:46:13Z"
+      "checkedAt": "2026-12-01T11:56:11Z",
+      "lastPublishedAt": "2026-12-01T11:52:03Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "Агентство «Москва»: общество",
       "url": "https://www.mskagency.ru/rss/society.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:46:15Z"
+      "checkedAt": "2026-12-01T11:56:12Z",
+      "lastPublishedAt": "2026-12-01T11:52:03Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "Агентство «Москва»: культура",
       "url": "https://www.mskagency.ru/rss/culture.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:46:17Z"
+      "checkedAt": "2026-12-01T11:56:12Z",
+      "lastPublishedAt": "2026-12-01T11:05:03Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "Ведомости",
       "url": "https://www.vedomosti.ru/rss/news",
       "ok": true,
       "count": 200,
-      "checkedAt": "2026-12-01T11:46:19Z"
+      "checkedAt": "2026-12-01T11:56:12Z",
+      "lastPublishedAt": "2026-12-01T11:55:02Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "Коммерсантъ",
       "url": "https://www.kommersant.ru/rss/news.xml",
       "ok": true,
-      "count": 469,
-      "checkedAt": "2026-12-01T11:46:20Z"
+      "count": 472,
+      "checkedAt": "2026-12-01T11:56:13Z",
+      "lastPublishedAt": "2026-12-01T11:50:31Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "РБК",
       "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
       "ok": true,
       "count": 30,
-      "checkedAt": "2026-12-01T11:46:25Z"
+      "checkedAt": "2026-12-01T11:56:13Z",
+      "lastPublishedAt": "2026-12-01T11:53:58Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "Вечерняя Москва",
       "url": "https://vm.ru/rss",
       "ok": true,
       "count": 60,
-      "checkedAt": "2026-12-01T11:46:27Z"
+      "checkedAt": "2026-12-01T11:56:13Z",
+      "lastPublishedAt": "2026-12-01T11:55:35Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "РИАМО",
       "url": "https://riamo.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:46:28Z"
+      "checkedAt": "2026-12-01T11:56:13Z",
+      "lastPublishedAt": "2026-12-01T11:51:00Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "Московский комсомолец",
       "url": "https://www.mk.ru/rss/index.xml",
-      "ok": false,
-      "count": 0,
-      "error": "<urlopen error timed out>",
-      "checkedAt": "2026-12-01T11:47:37Z"
+      "ok": true,
+      "count": 75,
+      "checkedAt": "2026-12-01T11:56:14Z",
+      "lastPublishedAt": "2026-12-01T13:14:33Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "360.ru",
       "url": "https://360.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:47:38Z"
+      "checkedAt": "2026-12-01T11:56:14Z",
+      "lastPublishedAt": "2026-12-01T11:50:00Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "Известия",
       "url": "https://iz.ru/xml/rss/all.xml",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:47:39Z"
+      "checkedAt": "2026-12-01T11:56:14Z",
+      "lastPublishedAt": "2026-12-01T11:52:02Z",
+      "type": "СМИ / RSS"
     },
     {
       "name": "Лужники · Telegram",
       "url": "https://t.me/s/luzhniki_life",
       "ok": true,
       "count": 12,
-      "checkedAt": "2026-12-01T11:47:41Z"
+      "checkedAt": "2026-12-01T11:56:15Z",
+      "lastPublishedAt": "2026-12-01T09:25:35Z",
+      "type": "Telegram"
     },
     {
       "name": "ВДНХ · Telegram",
       "url": "https://t.me/s/vdnh_moscow",
       "ok": true,
       "count": 18,
-      "checkedAt": "2026-12-01T11:47:43Z"
+      "checkedAt": "2026-12-01T11:56:16Z",
+      "lastPublishedAt": "2026-12-01T10:21:27Z",
+      "type": "Telegram"
     },
     {
       "name": "Парк Горького · Telegram",
       "url": "https://t.me/s/gorkyparkmsk",
       "ok": true,
       "count": 9,
-      "checkedAt": "2026-12-01T11:47:43Z"
+      "checkedAt": "2026-12-01T11:56:17Z",
+      "lastPublishedAt": "2026-12-01T06:00:58Z",
+      "type": "Telegram"
     },
     {
       "name": "Москва 24 · Telegram",
       "url": "https://t.me/s/infomoscow24",
       "ok": true,
-      "count": 47,
-      "checkedAt": "2026-12-01T11:47:47Z"
+      "count": 48,
+      "checkedAt": "2026-12-01T11:56:20Z",
+      "lastPublishedAt": "2026-12-01T11:50:05Z",
+      "type": "Telegram"
     },
     {
       "name": "Агентство «Москва» · Telegram",
       "url": "https://t.me/s/moscownewsagency",
       "ok": true,
       "count": 46,
-      "checkedAt": "2026-12-01T11:47:51Z"
+      "checkedAt": "2026-12-01T11:56:22Z",
+      "lastPublishedAt": "2026-12-01T11:37:01Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "Парк «Сокольники» · Telegram",
+      "url": "https://t.me/s/parksokolniki",
+      "ok": true,
+      "count": 9,
+      "checkedAt": "2026-12-01T11:56:23Z",
+      "lastPublishedAt": "2026-12-01T09:40:21Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "Дептранс Москвы · Telegram",
+      "url": "https://t.me/s/DtRoad",
+      "ok": true,
+      "count": 29,
+      "checkedAt": "2026-12-01T11:56:25Z",
+      "lastPublishedAt": "2026-12-01T11:01:01Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "Осторожно, Москва · Telegram",
+      "url": "https://t.me/s/ostorozhno_moskva",
+      "ok": true,
+      "count": 28,
+      "checkedAt": "2026-12-01T11:56:27Z",
+      "lastPublishedAt": "2026-12-01T11:33:03Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "Бесплатная Москва · Telegram",
+      "url": "https://t.me/s/moscowafishi",
+      "ok": true,
+      "count": 20,
+      "checkedAt": "2026-12-01T11:56:27Z",
+      "lastPublishedAt": "2026-12-01T10:04:31Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "Московские гуляки · Telegram",
+      "url": "https://t.me/s/Mosgul",
+      "ok": true,
+      "count": 21,
+      "checkedAt": "2026-12-01T11:56:30Z",
+      "lastPublishedAt": "2026-12-01T10:12:01Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "Привет, не хочешь сходить? · Telegram",
+      "url": "https://t.me/s/privetpoidem",
+      "ok": true,
+      "count": 8,
+      "checkedAt": "2026-12-01T11:56:30Z",
+      "lastPublishedAt": "2026-12-01T09:25:45Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "Мой спортивный район · Telegram",
+      "url": "https://t.me/s/moysportrayon",
+      "ok": true,
+      "count": 16,
+      "checkedAt": "2026-12-01T11:56:31Z",
+      "lastPublishedAt": "2026-12-01T07:32:29Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "Зима в Москве · Telegram",
+      "url": "https://t.me/s/moscowfests",
+      "ok": true,
+      "count": 4,
+      "checkedAt": "2026-12-01T11:56:32Z",
+      "lastPublishedAt": "2026-11-30T13:40:44Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "Московские сезоны · Telegram",
+      "url": "https://t.me/s/mskseasons",
+      "ok": true,
+      "count": 7,
+      "checkedAt": "2026-12-01T11:56:33Z",
+      "lastPublishedAt": "2026-12-01T11:52:01Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "MoscowMap · Telegram",
+      "url": "https://t.me/s/MoscowMap",
+      "ok": true,
+      "count": 39,
+      "checkedAt": "2026-12-01T11:56:34Z",
+      "lastPublishedAt": "2026-12-01T11:27:33Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "Москвач · Telegram",
+      "url": "https://t.me/s/moskwatch",
+      "ok": true,
+      "count": 14,
+      "checkedAt": "2026-12-01T11:56:35Z",
+      "lastPublishedAt": "2026-12-01T11:14:10Z",
+      "type": "Telegram"
+    },
+    {
+      "name": "ВДНХ · VK",
+      "url": "https://vk.ru/vdnh",
+      "ok": true,
+      "count": 7,
+      "checkedAt": "2026-12-01T11:56:36Z",
+      "lastPublishedAt": "2026-12-01T08:00:01Z",
+      "type": "VK"
+    },
+    {
+      "name": "Парк «Сокольники» · VK",
+      "url": "https://vk.ru/sokolpark",
+      "ok": true,
+      "count": 8,
+      "checkedAt": "2026-12-01T11:56:36Z",
+      "lastPublishedAt": "2026-12-01T09:41:04Z",
+      "type": "VK"
+    },
+    {
+      "name": "Москва 24 · VK",
+      "url": "https://vk.ru/m24",
+      "ok": true,
+      "count": 10,
+      "checkedAt": "2026-12-01T11:56:37Z",
+      "lastPublishedAt": "2026-12-01T11:49:20Z",
+      "type": "VK"
+    },
+    {
+      "name": "Лужники · VK",
+      "url": "https://vk.ru/luzhniki",
+      "ok": true,
+      "count": 9,
+      "checkedAt": "2026-12-01T11:56:38Z",
+      "lastPublishedAt": "2026-12-01T09:41:12Z",
+      "type": "VK"
+    },
+    {
+      "name": "Парк Горького · VK",
+      "url": "https://vk.ru/gorkypark",
+      "ok": true,
+      "count": 9,
+      "checkedAt": "2026-12-01T11:56:38Z",
+      "lastPublishedAt": "2026-12-01T06:00:03Z",
+      "type": "VK"
+    },
+    {
+      "name": "Агентство «Москва» · VK",
+      "url": "https://vk.ru/mskagency",
+      "ok": true,
+      "count": 10,
+      "checkedAt": "2026-12-01T11:56:39Z",
+      "lastPublishedAt": "2026-12-01T11:00:01Z",
+      "type": "VK"
+    },
+    {
+      "name": "Московские сезоны · VK",
+      "url": "https://vk.ru/moscowseasons",
+      "ok": true,
+      "count": 8,
+      "checkedAt": "2026-12-01T11:56:40Z",
+      "lastPublishedAt": "2026-11-30T12:29:03Z",
+      "type": "VK"
+    },
+    {
+      "name": "Дептранс Москвы · VK",
+      "url": "https://vk.ru/dtroad",
+      "ok": true,
+      "count": 10,
+      "checkedAt": "2026-12-01T11:56:40Z",
+      "lastPublishedAt": "2026-12-01T11:00:00Z",
+      "type": "VK"
+    },
+    {
+      "name": "Город Москва · VK",
+      "url": "https://vk.ru/mos",
+      "ok": true,
+      "count": 8,
+      "checkedAt": "2026-12-01T11:56:42Z",
+      "lastPublishedAt": "2026-12-01T11:50:00Z",
+      "type": "VK"
+    },
+    {
+      "name": "Мой спортивный район · VK",
+      "url": "https://vk.ru/moysportrayon",
+      "ok": true,
+      "count": 10,
+      "checkedAt": "2026-12-01T11:56:42Z",
+      "lastPublishedAt": "2026-12-01T07:52:02Z",
+      "type": "VK"
+    },
+    {
+      "name": "Московское метро · VK",
+      "url": "https://vk.ru/mosmetro",
+      "ok": true,
+      "count": 9,
+      "checkedAt": "2026-12-01T11:56:43Z",
+      "lastPublishedAt": "2026-12-01T10:00:02Z",
+      "type": "VK"
     }
   ],
   "feeds": {
@@ -213,6 +457,22 @@
         "sentiment": "neutral"
       },
       {
+        "id": "92dfab5b9f5f9d6a22e0",
+        "title": "Зима официально началась 😍 Мандарины — ✔️ Тёплая шапка и варежки — ✔️ А коньки? 🙈 Если ещё не достали — самое время! Каток «Лужники» приглашает вас на лёд! 🧊 Для вас: ▫️единственный в России мультимедийный каток площадью…",
+        "url": "https://vk.ru/wall-29357706_18561",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-12-01T09:41:12Z",
+        "via": "VK",
+        "engagement": {
+          "views": 116,
+          "reactions": 2,
+          "forwards": 0,
+          "comments": 0
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "754dc2c9977d334ce2e5",
         "title": "Зима официально началась 😍 Тёплая шапка и варежки — ✔️ Мандарины — ✔️ А коньки? 🙈 Если ещё не достали — самое время! Каток «Лужники» приглашает вас на лёд! 🧊 Для вас: 💜 единственный в России мультимедийный каток площадью…",
         "url": "https://t.me/luzhniki_life/5336",
@@ -221,8 +481,8 @@
         "publishedAt": "2026-12-01T09:25:35Z",
         "via": "Telegram",
         "engagement": {
-          "views": 711,
-          "reactions": 9
+          "views": 723,
+          "reactions": 10
         },
         "sentiment": "neutral"
       },
@@ -245,6 +505,36 @@
         "publishedAt": "2026-12-01T07:55:12Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
+      },
+      {
+        "id": "9e4f20a01c6face6f321",
+        "title": "Зимний сезон стартует уже сегодня! Этой зимой вас ждет 8 спортивных направлений, 110+ локаций, из них 65+ катков! Все мы с нетерпением ждали начала тренировок по катанию на коньках. Погода не подвела, и уже сегодня мы вы…",
+        "url": "https://vk.ru/wall-211658089_6099",
+        "source": "Мой спортивный район · VK",
+        "sourceUrl": "https://vk.ru/moysportrayon",
+        "publishedAt": "2026-12-01T07:52:02Z",
+        "via": "VK",
+        "engagement": {
+          "views": 302,
+          "reactions": 8,
+          "forwards": 3,
+          "comments": 0
+        },
+        "sentiment": "positive"
+      },
+      {
+        "id": "6215dc524e8ead9dd605",
+        "title": "Зимний сезон стартует уже сегодня! Этой зимой вас ждет 8 спортивных направлений, 110+ локаций, из них 65+ катков! Все мы с нетерпением ждали начала тренировок по катанию на коньках. Погода не подвела, и уже сегодня мы вы…",
+        "url": "https://t.me/moysportrayon/4321",
+        "source": "Мой спортивный район · Telegram",
+        "sourceUrl": "https://t.me/moysportrayon",
+        "publishedAt": "2026-12-01T07:32:29Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 7350,
+          "reactions": 69
+        },
+        "sentiment": "positive"
       },
       {
         "id": "36f211dba846ec070bad",
@@ -291,6 +581,66 @@
         "sentiment": "positive"
       },
       {
+        "id": "b89c3a171e04ba614953",
+        "title": "😍 Масштабный мультимедийный каток открылся в Лужниках Вас ждут ледовые аллеи с интерактивными инсталляциями, 16-метровая новогодняя ёлка, подлёдный экран, а также 3D-иллюминация на фасаде Большой спортивной арены ❤️ Подп…",
+        "url": "https://t.me/mosgul/26630",
+        "source": "Московские гуляки · Telegram",
+        "sourceUrl": "https://t.me/Mosgul",
+        "publishedAt": "2026-11-29T09:06:01Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 5010,
+          "reactions": 41
+        },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "ec7e25d7e4486005c56e",
+        "title": "С 2 января 2027 года изменятся тарифы на проезд в городском транспорте. Московский транспорт сегодня — это инновационный подвижной состав, надежность, безопасность, технологичность и передовые пассажирские сервисы. Кажды…",
+        "url": "https://vk.ru/wall-96196967_292809",
+        "source": "Дептранс Москвы · VK",
+        "sourceUrl": "https://vk.ru/dtroad",
+        "publishedAt": "2026-11-29T07:00:02Z",
+        "via": "VK",
+        "engagement": {
+          "views": 42817,
+          "reactions": 131,
+          "forwards": 52,
+          "comments": 74
+        },
+        "sentiment": "positive"
+      },
+      {
+        "id": "bb7e255cf930fb7a5751",
+        "title": "🤩 10:00 — Бег в ОК «Лужники» (16+) Выбрать площадку и зарегистрироваться вы можете на сайте и в боте .",
+        "url": "https://t.me/moysportrayon/4314",
+        "source": "Мой спортивный район · Telegram",
+        "sourceUrl": "https://t.me/moysportrayon",
+        "publishedAt": "2026-11-29T06:00:29Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 2630,
+          "reactions": 11
+        },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "33fc48a6e16f4529c13c",
+        "title": "👉 10:00 — Бег в ОК «Лужники» (16+) Выбрать площадку и зарегистрироваться вы можете на сайте [#alias|мойспортрайон.рф|мойспортрайон.рф]",
+        "url": "https://vk.ru/wall-211658089_6091",
+        "source": "Мой спортивный район · VK",
+        "sourceUrl": "https://vk.ru/moysportrayon",
+        "publishedAt": "2026-11-29T06:00:00Z",
+        "via": "VK",
+        "engagement": {
+          "views": 250,
+          "reactions": 3,
+          "forwards": 0,
+          "comments": 0
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "40ba9808fa0df1d77406",
         "title": "В «Лужниках» пройдет новогодний забег «Первый старт» 31 декабря",
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQT3ZVMWxwZ0xHSGc3RHl5THZzR0tWSXdkY3R3MWpOMjRSa3Rua25semRqVkFxTHM1UlZWbUdVSzBUNnh3aEltM0lNbXhKaVAwaDBadjhtb0Fmek43czd6N0c1bDlPMnpqblY2ZjNJWGdLc0tFM09Ya2lvREJPR2Y4eExId1NpU0FaUUFsWmRJY001Y19QTWRJVEt2SnFCenRaX3c?oc=5",
@@ -332,6 +682,22 @@
         "sourceUrl": "https://newsroom24.ru",
         "publishedAt": "2026-11-28T12:45:58Z",
         "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "6ed489a4060327dd1152",
+        "title": "🏃Пробежка на свежем воздухе, когда за окном прохладно, — это не испытание, а настоящая польза для организма❄: 🌬 Свежий воздух насыщает организм кислородом и добавляет бодрости. ❤ Бег тренирует сердце и сосуды, а прохладн…",
+        "url": "https://vk.ru/wall-211658089_6089",
+        "source": "Мой спортивный район · VK",
+        "sourceUrl": "https://vk.ru/moysportrayon",
+        "publishedAt": "2026-11-28T12:30:37Z",
+        "via": "VK",
+        "engagement": {
+          "views": 638,
+          "reactions": 9,
+          "forwards": 0,
+          "comments": 1
+        },
         "sentiment": "neutral"
       },
       {
@@ -429,6 +795,22 @@
         "sentiment": "neutral"
       },
       {
+        "id": "9dffa3c3418ede96043b",
+        "title": "Всё самое яркое в Лужниках 28 и 29 ноября 🔥 28 - 29 ноября ⛸ Каток «Лужники» Гостей ждут более 16 000 квадратных метров льда, 16-метровая новогодняя ёлка со световым оформлением и подлёдный экран с подсветкой, мультимеди…",
+        "url": "https://vk.ru/wall-29357706_18550",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-11-27T14:29:13Z",
+        "via": "VK",
+        "engagement": {
+          "views": 1135,
+          "reactions": 7,
+          "forwards": 1,
+          "comments": 1
+        },
+        "sentiment": "positive"
+      },
+      {
         "id": "c39eec19f495d28faf7a",
         "title": "Всё самое яркое в Лужниках 28 и 29 ноября 🔥 🩶 28 - 29 ноября ⛸ Каток «Лужники» Гостей ждут более 16 000 квадратных метров льда, 16-метровая новогодняя ёлка со световым оформлением и подлёдный экран с подсветкой, мультиме…",
         "url": "https://t.me/luzhniki_life/5322",
@@ -523,6 +905,22 @@
         "sentiment": "neutral"
       },
       {
+        "id": "9e464e52a3c1eb8af11d",
+        "title": "Каток «Лужники» открыт — пора кататься! 😍 Приезжайте за новогодним настроением — всё готово к вашему выходу на лёд. Основная и детская зоны катания, ледовые аллеи с мультимедийными инсталляциями, 16-метровая новогодняя ё…",
+        "url": "https://vk.ru/wall-29357706_18549",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-11-27T12:17:43Z",
+        "via": "VK",
+        "engagement": {
+          "views": 482,
+          "reactions": 41,
+          "forwards": 7,
+          "comments": 0
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "ac69d6da9ce21957af86",
         "title": "Каток «Лужники» открыт — пора кататься! 😍 Приезжайте за новогодним настроением — всё готово к вашему выходу на лёд. Основная и детская зоны катания, ледовые аллеи с мультимедийными инсталляциями, 16-метровая новогодняя ё…",
         "url": "https://t.me/luzhniki_life/5320",
@@ -545,6 +943,20 @@
         "publishedAt": "2026-11-27T07:10:26Z",
         "via": "Google News RSS",
         "sentiment": "positive"
+      },
+      {
+        "id": "73fc8ca0943e8dcd89cc",
+        "title": "Тренировки сегодня: 🤩 19:30 — Бег в ОК «Лужники» (18+) Выбрать площадку и зарегистрироваться вы можете на сайте и в боте .",
+        "url": "https://t.me/moysportrayon/4309",
+        "source": "Мой спортивный район · Telegram",
+        "sourceUrl": "https://t.me/moysportrayon",
+        "publishedAt": "2026-11-27T06:01:40Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 2960,
+          "reactions": 12
+        },
+        "sentiment": "neutral"
       },
       {
         "id": "59eb262fdb248b0021a4",
@@ -610,6 +1022,22 @@
         "sentiment": "positive"
       },
       {
+        "id": "710af88b6b3133262678",
+        "title": "Тимати и Егор Крид в Лужниках! 28 августа Тимати и Егор Крид впервые объединятся для совместного стадионного шоу в Лужниках. Хиты, которые знают многие наизусть, специальные гости, номера и масштаб, которого ещё не видел…",
+        "url": "https://vk.ru/wall-29357706_18548",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-11-26T13:18:31Z",
+        "via": "VK",
+        "engagement": {
+          "views": 4037,
+          "reactions": 15,
+          "forwards": 4,
+          "comments": 1
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "ff99e8fbf9893b13c113",
         "title": "Тимати и Егор Крид в Лужниках! 28 августа Тимати и Егор Крид впервые объединятся для совместного стадионного шоу в Лужниках. Хиты, которые знают многие наизусть, специальные гости, номера и масштаб, которого ещё не видел…",
         "url": "https://t.me/luzhniki_life/5319",
@@ -631,6 +1059,22 @@
         "sourceUrl": "https://www.timeout.ru",
         "publishedAt": "2026-11-26T09:31:21Z",
         "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "af8134c65140fe9deb37",
+        "title": "Билеты на Каток «Лужники» уже в продаже на сайте! Скорее выбирайте удобный сеанс, зовите друзей и готовьтесь кататься под открытым небом в самом сердце Москвы 😍 Билеты здесь: [#alias|clck.ru/3XE8Qj|https://clck.ru/3XE8Qj…",
+        "url": "https://vk.ru/wall-29357706_18547",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-11-26T07:46:22Z",
+        "via": "VK",
+        "engagement": {
+          "views": 2372,
+          "reactions": 5,
+          "forwards": 3,
+          "comments": 0
+        },
         "sentiment": "neutral"
       },
       {
@@ -763,6 +1207,22 @@
         "sentiment": "positive"
       },
       {
+        "id": "f4d4070322f2796af72e",
+        "title": "Актуальная схема движения по территории Лужников с 25 ноября по 1 марта 🔄 На схемах собрали все временные изменения движения и ограничения проезда, а также доступные беговые маршруты. 🖇 В комментариях закрепили схему дви…",
+        "url": "https://vk.ru/wall-29357706_18544",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-11-25T14:26:04Z",
+        "via": "VK",
+        "engagement": {
+          "views": 2489,
+          "reactions": 6,
+          "forwards": 1,
+          "comments": 1
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "5068264d56b8d1831dad",
         "title": "Тимати выступит в Лужниках: дата концерта, анонс в блоге, что известно о большом шоу рэпера",
         "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWUlxOExwUG5waV80VEVfQXVaQXN1ZEVvS1dsTFZuM3hTeGd6V3FDdTlVSnhiTlZHbWthSVpibkFfUnAtaUdfZnpYTEMzWHBkWGJfOWhqRkNkbUhXY2RmTEZXajhNb054NTVKRVpxaFZUV2ZKMWVQX3l5RV9HTW44d0taTkNMYVZxaFJGaW5pNDNfUUw5STMycA?oc=5",
@@ -827,6 +1287,22 @@
         "sentiment": "positive"
       },
       {
+        "id": "45507c1927318005aac7",
+        "title": "⛸ Каток «Лужники» — открытие 27 ноября! Совсем скоро единственный в России мультимедийный Каток «Лужники» откроет новый зимний сезон! Гостей ждут более 16 000 квадратных метров льда, 16-метровая новогодняя ёлка со светов…",
+        "url": "https://vk.ru/wall-29357706_18543",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-11-25T11:02:53Z",
+        "via": "VK",
+        "engagement": {
+          "views": 480,
+          "reactions": 24,
+          "forwards": 2,
+          "comments": 0
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "af342a92f89314e0e731",
         "title": "Звезды фигурного катания проведут мастер-классы в «Лужниках» / Новости города / Сайт Москвы",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE53WTJPdk4xUTVZaE5YQklWdWlpTnQwOXdUWWFhX2tYVlRuWlNnQ1p2MS05VUNzd3FNT0h0NjBLUlBSOGFza2V2Ri1hRHVLd3Mw?oc=5",
@@ -879,6 +1355,20 @@
         "publishedAt": "2026-11-25T06:01:02Z",
         "via": "Google News RSS",
         "sentiment": "positive"
+      },
+      {
+        "id": "d3d0d85f26992ee56fb9",
+        "title": "🤩 19:00 — Танцевальный фитнес на ВДНХ (16+) 🤩 19:00 — Танцевальный фитнес в «Место встречи \"София\"» (16+) 🤩 19:30 — Бег в ОК «Лужники» (16+) Выбрать площадку и зарегистрироваться вы можете на сайте и в боте .",
+        "url": "https://t.me/moysportrayon/4306",
+        "source": "Мой спортивный район · Telegram",
+        "sourceUrl": "https://t.me/moysportrayon",
+        "publishedAt": "2026-11-25T06:00:12Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 3390,
+          "reactions": 18
+        },
+        "sentiment": "neutral"
       },
       {
         "id": "43861017218410052179",
@@ -1056,7 +1546,7 @@
       {
         "id": "018c585f3a1ddd233cbf",
         "title": "Чёрная пятница: отдыхайте со скидкой до 50%",
-        "url": "https://aqua.luzhniki.ru/news/promo/chyornaya-pyatnica-otdyhajte-so-skidkoj-do-50/",
+        "url": "https://aqua.luzhniki.ru/news/news/chyornaya-pyatnica-otdyhajte-so-skidkoj-do-50/",
         "source": "Аквакомплекс «Лужники»",
         "sourceUrl": "https://aqua.luzhniki.ru/",
         "publishedAt": "2026-11-20",
@@ -1781,6 +2271,30 @@
     ],
     "rinks": [
       {
+        "id": "fb278241ebaa35836ca9",
+        "title": "🙂 Начинаем этот зимний сезон с добра: 5 и 6 декабря на Болотной площади пройдёт благотворительный фестиваль «Город неравнодушных» ❤️ 🎁 Центром притяжения станет ярмарка, на которой некоммерческие организации представят т…",
+        "url": "https://t.me/mskseasons/9829",
+        "source": "Московские сезоны · Telegram",
+        "sourceUrl": "https://t.me/mskseasons",
+        "publishedAt": "2026-12-01T11:52:01Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 80,
+          "reactions": 1
+        },
+        "sentiment": "positive"
+      },
+      {
+        "id": "66fc091e7e3734a37c99",
+        "title": "Катки с искусственным льдом начали открывать в Подмосковье",
+        "url": "https://360.ru/news/mosobl/katki-s-iskusstvennym-ldom-nachali-otkryvat-v-podmoskove/",
+        "source": "360.ru",
+        "sourceUrl": "https://360.ru/",
+        "publishedAt": "2026-12-01T11:47:00Z",
+        "via": "360.ru RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "63979dca48a4f0503d7a",
         "title": "В Перми в субботу откроются первые катки под открытым небом",
         "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9hZlBNei05d3dmQmFHRnktcVJiblBBdTk5NE14VGZfT1cwQmJ2bWZraE9fVFMwUFZMdG4xX0gyaUx5aFBJQmxvVg?oc=5",
@@ -1831,6 +2345,20 @@
         "sentiment": "neutral"
       },
       {
+        "id": "aa74258a6c259ba4c06d",
+        "title": "❄️ ❄️ Приглашаем отпраздновать 1-й день зимы на катке Северного речного вокзала! Уже сегодня, 1 декабря, вас ждут: 🔹 театрализованные шоу на льду 🔹 музыкальные выступления 🔹 катания в свете гирлянд Старт специальной прог…",
+        "url": "https://t.me/DtRoad/66097",
+        "source": "Дептранс Москвы · Telegram",
+        "sourceUrl": "https://t.me/DtRoad",
+        "publishedAt": "2026-12-01T10:31:01Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 2700,
+          "reactions": 34
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "98e758970d80b8ad01b9",
         "title": "«Зимний фест» возвращается: фестиваль Ильи Авербуха вновь объединит катки в разных городах",
         "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQY2N3QjZZMEpudTFOWkc0MDlLSDlWQ05RNGJrQTdBQnhmZHJfSlo0X3NnWFJKZEh6YWd5STFVZURIa01jM2NPZGhva2VDNk04ZjBzZW9FY0FhZHVxZHBENGxQblN4X3d1OE9HUVgwTW05ZUFmSDkzY2psRzdWT0tRM2Z3R1pfajRoZ2k0c0l1NVllcndiWkhWV0lYSVJ4cDFBb0Y1S2ROOHBocE9jMEVtOFZPM0JQZkZuVGNlOEhfMA?oc=5",
@@ -1841,6 +2369,20 @@
         "sentiment": "positive"
       },
       {
+        "id": "c33741e3e69f4a752bf8",
+        "title": "⛸ 48 катков с искусственным льдом и прокатом откроют в Подмосковье Сохраняйте!",
+        "url": "https://t.me/moscowmap/80150",
+        "source": "MoscowMap · Telegram",
+        "sourceUrl": "https://t.me/MoscowMap",
+        "publishedAt": "2026-12-01T10:26:59Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 120000,
+          "reactions": 0
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "546f5cf4ec4f8df51c81",
         "title": "☀️ Мороз и солнце — день чудесный, если провести его на катке ВДНХ! ❄️ С первым днем зимы, и до встречи на Главной выставке страны! 🏛 ВДНХ в МАХ Мы в соцсетях",
         "url": "https://t.me/vdnh_moscow/24573",
@@ -1849,7 +2391,7 @@
         "publishedAt": "2026-12-01T10:21:27Z",
         "via": "Telegram",
         "engagement": {
-          "views": 721,
+          "views": 763,
           "reactions": 16
         },
         "sentiment": "neutral"
@@ -1865,6 +2407,20 @@
         "sentiment": "neutral"
       },
       {
+        "id": "a64a1ae37e412235d3b2",
+        "title": "1 декабря парк Ходынское поле превратится в настоящую сказку. В этот день вместе с гостями парка откроется каток и зажгут огни главной ёлки! ⛸️ На катке вас ждёт большое ледовое шоу «Морозко. Новый дом» — знакомая с детс…",
+        "url": "https://t.me/moscowafishi/18190",
+        "source": "Бесплатная Москва · Telegram",
+        "sourceUrl": "https://t.me/moscowafishi",
+        "publishedAt": "2026-12-01T10:04:31Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 2940,
+          "reactions": 14
+        },
+        "sentiment": "positive"
+      },
+      {
         "id": "134e0ea34cd5e177f66a",
         "title": "Фото: в Петербурге открылся каток на Елагином острове",
         "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZ2NVcTFHbkt3Zy13OFpzMkxNLXdyM0pZZ2REUVY2MmYteE15cGc3R0tabnBSUlI2emlDcEJVenhmUE13ek1FNWdGMTNTcU9Jd3k1Umo0cjVBYXZBVVRQR05fVUh5T3FHSjBoTnltdlNaOUd4LWZGM1BLUGxkc3JsNkN0dVA0THFfMGJzU1RXQ3NWeG1zV1E?oc=5",
@@ -1872,6 +2428,22 @@
         "sourceUrl": "https://spbdnevnik.ru",
         "publishedAt": "2026-12-01T09:58:26Z",
         "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "92dfab5b9f5f9d6a22e0",
+        "title": "Зима официально началась 😍 Мандарины — ✔️ Тёплая шапка и варежки — ✔️ А коньки? 🙈 Если ещё не достали — самое время! Каток «Лужники» приглашает вас на лёд! 🧊 Для вас: ▫️единственный в России мультимедийный каток площадью…",
+        "url": "https://vk.ru/wall-29357706_18561",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-12-01T09:41:12Z",
+        "via": "VK",
+        "engagement": {
+          "views": 116,
+          "reactions": 2,
+          "forwards": 0,
+          "comments": 0
+        },
         "sentiment": "neutral"
       },
       {
@@ -1893,8 +2465,8 @@
         "publishedAt": "2026-12-01T09:25:35Z",
         "via": "Telegram",
         "engagement": {
-          "views": 711,
-          "reactions": 9
+          "views": 723,
+          "reactions": 10
         },
         "sentiment": "neutral"
       },
@@ -1939,6 +2511,22 @@
         "sentiment": "neutral"
       },
       {
+        "id": "9e4f20a01c6face6f321",
+        "title": "Зимний сезон стартует уже сегодня! Этой зимой вас ждет 8 спортивных направлений, 110+ локаций, из них 65+ катков! Все мы с нетерпением ждали начала тренировок по катанию на коньках. Погода не подвела, и уже сегодня мы вы…",
+        "url": "https://vk.ru/wall-211658089_6099",
+        "source": "Мой спортивный район · VK",
+        "sourceUrl": "https://vk.ru/moysportrayon",
+        "publishedAt": "2026-12-01T07:52:02Z",
+        "via": "VK",
+        "engagement": {
+          "views": 302,
+          "reactions": 8,
+          "forwards": 3,
+          "comments": 0
+        },
+        "sentiment": "positive"
+      },
+      {
         "id": "32a3210ba0a06fb6b26b",
         "title": "В Одинцовском округе открылись катки с искусственным льдом",
         "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOaDV6YUNhTzhEeUJlRWN0RldPRnJ1enpENWZGVkZQanBFUU1ZeGRHOXJ2RG1xWDVZUFNIR01HclU5b0lfVFU1UHZmWkJPRTlLTG5seGxQVVJ1OVhzSEtfbktMZ3NVMEM0a3BQSnRqQVlHT3VEdERLVU91TWR3MW9DejBMWHFNY1BBVWZB?oc=5",
@@ -1956,6 +2544,20 @@
         "sourceUrl": "https://atas.info",
         "publishedAt": "2026-12-01T07:47:00Z",
         "via": "Google News RSS",
+        "sentiment": "positive"
+      },
+      {
+        "id": "6215dc524e8ead9dd605",
+        "title": "Зимний сезон стартует уже сегодня! Этой зимой вас ждет 8 спортивных направлений, 110+ локаций, из них 65+ катков! Все мы с нетерпением ждали начала тренировок по катанию на коньках. Погода не подвела, и уже сегодня мы вы…",
+        "url": "https://t.me/moysportrayon/4321",
+        "source": "Мой спортивный район · Telegram",
+        "sourceUrl": "https://t.me/moysportrayon",
+        "publishedAt": "2026-12-01T07:32:29Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 7350,
+          "reactions": 69
+        },
         "sentiment": "positive"
       },
       {
@@ -1987,8 +2589,24 @@
         "publishedAt": "2026-12-01T06:00:58Z",
         "via": "Telegram",
         "engagement": {
-          "views": 683,
+          "views": 692,
           "reactions": 48
+        },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "d7a523420cb2c09f483c",
+        "title": "Официально: 1 декабря — наступила зима ❄ Ладно, ждали! Ради заснеженных пейзажей парка, морозного воздуха, новогоднего настроения и любимого катка. С вас ❤, если любите зиму!",
+        "url": "https://vk.ru/wall-27098092_71204",
+        "source": "Парк Горького · VK",
+        "sourceUrl": "https://vk.ru/gorkypark",
+        "publishedAt": "2026-12-01T06:00:03Z",
+        "via": "VK",
+        "engagement": {
+          "views": 515,
+          "reactions": 14,
+          "forwards": 0,
+          "comments": 0
         },
         "sentiment": "neutral"
       },
@@ -2093,6 +2711,22 @@
         "sentiment": "neutral"
       },
       {
+        "id": "dbe412aac2c76b861f0c",
+        "title": "Время вставать на коньки 💫 Главный мультимедийный каток страны ждет вас! Делимся актуальным расписанием сеансов, выбирайте удобное время и приезжайте кататься. ⛸ Что важно: ▫️работаем ежедневно ▫️каждый сеанс длится 2 ча…",
+        "url": "https://vk.ru/wall-29357706_18558",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-11-30T17:15:46Z",
+        "via": "VK",
+        "engagement": {
+          "views": 931,
+          "reactions": 3,
+          "forwards": 1,
+          "comments": 0
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "4fc8cb796af6b5e9a79f",
         "title": "Пять новых катков с искусственным льдом откроются в Подмосковье этой зимой",
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNZDBoVng3VzFIVlkyUUpaUzZzQzVLRXpvWFBVd1YyZzRjSmlUOEFfZy1ZMS1iajVUMUFPWGRvZUJaUWVNY2hCankxT0JzVFBsOF9jWi0wVHFGamtMOEdLbWIwOWgxeEwzTjdRM3dkODVaMDkwSHlndlBrNlRtX29XYnlid0cwRExEeGZJWXNra2FDeFFaNzE0TWg0Y29qSm9kdkNHTjc3MFRESzR6NDdsdkNsLTl2R0lNUE1XWVM4ckhiN3lWSmdfdA?oc=5",
@@ -2131,7 +2765,7 @@
         "publishedAt": "2026-11-30T16:35:17Z",
         "via": "Telegram",
         "engagement": {
-          "views": 1620,
+          "views": 1630,
           "reactions": 8
         },
         "sentiment": "neutral"
@@ -2145,6 +2779,20 @@
         "publishedAt": "2026-11-30T16:30:00Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
+      },
+      {
+        "id": "99a4a1a06ec8cfa9a330",
+        "title": "Каток с огромной медиаелкой откроется 5 декабря в кинопарке «Москино» на \"Соборной площади\" Вас ждет: ⭐️ Медиаелка высотой 12 метров из 184 светодиодных экранов. ⭐️ Советские киносказки на большом экране: «Морозко», «Вар…",
+        "url": "https://t.me/moscowafishi/18185",
+        "source": "Бесплатная Москва · Telegram",
+        "sourceUrl": "https://t.me/moscowafishi",
+        "publishedAt": "2026-11-30T16:01:01Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 8420,
+          "reactions": 30
+        },
+        "sentiment": "positive"
       },
       {
         "id": "0830c96c0bd4b3530a10",
@@ -2164,6 +2812,20 @@
         "sourceUrl": "https://mosreg.ru",
         "publishedAt": "2026-11-30T15:25:00Z",
         "via": "Google News RSS",
+        "sentiment": "positive"
+      },
+      {
+        "id": "22b80236f3f29d46b18b",
+        "title": "Открытие зимнего сезона в парке «Красная Пресня» пройдет громко и по-рокерски! «Рок-ёлка на льду» — большой зимний караоке-концерт под открытым небом. Праздничная классика в мощном живом звучании, лед, драйв и сотни голо…",
+        "url": "https://t.me/moscowafishi/18184",
+        "source": "Бесплатная Москва · Telegram",
+        "sourceUrl": "https://t.me/moscowafishi",
+        "publishedAt": "2026-11-30T15:10:32Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 7700,
+          "reactions": 18
+        },
         "sentiment": "positive"
       },
       {
@@ -2195,7 +2857,7 @@
         "publishedAt": "2026-11-30T14:59:58Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2000,
+          "views": 2010,
           "reactions": 10
         },
         "sentiment": "positive"
@@ -2208,6 +2870,22 @@
         "sourceUrl": "https://sportmail.ru",
         "publishedAt": "2026-11-30T14:54:37Z",
         "via": "Google News RSS",
+        "sentiment": "positive"
+      },
+      {
+        "id": "4987f2b8c59cd25baf87",
+        "title": "⛸ 5 декабря в кинопарке «Москино» начнет работать каток. Его площадь составляет более 3 тыс. м². Гости увидят 12-метровую елку из светодиодных экранов, а также посмотрят советские сказки на большом экране. 🙂 Кроме того, …",
+        "url": "https://vk.ru/wall-106849164_219166",
+        "source": "Город Москва · VK",
+        "sourceUrl": "https://vk.ru/mos",
+        "publishedAt": "2026-11-30T14:39:00Z",
+        "via": "VK",
+        "engagement": {
+          "views": 9000,
+          "reactions": 24,
+          "forwards": 4,
+          "comments": 3
+        },
         "sentiment": "positive"
       },
       {
@@ -2256,6 +2934,20 @@
         "sourceUrl": "https://xn--h1ahbddcoe3a.xn--p1ai",
         "publishedAt": "2026-11-30T13:49:00Z",
         "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "4873638f1a20ca908b01",
+        "title": "⛸️ Вот так прошло торжественное открытие катка на ВДНХ! Приходите рассекать лед и весело проводить время с семьей и друзьями. 🙂 График работы: со вторника по воскресенье. ❄️ Вход — по билетам.",
+        "url": "https://t.me/moscowfests/12456",
+        "source": "Зима в Москве · Telegram",
+        "sourceUrl": "https://t.me/moscowfests",
+        "publishedAt": "2026-11-30T13:40:44Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 4320,
+          "reactions": 35
+        },
         "sentiment": "neutral"
       },
       {
@@ -2373,6 +3065,38 @@
         "sentiment": "neutral"
       },
       {
+        "id": "e4c9539f50b38234564b",
+        "title": "⚡️План на пятницу: надеть театральную маску, зашнуровать коньки и закружиться на льду Парка Горького! Первый выход на лед в этом сезоне будет особенным: открываем 95-й ледовый сезон балом-маскарадом. Вечером 4 декабря ув…",
+        "url": "https://vk.ru/wall-27098092_71202",
+        "source": "Парк Горького · VK",
+        "sourceUrl": "https://vk.ru/gorkypark",
+        "publishedAt": "2026-11-30T12:30:00Z",
+        "via": "VK",
+        "engagement": {
+          "views": 798,
+          "reactions": 7,
+          "forwards": 2,
+          "comments": 0
+        },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "c606ef4af1e7c461c56a",
+        "title": "❄️ Новогодняя сказка оживает на московских улицах ❤️ 🎄 Последние приготовления к зимнему сезону: нарядные ёлки и красочная иллюминация уже преобразили столицу, а с 1 декабря она засияет в полную силу. 🎄 Множество точек п…",
+        "url": "https://vk.ru/wall-62002392_135410",
+        "source": "Московские сезоны · VK",
+        "sourceUrl": "https://vk.ru/moscowseasons",
+        "publishedAt": "2026-11-30T12:29:03Z",
+        "via": "VK",
+        "engagement": {
+          "views": 1591,
+          "reactions": 21,
+          "forwards": 4,
+          "comments": 2
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "0b0882d79339d219210f",
         "title": "Вокруг казанской Чаши появится большой каток «Ледовое кольцо»",
         "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPel83dFhjQ0VrODl3VllBV0FkdE1CaHRTME0tUGV6ME0wQUdPUE1ZNGthVVY1WGI2RU96SHpDMklsT2ZOMkhnMnlJQk1lU0xSLWVHb3RPYktUZWlNZHJia2I1cEE2dTNrenJFaU5fWllNU2RPVnYtaXkxRHgzS2pwWnp6dGlvdGV2NWZQdGxDM2VxRU5ibXBn?oc=5",
@@ -2473,6 +3197,36 @@
         "sentiment": "neutral"
       },
       {
+        "id": "e151d56849d338962f9c",
+        "title": "❗️Обновился адрес и координаты на катке в Сокольниках Небольшое уточнение: каток остаётся прежним, но у него обновились адрес и координаты. 📍 Каток в парке Сокольники 5-й Лучевой просек, д. 3, с. 2 Малый павильон проката…",
+        "url": "https://vk.ru/wall-211658089_6093",
+        "source": "Мой спортивный район · VK",
+        "sourceUrl": "https://vk.ru/moysportrayon",
+        "publishedAt": "2026-11-30T11:40:16Z",
+        "via": "VK",
+        "engagement": {
+          "views": 349,
+          "reactions": 4,
+          "forwards": 0,
+          "comments": 0
+        },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "aca55ef5c387cb6a2e0f",
+        "title": "❗️ Обновился адрес и координаты на катке в Сокольниках Небольшое уточнение: каток остаётся прежним , но у него обновились адрес и координаты. 📍 Каток в парке Сокольники 5-й Лучевой просек, д. 3, с. 2 Малый павильон прока…",
+        "url": "https://t.me/moysportrayon/4317",
+        "source": "Мой спортивный район · Telegram",
+        "sourceUrl": "https://t.me/moysportrayon",
+        "publishedAt": "2026-11-30T11:39:21Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 2450,
+          "reactions": 16
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "3eb6d46319e47e5c334b",
         "title": "Катки в нижегородских парках «Швейцария» и имени 1 Мая откроются 1 декабря",
         "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcVdTV2dpUFh5QVhyTzU2amJBS3RScXZpX056QXhpUkNjVDUxdjFLcXFyaEZUdG9wTGZiZnpFTm5pWVpxZWVmbVJJRUJDMjNLVV9WYkVGbXJxTm16SXZFeXd1M2lYVjY4OVNhcjZudmdLVkdOdDN5RmNiRW0xRHQ0QkctbzRwcXZTV0dfdmVSZTFOc1JIeUVwWEJETGNRekNJY3owLXF5YnpNUWc?oc=5",
@@ -2543,6 +3297,20 @@
         "sentiment": "neutral"
       },
       {
+        "id": "76657a9ec136ff5b5e34",
+        "title": "Верить в чудеса полезно и взрослым, и детям! ✨ 5 и 6 декабря Болотная площадь станет местом действия доброй зимней сказки, ведь именно здесь пройдёт благотворительный фестиваль «Город неравнодушных» ! В программе: благот…",
+        "url": "https://t.me/moscowfests/12454",
+        "source": "Зима в Москве · Telegram",
+        "sourceUrl": "https://t.me/moscowfests",
+        "publishedAt": "2026-11-30T10:20:43Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 4580,
+          "reactions": 20
+        },
+        "sentiment": "positive"
+      },
+      {
         "id": "689af2f0833dbb9068b2",
         "title": "Анна Семенович вышла на лед ГУМ-катка и поразила фанатов",
         "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWUI4TE9acDVoUjJfSUt2bnJZZU5RVlhRamhyUjgxQnRXdHl2S3owbDVZSzlzTEFFeGVXYkRISE5KUThVYjNuSFhuTjdLWEgzUV91dnNPTDhVQXJsZjl4XzBWR3FLQ19fMjNrZWhZNllZV1BZWExyQXJacU5YOE9tZWhqMDBNc1A4NmE4ZFo0aDhWN09IZzloSkNNdU5ZT1ZJSkJsOURQSQ?oc=5",
@@ -2551,6 +3319,20 @@
         "publishedAt": "2026-11-30T10:18:52Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
+      },
+      {
+        "id": "88fe36b8defda78f6d33",
+        "title": "Спасибо, что разделили с нами этот день 🤍 Открытие катка «Лед» состоялось благодаря всем, кто стал частью праздника: ведущему Василию Кузьмичу, DJ Мальцеву, студентам Академии Игоря Крутого, MEMARI, LIAZA, Roma Ricci, Ал…",
+        "url": "https://t.me/parksokolniki/15760",
+        "source": "Парк «Сокольники» · Telegram",
+        "sourceUrl": "https://t.me/parksokolniki",
+        "publishedAt": "2026-11-30T10:13:05Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 849,
+          "reactions": 25
+        },
+        "sentiment": "positive"
       },
       {
         "id": "e29630f60291b1005ffa",
@@ -2580,6 +3362,22 @@
         "sourceUrl": "https://agoch.ru",
         "publishedAt": "2026-11-30T10:01:05Z",
         "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "18ec4ad8abb7e3a71b11",
+        "title": "Как увлекательно встретить первый день зимы? На катке Северного речного вокзала! Во вторник, 1 декабря, приглашаем вас на вечернюю программу на льду. Готовим несколько ярких событий: 🔹 Мастер-класс по фигурному катанию о…",
+        "url": "https://vk.ru/wall-96196967_292954",
+        "source": "Дептранс Москвы · VK",
+        "sourceUrl": "https://vk.ru/dtroad",
+        "publishedAt": "2026-11-30T10:00:28Z",
+        "via": "VK",
+        "engagement": {
+          "views": 23217,
+          "reactions": 27,
+          "forwards": 2,
+          "comments": 1
+        },
         "sentiment": "neutral"
       },
       {
@@ -2693,6 +3491,36 @@
         "sentiment": "positive"
       },
       {
+        "id": "08e51081a2f0d823575a",
+        "title": "🎊 Новогодняя сказка оживает на московских улицах ❤️ 🎄 Последние приготовления к зимнему сезону: нарядные ёлки и красочная иллюминация уже преобразили столицу, а с 1 декабря она засияет в полную силу. 🙂 Множество точек пр…",
+        "url": "https://t.me/mskseasons/9823",
+        "source": "Московские сезоны · Telegram",
+        "sourceUrl": "https://t.me/mskseasons",
+        "publishedAt": "2026-11-30T08:32:36Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 835,
+          "reactions": 4
+        },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "e37598388c5ba9b6d058",
+        "title": "⭐ Как прошло открытие «Звездной зимы» на ВДНХ? Сказочно! Огни, музыка и танцы на льду. Мы вместе зажгли этот сезон! Пусть эта зима подарит вам больше поводов выйти из дома и провести время с близкими. Смотрите видео, вдо…",
+        "url": "https://vk.ru/wall-18517041_138381",
+        "source": "ВДНХ · VK",
+        "sourceUrl": "https://vk.ru/vdnh",
+        "publishedAt": "2026-11-30T08:26:07Z",
+        "via": "VK",
+        "engagement": {
+          "views": 6304,
+          "reactions": 126,
+          "forwards": 13,
+          "comments": 0
+        },
+        "sentiment": "positive"
+      },
+      {
         "id": "5da5c7e822c00beeb84d",
         "title": "⭐️ Как прошло открытие «Звездной зимы» на ВДНХ? Сказочно! Огни, музыка и танцы на льду. Мы вместе зажгли этот сезон! Пусть эта зима подарит вам больше поводов выйти из дома и провести время с близкими. Смотрите видео, вд…",
         "url": "https://t.me/vdnh_moscow/24551",
@@ -2765,8 +3593,24 @@
         "publishedAt": "2026-11-30T06:03:50Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2210,
+          "views": 2220,
           "reactions": 46
+        },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "5c86d56dec5df16ec112",
+        "title": "Доброе утро! ❄ Для вас зима на ВДНХ — это про… ❤ морозные прогулки по снежным аллеям 🎉 ярмарки, огни и праздничное настроение ⛄ каток ВДНХ, смех на льду и яркие эмоции Ваши варианты ждём в комментариях😉",
+        "url": "https://vk.ru/wall-18517041_138375",
+        "source": "ВДНХ · VK",
+        "sourceUrl": "https://vk.ru/vdnh",
+        "publishedAt": "2026-11-30T06:00:25Z",
+        "via": "VK",
+        "engagement": {
+          "views": 14414,
+          "reactions": 160,
+          "forwards": 11,
+          "comments": 7
         },
         "sentiment": "neutral"
       },
@@ -2903,7 +3747,7 @@
       {
         "id": "0c33d798a26a15846cc7",
         "title": "В Центральном парке Тулы начали заливать катки",
-        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQajUwQjZMa1RpV3FjODFubUpGQ0IzRFlwTFFSMkxwZWpIcVVOWlhtOURuMGlMV1lOMkNMZV9na2ZDZUlVeUJtcFUzbUdVWjBLUUY2WmJLYTFMczhvOFhwbVllYy14Zm9SQWpIWGZFUTZlaUYydXFfVTg3M0xvWDBvVW9WX1FNNXZ4cjlrR9IBkgFBVV95cUxPN0EweWZNUnNnQXFBSmtCR1I0STROZU5URmpnczd6UlA4T2NsMDNucm9wOHJaUVlzRDAzcXBNeEFfTG9vSEFkakhQVEZuYmdwVUozdnAtYktZUkVlemR4eXpCSTRhOEV4d1ZiWkZBNG9nanFjSzk4SHVOT1JxLUJhMFd3clVRV3BFcXJ5eXRtUG9PQQ?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPN0EweWZNUnNnQXFBSmtCR1I0STROZU5URmpnczd6UlA4T2NsMDNucm9wOHJaUVlzRDAzcXBNeEFfTG9vSEFkakhQVEZuYmdwVUozdnAtYktZUkVlemR4eXpCSTRhOEV4d1ZiWkZBNG9nanFjSzk4SHVOT1JxLUJhMFd3clVRV3BFcXJ5eXRtUG9PQdIBkgFBVV95cUxPN0EweWZNUnNnQXFBSmtCR1I0STROZU5URmpnczd6UlA4T2NsMDNucm9wOHJaUVlzRDAzcXBNeEFfTG9vSEFkakhQVEZuYmdwVUozdnAtYktZUkVlemR4eXpCSTRhOEV4d1ZiWkZBNG9nanFjSzk4SHVOT1JxLUJhMFd3clVRV3BFcXJ5eXRtUG9PQQ?oc=5",
         "source": "MySlo",
         "sourceUrl": "https://myslo.ru",
         "publishedAt": "2026-11-29T14:34:00Z",
@@ -2939,7 +3783,7 @@
         "publishedAt": "2026-11-29T13:31:38Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2360,
+          "views": 2370,
           "reactions": 25
         },
         "sentiment": "neutral"
@@ -2975,6 +3819,20 @@
         "sentiment": "positive"
       },
       {
+        "id": "4c2ddd86c43d4c2a851e",
+        "title": "❄️ ❄️ Как увлекательно встретить первый день зимы? На катке Северного речного вокзала! Во вторник, 1 декабря, приглашаем вас на вечернюю программу на льду. Готовим несколько ярких событий: 🔹 Мастер-класс по фигурному кат…",
+        "url": "https://t.me/DtRoad/66039",
+        "source": "Дептранс Москвы · Telegram",
+        "sourceUrl": "https://t.me/DtRoad",
+        "publishedAt": "2026-11-29T12:06:46Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 7370,
+          "reactions": 38
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "10db145e87d99d247c3c",
         "title": "Сюрпризы к открытию катка не заканчиваются: 5 декабря на льду Парка Горького впервые пройдут свадебные церемонии 💍 На нашем катке распишутся три пары: жених и невеста будут на коньках. Молодожены обменяются кольцами в ок…",
         "url": "https://t.me/gorkyparkmsk/14952",
@@ -2985,6 +3843,22 @@
         "engagement": {
           "views": 1700,
           "reactions": 47
+        },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "3c72abeac99218ad698d",
+        "title": "Сюрпризы к открытию катка не заканчиваются: 5 декабря на льду Парка Горького впервые пройдут свадебные церемонии 💍 На нашем катке распишутся три пары: жених и невеста будут на коньках. Молодожены обменяются кольцами в ок…",
+        "url": "https://vk.ru/wall-27098092_71200",
+        "source": "Парк Горького · VK",
+        "sourceUrl": "https://vk.ru/gorkypark",
+        "publishedAt": "2026-11-29T11:50:00Z",
+        "via": "VK",
+        "engagement": {
+          "views": 1365,
+          "reactions": 21,
+          "forwards": 3,
+          "comments": 0
         },
         "sentiment": "neutral"
       },
@@ -3046,6 +3920,36 @@
         "sourceUrl": "https://vk.ru",
         "publishedAt": "2026-11-29T09:45:00Z",
         "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "b89c3a171e04ba614953",
+        "title": "😍 Масштабный мультимедийный каток открылся в Лужниках Вас ждут ледовые аллеи с интерактивными инсталляциями, 16-метровая новогодняя ёлка, подлёдный экран, а также 3D-иллюминация на фасаде Большой спортивной арены ❤️ Подп…",
+        "url": "https://t.me/mosgul/26630",
+        "source": "Московские гуляки · Telegram",
+        "sourceUrl": "https://t.me/Mosgul",
+        "publishedAt": "2026-11-29T09:06:01Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 5010,
+          "reactions": 41
+        },
+        "sentiment": "neutral"
+      },
+      {
+        "id": "49a9710488530061e4ca",
+        "title": "Мама, этот день для тебя 🩷 Пригласите ее на каток «Лед» в парке «Сокольники» и проведите воскресенье вдвоем — за разговорами, катанием и приятными моментами! Приобрести билет ([#alias|bilet.mos.ru/event/7458...|https://b…",
+        "url": "https://vk.ru/wall-39446630_67238",
+        "source": "Парк «Сокольники» · VK",
+        "sourceUrl": "https://vk.ru/sokolpark",
+        "publishedAt": "2026-11-29T08:09:31Z",
+        "via": "VK",
+        "engagement": {
+          "views": 1073,
+          "reactions": 14,
+          "forwards": 1,
+          "comments": 4
+        },
         "sentiment": "neutral"
       },
       {
@@ -3111,6 +4015,20 @@
         "publishedAt": "2026-11-29T01:37:30Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
+      },
+      {
+        "id": "e1766e41da17c0cfc6c0",
+        "title": "ГУМ-каток и ГУМ-ярмарка открылись сегодня на Красной площади Видео kary_noss Бесплатная Москва | Подписаться",
+        "url": "https://t.me/moscowafishi/18172",
+        "source": "Бесплатная Москва · Telegram",
+        "sourceUrl": "https://t.me/moscowafishi",
+        "publishedAt": "2026-11-28T21:46:39Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 11000,
+          "reactions": 97
+        },
+        "sentiment": "positive"
       },
       {
         "id": "44845220df642482bf4d",
@@ -3540,7 +4458,7 @@
       },
       {
         "id": "e91dda167c5b9e306986",
-        "title": "Лед, музыка и огни: яркие кадры с открытия катка «Звездная зима на ВДНХ»",
+        "title": "Лед, музыка и огни: яркие кадры с открытия катка «Звездная зима» на ВДНХ",
         "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONFNQaUl0RE9CdElXTkJEdzR1Ti1YUGcya1RDZ3Btd19SYkRkSXFVSkZzNmxtcjNTWlVucklScnF1LXVNV1lSOWdrQ1JMNGRrTVN6VVdVOTExMlBVNG5NYm1Vb1NGem5XWlJNR0duMTkwaS0zTnE5bWVTYkVNMEpJd0Y1LWZydWtENG1LcGpoeTEyaDZLLWhic19hQdIBoAFBVV95cUxQRmhaVmJhVXFqb2tISXpHZ3RTUUg2d1R6NWV4OHRvN0kweWI3d3g5eGRyNEVEVVNMLUdNVllIajIzX2FBbmYzZ1paSVdIT1BqMDFZSHVrZUJXRmIzeWZ0S1B5d0dRV3lxSXB2eU9odWFRdjRLSXNDa1RUcDRuTHpKaWlIUnNXWWNhcEQxeE9BdFRoZXp5RnhiOUVRdFJuazlV?oc=5",
         "source": "NEWS.ru",
         "sourceUrl": "https://news.ru",
@@ -3607,6 +4525,20 @@
         "publishedAt": "2026-11-27T19:11:17Z",
         "via": "Google News RSS",
         "sentiment": "negative"
+      },
+      {
+        "id": "65928afb762a944c89ba",
+        "title": "🟢 АФИША НА ВЫХОДНЫЕ ▪️ 28 ноября Мастер-класс по аксессуарам из полимерной глины в арт-школе в Хамовниках ЗДЕСЬ ▪️ 28 и 29 ноября Бесплатный стендап бесплатно с ТВ-комиками в центре Москвы, подготовка к съёмкам ЗДЕСЬ ▪️ …",
+        "url": "https://t.me/mosgul/26618",
+        "source": "Московские гуляки · Telegram",
+        "sourceUrl": "https://t.me/Mosgul",
+        "publishedAt": "2026-11-27T17:19:06Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 5580,
+          "reactions": 31
+        },
+        "sentiment": "positive"
       },
       {
         "id": "3ff415f70762377a0d9e",
@@ -3683,6 +4615,20 @@
         "sentiment": "neutral"
       },
       {
+        "id": "7a29513e04d67a589c71",
+        "title": "Более 50 городских площадок можно бесплатно забронировать для мероприятий в рамках «Зимы в Москве» 🙂 Новый сезон проекта « Зима в Москве » начнется 1 декабря и продлится до 28 февраля. Москвичи через сервис « Все на улиц…",
+        "url": "https://t.me/moskwatch/24651",
+        "source": "Москвач · Telegram",
+        "sourceUrl": "https://t.me/moskwatch",
+        "publishedAt": "2026-11-27T15:43:39Z",
+        "via": "Telegram",
+        "engagement": {
+          "views": 405,
+          "reactions": 0
+        },
+        "sentiment": "positive"
+      },
+      {
         "id": "f5ebb2e8967322f3cd77",
         "title": "Мультимедийный каток в Лужниках Москвы откроет новый сезон катания",
         "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBmakktUHFCNkd5aHJSMk5rMzZpNEMzWkc5RndINW5VRmliTW14cE05Y1RBY1VDTzdRZVVCZjFlNVVGdzhNcE5XZV9lVVk5R2g5M1AxeFNNVXY1VElibVFnbXlqVmtSWHlZ?oc=5",
@@ -3703,6 +4649,22 @@
         "sentiment": "neutral"
       },
       {
+        "id": "9dffa3c3418ede96043b",
+        "title": "Всё самое яркое в Лужниках 28 и 29 ноября 🔥 28 - 29 ноября ⛸ Каток «Лужники» Гостей ждут более 16 000 квадратных метров льда, 16-метровая новогодняя ёлка со световым оформлением и подлёдный экран с подсветкой, мультимеди…",
+        "url": "https://vk.ru/wall-29357706_18550",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-11-27T14:29:13Z",
+        "via": "VK",
+        "engagement": {
+          "views": 1135,
+          "reactions": 7,
+          "forwards": 1,
+          "comments": 1
+        },
+        "sentiment": "positive"
+      },
+      {
         "id": "dc21e191883e779e1a97",
         "title": "Театральный каток с прокатом и подсветкой откроют в Химках в декабре",
         "url": "https://360.ru/news/mosobl/teatralnyj-katok-s-prokatom-i-podsvetkoj-otkrojut-v-himkah-v-dekabre/",
@@ -3720,6 +4682,22 @@
         "sourceUrl": "https://t-j.ru",
         "publishedAt": "2026-11-27T14:06:38Z",
         "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "58d69c452315e2e7684c",
+        "title": "❄️ А вот и планы на выходные: в столичных парках открылись первые 17 катков с искусственным покрытием ❄️ Уже сейчас можно прокатиться, например: ⛸ в саду имени Н. Э. Баумана; ⛸ в усадьбе «Воронцово»; ⛸ в музее‑заповедник…",
+        "url": "https://vk.ru/wall-62002392_135386",
+        "source": "Московские сезоны · VK",
+        "sourceUrl": "https://vk.ru/moscowseasons",
+        "publishedAt": "2026-11-27T14:00:56Z",
+        "via": "VK",
+        "engagement": {
+          "views": 4227,
+          "reactions": 36,
+          "forwards": 10,
+          "comments": 26
+        },
         "sentiment": "neutral"
       },
       {
@@ -3811,6 +4789,22 @@
         "sentiment": "neutral"
       },
       {
+        "id": "9e464e52a3c1eb8af11d",
+        "title": "Каток «Лужники» открыт — пора кататься! 😍 Приезжайте за новогодним настроением — всё готово к вашему выходу на лёд. Основная и детская зоны катания, ледовые аллеи с мультимедийными инсталляциями, 16-метровая новогодняя ё…",
+        "url": "https://vk.ru/wall-29357706_18549",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-11-27T12:17:43Z",
+        "via": "VK",
+        "engagement": {
+          "views": 482,
+          "reactions": 41,
+          "forwards": 7,
+          "comments": 0
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "d7a982990da6d4eeebbb",
         "title": "В парках Москвы открылись первые 17 катков с искусственным льдом. Они ждут горожан и туристов в том числе в «Сокольниках», «Царицыне», «Красной Пресне», саду имени Баумана, усадьбе Воронцово, Измайловском и Таганском пар…",
         "url": "https://t.me/gorkyparkmsk/14941",
@@ -3819,7 +4813,7 @@
         "publishedAt": "2026-11-27T12:07:51Z",
         "via": "Telegram",
         "engagement": {
-          "views": 1320,
+          "views": 1330,
           "reactions": 13
         },
         "sentiment": "neutral"
@@ -4072,7 +5066,7 @@
         "id": "d6d5cbb517598be9ab5c",
         "title": "Видео. Крупнейший каток Москвы в выставочном парке площадью более 20 тысяч м²",
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOFlrVTQyTkk4OGZGMXR0aC1oYU5ZTTExcWlYeWtNNmtaeks1R1ZMTHlSMVhxeUExZ200emNoSEZEN0pZbXF5UWNQc045SUIxOVhqbmsxblUxM0NrdzRBdzdUbnBXU1dON29jeGNtNk5XMGY2UHFQTnRLSDViZ2Q5NHAwaVdyWV9uSEYzemVTWkpIRWdqZjhBZ2dfRzh6dERxdmJkX1lnZUNTM09uMFdha0lMTUtud0ZsTjhqUERYZHZZdmJCUEZ1Yg?oc=5",
-        "source": "Euronews.com",
+        "source": "Euronews",
         "sourceUrl": "https://ru.euronews.com",
         "publishedAt": "2026-11-27T08:09:45Z",
         "via": "Google News RSS",
@@ -4361,6 +5355,22 @@
         "sentiment": "neutral"
       },
       {
+        "id": "55136d36201f1ac1cc98",
+        "title": "За кулисами подготовки к открытию «Театрального катка» 🎭 В день открытия катка в Парке Горького, 4 декабря, вы услышите иммерсивное представление режиссера Алексея Франдетти. Сюжет развивается одновременно на льду и в фо…",
+        "url": "https://vk.ru/wall-27098092_71192",
+        "source": "Парк Горького · VK",
+        "sourceUrl": "https://vk.ru/gorkypark",
+        "publishedAt": "2026-11-26T15:20:00Z",
+        "via": "VK",
+        "engagement": {
+          "views": 1598,
+          "reactions": 14,
+          "forwards": 0,
+          "comments": 0
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "e9dd0c4e0e6c9f20d885",
         "title": "В Сыктывкаре не хватает снега и морозов для обустройства лыжных трасс и катков",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBfLUtNdXVtOEdNeEtRQklVbkJXY0tjSVg0WTl1c013RUVHZi03cy1kM0taMWxoX0ljUmdodkViU0dsSlJ0Y2dpc0diMU0zMjFv?oc=5",
@@ -4564,7 +5574,7 @@
         "id": "1d1a0b45eb4292aa33ea",
         "title": "В Петербурге зимой будут работать больше десяти катков",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcTZCOFZGWUR5dGZKZk12WnJtbzVSRkx4T1ZVeFFxNnNVZHA4bkw0QUNDQjlMOXpsaGEtaHBlMVNpbWhjeUhpVE9ObVgxWGtaRFBzRnhKX181b2RjTjJXX0FXMGxsUlU2ODZGWE1fVFN5SVBmaXZzUmt1WVR2V3ZKb2pjR2JhcnBSd3NBOF9R?oc=5",
-        "source": "Газета.СПб",
+        "source": "Газета.спб.ру",
         "sourceUrl": "https://gazeta.spb.ru",
         "publishedAt": "2026-11-26T08:30:10Z",
         "via": "Google News RSS",
@@ -4628,6 +5638,22 @@
         "sourceUrl": "https://mosreg.ru",
         "publishedAt": "2026-11-26T07:51:00Z",
         "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "af8134c65140fe9deb37",
+        "title": "Билеты на Каток «Лужники» уже в продаже на сайте! Скорее выбирайте удобный сеанс, зовите друзей и готовьтесь кататься под открытым небом в самом сердце Москвы 😍 Билеты здесь: [#alias|clck.ru/3XE8Qj|https://clck.ru/3XE8Qj…",
+        "url": "https://vk.ru/wall-29357706_18547",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-11-26T07:46:22Z",
+        "via": "VK",
+        "engagement": {
+          "views": 2372,
+          "reactions": 5,
+          "forwards": 3,
+          "comments": 0
+        },
         "sentiment": "neutral"
       },
       {
@@ -4935,6 +5961,22 @@
         "sentiment": "neutral"
       },
       {
+        "id": "8305bb9c9f1d053a108d",
+        "title": "Дарим билеты на открытие катка в Парке Горького! 4 декабря Парк Горького открывает «Театральный каток» — это современное переосмысление грандиозных ледовых карнавалов 1930-х годов. Пространство превратилось в иммерсивный…",
+        "url": "https://vk.ru/wall-46171629_26514",
+        "source": "Парк Горького · VK",
+        "sourceUrl": "https://vk.ru/gorkypark",
+        "publishedAt": "2026-11-25T11:37:22Z",
+        "via": "VK",
+        "engagement": {
+          "views": 17197,
+          "reactions": 359,
+          "forwards": 91,
+          "comments": 367
+        },
+        "sentiment": "neutral"
+      },
+      {
         "id": "5afeaa35f69b5496c4ce",
         "title": "Обновлённая ель, увеличенный каток и многое другое удивят новгородцев в новогодние праздники",
         "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQVHhETDl6NmlnRy1JTWpubkFiLWs3UFZpT1dMZE5acWJ0MzRlNzRISG5YYW9iTG5RaUxvM1R0X1pRTGxQbkVoZVdhQ1RDcUVGSUp4UVgxbWtPak5INjZZQllWX0xwRkVma3hxekM2cXh1SnN0ZGFrUDA0Q1hkTEo2MExXSWR0N3IxZHNhQmJYa1R1RjMybXlGWFI2OXQwTVpKZGhiT0VkNV9mN2twTUlFN1ZlUm1fZXBZVldQWGFEbWhmSWZUWmhlUVBYTUNRVFU?oc=5",
@@ -4943,6 +5985,22 @@
         "publishedAt": "2026-11-25T11:36:07Z",
         "via": "Google News RSS",
         "sentiment": "positive"
+      },
+      {
+        "id": "45507c1927318005aac7",
+        "title": "⛸ Каток «Лужники» — открытие 27 ноября! Совсем скоро единственный в России мультимедийный Каток «Лужники» откроет новый зимний сезон! Гостей ждут более 16 000 квадратных метров льда, 16-метровая новогодняя ёлка со светов…",
+        "url": "https://vk.ru/wall-29357706_18543",
+        "source": "Лужники · VK",
+        "sourceUrl": "https://vk.ru/luzhniki",
+        "publishedAt": "2026-11-25T11:02:53Z",
+        "via": "VK",
+        "engagement": {
+          "views": 480,
+          "reactions": 24,
+          "forwards": 2,
+          "comments": 0
+        },
+        "sentiment": "neutral"
       },
       {
         "id": "1ccced762edf9eb6202d",

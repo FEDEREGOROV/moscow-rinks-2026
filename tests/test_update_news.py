@@ -85,6 +85,20 @@ class NewsFeedTest(unittest.TestCase):
         self.assertEqual(news.classify_sentiment("Опубликовано расписание катка"), "neutral")
         self.assertEqual(news.classify_sentiment("Открыли каток, но его закрыли"), "negative")
 
+    def test_vk_public_post_metrics(self):
+        import json
+        wall = [{"method": "wall.get", "response": {"items": [{
+            "owner_id": -12, "id": 34, "date": 1796122800,
+            "text": "Каток открыт", "views": {"count": 100},
+            "reactions": {"count": 7}, "reposts": {"count": 2},
+            "comments": {"count": 3},
+        }]}}]
+        page = ("<script>window.cur.apiPrefetchCache = " + json.dumps(wall) + ";</script>").encode()
+        post = news.parse_vk_page(page, "ВДНХ · VK", "vdnh")[0]
+        self.assertEqual(post["url"], "https://vk.ru/wall-12_34")
+        self.assertEqual(post["engagement"], {"views": 100, "reactions": 7, "forwards": 2, "comments": 3})
+        self.assertEqual(post["via"], "VK")
+
 
 if __name__ == "__main__":
     unittest.main()
