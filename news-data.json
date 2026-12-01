@@ -1,202 +1,203 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T11:44:19Z",
+  "updatedAt": "2026-12-01T11:45:32Z",
   "sources": [
     {
       "name": "Лужники",
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "ok": true,
       "count": 29,
-      "checkedAt": "2026-12-01T11:44:19Z"
+      "checkedAt": "2026-12-01T11:45:35Z"
     },
     {
       "name": "Аквакомплекс «Лужники»",
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "ok": true,
       "count": 35,
-      "checkedAt": "2026-12-01T11:44:23Z"
+      "checkedAt": "2026-12-01T11:45:49Z"
     },
     {
       "name": "Google News: Лужники when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 53,
-      "checkedAt": "2026-12-01T11:44:25Z"
+      "count": 44,
+      "checkedAt": "2026-12-01T11:45:55Z"
     },
     {
       "name": "Google News: каток when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 98,
-      "checkedAt": "2026-12-01T11:44:27Z"
+      "checkedAt": "2026-12-01T11:45:57Z"
     },
     {
       "name": "Google News: катки when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 96,
-      "checkedAt": "2026-12-01T11:44:28Z"
+      "checkedAt": "2026-12-01T11:45:58Z"
     },
     {
       "name": "Google News: каток Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 98,
-      "checkedAt": "2026-12-01T11:44:30Z"
+      "count": 58,
+      "checkedAt": "2026-12-01T11:45:59Z"
     },
     {
       "name": "Google News: катки Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 75,
-      "checkedAt": "2026-12-01T11:44:32Z"
+      "checkedAt": "2026-12-01T11:46:01Z"
     },
     {
       "name": "Google News: ледовая площадка Москва when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
-      "count": 27,
-      "checkedAt": "2026-12-01T11:44:33Z"
+      "count": 49,
+      "checkedAt": "2026-12-01T11:46:02Z"
     },
     {
       "name": "Google News: ГУМ-каток when:30d",
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "ok": true,
       "count": 48,
-      "checkedAt": "2026-12-01T11:44:35Z"
+      "checkedAt": "2026-12-01T11:46:04Z"
     },
     {
       "name": "Москва 24",
       "url": "https://www.m24.ru/rss.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:44:36Z"
+      "checkedAt": "2026-12-01T11:46:07Z"
     },
     {
       "name": "РИА Новости",
       "url": "https://ria.ru/export/rss2/index.xml",
       "ok": true,
       "count": 20,
-      "checkedAt": "2026-12-01T11:44:36Z"
+      "checkedAt": "2026-12-01T11:46:08Z"
     },
     {
       "name": "Российская газета",
       "url": "https://rg.ru/xml/index.xml",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:44:37Z"
+      "checkedAt": "2026-12-01T11:46:10Z"
     },
     {
       "name": "Агентство «Москва»",
       "url": "https://www.mskagency.ru/rss/index.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:44:37Z"
+      "checkedAt": "2026-12-01T11:46:13Z"
     },
     {
       "name": "Агентство «Москва»: общество",
       "url": "https://www.mskagency.ru/rss/society.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:44:37Z"
+      "checkedAt": "2026-12-01T11:46:15Z"
     },
     {
       "name": "Агентство «Москва»: культура",
       "url": "https://www.mskagency.ru/rss/culture.rss",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:44:38Z"
+      "checkedAt": "2026-12-01T11:46:17Z"
     },
     {
       "name": "Ведомости",
       "url": "https://www.vedomosti.ru/rss/news",
       "ok": true,
       "count": 200,
-      "checkedAt": "2026-12-01T11:44:39Z"
+      "checkedAt": "2026-12-01T11:46:19Z"
     },
     {
       "name": "Коммерсантъ",
       "url": "https://www.kommersant.ru/rss/news.xml",
       "ok": true,
       "count": 469,
-      "checkedAt": "2026-12-01T11:44:39Z"
+      "checkedAt": "2026-12-01T11:46:20Z"
     },
     {
       "name": "РБК",
       "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
       "ok": true,
       "count": 30,
-      "checkedAt": "2026-12-01T11:44:40Z"
+      "checkedAt": "2026-12-01T11:46:25Z"
     },
     {
       "name": "Вечерняя Москва",
       "url": "https://vm.ru/rss",
       "ok": true,
       "count": 60,
-      "checkedAt": "2026-12-01T11:44:40Z"
+      "checkedAt": "2026-12-01T11:46:27Z"
     },
     {
       "name": "РИАМО",
       "url": "https://riamo.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:44:40Z"
+      "checkedAt": "2026-12-01T11:46:28Z"
     },
     {
       "name": "Московский комсомолец",
       "url": "https://www.mk.ru/rss/index.xml",
-      "ok": true,
-      "count": 75,
-      "checkedAt": "2026-12-01T11:44:40Z"
+      "ok": false,
+      "count": 0,
+      "error": "<urlopen error timed out>",
+      "checkedAt": "2026-12-01T11:47:37Z"
     },
     {
       "name": "360.ru",
       "url": "https://360.ru/rss/",
       "ok": true,
       "count": 100,
-      "checkedAt": "2026-12-01T11:44:40Z"
+      "checkedAt": "2026-12-01T11:47:38Z"
     },
     {
       "name": "Известия",
       "url": "https://iz.ru/xml/rss/all.xml",
       "ok": true,
       "count": 50,
-      "checkedAt": "2026-12-01T11:44:40Z"
+      "checkedAt": "2026-12-01T11:47:39Z"
     },
     {
       "name": "Лужники · Telegram",
       "url": "https://t.me/s/luzhniki_life",
       "ok": true,
       "count": 12,
-      "checkedAt": "2026-12-01T11:44:41Z"
+      "checkedAt": "2026-12-01T11:47:41Z"
     },
     {
       "name": "ВДНХ · Telegram",
       "url": "https://t.me/s/vdnh_moscow",
       "ok": true,
       "count": 18,
-      "checkedAt": "2026-12-01T11:44:42Z"
+      "checkedAt": "2026-12-01T11:47:43Z"
     },
     {
       "name": "Парк Горького · Telegram",
       "url": "https://t.me/s/gorkyparkmsk",
       "ok": true,
       "count": 9,
-      "checkedAt": "2026-12-01T11:44:43Z"
+      "checkedAt": "2026-12-01T11:47:43Z"
     },
     {
       "name": "Москва 24 · Telegram",
       "url": "https://t.me/s/infomoscow24",
       "ok": true,
       "count": 47,
-      "checkedAt": "2026-12-01T11:44:45Z"
+      "checkedAt": "2026-12-01T11:47:47Z"
     },
     {
       "name": "Агентство «Москва» · Telegram",
       "url": "https://t.me/s/moscownewsagency",
       "ok": true,
       "count": 46,
-      "checkedAt": "2026-12-01T11:44:47Z"
+      "checkedAt": "2026-12-01T11:47:51Z"
     }
   ],
   "feeds": {
@@ -220,8 +221,8 @@
         "publishedAt": "2026-12-01T09:25:35Z",
         "via": "Telegram",
         "engagement": {
-          "views": 706,
-          "reactions": 8
+          "views": 711,
+          "reactions": 9
         },
         "sentiment": "neutral"
       },
@@ -265,7 +266,7 @@
         "via": "Telegram",
         "engagement": {
           "views": 1520,
-          "reactions": 10
+          "reactions": 11
         },
         "sentiment": "neutral"
       },
@@ -1055,7 +1056,7 @@
       {
         "id": "018c585f3a1ddd233cbf",
         "title": "Чёрная пятница: отдыхайте со скидкой до 50%",
-        "url": "https://aqua.luzhniki.ru/news/news/chyornaya-pyatnica-otdyhajte-so-skidkoj-do-50/",
+        "url": "https://aqua.luzhniki.ru/news/promo/chyornaya-pyatnica-otdyhajte-so-skidkoj-do-50/",
         "source": "Аквакомплекс «Лужники»",
         "sourceUrl": "https://aqua.luzhniki.ru/",
         "publishedAt": "2026-11-20",
@@ -1820,6 +1821,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "6d67931a1e2b8e5bfa69",
+        "title": "На Стрелке в Красноярске заливают каток",
+        "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5oZmtCREpwcFNmZlpqMWVVYmZkR25GSExUY25kd0ljLURWU2dSdzJ5ck1LVllXeFcwOV93OUV4VWoyaXd5eWfSAVpBVV95cUxOLTJQSkpCLXRCTWNrb01ub2Q2dHJ4U0h6VG81NG5NNC1qQjhYQ1E5alFnVi1jQkdnN2JrOHVacm90WWtUcGwyMndqd3o3M1RSSVM4Y29lNUVQMVE?oc=5",
+        "source": "Newslab",
+        "sourceUrl": "https://newslab.ru",
+        "publishedAt": "2026-12-01T10:40:01Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "98e758970d80b8ad01b9",
         "title": "«Зимний фест» возвращается: фестиваль Ильи Авербуха вновь объединит катки в разных городах",
         "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQY2N3QjZZMEpudTFOWkc0MDlLSDlWQ05RNGJrQTdBQnhmZHJfSlo0X3NnWFJKZEh6YWd5STFVZURIa01jM2NPZGhva2VDNk04ZjBzZW9FY0FhZHVxZHBENGxQblN4X3d1OE9HUVgwTW05ZUFmSDkzY2psRzdWT0tRM2Z3R1pfajRoZ2k0c0l1NVllcndiWkhWV0lYSVJ4cDFBb0Y1S2ROOHBocE9jMEVtOFZPM0JQZkZuVGNlOEhfMA?oc=5",
@@ -1838,7 +1849,7 @@
         "publishedAt": "2026-12-01T10:21:27Z",
         "via": "Telegram",
         "engagement": {
-          "views": 715,
+          "views": 721,
           "reactions": 16
         },
         "sentiment": "neutral"
@@ -1882,8 +1893,8 @@
         "publishedAt": "2026-12-01T09:25:35Z",
         "via": "Telegram",
         "engagement": {
-          "views": 706,
-          "reactions": 8
+          "views": 711,
+          "reactions": 9
         },
         "sentiment": "neutral"
       },
@@ -1976,7 +1987,7 @@
         "publishedAt": "2026-12-01T06:00:58Z",
         "via": "Telegram",
         "engagement": {
-          "views": 682,
+          "views": 683,
           "reactions": 48
         },
         "sentiment": "neutral"
@@ -2219,7 +2230,7 @@
         "via": "Telegram",
         "engagement": {
           "views": 1470,
-          "reactions": 11
+          "reactions": 12
         },
         "sentiment": "neutral"
       },
@@ -2233,7 +2244,7 @@
         "via": "Telegram",
         "engagement": {
           "views": 1520,
-          "reactions": 10
+          "reactions": 11
         },
         "sentiment": "neutral"
       },
@@ -2690,7 +2701,7 @@
         "publishedAt": "2026-11-30T08:20:49Z",
         "via": "Telegram",
         "engagement": {
-          "views": 2170,
+          "views": 2180,
           "reactions": 20
         },
         "sentiment": "positive"
@@ -5580,6 +5591,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "1404948ccdfb7bdf4f82",
+        "title": "Для жителей Приамурья этой зимой откроют около 120 ледовых катков и хоккейных коробок",
+        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMWFMZmdnaUJRb3ZSa0lNT2Y2cWZtR3ZkUmZxWTJPd1RHbmRZVmNDWGNmYklIT2o2ZkxZS01BSEtJVkZ2UUlxR05HWWZCNTk0WEFVcEVvdlRydFBMMlFGWmcwLVdKSHppaVFKMFk1UFBUT3hxa1RpZVJ3bFJubTZDc09UMWY3eDJMZTl5UkdsRjE3a3lPZVpHUmtxdkxWY1o5a0l2NWxTdFpCYjVJZm5OMlpmc2Jka092aGc?oc=5",
+        "source": "Амурская правда",
+        "sourceUrl": "https://ampravda.ru",
+        "publishedAt": "2026-11-23T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "8226a9a95571e12a0d47",
         "title": "Катки и лыжные базы подготовят для любителей зимнего спорта",
         "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcTd3NWltMno0aWJvdnpnampZdVl6cVV6NWxWd3NoNGxpUmV4MGRUV3dPNTdEbThsa2FXZXdCR1lYODlZbGtqems3c2VJZUk3YlNBVmJpYVJZY2lBWi1nTjZ1WjNaNUR2b1NQV1JqSU1RZjNfQVAwdXZHSUJDVkp6R0JRMDFoYVpUYlUzaUVKX1RhU2RWcjhPam9yR2p3SE1ERXFUYkxzcGhNYTlaWFduZjN4TW05UXNwTGF3?oc=5",
@@ -5596,16 +5617,6 @@
         "source": "SiTV.RU",
         "sourceUrl": "https://sitv.ru",
         "publishedAt": "2026-11-23T06:48:00Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "1404948ccdfb7bdf4f82",
-        "title": "Для жителей Приамурья этой зимой откроют около 120 ледовых катков и хоккейных коробок",
-        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMWFMZmdnaUJRb3ZSa0lNT2Y2cWZtR3ZkUmZxWTJPd1RHbmRZVmNDWGNmYklIT2o2ZkxZS01BSEtJVkZ2UUlxR05HWWZCNTk0WEFVcEVvdlRydFBMMlFGWmcwLVdKSHppaVFKMFk1UFBUT3hxa1RpZVJ3bFJubTZDc09UMWY3eDJMZTl5UkdsRjE3a3lPZVpHUmtxdkxWY1o5a0l2NWxTdFpCYjVJZm5OMlpmc2Jka092aGc?oc=5",
-        "source": "Амурская правда",
-        "sourceUrl": "https://ampravda.ru",
-        "publishedAt": "2026-11-23T06:15:00Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
       },
