@@ -209,3 +209,19 @@ dialog, .aqua-dialog, .bsa-dialog, .tennis-dialog {
   .market-table th, .market-table td, .promo-table th, .promo-table td { padding: 12px 11px; }
   .market-table tbody tr:not(.market-detail-row) > th:first-child { min-width: 155px; }
 }
+/* Проверяемые публикации акций во всех четырёх разделах. */
+.promo-auto { margin: 0 0 24px; }
+.promo-auto-heading { margin: 0 0 12px; }
+.promo-auto-heading h2 { margin: 0 0 5px; font-size: clamp(20px, 2.4vw, 27px); }
+.promo-auto-heading p { max-width: 860px; margin: 0; color: var(--muted); font-size: 13px; }
+.promo-auto .promo-table { min-width: 920px; }
+.promo-auto .promo-table th:first-child { width: 150px; }
+.promo-auto .promo-table td:nth-child(3) { min-width: 300px; }
+.promo-auto .promo-table td:nth-child(4) { min-width: 170px; }
+.promo-auto .promo-table small { display: block; margin-top: 5px; color: var(--muted); }
+.promo-auto-history, .promo-original-archive { margin: 16px 0 28px; }
+.promo-auto-history summary, .promo-original-archive summary {
+  cursor: pointer; padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px;
+  background: #fff; color: #155f83; font-size: 14px; font-weight: 700;
+}
+.promo-auto-history[open] summary, .promo-original-archive[open] summary { margin-bottom: 12px; }

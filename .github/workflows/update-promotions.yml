@@ -1,0 +1,48 @@
+name: Update official promotions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update-promotions.yml
+      - scripts/update_promotions.py
+      - promotion-sources.json
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-official-promotions
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install HTML parser
+        run: python -m pip install 'beautifulsoup4>=4.12,<5'
+      - name: Test promotion parser
+        run: python -m unittest discover -s tests -p 'test_update_promotions.py'
+      - name: Read official promotion pages
+        run: python scripts/update_promotions.py
+      - name: Publish latest snapshot
+        run: |
+          if git diff --quiet -- promotions-live.json; then
+            echo 'No promotion changes'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add promotions-live.json
+          git commit -m 'Refresh official promotions'
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }

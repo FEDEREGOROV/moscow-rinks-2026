@@ -1,0 +1,18 @@
+[
+  {"section":"rinks","venue":"Каток «Лужники»","url":"https://katok.luzhniki.ru/","mode":"landing"},
+  {"section":"rinks","venue":"Каток на ВДНХ","url":"https://vdnh.ru/katok/","mode":"landing"},
+  {"section":"rinks","venue":"Каток Парка Горького","url":"https://parkgorkogo.ru/rinks/","mode":"landing"},
+  {"section":"rinks","venue":"ГУМ-каток","url":"https://gum-katok.ru/","mode":"landing"},
+  {"section":"aquaparks","venue":"Аквакомплекс «Лужники»","url":"https://aqua.luzhniki.ru/news/promo/","mode":"hub"},
+  {"section":"aquaparks","venue":"Аквапарк «Мореон»","url":"https://more-on.ru/promotions/","mode":"moreon"},
+  {"section":"aquaparks","venue":"Аквапарк «Карибия»","url":"https://karibiya.ru/news/","mode":"landing"},
+  {"section":"aquaparks","venue":"Аквапарк «Фэнтази»","url":"https://fpark.ru/sales/","mode":"hub"},
+  {"section":"aquaparks","venue":"«Ква-Ква парк»","url":"https://kva-kva.ru/actions/","mode":"hub"},
+  {"section":"bsa","venue":"«ЛУКОЙЛ Арена»","url":"https://spartak.com/more/subscriptions/abonements-spartak","mode":"landing"},
+  {"section":"bsa","venue":"«ЛУКОЙЛ Арена»","url":"https://spartak.com/stadium/services/excursionTours","mode":"landing"},
+  {"section":"bsa","venue":"«ВЭБ Арена»","url":"https://pfc-cska.com/ru/fans/faq/","mode":"landing"},
+  {"section":"bsa","venue":"«РЖД Арена»","url":"https://www.fclm.ru/lokocard/","mode":"landing"},
+  {"section":"tennis","venue":"Дворец тенниса «Лужники»","url":"https://tennis.luzhniki.ru/sales/","mode":"hub"},
+  {"section":"tennis","venue":"«Мегаспорт Теннис»","url":"https://www.mstennis.ru/price.aspx","mode":"landing"},
+  {"section":"tennis","venue":"«СпортВсегда Янтарь»","url":"https://tennisclubstrogino.ru/arenda/","mode":"landing"}
+]
