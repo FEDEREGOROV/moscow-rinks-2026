@@ -21,12 +21,15 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from functools import lru_cache
+from bs4 import BeautifulSoup
 
 
 OUTPUT = Path(__file__).resolve().parents[1] / "news-data.json"
 GOOGLE_RSS = "https://news.google.com/rss/search"
 RINK_WORD = re.compile(r"(?<!\w)кат(?:ок|ка|ку|ке|ки|ков|кам|ками|ках|ком)(?!\w)", re.I)
 LUZHNIKI_WORD = re.compile(r"(?<!\w)лужник\w*", re.I)
+NEGATIVE_WORDS = re.compile(r"\b(?:закрыт\w*|закрыл\w*|не работает|не будут? работать|отмен\w*|подорож\w*|травм\w*|пострад\w*|пожар\w*|авари\w*|штраф\w*|жалоб\w*|очеред\w*|срыв\w*|задерж\w*|опасн\w*|мошенн\w*|нарушен\w*|обруш\w*|дефицит\w*|убыт\w*)\b", re.I)
+POSITIVE_WORDS = re.compile(r"\b(?:бесплатн\w*|скидк\w*|подар\w*|розыгрыш\w*|побед\w*|рекорд\w*|праздник\w*|фестиваль\w*|улучш\w*|награ\w*)\b", re.I)
 PUBLISHER_FEEDS = (
     ("Москва 24", "https://www.m24.ru/", "https://www.m24.ru/rss.xml"),
     ("РИА Новости", "https://ria.ru/", "https://ria.ru/export/rss2/index.xml"),
@@ -57,6 +60,13 @@ OFFICIAL_SITEMAPS = (
     ("Лужники", "https://www.luzhniki.ru/", "https://www.luzhniki.ru/sitemap.xml"),
     ("Аквакомплекс «Лужники»", "https://aqua.luzhniki.ru/", "https://aqua.luzhniki.ru/sitemap.xml"),
 )
+TELEGRAM_CHANNELS = (
+    ("Лужники · Telegram", "luzhniki_life"),
+    ("ВДНХ · Telegram", "vdnh_moscow"),
+    ("Парк Горького · Telegram", "gorkyparkmsk"),
+    ("Москва 24 · Telegram", "infomoscow24"),
+    ("Агентство «Москва» · Telegram", "moscownewsagency"),
+)
 GLOBAL_SIGN_INTERMEDIATE = "https://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt"
 GLOBAL_SIGN_SHA256 = "d160e2de4e56cb10b66c1cb0adcb79cf93c78dcd9db30c2018220262c04063f9"
 
@@ -74,6 +84,12 @@ def luzhniki_tls_context() -> ssl.SSLContext:
 
 def clean_text(value: str | None) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", "", value or ""))).strip()
+
+
+def classify_sentiment(value: str) -> str:
+    negative = len(NEGATIVE_WORDS.findall(value))
+    positive = len(POSITIVE_WORDS.findall(value))
+    return "negative" if negative > positive else "positive" if positive > negative else "neutral"
 
 
 def https_url(value: str | None) -> str | None:
@@ -147,6 +163,76 @@ def parse_feed(xml_data: bytes, label: str | None = None, site: str | None = Non
 
 def google_url(query: str) -> str:
     return GOOGLE_RSS + "?" + urllib.parse.urlencode({"q": query, "hl": "ru", "gl": "RU", "ceid": "RU:ru"})
+
+
+def compact_count(value: str) -> int | None:
+    match = re.fullmatch(r"\s*([\d.,\s]+)\s*([KMB])?\s*", value.strip(), re.I)
+    if not match:
+        return None
+    number = match.group(1).replace(" ", "").replace(",", ".")
+    try:
+        return round(float(number) * {"": 1, "K": 1_000, "M": 1_000_000, "B": 1_000_000_000}[match.group(2).upper() if match.group(2) else ""])
+    except ValueError:
+        return None
+
+
+def parse_telegram_page(html_data: bytes, label: str, channel: str) -> list[dict]:
+    soup = BeautifulSoup(html_data, "html.parser")
+    result = []
+    for post in soup.select(".tgme_widget_message[data-post]"):
+        post_id = post.get("data-post", "")
+        if not re.fullmatch(re.escape(channel) + r"/\d+", post_id, re.I):
+            continue
+        body = post.select_one(".tgme_widget_message_text")
+        time_tag = post.select_one(".tgme_widget_message_date time[datetime]")
+        if not body or not time_tag:
+            continue
+        content = clean_text(body.get_text(" ", strip=True))
+        if not content:
+            continue
+        try:
+            published = datetime.fromisoformat(time_tag["datetime"].replace("Z", "+00:00")).astimezone(timezone.utc)
+        except (KeyError, ValueError):
+            continue
+        views_tag = post.select_one(".tgme_widget_message_views")
+        reactions = 0
+        for reaction in post.select(".tgme_widget_message_reactions .tgme_reaction"):
+            count = re.search(r"([\d.,]+\s*[KMB]?)\s*$", reaction.get_text(" ", strip=True), re.I)
+            reactions += compact_count(count.group(1)) if count and compact_count(count.group(1)) is not None else 0
+        engagement = {"views": compact_count(views_tag.get_text(strip=True)) if views_tag else None, "reactions": reactions}
+        forwards_tag = post.select_one(".tgme_widget_message_forwards")
+        if forwards_tag:
+            engagement["forwards"] = compact_count(forwards_tag.get_text(strip=True))
+        url = f"https://t.me/{post_id}"
+        result.append({
+            "id": hashlib.sha256(url.encode()).hexdigest()[:20],
+            "title": content[:220] + ("…" if len(content) > 220 else ""),
+            "url": url,
+            "source": label,
+            "sourceUrl": f"https://t.me/{channel}",
+            "publishedAt": published.isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "via": "Telegram",
+            "engagement": engagement,
+            "matchText": content,
+        })
+    return result
+
+
+def collect_telegram_channel(label: str, channel: str, recent_cutoff: datetime) -> list[dict]:
+    articles: dict[str, dict] = {}
+    before: int | None = None
+    for _ in range(4):
+        url = f"https://t.me/s/{channel}" + (f"?before={before}" if before else "")
+        page = parse_telegram_page(fetch(url), label, channel)
+        if not page:
+            break
+        for article in page:
+            articles[article["url"]] = article
+        earliest = min(int(article["url"].rsplit("/", 1)[-1]) for article in page)
+        if (before is not None and earliest >= before) or min(datetime.fromisoformat(article["publishedAt"].replace("Z", "+00:00")) for article in page) < recent_cutoff:
+            break
+        before = earliest
+    return list(articles.values())
 
 
 def parse_sitemap(xml_data: bytes, site: str, cutoff_date: str) -> list[tuple[str, str]]:
@@ -292,6 +378,25 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
         except (OSError, ET.ParseError, ValueError) as error:
             sources.append({"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
             print(f"Не удалось получить {label} RSS: {error}", file=sys.stderr)
+    for label, channel in TELEGRAM_CHANNELS:
+        url = f"https://t.me/s/{channel}"
+        try:
+            found = collect_telegram_channel(label, channel, now - timedelta(days=2))
+            if not found:
+                raise ValueError("В открытой ленте нет доступных постов")
+            for article in found:
+                if article["publishedAt"] < cutoff:
+                    continue
+                content = article.pop("matchText")
+                article["sentiment"] = classify_sentiment(content)
+                if LUZHNIKI_WORD.search(content):
+                    feeds["luzhniki"].append(article)
+                if RINK_WORD.search(content):
+                    feeds["rinks"].append(article)
+            sources.append({"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
+        except (OSError, ValueError) as error:
+            sources.append({"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
+            print(f"Не удалось получить Telegram {channel}: {error}", file=sys.stderr)
     return feeds, sources
 
 
@@ -306,11 +411,12 @@ def merge(old: list[dict], new: list[dict], cutoff: str) -> list[dict]:
         title = re.sub(r"\W+", " ", article.get("title", "").casefold()).strip()
         if not title:
             continue
-        key = publisher, title
+        key = ("telegram", article["url"]) if article.get("via") == "Telegram" else (publisher, title)
         previous = by_story.get(key)
         priority = lambda item: 2 if str(item.get("via", "")).endswith(" sitemap") else 1 if item.get("via") != "Google News RSS" else 0
-        if previous is None or priority(article) > priority(previous) or (priority(article) == priority(previous) and article["publishedAt"] > previous["publishedAt"]):
+        if previous is None or priority(article) > priority(previous) or (priority(article) == priority(previous) and article["publishedAt"] >= previous["publishedAt"]):
             chosen = article.copy()
+            chosen["sentiment"] = article.get("sentiment") or classify_sentiment(article["title"])
             if previous:
                 chosen["id"] = previous.get("id", chosen.get("id"))
             by_story[key] = chosen

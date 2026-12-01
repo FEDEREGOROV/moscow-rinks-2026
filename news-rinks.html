@@ -9,8 +9,8 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <link rel="stylesheet" href="news.css?v=3">
-  <script src="news.js?v=11" defer></script>
+  <link rel="stylesheet" href="news.css?v=5">
+  <script src="news.js?v=13" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
 </head>
 <body data-news-feed="rinks">
@@ -19,12 +19,13 @@
   <main class="wrap" id="news-content">
     <div class="page-heading"><div><h1>Катки в новостях</h1><p>Публикации о катках — независимо от площадки</p></div><span id="news-total"></span></div>
     <div class="table-tools news-tools"><label class="searchbox"><span class="sr-only">Поиск по заголовкам</span><input id="news-search" type="search" placeholder="Найти публикацию"></label><label class="sort-label">Источник <select id="news-source"><option value="all">Все издания</option></select></label><button id="news-refresh" type="button">Обновить</button><span id="news-count" aria-live="polite"></span></div>
+    <div class="news-tone-tabs" role="group" aria-label="Тональность новостей"><button type="button" data-news-tone="all" aria-pressed="true">Все <span>0</span></button><button type="button" data-news-tone="negative" aria-pressed="false">Негативные <span>0</span></button><button type="button" data-news-tone="neutral" aria-pressed="false">Нейтральные <span>0</span></button><button type="button" data-news-tone="positive" aria-pressed="false">Позитивные <span>0</span></button></div>
     <p id="news-updated" class="news-updated" role="status">Загрузка новостей…</p>
     <details class="news-health"><summary>Проверка источников <span id="news-health-summary"></span></summary><div id="news-health-list"></div></details>
     <ul id="news-list" class="news-list" aria-label="Публикации о катках"></ul>
     <p id="news-empty" class="empty" hidden>Публикаций по заданным условиям нет.</p>
     <button id="news-more" class="news-more" type="button" hidden>Показать ещё</button>
-    <p class="table-note">Плановый полный сбор задан раз в час в GitHub Actions; его запуск может задерживаться. Кнопка запускает полную проверку только при настроенном серверном токене GitHub. Поиск по словам «каток» и «катки» в открытых RSS за последние 30 дней; ранее найденные записи сохраняются. Полный текст открывается по ссылке.</p>
+    <p class="table-note">Тональность определяется автоматически по тексту поста Telegram или заголовку публикации; спорные случаи считаются нейтральными. Это предварительная оценка. Публикации собираются из открытых RSS, Google News и публичных Telegram-каналов. Просмотры и реакции Telegram показаны на момент последней выгрузки; пересылки отображаются, только если источник отдаёт счётчик. Плановый сбор — раз в час. Полный текст открывается по ссылке.</p>
   </main>
 </body>
 </html>

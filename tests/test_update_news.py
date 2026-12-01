@@ -59,6 +59,32 @@ class NewsFeedTest(unittest.TestCase):
         self.assertEqual(merged[0]["url"], official["url"])
         self.assertEqual(merged[0]["id"], "old")
 
+    def test_public_telegram_post_and_engagement(self):
+        page = b'''<div class="tgme_widget_message" data-post="luzhniki_life/42">
+          <div class="tgme_widget_message_text">Luzhniki rink <b>opens</b></div>
+          <div class="tgme_widget_message_reactions"><span class="tgme_reaction">&#10084;20</span><span class="tgme_reaction">&#128293;3</span></div>
+          <span class="tgme_widget_message_views">5.2K</span>
+          <a class="tgme_widget_message_date"><time datetime="2026-12-01T10:00:00+03:00">10:00</time></a>
+        </div>'''
+        article = news.parse_telegram_page(page, "Лужники · Telegram", "luzhniki_life")[0]
+        self.assertEqual(article["url"], "https://t.me/luzhniki_life/42")
+        self.assertEqual(article["publishedAt"], "2026-12-01T07:00:00Z")
+        self.assertEqual(article["engagement"], {"views": 5200, "reactions": 23})
+        self.assertNotIn("forwards", article["engagement"])
+
+    def test_new_telegram_snapshot_updates_metrics(self):
+        old = {"id": "42", "title": "Каток открыт", "url": "https://t.me/luzhniki_life/42", "source": "Лужники · Telegram", "sourceUrl": "https://t.me/luzhniki_life", "publishedAt": "2026-12-01T07:00:00Z", "via": "Telegram", "engagement": {"views": 100}}
+        new = {**old, "engagement": {"views": 200}}
+        merged = news.merge([old], [new], "2026-11-01T00:00:00Z")
+        self.assertEqual(merged[0]["engagement"]["views"], 200)
+
+    def test_sentiment_keeps_ambiguous_news_neutral(self):
+        self.assertEqual(news.classify_sentiment("Каток закрыт из-за аварии"), "negative")
+        self.assertEqual(news.classify_sentiment("На катке открыли бесплатные сеансы"), "positive")
+        self.assertEqual(news.classify_sentiment("Открыли новый каток"), "neutral")
+        self.assertEqual(news.classify_sentiment("Опубликовано расписание катка"), "neutral")
+        self.assertEqual(news.classify_sentiment("Открыли каток, но его закрыли"), "negative")
+
 
 if __name__ == "__main__":
     unittest.main()

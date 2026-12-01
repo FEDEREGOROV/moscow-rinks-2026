@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/update-news.yml
       - scripts/update_news.py
+      - tests/test_update_news.py
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
@@ -24,6 +25,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
+      - name: Install HTML parser
+        run: python3 -m pip install beautifulsoup4
       - name: Check RSS parser
         run: python3 -m unittest discover -s tests -p 'test_update_news.py'
       - name: Fetch public RSS feeds

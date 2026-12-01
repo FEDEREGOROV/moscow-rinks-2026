@@ -3,6 +3,7 @@
   const list = document.getElementById('news-list');
   if (!list || !['luzhniki', 'rinks'].includes(feed)) return;
   const search = document.getElementById('news-search');
+  const toneTabs = [...document.querySelectorAll('[data-news-tone]')];
   const source = document.getElementById('news-source');
   const count = document.getElementById('news-count');
   const total = document.getElementById('news-total');
@@ -24,12 +25,20 @@
   let lastSnapshotAt = null;
   let loading = false;
   let sourceCount = 0;
+  let tone = 'all';
 
   const validUrl = value => {try {const url = new URL(value);return url.protocol === 'https:' ? url.href : null} catch {return null}};
   const formatDate = value => {const date = new Date(value);return Number.isFinite(date.getTime()) ? (/^\d{4}-\d{2}-\d{2}$/.test(value) ? dayFormat : dateFormat).format(date) : 'Дата не указана'};
   const render = () => {
     const term = search.value.toLocaleLowerCase('ru').trim();
-    const found = items.filter(item => (source.value === 'all' || item.source === source.value) && item.title.toLocaleLowerCase('ru').includes(term));
+    const matching = items.filter(item => (source.value === 'all' || item.source === source.value) && item.title.toLocaleLowerCase('ru').includes(term));
+    const found = matching.filter(item => tone === 'all' || item.sentiment === tone);
+    toneTabs.forEach(tab => {
+      const value = tab.dataset.newsTone;
+      const amount = value === 'all' ? matching.length : matching.filter(item => item.sentiment === value).length;
+      tab.querySelector('span').textContent = amount.toLocaleString('ru-RU');
+      tab.setAttribute('aria-pressed', String(value === tone));
+    });
     list.replaceChildren(...found.slice(0, limit).map(item => {
       const row = document.createElement('li');
       const link = document.createElement('a');
@@ -50,18 +59,32 @@
         publisher.rel = 'noopener noreferrer';
       }
       meta.append(date, publisher);
+      const toneLabel = document.createElement('span');
+      toneLabel.className = `news-tone-label is-${item.sentiment}`;
+      toneLabel.textContent = {positive:'Позитивная',negative:'Негативная',neutral:'Нейтральная'}[item.sentiment] || 'Нейтральная';
+      meta.append(toneLabel);
+      if (item.via === 'Telegram' && item.engagement) {
+        const stats = document.createElement('span');
+        stats.className = 'news-engagement';
+        const parts = [];
+        if (Number.isFinite(item.engagement.views)) parts.push(`${item.engagement.views.toLocaleString('ru-RU')} просмотров`);
+        if (Number.isFinite(item.engagement.reactions)) parts.push(`${item.engagement.reactions.toLocaleString('ru-RU')} реакций`);
+        if (Number.isFinite(item.engagement.forwards)) parts.push(`${item.engagement.forwards.toLocaleString('ru-RU')} пересылок`);
+        stats.textContent = parts.join(' · ');
+        if (parts.length) meta.append(stats);
+      }
       row.append(link, meta);
       return row;
     }));
     count.textContent = `${found.length} публикаций`;
     const publishers = new Set(items.map(item => item.source)).size;
-    total.textContent = `${items.length} публикаций · ${publishers} изданий и сайтов`;
+    total.textContent = `${items.length} публикаций · ${publishers} источников`;
     empty.hidden = found.length !== 0;
     more.hidden = found.length <= limit;
   };
   const setData = data => {
     if (!data || !data.feeds || !Array.isArray(data.feeds[feed])) throw Error('Неверный формат ленты');
-    items = data.feeds[feed].filter(item => item && typeof item.title === 'string' && typeof item.source === 'string' && validUrl(item.url));
+    items = data.feeds[feed].filter(item => item && typeof item.title === 'string' && typeof item.source === 'string' && validUrl(item.url)).map(item => ({...item,sentiment:['positive','negative','neutral'].includes(item.sentiment) ? item.sentiment : 'neutral'}));
     items.sort((a,b) => new Date(b.publishedAt) - new Date(a.publishedAt));
     lastSnapshotAt = data.updatedAt;
     if (Array.isArray(data.sources) && healthList) {
@@ -85,7 +108,7 @@
       }));
     }
     const chosen = source.value;
-    source.replaceChildren(new Option('Все издания', 'all'), ...[...new Set(items.map(item => item.source))].sort((a,b) => a.localeCompare(b,'ru')).map(name => new Option(name,name)));
+    source.replaceChildren(new Option('Все источники', 'all'), ...[...new Set(items.map(item => item.source))].sort((a,b) => a.localeCompare(b,'ru')).map(name => new Option(name,name)));
     if ([...source.options].some(option => option.value === chosen)) source.value = chosen;
     render();
   };
@@ -174,6 +197,7 @@
   };
   search.addEventListener('input', () => {limit = 30;render()});
   source.addEventListener('change', () => {limit = 30;render()});
+  toneTabs.forEach(tab => tab.addEventListener('click', () => {tone = tab.dataset.newsTone;limit = 30;render()}));
   more.addEventListener('click', () => {limit += 30;render()});
   refresh.addEventListener('click', () => load(true));
   load();
