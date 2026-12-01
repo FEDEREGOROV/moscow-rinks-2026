@@ -40,6 +40,7 @@ class PromotionParserTests(unittest.TestCase):
         offer = promotions.article_offer(page, source, "https://aqua.luzhniki.ru/news/promo/black-friday/", "2026-12-01T00:00:00Z")
         self.assertEqual(offer["expiresOn"], "2026-11-27")
         self.assertEqual(offer["state"], "expired")
+        self.assertEqual(promotions.date_end("Посещение 24 и 25 сентября, а также 1 и 2 октября.", 2026), "2026-10-02")
 
     def test_keeps_previous_offer_when_source_fails(self):
         prior = promotions.item("rinks", "Каток", "https://example.ru/offer/", "https://example.ru/offers/", "Скидка 20%", "До 31 декабря 2026", "2026-11-30T00:00:00Z")

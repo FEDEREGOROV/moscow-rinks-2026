@@ -95,10 +95,17 @@ def date_end(text: str, reference_year: int | None = None) -> str | None:
     else:
         match = re.search(r"(?:до|по|заканчивается)\s+(\d{1,2})\s+([а-яё]+)(?:\s+(20\d{2}))?", text, re.I)
         if not match or match[2].lower() not in MONTHS:
-            match = re.search(r"(?:^|\.\s+)(\d{1,2})\s+([а-яё]+)\s+[^.]{0,80}?действует акция", text[:260], re.I)
-            if not match or match[2].lower() not in MONTHS or not reference_year:
+            if not reference_year:
                 return None
-            day, month, year = int(match[1]), MONTHS[match[2].lower()], reference_year
+            dates = []
+            for candidate in re.finditer(r"(?:\bс\b|\bв\b|\bи\b|,)\s+(\d{1,2})\s+([а-яё]+)", text[:1000], re.I):
+                if candidate[2].lower() not in MONTHS:
+                    continue
+                try:
+                    dates.append(datetime(reference_year, MONTHS[candidate[2].lower()], int(candidate[1])).date())
+                except ValueError:
+                    pass
+            return max(dates).isoformat() if dates else None
         else:
             day, month, year = int(match[1]), MONTHS[match[2].lower()], int(match[3] or reference_year or 0)
             if not year:
