@@ -10,6 +10,12 @@ spec.loader.exec_module(news)
 
 
 class NewsFeedTest(unittest.TestCase):
+    def test_curated_source_lists_have_unique_addresses(self):
+        self.assertEqual(len(news.TELEGRAM_CHANNELS), 100)
+        self.assertEqual(len({handle.casefold() for _, handle in news.TELEGRAM_CHANNELS}), 100)
+        self.assertEqual(len(news.VK_COMMUNITIES), 63)
+        self.assertEqual(len({handle.casefold() for _, handle in news.VK_COMMUNITIES}), 63)
+
     def test_parses_source_and_removes_publisher_suffix(self):
         xml = b'''<rss><channel><item>
           <title>New rink in Luzhniki - Publisher</title>

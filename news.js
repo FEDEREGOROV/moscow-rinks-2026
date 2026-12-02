@@ -97,9 +97,10 @@
       healthList.replaceChildren(...groups.map(type => {
         const groupItems = data.sources.filter(item => sourceType(item) === type);
         if (!groupItems.length) return null;
-        const section = document.createElement('section');
+        const section = document.createElement('details');
         section.className = 'news-health-group';
-        const heading = document.createElement('h3');
+        section.open = groupItems.some(item => !item.ok);
+        const heading = document.createElement('summary');
         heading.textContent = `${type} · ${groupItems.filter(item => item.ok).length} из ${groupItems.length} доступны`;
         section.append(heading, ...groupItems.map(item => {
         const row = document.createElement('div');

@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/update-news.yml
       - scripts/update_news.py
+      - news-telegram-sources.json
+      - news-vk-sources.json
       - tests/test_update_news.py
   schedule:
     - cron: '23 * * * *'

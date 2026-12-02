@@ -45,6 +45,14 @@ PUBLISHER_FEEDS = (
     ("Московский комсомолец", "https://www.mk.ru/", "https://www.mk.ru/rss/index.xml"),
     ("360.ru", "https://360.ru/", "https://360.ru/rss/"),
     ("Известия", "https://iz.ru/", "https://iz.ru/xml/rss/all.xml"),
+    ("ТАСС", "https://tass.ru/", "https://tass.ru/rss/v2.xml"),
+    ("Интерфакс", "https://www.interfax.ru/", "https://www.interfax.ru/rss.asp"),
+    ("Лента.ру", "https://lenta.ru/", "https://lenta.ru/rss"),
+    ("Москвич Mag", "https://moskvichmag.ru/", "https://moskvichmag.ru/feed/"),
+    ("Московская правда", "https://mospravda.ru/", "https://mospravda.ru/feed/"),
+    ("Московские новости", "https://msknovosti.ru/", "https://msknovosti.ru/feed/"),
+    ("Мой район", "https://mr.moscow/", "https://mr.moscow/feed/"),
+    ("Типичная Москва", "https://typical-moscow.ru/", "https://typical-moscow.ru/feed/"),
 )
 GOOGLE_QUERIES = (
     ("Лужники when:30d", "luzhniki"),
@@ -78,6 +86,10 @@ TELEGRAM_CHANNELS = (
     ("MoscowMap · Telegram", "MoscowMap"),
     ("Москвач · Telegram", "moskwatch"),
 )
+TELEGRAM_CHANNELS += tuple(
+    (f'{row["name"]} · Telegram @{row["handle"]}', row["handle"])
+    for row in json.loads((OUTPUT.parent / "news-telegram-sources.json").read_text())
+)
 VK_COMMUNITIES = (
     ("ВДНХ · VK", "vdnh"),
     ("Парк «Сокольники» · VK", "sokolpark"),
@@ -90,6 +102,10 @@ VK_COMMUNITIES = (
     ("Город Москва · VK", "mos"),
     ("Мой спортивный район · VK", "moysportrayon"),
     ("Московское метро · VK", "mosmetro"),
+)
+VK_COMMUNITIES += tuple(
+    (f'{row["name"]} · VK @{row["handle"]}', row["handle"])
+    for row in json.loads((OUTPUT.parent / "news-vk-sources.json").read_text())
 )
 GLOBAL_SIGN_INTERMEDIATE = "https://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt"
 GLOBAL_SIGN_SHA256 = "d160e2de4e56cb10b66c1cb0adcb79cf93c78dcd9db30c2018220262c04063f9"
@@ -442,12 +458,20 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
         except (OSError, ET.ParseError, ValueError) as error:
             sources.append({"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
             print(f"Не удалось получить {label} RSS: {error}", file=sys.stderr)
-    for label, channel in TELEGRAM_CHANNELS:
+    def read_telegram(row: tuple[str, str]) -> tuple[list[dict], dict]:
+        label, channel = row
         url = f"https://t.me/s/{channel}"
         try:
             found = collect_telegram_channel(label, channel, now - timedelta(days=2))
             if not found:
                 raise ValueError("В открытой ленте нет доступных постов")
+            return found, {"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), "lastPublishedAt": max(article["publishedAt"] for article in found)}
+        except (OSError, ValueError) as error:
+            print(f"Не удалось получить Telegram {channel}: {error}", file=sys.stderr)
+            return [], {"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for found, source in pool.map(read_telegram, TELEGRAM_CHANNELS):
             for article in found:
                 if article["publishedAt"] < cutoff:
                     continue
@@ -457,16 +481,21 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
                     feeds["luzhniki"].append(article)
                 if RINK_WORD.search(content):
                     feeds["rinks"].append(article)
-            sources.append({"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), "lastPublishedAt": max(article["publishedAt"] for article in found)})
-        except (OSError, ValueError) as error:
-            sources.append({"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
-            print(f"Не удалось получить Telegram {channel}: {error}", file=sys.stderr)
-    for label, community in VK_COMMUNITIES:
+            sources.append(source)
+    def read_vk(row: tuple[str, str]) -> tuple[list[dict], dict]:
+        label, community = row
         url = f"https://vk.ru/{community}"
         try:
             found = parse_vk_page(fetch(url), label, community)
             if not found:
                 raise ValueError("В открытой ленте нет текстовых постов")
+            return found, {"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), "lastPublishedAt": max(article["publishedAt"] for article in found)}
+        except (OSError, ValueError, json.JSONDecodeError) as error:
+            print(f"Не удалось получить VK {community}: {error}", file=sys.stderr)
+            return [], {"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for found, source in pool.map(read_vk, VK_COMMUNITIES):
             for article in found:
                 if article["publishedAt"] < cutoff:
                     continue
@@ -476,10 +505,7 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
                     feeds["luzhniki"].append(article)
                 if RINK_WORD.search(content):
                     feeds["rinks"].append(article)
-            sources.append({"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), "lastPublishedAt": max(article["publishedAt"] for article in found)})
-        except (OSError, ValueError, json.JSONDecodeError) as error:
-            sources.append({"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
-            print(f"Не удалось получить VK {community}: {error}", file=sys.stderr)
+            sources.append(source)
     for source in sources:
         host = urllib.parse.urlparse(source["url"]).hostname or ""
         source["type"] = "Telegram" if host == "t.me" else "VK" if host == "vk.ru" else "Google News" if host == "news.google.com" else "Официальный сайт" if source["url"].endswith("sitemap.xml") else "СМИ / RSS"
