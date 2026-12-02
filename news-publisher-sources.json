@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Аргументы и факты",
+    "site": "https://aif.ru/",
+    "url": "https://aif.ru/rss/googlearticles",
+    "kind": "rss"
+  },
+  {
+    "name": "Комсомольская правда",
+    "site": "https://www.kp.ru/",
+    "url": "https://www.kp.ru/rss/allsections.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Московская газета",
+    "site": "https://mskgazeta.ru/",
+    "url": "https://mskgazeta.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Парламентская газета",
+    "site": "https://www.pnp.ru/",
+    "url": "https://www.pnp.ru/rss/index.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Афиша Daily",
+    "site": "https://afishadaily.ru/",
+    "url": "https://daily.afisha.ru/sitemap-news.xml",
+    "kind": "sitemap"
+  },
+  {
+    "name": "Сноб",
+    "site": "https://snob.ru/",
+    "url": "https://snob.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "РЕН ТВ",
+    "site": "https://ren.tv/",
+    "url": "https://ren.tv/export/global/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Взгляд",
+    "site": "https://vz.ru/",
+    "url": "https://vz.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Спорт-Экспресс",
+    "site": "https://www.sport-express.ru/",
+    "url": "https://www.sport-express.ru/services/materials/news/basketball/se/",
+    "kind": "rss"
+  },
+  {
+    "name": "Чемпионат",
+    "site": "https://www.championat.com/",
+    "url": "https://www.championat.com/rss/article/",
+    "kind": "rss"
+  },
+  {
+    "name": "Спортс",
+    "site": "https://www.sports.ru/",
+    "url": "https://www.sports.ru/rss/topnews.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Бизнес ФМ",
+    "site": "https://www.bfm.ru/",
+    "url": "https://www.bfm.ru/news.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Зеленоград.ру",
+    "site": "https://www.zelenograd.ru/",
+    "url": "https://www.zelenograd.ru/news/rss/all.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Мой Дом Москва",
+    "site": "https://moydom.moscow/",
+    "url": "https://moydom.moscow/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "На Западе Москвы",
+    "site": "https://vestnik-zao.ru/",
+    "url": "https://vestnik-zao.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Звёздный Бульвар",
+    "site": "https://zbulvar.ru/",
+    "url": "https://zbulvar.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Север Столицы",
+    "site": "https://severstolici.ru/",
+    "url": "https://severstolici.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Москва. Северо-Запад",
+    "site": "https://szaopressa.ru/",
+    "url": "https://szaopressa.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Юго-Восточный Курьер",
+    "site": "https://uv-kurier.ru/",
+    "url": "https://uv-kurier.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Алексеевский Вестник",
+    "site": "https://gazeta-alekseevsky.ru/",
+    "url": "https://gazeta-alekseevsky.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Алтуфьево",
+    "site": "https://gazeta-altufievo.ru/",
+    "url": "https://gazeta-altufievo.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Вестник Бабушкинского района",
+    "site": "https://gazeta-babushkinsky.ru/",
+    "url": "https://gazeta-babushkinsky.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Бибирево наш дом",
+    "site": "https://gazeta-bibirevo.ru/",
+    "url": "https://gazeta-bibirevo.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Богородские ведомости",
+    "site": "https://xn--80aadfdgdem9a4bbac0asi.xn--p1ai/",
+    "url": "https://xn--80aadfdgdem9a4bbac0asi.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Бутырские новости",
+    "site": "https://gazeta-butyrsky.ru/",
+    "url": "https://gazeta-butyrsky.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Районная неделя",
+    "site": "https://rayonnaya-nedelya.ru/",
+    "url": "https://rayonnaya-nedelya.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Дегунинские вести",
+    "site": "https://deguninskievesti.ru/",
+    "url": "https://deguninskievesti.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Вешняки",
+    "site": "https://xn--80aagblckmr3a5c7due.xn--p1ai/",
+    "url": "https://xn--80aagblckmr3a5c7due.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Восточное Измайлово",
+    "site": "https://xn--80aaahbbpcoeko0allpabhb4cse5j.xn--p1ai/",
+    "url": "https://xn--80aaahbbpcoeko0allpabhb4cse5j.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Наш район Восточный",
+    "site": "https://xn--80aagbllr5aia6aie5e1c.xn--p1ai/",
+    "url": "https://xn--80aagbllr5aia6aie5e1c.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Головинские вести",
+    "site": "https://golovinskievesti.ru/",
+    "url": "https://golovinskievesti.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Гольяново",
+    "site": "https://xn--80aagbckn9asicb8b1jvb.xn--p1ai/",
+    "url": "https://xn--80aagbckn9asicb8b1jvb.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Ивановское. День за днём",
+    "site": "https://xn--80aaahbbpemmz8anc7bi.xn--p1ai/",
+    "url": "https://xn--80aaahbbpemmz8anc7bi.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Измайлово",
+    "site": "https://xn--80aaaibnncimwj3ab4c.xn--p1ai/",
+    "url": "https://xn--80aaaibnncimwj3ab4c.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Район Коптево",
+    "site": "https://gazetakoptevo.ru/",
+    "url": "https://gazetakoptevo.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Косино-Ухтомский информационный вестник",
+    "site": "https://xn--80aahjjiaigbvllca8bfiht6b.xn--p1ai/",
+    "url": "https://xn--80aahjjiaigbvllca8bfiht6b.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Наша Лосинка",
+    "site": "https://gazeta-losinka.ru/",
+    "url": "https://gazeta-losinka.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Марфино",
+    "site": "https://gazeta-marfino.ru/",
+    "url": "https://gazeta-marfino.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Марьина Роща",
+    "site": "https://gazeta-marina-roscha.ru/",
+    "url": "https://gazeta-marina-roscha.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Вести Метрогородка",
+    "site": "https://xn--80aahcfdbn6aqxbabyd0ad.xn--p1ai/",
+    "url": "https://xn--80aahcfdbn6aqxbabyd0ad.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Молжаниновские вести",
+    "site": "https://molzhaninovskievesti.ru/",
+    "url": "https://molzhaninovskievesti.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Мой район Новогиреево",
+    "site": "https://xn--80aagabdldaop1dnbf2a0a.xn--p1ai/",
+    "url": "https://xn--80aagabdldaop1dnbf2a0a.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новокосино. Вестник района",
+    "site": "https://xn--80aagbllkpzdhbbc6bi.xn--p1ai/",
+    "url": "https://xn--80aagbllkpzdhbbc6bi.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Останкинские Ведомости",
+    "site": "https://gazeta-ostankino.ru/",
+    "url": "https://gazeta-ostankino.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Наше Отрадное",
+    "site": "https://gazeta-otradnoe.ru/",
+    "url": "https://gazeta-otradnoe.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Перово. События и люди",
+    "site": "https://xn--80aagblbl3dbgmu.xn--p1ai/",
+    "url": "https://xn--80aagblbl3dbgmu.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Разумовский вестник",
+    "site": "https://razumovskiyvestnik.ru/",
+    "url": "https://razumovskiyvestnik.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Ростокинская панорама",
+    "site": "https://gazeta-rostokino.ru/",
+    "url": "https://gazeta-rostokino.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Свиблово",
+    "site": "https://gazeta-sviblovo.ru/",
+    "url": "https://gazeta-sviblovo.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Вестник Северное Медведково",
+    "site": "https://gazeta-smedvedkovo.ru/",
+    "url": "https://gazeta-smedvedkovo.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Северный Вестник",
+    "site": "https://gazeta-severny.ru/",
+    "url": "https://gazeta-severny.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Северное Измайлово",
+    "site": "https://xn--80aaahbbpbbaqgmq4annshb4asv.xn--p1ai/",
+    "url": "https://xn--80aaahbbpbbaqgmq4annshb4asv.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Сокол",
+    "site": "https://sokolgazeta.ru/",
+    "url": "https://sokolgazeta.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Взгляд с Соколиной горы",
+    "site": "https://xn--80aaaaldlpltlzjbf6ahq0x.xn--p1ai/",
+    "url": "https://xn--80aaaaldlpltlzjbf6ahq0x.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Будни Сокольников",
+    "site": "https://gazetasokolniki.ru/",
+    "url": "https://gazetasokolniki.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Хорошёвка",
+    "site": "https://horoshevka-gazeta.ru/",
+    "url": "https://horoshevka-gazeta.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Южное Медведково",
+    "site": "https://gazeta-medvedkovo-juzhnoe.ru/",
+    "url": "https://gazeta-medvedkovo-juzhnoe.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Ярославский Вестник",
+    "site": "https://gazeta-yaroslavsky.ru/",
+    "url": "https://gazeta-yaroslavsky.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Куркино",
+    "site": "https://gazeta-kurkino.info/",
+    "url": "https://gazeta-kurkino.info/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Митинский Экспресс",
+    "site": "https://mitinskiyehkspress.ru/",
+    "url": "https://mitinskiyehkspress.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Покровское Стрешнево",
+    "site": "https://gazeta-pokrovskoe-streshnevo.info/",
+    "url": "https://gazeta-pokrovskoe-streshnevo.info/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Наше Северное Тушино",
+    "site": "https://nashe-severnoetushino.ru/",
+    "url": "https://nashe-severnoetushino.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Строгинские Вести",
+    "site": "https://stroginskievesti.ru/",
+    "url": "https://stroginskievesti.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Хорошево-Мневники",
+    "site": "https://gazeta-horoshevo-mnevniki.info/",
+    "url": "https://gazeta-horoshevo-mnevniki.info/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Районный Масштаб",
+    "site": "https://rayonnyimasshtab.ru/",
+    "url": "https://rayonnyimasshtab.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Южное Тушино",
+    "site": "https://gazeta-uzhnoe-tushino.info/",
+    "url": "https://gazeta-uzhnoe-tushino.info/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Кузьминки",
+    "site": "https://gazeta-kuzminki.ru/",
+    "url": "https://gazeta-kuzminki.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Нижегородский район",
+    "site": "https://nizh-gazeta.ru/",
+    "url": "https://nizh-gazeta.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "У нас в Текстильщиках",
+    "site": "https://tekgazeta.ru/",
+    "url": "https://tekgazeta.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новые Печатники",
+    "site": "https://xn----8sbembtapuffp5b6dvc.xn--p1ai/",
+    "url": "https://xn----8sbembtapuffp5b6dvc.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Капотнинский Меридион",
+    "site": "https://xn--80aaldoabbfgc0aibjdq1anq.xn--p1ai/",
+    "url": "https://xn--80aaldoabbfgc0aibjdq1anq.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Марьинский Вестник",
+    "site": "https://xn--80aejkacegflnf5aqfq4n.xn--p1ai/",
+    "url": "https://xn--80aejkacegflnf5aqfq4n.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Районные Будни",
+    "site": "https://xn----7sbemcvc6aaeev1c4g.xn--p1ai/",
+    "url": "https://xn----7sbemcvc6aaeev1c4g.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Наш район Южнопортовый",
+    "site": "https://xn----7sbajbnjex2blaamqyi8nxb.xn--p1ai/",
+    "url": "https://xn----7sbajbnjex2blaamqyi8nxb.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Лефортово",
+    "site": "https://xn----7sbajbncm3b5aabxwg3a.xn--p1ai/",
+    "url": "https://xn----7sbajbncm3b5aabxwg3a.xn--p1ai/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Лианозово",
+    "site": "https://gazeta-lianozovo.ru/",
+    "url": "https://gazeta-lianozovo.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Преображенское",
+    "site": "https://preobr.vaonews.ru/",
+    "url": "https://preobr.vaonews.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Радио 1",
+    "site": "https://radio1.ru/",
+    "url": "https://radio1.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Вести.Ру",
+    "site": "https://www.vesti.ru/",
+    "url": "https://www.vesti.ru/sitemap-news.xml",
+    "kind": "sitemap"
+  },
+  {
+    "name": "Москва онлайн",
+    "site": "https://msk1.ru/",
+    "url": "https://msk1.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Вести Московского региона",
+    "site": "https://www.mosregion.info/",
+    "url": "https://www.mosregion.info/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Подмосковье сегодня",
+    "site": "https://mosregtoday.ru/",
+    "url": "https://mosregtoday.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационный интернет-портал о культуре в России и за рубежом Ревизор.ru",
+    "site": "https://rewizor.ru/",
+    "url": "https://rewizor.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Крылатское.Ру",
+    "site": "https://www.krylatskoye.ru/",
+    "url": "https://www.krylatskoye.ru/news-sitemap.xml",
+    "kind": "sitemap"
+  },
+  {
+    "name": "Информационное агентство StolicaMedia",
+    "site": "https://stolicamedia.ru/",
+    "url": "https://stolicamedia.ru/export/new/news_main121.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Московский монитор",
+    "site": "https://mosmonitor.ru/",
+    "url": "https://mosmonitor.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Москва - город для жизни",
+    "site": "https://yamoscow.ru/",
+    "url": "https://yamoscow.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "МОСКВА.РУ",
+    "site": "https://mockva.ru/",
+    "url": "https://mockva.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Восточный округ Онлайн",
+    "site": "https://newsvostok.ru/",
+    "url": "https://newsvostok.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Московские ведомости",
+    "site": "https://mosvedomosti.ru/",
+    "url": "https://mosvedomosti.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Фокстайм",
+    "site": "https://foxtime.ru/",
+    "url": "https://foxtime.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Интернет-газета района Люблино \"Мое Люблино\"",
+    "site": "https://moelublino.ru/",
+    "url": "https://moelublino.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Интернет-газета района Некрасовка \"Голос Некрасовки\"",
+    "site": "https://golos-nekrasovki.ru/",
+    "url": "https://golos-nekrasovki.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационно-аналитическое издание Московский Корреспондент",
+    "site": "https://mskor.ru/",
+    "url": "https://mskor.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Наш Филимонковский сегодня",
+    "site": "https://filimonkovsky-smi.ru/",
+    "url": "https://filimonkovsky-smi.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Ветер Москвы",
+    "site": "https://vetermoscow.ru/",
+    "url": "https://vetermoscow.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Московский хоккей",
+    "site": "https://mos-hockey.ru/",
+    "url": "https://mos-hockey.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Время МСК",
+    "site": "https://mskvremya.ru/",
+    "url": "https://mskvremya.ru/rss/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Интернет-газета \"Наше Москворечье-Сабурово\"",
+    "site": "https://vestnik-moskvorechje-saburovo.ru/",
+    "url": "https://vestnik-moskvorechje-saburovo.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Москва.Центр",
+    "site": "https://vestnik-cao.ru/",
+    "url": "https://vestnik-cao.ru/feed",
+    "kind": "rss"
+  }
+]

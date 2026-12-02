@@ -8,6 +8,7 @@ on:
       - scripts/update_news.py
       - news-telegram-sources.json
       - news-vk-sources.json
+      - news-publisher-sources.json
       - tests/test_update_news.py
   schedule:
     - cron: '23 * * * *'
@@ -29,9 +30,9 @@ jobs:
           persist-credentials: true
       - name: Install HTML parser
         run: python3 -m pip install beautifulsoup4
-      - name: Check RSS parser
+      - name: Test news collectors
         run: python3 -m unittest discover -s tests -p 'test_update_news.py'
-      - name: Fetch public RSS feeds
+      - name: Fetch news from public sources
         run: python3 scripts/update_news.py
       - name: Save news snapshot
         run: |

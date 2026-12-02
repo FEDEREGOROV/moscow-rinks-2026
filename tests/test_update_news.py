@@ -11,10 +11,35 @@ spec.loader.exec_module(news)
 
 class NewsFeedTest(unittest.TestCase):
     def test_curated_source_lists_have_unique_addresses(self):
-        self.assertEqual(len(news.TELEGRAM_CHANNELS), 100)
-        self.assertEqual(len({handle.casefold() for _, handle in news.TELEGRAM_CHANNELS}), 100)
-        self.assertEqual(len(news.VK_COMMUNITIES), 63)
-        self.assertEqual(len({handle.casefold() for _, handle in news.VK_COMMUNITIES}), 63)
+        self.assertEqual(len(news.TELEGRAM_CHANNELS), 200)
+        self.assertEqual(len({handle.casefold() for _, handle in news.TELEGRAM_CHANNELS}), 200)
+        self.assertEqual(len(news.VK_COMMUNITIES), 163)
+        self.assertEqual(len({handle.casefold() for _, handle in news.VK_COMMUNITIES}), 163)
+
+    def test_new_publisher_feeds_use_distinct_domains(self):
+        from urllib.parse import urlparse
+        existing = {urlparse(site).hostname.removeprefix("www.") for _, site, _ in news.PUBLISHER_FEEDS}
+        hosts = {urlparse(site).hostname.removeprefix("www.") for _, site, _, _ in news.ADDITIONAL_PUBLISHERS}
+        self.assertEqual(len(news.ADDITIONAL_PUBLISHERS), 100)
+        self.assertEqual(len(hosts), 100)
+        self.assertFalse(hosts & existing)
+
+    def test_news_sitemap_reads_publication_date_and_keeps_source_domain(self):
+        xml = """<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+            xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+            <url><loc>https://www.example.org/article</loc><news:news>
+              <news:publication_date>2026-12-02T03:30+03:00</news:publication_date>
+              <news:title>Каток в Москве</news:title>
+            </news:news></url>
+            <url><loc>https://elsewhere.example/article</loc><news:news>
+              <news:publication_date>2026-12-01</news:publication_date>
+              <news:title>Другой сайт</news:title>
+            </news:news></url>
+        </urlset>""".encode()
+        entries = news.parse_publisher_sitemap(xml, "Издание", "https://example.org/")
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["publishedAt"], "2026-12-02T00:30:00Z")
+        self.assertEqual(entries[0]["title"], "Каток в Москве")
 
     def test_parses_source_and_removes_publisher_suffix(self):
         xml = b'''<rss><channel><item>

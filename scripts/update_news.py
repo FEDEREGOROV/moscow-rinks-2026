@@ -54,6 +54,11 @@ PUBLISHER_FEEDS = (
     ("Мой район", "https://mr.moscow/", "https://mr.moscow/feed/"),
     ("Типичная Москва", "https://typical-moscow.ru/", "https://typical-moscow.ru/feed/"),
 )
+ADDITIONAL_PUBLISHERS = tuple(
+    (row["name"], row["site"], row["url"], row["kind"])
+    for row in json.loads((OUTPUT.parent / "news-publisher-sources.json").read_text())
+)
+NEWS_SITEMAP_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "n": "http://www.google.com/schemas/sitemap-news/0.9"}
 GOOGLE_QUERIES = (
     ("Лужники when:30d", "luzhniki"),
     ("каток when:30d", "rinks"),
@@ -199,6 +204,62 @@ def parse_feed(xml_data: bytes, label: str | None = None, site: str | None = Non
             "via": via,
         })
     return result
+
+
+def parse_publisher_sitemap(xml_data: bytes, label: str, site: str) -> list[dict]:
+    root = ET.fromstring(xml_data)
+    publisher = urllib.parse.urlparse(site).netloc.removeprefix("www.")
+    result = []
+    for row in root.findall("s:url", NEWS_SITEMAP_NS):
+        title = clean_text(row.findtext("n:news/n:title", namespaces=NEWS_SITEMAP_NS))
+        location = (row.findtext("s:loc", namespaces=NEWS_SITEMAP_NS) or "").strip()
+        if location.startswith("http://"):
+            location = "https://" + location.removeprefix("http://")
+        url = https_url(location)
+        if not title or not url or urllib.parse.urlparse(url).netloc.removeprefix("www.") != publisher:
+            continue
+        date = row.findtext("n:news/n:publication_date", namespaces=NEWS_SITEMAP_NS) or ""
+        try:
+            if len(date) == 10:
+                published = datetime.fromisoformat(date).date().isoformat()
+            else:
+                timestamp = datetime.fromisoformat(date.replace("Z", "+00:00"))
+                if timestamp.tzinfo is None:
+                    continue
+                published = timestamp.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        except ValueError:
+            continue
+        identity = publisher + "\n" + title.casefold()
+        result.append({
+            "id": hashlib.sha256(identity.encode()).hexdigest()[:20],
+            "title": title,
+            "url": url,
+            "source": label,
+            "sourceUrl": site,
+            "publishedAt": published,
+            "via": "Карта новостей",
+        })
+    return result
+
+
+def read_publisher(row: tuple[str, str, str, str]) -> tuple[list[dict], dict]:
+    label, site, url, kind = row
+    source = {"name": label, "url": url, "type": "СМИ / RSS", "format": kind}
+    try:
+        payload = fetch(url)
+        if kind == "sitemap":
+            articles = parse_publisher_sitemap(payload, label, site)
+        else:
+            articles = parse_feed(payload, label=label, site=site, via=label + " RSS")
+        if not articles:
+            raise ValueError("Нет записей с заголовком, ссылкой и датой")
+        source.update(ok=True, count=len(articles), lastPublishedAt=max(a["publishedAt"] for a in articles))
+    except (OSError, ET.ParseError, ValueError) as error:
+        print(f"Не удалось получить ленту {label}: {error}", file=sys.stderr)
+        source.update(ok=False, count=0, error=str(error))
+        articles = []
+    source["checkedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    return articles, source
 
 
 def google_url(query: str) -> str:
@@ -443,21 +504,18 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
             sources.append({"name": f"Google News: {query}", "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
             print(f"Не удалось получить Google News RSS {query}: {error}", file=sys.stderr)
         time.sleep(1)
-    for label, site, url in PUBLISHER_FEEDS:
-        try:
-            found = parse_feed(fetch(url), label=label, site=site, via=label + " RSS")
-            for article in found:
-                if article["publishedAt"] < cutoff:
+    publishers = tuple((label, site, url, "rss") for label, site, url in PUBLISHER_FEEDS) + ADDITIONAL_PUBLISHERS
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        for articles, source in pool.map(read_publisher, publishers):
+            sources.append(source)
+            for article in articles:
+                if article["publishedAt"][:10] < cutoff[:10]:
                     continue
                 if LUZHNIKI_WORD.search(article["title"]):
                     feeds["luzhniki"].append(article)
                 if RINK_WORD.search(article["title"]):
                     feeds["rinks"].append(article)
-            sources.append({"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), "lastPublishedAt": max((article["publishedAt"] for article in found), default=None)})
-            print(f"{label} RSS: {len(found)}", file=sys.stderr)
-        except (OSError, ET.ParseError, ValueError) as error:
-            sources.append({"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
-            print(f"Не удалось получить {label} RSS: {error}", file=sys.stderr)
+
     def read_telegram(row: tuple[str, str]) -> tuple[list[dict], dict]:
         label, channel = row
         url = f"https://t.me/s/{channel}"
@@ -507,6 +565,8 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
                     feeds["rinks"].append(article)
             sources.append(source)
     for source in sources:
+        if "type" in source:
+            continue
         host = urllib.parse.urlparse(source["url"]).hostname or ""
         source["type"] = "Telegram" if host == "t.me" else "VK" if host == "vk.ru" else "Google News" if host == "news.google.com" else "Официальный сайт" if source["url"].endswith("sitemap.xml") else "СМИ / RSS"
     return feeds, sources

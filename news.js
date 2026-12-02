@@ -101,7 +101,8 @@
         section.className = 'news-health-group';
         section.open = groupItems.some(item => !item.ok);
         const heading = document.createElement('summary');
-        heading.textContent = `${type} · ${groupItems.filter(item => item.ok).length} из ${groupItems.length} доступны`;
+        const label = type === 'СМИ / RSS' ? 'Сайты СМИ' : type;
+        heading.textContent = `${label} · ${groupItems.filter(item => item.ok).length} из ${groupItems.length} доступны`;
         section.append(heading, ...groupItems.map(item => {
         const row = document.createElement('div');
         row.className = `news-health-row ${item.ok ? 'is-ok' : 'is-failed'}`;
@@ -109,7 +110,7 @@
         link.href = validUrl(item.url) || '#';
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.textContent = item.name;
+        link.textContent = item.format === 'sitemap' ? `${item.name} · карта новостей` : item.name;
         const result = document.createElement('span');
         const stale = item.lastPublishedAt && Date.now() - Date.parse(item.lastPublishedAt) > 30 * 86400000;
         result.textContent = item.ok ? `Доступен · ${item.count ?? 0} записей${item.lastPublishedAt ? ` · последняя: ${formatDate(item.lastPublishedAt)}` : ''}${stale ? ' · давно не обновлялся' : ''}` : `Недоступен${item.error ? ` · ${item.error}` : ''}`;
@@ -142,13 +143,15 @@
       return body.data;
     } finally {clearTimeout(timer)}
   };
+  const snapshotSourceCount = data => Array.isArray(data?.sources) ? data.sources.length : 0;
   const latestSnapshot = async () => {
     const version = Date.now();
     const [live, published] = await Promise.allSettled([getLive('GET'),getJson(`news-data.json?t=${version}`).catch(error => legacySite ? getJson(`${remote}?t=${version}`) : Promise.reject(error))]);
     const candidates = [live,published].filter(result => result.status === 'fulfilled' && result.value?.feeds).map(result => result.value);
     if (!candidates.length) throw Error('Нет доступной ленты');
-    const recent = candidates.filter(data => Date.now() - Date.parse(data.updatedAt || 0) < 2 * 60 * 60 * 1000);
-    return (recent.length ? recent : candidates).sort((a,b) => {
+    const fullest = Math.max(...candidates.map(snapshotSourceCount));
+    const comparable = candidates.filter(data => snapshotSourceCount(data) === fullest);
+    return comparable.sort((a,b) => {
       const available = data => Array.isArray(data.sources) ? data.sources.filter(item => item.ok).length : 0;
       return Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0) || available(b) - available(a);
     })[0];
@@ -178,11 +181,11 @@
       const snapshot = manual ? await getLive('POST') : await latestSnapshot();
       const quickAvailable = Array.isArray(snapshot.sources) ? snapshot.sources.filter(item => item.ok).length : null;
       let display = snapshot;
-      if (manual && quickAvailable !== null && quickAvailable < snapshot.sources.length) {
+      if (manual) {
         try {
           const published = await getJson(`news-data.json?t=${Date.now()}`);
           const publishedAvailable = Array.isArray(published.sources) ? published.sources.filter(item => item.ok).length : 0;
-          if (publishedAvailable > quickAvailable) display = published;
+          if (snapshotSourceCount(published) > snapshotSourceCount(snapshot) || publishedAvailable > (quickAvailable ?? 0)) display = published;
         } catch { /* Показываем результат моментальной проверки. */ }
       }
       setData(display);
@@ -197,7 +200,7 @@
       } else if (manual && snapshot.fullSync === 'failed') {
         updated.textContent = `Полный сбор не запущен: GitHub отклонил запрос на запуск. Быстрая проверка прочитала ${checked} из ${snapshot.sources.length} каналов. Показана выгрузка: ${formatDate(lastSnapshotAt)}.`;
       } else if (pendingFullSync) {
-        updated.textContent = `Полная проверка запущена для всех ${snapshot.sources.length} каналов; ожидаю публикацию новой выгрузки. Показаны данные от ${formatDate(lastSnapshotAt)}.`;
+        updated.textContent = `Полная проверка запущена для всех ${snapshotSourceCount(display)} каналов; ожидаю публикацию новой выгрузки. Показаны данные от ${formatDate(lastSnapshotAt)}.`;
       } else {
         updated.textContent = `${manual ? (newCount ? `Новых публикаций: ${newCount}. ` : 'Новых публикаций нет. ') : ''}${checked === null ? '' : `${manual ? 'Проверено каналов' : 'Доступно каналов сбора'}: ${checked} из ${snapshot.sources.length}. `}${manual && failed.length ? `Недоступны: ${failed.join(', ')}. ` : ''}Сбор: ${formatDate(lastSnapshotAt)}. Открыто в ${checkedAt}.`;
       }
