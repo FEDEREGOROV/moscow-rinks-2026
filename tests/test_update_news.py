@@ -11,17 +11,17 @@ spec.loader.exec_module(news)
 
 class NewsFeedTest(unittest.TestCase):
     def test_curated_source_lists_have_unique_addresses(self):
-        self.assertEqual(len(news.TELEGRAM_CHANNELS), 300)
-        self.assertEqual(len({handle.casefold() for _, handle in news.TELEGRAM_CHANNELS}), 300)
-        self.assertEqual(len(news.VK_COMMUNITIES), 263)
-        self.assertEqual(len({handle.casefold() for _, handle in news.VK_COMMUNITIES}), 263)
+        self.assertEqual(len(news.TELEGRAM_CHANNELS), 400)
+        self.assertEqual(len({handle.casefold() for _, handle in news.TELEGRAM_CHANNELS}), 400)
+        self.assertEqual(len(news.VK_COMMUNITIES), 363)
+        self.assertEqual(len({handle.casefold() for _, handle in news.VK_COMMUNITIES}), 363)
 
     def test_new_publisher_feeds_use_distinct_domains(self):
         from urllib.parse import urlparse
         existing = {urlparse(site).hostname.removeprefix("www.") for _, site, _ in news.PUBLISHER_FEEDS}
         hosts = {urlparse(site).hostname.removeprefix("www.") for _, site, _, _ in news.ADDITIONAL_PUBLISHERS}
-        self.assertEqual(len(news.ADDITIONAL_PUBLISHERS), 200)
-        self.assertEqual(len(hosts), 200)
+        self.assertEqual(len(news.ADDITIONAL_PUBLISHERS), 300)
+        self.assertEqual(len(hosts), 300)
         self.assertFalse(hosts & existing)
 
     def test_indexed_publisher_keeps_only_the_configured_domain(self):

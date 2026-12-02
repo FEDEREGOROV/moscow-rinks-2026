@@ -1198,5 +1198,605 @@
     "site": "https://matchtv.ru/",
     "url": "https://news.google.com/rss/search?q=site%3Amatchtv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
     "kind": "google"
+  },
+  {
+    "name": "Телеканал Москва Доверие",
+    "site": "https://doverie-tv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adoverie-tv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Инфопортал Зеленограда",
+    "site": "https://netall.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anetall.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Зеленоград24",
+    "site": "https://zelenograd24.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azelenograd24.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Вести Новой Москвы",
+    "site": "https://tinaomos.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Atinaomos.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости Запада Москвы",
+    "site": "https://zaomos.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Azaomos.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости Юго-Запада Москвы",
+    "site": "https://uzaomos.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Auzaomos.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости Юго-Востока Москвы",
+    "site": "https://uvaomos.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Auvaomos.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Москва Медиа",
+    "site": "https://moscow.media/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoscow.media+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Ходынское поле",
+    "site": "https://parkhodynka.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aparkhodynka.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Усадьба Воронцово",
+    "site": "https://usadba-vorontsovo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ausadba-vorontsovo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Лианозовский парк",
+    "site": "https://liapark.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aliapark.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Музей-заповедник Кусково",
+    "site": "https://kuskovo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akuskovo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московский планетарий",
+    "site": "https://planetarium-moscow.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aplanetarium-moscow.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Центр Зотов",
+    "site": "https://centrezotov.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Acentrezotov.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ВТБ Арена",
+    "site": "https://vtb-arena.com/",
+    "url": "https://news.google.com/rss/search?q=site%3Avtb-arena.com+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Крылья Советов",
+    "site": "https://hcks.moscow/",
+    "url": "https://hcks.moscow/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Аквапарк «Мореон»",
+    "site": "https://more-on.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amore-on.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Ква-Ква парк",
+    "site": "https://kva-kva.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akva-kva.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "RUSSPASS Москва",
+    "site": "https://russpass.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Arusspass.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московская городская дума",
+    "site": "https://duma.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aduma.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московская торгово-промышленная палата",
+    "site": "https://mostpp.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amostpp.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости Общественной палаты Москвы",
+    "site": "https://opmoscow.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aopmoscow.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Департамент культуры Москвы",
+    "site": "https://dk.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adk.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Музей русского зарубежья",
+    "site": "https://domrz.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adomrz.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Государственный исторический музей",
+    "site": "https://shm.ru/",
+    "url": "https://shm.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Музей современной истории России",
+    "site": "https://sovrhistory.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asovrhistory.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Политехнический музей",
+    "site": "https://polymus.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Apolymus.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Российская государственная библиотека",
+    "site": "https://rsl.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Arsl.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Театр на Таганке",
+    "site": "https://tagankateatr.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atagankateatr.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МХТ имени Чехова",
+    "site": "https://mxat.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amxat.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Театр имени Вахтангова",
+    "site": "https://vakhtangov.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avakhtangov.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московский музыкальный театр",
+    "site": "https://stanmus.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Astanmus.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Большой театр",
+    "site": "https://bolshoi.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abolshoi.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Театр Моссовета",
+    "site": "https://mossoveta.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amossoveta.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московская филармония",
+    "site": "https://meloman.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ameloman.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Кремлёвский дворец",
+    "site": "https://kremlinpalace.org/",
+    "url": "https://news.google.com/rss/search?q=site%3Akremlinpalace.org+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Театр кукол Образцова",
+    "site": "https://puppet.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Apuppet.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Театр Наталии Сац",
+    "site": "https://teatr-sats.ru/",
+    "url": "https://teatr-sats.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Московская консерватория",
+    "site": "https://mosconsv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosconsv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Музей космонавтики",
+    "site": "https://kosmo-museum.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akosmo-museum.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Музей русского импрессионизма",
+    "site": "https://rusimp.su/",
+    "url": "https://news.google.com/rss/search?q=site%3Arusimp.su+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Кремль в Измайлово",
+    "site": "https://kremlin-izmailovo.com/",
+    "url": "https://news.google.com/rss/search?q=site%3Akremlin-izmailovo.com+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Хоккей на Sport24",
+    "site": "https://sport24.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asport24.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Бобсоккер",
+    "site": "https://bobsoccer.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abobsoccer.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Советский спорт",
+    "site": "https://sovsport.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asovsport.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Весь спорт",
+    "site": "https://allsportinfo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aallsportinfo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Всероссийская федерация лёгкой атлетики",
+    "site": "https://rusathletics.info/",
+    "url": "https://news.google.com/rss/search?q=site%3Arusathletics.info+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Федерация волейбола Москвы",
+    "site": "https://volleymsk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avolleymsk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Шахматная федерация России",
+    "site": "https://ruchess.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aruchess.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Олимпийский комитет России",
+    "site": "https://olympic.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aolympic.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Спортивная Россия",
+    "site": "https://infosport.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ainfosport.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Российский футбольный союз",
+    "site": "https://rfs.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Arfs.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Российская премьер-лига",
+    "site": "https://premierliga.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Apremierliga.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Спорт день за днём",
+    "site": "https://sportsdaily.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asportsdaily.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости на ТВ Центр",
+    "site": "https://tvc.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atvc.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости на Первом",
+    "site": "https://1tv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3A1tv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости НТВ",
+    "site": "https://ntv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Antv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Общественное телевидение России",
+    "site": "https://otr-online.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aotr-online.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Культуромания",
+    "site": "https://kulturomania.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akulturomania.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Театрал",
+    "site": "https://teatral-online.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ateatral-online.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Радио Культура",
+    "site": "https://smotrim.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asmotrim.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Национальная служба новостей",
+    "site": "https://nsn.fm/",
+    "url": "https://news.google.com/rss/search?q=site%3Ansn.fm+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "NEWS.ru",
+    "site": "https://news.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ИА Регнум",
+    "site": "https://regnum.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aregnum.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Газета.Ru",
+    "site": "https://gazeta.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Аргументы недели",
+    "site": "https://argumenti.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aargumenti.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новые известия",
+    "site": "https://newizv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anewizv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ФедералПресс",
+    "site": "https://fedpress.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Afedpress.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Газета Труд",
+    "site": "https://trud.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atrud.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Общественная служба новостей",
+    "site": "https://osnmedia.ru/",
+    "url": "https://www.osnmedia.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Говорит Москва",
+    "site": "https://govoritmoskva.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agovoritmoskva.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Серебряный дождь",
+    "site": "https://silver.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asilver.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Телеканал МИР",
+    "site": "https://mir24.tv/",
+    "url": "https://news.google.com/rss/search?q=site%3Amir24.tv+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Телеканал Звезда",
+    "site": "https://tvzvezda.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atvzvezda.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационное агентство Росбалт",
+    "site": "https://rosbalt.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Arosbalt.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Технополис Москва",
+    "site": "https://technomoscow.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atechnomoscow.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Префектура ЦАО",
+    "site": "https://cao.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Acao.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Префектура ЗАО",
+    "site": "https://zao.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azao.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Префектура САО",
+    "site": "https://sao.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asao.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Префектура ВАО",
+    "site": "https://vao.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avao.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Префектура СВАО",
+    "site": "https://svao.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asvao.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Префектура ЮВАО",
+    "site": "https://uvao.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Auvao.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Префектура ЮАО",
+    "site": "https://uao.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Auao.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Префектура ЮЗАО",
+    "site": "https://uzao.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Auzao.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Префектура Зеленограда",
+    "site": "https://zelao.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azelao.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Префектура ТиНАО",
+    "site": "https://tinao.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atinao.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Хамовники»",
+    "site": "https://hamovniki.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ahamovniki.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Останкинский»",
+    "site": "https://ostankino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aostankino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Царицыно»",
+    "site": "https://tsaricino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atsaricino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Кузьминки»",
+    "site": "https://kuzminki.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akuzminki.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Арбат»",
+    "site": "https://arbat.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aarbat.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Басманный»",
+    "site": "https://basman.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abasman.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Пресненский»",
+    "site": "https://presnya.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Apresnya.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Таганский»",
+    "site": "https://tagan.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atagan.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Тверской»",
+    "site": "https://tveruprava.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atveruprava.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Алексеевский»",
+    "site": "https://alekseevsky.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aalekseevsky.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Марфино»",
+    "site": "https://marfino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amarfino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Северное Медведково»",
+    "site": "https://smedvedkovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asmedvedkovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Преображенское»",
+    "site": "https://preobr.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Apreobr.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа района «Некрасовка»",
+    "site": "https://nekrasovka.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anekrasovka.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
   }
 ]
