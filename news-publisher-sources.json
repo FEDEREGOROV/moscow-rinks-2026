@@ -18,9 +18,9 @@
     "kind": "rss"
   },
   {
-    "name": "Парламентская газета",
-    "site": "https://www.pnp.ru/",
-    "url": "https://www.pnp.ru/rss/index.xml",
+    "name": "Вести Подмосковья",
+    "site": "https://vmo24.ru/",
+    "url": "https://vmo24.ru/rss",
     "kind": "rss"
   },
   {
@@ -576,9 +576,9 @@
     "kind": "rss"
   },
   {
-    "name": "Московский хоккей",
-    "site": "https://mos-hockey.ru/",
-    "url": "https://mos-hockey.ru/feed/",
+    "name": "Правила жизни",
+    "site": "https://www.pravilamag.ru/",
+    "url": "https://www.pravilamag.ru/out/public-feed-all-news.xml",
     "kind": "rss"
   },
   {
