@@ -9,15 +9,24 @@
     source: byId('news-source'), sort: byId('news-sort'), from: byId('news-from'), to: byId('news-to')
   };
   const ranking = {
-    search: byId('publishers-search'), platform: byId('publishers-platform'),
+    search: byId('publishers-search'),
     tier: byId('publishers-tier'), sort: byId('publishers-sort'), list: byId('publishers-list'),
     count: byId('publishers-count'), more: byId('publishers-more')
+  };
+  const media = {
+    search: byId('media-search'), format: byId('media-format'), sort: byId('media-sort'),
+    list: byId('media-list'), count: byId('media-count'), more: byId('media-more')
   };
   const health = {
     search: byId('health-search'), platform: byId('health-platform'), status: byId('health-status'),
     list: byId('news-health-list'), count: byId('news-health-summary'), more: byId('health-more')
   };
   const panels = [...document.querySelectorAll('[data-news-view]')];
+  const sourceLinks = [...document.querySelectorAll('[data-news-source-view]')];
+  const sourceSections = {
+    telegram: byId('news-rank-panel'), vk: byId('news-rank-panel'),
+    media: byId('news-media-panel'), check: byId('news-health-panel')
+  };
   const toneTabs = [...document.querySelectorAll('[data-news-tone]')];
   const count = byId('news-count');
   const more = byId('news-more');
@@ -47,7 +56,8 @@
   let loading = false;
   let tone = 'all';
   let view = 'feed';
-  const pageSize = {feed: 30, publishers: 40, sources: 40};
+  let sourceView = 'telegram';
+  const pageSize = {feed: 30, telegram: 40, vk: 40, media: 40, check: 40};
   const limits = {...pageSize};
 
   function element(tag, className = '', content = '') {
@@ -286,11 +296,11 @@
     return cell;
   }
 
-  function renderRanking() {
+  function renderRanking(platform) {
     const query = normalize(ranking.search.value);
     const sort = ranking.sort.value;
-    const rows = publishers.filter(row => {
-      if (ranking.platform.value !== 'all' && ranking.platform.value !== row.type) return false;
+    const rowsByPlatform = publishers.filter(row => row.type === platform);
+    const rows = rowsByPlatform.filter(row => {
       if (ranking.tier.value !== 'all' && ranking.tier.value !== tier(row.audience.subscribers)) return false;
       return !query || normalize(`${row.name} ${row.url}`).includes(query);
     });
@@ -300,7 +310,7 @@
       return rankValue(b) - rankValue(a) || collator.compare(a.label, b.label);
     });
 
-    ranking.list.replaceChildren(...rows.slice(0, limits.publishers).map(row => {
+    ranking.list.replaceChildren(...rows.slice(0, limits[sourceView]).map(row => {
       const tr = element('tr');
       const badgeCell = element('td', 'publisher-rank-cell');
       const level = tier(row.audience.subscribers);
@@ -336,11 +346,57 @@
         valueCell('Последний пост', dateNode(row.lastPublishedAt)));
       return tr;
     }));
-    const measured = publishers.filter(row => Number.isFinite(row.audience.subscribers)).length;
-    ranking.count.textContent = `Пабликов: ${number.format(rows.length)} из ${number.format(publishers.length)} · Аудитория известна у ${number.format(measured)}`;
+    const measured = rowsByPlatform.filter(row => Number.isFinite(row.audience.subscribers)).length;
+    const label = platform === 'Telegram' ? 'Каналов' : 'Сообществ';
+    byId('publishers-caption').textContent = platform === 'Telegram' ? 'Каналы Telegram' : 'Сообщества VK';
+    ranking.count.textContent = `${label}: ${number.format(rows.length)} из ${number.format(rowsByPlatform.length)} · С данными об аудитории: ${number.format(measured)}`;
     byId('publishers-table-shell').hidden = !rows.length;
     byId('publishers-empty').hidden = rows.length > 0;
-    ranking.more.hidden = rows.length <= limits.publishers;
+    ranking.more.hidden = rows.length <= limits[sourceView];
+  }
+
+  function mediaDetails(source) {
+    const url = publicUrl(source.url);
+    const format = source.type === 'Официальный сайт' ? 'official' : source.format || 'rss';
+    const feedUrl = url ? new URL(url) : null;
+    const nameByFormat = {rss: 'RSS', sitemap: 'Карта новостей', google: 'Через Google News', official: 'Официальный сайт'};
+    const indexedDomain = format === 'google'
+      ? feedUrl?.searchParams.get('q')?.match(/\bsite:([a-z0-9.-]+)(?=\s|$)/i)?.[1]
+      : null;
+    const website = indexedDomain ? publicUrl(`https://${indexedDomain}/`) : feedUrl?.origin;
+    return {format, label: nameByFormat[format] || source.type, website, hostname: website ? new URL(website).hostname : ''};
+  }
+
+  function renderMedia() {
+    const query = normalize(media.search.value);
+    const sort = media.sort.value;
+    const directory = sources.filter(source => ['СМИ / RSS', 'Официальный сайт'].includes(source.type))
+      .map(source => ({...source, ...mediaDetails(source)}));
+    const rows = directory.filter(row => {
+      if (media.format.value !== 'all' && row.format !== media.format.value) return false;
+      return !query || normalize(`${row.name} ${row.hostname} ${row.url}`).includes(query);
+    });
+    rows.sort((a, b) => {
+      const byName = collator.compare(a.name, b.name);
+      if (sort === 'recent') return recent(b.lastPublishedAt) - recent(a.lastPublishedAt) || byName;
+      if (sort === 'count') return score(b.count) - score(a.count) || byName;
+      return byName;
+    });
+    media.list.replaceChildren(...rows.slice(0, limits.media).map(row => {
+      const tr = element('tr');
+      const name = element('th', 'publisher-name-cell');
+      name.scope = 'row';
+      name.append(externalLink(row.website || row.url, row.name, 'publisher-name'));
+      if (row.hostname) name.append(element('span', 'publisher-detail', row.hostname));
+      const read = row.ok ? number.format(row.count ?? 0) : 'Ошибка проверки';
+      tr.append(name, valueCell('Подключение', externalLink(row.url, row.label)),
+        valueCell('Прочитано записей', read), valueCell('Последняя публикация', dateNode(row.lastPublishedAt)));
+      return tr;
+    }));
+    media.count.textContent = `Изданий и сайтов: ${number.format(rows.length)} из ${number.format(directory.length)}`;
+    byId('media-table-shell').hidden = !rows.length;
+    byId('media-empty').hidden = rows.length > 0;
+    media.more.hidden = rows.length <= limits.media;
   }
 
   function renderHealth() {
@@ -351,41 +407,55 @@
       if (health.status.value === 'failed' && source.ok) return false;
       return !query || normalize(`${source.name} ${source.url}`).includes(query);
     });
-    rows.sort((a, b) => Number(a.ok) - Number(b.ok) || collator.compare(a.name, b.name));
-    health.list.replaceChildren(...rows.slice(0, limits.sources).map(source => {
-      const row = element('div', `news-health-row${source.ok ? '' : ' is-failed'}`);
+    rows.sort((a, b) => Number(a.ok) - Number(b.ok)
+      || recent(b.checkedAt) - recent(a.checkedAt) || collator.compare(a.name, b.name));
+    health.list.replaceChildren(...rows.slice(0, limits.check).map(source => {
+      const row = element('li', `news-health-row${source.ok ? '' : ' is-failed'}`);
       const name = element('div');
-      const detail = {sitemap: 'карта новостей', google: 'через Google News'}[source.format];
+      const detail = {rss: 'RSS', sitemap: 'Карта новостей', google: 'Через Google News'}[source.format];
       name.append(externalLink(source.url, source.name), element('span', 'publisher-detail', detail || source.type));
       const description = source.ok ? `Доступен · ${number.format(source.count ?? 0)} записей` : `Недоступен · ${source.error || 'нет данных'}`;
       const result = element('span', '', description);
       if (source.ok && source.lastPublishedAt) result.append(element('span', 'publisher-detail', `Последняя публикация ${formatDate(source.lastPublishedAt)}`));
-      row.append(name, result, dateNode(source.checkedAt));
+      const checked = element('div');
+      checked.append(element('span', 'publisher-detail', 'Проверено'), dateNode(source.checkedAt));
+      row.append(name, result, checked);
       return row;
     }));
     const available = sources.filter(source => source.ok).length;
-    health.count.textContent = `Доступно ${number.format(available)} из ${number.format(sources.length)} · Найдено ${number.format(rows.length)}`;
-    health.more.hidden = rows.length <= limits.sources;
+    health.count.textContent = `Доступно ${number.format(available)} из ${number.format(sources.length)} · Ошибок: ${number.format(sources.length - available)} · По фильтру: ${number.format(rows.length)}`;
+    byId('news-health-run').textContent = `Журнал последней выгрузки · ${formatDate(lastSnapshotAt)}`;
+    byId('health-empty').hidden = rows.length > 0;
+    health.more.hidden = rows.length <= limits.check;
   }
 
   function render() {
     if (!lastSnapshotAt) return;
-    if (view === 'publishers') renderRanking();
-    else if (view === 'sources') renderHealth();
-    else renderFeed();
+    if (view === 'feed') renderFeed();
+    else if (sourceView === 'media') renderMedia();
+    else if (sourceView === 'check') renderHealth();
+    else renderRanking(sourceView === 'vk' ? 'VK' : 'Telegram');
   }
 
-  function selectView(next, updateUrl) {
+  function selectView(next, updateUrl, section = sourceView) {
     view = next;
+    sourceView = section;
     for (const tab of panels) {
       const selected = tab.dataset.newsView === next;
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
       byId(tab.getAttribute('aria-controls')).hidden = !selected;
     }
+    const currentLink = sourceLinks.find(link => link.dataset.newsSourceView === sourceView);
+    for (const link of sourceLinks) {
+      if (link === currentLink) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    for (const panel of new Set(Object.values(sourceSections))) panel.hidden = panel !== sourceSections[sourceView];
+    byId('news-rank-panel').setAttribute('aria-labelledby', sourceView === 'vk' ? 'news-vk-link' : 'news-telegram-link');
     if (updateUrl) {
       const url = new URL(location.href);
-      url.hash = next === 'feed' ? '' : next;
+      url.hash = next === 'feed' ? '' : currentLink.hash;
       history.replaceState(null, '', url);
     }
     render();
@@ -495,21 +565,36 @@
     }
   }
 
-  function currentView() {
-    return ['publishers', 'sources'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'feed';
+  function syncViewFromUrl() {
+    const link = sourceLinks.find(item => item.hash === location.hash);
+    if (link) selectView('sources', false, link.dataset.newsSourceView);
+    else if (location.hash === '#publishers') selectView('sources', false, 'telegram');
+    else if (location.hash === '#sources') selectView('sources', false, 'check');
+    else selectView('feed', false);
   }
 
   watchFilters(Object.values(filter), 'feed');
-  watchFilters([ranking.search, ranking.platform, ranking.tier, ranking.sort], 'publishers');
-  watchFilters([health.search, health.platform, health.status], 'sources');
+  for (const control of [ranking.search, ranking.tier, ranking.sort]) {
+    control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
+      limits.telegram = pageSize.telegram;
+      limits.vk = pageSize.vk;
+      render();
+    });
+  }
+  watchFilters([media.search, media.format, media.sort], 'media');
+  watchFilters([health.search, health.platform, health.status], 'check');
   for (const tab of toneTabs) tab.addEventListener('click', () => {
     tone = tab.dataset.newsTone;
     limits.feed = pageSize.feed;
     renderFeed();
   });
   byId('news-reset').addEventListener('click', () => { resetFeed(); renderFeed(); filter.search.focus(); });
-  for (const [section, button] of Object.entries({feed: more, publishers: ranking.more, sources: health.more})) {
-    button.addEventListener('click', () => { limits[section] += pageSize[section]; render(); });
+  for (const button of [more, ranking.more, media.more, health.more]) {
+    button.addEventListener('click', () => {
+      const section = view === 'sources' ? sourceView : 'feed';
+      limits[section] += pageSize[section];
+      render();
+    });
   }
   panels.forEach((tab, index) => {
     tab.addEventListener('click', () => selectView(tab.dataset.newsView, true));
@@ -522,9 +607,9 @@
       next.focus();
     });
   });
-  window.addEventListener('hashchange', () => selectView(currentView(), false));
+  window.addEventListener('hashchange', syncViewFromUrl);
   refresh.addEventListener('click', () => load(true));
-  selectView(currentView(), false);
+  syncViewFromUrl();
   load();
   setInterval(() => load(), 5 * 60 * 1000);
 })();
