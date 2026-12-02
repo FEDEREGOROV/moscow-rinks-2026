@@ -606,5 +606,405 @@
   {
     "name": "Вести Метрогородка",
     "handle": "gazeta_metrogorodok_vao"
+  },
+  {
+    "name": "Северное Тушино",
+    "handle": "tushpark"
+  },
+  {
+    "name": "Музей-заповедник «Царицыно»",
+    "handle": "tsaritsynomuseum"
+  },
+  {
+    "name": "Сад имени Баумана",
+    "handle": "sbaumana"
+  },
+  {
+    "name": "Парк «Красная Пресня»",
+    "handle": "pkio_krasnayapresnya"
+  },
+  {
+    "name": "Музей Победы",
+    "handle": "muzeypobedy"
+  },
+  {
+    "name": "Москино",
+    "handle": "mos_kino"
+  },
+  {
+    "name": "Культурный центр ЗИЛ",
+    "handle": "zilcc"
+  },
+  {
+    "name": "Большой город",
+    "handle": "bgorod"
+  },
+  {
+    "name": "Москва глазами инженера",
+    "handle": "moscoweng"
+  },
+  {
+    "name": "Федерация хоккея Москвы",
+    "handle": "fhmoscow"
+  },
+  {
+    "name": "Федерация фигурного катания России",
+    "handle": "ruskating"
+  },
+  {
+    "name": "Федерация фигурного катания Москвы",
+    "handle": "moscowskate"
+  },
+  {
+    "name": "Всероссийская хоккейная лига",
+    "handle": "vhl_rus"
+  },
+  {
+    "name": "Хоккейный клуб ЦСКА",
+    "handle": "hccska"
+  },
+  {
+    "name": "Хоккейный клуб «Динамо»",
+    "handle": "dynamo_ru"
+  },
+  {
+    "name": "Хоккейный клуб «Спартак»",
+    "handle": "spartakhc"
+  },
+  {
+    "name": "ФК «Локомотив»",
+    "handle": "fclokomotiv"
+  },
+  {
+    "name": "БК ЦСКА",
+    "handle": "cskabasket"
+  },
+  {
+    "name": "Федерация тенниса России",
+    "handle": "tennisrussia_ru"
+  },
+  {
+    "name": "Федерация водных видов спорта России. Водное поло",
+    "handle": "rusaquatics_waterpolo"
+  },
+  {
+    "name": "Мультимедиа Арт Музей",
+    "handle": "mamm_mdf"
+  },
+  {
+    "name": "Пушкинский музей",
+    "handle": "club23141780"
+  },
+  {
+    "name": "Москвариум",
+    "handle": "moskvarium_official"
+  },
+  {
+    "name": "Мосгорспорт",
+    "handle": "mosgorsportvk"
+  },
+  {
+    "name": "Стройкомплекс Москвы",
+    "handle": "public49253163"
+  },
+  {
+    "name": "БИЗНЕС Online. Спорт",
+    "handle": "bo_sport"
+  },
+  {
+    "name": "Московская городская дума",
+    "handle": "moscowduma"
+  },
+  {
+    "name": "Новости на Первом",
+    "handle": "1tv"
+  },
+  {
+    "name": "Новости НТВ",
+    "handle": "ntv"
+  },
+  {
+    "name": "Общественное телевидение России",
+    "handle": "otrussia"
+  },
+  {
+    "name": "Кино-Театр.Ру",
+    "handle": "kino_teatr_ru"
+  },
+  {
+    "name": "КиноРепортёр",
+    "handle": "kino_reporter"
+  },
+  {
+    "name": "Культуромания",
+    "handle": "kulturomania"
+  },
+  {
+    "name": "Театральный журнал",
+    "handle": "oteatre"
+  },
+  {
+    "name": "Театрал",
+    "handle": "club26021102"
+  },
+  {
+    "name": "Радио Москвы",
+    "handle": "public219674120"
+  },
+  {
+    "name": "Ходынское поле",
+    "handle": "parkkhodynka"
+  },
+  {
+    "name": "Усадьба Воронцово",
+    "handle": "usadba.vorontsovo"
+  },
+  {
+    "name": "Аргументы и факты",
+    "handle": "aif_ru"
+  },
+  {
+    "name": "Сноб",
+    "handle": "club17760452"
+  },
+  {
+    "name": "Зеленоград.ру",
+    "handle": "zelenogradru"
+  },
+  {
+    "name": "Аквакомплекс «Лужники»",
+    "handle": "aqualuzhniki"
+  },
+  {
+    "name": "Аквапарк «Мореон»",
+    "handle": "moreonru"
+  },
+  {
+    "name": "Аквапарк «Карибия»",
+    "handle": "karibiya"
+  },
+  {
+    "name": "Аквапарк «Фэнтази»",
+    "handle": "club211719013"
+  },
+  {
+    "name": "Ква-Ква парк",
+    "handle": "akvaparkkvakva"
+  },
+  {
+    "name": "Ландшафтный парк «Митино»",
+    "handle": "parkmitino"
+  },
+  {
+    "name": "Третьяковская галерея",
+    "handle": "tretyakovgallery"
+  },
+  {
+    "name": "КХЛ",
+    "handle": "khl"
+  },
+  {
+    "name": "МХЛ",
+    "handle": "mhl"
+  },
+  {
+    "name": "RUSSPASS",
+    "handle": "russpass"
+  },
+  {
+    "name": "MoscowWalks",
+    "handle": "moscowwalks"
+  },
+  {
+    "name": "Гараж",
+    "handle": "garagemca"
+  },
+  {
+    "name": "Культура.РФ",
+    "handle": "cultrf"
+  },
+  {
+    "name": "Цветной бульвар",
+    "handle": "circusnikulin"
+  },
+  {
+    "name": "Старая Москва",
+    "handle": "public2377201"
+  },
+  {
+    "name": "История Москвы",
+    "handle": "historyofmoscow1"
+  },
+  {
+    "name": "Новый русский // Культурный код 67",
+    "handle": "newrussian_cc"
+  },
+  {
+    "name": "Молжаниновские вести",
+    "handle": "gazeta_molzhaninovskie_vesti"
+  },
+  {
+    "name": "Мой район Новогиреево",
+    "handle": "gazeta_novogireevo"
+  },
+  {
+    "name": "Новокосино. Вестник района",
+    "handle": "gazeta_novokosino"
+  },
+  {
+    "name": "Наше Отрадное",
+    "handle": "gazeta_otradnoe"
+  },
+  {
+    "name": "Перово. События и люди",
+    "handle": "gazeta_perovo"
+  },
+  {
+    "name": "Разумовский вестник",
+    "handle": "gazeta_razumovskiyvestnik"
+  },
+  {
+    "name": "Ростокинская панорама",
+    "handle": "gazeta_rostokino"
+  },
+  {
+    "name": "Свиблово",
+    "handle": "gazeta_sviblovo"
+  },
+  {
+    "name": "Вестник Северное Медведково",
+    "handle": "gazeta_smedvedkovo"
+  },
+  {
+    "name": "Северный Вестник",
+    "handle": "gazeta_severny"
+  },
+  {
+    "name": "Северное Измайлово",
+    "handle": "gazeta_sev_izmaylovo"
+  },
+  {
+    "name": "Сокол",
+    "handle": "gazeta_sokol"
+  },
+  {
+    "name": "Взгляд с Соколиной горы",
+    "handle": "gazeta_sokolinka"
+  },
+  {
+    "name": "Будни Сокольников",
+    "handle": "gazeta_budni_sokolnokov"
+  },
+  {
+    "name": "Хорошёвка",
+    "handle": "gazeta_horoshevka"
+  },
+  {
+    "name": "Южное Медведково",
+    "handle": "gazeta_medvedkovo_juzhnoe"
+  },
+  {
+    "name": "Ярославский Вестник",
+    "handle": "gazeta_yaroslavsky"
+  },
+  {
+    "name": "Куркино",
+    "handle": "gazeta_kurkino"
+  },
+  {
+    "name": "Митинский Экспресс",
+    "handle": "gazeta_mitino"
+  },
+  {
+    "name": "Покровское Стрешнево",
+    "handle": "gazeta_pokrovskoe_streshnevo"
+  },
+  {
+    "name": "Наше Северное Тушино",
+    "handle": "nashe_severnoe_tushino"
+  },
+  {
+    "name": "Строгинские Вести",
+    "handle": "gazeta_stroginskievesti"
+  },
+  {
+    "name": "Хорошево-Мневники",
+    "handle": "gazeta_horoshevo_mnevniki"
+  },
+  {
+    "name": "Районный Масштаб",
+    "handle": "gazeta_rayonnyimasshtab"
+  },
+  {
+    "name": "Южное Тушино",
+    "handle": "gazeta_uzhnoe_tushino"
+  },
+  {
+    "name": "Кузьминки",
+    "handle": "gazeta_kuzminki"
+  },
+  {
+    "name": "Нижегородский район",
+    "handle": "nizhgazeta"
+  },
+  {
+    "name": "У нас в Текстильщиках",
+    "handle": "tekgazeta"
+  },
+  {
+    "name": "Эхо района",
+    "handle": "gazeta_ryazanskiy"
+  },
+  {
+    "name": "Новые Печатники",
+    "handle": "gazeta_pechatniki"
+  },
+  {
+    "name": "Капотнинский Меридион",
+    "handle": "gazeta_kapotnya"
+  },
+  {
+    "name": "Марьинский Вестник",
+    "handle": "gazeta_marino"
+  },
+  {
+    "name": "Районные Будни",
+    "handle": "gazeta_vyhino_zhulebino"
+  },
+  {
+    "name": "Наш район Южнопортовый",
+    "handle": "gazeta_uzhoportovy"
+  },
+  {
+    "name": "Лефортово",
+    "handle": "gazeta_lefortovo"
+  },
+  {
+    "name": "Лианозово",
+    "handle": "gazeta_lianozovo"
+  },
+  {
+    "name": "Преображенское",
+    "handle": "gazeta_preobrazhenka"
+  },
+  {
+    "name": "РЕГИОНЫ.РУ",
+    "handle": "regionsru"
+  },
+  {
+    "name": "ГлобалМедиа",
+    "handle": "globalmsk"
+  },
+  {
+    "name": "Информационный интернет-портал о культуре в России и за рубежом Ревизор.ru",
+    "handle": "rewizor_ru"
+  },
+  {
+    "name": "Информационное агентство StolicaMedia",
+    "handle": "stolicamedia"
+  },
+  {
+    "name": "Электронная газета управы района Крюково города Москвы",
+    "handle": "krukovovedomosti"
   }
 ]

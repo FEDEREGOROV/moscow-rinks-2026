@@ -598,5 +598,605 @@
     "site": "https://vestnik-cao.ru/",
     "url": "https://vestnik-cao.ru/feed",
     "kind": "rss"
+  },
+  {
+    "name": "Музей Москвы",
+    "site": "https://mosmuseum.ru/",
+    "url": "https://mosmuseum.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Журнал Seasons",
+    "site": "https://seasons-project.ru/",
+    "url": "https://seasons-project.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "AllHockey.ru",
+    "site": "https://allhockey.ru/",
+    "url": "https://allhockey.ru/rss/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Sport.ru",
+    "site": "https://www.sport.ru/",
+    "url": "https://www.sport.ru/rssfeeds/news.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Кино-Театр.Ру",
+    "site": "https://www.kino-teatr.ru/",
+    "url": "https://www.kino-teatr.ru/rss/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "КиноРепортёр",
+    "site": "https://kinoreporter.ru/",
+    "url": "https://kinoreporter.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Музыкальная жизнь",
+    "site": "https://muzlifemagazine.ru/",
+    "url": "https://muzlifemagazine.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Театральный журнал",
+    "site": "https://oteatre.info/",
+    "url": "https://oteatre.info/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "MoscowWalks",
+    "site": "https://moscowwalks.ru/",
+    "url": "https://moscowwalks.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Мел",
+    "site": "https://mel.fm/",
+    "url": "https://mel.fm/rss/default-news",
+    "kind": "rss"
+  },
+  {
+    "name": "Пятый канал",
+    "site": "https://www.5-tv.ru/",
+    "url": "https://www.5-tv.ru/sitemap-google-news.xml",
+    "kind": "sitemap"
+  },
+  {
+    "name": "Ридус",
+    "site": "https://www.ridus.ru/",
+    "url": "https://www.ridus.ru/rss/news",
+    "kind": "rss"
+  },
+  {
+    "name": "Независимая газета",
+    "site": "https://www.ng.ru/",
+    "url": "https://www.ng.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Эксперт",
+    "site": "https://expert.ru/",
+    "url": "https://expert.ru/sitemap-latest-news.xml",
+    "kind": "sitemap"
+  },
+  {
+    "name": "Регионы.ру",
+    "site": "https://regions.ru/",
+    "url": "https://regions.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Выставки в Москве",
+    "site": "https://expo77.ru/",
+    "url": "https://expo77.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Москва.doc",
+    "site": "https://moscow-doc.ru/",
+    "url": "https://moscow-doc.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "МК-Спорт",
+    "site": "https://www.sportmk.ru/",
+    "url": "https://www.sportmk.ru/rss/index.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "ТВ БРИКС / TV BRICS",
+    "site": "https://tvbrics.com/",
+    "url": "https://tvbrics.com/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Дмитровец",
+    "site": "https://dmitrovets.ru/",
+    "url": "https://dmitrovets.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Западное Дегунино",
+    "site": "https://zap-degunino.ru/",
+    "url": "https://zap-degunino.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Левый берег",
+    "site": "https://leviy-bereg.ru/",
+    "url": "https://leviy-bereg.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Наше Бескудниково",
+    "site": "https://nashebeskudnikovo.ru/",
+    "url": "https://nashebeskudnikovo.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Голос Москвы",
+    "site": "https://golmos.ru/",
+    "url": "https://golmos.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Наше Ховрино",
+    "site": "https://nashehovrino.ru/",
+    "url": "https://nashehovrino.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Петровский парк",
+    "site": "https://petrovskipark.ru/",
+    "url": "https://petrovskipark.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Савёловский посад",
+    "site": "https://savelovskiyposad.ru/",
+    "url": "https://savelovskiyposad.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Ямское поле",
+    "site": "https://yamskoyepole.ru/",
+    "url": "https://yamskoyepole.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Наше Силино",
+    "site": "https://nashesilino.ru/",
+    "url": "https://nashesilino.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "RuNews24",
+    "site": "https://runews24.ru/",
+    "url": "https://runews24.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Life.ru",
+    "site": "https://life.ru/",
+    "url": "https://life.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "ВДНХ",
+    "site": "https://vdnh.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avdnh.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Северные парки",
+    "site": "https://mosparks.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosparks.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Парк «Зарядье»",
+    "site": "https://zaryadyepark.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azaryadyepark.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Музей-заповедник «Царицыно»",
+    "site": "https://tsaritsyno-museum.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atsaritsyno-museum.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Музей-заповедник «Коломенское»",
+    "site": "https://mgomz.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amgomz.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Сад «Эрмитаж»",
+    "site": "https://mosgorsad.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosgorsad.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Измайловский Парк",
+    "site": "https://izmailovsky-park.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aizmailovsky-park.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Парк «Красная Пресня»",
+    "site": "https://p-kp.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ap-kp.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Музей Победы",
+    "site": "https://victorymuseum.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avictorymuseum.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Москино",
+    "site": "https://mos-kino.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amos-kino.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Культурный центр ЗИЛ",
+    "site": "https://zilcc.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azilcc.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Москва FM",
+    "site": "https://mosfm.com/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosfm.com+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "MOS.NEWS",
+    "site": "https://mos.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Amos.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Культура.РФ",
+    "site": "https://culture.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aculture.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Большой город",
+    "site": "https://bg.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abg.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Москва глазами инженера",
+    "site": "https://engineer-history.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aengineer-history.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Музей современного искусства «Гараж»",
+    "site": "https://garagemca.org/",
+    "url": "https://news.google.com/rss/search?q=site%3Agaragemca.org+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Спорт в Москве",
+    "site": "https://sportvmoskve.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asportvmoskve.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Братеево",
+    "site": "https://gazeta-brateevo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-brateevo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Даниловский вестник",
+    "site": "https://gazeta-danilovsky-vestnik.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-danilovsky-vestnik.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Мой район Донской",
+    "site": "https://gazeta-moy-rayon-donskoy.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-moy-rayon-donskoy.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Бирюлёво Восточное",
+    "site": "https://gazeta-birulevo-vostochnoe.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-birulevo-vostochnoe.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Нагатино-Садовники",
+    "site": "https://gazeta-nagatino-sadovniki.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-nagatino-sadovniki.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Нагатинский Затон",
+    "site": "https://gazeta-nagatinsky-zaton.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-nagatinsky-zaton.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Бирюлёво Западное",
+    "site": "https://gazeta-obozrenie-birulevo-zapadnoe.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-obozrenie-birulevo-zapadnoe.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Орехово-Борисово Южное",
+    "site": "https://gazeta-orehovo-borisovo-juzhnoe.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-orehovo-borisovo-juzhnoe.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Царицынский вестник",
+    "site": "https://gazeta-tsaricinsky-vestnik.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-tsaricinsky-vestnik.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "На Варшавке. Чертаново Центральное",
+    "site": "https://gazeta-na-varshavke-chertanovocentr.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-na-varshavke-chertanovocentr.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "На Варшавке. Чертаново Северное",
+    "site": "https://gazeta-na-varshavke-chertanovo-severnoe.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-na-varshavke-chertanovo-severnoe.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости Зябликово",
+    "site": "https://gazeta-novosti-zyablikovo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-novosti-zyablikovo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "На Варшавке. Нагорный",
+    "site": "https://gazeta-na-varshavke-nagorny.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-na-varshavke-nagorny.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Борисовские пруды",
+    "site": "https://gazeta-borisovskie-prudi.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-borisovskie-prudi.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Газета \"Савёлки\"",
+    "site": "https://gazeta-savelki.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-savelki.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Крюковские ведомости",
+    "site": "https://krukovo-vedomosti.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akrukovo-vedomosti.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Вести Матушкино",
+    "site": "https://vesti-matushkino.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avesti-matushkino.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Газета \"Старое Крюково\"",
+    "site": "https://staroekrukovo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Astaroekrukovo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Зеленоград сегодня",
+    "site": "https://zelenograd-news.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azelenograd-news.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Федерация хоккея Москвы",
+    "site": "https://fhmoscow.com/",
+    "url": "https://news.google.com/rss/search?q=site%3Afhmoscow.com+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Федерация фигурного катания России",
+    "site": "https://fsrussia.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Afsrussia.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Федерация фигурного катания Москвы",
+    "site": "https://ffkm.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Affkm.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Федерация хоккея России",
+    "site": "https://fhr.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Afhr.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "КХЛ",
+    "site": "https://khl.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akhl.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ВХЛ",
+    "site": "https://vhlru.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avhlru.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Молодёжная хоккейная лига",
+    "site": "https://mhl.khl.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amhl.khl.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ХК ЦСКА",
+    "site": "https://cska-hockey.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Acska-hockey.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ХК «Динамо» Москва",
+    "site": "https://dynamo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adynamo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ХК «Спартак» Москва",
+    "site": "https://spartak.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aspartak.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ФК «Спартак-Москва»",
+    "site": "https://spartak.com/",
+    "url": "https://news.google.com/rss/search?q=site%3Aspartak.com+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ФК «Локомотив»",
+    "site": "https://fclm.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Afclm.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ПБК ЦСКА",
+    "site": "https://cskabasket.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Acskabasket.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Федерация тенниса России",
+    "site": "https://tennis-russia.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atennis-russia.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Федерация плавания города Москвы",
+    "site": "https://mosswimming.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosswimming.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Федерация водных видов спорта России",
+    "site": "https://russwimming.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Arusswimming.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московский международный дом музыки",
+    "site": "https://mmdm.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ammdm.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Третьяковская галерея",
+    "site": "https://tretyakovgallery.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atretyakovgallery.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Пушкинский музей",
+    "site": "https://pushkinmuseum.art/",
+    "url": "https://news.google.com/rss/search?q=site%3Apushkinmuseum.art+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Москвариум",
+    "site": "https://moskvarium.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoskvarium.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Остров мечты",
+    "site": "https://dreamisland.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adreamisland.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Мосгорспорт",
+    "site": "https://mosgorsport.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosgorsport.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московский спорт",
+    "site": "https://sport.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asport.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Стройкомплекс Москвы",
+    "site": "https://stroi.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Astroi.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Дептранс Москвы",
+    "site": "https://transport.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atransport.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московский метрополитен",
+    "site": "https://mosmetro.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosmetro.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Узнай Москву",
+    "site": "https://um.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aum.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "RUSSPASS Журнал",
+    "site": "https://mag.russpass.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amag.russpass.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Мосволонтёр",
+    "site": "https://mosvolonter.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosvolonter.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Молодёжь Москвы",
+    "site": "https://mosmolodezh.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosmolodezh.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Портал Мэра Москвы",
+    "site": "https://mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Матч ТВ",
+    "site": "https://matchtv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amatchtv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
   }
 ]

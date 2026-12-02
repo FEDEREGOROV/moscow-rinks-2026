@@ -734,5 +734,405 @@
   {
     "name": "Новости туризма Москвы",
     "handle": "mosturnews"
+  },
+  {
+    "name": "Mash",
+    "handle": "mash"
+  },
+  {
+    "name": "РБК. Новости. Главное",
+    "handle": "rbc_news"
+  },
+  {
+    "name": "ТАСС",
+    "handle": "tass_agency"
+  },
+  {
+    "name": "Спортс“",
+    "handle": "sportsru"
+  },
+  {
+    "name": "Коммерсантъ",
+    "handle": "kommersant"
+  },
+  {
+    "name": "Чемпионат",
+    "handle": "championat"
+  },
+  {
+    "name": "Мосфид • Новости Москвы",
+    "handle": "moslenta"
+  },
+  {
+    "name": "ПФК ЦСКА",
+    "handle": "pfccskamoscow"
+  },
+  {
+    "name": "ВЕСТИ",
+    "handle": "vestiru"
+  },
+  {
+    "name": "Градостроительный комплекс Москвы",
+    "handle": "stroi_mos_ru"
+  },
+  {
+    "name": "Спорт-Экспресс | Sport-Express",
+    "handle": "sportexpress"
+  },
+  {
+    "name": "V Z - ВЗГЛЯД.РУ",
+    "handle": "vzglyad_ru"
+  },
+  {
+    "name": "BFM",
+    "handle": "BFMnews"
+  },
+  {
+    "name": "Первый канал. Новости",
+    "handle": "news_1tv"
+  },
+  {
+    "name": "Аргументы и Факты — АиФ.ru",
+    "handle": "aifonline"
+  },
+  {
+    "name": "ВЕДОМОСТИ",
+    "handle": "vedomosti"
+  },
+  {
+    "name": "Афиша Daily",
+    "handle": "afishadaily"
+  },
+  {
+    "name": "Zelenograd.ru - Новости Зеленограда",
+    "handle": "zelenogradru"
+  },
+  {
+    "name": "Советский спорт",
+    "handle": "sovsport"
+  },
+  {
+    "name": "ВХЛ",
+    "handle": "vhl_src"
+  },
+  {
+    "name": "ОТРАЖЕНИЕ",
+    "handle": "otr_tv"
+  },
+  {
+    "name": "СМОТРИМ",
+    "handle": "smotrim_ru"
+  },
+  {
+    "name": "Сноб",
+    "handle": "snobru"
+  },
+  {
+    "name": "Пушкинский музей",
+    "handle": "theartsmuseum"
+  },
+  {
+    "name": "Федерация водных видов спорта России",
+    "handle": "rus_aquatics"
+  },
+  {
+    "name": "Федерация фигурного катания на коньках России",
+    "handle": "ruskating"
+  },
+  {
+    "name": "ПБК ЦСКА 🏀",
+    "handle": "cskabasket"
+  },
+  {
+    "name": "Мореон",
+    "handle": "moreon_ru"
+  },
+  {
+    "name": "Музей «Гараж»",
+    "handle": "garagemca"
+  },
+  {
+    "name": "Говорит Москино",
+    "handle": "govoritmoskino"
+  },
+  {
+    "name": "Культура.РФ",
+    "handle": "cultrf"
+  },
+  {
+    "name": "Театрал",
+    "handle": "teatralmedia"
+  },
+  {
+    "name": "Музей-заповедник «Коломенское»",
+    "handle": "kolomenskoe_moscow"
+  },
+  {
+    "name": "Журнал Seasons of life",
+    "handle": "seasons"
+  },
+  {
+    "name": "Театръ",
+    "handle": "oteatre"
+  },
+  {
+    "name": "MAMM",
+    "handle": "multimediaartmuseum"
+  },
+  {
+    "name": "Аквакомплекс «Лужники»",
+    "handle": "aqualuzhniki_live"
+  },
+  {
+    "name": "Царицыно. Дворец в парке",
+    "handle": "tsaritsyno_museum"
+  },
+  {
+    "name": "Парк Яуза: Новости",
+    "handle": "parkyauza_news"
+  },
+  {
+    "name": "AllHockey.ru",
+    "handle": "allhockey_ru"
+  },
+  {
+    "name": "Федерация тенниса России",
+    "handle": "rustennisRTF"
+  },
+  {
+    "name": "МузЖизнь",
+    "handle": "muzlifemagazine"
+  },
+  {
+    "name": "Митино ❄️ Ландшафтный парк",
+    "handle": "lp_mitino"
+  },
+  {
+    "name": "МОСГОРСПОРТ",
+    "handle": "mosgorsportmoscow"
+  },
+  {
+    "name": "Культурный центр ЗИЛ",
+    "handle": "zilcc_official"
+  },
+  {
+    "name": "Дом музыки",
+    "handle": "dommuzyki"
+  },
+  {
+    "name": "Парк «ХОДЫНСКОЕ ПОЛЕ»",
+    "handle": "hodynkapark"
+  },
+  {
+    "name": "Сад «Эрмитаж»",
+    "handle": "Mosgorsad"
+  },
+  {
+    "name": "Усадьба Воронцово",
+    "handle": "usadba_vorontsovo"
+  },
+  {
+    "name": "Сад им. Баумана",
+    "handle": "sadbaumana"
+  },
+  {
+    "name": "ВТБ Арена",
+    "handle": "vtbarena_official"
+  },
+  {
+    "name": "Аквапарк Карибия (официальный канал аквапарка)",
+    "handle": "akvapark_karibiya"
+  },
+  {
+    "name": "Северные парки",
+    "handle": "severnie_parki"
+  },
+  {
+    "name": "Лианозовский парк",
+    "handle": "parklianozovo"
+  },
+  {
+    "name": "Аквапарк «Фэнтази»",
+    "handle": "aquafentazi"
+  },
+  {
+    "name": "Парк Красная Пресня",
+    "handle": "redpresnya"
+  },
+  {
+    "name": "Дворец тенниса «Лужники»",
+    "handle": "tennis_luzhniki"
+  },
+  {
+    "name": "Московская городская Дума",
+    "handle": "moscowcityduma"
+  },
+  {
+    "name": "Ветер Москвы",
+    "handle": "vetmoscow"
+  },
+  {
+    "name": "Культуромания",
+    "handle": "kulturomania"
+  },
+  {
+    "name": "ФК «Спартак-Москва»",
+    "handle": "fcsmtg"
+  },
+  {
+    "name": "ФК «Динамо» Москва",
+    "handle": "fcdynamo"
+  },
+  {
+    "name": "ФК «Локомотив» Москва",
+    "handle": "fclokomotiv"
+  },
+  {
+    "name": "Москва промышленная",
+    "handle": "prommoscow"
+  },
+  {
+    "name": "ХК «Спартак» Москва",
+    "handle": "hc_spartak"
+  },
+  {
+    "name": "Экономика Москвы",
+    "handle": "MoscowEcon"
+  },
+  {
+    "name": "ХК ЦСКА Москва",
+    "handle": "cska_hockey"
+  },
+  {
+    "name": "ХК «Динамо» Москва | HC Dynamo Moscow",
+    "handle": "dynamo_ru"
+  },
+  {
+    "name": "Колледжи Москвы",
+    "handle": "collegemoscow"
+  },
+  {
+    "name": "Схожу, пожалуй / Москва",
+    "handle": "shozhu_msk"
+  },
+  {
+    "name": "Тестируем Игрушки | Досуг в Москве",
+    "handle": "testiruemigrushki"
+  },
+  {
+    "name": "MDC NRG️⚡️ТАНЦЫ️⚡️МОСКВА",
+    "handle": "moscowdancecentre"
+  },
+  {
+    "name": "Горбилет Москва",
+    "handle": "gorbilet_msk"
+  },
+  {
+    "name": "Детские шоу в Москве | bilet.club",
+    "handle": "bilet_club"
+  },
+  {
+    "name": "Москва глазами инженера / Экскурсии в Москве",
+    "handle": "engineerhistory"
+  },
+  {
+    "name": "Москва: инвестиции и промышленность",
+    "handle": "investmoscowru"
+  },
+  {
+    "name": "Театровод Москва",
+    "handle": "teatrovod"
+  },
+  {
+    "name": "ВЕЛО1. Москва — Петербург",
+    "handle": "velo_one"
+  },
+  {
+    "name": "Stand Up в Москве • Афиша Стендап",
+    "handle": "standup_moskva"
+  },
+  {
+    "name": "Неcобянин Москва, новости, урбанистика, транспорт, архитектура",
+    "handle": "NeSobyanin"
+  },
+  {
+    "name": "Афиша для Мамы Москва",
+    "handle": "afishadetimoskva"
+  },
+  {
+    "name": "Мамы Москвы: Афиша детей",
+    "handle": "mamidetimsk"
+  },
+  {
+    "name": "Красивая Москва и ее окрестности",
+    "handle": "arch_moscow"
+  },
+  {
+    "name": "Москва годам не верит",
+    "handle": "notonlyaboutmoscow"
+  },
+  {
+    "name": "МХК «Спартак» Москва",
+    "handle": "mhc_spartak"
+  },
+  {
+    "name": "Дайте два! | Скидки, дети и Москва",
+    "handle": "kate_pro_dosug"
+  },
+  {
+    "name": "Йога в парках Москвы",
+    "handle": "yogapark"
+  },
+  {
+    "name": "Эстетичные заметки о Москве 🤍",
+    "handle": "aesthetics_moscow"
+  },
+  {
+    "name": "Гид по Москве Виктория Салий.",
+    "handle": "excursionsinMoscow"
+  },
+  {
+    "name": "Москвастрой",
+    "handle": "moscow_stroi"
+  },
+  {
+    "name": "Мероприятия для детей Москвы",
+    "handle": "kidsmos"
+  },
+  {
+    "name": "Институт Сервантеса в Москве",
+    "handle": "institutocervantesmoscu"
+  },
+  {
+    "name": "От Москвы две версты",
+    "handle": "otmoskvi"
+  },
+  {
+    "name": "ОКИ DОКИ в Москве",
+    "handle": "okidoki_msk"
+  },
+  {
+    "name": "Концерты в Москве",
+    "handle": "mskevents_ru"
+  },
+  {
+    "name": "ДИТ: Технологии Москвы",
+    "handle": "dit_moscow"
+  },
+  {
+    "name": "Афиша с журналом «Фома». Москва",
+    "handle": "foma_afisha"
+  },
+  {
+    "name": "Где в Москве природой любоваться?",
+    "handle": "moscownature"
+  },
+  {
+    "name": "Подсмотрено в Москве: ЧП, ДТП, московские новости",
+    "handle": "topmoscowvideo"
+  },
+  {
+    "name": "ВЕЧЕР В МОСКВЕ. KASSIR.RU",
+    "handle": "kassirmsk"
   }
 ]

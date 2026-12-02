@@ -11,18 +11,30 @@ spec.loader.exec_module(news)
 
 class NewsFeedTest(unittest.TestCase):
     def test_curated_source_lists_have_unique_addresses(self):
-        self.assertEqual(len(news.TELEGRAM_CHANNELS), 200)
-        self.assertEqual(len({handle.casefold() for _, handle in news.TELEGRAM_CHANNELS}), 200)
-        self.assertEqual(len(news.VK_COMMUNITIES), 163)
-        self.assertEqual(len({handle.casefold() for _, handle in news.VK_COMMUNITIES}), 163)
+        self.assertEqual(len(news.TELEGRAM_CHANNELS), 300)
+        self.assertEqual(len({handle.casefold() for _, handle in news.TELEGRAM_CHANNELS}), 300)
+        self.assertEqual(len(news.VK_COMMUNITIES), 263)
+        self.assertEqual(len({handle.casefold() for _, handle in news.VK_COMMUNITIES}), 263)
 
     def test_new_publisher_feeds_use_distinct_domains(self):
         from urllib.parse import urlparse
         existing = {urlparse(site).hostname.removeprefix("www.") for _, site, _ in news.PUBLISHER_FEEDS}
         hosts = {urlparse(site).hostname.removeprefix("www.") for _, site, _, _ in news.ADDITIONAL_PUBLISHERS}
-        self.assertEqual(len(news.ADDITIONAL_PUBLISHERS), 100)
-        self.assertEqual(len(hosts), 100)
+        self.assertEqual(len(news.ADDITIONAL_PUBLISHERS), 200)
+        self.assertEqual(len(hosts), 200)
         self.assertFalse(hosts & existing)
+
+    def test_indexed_publisher_keeps_only_the_configured_domain(self):
+        xml = """<rss><channel>
+            <item><title>Каток в Москве - СМИ</title><link>https://news.google.com/one</link>
+                <pubDate>Wed, 02 Dec 2026 08:00:00 GMT</pubDate><source url="https://www.example.org">СМИ</source>
+            </item>
+            <item><title>Парк открыл каток</title><link>https://news.google.com/two</link>
+                <pubDate>Wed, 02 Dec 2026 08:00:00 GMT</pubDate><source url="https://other.example.org">Другой сайт</source>
+            </item>
+        </channel></rss>""".encode()
+        entries = news.parse_indexed_publisher(xml, "Издание", "https://example.org/")
+        self.assertEqual([(item["source"], item["title"]) for item in entries], [("Издание", "Каток в Москве")])
 
     def test_news_sitemap_reads_publication_date_and_keeps_source_domain(self):
         xml = """<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"

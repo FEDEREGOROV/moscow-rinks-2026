@@ -19,6 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
+from itertools import chain
 from pathlib import Path
 from functools import lru_cache
 from bs4 import BeautifulSoup
@@ -242,6 +243,16 @@ def parse_publisher_sitemap(xml_data: bytes, label: str, site: str) -> list[dict
     return result
 
 
+def parse_indexed_publisher(xml_data: bytes, label: str, site: str) -> list[dict]:
+    publisher = urllib.parse.urlparse(site).netloc.removeprefix("www.")
+    articles = parse_feed(xml_data, via="Google News RSS")
+    return [
+        {**article, "source": label}
+        for article in articles
+        if urllib.parse.urlparse(article["sourceUrl"]).netloc.removeprefix("www.") == publisher
+    ]
+
+
 def read_publisher(row: tuple[str, str, str, str]) -> tuple[list[dict], dict]:
     label, site, url, kind = row
     source = {"name": label, "url": url, "type": "СМИ / RSS", "format": kind}
@@ -249,6 +260,8 @@ def read_publisher(row: tuple[str, str, str, str]) -> tuple[list[dict], dict]:
         payload = fetch(url)
         if kind == "sitemap":
             articles = parse_publisher_sitemap(payload, label, site)
+        elif kind == "google":
+            articles = parse_indexed_publisher(payload, label, site)
         else:
             articles = parse_feed(payload, label=label, site=site, via=label + " RSS")
         if not articles:
@@ -505,8 +518,12 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
             print(f"Не удалось получить Google News RSS {query}: {error}", file=sys.stderr)
         time.sleep(1)
     publishers = tuple((label, site, url, "rss") for label, site, url in PUBLISHER_FEEDS) + ADDITIONAL_PUBLISHERS
-    with ThreadPoolExecutor(max_workers=10) as pool:
-        for articles, source in pool.map(read_publisher, publishers):
+    direct = [row for row in publishers if row[3] != "google"]
+    indexed = [row for row in publishers if row[3] == "google"]
+    with ThreadPoolExecutor(max_workers=10) as direct_pool, ThreadPoolExecutor(max_workers=4) as indexed_pool:
+        direct_results = direct_pool.map(read_publisher, direct)
+        indexed_results = indexed_pool.map(read_publisher, indexed)
+        for articles, source in chain(direct_results, indexed_results):
             sources.append(source)
             for article in articles:
                 if article["publishedAt"][:10] < cutoff[:10]:

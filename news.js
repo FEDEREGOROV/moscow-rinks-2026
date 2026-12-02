@@ -110,7 +110,8 @@
         link.href = validUrl(item.url) || '#';
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.textContent = item.format === 'sitemap' ? `${item.name} · карта новостей` : item.name;
+        const format = {sitemap: 'карта новостей', google: 'через Google News'}[item.format];
+        link.textContent = format ? `${item.name} · ${format}` : item.name;
         const result = document.createElement('span');
         const stale = item.lastPublishedAt && Date.now() - Date.parse(item.lastPublishedAt) > 30 * 86400000;
         result.textContent = item.ok ? `Доступен · ${item.count ?? 0} записей${item.lastPublishedAt ? ` · последняя: ${formatDate(item.lastPublishedAt)}` : ''}${stale ? ' · давно не обновлялся' : ''}` : `Недоступен${item.error ? ` · ${item.error}` : ''}`;
