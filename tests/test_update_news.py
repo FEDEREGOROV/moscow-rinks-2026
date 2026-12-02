@@ -39,7 +39,7 @@ class NewsFeedTest(unittest.TestCase):
     def test_news_sitemap_reads_publication_date_and_keeps_source_domain(self):
         xml = """<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
             xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
-            <url><loc>https://www.example.org/article</loc><news:news>
+            <url><loc>https://news.example.org/article</loc><news:news>
               <news:publication_date>2026-12-02T03:30+03:00</news:publication_date>
               <news:title>Каток в Москве</news:title>
             </news:news></url>
@@ -48,7 +48,9 @@ class NewsFeedTest(unittest.TestCase):
               <news:title>Другой сайт</news:title>
             </news:news></url>
         </urlset>""".encode()
-        entries = news.parse_publisher_sitemap(xml, "Издание", "https://example.org/")
+        entries = news.parse_publisher_sitemap(
+            xml, "Издание", "https://example.org/", "https://news.example.org/news-sitemap.xml"
+        )
         self.assertEqual(len(entries), 1)
         self.assertEqual(entries[0]["publishedAt"], "2026-12-02T00:30:00Z")
         self.assertEqual(entries[0]["title"], "Каток в Москве")

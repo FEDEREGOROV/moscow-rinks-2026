@@ -602,8 +602,8 @@
   {
     "name": "Музей Москвы",
     "site": "https://mosmuseum.ru/",
-    "url": "https://mosmuseum.ru/feed/",
-    "kind": "rss"
+    "url": "https://news.google.com/rss/search?q=site%3Amosmuseum.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
   },
   {
     "name": "Журнал Seasons",
@@ -666,9 +666,9 @@
     "kind": "sitemap"
   },
   {
-    "name": "Ридус",
-    "site": "https://www.ridus.ru/",
-    "url": "https://www.ridus.ru/rss/news",
+    "name": "Дни.ру",
+    "site": "https://dni.ru/",
+    "url": "https://dni.ru/rss.xml",
     "kind": "rss"
   },
   {
@@ -708,10 +708,10 @@
     "kind": "rss"
   },
   {
-    "name": "ТВ БРИКС / TV BRICS",
-    "site": "https://tvbrics.com/",
-    "url": "https://tvbrics.com/rss.xml",
-    "kind": "rss"
+    "name": "KudaGo",
+    "site": "https://kudago.com/",
+    "url": "https://news.google.com/rss/search?q=site%3Akudago.com+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
   },
   {
     "name": "Дмитровец",
@@ -1026,9 +1026,9 @@
     "kind": "google"
   },
   {
-    "name": "Федерация хоккея России",
-    "site": "https://fhr.ru/",
-    "url": "https://news.google.com/rss/search?q=site%3Afhr.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "name": "Радио Москвы",
+    "site": "https://radiomoskvy.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aradiomoskvy.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
     "kind": "google"
   },
   {

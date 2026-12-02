@@ -207,9 +207,13 @@ def parse_feed(xml_data: bytes, label: str | None = None, site: str | None = Non
     return result
 
 
-def parse_publisher_sitemap(xml_data: bytes, label: str, site: str) -> list[dict]:
+def parse_publisher_sitemap(
+    xml_data: bytes, label: str, site: str, sitemap_url: str = ""
+) -> list[dict]:
     root = ET.fromstring(xml_data)
     publisher = urllib.parse.urlparse(site).netloc.removeprefix("www.")
+    sitemap_host = urllib.parse.urlparse(sitemap_url).netloc.removeprefix("www.")
+    article_hosts = {publisher, sitemap_host} if sitemap_host else {publisher}
     result = []
     for row in root.findall("s:url", NEWS_SITEMAP_NS):
         title = clean_text(row.findtext("n:news/n:title", namespaces=NEWS_SITEMAP_NS))
@@ -217,7 +221,7 @@ def parse_publisher_sitemap(xml_data: bytes, label: str, site: str) -> list[dict
         if location.startswith("http://"):
             location = "https://" + location.removeprefix("http://")
         url = https_url(location)
-        if not title or not url or urllib.parse.urlparse(url).netloc.removeprefix("www.") != publisher:
+        if not title or not url or urllib.parse.urlparse(url).netloc.removeprefix("www.") not in article_hosts:
             continue
         date = row.findtext("n:news/n:publication_date", namespaces=NEWS_SITEMAP_NS) or ""
         try:
@@ -259,7 +263,7 @@ def read_publisher(row: tuple[str, str, str, str]) -> tuple[list[dict], dict]:
     try:
         payload = fetch(url)
         if kind == "sitemap":
-            articles = parse_publisher_sitemap(payload, label, site)
+            articles = parse_publisher_sitemap(payload, label, site, url)
         elif kind == "google":
             articles = parse_indexed_publisher(payload, label, site)
         else:
@@ -570,17 +574,25 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
             return [], {"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
 
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for found, source in pool.map(read_vk, VK_COMMUNITIES):
-            for article in found:
-                if article["publishedAt"] < cutoff:
-                    continue
-                content = article.pop("matchText")
-                article["sentiment"] = classify_sentiment(content)
-                if LUZHNIKI_WORD.search(content):
-                    feeds["luzhniki"].append(article)
-                if RINK_WORD.search(content):
-                    feeds["rinks"].append(article)
-            sources.append(source)
+        vk_results = list(pool.map(read_vk, VK_COMMUNITIES))
+    retry_indices = [i for i, (_, source) in enumerate(vk_results) if not source["ok"]]
+    if retry_indices:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            retries = pool.map(read_vk, (VK_COMMUNITIES[i] for i in retry_indices))
+            for i, result in zip(retry_indices, retries):
+                vk_results[i] = result
+
+    for found, source in vk_results:
+        for article in found:
+            if article["publishedAt"] < cutoff:
+                continue
+            content = article.pop("matchText")
+            article["sentiment"] = classify_sentiment(content)
+            if LUZHNIKI_WORD.search(content):
+                feeds["luzhniki"].append(article)
+            if RINK_WORD.search(content):
+                feeds["rinks"].append(article)
+        sources.append(source)
     for source in sources:
         if "type" in source:
             continue
