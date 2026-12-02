@@ -1,223 +1,530 @@
 (() => {
   const feed = document.body.dataset.newsFeed;
-  const list = document.getElementById('news-list');
+  const byId = id => document.getElementById(id);
+  const list = byId('news-list');
   if (!list || !['luzhniki', 'rinks'].includes(feed)) return;
-  const search = document.getElementById('news-search');
+
+  const filter = {
+    search: byId('news-search'), period: byId('news-period'), platform: byId('news-platform'),
+    source: byId('news-source'), sort: byId('news-sort'), from: byId('news-from'), to: byId('news-to')
+  };
+  const ranking = {
+    search: byId('publishers-search'), platform: byId('publishers-platform'),
+    tier: byId('publishers-tier'), sort: byId('publishers-sort'), list: byId('publishers-list'),
+    count: byId('publishers-count'), more: byId('publishers-more')
+  };
+  const health = {
+    search: byId('health-search'), platform: byId('health-platform'), status: byId('health-status'),
+    list: byId('news-health-list'), count: byId('news-health-summary'), more: byId('health-more')
+  };
+  const panels = [...document.querySelectorAll('[data-news-view]')];
   const toneTabs = [...document.querySelectorAll('[data-news-tone]')];
-  const source = document.getElementById('news-source');
-  const count = document.getElementById('news-count');
-  const total = document.getElementById('news-total');
-  const updated = document.getElementById('news-updated');
-  const more = document.getElementById('news-more');
-  const refresh = document.getElementById('news-refresh');
-  const empty = document.getElementById('news-empty');
-  const healthList = document.getElementById('news-health-list');
-  const healthSummary = document.getElementById('news-health-summary');
+  const count = byId('news-count');
+  const more = byId('news-more');
+  const refresh = byId('news-refresh');
+  const updated = byId('news-updated');
   const legacySite = location.hostname === 'federegorov.github.io';
   const remote = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/news-data.json';
   const liveApi = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/news' : '/api/news';
   const passwordKey = 'luzhniki-market-password-v1';
-  const dateFormat = new Intl.DateTimeFormat('ru-RU', {timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  const dayFormat = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
-  const timeFormat = new Intl.DateTimeFormat('ru-RU', {timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'});
+  const moscow = 'Europe/Moscow';
+  const dateFormat = new Intl.DateTimeFormat('ru-RU', {
+    timeZone: moscow, day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+  });
+  const calendarFormat = new Intl.DateTimeFormat('en-CA', {timeZone: moscow, year: 'numeric', month: '2-digit', day: '2-digit'});
+  const dayFormat = new Intl.DateTimeFormat('ru-RU', {timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric'});
+  const timeFormat = new Intl.DateTimeFormat('ru-RU', {timeZone: moscow, hour: '2-digit', minute: '2-digit'});
+  const number = new Intl.NumberFormat('ru-RU');
+  const collator = new Intl.Collator('ru');
+  const isoDay = /^\d{4}-\d{2}-\d{2}$/;
+  const toneLabels = {negative: 'Негативная', neutral: 'Нейтральная', positive: 'Позитивная'};
+  const metricNames = {views: 'просм.', reactions: 'реакций', forwards: 'репостов', comments: 'комментариев'};
+
   let items = [];
-  let limit = 30;
+  let sources = [];
+  let publishers = [];
   let lastSnapshotAt = null;
   let loading = false;
-  let sourceCount = 0;
   let tone = 'all';
+  let view = 'feed';
+  const pageSize = {feed: 30, publishers: 40, sources: 40};
+  const limits = {...pageSize};
 
-  const validUrl = value => {try {const url = new URL(value);return url.protocol === 'https:' ? url.href : null} catch {return null}};
-  const formatDate = value => {const date = new Date(value);return Number.isFinite(date.getTime()) ? (/^\d{4}-\d{2}-\d{2}$/.test(value) ? dayFormat : dateFormat).format(date) : 'Дата не указана'};
-  const render = () => {
-    const term = search.value.toLocaleLowerCase('ru').trim();
-    const matching = items.filter(item => (source.value === 'all' || item.source === source.value) && item.title.toLocaleLowerCase('ru').includes(term));
-    const found = matching.filter(item => tone === 'all' || item.sentiment === tone);
-    toneTabs.forEach(tab => {
-      const value = tab.dataset.newsTone;
-      const amount = value === 'all' ? matching.length : matching.filter(item => item.sentiment === value).length;
-      tab.querySelector('span').textContent = amount.toLocaleString('ru-RU');
-      tab.setAttribute('aria-pressed', String(value === tone));
-    });
-    list.replaceChildren(...found.slice(0, limit).map(item => {
-      const row = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = validUrl(item.url) || '#';
+  function element(tag, className = '', content = '') {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content !== '') node.textContent = content;
+    return node;
+  }
+
+  function publicUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' ? url.href : null;
+    } catch { return null; }
+  }
+
+  function externalLink(value, label, className = '') {
+    const url = publicUrl(value);
+    const link = element(url ? 'a' : 'span', className, label);
+    if (url) {
+      link.href = url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = item.title;
-      const meta = document.createElement('div');
-      meta.className = 'news-meta';
-      const date = document.createElement('time');
-      date.dateTime = item.publishedAt;
-      date.textContent = formatDate(item.publishedAt);
-      const publisher = document.createElement(validUrl(item.sourceUrl) ? 'a' : 'span');
-      publisher.textContent = item.source;
-      if (publisher.tagName === 'A') {
-        publisher.href = validUrl(item.sourceUrl);
-        publisher.target = '_blank';
-        publisher.rel = 'noopener noreferrer';
+    }
+    return link;
+  }
+
+  function dayKey(value) {
+    if (typeof value === 'string' && isoDay.test(value)) return value;
+    const date = new Date(value);
+    if (!value || !Number.isFinite(date.getTime())) return '';
+    const parts = Object.fromEntries(calendarFormat.formatToParts(date).map(part => [part.type, part.value]));
+    return `${parts.year}-${parts.month}-${parts.day}`;
+  }
+
+  function daysBefore(day, amount) {
+    const date = new Date(day + 'T00:00:00Z');
+    date.setUTCDate(date.getUTCDate() - amount);
+    return date.toISOString().slice(0, 10);
+  }
+
+  function formatDate(value) {
+    const date = new Date(value);
+    if (!value || !Number.isFinite(date.getTime())) return '—';
+    return (isoDay.test(value) ? dayFormat : dateFormat).format(date);
+  }
+
+  function dateNode(value, short = false) {
+    const date = new Date(value);
+    if (!value || !Number.isFinite(date.getTime())) return element('span', '', '—');
+    const label = short ? (isoDay.test(value) ? 'Без времени' : timeFormat.format(date)) : formatDate(value);
+    const node = element('time', '', label);
+    node.dateTime = value;
+    return node;
+  }
+
+  const normalize = value => String(value ?? '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
+  const socialPlatform = value => value === 'Telegram' || value === 'VK';
+  const score = value => Number.isFinite(value) ? value : -1;
+  const recent = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : -1;
+
+  function platformBadge(platform) {
+    const badge = element('span', 'news-platform', platform);
+    badge.dataset.platform = platform;
+    return badge;
+  }
+
+  function sourceType(source) {
+    if (source.type) return source.type;
+    const url = publicUrl(source.url);
+    if (!url) return 'СМИ / RSS';
+    const host = new URL(url).hostname;
+    if (host === 't.me') return 'Telegram';
+    if (host === 'vk.ru' || host === 'vk.com') return 'VK';
+    if (host === 'news.google.com') return 'Google News';
+    return 'СМИ / RSS';
+  }
+
+  function networkKey(value, platform) {
+    const url = publicUrl(value);
+    if (!url) return '';
+    const path = new URL(url).pathname.replace(/^\/s\//, '/').split('/')[1];
+    return path ? `${platform}:${path.toLowerCase()}` : '';
+  }
+
+  function publisherName(source) {
+    return source.name.replace(/\s+·\s+(?:Telegram|VK)(?:\s+@[^\s]+)?$/, '');
+  }
+
+  function tier(value) {
+    if (!Number.isFinite(value)) return 'unknown';
+    if (value >= 500000) return 'S';
+    if (value >= 100000) return 'A';
+    if (value >= 25000) return 'B';
+    return 'C';
+  }
+
+  function setData(snapshot) {
+    if (!Array.isArray(snapshot?.feeds?.[feed])) throw Error('Неверный формат ленты');
+    lastSnapshotAt = snapshot.updatedAt;
+    sources = (Array.isArray(snapshot.sources) ? snapshot.sources : [])
+      .filter(source => source && typeof source.name === 'string')
+      .map(source => ({...source, type: sourceType(source)}));
+
+    const aliases = new Map();
+    const groups = new Map();
+    for (const source of sources) {
+      if (!socialPlatform(source.type)) continue;
+      const alias = networkKey(source.url, source.type);
+      if (!alias) continue;
+      const audience = source.audience || {};
+      const key = audience.profileId ? `${source.type}:id-${audience.profileId}` : alias;
+      aliases.set(alias, key);
+      const old = groups.get(key);
+      const row = {...source, key, label: publisherName(source), audience, mentions: 0};
+      if (!old || (Number.isFinite(audience.subscribers) && !Number.isFinite(old.audience.subscribers))) groups.set(key, row);
+    }
+
+    items = snapshot.feeds[feed]
+      .filter(item => item && typeof item.title === 'string' && typeof item.source === 'string' && publicUrl(item.url))
+      .map(item => {
+        const platform = socialPlatform(item.via) ? item.via : 'sites';
+        const alias = networkKey(item.sourceUrl, platform);
+        const publisher = platform === 'sites' ? `sites:${item.source}` : (aliases.get(alias) || alias || `${platform}:${item.source}`);
+        const row = groups.get(publisher);
+        if (row) row.mentions += 1;
+        return {...item, platform, publisher, day: dayKey(item.publishedAt), timestamp: recent(item.publishedAt),
+          sentiment: Object.hasOwn(toneLabels, item.sentiment) ? item.sentiment : 'neutral'};
+      });
+    publishers = [...groups.values()];
+
+    const selected = filter.source.value;
+    const names = new Map(items.map(item => [item.publisher, groups.get(item.publisher)?.label || item.source]));
+    const options = [...names.entries()].sort((a, b) => collator.compare(a[1], b[1]));
+    filter.source.replaceChildren(new Option('Все источники', 'all'), ...options.map(([key, name]) => {
+      const platform = key.split(':')[0];
+      return new Option(socialPlatform(platform) ? `${name} · ${platform}` : name, key);
+    }));
+    if (names.has(selected)) filter.source.value = selected;
+    render();
+  }
+
+  function createArticle(item, grouped) {
+    const row = element('li');
+    const meta = element('div', 'news-article-top');
+    meta.append(
+      platformBadge(item.platform === 'sites' ? 'СМИ / сайт' : item.platform),
+      externalLink(item.sourceUrl, socialPlatform(item.platform) ? publisherName({name: item.source}) : item.source),
+      dateNode(item.publishedAt, grouped)
+    );
+    const link = externalLink(item.url, item.title, 'news-title');
+    const details = element('div', 'news-meta');
+    details.append(element('span', `news-tone-label is-${item.sentiment}`, toneLabels[item.sentiment]));
+    for (const [metric, label] of Object.entries(metricNames)) {
+      const value = item.engagement?.[metric];
+      if (!Number.isFinite(value)) continue;
+      const active = filter.sort.value === metric ? ' is-sort-key' : '';
+      details.append(element('span', 'news-engagement' + active, `${number.format(value)} ${label}`));
+    }
+    row.append(meta, link, details);
+    return row;
+  }
+
+  function renderFeed() {
+    const today = dayKey(new Date());
+    const term = normalize(filter.search.value);
+    const period = filter.period.value;
+    const sort = filter.sort.value;
+    const byDate = sort === 'new' || sort === 'old';
+    const lower = period === 'custom' ? filter.from.value : period === 'all' ? '' : daysBefore(today, Number(period) - 1);
+    const upper = period === 'custom' ? filter.to.value : period === 'all' ? '' : today;
+    const invalidRange = Boolean(lower && upper && lower > upper);
+    byId('news-range').hidden = period !== 'custom';
+    byId('news-reset').hidden = !term && period === 'all' && filter.platform.value === 'all'
+      && filter.source.value === 'all' && sort === 'new' && tone === 'all';
+
+    const matching = invalidRange ? [] : items.filter(item => {
+      if (lower && (!item.day || item.day < lower)) return false;
+      if (upper && (!item.day || item.day > upper)) return false;
+      if (filter.platform.value !== 'all' && item.platform !== filter.platform.value) return false;
+      if (filter.source.value !== 'all' && item.publisher !== filter.source.value) return false;
+      return !term || normalize(`${item.title} ${item.source}`).includes(term);
+    });
+    const found = matching.filter(item => tone === 'all' || item.sentiment === tone);
+    found.sort((a, b) => {
+      if (sort === 'old') return Number(!a.day) - Number(!b.day) || a.timestamp - b.timestamp;
+      if (sort === 'new') return b.timestamp - a.timestamp;
+      return score(b.engagement?.[sort]) - score(a.engagement?.[sort]) || b.timestamp - a.timestamp;
+    });
+
+    for (const tab of toneTabs) {
+      const value = tab.dataset.newsTone;
+      const amount = value === 'all' ? matching.length : matching.filter(item => item.sentiment === value).length;
+      tab.querySelector('span').textContent = number.format(amount);
+      tab.setAttribute('aria-pressed', String(value === tone));
+    }
+
+    const visible = found.slice(0, limits.feed);
+    const fragment = document.createDocumentFragment();
+    if (byDate) {
+      const dayTotals = new Map();
+      for (const item of found) dayTotals.set(item.day, (dayTotals.get(item.day) || 0) + 1);
+      const groups = new Map();
+      const yesterday = daysBefore(today, 1);
+      for (const item of visible) {
+        if (!groups.has(item.day)) {
+          const label = item.day === today ? 'Сегодня' : item.day === yesterday ? 'Вчера' : '';
+          const date = item.day ? dayFormat.format(new Date(item.day)) : 'Без даты';
+          const group = element('section', 'news-day');
+          const heading = element('h2', 'news-day-heading', label ? `${label}, ${date}` : date);
+          heading.append(element('span', '', number.format(dayTotals.get(item.day))));
+          const rows = element('ul', 'news-list');
+          group.append(heading, rows);
+          groups.set(item.day, rows);
+          fragment.append(group);
+        }
+        groups.get(item.day).append(createArticle(item, true));
       }
-      meta.append(date, publisher);
-      const toneLabel = document.createElement('span');
-      toneLabel.className = `news-tone-label is-${item.sentiment}`;
-      toneLabel.textContent = {positive:'Позитивная',negative:'Негативная',neutral:'Нейтральная'}[item.sentiment] || 'Нейтральная';
-      meta.append(toneLabel);
-      if (['Telegram', 'VK'].includes(item.via) && item.engagement) {
-        const stats = document.createElement('span');
-        stats.className = 'news-engagement';
-        const parts = [];
-        if (Number.isFinite(item.engagement.views)) parts.push(`${item.engagement.views.toLocaleString('ru-RU')} просмотров`);
-        if (Number.isFinite(item.engagement.reactions)) parts.push(`${item.engagement.reactions.toLocaleString('ru-RU')} реакций`);
-        if (Number.isFinite(item.engagement.forwards)) parts.push(`${item.engagement.forwards.toLocaleString('ru-RU')} пересылок`);
-        if (Number.isFinite(item.engagement.comments)) parts.push(`${item.engagement.comments.toLocaleString('ru-RU')} комментариев`);
-        stats.textContent = parts.join(' · ');
-        if (parts.length) meta.append(stats);
+    } else if (visible.length) {
+      const rows = element('ul', 'news-list');
+      rows.append(...visible.map(item => createArticle(item, false)));
+      fragment.append(rows);
+    }
+    list.replaceChildren(fragment);
+    count.textContent = `Показано ${number.format(visible.length)} из ${number.format(found.length)} публикаций`;
+    byId('news-list-hint').textContent = invalidRange ? 'Проверьте начало и конец периода'
+      : byDate ? 'Даты и время по Москве' : 'Сортировка за выбранный период';
+    byId('news-empty').hidden = found.length > 0;
+    more.hidden = found.length <= limits.feed;
+  }
+
+  function valueCell(label, ...nodes) {
+    const cell = element('td', 'publisher-value');
+    cell.dataset.label = label;
+    cell.append(...nodes);
+    return cell;
+  }
+
+  function renderRanking() {
+    const query = normalize(ranking.search.value);
+    const sort = ranking.sort.value;
+    const rows = publishers.filter(row => {
+      if (ranking.platform.value !== 'all' && ranking.platform.value !== row.type) return false;
+      if (ranking.tier.value !== 'all' && ranking.tier.value !== tier(row.audience.subscribers)) return false;
+      return !query || normalize(`${row.name} ${row.url}`).includes(query);
+    });
+    rows.sort((a, b) => {
+      if (sort === 'name') return collator.compare(a.label, b.label);
+      const rankValue = row => sort === 'mentions' ? row.mentions : sort === 'recent' ? recent(row.lastPublishedAt) : score(row.audience[sort]);
+      return rankValue(b) - rankValue(a) || collator.compare(a.label, b.label);
+    });
+
+    ranking.list.replaceChildren(...rows.slice(0, limits.publishers).map(row => {
+      const tr = element('tr');
+      const badgeCell = element('td', 'publisher-rank-cell');
+      const level = tier(row.audience.subscribers);
+      const badge = element('span', 'publisher-tier', level === 'unknown' ? '—' : level);
+      badge.dataset.tier = level;
+      if (level === 'unknown') badge.title = 'Нет данных о числе подписчиков';
+      badgeCell.append(badge);
+      const nameCell = element('th', 'publisher-name-cell');
+      nameCell.scope = 'row';
+      const subline = element('div', 'publisher-subline');
+      subline.append(platformBadge(row.type));
+      nameCell.append(externalLink(row.url, row.label, 'publisher-name'), subline);
+
+      const audience = row.audience;
+      const subscribers = Number.isFinite(audience.subscribers)
+        ? `${audience.approximate ? '≈ ' : ''}${number.format(audience.subscribers)}` : '—';
+      const subscriberCell = valueCell('Подписчики', subscribers);
+      if (audience.measuredAt && subscribers !== '—') subscriberCell.title = `Замер ${formatDate(audience.measuredAt)}`;
+      const viewsCell = valueCell('Медиана просмотров', Number.isFinite(audience.medianViews) ? number.format(audience.medianViews) : '—');
+      if (audience.viewsSample) viewsCell.append(element('span', 'publisher-detail', `Постов в расчёте: ${number.format(audience.viewsSample)}`));
+      const mentions = row.mentions ? element('button', 'publisher-mentions', number.format(row.mentions)) : element('span', '', '0');
+      if (row.mentions) {
+        mentions.type = 'button';
+        mentions.setAttribute('aria-label', `Показать публикации: ${row.label}`);
+        mentions.addEventListener('click', () => {
+          resetFeed();
+          filter.source.value = row.key;
+          selectView('feed', true);
+          filter.source.focus();
+        });
       }
-      row.append(link, meta);
+      tr.append(badgeCell, nameCell, subscriberCell, viewsCell, valueCell('Упоминания в ленте', mentions),
+        valueCell('Последний пост', dateNode(row.lastPublishedAt)));
+      return tr;
+    }));
+    const measured = publishers.filter(row => Number.isFinite(row.audience.subscribers)).length;
+    ranking.count.textContent = `Пабликов: ${number.format(rows.length)} из ${number.format(publishers.length)} · Аудитория известна у ${number.format(measured)}`;
+    byId('publishers-table-shell').hidden = !rows.length;
+    byId('publishers-empty').hidden = rows.length > 0;
+    ranking.more.hidden = rows.length <= limits.publishers;
+  }
+
+  function renderHealth() {
+    const query = normalize(health.search.value);
+    const rows = sources.filter(source => {
+      if (health.platform.value !== 'all' && health.platform.value !== source.type) return false;
+      if (health.status.value === 'ok' && !source.ok) return false;
+      if (health.status.value === 'failed' && source.ok) return false;
+      return !query || normalize(`${source.name} ${source.url}`).includes(query);
+    });
+    rows.sort((a, b) => Number(a.ok) - Number(b.ok) || collator.compare(a.name, b.name));
+    health.list.replaceChildren(...rows.slice(0, limits.sources).map(source => {
+      const row = element('div', `news-health-row${source.ok ? '' : ' is-failed'}`);
+      const name = element('div');
+      const detail = {sitemap: 'карта новостей', google: 'через Google News'}[source.format];
+      name.append(externalLink(source.url, source.name), element('span', 'publisher-detail', detail || source.type));
+      const description = source.ok ? `Доступен · ${number.format(source.count ?? 0)} записей` : `Недоступен · ${source.error || 'нет данных'}`;
+      const result = element('span', '', description);
+      if (source.ok && source.lastPublishedAt) result.append(element('span', 'publisher-detail', `Последняя публикация ${formatDate(source.lastPublishedAt)}`));
+      row.append(name, result, dateNode(source.checkedAt));
       return row;
     }));
-    count.textContent = `${found.length} публикаций`;
-    const publishers = new Set(items.map(item => item.source)).size;
-    total.textContent = `${items.length} публикаций · ${publishers} источников`;
-    empty.hidden = found.length !== 0;
-    more.hidden = found.length <= limit;
-  };
-  const setData = data => {
-    if (!data || !data.feeds || !Array.isArray(data.feeds[feed])) throw Error('Неверный формат ленты');
-    items = data.feeds[feed].filter(item => item && typeof item.title === 'string' && typeof item.source === 'string' && validUrl(item.url)).map(item => ({...item,sentiment:['positive','negative','neutral'].includes(item.sentiment) ? item.sentiment : 'neutral'}));
-    items.sort((a,b) => new Date(b.publishedAt) - new Date(a.publishedAt));
-    lastSnapshotAt = data.updatedAt;
-    if (Array.isArray(data.sources) && healthList) {
-      sourceCount = data.sources.length;
-      const available = data.sources.filter(item => item.ok).length;
-      healthSummary.textContent = `· ${available} из ${sourceCount} доступны`;
-      const sourceType = item => item.type || (item.url?.includes('t.me/') ? 'Telegram' : item.url?.includes('vk.ru/') ? 'VK' : item.url?.includes('news.google.com') ? 'Google News' : item.url?.includes('sitemap.xml') ? 'Официальный сайт' : 'СМИ / RSS');
-      const groups = ['Официальный сайт', 'СМИ / RSS', 'Google News', 'Telegram', 'VK'];
-      healthList.replaceChildren(...groups.map(type => {
-        const groupItems = data.sources.filter(item => sourceType(item) === type);
-        if (!groupItems.length) return null;
-        const section = document.createElement('details');
-        section.className = 'news-health-group';
-        section.open = groupItems.some(item => !item.ok);
-        const heading = document.createElement('summary');
-        const label = type === 'СМИ / RSS' ? 'Сайты СМИ' : type;
-        heading.textContent = `${label} · ${groupItems.filter(item => item.ok).length} из ${groupItems.length} доступны`;
-        section.append(heading, ...groupItems.map(item => {
-        const row = document.createElement('div');
-        row.className = `news-health-row ${item.ok ? 'is-ok' : 'is-failed'}`;
-        const link = document.createElement('a');
-        link.href = validUrl(item.url) || '#';
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        const format = {sitemap: 'карта новостей', google: 'через Google News'}[item.format];
-        link.textContent = format ? `${item.name} · ${format}` : item.name;
-        const result = document.createElement('span');
-        const stale = item.lastPublishedAt && Date.now() - Date.parse(item.lastPublishedAt) > 30 * 86400000;
-        result.textContent = item.ok ? `Доступен · ${item.count ?? 0} записей${item.lastPublishedAt ? ` · последняя: ${formatDate(item.lastPublishedAt)}` : ''}${stale ? ' · давно не обновлялся' : ''}` : `Недоступен${item.error ? ` · ${item.error}` : ''}`;
-        const checked = document.createElement('time');
-        if (item.checkedAt) {checked.dateTime = item.checkedAt;checked.textContent = formatDate(item.checkedAt)}
-        row.append(link,result,checked);
-        return row;
-        }));
-        return section;
-      }).filter(Boolean));
+    const available = sources.filter(source => source.ok).length;
+    health.count.textContent = `Доступно ${number.format(available)} из ${number.format(sources.length)} · Найдено ${number.format(rows.length)}`;
+    health.more.hidden = rows.length <= limits.sources;
+  }
+
+  function render() {
+    if (!lastSnapshotAt) return;
+    if (view === 'publishers') renderRanking();
+    else if (view === 'sources') renderHealth();
+    else renderFeed();
+  }
+
+  function selectView(next, updateUrl) {
+    view = next;
+    for (const tab of panels) {
+      const selected = tab.dataset.newsView === next;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      byId(tab.getAttribute('aria-controls')).hidden = !selected;
     }
-    const chosen = source.value;
-    source.replaceChildren(new Option('Все источники', 'all'), ...[...new Set(items.map(item => item.source))].sort((a,b) => a.localeCompare(b,'ru')).map(name => new Option(name,name)));
-    if ([...source.options].some(option => option.value === chosen)) source.value = chosen;
+    if (updateUrl) {
+      const url = new URL(location.href);
+      url.hash = next === 'feed' ? '' : next;
+      history.replaceState(null, '', url);
+    }
     render();
-  };
-  const getJson = async url => {
+  }
+
+  function resetFeed() {
+    filter.search.value = filter.from.value = filter.to.value = '';
+    filter.period.value = filter.platform.value = filter.source.value = 'all';
+    filter.sort.value = 'new';
+    tone = 'all';
+    limits.feed = pageSize.feed;
+  }
+
+  async function getJson(url, options = {}, timeout = 12000) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
-    try {const response = await fetch(url, {cache:'no-store',signal:controller.signal});if (!response.ok) throw Error(`HTTP ${response.status}`);return await response.json()}
-    finally {clearTimeout(timer)}
-  };
-  const getLive = async method => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), method === 'POST' ? 90000 : 12000);
+    const timer = setTimeout(() => controller.abort(), timeout);
     try {
-      const response = await fetch(liveApi, {method, headers:legacySite ? {'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''} : {},cache:'no-store',signal:controller.signal});
+      const response = await fetch(url, {cache: 'no-store', ...options, signal: controller.signal});
       if (!response.ok) throw Error(`HTTP ${response.status}`);
-      const body = await response.json();
-      return body.data;
-    } finally {clearTimeout(timer)}
-  };
-  const snapshotSourceCount = data => Array.isArray(data?.sources) ? data.sources.length : 0;
-  const latestSnapshot = async () => {
+      return await response.json();
+    } finally { clearTimeout(timer); }
+  }
+
+  async function getLive(method) {
+    const headers = legacySite ? {'X-Luzhniki-Password': sessionStorage.getItem(passwordKey) || ''} : {};
+    const body = await getJson(liveApi, {method, headers}, method === 'POST' ? 90000 : 12000);
+    return body.data;
+  }
+
+  async function getPublished() {
     const version = Date.now();
-    const [live, published] = await Promise.allSettled([getLive('GET'),getJson(`news-data.json?t=${version}`).catch(error => legacySite ? getJson(`${remote}?t=${version}`) : Promise.reject(error))]);
-    const candidates = [live,published].filter(result => result.status === 'fulfilled' && result.value?.feeds).map(result => result.value);
-    if (!candidates.length) throw Error('Нет доступной ленты');
-    const fullest = Math.max(...candidates.map(snapshotSourceCount));
-    const comparable = candidates.filter(data => snapshotSourceCount(data) === fullest);
-    return comparable.sort((a,b) => {
-      const available = data => Array.isArray(data.sources) ? data.sources.filter(item => item.ok).length : 0;
-      return Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0) || available(b) - available(a);
-    })[0];
-  };
-  const waitForFullSync = async since => {
-    for (let attempt = 0; attempt < 12; attempt++) {
+    try { return await getJson(`news-data.json?t=${version}`); }
+    catch (error) {
+      if (!legacySite) throw error;
+      return getJson(`${remote}?t=${version}`);
+    }
+  }
+
+  async function waitForFullSync(since) {
+    for (let attempt = 0; attempt < 24; attempt++) {
       await new Promise(resolve => setTimeout(resolve, 15000));
       try {
-        const snapshot = await getJson(`news-data.json?t=${Date.now()}`);
-        if (Date.parse(snapshot.updatedAt) <= Date.parse(since)) continue;
+        const snapshot = await getPublished();
+        if (recent(snapshot.updatedAt) <= recent(since)) continue;
         setData(snapshot);
-        updated.textContent = `Полная выгрузка опубликована: ${formatDate(snapshot.updatedAt)}.`;
+        updated.textContent = `Полный сбор опубликован ${formatDate(snapshot.updatedAt)}.`;
         return;
-      } catch { /* Продолжаем ждать публикацию. */ }
+      } catch { /* Повторяем проверку публикации файла. */ }
     }
-    updated.textContent += ' Сбор ещё выполняется; новая выгрузка появится автоматически.';
-  };
-  const load = async (manual = false) => {
+    updated.textContent = 'Сбор ещё выполняется. Новая выгрузка появится автоматически.';
+  }
+
+  async function load(manual = false) {
     if (loading) return;
     loading = true;
     const previousIds = new Set(items.map(item => item.id));
-    const hadData = items.length > 0;
+    const previousSnapshotAt = lastSnapshotAt;
     refresh.disabled = true;
-    refresh.textContent = 'Проверка…';
-    if (manual) updated.textContent = `Проверяю ${sourceCount || 'все'} каналы сбора…`;
+    if (manual) {
+      refresh.textContent = 'Проверка…';
+      updated.textContent = 'Проверяю источники…';
+    }
     try {
-      const snapshot = manual ? await getLive('POST') : await latestSnapshot();
-      const quickAvailable = Array.isArray(snapshot.sources) ? snapshot.sources.filter(item => item.ok).length : null;
-      let display = snapshot;
-      if (manual) {
-        try {
-          const published = await getJson(`news-data.json?t=${Date.now()}`);
-          const publishedAvailable = Array.isArray(published.sources) ? published.sources.filter(item => item.ok).length : 0;
-          if (snapshotSourceCount(published) > snapshotSourceCount(snapshot) || publishedAvailable > (quickAvailable ?? 0)) display = published;
-        } catch { /* Показываем результат моментальной проверки. */ }
+      if (!manual) {
+        const snapshot = await getPublished().catch(() => getLive('GET'));
+        if (!lastSnapshotAt || recent(snapshot.updatedAt) >= recent(lastSnapshotAt)) setData(snapshot);
+        if (!updated.textContent.includes('Полный сбор запущен')) {
+          updated.textContent = `Сбор ${formatDate(lastSnapshotAt)} · Доступно ${number.format(sources.filter(source => source.ok).length)} из ${number.format(sources.length)} источников`;
+        }
+        return;
       }
-      setData(display);
-      const newCount = items.filter(item => !previousIds.has(item.id)).length;
-      const checkedAt = timeFormat.format(new Date());
-      const checked = quickAvailable;
-      const failed = Array.isArray(snapshot.sources) ? snapshot.sources.filter(item => !item.ok).map(item => item.name) : [];
-      const fullSyncStarted = ['started','pending'].includes(snapshot.fullSync);
-      const pendingFullSync = manual && fullSyncStarted;
-      if (manual && snapshot.fullSync === 'not_configured') {
-        updated.textContent = `Полный сбор не запущен: на сервере не настроен GitHub-токен для запуска проверки. Быстрая проверка прочитала ${checked} из ${snapshot.sources.length} каналов. Показана последняя полная выгрузка: ${formatDate(lastSnapshotAt)}. Плановый сбор задан раз в час.`;
-      } else if (manual && snapshot.fullSync === 'failed') {
-        updated.textContent = `Полный сбор не запущен: GitHub отклонил запрос на запуск. Быстрая проверка прочитала ${checked} из ${snapshot.sources.length} каналов. Показана выгрузка: ${formatDate(lastSnapshotAt)}.`;
-      } else if (pendingFullSync) {
-        updated.textContent = `Полная проверка запущена для всех ${snapshotSourceCount(display)} каналов; ожидаю публикацию новой выгрузки. Показаны данные от ${formatDate(lastSnapshotAt)}.`;
+      const snapshot = await getLive('POST');
+      const published = await getPublished().catch(() => null);
+      const publishedSources = published?.sources ?? [];
+      const liveSources = snapshot?.sources ?? [];
+      const hasPublishedRanking = publishedSources.some(source => source.audience);
+      const hasLiveRanking = liveSources.some(source => source.audience);
+      const display = publishedSources.length > liveSources.length || (hasPublishedRanking && !hasLiveRanking)
+        ? published : snapshot;
+      if (display && (!lastSnapshotAt || recent(display.updatedAt) >= recent(lastSnapshotAt))) setData(display);
+      const found = items.filter(item => !previousIds.has(item.id)).length;
+      if (['started', 'pending'].includes(snapshot?.fullSync)) {
+        updated.textContent = `Полный сбор запущен. Показаны данные от ${formatDate(lastSnapshotAt)}.`;
+        void waitForFullSync(published?.updatedAt || previousSnapshotAt || snapshot.updatedAt);
+      } else if (['not_configured', 'failed'].includes(snapshot?.fullSync)) {
+        updated.textContent = `Полный сбор по кнопке недоступен. Показана выгрузка от ${formatDate(lastSnapshotAt)}. Плановый сбор выполняется каждый час.`;
       } else {
-        updated.textContent = `${manual ? (newCount ? `Новых публикаций: ${newCount}. ` : 'Новых публикаций нет. ') : ''}${checked === null ? '' : `${manual ? 'Проверено каналов' : 'Доступно каналов сбора'}: ${checked} из ${snapshot.sources.length}. `}${manual && failed.length ? `Недоступны: ${failed.join(', ')}. ` : ''}Сбор: ${formatDate(lastSnapshotAt)}. Открыто в ${checkedAt}.`;
+        updated.textContent = `Новых публикаций: ${number.format(found)}. Сбор ${formatDate(lastSnapshotAt)}.`;
       }
-      if (manual && fullSyncStarted) void waitForFullSync(snapshot.updatedAt);
+    } catch {
+      updated.textContent = lastSnapshotAt
+        ? `Не удалось обновить новости. Показана выгрузка от ${formatDate(lastSnapshotAt)}.`
+        : 'Не удалось загрузить новости.';
+    } finally {
+      refresh.disabled = false;
+      refresh.textContent = 'Обновить';
+      loading = false;
     }
-    catch {
-      if (!hadData) {updated.textContent = 'Не удалось загрузить новости.';render()}
-      else updated.textContent = `Не удалось проверить источники. Показаны данные от ${formatDate(lastSnapshotAt)}.`;
+  }
+
+  function watchFilters(controls, section) {
+    for (const control of controls) {
+      control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
+        limits[section] = pageSize[section];
+        render();
+      });
     }
-    finally {refresh.disabled = false;refresh.textContent = 'Обновить';loading = false}
-  };
-  search.addEventListener('input', () => {limit = 30;render()});
-  source.addEventListener('change', () => {limit = 30;render()});
-  toneTabs.forEach(tab => tab.addEventListener('click', () => {tone = tab.dataset.newsTone;limit = 30;render()}));
-  more.addEventListener('click', () => {limit += 30;render()});
+  }
+
+  function currentView() {
+    return ['publishers', 'sources'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'feed';
+  }
+
+  watchFilters(Object.values(filter), 'feed');
+  watchFilters([ranking.search, ranking.platform, ranking.tier, ranking.sort], 'publishers');
+  watchFilters([health.search, health.platform, health.status], 'sources');
+  for (const tab of toneTabs) tab.addEventListener('click', () => {
+    tone = tab.dataset.newsTone;
+    limits.feed = pageSize.feed;
+    renderFeed();
+  });
+  byId('news-reset').addEventListener('click', () => { resetFeed(); renderFeed(); filter.search.focus(); });
+  for (const [section, button] of Object.entries({feed: more, publishers: ranking.more, sources: health.more})) {
+    button.addEventListener('click', () => { limits[section] += pageSize[section]; render(); });
+  }
+  panels.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectView(tab.dataset.newsView, true));
+    tab.addEventListener('keydown', event => {
+      const targets = {ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: panels.length - 1};
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      const next = panels[(targets[event.key] + panels.length) % panels.length];
+      selectView(next.dataset.newsView, true);
+      next.focus();
+    });
+  });
+  window.addEventListener('hashchange', () => selectView(currentView(), false));
   refresh.addEventListener('click', () => load(true));
+  selectView(currentView(), false);
   load();
   setInterval(() => load(), 5 * 60 * 1000);
 })();

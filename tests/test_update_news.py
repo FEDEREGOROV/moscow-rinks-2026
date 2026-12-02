@@ -130,6 +130,36 @@ class NewsFeedTest(unittest.TestCase):
         self.assertEqual(news.classify_sentiment("Опубликовано расписание катка"), "neutral")
         self.assertEqual(news.classify_sentiment("Открыли каток, но его закрыли"), "negative")
 
+    def test_audience_counts_keep_the_correct_platform_profile(self):
+        telegram = news.BeautifulSoup("""
+          <div class="tgme_channel_info_counter">
+            <span class="counter_value">10.5K</span><span class="counter_type">subscribers</span>
+          </div>
+          <div class="tgme_channel_info_counter">
+            <span class="counter_value">42</span><span class="counter_type">photos</span>
+          </div>
+        """, "html.parser")
+        self.assertEqual(news.telegram_audience(telegram), {"subscribers": 10500, "approximate": True})
+        cache = [
+            {"method": "utils.resolveScreenName", "response": {"type": "group", "object_id": 12}},
+            {"method": "groups.getById", "response": {"groups": [
+                {"id": 99, "members_count": 1},
+                {"id": 12, "screen_name": "canonical", "members_count": 870134},
+            ]}},
+        ]
+        self.assertEqual(news.vk_audience(cache, "public12"), {
+            "subscribers": 870134, "profileId": 12, "approximate": False,
+        })
+
+    def test_audience_median_uses_at_most_the_ten_latest_posts(self):
+        posts = [
+            {"publishedAt": f"2026-11-{day:02d}", "engagement": {"views": views}}
+            for day, views in zip(range(1, 13), [1000, 1000, None, 1000, 10, 20, 30, 40, 50, 60, 70, 80])
+        ]
+        self.assertEqual(news.audience_metrics({}, posts, "2026-12-02"), {
+            "medianViews": 50, "viewsSample": 9, "measuredAt": "2026-12-02",
+        })
+
     def test_vk_public_post_metrics(self):
         import json
         wall = [{"method": "wall.get", "response": {"items": [{

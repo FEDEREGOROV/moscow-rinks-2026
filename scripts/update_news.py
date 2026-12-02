@@ -21,6 +21,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from itertools import chain
 from pathlib import Path
+from statistics import median
 from functools import lru_cache
 from bs4 import BeautifulSoup
 
@@ -295,7 +296,25 @@ def compact_count(value: str) -> int | None:
 
 
 def parse_telegram_page(html_data: bytes, label: str, channel: str) -> list[dict]:
-    soup = BeautifulSoup(html_data, "html.parser")
+    return telegram_posts(BeautifulSoup(html_data, "html.parser"), label, channel)
+
+
+def telegram_audience(soup: BeautifulSoup) -> dict:
+    for counter in soup.select(".tgme_channel_info_counter"):
+        counter_type = counter.select_one(".counter_type")
+        value = counter.select_one(".counter_value")
+        if not counter_type or not value:
+            continue
+        if not re.fullmatch(r"subscribers?|подписчик(?:а|ов|и)?", counter_type.get_text(strip=True), re.I):
+            continue
+        raw = value.get_text(strip=True)
+        amount = compact_count(raw)
+        if amount is not None:
+            return {"subscribers": amount, "approximate": bool(re.search(r"[KMB]$", raw, re.I))}
+    return {}
+
+
+def telegram_posts(soup: BeautifulSoup, label: str, channel: str) -> list[dict]:
     result = []
     for post in soup.select(".tgme_widget_message[data-post]"):
         post_id = post.get("data-post", "")
@@ -336,12 +355,21 @@ def parse_telegram_page(html_data: bytes, label: str, channel: str) -> list[dict
     return result
 
 
-def collect_telegram_channel(label: str, channel: str, recent_cutoff: datetime) -> list[dict]:
+def collect_telegram_channel(label: str, channel: str, recent_cutoff: datetime) -> tuple[list[dict], dict]:
     articles: dict[str, dict] = {}
+    profile = {}
     before: int | None = None
     for _ in range(4):
         url = f"https://t.me/s/{channel}" + (f"?before={before}" if before else "")
-        page = parse_telegram_page(fetch(url), label, channel)
+        try:
+            soup = BeautifulSoup(fetch(url), "html.parser")
+        except OSError:
+            if not articles:
+                raise
+            break
+        if before is None:
+            profile = telegram_audience(soup)
+        page = telegram_posts(soup, label, channel)
         if not page:
             break
         for article in page:
@@ -350,16 +378,68 @@ def collect_telegram_channel(label: str, channel: str, recent_cutoff: datetime) 
         if (before is not None and earliest >= before) or min(datetime.fromisoformat(article["publishedAt"].replace("Z", "+00:00")) for article in page) < recent_cutoff:
             break
         before = earliest
-    return list(articles.values())
+    return list(articles.values()), profile
 
 
-def parse_vk_page(html_data: bytes, label: str, community: str) -> list[dict]:
+def vk_prefetch(html_data: bytes) -> list[dict]:
     page = html_data.decode("utf-8", "replace")
     marker = "window.cur.apiPrefetchCache = "
     start = page.find(marker)
     if start < 0:
         raise ValueError("Лента VK не найдена в открытой странице")
     cache, _ = json.JSONDecoder().raw_decode(page[start + len(marker):])
+    if not isinstance(cache, list):
+        raise ValueError("Лента VK имеет неизвестный формат")
+    return [entry for entry in cache if isinstance(entry, dict)]
+
+
+def vk_audience(cache: list[dict], community: str) -> dict:
+    resolved = next((
+        entry["response"] for entry in cache
+        if entry.get("method") == "utils.resolveScreenName" and isinstance(entry.get("response"), dict)
+    ), {})
+    group_id = resolved.get("object_id") if resolved.get("type") == "group" else None
+    numeric_alias = re.fullmatch(r"(?:club|public|event)([0-9]+)", community, re.I)
+    if group_id is None and numeric_alias:
+        group_id = int(numeric_alias.group(1))
+    for entry in cache:
+        response = entry.get("response")
+        if entry.get("method") != "groups.getById" or not isinstance(response, dict):
+            continue
+        groups = response.get("groups")
+        if not isinstance(groups, list):
+            continue
+        for group in groups:
+            if not isinstance(group, dict):
+                continue
+            if group_id is not None:
+                if group.get("id") != group_id:
+                    continue
+            elif str(group.get("screen_name", "")).casefold() != community.casefold():
+                continue
+            count = group.get("members_count")
+            if type(count) is int and count >= 0:
+                return {"subscribers": count, "profileId": group.get("id"), "approximate": False}
+    return {"profileId": group_id} if group_id is not None else {}
+
+
+def audience_metrics(profile: dict, articles: list[dict], measured_at: str) -> dict:
+    recent = sorted(articles, key=lambda article: article["publishedAt"], reverse=True)[:10]
+    views = [article.get("engagement", {}).get("views") for article in recent]
+    values = [value for value in views if type(value) is int and value >= 0]
+    metrics = dict(profile)
+    if values:
+        metrics.update(medianViews=round(median(values)), viewsSample=len(values))
+    if metrics:
+        metrics["measuredAt"] = measured_at
+    return metrics
+
+
+def parse_vk_page(html_data: bytes, label: str, community: str) -> list[dict]:
+    return vk_posts(vk_prefetch(html_data), label, community)
+
+
+def vk_posts(cache: list[dict], label: str, community: str) -> list[dict]:
     wall = next((entry.get("response") for entry in cache if entry.get("method") == "wall.get"), None)
     if not isinstance(wall, dict) or not isinstance(wall.get("items"), list):
         raise ValueError("VK не отдал записи сообщества")
@@ -537,17 +617,34 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
                 if RINK_WORD.search(article["title"]):
                     feeds["rinks"].append(article)
 
+    previous_sources = {source.get("url"): source for source in existing.get("sources", []) if isinstance(source, dict)}
+
+    def social_result(label: str, url: str, found: list[dict], profile: dict, error: str = "") -> tuple[list[dict], dict]:
+        checked = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        source = {"name": label, "url": url, "ok": bool(found), "count": len(found), "checkedAt": checked}
+        previous = previous_sources.get(url, {})
+        if found:
+            source["lastPublishedAt"] = max(article["publishedAt"] for article in found)
+        else:
+            source["error"] = error
+            if previous.get("lastPublishedAt"):
+                source["lastPublishedAt"] = previous["lastPublishedAt"]
+        audience = audience_metrics(profile, found, checked)
+        if not found and not profile:
+            audience = previous.get("audience", {})
+        if audience:
+            source["audience"] = audience
+        return found, source
+
     def read_telegram(row: tuple[str, str]) -> tuple[list[dict], dict]:
         label, channel = row
         url = f"https://t.me/s/{channel}"
         try:
-            found = collect_telegram_channel(label, channel, now - timedelta(days=2))
-            if not found:
-                raise ValueError("В открытой ленте нет доступных постов")
-            return found, {"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), "lastPublishedAt": max(article["publishedAt"] for article in found)}
+            found, profile = collect_telegram_channel(label, channel, now - timedelta(days=2))
+            return social_result(label, url, found, profile, "В открытой ленте нет доступных постов")
         except (OSError, ValueError) as error:
             print(f"Не удалось получить Telegram {channel}: {error}", file=sys.stderr)
-            return [], {"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
+            return social_result(label, url, [], {}, str(error))
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         for found, source in pool.map(read_telegram, TELEGRAM_CHANNELS):
@@ -564,14 +661,15 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
     def read_vk(row: tuple[str, str]) -> tuple[list[dict], dict]:
         label, community = row
         url = f"https://vk.ru/{community}"
+        profile = {}
         try:
-            found = parse_vk_page(fetch(url), label, community)
-            if not found:
-                raise ValueError("В открытой ленте нет текстовых постов")
-            return found, {"name": label, "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), "lastPublishedAt": max(article["publishedAt"] for article in found)}
-        except (OSError, ValueError, json.JSONDecodeError) as error:
+            cache = vk_prefetch(fetch(url))
+            profile = vk_audience(cache, community)
+            found = vk_posts(cache, label, community)
+            return social_result(label, url, found, profile, "В открытой ленте нет текстовых постов")
+        except (OSError, ValueError) as error:
             print(f"Не удалось получить VK {community}: {error}", file=sys.stderr)
-            return [], {"name": label, "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
+            return social_result(label, url, [], profile, str(error))
 
     with ThreadPoolExecutor(max_workers=5) as pool:
         vk_results = list(pool.map(read_vk, VK_COMMUNITIES))
