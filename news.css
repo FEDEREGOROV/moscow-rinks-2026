@@ -26,6 +26,7 @@
 .news-views button:hover { color: #154d67; background: #f5f8fa; }
 .news-views button[aria-selected="true"] { border-color: #d7e3eb; background: #fff; color: #134b67; box-shadow: 0 1px 2px #173a5411; }
 .news-updated { margin: 10px 0 19px; color: #526977; font-size: 13px; line-height: 1.5; }
+.news-workflow-help { margin: -11px 0 18px; font-size: 13px; }
 .news-panel { padding-bottom: 32px; }
 .news-panel[hidden], .news-range[hidden], .news-button[hidden], .news-link-button[hidden], .publisher-table-shell[hidden] { display: none; }
 .news-button {

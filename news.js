@@ -38,6 +38,7 @@
   const more = byId('news-more');
   const refresh = byId('news-refresh');
   const updated = byId('news-updated');
+  const workflowHelp = byId('news-workflow-help');
   const legacySite = location.hostname === 'federegorov.github.io';
   const remote = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/news-data.json';
   const liveApi = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/news' : '/api/news';
@@ -729,15 +730,15 @@
 
   async function getPublished() {
     const version = Date.now();
-    try { return await getJson(`news-data.json?t=${version}`); }
-    catch (error) {
-      if (!legacySite) throw error;
-      return getJson(`${remote}?t=${version}`);
+    if (legacySite) {
+      try { return await getJson(`${remote}?t=${version}`); }
+      catch { /* The Pages copy remains available if the repository origin times out. */ }
     }
+    return getJson(`news-data.json?t=${version}`);
   }
 
   async function waitForFullSync(since) {
-    for (let attempt = 0; attempt < 24; attempt++) {
+    for (let attempt = 0; attempt < 60; attempt++) {
       await new Promise(resolve => setTimeout(resolve, 15000));
       try {
         const snapshot = await getPublished();
@@ -747,7 +748,8 @@
         return;
       } catch { /* Повторяем проверку публикации файла. */ }
     }
-    updated.textContent = 'Сбор ещё выполняется. Новая выгрузка появится автоматически.';
+    updated.textContent = `Новая выгрузка пока не получена. Последний сбор ${formatDate(lastSnapshotAt)}.`;
+    workflowHelp.hidden = false;
   }
 
   async function load(manual = false) {
@@ -757,6 +759,7 @@
     const previousSnapshotAt = lastSnapshotAt;
     refresh.disabled = true;
     if (manual) {
+      workflowHelp.hidden = true;
       refresh.textContent = 'Проверка…';
       updated.textContent = 'Проверяю источники…';
     }
@@ -783,7 +786,8 @@
         updated.textContent = `Полный сбор запущен. Показаны данные от ${formatDate(lastSnapshotAt)}.`;
         void waitForFullSync(published?.updatedAt || previousSnapshotAt || snapshot.updatedAt);
       } else if (['not_configured', 'failed'].includes(snapshot?.fullSync)) {
-        updated.textContent = `Полный сбор по кнопке недоступен. Показана выгрузка от ${formatDate(lastSnapshotAt)}. Плановый сбор выполняется каждый час.`;
+        updated.textContent = `Не удалось запустить полный сбор с сайта. Показана выгрузка от ${formatDate(lastSnapshotAt)}.`;
+        workflowHelp.hidden = false;
       } else {
         updated.textContent = `Новых публикаций: ${number.format(found)}. Сбор ${formatDate(lastSnapshotAt)}.`;
       }
@@ -791,6 +795,7 @@
       updated.textContent = lastSnapshotAt
         ? `Не удалось обновить новости. Показана выгрузка от ${formatDate(lastSnapshotAt)}.`
         : 'Не удалось загрузить новости.';
+      if (manual) workflowHelp.hidden = false;
     } finally {
       refresh.disabled = false;
       refresh.textContent = 'Обновить';
