@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <script src="news.js?v=21" defer></script>
+  <script src="news.js?v=22" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=10">
+  <link rel="stylesheet" href="news.css?v=11">
 </head>
 <body data-news-feed="luzhniki">
   <a class="skip" href="#news-content">К новостям</a>
@@ -93,12 +93,15 @@
         <div class="news-stats-viewport" role="region" aria-label="График количества новостей по дням" tabindex="0">
           <div id="news-stats-chart" class="news-stats-chart"></div>
         </div>
-        <div class="news-stats-detail">
-          <p id="news-stats-day" role="status"></p>
-          <button id="news-stats-open-day" class="news-link-button" type="button" hidden>Открыть публикации за день</button>
-        </div>
+        <p id="news-stats-day" class="news-stats-detail" role="status"></p>
         <p class="news-note">По дате публикации и московскому времени. В подсчёт входят новости из последней выгрузки выбранной ленты.</p>
       </div>
+      <section id="news-stats-articles" class="news-stats-articles" aria-labelledby="news-stats-articles-title" hidden>
+        <h2 id="news-stats-articles-title" class="news-day-heading"></h2>
+        <ul id="news-stats-articles-list" class="news-list" hidden></ul>
+        <p id="news-stats-articles-empty" class="news-empty" hidden>За этот день публикаций нет.</p>
+        <button id="news-stats-articles-more" class="news-button news-more" type="button" hidden>Показать ещё</button>
+      </section>
     </section>
 
     <section id="news-sources-panel" class="news-panel" role="tabpanel" aria-labelledby="news-sources-tab" hidden>

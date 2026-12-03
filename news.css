@@ -184,9 +184,10 @@ body[data-news-feed] .news-list {
 .news-stats-number { bottom: 100%; padding-bottom: 4px; font-size: 12px; font-weight: 750; }
 .news-stats-date { top: calc(100% + 6px); color: #526977; font-size: 11px; }
 .news-stats-column[aria-pressed="true"] .news-stats-date { color: #134b67; font-weight: 750; }
-.news-stats-detail { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 13px; padding: 7px 10px; border-radius: 8px; background: #edf4f8; }
-.news-stats-detail p { margin: 0; color: #294858; font-size: 13px; line-height: 1.5; }
-.news-stats-detail button { min-height: 32px; }
+.news-stats-detail { margin: 0; padding: 10px; border-radius: 8px; background: #edf4f8; color: #294858; font-size: 13px; line-height: 1.5; }
+.news-stats-articles { margin-top: 20px; }
+.news-stats-articles .news-day-heading { font-size: 17px; }
+.news-stats-articles .news-list[hidden] { display: none; }
 .news-engagement { color: #30566b; font-variant-numeric: tabular-nums; }
 .news-engagement.is-sort-key { font-weight: 750; }
 .news-more { display: block; margin: 14px auto 0; }

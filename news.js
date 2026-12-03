@@ -52,7 +52,10 @@
   const statsPeriod = byId('news-stats-period');
   const statsChart = byId('news-stats-chart');
   const statsDayLabel = byId('news-stats-day');
-  const statsOpenDay = byId('news-stats-open-day');
+  const statsArticles = byId('news-stats-articles');
+  const statsArticlesTitle = byId('news-stats-articles-title');
+  const statsArticlesList = byId('news-stats-articles-list');
+  const statsArticlesMore = byId('news-stats-articles-more');
   const metricNames = {views: 'просм.', reactions: 'реакций', forwards: 'репостов', comments: 'комментариев'};
 
   let items = [];
@@ -66,6 +69,7 @@
   let selectedStatsDay = '';
   const pageSize = {feed: 30, telegram: 40, vk: 40, media: 40, check: 40};
   const limits = {...pageSize};
+  let statsArticlesLimit = pageSize.feed;
 
   function element(tag, className = '', content = '') {
     const node = document.createElement(tag);
@@ -440,13 +444,25 @@
     return `${dayFormat.format(new Date(day))} · Всего ${number.format(counts.total)} · Негативных ${number.format(counts.negative)} · Нейтральных ${number.format(counts.neutral)} · Позитивных ${number.format(counts.positive)}`;
   }
 
+  function renderStatsArticles() {
+    const articles = items.filter(item => item.day === selectedStatsDay).sort((a, b) =>
+      Number(isoDay.test(a.publishedAt)) - Number(isoDay.test(b.publishedAt)) || b.timestamp - a.timestamp);
+    statsArticlesTitle.textContent = `Публикации за ${dayFormat.format(new Date(selectedStatsDay))}`;
+    statsArticlesTitle.append(element('span', '', number.format(articles.length)));
+    statsArticlesList.replaceChildren(...articles.slice(0, statsArticlesLimit).map(item => createArticle(item, true)));
+    statsArticlesList.hidden = articles.length === 0;
+    byId('news-stats-articles-empty').hidden = articles.length > 0;
+    statsArticlesMore.hidden = articles.length <= statsArticlesLimit;
+  }
+
   function selectStatsDay(day, counts) {
+    if (day !== selectedStatsDay) statsArticlesLimit = pageSize.feed;
     selectedStatsDay = day;
     for (const button of statsChart.querySelectorAll('button[data-day]')) {
       button.setAttribute('aria-pressed', String(button.dataset.day === day));
     }
     statsDayLabel.textContent = statsDescription(day, counts);
-    statsOpenDay.hidden = counts.total === 0;
+    if (!statsArticles.hidden) renderStatsArticles();
   }
 
   function renderStats() {
@@ -484,7 +500,14 @@
       button.dataset.day = day;
       button.title = statsDescription(day, counts);
       button.setAttribute('aria-label', button.title);
-      button.addEventListener('click', () => selectStatsDay(day, counts));
+      button.setAttribute('aria-controls', statsArticles.id);
+      button.addEventListener('click', () => {
+        statsArticles.hidden = false;
+        selectStatsDay(day, counts);
+        if (statsArticlesTitle.getBoundingClientRect().top > window.innerHeight - 120) {
+          statsArticlesTitle.scrollIntoView({block: 'center'});
+        }
+      });
       if (day === activeDay) activeButton = button;
 
       const bar = element('span', 'news-stats-bar');
@@ -669,12 +692,11 @@
   watchFilters([media.search, media.format, media.sort], 'media');
   watchFilters([health.search, health.platform, health.status], 'check');
   statsPeriod.addEventListener('change', renderStats);
-  statsOpenDay.addEventListener('click', () => {
-    resetFeed();
-    filter.period.value = 'custom';
-    filter.from.value = filter.to.value = selectedStatsDay;
-    selectView('feed', true);
-    byId('news-feed-tab').focus();
+  statsArticlesMore.addEventListener('click', () => {
+    const firstNewRow = statsArticlesLimit;
+    statsArticlesLimit += pageSize.feed;
+    renderStatsArticles();
+    statsArticlesList.children[firstNewRow]?.querySelector('.news-title').focus();
   });
   for (const tab of toneTabs) tab.addEventListener('click', () => {
     tone = tab.dataset.newsTone;
