@@ -138,6 +138,7 @@ body[data-news-feed] .news-list {
   border-radius: 12px;
   background: #fff;
 }
+#news-feed-panel > .news-stats { --plot-height: 152px; margin-bottom: 16px; }
 .news-stats[hidden] { display: none; }
 .news-stats-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
 .news-stats-header h2 { margin: 0; color: #17364b; font-size: clamp(20px, 2.5vw, 25px); }
@@ -272,6 +273,7 @@ body[data-news-feed] .news-list {
 }
 @media (max-width: 460px) {
   .news-stats { --plot-height: 176px; --column-width: 34px; }
+  #news-feed-panel > .news-stats { --plot-height: 128px; }
   .news-stats-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .news-stats-totals div { padding: 8px; }
   .news-stats-column { padding-inline: 3px; }

@@ -49,6 +49,7 @@
   const isoDay = /^\d{4}-\d{2}-\d{2}$/;
   const toneLabels = {negative: 'Негативная', neutral: 'Нейтральная', positive: 'Позитивная'};
   const statsTones = Object.keys(toneLabels);
+  const statsCard = byId('news-stats');
   const statsPeriod = byId('news-stats-period');
   const statsPeriodKey = 'luzhniki-news-stats-period';
   const statsChart = byId('news-stats-chart');
@@ -463,7 +464,22 @@
       button.setAttribute('aria-pressed', String(button.dataset.day === day));
     }
     statsDayLabel.textContent = statsDescription(day, counts);
-    if (!statsArticles.hidden) renderStatsArticles();
+    if (view === 'stats' && !statsArticles.hidden) renderStatsArticles();
+  }
+
+  function openStatsDay(day, counts) {
+    if (view === 'stats') statsArticles.hidden = false;
+    selectStatsDay(day, counts);
+
+    if (view === 'feed') {
+      filter.period.value = 'custom';
+      filter.from.value = filter.to.value = day;
+      limits.feed = pageSize.feed;
+      renderFeed();
+    }
+
+    const heading = view === 'feed' ? count : statsArticlesTitle;
+    if (heading.getBoundingClientRect().top > window.innerHeight - 120) heading.scrollIntoView({block: 'center'});
   }
 
   function renderStats() {
@@ -495,7 +511,7 @@
     const plot = element('div', 'news-stats-plot');
     const activeDay = statsChart.contains(document.activeElement) ? document.activeElement.dataset.day : '';
     const selected = daily.has(selectedStatsDay) ? selectedStatsDay : last;
-    const revealSelection = statsChart.dataset.period !== statsPeriod.value || selected !== selectedStatsDay;
+    const revealSelection = statsChart.dataset.period !== statsPeriod.value || statsChart.dataset.view !== view || selected !== selectedStatsDay;
     let selectedButton;
     let activeButton;
     for (const [day, counts] of daily) {
@@ -504,14 +520,8 @@
       button.dataset.day = day;
       button.title = statsDescription(day, counts);
       button.setAttribute('aria-label', button.title);
-      button.setAttribute('aria-controls', statsArticles.id);
-      button.addEventListener('click', () => {
-        statsArticles.hidden = false;
-        selectStatsDay(day, counts);
-        if (statsArticlesTitle.getBoundingClientRect().top > window.innerHeight - 120) {
-          statsArticlesTitle.scrollIntoView({block: 'center'});
-        }
-      });
+      button.setAttribute('aria-controls', view === 'feed' ? list.id : statsArticles.id);
+      button.addEventListener('click', () => openStatsDay(day, counts));
       if (day === activeDay) activeButton = button;
       if (day === selected) selectedButton = button;
 
@@ -532,10 +542,11 @@
     }
 
     statsChart.dataset.period = statsPeriod.value;
+    statsChart.dataset.view = view;
     statsChart.style.setProperty('--days', days);
     statsChart.replaceChildren(axis, plot);
     selectStatsDay(selected, daily.get(selected));
-    byId('news-stats').hidden = false;
+    statsCard.hidden = false;
     if (revealSelection) {
       const viewport = statsChart.parentElement;
       viewport.scrollLeft = selectedButton.offsetLeft + selectedButton.offsetWidth - viewport.clientWidth;
@@ -545,9 +556,10 @@
 
   function render() {
     if (!lastSnapshotAt) return;
-    if (view === 'feed') renderFeed();
-    else if (view === 'stats') renderStats();
-    else if (sourceView === 'media') renderMedia();
+    if (view === 'feed' || view === 'stats') {
+      renderStats();
+      if (view === 'feed') renderFeed();
+    } else if (sourceView === 'media') renderMedia();
     else if (sourceView === 'check') renderHealth();
     else renderRanking(sourceView === 'vk' ? 'VK' : 'Telegram');
   }
@@ -555,6 +567,8 @@
   function selectView(next, updateUrl, section = sourceView) {
     view = next;
     sourceView = section;
+    const chartPanel = byId(next === 'feed' ? 'news-feed-panel' : 'news-stats-panel');
+    if (next !== 'sources' && statsCard.parentElement !== chartPanel) chartPanel.prepend(statsCard);
     for (const tab of panels) {
       const selected = tab.dataset.newsView === next;
       tab.setAttribute('aria-selected', String(selected));
@@ -676,7 +690,8 @@
     for (const control of controls) {
       control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
         limits[section] = pageSize[section];
-        render();
+        if (section === 'feed') renderFeed();
+        else render();
       });
     }
   }
@@ -722,7 +737,8 @@
     button.addEventListener('click', () => {
       const section = view === 'sources' ? sourceView : 'feed';
       limits[section] += pageSize[section];
-      render();
+      if (section === 'feed') renderFeed();
+      else render();
     });
   }
   panels.forEach((tab, index) => {
