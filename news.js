@@ -8,7 +8,8 @@
     search: byId('news-search'), period: byId('news-period'), platform: byId('news-platform'),
     source: byId('news-source'), sort: byId('news-sort'), from: byId('news-from'), to: byId('news-to')
   };
-  const feedFilters = byId('news-feed-filters');
+  const filterToggle = byId('news-filter-toggle');
+  const filterFields = byId('news-feed-filter-fields');
   const ranking = {
     search: byId('publishers-search'),
     tier: byId('publishers-tier'), sort: byId('publishers-sort'), list: byId('publishers-list'),
@@ -240,9 +241,9 @@
     const upper = period === 'custom' ? filter.to.value : period === 'all' ? '' : today;
     const invalidRange = Boolean(lower && upper && lower > upper);
     byId('news-range').hidden = period !== 'custom';
-    const filtersActive = Boolean(term || period !== 'all' || filter.platform.value !== 'all'
-      || filter.source.value !== 'all' || sort !== 'new' || tone !== 'all');
-    byId('news-reset').hidden = !filtersActive;
+    const filtersActive = period !== 'all' || filter.platform.value !== 'all'
+      || filter.source.value !== 'all' || sort !== 'new' || tone !== 'all';
+    byId('news-reset').hidden = !filtersActive && !term;
     byId('news-filters-active').hidden = !filtersActive;
 
     const matching = invalidRange ? [] : items.filter(item => {
@@ -350,7 +351,7 @@
           resetFeed();
           filter.source.value = row.key;
           selectView('feed', true);
-          feedFilters.open = true;
+          setFeedFiltersOpen(true);
           filter.source.focus();
         });
       }
@@ -575,6 +576,11 @@
     limits.feed = pageSize.feed;
   }
 
+  function setFeedFiltersOpen(open) {
+    filterToggle.setAttribute('aria-expanded', String(open));
+    filterFields.hidden = !open;
+  }
+
   async function getJson(url, options = {}, timeout = 12000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeout);
@@ -702,6 +708,7 @@
     renderFeed();
   });
   byId('news-reset').addEventListener('click', () => { resetFeed(); renderFeed(); filter.search.focus(); });
+  filterToggle.addEventListener('click', () => setFeedFiltersOpen(filterFields.hidden));
   for (const button of [more, ranking.more, media.more, health.more]) {
     button.addEventListener('click', () => {
       const section = view === 'sources' ? sourceView : 'feed';
