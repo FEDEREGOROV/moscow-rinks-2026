@@ -1,5 +1,7 @@
 .news-heading { align-items: center; }
 .news-heading .news-button { flex: 0 0 auto; align-self: center; }
+.news-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.news-toolbar > .news-button { flex: 0 0 auto; margin-left: auto; }
 .news-views {
   display: flex;
   flex-wrap: wrap;
@@ -277,8 +279,9 @@ body[data-news-feed] .news-list {
   .news-heading { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: start; gap: 9px; }
   .news-filters-compact label:has(#publishers-sort) { grid-column: 1 / -1; }
   .publisher-method { margin-left: 0; }
-  .news-heading .news-button { padding-inline: 9px; font-size: 13px; }
+  .news-heading .news-button, .news-toolbar > .news-button { padding-inline: 9px; font-size: 13px; }
   .news-views { width: 100%; gap: 3px; }
+  .news-toolbar .news-views { flex: 1 1 auto; width: auto; }
   .news-views button { flex: 1 1 auto; padding: 5px 6px; min-height: 38px; font-size: 12px; }
   .news-filter-panel { padding: 11px; }
   .news-filters { gap: 9px; }
