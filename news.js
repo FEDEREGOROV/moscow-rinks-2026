@@ -493,6 +493,9 @@
 
     const plot = element('div', 'news-stats-plot');
     const activeDay = statsChart.contains(document.activeElement) ? document.activeElement.dataset.day : '';
+    const selected = daily.has(selectedStatsDay) ? selectedStatsDay : last;
+    const revealSelection = statsChart.dataset.period !== statsPeriod.value || selected !== selectedStatsDay;
+    let selectedButton;
     let activeButton;
     for (const [day, counts] of daily) {
       const button = element('button', 'news-stats-column');
@@ -509,6 +512,7 @@
         }
       });
       if (day === activeDay) activeButton = button;
+      if (day === selected) selectedButton = button;
 
       const bar = element('span', 'news-stats-bar');
       bar.style.height = `${counts.total / scale * 100}%`;
@@ -526,11 +530,15 @@
       plot.append(button);
     }
 
+    statsChart.dataset.period = statsPeriod.value;
     statsChart.style.setProperty('--days', days);
     statsChart.replaceChildren(axis, plot);
-    const selected = daily.has(selectedStatsDay) ? selectedStatsDay : last;
     selectStatsDay(selected, daily.get(selected));
     byId('news-stats').hidden = false;
+    if (revealSelection) {
+      const viewport = statsChart.parentElement;
+      viewport.scrollLeft = selectedButton.offsetLeft + selectedButton.offsetWidth - viewport.clientWidth;
+    }
     activeButton?.focus({preventScroll: true});
   }
 
