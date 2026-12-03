@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <script src="news.js?v=32" defer></script>
+  <script src="news.js?v=33" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=22">
+  <link rel="stylesheet" href="news.css?v=23">
 </head>
 <body data-news-feed="luzhniki">
   <a class="skip" href="#news-content">К новостям</a>
@@ -68,12 +68,28 @@
             <option value="30">Последние 30 дней</option>
           </select></label>
         </div>
-        <dl class="news-stats-totals" aria-label="Итоги за период">
-          <div><dt>Всего новостей</dt><dd id="news-stats-total">0</dd><dd id="news-stats-total-metrics" class="news-stats-engagement"></dd></div>
-          <div><dt><span class="news-stats-key is-negative"></span>Негативные</dt><dd id="news-stats-negative">0</dd><dd id="news-stats-negative-metrics" class="news-stats-engagement"></dd></div>
-          <div><dt><span class="news-stats-key is-neutral"></span>Нейтральные</dt><dd id="news-stats-neutral">0</dd><dd id="news-stats-neutral-metrics" class="news-stats-engagement"></dd></div>
-          <div><dt><span class="news-stats-key is-positive"></span>Позитивные</dt><dd id="news-stats-positive">0</dd><dd id="news-stats-positive-metrics" class="news-stats-engagement"></dd></div>
-        </dl>
+        <div class="news-stats-totals" role="group" aria-label="Итоги за период">
+          <button type="button" class="news-stats-tile" data-stats-tone="total" aria-controls="news-list" aria-pressed="false" aria-labelledby="news-stats-total-label news-stats-total" aria-describedby="news-stats-total-metrics">
+            <span id="news-stats-total-label" class="news-stats-tile-label">Всего новостей</span>
+            <span id="news-stats-total" class="news-stats-tile-count">0</span>
+            <span id="news-stats-total-metrics" class="news-stats-engagement"></span>
+          </button>
+          <button type="button" class="news-stats-tile" data-stats-tone="negative" aria-controls="news-list" aria-pressed="false" aria-labelledby="news-stats-negative-label news-stats-negative" aria-describedby="news-stats-negative-metrics">
+            <span id="news-stats-negative-label" class="news-stats-tile-label"><span class="news-stats-key is-negative" aria-hidden="true"></span>Негативные</span>
+            <span id="news-stats-negative" class="news-stats-tile-count">0</span>
+            <span id="news-stats-negative-metrics" class="news-stats-engagement"></span>
+          </button>
+          <button type="button" class="news-stats-tile" data-stats-tone="neutral" aria-controls="news-list" aria-pressed="false" aria-labelledby="news-stats-neutral-label news-stats-neutral" aria-describedby="news-stats-neutral-metrics">
+            <span id="news-stats-neutral-label" class="news-stats-tile-label"><span class="news-stats-key is-neutral" aria-hidden="true"></span>Нейтральные</span>
+            <span id="news-stats-neutral" class="news-stats-tile-count">0</span>
+            <span id="news-stats-neutral-metrics" class="news-stats-engagement"></span>
+          </button>
+          <button type="button" class="news-stats-tile" data-stats-tone="positive" aria-controls="news-list" aria-pressed="false" aria-labelledby="news-stats-positive-label news-stats-positive" aria-describedby="news-stats-positive-metrics">
+            <span id="news-stats-positive-label" class="news-stats-tile-label"><span class="news-stats-key is-positive" aria-hidden="true"></span>Позитивные</span>
+            <span id="news-stats-positive" class="news-stats-tile-count">0</span>
+            <span id="news-stats-positive-metrics" class="news-stats-engagement"></span>
+          </button>
+        </div>
         <div class="news-stats-viewport" role="region" aria-label="График количества новостей по дням" tabindex="0">
           <div id="news-stats-chart" class="news-stats-chart"></div>
         </div>

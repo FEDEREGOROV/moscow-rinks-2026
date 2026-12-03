@@ -59,6 +59,7 @@
   const toneLabels = {negative: 'Негативная', neutral: 'Нейтральная', positive: 'Позитивная'};
   const statsTones = Object.keys(toneLabels);
   const statsCard = byId('news-stats');
+  const statsToneTiles = [...statsCard.querySelectorAll('[data-stats-tone]')];
   const statsPeriod = byId('news-stats-period');
   const statsPeriodKey = 'luzhniki-news-stats-period';
   const statsChart = byId('news-stats-chart');
@@ -79,6 +80,7 @@
   let view = 'feed';
   let sourceView = 'telegram';
   let selectedStatsDay = '';
+  let followStatsPeriod = false;
   let sourceMentionsLimit = sourceMentionsPageSize;
   let logHistory = [];
   try {
@@ -305,6 +307,9 @@
       const amount = value === 'all' ? matching.length : matching.filter(item => item.sentiment === value).length;
       tab.querySelector('span').textContent = number.format(amount);
       tab.setAttribute('aria-pressed', String(value === tone));
+    }
+    for (const tile of statsToneTiles) {
+      tile.setAttribute('aria-pressed', String(followStatsPeriod && tile.dataset.statsTone === (tone === 'all' ? 'total' : tone)));
     }
 
     const visible = found.slice(0, limits.feed);
@@ -590,25 +595,48 @@
   }
 
   function openStatsDay(day, counts) {
+    followStatsPeriod = false;
     selectStatsDay(day, counts);
-    filter.period.value = 'custom';
-    filter.from.value = filter.to.value = day;
     limits.feed = pageSize.feed;
+    setFeedDates(day, day);
+    showNewsResults();
+  }
+
+  function setFeedDates(from, to) {
+    if (filter.period.value !== 'custom' || filter.from.value !== from || filter.to.value !== to) limits.feed = pageSize.feed;
+    filter.period.value = 'custom';
+    filter.from.value = from;
+    filter.to.value = to;
+  }
+
+  function openStatsTone(group) {
+    const last = dayKey(lastSnapshotAt);
+    if (!last) return;
+    const sort = filter.sort.value;
+    resetFeed();
+    filter.sort.value = sort;
+    tone = group === 'total' ? 'all' : group;
+    followStatsPeriod = true;
+    setFeedDates(daysBefore(last, Number(statsPeriod.value) - 1), last);
+    showNewsResults();
+  }
+
+  function showNewsResults() {
     renderFeed();
     if (count.getBoundingClientRect().top > window.innerHeight - 120) count.scrollIntoView({block: 'center'});
   }
 
   function renderStatsMetrics(group, metrics, count) {
-    const list = element('dl', 'news-stats-metric-list');
+    const list = element('span', 'news-stats-metric-list');
     for (const [key, label] of Object.entries(statsMetrics)) {
       const {sum, measured} = metrics[key];
-      const row = element('div');
+      const row = element('span', 'news-stats-metric');
       row.dataset.metric = key;
-      const value = element('dd');
+      const value = element('span', 'news-stats-metric-amount');
       const coverage = measured ? `Данные по ${number.format(measured)} из ${number.format(count)} публикаций` : 'Нет данных';
       value.title = coverage;
       value.append(element('span', 'news-stats-metric-value', measured ? number.format(sum) : '—'), element('span', 'sr-only', ` · ${coverage}`));
-      row.append(element('dt', '', label), value);
+      row.append(element('span', 'news-stats-metric-label', label), value);
       list.append(row);
     }
     byId(`news-stats-${group}-metrics`).replaceChildren(list);
@@ -639,6 +667,7 @@
     }
 
     const first = daily.keys().next().value;
+    if (followStatsPeriod) setFeedDates(first, last);
     byId('news-stats-range').textContent = `${dayFormat.format(new Date(first))} — ${dayFormat.format(new Date(last))}`;
     for (const [group, count] of Object.entries(totals)) {
       byId(`news-stats-${group}`).textContent = number.format(count);
@@ -737,6 +766,7 @@
   }
 
   function resetFeed() {
+    followStatsPeriod = false;
     filter.search.value = filter.from.value = filter.to.value = '';
     filter.period.value = filter.platform.value = filter.source.value = 'all';
     filter.sort.value = 'new';
@@ -938,8 +968,10 @@
     for (const control of controls) {
       control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
         limits[section] = pageSize[section];
-        if (section === 'feed') renderFeed();
-        else render();
+        if (section === 'feed') {
+          if (control !== filter.sort) followStatsPeriod = false;
+          renderFeed();
+        } else render();
       });
     }
   }
@@ -977,7 +1009,9 @@
   statsPeriod.addEventListener('change', () => {
     sessionStorage.setItem(statsPeriodKey, statsPeriod.value);
     renderStats();
+    if (followStatsPeriod) renderFeed();
   });
+  for (const tile of statsToneTiles) tile.addEventListener('click', () => openStatsTone(tile.dataset.statsTone));
   for (const tab of toneTabs) tab.addEventListener('click', () => {
     tone = tab.dataset.newsTone;
     limits.feed = pageSize.feed;
