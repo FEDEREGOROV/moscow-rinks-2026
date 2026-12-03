@@ -64,6 +64,7 @@
   const statsChart = byId('news-stats-chart');
   const statsDayLabel = byId('news-stats-day');
   const metricNames = {views: 'просм.', reactions: 'реакций', forwards: 'репостов', comments: 'комментариев'};
+  const statsMetrics = {views: 'Просмотры', forwards: 'Репосты', reactions: 'Реакции', comments: 'Комментарии'};
   const luzhnikiChannels = new Set([
     'Telegram:luzhniki_life', 'Telegram:aqualuzhniki_live', 'Telegram:tennis_luzhniki', 'VK:luzhniki', 'VK:aqualuzhniki'
   ]);
@@ -597,24 +598,52 @@
     if (count.getBoundingClientRect().top > window.innerHeight - 120) count.scrollIntoView({block: 'center'});
   }
 
+  function renderStatsMetrics(group, metrics, count) {
+    const list = element('dl', 'news-stats-metric-list');
+    for (const [key, label] of Object.entries(statsMetrics)) {
+      const {sum, measured} = metrics[key];
+      const row = element('div');
+      row.dataset.metric = key;
+      const value = element('dd');
+      const coverage = measured ? `Данные по ${number.format(measured)} из ${number.format(count)} публикаций` : 'Нет данных';
+      value.title = coverage;
+      value.append(element('span', 'news-stats-metric-value', measured ? number.format(sum) : '—'), element('span', 'sr-only', ` · ${coverage}`));
+      row.append(element('dt', '', label), value);
+      list.append(row);
+    }
+    byId(`news-stats-${group}-metrics`).replaceChildren(list);
+  }
+
   function renderStats() {
     const last = dayKey(lastSnapshotAt);
     if (!last) return;
     const days = Number(statsPeriod.value);
     const totals = {total: 0, negative: 0, neutral: 0, positive: 0};
+    const engagement = Object.fromEntries(Object.keys(totals).map(group => [group,
+      Object.fromEntries(Object.keys(statsMetrics).map(metric => [metric, {sum: 0, measured: 0}]))]));
     const daily = new Map(Array.from({length: days}, (_, index) => [daysBefore(last, days - 1 - index), {...totals}]));
     for (const item of items) {
       const counts = daily.get(item.day);
       if (!counts) continue;
       counts.total += 1;
       counts[item.sentiment] += 1;
-      totals.total += 1;
-      totals[item.sentiment] += 1;
+      for (const group of ['total', item.sentiment]) {
+        totals[group] += 1;
+        for (const [metric, stat] of Object.entries(engagement[group])) {
+          const value = item.engagement?.[metric];
+          if (!Number.isFinite(value) || value < 0) continue;
+          stat.sum += value;
+          stat.measured += 1;
+        }
+      }
     }
 
     const first = daily.keys().next().value;
     byId('news-stats-range').textContent = `${dayFormat.format(new Date(first))} — ${dayFormat.format(new Date(last))}`;
-    for (const [key, count] of Object.entries(totals)) byId(`news-stats-${key}`).textContent = number.format(count);
+    for (const [group, count] of Object.entries(totals)) {
+      byId(`news-stats-${group}`).textContent = number.format(count);
+      renderStatsMetrics(group, engagement[group], count);
+    }
 
     const peak = Math.max(...[...daily.values()].map(counts => counts.total));
     const step = Math.max(1, Math.ceil(peak / 4));

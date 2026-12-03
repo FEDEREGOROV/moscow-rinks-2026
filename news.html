@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <script src="news.js?v=31" defer></script>
+  <script src="news.js?v=32" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=21">
+  <link rel="stylesheet" href="news.css?v=22">
 </head>
 <body data-news-feed="luzhniki">
   <a class="skip" href="#news-content">К новостям</a>
@@ -69,10 +69,10 @@
           </select></label>
         </div>
         <dl class="news-stats-totals" aria-label="Итоги за период">
-          <div><dt>Всего новостей</dt><dd id="news-stats-total">0</dd></div>
-          <div><dt><span class="news-stats-key is-negative"></span>Негативные</dt><dd id="news-stats-negative">0</dd></div>
-          <div><dt><span class="news-stats-key is-neutral"></span>Нейтральные</dt><dd id="news-stats-neutral">0</dd></div>
-          <div><dt><span class="news-stats-key is-positive"></span>Позитивные</dt><dd id="news-stats-positive">0</dd></div>
+          <div><dt>Всего новостей</dt><dd id="news-stats-total">0</dd><dd id="news-stats-total-metrics" class="news-stats-engagement"></dd></div>
+          <div><dt><span class="news-stats-key is-negative"></span>Негативные</dt><dd id="news-stats-negative">0</dd><dd id="news-stats-negative-metrics" class="news-stats-engagement"></dd></div>
+          <div><dt><span class="news-stats-key is-neutral"></span>Нейтральные</dt><dd id="news-stats-neutral">0</dd><dd id="news-stats-neutral-metrics" class="news-stats-engagement"></dd></div>
+          <div><dt><span class="news-stats-key is-positive"></span>Позитивные</dt><dd id="news-stats-positive">0</dd><dd id="news-stats-positive-metrics" class="news-stats-engagement"></dd></div>
         </dl>
         <div class="news-stats-viewport" role="region" aria-label="График количества новостей по дням" tabindex="0">
           <div id="news-stats-chart" class="news-stats-chart"></div>
