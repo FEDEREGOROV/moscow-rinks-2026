@@ -38,7 +38,6 @@
   const more = byId('news-more');
   const refresh = byId('news-refresh');
   const updated = byId('news-updated');
-  const workflowHelp = byId('news-workflow-help');
   const logDialog = byId('news-logs');
   const logHistoryKey = 'luzhniki-news-refresh-history';
   const workflowRuns = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/actions/workflows/update-news.yml/runs?per_page=6';
@@ -847,7 +846,6 @@
       } catch { /* Повторяем проверку публикации файла. */ }
     }
     updated.textContent = `Новая выгрузка пока не получена. Последний сбор ${formatDate(lastSnapshotAt)}.`;
-    workflowHelp.hidden = false;
     recordNewsLog(attemptId, 'Новая выгрузка не появилась за 15 минут. Проверьте запуск в GitHub.', true);
   }
 
@@ -859,7 +857,6 @@
     const previousSnapshotAt = lastSnapshotAt;
     refresh.disabled = true;
     if (manual) {
-      workflowHelp.hidden = true;
       refresh.textContent = 'Проверка…';
       updated.textContent = 'Проверяю источники…';
       recordNewsLog(attemptId, 'Отправлен запрос на обновление с сайта.');
@@ -889,7 +886,6 @@
         void waitForFullSync(published?.updatedAt || previousSnapshotAt || snapshot.updatedAt, attemptId);
       } else if (['not_configured', 'failed'].includes(snapshot?.fullSync)) {
         updated.textContent = `Не удалось запустить полный сбор с сайта. Показана выгрузка от ${formatDate(lastSnapshotAt)}.`;
-        workflowHelp.hidden = false;
         recordNewsLog(attemptId, dispatchFailure(snapshot), true);
       } else {
         updated.textContent = `Новых публикаций: ${number.format(found)}. Сбор ${formatDate(lastSnapshotAt)}.`;
@@ -900,7 +896,6 @@
         ? `Не удалось обновить новости. Показана выгрузка от ${formatDate(lastSnapshotAt)}.`
         : 'Не удалось загрузить новости.';
       if (manual) {
-        workflowHelp.hidden = false;
         recordNewsLog(attemptId, `Запрос на обновление не завершился (${requestFailure(error)}).`, true);
       }
     } finally {
