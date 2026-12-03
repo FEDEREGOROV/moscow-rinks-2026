@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <script src="news.js?v=27" defer></script>
+  <script src="news.js?v=28" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=17">
+  <link rel="stylesheet" href="news.css?v=18">
 </head>
 <body data-news-feed="rinks">
   <a class="skip" href="#news-content">К новостям</a>
@@ -110,69 +110,111 @@
         <a id="news-check-link" href="#sources-check" data-news-source-view="check">Проверка источников</a>
       </nav>
 
-      <section id="news-rank-panel" aria-labelledby="news-telegram-link" hidden>
+      <section id="source-mentions" class="source-mentions" aria-labelledby="source-mentions-title" hidden>
+        <div class="source-mentions-heading">
+          <h2 id="source-mentions-title">Публикации по источникам</h2>
+          <p id="source-mentions-range"></p>
+        </div>
         <div class="news-filter-panel">
-          <div class="news-filters news-filters-compact">
-            <label class="news-search">Поиск<input id="publishers-search" type="search" placeholder="Найти паблик или канал"></label>
-            <label>Уровень<select id="publishers-tier">
-              <option value="all">Все уровни</option><option value="S">S · от 500 000</option><option value="A">A · от 100 000</option>
-              <option value="B">B · от 25 000</option><option value="C">C · до 25 000</option><option value="unknown">Без данных</option>
+          <div class="news-filters news-filters-compact source-mentions-filters">
+            <label class="news-search">Поиск источника<input id="source-mentions-search" type="search" placeholder="Название или адрес"></label>
+            <label>Период<select id="source-mentions-period">
+              <option value="30">Последние 30 дней</option><option value="7">Последние 7 дней</option><option value="all">Вся выгрузка</option>
             </select></label>
-            <label>Сортировка<select id="publishers-sort">
-              <option value="subscribers">По подписчикам</option><option value="medianViews">По медиане просмотров</option>
-              <option value="mentions">По упоминаниям</option><option value="recent">По дате поста</option><option value="name">По названию</option>
+            <label>Сортировка<select id="source-mentions-sort">
+              <option value="mentions">По числу публикаций</option><option value="views">По просмотрам</option>
             </select></label>
           </div>
         </div>
-        <div class="news-results-bar">
-          <p id="publishers-count" aria-live="polite"></p>
-          <details class="publisher-method">
-            <summary>Как устроен рейтинг</summary>
-            <p>Уровни по числу подписчиков: S от 500 тыс., A от 100 тыс., B от 25 тыс., C меньше 25 тыс. Знак ≈ означает округлённое число Telegram. Медиана считается по просмотрам среди 10 последних прочитанных постов. Упоминания — публикации из выбранной ленты за весь доступный период.</p>
-          </details>
-        </div>
-        <div class="publisher-table-shell" id="publishers-table-shell" hidden>
+        <dl class="news-stats-totals source-mentions-totals" aria-label="Итоги по источникам">
+          <div><dt>Публикации</dt><dd id="source-mentions-total">0</dd></div>
+          <div><dt>Источники с публикациями</dt><dd id="source-mentions-unique">0</dd></div>
+          <div><dt>Просмотры публикаций</dt><dd><span id="source-mentions-views">—</span><small id="source-mentions-coverage"></small></dd></div>
+        </dl>
+        <div id="source-mentions-table" class="publisher-table-shell" hidden>
           <table class="publisher-table">
-            <caption id="publishers-caption" class="sr-only">Источники в соцсетях</caption>
+            <caption class="sr-only">Рейтинг источников за выбранный период</caption>
             <thead><tr>
-              <th scope="col">Уровень</th><th scope="col">Паблик</th><th scope="col">Подписчики</th>
-              <th scope="col">Медиана просмотров</th><th scope="col">Упоминания в ленте</th><th scope="col">Последний пост</th>
+              <th scope="col">Источник</th><th scope="col">Публикации</th><th id="source-mentions-views-col" scope="col">Просмотры публикаций</th>
+              <th id="source-mentions-subscribers-col" scope="col">Подписчики</th><th scope="col">Последняя публикация</th>
             </tr></thead>
-            <tbody id="publishers-list"></tbody>
+            <tbody id="source-mentions-list"></tbody>
           </table>
         </div>
-        <p id="publishers-empty" class="news-empty" hidden>Сообщества по заданным условиям не найдены.</p>
-        <button id="publishers-more" class="news-button news-more" type="button" hidden>Показать ещё</button>
+        <p id="source-mentions-empty" class="news-empty" hidden>За этот период публикаций по заданным условиям нет.</p>
+        <button id="source-mentions-more" class="news-button news-more" type="button" hidden>Показать ещё источники</button>
+        <p class="news-note">Учтены публикации из выбранной ленты. Просмотры суммируются по доступным счётчикам на момент сбора. Один человек может посмотреть несколько публикаций.</p>
+      </section>
+
+      <section id="news-rank-panel" aria-labelledby="news-telegram-link" hidden>
+        <details class="source-directory news-filter-panel">
+          <summary>Каталог каналов и сообществ</summary>
+          <div class="news-filter-panel">
+            <div class="news-filters news-filters-compact">
+              <label class="news-search">Поиск<input id="publishers-search" type="search" placeholder="Найти паблик или канал"></label>
+              <label>Уровень<select id="publishers-tier">
+                <option value="all">Все уровни</option><option value="S">S · от 500 000</option><option value="A">A · от 100 000</option>
+                <option value="B">B · от 25 000</option><option value="C">C · до 25 000</option><option value="unknown">Без данных</option>
+              </select></label>
+              <label>Сортировка<select id="publishers-sort">
+                <option value="subscribers">По подписчикам</option><option value="medianViews">По медиане просмотров</option>
+                <option value="mentions">По упоминаниям</option><option value="recent">По дате поста</option><option value="name">По названию</option>
+              </select></label>
+            </div>
+          </div>
+          <div class="news-results-bar">
+            <p id="publishers-count" aria-live="polite"></p>
+            <details class="publisher-method">
+              <summary>Как устроен рейтинг</summary>
+              <p>Уровни по числу подписчиков: S от 500 тыс., A от 100 тыс., B от 25 тыс., C меньше 25 тыс. Знак ≈ означает округлённое число Telegram. Медиана считается по просмотрам среди 10 последних прочитанных постов. Упоминания — публикации из выбранной ленты за весь доступный период.</p>
+            </details>
+          </div>
+          <div class="publisher-table-shell" id="publishers-table-shell" hidden>
+            <table class="publisher-table">
+              <caption id="publishers-caption" class="sr-only">Источники в соцсетях</caption>
+              <thead><tr>
+                <th scope="col">Уровень</th><th scope="col">Паблик</th><th scope="col">Подписчики</th>
+                <th scope="col">Медиана просмотров</th><th scope="col">Упоминания в ленте</th><th scope="col">Последний пост</th>
+              </tr></thead>
+              <tbody id="publishers-list"></tbody>
+            </table>
+          </div>
+          <p id="publishers-empty" class="news-empty" hidden>Сообщества по заданным условиям не найдены.</p>
+          <button id="publishers-more" class="news-button news-more" type="button" hidden>Показать ещё</button>
+        </details>
       </section>
 
       <section id="news-media-panel" aria-labelledby="news-media-link" hidden>
-        <div class="news-filter-panel">
-          <div class="news-filters news-filters-compact">
-            <label class="news-search">Поиск<input id="media-search" type="search" placeholder="Издание или домен"></label>
-            <label>Подключение<select id="media-format">
-              <option value="all">Все способы</option><option value="rss">RSS</option>
-              <option value="sitemap">Карта новостей</option><option value="google">Через Google News</option>
-              <option value="official">Официальный сайт</option>
-            </select></label>
-            <label>Сортировка<select id="media-sort">
-              <option value="name">По названию</option><option value="recent">По дате публикации</option>
-              <option value="count">По числу прочитанных записей</option>
-            </select></label>
+        <details class="source-directory news-filter-panel">
+          <summary>Каталог СМИ и сайтов</summary>
+          <div class="news-filter-panel">
+            <div class="news-filters news-filters-compact">
+              <label class="news-search">Поиск<input id="media-search" type="search" placeholder="Издание или домен"></label>
+              <label>Подключение<select id="media-format">
+                <option value="all">Все способы</option><option value="rss">RSS</option>
+                <option value="sitemap">Карта новостей</option><option value="google">Через Google News</option>
+                <option value="official">Официальный сайт</option>
+              </select></label>
+              <label>Сортировка<select id="media-sort">
+                <option value="name">По названию</option><option value="recent">По дате публикации</option>
+                <option value="count">По числу прочитанных записей</option>
+              </select></label>
+            </div>
           </div>
-        </div>
-        <div class="news-results-bar"><p id="media-count" aria-live="polite"></p></div>
-        <div class="publisher-table-shell" id="media-table-shell" hidden>
-          <table class="publisher-table">
-            <caption class="sr-only">СМИ и официальные сайты в мониторинге</caption>
-            <thead><tr>
-              <th scope="col">Издание или сайт</th><th scope="col">Подключение</th>
-              <th scope="col">Прочитано записей</th><th scope="col">Последняя публикация</th>
-            </tr></thead>
-            <tbody id="media-list"></tbody>
-          </table>
-        </div>
-        <p id="media-empty" class="news-empty" hidden>Источники по заданным условиям не найдены.</p>
-        <button id="media-more" class="news-button news-more" type="button" hidden>Показать ещё</button>
+          <div class="news-results-bar"><p id="media-count" aria-live="polite"></p></div>
+          <div class="publisher-table-shell" id="media-table-shell" hidden>
+            <table class="publisher-table">
+              <caption class="sr-only">СМИ и официальные сайты в мониторинге</caption>
+              <thead><tr>
+                <th scope="col">Издание или сайт</th><th scope="col">Подключение</th>
+                <th scope="col">Прочитано записей</th><th scope="col">Последняя публикация</th>
+              </tr></thead>
+              <tbody id="media-list"></tbody>
+            </table>
+          </div>
+          <p id="media-empty" class="news-empty" hidden>Источники по заданным условиям не найдены.</p>
+          <button id="media-more" class="news-button news-more" type="button" hidden>Показать ещё</button>
+        </details>
       </section>
 
       <section id="news-health-panel" aria-labelledby="news-check-link" hidden>

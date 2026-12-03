@@ -259,6 +259,17 @@ body[data-news-feed] .news-list {
 .publisher-subline { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin-top: 4px; }
 .publisher-detail { display: block; color: #526977; font-size: 11px; line-height: 1.35; }
 .publisher-mentions { padding: 0; border: 0; background: none; color: #14618a; text-decoration: underline; font-weight: 650; }
+.source-mentions { margin-bottom: 20px; }
+.source-mentions-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 16px; margin-bottom: 12px; }
+.source-mentions-heading h2 { margin: 0; color: #17364b; font-size: clamp(20px, 2.5vw, 25px); }
+.source-mentions-heading p { margin: 0; color: #526977; font-size: 13px; }
+.news-filters-compact.source-mentions-filters { grid-template-columns: minmax(160px, 1.4fr) repeat(2, minmax(160px, 1fr)); }
+.source-mentions-totals { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0; }
+.source-mentions-totals small { display: block; margin-top: 2px; color: #526977; font-size: 11px; font-weight: 400; }
+.source-mentions .publisher-name-cell { width: 32%; }
+.source-mentions .publisher-mentions { font-size: 15px; }
+.source-directory > summary { color: #185b7c; font-size: 14px; font-weight: 650; cursor: pointer; }
+.source-directory[open] > summary { margin-bottom: 12px; }
 .news-health { overflow: hidden; border: 1px solid #dce5eb; border-radius: 10px; background: #fff; }
 .news-health:empty { display: none; }
 .news-health-row { display: grid; grid-template-columns: 1fr minmax(170px, 1fr) max-content; gap: 12px; align-items: center; padding: 10px 14px; font-size: 13px; }
@@ -275,6 +286,7 @@ body[data-news-feed] .news-list {
   .news-stats-chart[data-period="30"] { --column-width: 36px; }
   .news-filters, .news-filters-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .news-filters .news-search { grid-column: 1 / -1; }
+  .news-filters-compact.source-mentions-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .publisher-table-shell { overflow: visible; border: 0; background: transparent; }
   .publisher-table, .publisher-table tbody { display: block; }
   .publisher-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -292,12 +304,14 @@ body[data-news-feed] .news-list {
   .publisher-table .publisher-rank-cell { grid-column: 2; grid-row: 1; justify-self: end; }
   .publisher-table .publisher-name-cell { grid-column: 1 / -1; grid-row: 1; padding-right: 33px; }
   .publisher-table .publisher-value::before { content: attr(data-label); display: block; margin-bottom: 3px; color: #526977; font-size: 11px; }
+  .source-mentions .publisher-name-cell { width: auto; padding-right: 0; }
   .news-health-row { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (max-width: 460px) {
   .news-stats { --plot-height: 128px; --column-width: 34px; }
   .news-stats-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .news-stats-totals div { padding: 8px; }
+  .source-mentions-totals > div:last-child { grid-column: 1 / -1; }
   .news-stats-column { padding-inline: 3px; }
   .news-stats-date { font-size: 10px; }
   .news-heading { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: start; gap: 9px; }

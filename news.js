@@ -19,6 +19,10 @@
     search: byId('media-search'), format: byId('media-format'), sort: byId('media-sort'),
     list: byId('media-list'), count: byId('media-count'), more: byId('media-more')
   };
+  const sourceMentions = {
+    panel: byId('source-mentions'), search: byId('source-mentions-search'), period: byId('source-mentions-period'),
+    sort: byId('source-mentions-sort'), list: byId('source-mentions-list'), more: byId('source-mentions-more')
+  };
   const health = {
     search: byId('health-search'), platform: byId('health-platform'), status: byId('health-status'),
     list: byId('news-health-list'), count: byId('news-health-summary'), more: byId('health-more')
@@ -57,6 +61,10 @@
   const statsChart = byId('news-stats-chart');
   const statsDayLabel = byId('news-stats-day');
   const metricNames = {views: 'просм.', reactions: 'реакций', forwards: 'репостов', comments: 'комментариев'};
+  const luzhnikiChannels = new Set([
+    'Telegram:luzhniki_life', 'Telegram:aqualuzhniki_live', 'Telegram:tennis_luzhniki', 'VK:luzhniki', 'VK:aqualuzhniki'
+  ]);
+  const sourceMentionsPageSize = 12;
 
   let items = [];
   let sources = [];
@@ -67,6 +75,7 @@
   let view = 'feed';
   let sourceView = 'telegram';
   let selectedStatsDay = '';
+  let sourceMentionsLimit = sourceMentionsPageSize;
   const pageSize = {feed: 30, telegram: 40, vk: 40, media: 40, check: 40};
   const limits = {...pageSize};
 
@@ -157,6 +166,12 @@
     return source.name.replace(/\s+·\s+(?:Telegram|VK)(?:\s+@[^\s]+)?$/, '');
   }
 
+  function mediaHost(value) {
+    const url = publicUrl(value);
+    const host = url ? new URL(url).hostname.replace(/^www\./, '') : '';
+    return host === 'news.google.com' ? '' : host;
+  }
+
   function tier(value) {
     if (!Number.isFinite(value)) return 'unknown';
     if (value >= 500000) return 'S';
@@ -174,6 +189,7 @@
 
     const aliases = new Map();
     const groups = new Map();
+    const officialPublishers = new Set();
     for (const source of sources) {
       if (!socialPlatform(source.type)) continue;
       const alias = networkKey(source.url, source.type);
@@ -181,22 +197,36 @@
       const audience = source.audience || {};
       const key = audience.profileId ? `${source.type}:id-${audience.profileId}` : alias;
       aliases.set(alias, key);
+      if (luzhnikiChannels.has(alias)) officialPublishers.add(key);
       const old = groups.get(key);
       const row = {...source, key, label: publisherName(source), audience, mentions: 0};
       if (!old || (Number.isFinite(audience.subscribers) && !Number.isFinite(old.audience.subscribers))) groups.set(key, row);
     }
 
-    items = snapshot.feeds[feed]
-      .filter(item => item && typeof item.title === 'string' && typeof item.source === 'string' && publicUrl(item.url))
-      .map(item => {
-        const platform = socialPlatform(item.via) ? item.via : 'sites';
-        const alias = networkKey(item.sourceUrl, platform);
-        const publisher = platform === 'sites' ? `sites:${item.source}` : (aliases.get(alias) || alias || `${platform}:${item.source}`);
-        const row = groups.get(publisher);
-        if (row) row.mentions += 1;
-        return {...item, platform, publisher, day: dayKey(item.publishedAt), timestamp: recent(item.publishedAt),
-          sentiment: Object.hasOwn(toneLabels, item.sentiment) ? item.sentiment : 'neutral'};
-      });
+    const articles = snapshot.feeds[feed]
+      .filter(item => item && typeof item.title === 'string' && typeof item.source === 'string' && publicUrl(item.url));
+    const mediaHosts = new Map();
+    for (const article of articles) {
+      if (socialPlatform(article.via)) continue;
+      const host = mediaHost(article.sourceUrl);
+      if (!host) continue;
+      const name = normalize(article.source);
+      const known = mediaHosts.get(name);
+      mediaHosts.set(name, known === undefined || known === host ? host : '');
+    }
+
+    items = articles.map(item => {
+      const platform = socialPlatform(item.via) ? item.via : 'sites';
+      const name = normalize(item.source);
+      const host = platform === 'sites' ? mediaHost(item.sourceUrl) || mediaHosts.get(name) || '' : '';
+      const alias = platform === 'sites' ? '' : networkKey(item.sourceUrl, platform);
+      const publisher = platform === 'sites' ? `sites:${host || name}` : (aliases.get(alias) || alias || `${platform}:${item.source}`);
+      const row = groups.get(publisher);
+      if (row) row.mentions += 1;
+      const official = /(^|\.)luzhniki\.ru$/.test(host) || officialPublishers.has(publisher) || luzhnikiChannels.has(alias);
+      return {...item, platform, publisher, host, official, day: dayKey(item.publishedAt), timestamp: recent(item.publishedAt),
+        sentiment: Object.hasOwn(toneLabels, item.sentiment) ? item.sentiment : 'neutral'};
+    });
     publishers = [...groups.values()];
 
     const selected = filter.source.value;
@@ -308,6 +338,113 @@
     return cell;
   }
 
+  function publisherMentionsButton(row, from = '', to = '') {
+    if (!row.mentions) return element('span', '', '0');
+    const button = element('button', 'publisher-mentions', number.format(row.mentions));
+    button.type = 'button';
+    button.setAttribute('aria-label', `Показать публикации: ${row.label}`);
+    button.addEventListener('click', () => {
+      resetFeed();
+      filter.source.value = row.key;
+      if (from && to) {
+        filter.period.value = 'custom';
+        filter.from.value = from;
+        filter.to.value = to;
+      }
+      selectView('feed', true);
+      setFeedFiltersOpen(true);
+      filter.source.focus();
+    });
+    return button;
+  }
+
+  function renderSourceMentions() {
+    const platform = {telegram: 'Telegram', vk: 'VK', media: 'sites'}[sourceView];
+    const socials = socialPlatform(platform);
+    const period = sourceMentions.period.value;
+    const to = dayKey(lastSnapshotAt);
+    const from = period !== 'all' && to ? daysBefore(to, Number(period) - 1) : '';
+    const profiles = new Map(publishers.map(row => [row.key, row]));
+    const groups = new Map();
+
+    for (const item of items) {
+      if (item.platform !== platform || (from && (item.day < from || item.day > to))) continue;
+      let row = groups.get(item.publisher);
+      if (!row) {
+        const profile = profiles.get(item.publisher);
+        row = {
+          key: item.publisher, label: profile?.label || publisherName({name: item.source}),
+          url: profile?.url || (socials ? item.sourceUrl : item.host ? `https://${item.host}/` : null),
+          host: item.host, official: item.official, audience: profile?.audience || {},
+          mentions: 0, views: 0, measured: 0, publishedAt: item.publishedAt, latest: item.timestamp
+        };
+        groups.set(row.key, row);
+      }
+      row.mentions += 1;
+      if (row.label === row.host && item.source !== row.host) row.label = item.source;
+      if (item.timestamp > row.latest) {
+        row.publishedAt = item.publishedAt;
+        row.latest = item.timestamp;
+      }
+      const views = item.engagement?.views;
+      if (Number.isFinite(views) && views >= 0) {
+        row.views += views;
+        row.measured += 1;
+      }
+    }
+
+    const query = normalize(sourceMentions.search.value);
+    const allRows = [...groups.values()];
+    const hasViews = allRows.some(row => row.measured > 0);
+    const showViews = socials || hasViews;
+    sourceMentions.sort.querySelector('option[value="views"]').disabled = !hasViews;
+    if (!hasViews) sourceMentions.sort.value = 'mentions';
+    const rows = allRows.filter(row => !query || normalize(`${row.label} ${row.host} ${row.url || ''}`).includes(query));
+    const byViews = sourceMentions.sort.value === 'views';
+    const observed = row => row.measured ? row.views : -1;
+    rows.sort((a, b) => (byViews ? observed(b) - observed(a) : 0)
+      || b.mentions - a.mentions || observed(b) - observed(a) || collator.compare(a.label, b.label));
+
+    const total = rows.reduce((sum, row) => sum + row.mentions, 0);
+    const measured = rows.reduce((sum, row) => sum + row.measured, 0);
+    const views = rows.reduce((sum, row) => sum + row.views, 0);
+    const coverage = (sample, count) => `${number.format(sample)} из ${number.format(count)} со счётчиком`;
+    byId('source-mentions-title').textContent = feed === 'luzhniki' ? 'Кто пишет о Лужниках' : 'Кто пишет о катках';
+    byId('source-mentions-range').textContent = from ? `${formatDate(from)} — ${formatDate(to)}` : 'Вся доступная выгрузка';
+    byId('source-mentions-total').textContent = number.format(total);
+    byId('source-mentions-unique').textContent = number.format(rows.length);
+    byId('source-mentions-views').textContent = measured ? number.format(views) : '—';
+    byId('source-mentions-coverage').textContent = measured ? coverage(measured, total) : 'Нет данных о просмотрах';
+    byId('source-mentions-views-col').hidden = !showViews;
+    byId('source-mentions-subscribers-col').hidden = !socials;
+
+    sourceMentions.list.replaceChildren(...rows.slice(0, sourceMentionsLimit).map(row => {
+      const tr = element('tr');
+      const name = element('th', 'publisher-name-cell');
+      name.scope = 'row';
+      name.append(externalLink(row.url, row.label, 'publisher-name'));
+      const subline = element('div', 'publisher-subline');
+      if (row.host && row.host !== row.label) subline.append(element('span', 'publisher-detail', row.host));
+      if (row.official) subline.append(element('span', 'news-platform', 'Площадка Лужников'));
+      if (subline.childElementCount) name.append(subline);
+      tr.append(name, valueCell('Публикации', publisherMentionsButton(row, from, to)));
+      if (showViews) {
+        const viewsCell = valueCell('Просмотры публикаций', row.measured ? number.format(row.views) : '—');
+        if (row.measured) viewsCell.append(element('span', 'publisher-detail', coverage(row.measured, row.mentions)));
+        tr.append(viewsCell);
+      }
+      if (socials) {
+        const {subscribers, approximate} = row.audience;
+        tr.append(valueCell('Подписчики', Number.isFinite(subscribers) ? `${approximate ? '≈ ' : ''}${number.format(subscribers)}` : '—'));
+      }
+      tr.append(valueCell('Последняя публикация', dateNode(row.publishedAt)));
+      return tr;
+    }));
+    byId('source-mentions-table').hidden = !rows.length;
+    byId('source-mentions-empty').hidden = rows.length > 0;
+    sourceMentions.more.hidden = rows.length <= sourceMentionsLimit;
+  }
+
   function renderRanking(platform) {
     const query = normalize(ranking.search.value);
     const sort = ranking.sort.value;
@@ -343,19 +480,7 @@
       if (audience.measuredAt && subscribers !== '—') subscriberCell.title = `Замер ${formatDate(audience.measuredAt)}`;
       const viewsCell = valueCell('Медиана просмотров', Number.isFinite(audience.medianViews) ? number.format(audience.medianViews) : '—');
       if (audience.viewsSample) viewsCell.append(element('span', 'publisher-detail', `Постов в расчёте: ${number.format(audience.viewsSample)}`));
-      const mentions = row.mentions ? element('button', 'publisher-mentions', number.format(row.mentions)) : element('span', '', '0');
-      if (row.mentions) {
-        mentions.type = 'button';
-        mentions.setAttribute('aria-label', `Показать публикации: ${row.label}`);
-        mentions.addEventListener('click', () => {
-          resetFeed();
-          filter.source.value = row.key;
-          selectView('feed', true);
-          setFeedFiltersOpen(true);
-          filter.source.focus();
-        });
-      }
-      tr.append(badgeCell, nameCell, subscriberCell, viewsCell, valueCell('Упоминания в ленте', mentions),
+      tr.append(badgeCell, nameCell, subscriberCell, viewsCell, valueCell('Упоминания в ленте', publisherMentionsButton(row)),
         valueCell('Последний пост', dateNode(row.lastPublishedAt)));
       return tr;
     }));
@@ -539,14 +664,19 @@
     if (view === 'feed') {
       renderStats();
       renderFeed();
-    } else if (sourceView === 'media') renderMedia();
-    else if (sourceView === 'check') renderHealth();
-    else renderRanking(sourceView === 'vk' ? 'VK' : 'Telegram');
+    } else if (sourceView === 'check') renderHealth();
+    else {
+      renderSourceMentions();
+      if (sourceView === 'media') renderMedia();
+      else renderRanking(sourceView === 'vk' ? 'VK' : 'Telegram');
+    }
   }
 
   function selectView(next, updateUrl, section = sourceView) {
     view = next;
+    if (section !== sourceView) sourceMentionsLimit = sourceMentionsPageSize;
     sourceView = section;
+    sourceMentions.panel.hidden = section === 'check';
     for (const tab of panels) {
       const selected = tab.dataset.newsView === next;
       tab.setAttribute('aria-selected', String(selected));
@@ -696,6 +826,16 @@
   }
   watchFilters([media.search, media.format, media.sort], 'media');
   watchFilters([health.search, health.platform, health.status], 'check');
+  for (const control of [sourceMentions.search, sourceMentions.period, sourceMentions.sort]) {
+    control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
+      sourceMentionsLimit = sourceMentionsPageSize;
+      renderSourceMentions();
+    });
+  }
+  sourceMentions.more.addEventListener('click', () => {
+    sourceMentionsLimit += sourceMentionsPageSize;
+    renderSourceMentions();
+  });
   const savedStatsPeriod = sessionStorage.getItem(statsPeriodKey);
   if ([...statsPeriod.options].some(option => option.value === savedStatsPeriod)) statsPeriod.value = savedStatsPeriod;
   statsPeriod.addEventListener('change', () => {
