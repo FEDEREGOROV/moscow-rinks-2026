@@ -43,10 +43,16 @@
   const calendarFormat = new Intl.DateTimeFormat('en-CA', {timeZone: moscow, year: 'numeric', month: '2-digit', day: '2-digit'});
   const dayFormat = new Intl.DateTimeFormat('ru-RU', {timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric'});
   const timeFormat = new Intl.DateTimeFormat('ru-RU', {timeZone: moscow, hour: '2-digit', minute: '2-digit'});
+  const shortDayFormat = new Intl.DateTimeFormat('ru-RU', {timeZone: 'UTC', day: '2-digit', month: '2-digit'});
   const number = new Intl.NumberFormat('ru-RU');
   const collator = new Intl.Collator('ru');
   const isoDay = /^\d{4}-\d{2}-\d{2}$/;
   const toneLabels = {negative: 'Негативная', neutral: 'Нейтральная', positive: 'Позитивная'};
+  const statsTones = Object.keys(toneLabels);
+  const statsPeriod = byId('news-stats-period');
+  const statsChart = byId('news-stats-chart');
+  const statsDayLabel = byId('news-stats-day');
+  const statsOpenDay = byId('news-stats-open-day');
   const metricNames = {views: 'просм.', reactions: 'реакций', forwards: 'репостов', comments: 'комментариев'};
 
   let items = [];
@@ -57,6 +63,7 @@
   let tone = 'all';
   let view = 'feed';
   let sourceView = 'telegram';
+  let selectedStatsDay = '';
   const pageSize = {feed: 30, telegram: 40, vk: 40, media: 40, check: 40};
   const limits = {...pageSize};
 
@@ -429,9 +436,85 @@
     health.more.hidden = rows.length <= limits.check;
   }
 
+  function statsDescription(day, counts) {
+    return `${dayFormat.format(new Date(day))} · Всего ${number.format(counts.total)} · Негативных ${number.format(counts.negative)} · Нейтральных ${number.format(counts.neutral)} · Позитивных ${number.format(counts.positive)}`;
+  }
+
+  function selectStatsDay(day, counts) {
+    selectedStatsDay = day;
+    for (const button of statsChart.querySelectorAll('button[data-day]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.day === day));
+    }
+    statsDayLabel.textContent = statsDescription(day, counts);
+    statsOpenDay.hidden = counts.total === 0;
+  }
+
+  function renderStats() {
+    const last = dayKey(lastSnapshotAt);
+    if (!last) return;
+    const days = Number(statsPeriod.value);
+    const totals = {total: 0, negative: 0, neutral: 0, positive: 0};
+    const daily = new Map(Array.from({length: days}, (_, index) => [daysBefore(last, days - 1 - index), {...totals}]));
+    for (const item of items) {
+      const counts = daily.get(item.day);
+      if (!counts) continue;
+      counts.total += 1;
+      counts[item.sentiment] += 1;
+      totals.total += 1;
+      totals[item.sentiment] += 1;
+    }
+
+    const first = daily.keys().next().value;
+    byId('news-stats-range').textContent = `${dayFormat.format(new Date(first))} — ${dayFormat.format(new Date(last))}`;
+    for (const [key, count] of Object.entries(totals)) byId(`news-stats-${key}`).textContent = number.format(count);
+
+    const peak = Math.max(...[...daily.values()].map(counts => counts.total));
+    const step = Math.max(1, Math.ceil(peak / 4));
+    const scale = 4 * step;
+    const axis = element('div', 'news-stats-axis');
+    axis.setAttribute('aria-hidden', 'true');
+    for (let tick = scale; tick >= 0; tick -= step) axis.append(element('span', '', number.format(tick)));
+
+    const plot = element('div', 'news-stats-plot');
+    const activeDay = statsChart.contains(document.activeElement) ? document.activeElement.dataset.day : '';
+    let activeButton;
+    for (const [day, counts] of daily) {
+      const button = element('button', 'news-stats-column');
+      button.type = 'button';
+      button.dataset.day = day;
+      button.title = statsDescription(day, counts);
+      button.setAttribute('aria-label', button.title);
+      button.addEventListener('click', () => selectStatsDay(day, counts));
+      if (day === activeDay) activeButton = button;
+
+      const bar = element('span', 'news-stats-bar');
+      bar.style.height = `${counts.total / scale * 100}%`;
+      bar.setAttribute('aria-hidden', 'true');
+      for (const key of statsTones) {
+        if (!counts[key]) continue;
+        const segment = element('span', `news-stats-segment is-${key}`);
+        segment.style.flexGrow = counts[key];
+        bar.append(segment);
+      }
+      bar.append(element('span', 'news-stats-number', number.format(counts.total)));
+      const date = element('time', 'news-stats-date', shortDayFormat.format(new Date(day)));
+      date.dateTime = day;
+      button.append(bar, date);
+      plot.append(button);
+    }
+
+    statsChart.style.setProperty('--days', days);
+    statsChart.replaceChildren(axis, plot);
+    const selected = daily.has(selectedStatsDay) ? selectedStatsDay : last;
+    selectStatsDay(selected, daily.get(selected));
+    byId('news-stats').hidden = false;
+    activeButton?.focus({preventScroll: true});
+  }
+
   function render() {
     if (!lastSnapshotAt) return;
     if (view === 'feed') renderFeed();
+    else if (view === 'stats') renderStats();
     else if (sourceView === 'media') renderMedia();
     else if (sourceView === 'check') renderHealth();
     else renderRanking(sourceView === 'vk' ? 'VK' : 'Telegram');
@@ -453,9 +536,10 @@
     }
     for (const panel of new Set(Object.values(sourceSections))) panel.hidden = panel !== sourceSections[sourceView];
     byId('news-rank-panel').setAttribute('aria-labelledby', sourceView === 'vk' ? 'news-vk-link' : 'news-telegram-link');
+    for (const link of document.querySelectorAll('.topbar nav a')) link.hash = next === 'stats' ? '#stats' : '';
     if (updateUrl) {
       const url = new URL(location.href);
-      url.hash = next === 'feed' ? '' : currentLink.hash;
+      url.hash = {feed: '', stats: '#stats', sources: currentLink.hash}[next];
       history.replaceState(null, '', url);
     }
     render();
@@ -567,7 +651,8 @@
 
   function syncViewFromUrl() {
     const link = sourceLinks.find(item => item.hash === location.hash);
-    if (link) selectView('sources', false, link.dataset.newsSourceView);
+    if (location.hash === '#stats') selectView('stats', false);
+    else if (link) selectView('sources', false, link.dataset.newsSourceView);
     else if (location.hash === '#publishers') selectView('sources', false, 'telegram');
     else if (location.hash === '#sources') selectView('sources', false, 'check');
     else selectView('feed', false);
@@ -583,6 +668,14 @@
   }
   watchFilters([media.search, media.format, media.sort], 'media');
   watchFilters([health.search, health.platform, health.status], 'check');
+  statsPeriod.addEventListener('change', renderStats);
+  statsOpenDay.addEventListener('click', () => {
+    resetFeed();
+    filter.period.value = 'custom';
+    filter.from.value = filter.to.value = selectedStatsDay;
+    selectView('feed', true);
+    byId('news-feed-tab').focus();
+  });
   for (const tab of toneTabs) tab.addEventListener('click', () => {
     tone = tab.dataset.newsTone;
     limits.feed = pageSize.feed;

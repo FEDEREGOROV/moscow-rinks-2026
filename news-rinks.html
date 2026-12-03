@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <script src="news.js?v=20" defer></script>
+  <script src="news.js?v=21" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=9">
+  <link rel="stylesheet" href="news.css?v=10">
 </head>
 <body data-news-feed="rinks">
   <a class="skip" href="#news-content">К новостям</a>
@@ -27,6 +27,7 @@
 
     <div class="news-views" role="tablist" aria-label="Разделы мониторинга">
       <button id="news-feed-tab" type="button" role="tab" aria-selected="true" aria-controls="news-feed-panel" data-news-view="feed">Лента</button>
+      <button id="news-stats-tab" type="button" role="tab" aria-selected="false" aria-controls="news-stats-panel" tabindex="-1" data-news-view="stats">Статистика</button>
       <button id="news-sources-tab" type="button" role="tab" aria-selected="false" aria-controls="news-sources-panel" tabindex="-1" data-news-view="sources">Источники</button>
     </div>
     <p id="news-updated" class="news-updated" role="status">Загрузка новостей…</p>
@@ -68,6 +69,36 @@
       <p id="news-empty" class="news-empty" hidden>Публикаций по заданным условиям нет.</p>
       <button id="news-more" class="news-button news-more" type="button" hidden>Показать ещё</button>
       <p class="news-note">Тональность определяется автоматически. Просмотры, реакции и репосты показаны на момент сбора, если площадка их публикует.</p>
+    </section>
+
+    <section id="news-stats-panel" class="news-panel" role="tabpanel" aria-labelledby="news-stats-tab" hidden>
+      <div id="news-stats" class="news-stats" hidden>
+        <div class="news-stats-header">
+          <div>
+            <h2>Публикации по дням</h2>
+            <p id="news-stats-range"></p>
+          </div>
+          <label>Период<select id="news-stats-period">
+            <option value="7">Последние 7 дней</option>
+            <option value="14">Последние 14 дней</option>
+            <option value="30">Последние 30 дней</option>
+          </select></label>
+        </div>
+        <dl class="news-stats-totals" aria-label="Итоги за период">
+          <div><dt>Всего новостей</dt><dd id="news-stats-total">0</dd></div>
+          <div><dt><span class="news-stats-key is-negative"></span>Негативные</dt><dd id="news-stats-negative">0</dd></div>
+          <div><dt><span class="news-stats-key is-neutral"></span>Нейтральные</dt><dd id="news-stats-neutral">0</dd></div>
+          <div><dt><span class="news-stats-key is-positive"></span>Позитивные</dt><dd id="news-stats-positive">0</dd></div>
+        </dl>
+        <div class="news-stats-viewport" role="region" aria-label="График количества новостей по дням" tabindex="0">
+          <div id="news-stats-chart" class="news-stats-chart"></div>
+        </div>
+        <div class="news-stats-detail">
+          <p id="news-stats-day" role="status"></p>
+          <button id="news-stats-open-day" class="news-link-button" type="button" hidden>Открыть публикации за день</button>
+        </div>
+        <p class="news-note">По дате публикации и московскому времени. В подсчёт входят новости из последней выгрузки выбранной ленты.</p>
+      </div>
     </section>
 
     <section id="news-sources-panel" class="news-panel" role="tabpanel" aria-labelledby="news-sources-tab" hidden>
