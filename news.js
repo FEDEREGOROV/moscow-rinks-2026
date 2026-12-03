@@ -50,6 +50,7 @@
   const toneLabels = {negative: 'Негативная', neutral: 'Нейтральная', positive: 'Позитивная'};
   const statsTones = Object.keys(toneLabels);
   const statsPeriod = byId('news-stats-period');
+  const statsPeriodKey = 'luzhniki-news-stats-period';
   const statsChart = byId('news-stats-chart');
   const statsDayLabel = byId('news-stats-day');
   const statsArticles = byId('news-stats-articles');
@@ -699,7 +700,12 @@
   }
   watchFilters([media.search, media.format, media.sort], 'media');
   watchFilters([health.search, health.platform, health.status], 'check');
-  statsPeriod.addEventListener('change', renderStats);
+  const savedStatsPeriod = sessionStorage.getItem(statsPeriodKey);
+  if ([...statsPeriod.options].some(option => option.value === savedStatsPeriod)) statsPeriod.value = savedStatsPeriod;
+  statsPeriod.addEventListener('change', () => {
+    sessionStorage.setItem(statsPeriodKey, statsPeriod.value);
+    renderStats();
+  });
   statsArticlesMore.addEventListener('click', () => {
     const firstNewRow = statsArticlesLimit;
     statsArticlesLimit += pageSize.feed;
