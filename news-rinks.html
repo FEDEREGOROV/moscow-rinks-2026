@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <script src="news.js?v=29" defer></script>
+  <script src="news.js?v=30" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=19">
+  <link rel="stylesheet" href="news.css?v=20">
 </head>
 <body data-news-feed="rinks">
   <a class="skip" href="#news-content">К новостям</a>
@@ -22,7 +22,10 @@
         <h1>Катки в новостях</h1>
         <p>Публикации о катках и ледовых площадках</p>
       </div>
-      <button id="news-refresh" class="news-button news-button-primary" type="button">Обновить</button>
+      <div class="news-update-actions">
+        <button id="news-refresh" class="news-button news-button-primary" type="button">Обновить</button>
+        <button id="news-log-open" class="news-button" type="button" aria-haspopup="dialog" aria-controls="news-logs">Логи</button>
+      </div>
     </div>
 
     <div class="news-views" role="tablist" aria-label="Разделы мониторинга">
@@ -31,6 +34,32 @@
     </div>
     <p id="news-updated" class="news-updated" role="status">Загрузка новостей…</p>
     <p id="news-workflow-help" class="news-workflow-help" hidden><a href="https://github.com/FEDEREGOROV/moscow-rinks-2026/actions/workflows/update-news.yml" target="_blank" rel="noopener noreferrer">Полный сбор в GitHub Actions</a></p>
+
+    <dialog id="news-logs" class="news-logs" aria-labelledby="news-logs-title">
+      <header class="news-logs-header">
+        <h2 id="news-logs-title">Логи обновления</h2>
+        <form method="dialog"><button type="submit" class="news-button" autofocus>Закрыть</button></form>
+      </header>
+      <section class="news-log-section">
+        <h3>Последняя выгрузка</h3>
+        <p id="news-log-snapshot">Выгрузка ещё не загружена.</p>
+        <a id="news-log-check" href="#sources-check" hidden>Ошибки отдельных источников</a>
+      </section>
+      <section class="news-log-section">
+        <h3>Запуск с сайта</h3>
+        <p id="news-log-connection" role="status">Проверяю подключение…</p>
+        <p id="news-log-empty">В этой вкладке попыток обновления ещё не было.</p>
+        <ul id="news-log-history" class="news-log-list"></ul>
+      </section>
+      <section class="news-log-section">
+        <div class="news-log-section-heading">
+          <h3>Последние запуски GitHub</h3>
+          <a href="https://github.com/FEDEREGOROV/moscow-rinks-2026/actions/workflows/update-news.yml" target="_blank" rel="noopener noreferrer">Все запуски</a>
+        </div>
+        <p id="news-log-runs-status" role="status">Загрузка журнала…</p>
+        <ul id="news-log-runs" class="news-log-list"></ul>
+      </section>
+    </dialog>
 
     <section id="news-feed-panel" class="news-panel" role="tabpanel" aria-labelledby="news-feed-tab">
       <div id="news-stats" class="news-stats" hidden>

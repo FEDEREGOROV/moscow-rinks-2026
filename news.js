@@ -39,6 +39,9 @@
   const refresh = byId('news-refresh');
   const updated = byId('news-updated');
   const workflowHelp = byId('news-workflow-help');
+  const logDialog = byId('news-logs');
+  const logHistoryKey = 'luzhniki-news-refresh-history';
+  const workflowRuns = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/actions/workflows/update-news.yml/runs?per_page=6';
   const legacySite = location.hostname === 'federegorov.github.io';
   const remote = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/news-data.json';
   const liveApi = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/news' : '/api/news';
@@ -77,6 +80,11 @@
   let sourceView = 'telegram';
   let selectedStatsDay = '';
   let sourceMentionsLimit = sourceMentionsPageSize;
+  let logHistory = [];
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(logHistoryKey) || '[]');
+    if (Array.isArray(stored)) logHistory = stored.slice(0, 8);
+  } catch { /* The journal can also be kept in this page's memory. */ }
   const pageSize = {feed: 30, telegram: 40, vk: 40, media: 40, check: 40};
   const limits = {...pageSize};
 
@@ -239,6 +247,7 @@
     }));
     if (names.has(selected)) filter.source.value = selected;
     render();
+    if (logDialog.open) renderLogSnapshot();
   }
 
   function createArticle(item, grouped) {
@@ -712,19 +721,107 @@
     filterFields.hidden = !open;
   }
 
+  function renderLogSnapshot() {
+    const unavailable = sources.filter(source => !source.ok).length;
+    byId('news-log-snapshot').textContent = lastSnapshotAt
+      ? `${formatDate(lastSnapshotAt)} · Доступно ${number.format(sources.length - unavailable)} из ${number.format(sources.length)} источников`
+      : 'Выгрузка ещё не загружена.';
+    byId('news-log-check').hidden = !unavailable;
+  }
+
+  function renderLogHistory() {
+    byId('news-log-empty').hidden = logHistory.length > 0;
+    byId('news-log-history').replaceChildren(...logHistory.map(entry => {
+      const row = element('li', entry.failed ? 'is-error' : '');
+      row.append(element('strong', '', entry.message), dateNode(entry.at));
+      return row;
+    }));
+  }
+
+  function recordNewsLog(attempt, message, failed = false) {
+    const entry = {attempt, message, failed, at: new Date().toISOString()};
+    logHistory = [entry, ...logHistory.filter(item => item.attempt !== attempt)].slice(0, 8);
+    try { sessionStorage.setItem(logHistoryKey, JSON.stringify(logHistory)); }
+    catch { /* Keep the current in-memory log when storage is unavailable. */ }
+    if (logDialog.open) renderLogHistory();
+  }
+
+  function requestFailure(error) {
+    if (error?.name === 'AbortError' || error?.name === 'TimeoutError') return 'превышено время ожидания';
+    if (Number.isInteger(error?.status)) return `HTTP ${error.status}`;
+    return 'ответ недоступен';
+  }
+
+  function dispatchFailure(snapshot) {
+    if (snapshot.fullSync === 'not_configured') return 'Полный сбор не запущен. На сервере отсутствует ключ GitHub Actions.';
+    const status = snapshot.fullSyncHttpStatus;
+    const reason = {401: 'GitHub отклонил ключ', 403: 'GitHub ограничил доступ к запуску', 404: 'GitHub не нашёл сборщик или ограничил к нему доступ',
+      422: 'GitHub отклонил параметры запуска', 429: 'GitHub ограничил частоту запросов'}[status];
+    if (Number.isInteger(status)) return `GitHub не запустил сбор (HTTP ${status}).${reason ? ` ${reason}.` : ''}`;
+    if (snapshot.fullSyncError === 'timeout') return 'Запрос на запуск сбора не дождался ответа GitHub.';
+    if (snapshot.fullSyncError === 'connection') return 'Сервер не смог подключиться к GitHub для запуска сбора.';
+    return 'Сервер сообщил об ошибке запуска полного сбора.';
+  }
+
+  async function showNewsLogs() {
+    renderLogSnapshot();
+    renderLogHistory();
+    const connection = byId('news-log-connection');
+    const runsStatus = byId('news-log-runs-status');
+    const runs = byId('news-log-runs');
+    connection.classList.remove('is-error');
+    connection.textContent = 'Проверяю подключение…';
+    runsStatus.hidden = false;
+    runsStatus.textContent = 'Загрузка журнала…';
+    runs.replaceChildren();
+    logDialog.showModal();
+
+    await Promise.all([
+      getLive('GET', '?status=1').then(data => {
+        if (typeof data?.fullSyncConfigured !== 'boolean') {
+          connection.textContent = 'Сервер не предоставил статус подключения.';
+          return;
+        }
+        connection.classList.toggle('is-error', !data.fullSyncConfigured);
+        connection.textContent = data.fullSyncConfigured
+          ? 'Ключ GitHub Actions задан на сервере.'
+          : 'Полный сбор с кнопки недоступен. На сервере отсутствует ключ GitHub Actions.';
+      }).catch(error => {
+        connection.classList.add('is-error');
+        connection.textContent = `Не удалось проверить сервер (${requestFailure(error)}).`;
+      }),
+      getJson(workflowRuns).then(data => {
+        if (!Array.isArray(data?.workflow_runs)) throw Error('Invalid workflow response');
+        runsStatus.hidden = data.workflow_runs.length > 0;
+        runsStatus.textContent = 'В GitHub пока нет запусков.';
+        runs.replaceChildren(...data.workflow_runs.map(run => {
+          const outcomes = {success:'Успешно', failure:'Ошибка', cancelled:'Отменён', timed_out:'Истекло время', skipped:'Пропущен', action_required:'Требуется действие'};
+          const inProgress = {queued:'В очереди', waiting:'Ожидает', pending:'Ожидает', requested:'Запрошен', in_progress:'Выполняется'};
+          const trigger = {schedule:'По расписанию', workflow_dispatch:'Вручную', push:'При изменении кода'}[run.event] || 'Запуск';
+          const status = run.status === 'completed' ? outcomes[run.conclusion] || 'Завершён' : inProgress[run.status] || 'Ожидает';
+          const row = element('li', ['failure', 'timed_out'].includes(run.conclusion) ? 'is-error' : '');
+          const title = element('strong');
+          title.append(externalLink(run.html_url, `${trigger} · ${status}`));
+          row.append(title, dateNode(run.run_started_at || run.created_at));
+          return row;
+        }));
+      }).catch(error => { runsStatus.textContent = `Не удалось получить журнал GitHub (${requestFailure(error)}).`; })
+    ]);
+  }
+
   async function getJson(url, options = {}, timeout = 12000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeout);
     try {
       const response = await fetch(url, {cache: 'no-store', ...options, signal: controller.signal});
-      if (!response.ok) throw Error(`HTTP ${response.status}`);
+      if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), {status: response.status});
       return await response.json();
     } finally { clearTimeout(timer); }
   }
 
-  async function getLive(method) {
+  async function getLive(method, query = '') {
     const headers = legacySite ? {'X-Luzhniki-Password': sessionStorage.getItem(passwordKey) || ''} : {};
-    const body = await getJson(liveApi, {method, headers}, method === 'POST' ? 90000 : 12000);
+    const body = await getJson(`${liveApi}${query}`, {method, headers}, method === 'POST' ? 90000 : 12000);
     return body.data;
   }
 
@@ -737,7 +834,7 @@
     return getJson(`news-data.json?t=${version}`);
   }
 
-  async function waitForFullSync(since) {
+  async function waitForFullSync(since, attemptId) {
     for (let attempt = 0; attempt < 60; attempt++) {
       await new Promise(resolve => setTimeout(resolve, 15000));
       try {
@@ -745,16 +842,19 @@
         if (recent(snapshot.updatedAt) <= recent(since)) continue;
         setData(snapshot);
         updated.textContent = `Полный сбор опубликован ${formatDate(snapshot.updatedAt)}.`;
+        recordNewsLog(attemptId, 'Новая выгрузка получена.');
         return;
       } catch { /* Повторяем проверку публикации файла. */ }
     }
     updated.textContent = `Новая выгрузка пока не получена. Последний сбор ${formatDate(lastSnapshotAt)}.`;
     workflowHelp.hidden = false;
+    recordNewsLog(attemptId, 'Новая выгрузка не появилась за 15 минут. Проверьте запуск в GitHub.', true);
   }
 
   async function load(manual = false) {
     if (loading) return;
     loading = true;
+    const attemptId = manual ? crypto.randomUUID() : null;
     const previousIds = new Set(items.map(item => item.id));
     const previousSnapshotAt = lastSnapshotAt;
     refresh.disabled = true;
@@ -762,6 +862,7 @@
       workflowHelp.hidden = true;
       refresh.textContent = 'Проверка…';
       updated.textContent = 'Проверяю источники…';
+      recordNewsLog(attemptId, 'Отправлен запрос на обновление с сайта.');
     }
     try {
       if (!manual) {
@@ -784,18 +885,24 @@
       const found = items.filter(item => !previousIds.has(item.id)).length;
       if (['started', 'pending'].includes(snapshot?.fullSync)) {
         updated.textContent = `Полный сбор запущен. Показаны данные от ${formatDate(lastSnapshotAt)}.`;
-        void waitForFullSync(published?.updatedAt || previousSnapshotAt || snapshot.updatedAt);
+        recordNewsLog(attemptId, snapshot.fullSync === 'started' ? 'GitHub принял запрос на полный сбор.' : 'Полный сбор уже запрошен. Ожидаю выгрузку.');
+        void waitForFullSync(published?.updatedAt || previousSnapshotAt || snapshot.updatedAt, attemptId);
       } else if (['not_configured', 'failed'].includes(snapshot?.fullSync)) {
         updated.textContent = `Не удалось запустить полный сбор с сайта. Показана выгрузка от ${formatDate(lastSnapshotAt)}.`;
         workflowHelp.hidden = false;
+        recordNewsLog(attemptId, dispatchFailure(snapshot), true);
       } else {
         updated.textContent = `Новых публикаций: ${number.format(found)}. Сбор ${formatDate(lastSnapshotAt)}.`;
+        recordNewsLog(attemptId, `Проверка завершилась. Новых публикаций в ленте: ${number.format(found)}.`);
       }
-    } catch {
+    } catch (error) {
       updated.textContent = lastSnapshotAt
         ? `Не удалось обновить новости. Показана выгрузка от ${formatDate(lastSnapshotAt)}.`
         : 'Не удалось загрузить новости.';
-      if (manual) workflowHelp.hidden = false;
+      if (manual) {
+        workflowHelp.hidden = false;
+        recordNewsLog(attemptId, `Запрос на обновление не завершился (${requestFailure(error)}).`, true);
+      }
     } finally {
       refresh.disabled = false;
       refresh.textContent = 'Обновить';
@@ -875,6 +982,8 @@
   });
   window.addEventListener('hashchange', syncViewFromUrl);
   refresh.addEventListener('click', () => load(true));
+  byId('news-log-open').addEventListener('click', showNewsLogs);
+  byId('news-log-check').addEventListener('click', () => logDialog.close());
   syncViewFromUrl();
   load();
   setInterval(() => load(), 5 * 60 * 1000);
