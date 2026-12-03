@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <script src="news.js?v=25" defer></script>
+  <script src="news.js?v=26" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=15">
+  <link rel="stylesheet" href="news.css?v=16">
 </head>
 <body data-news-feed="luzhniki">
   <a class="skip" href="#news-content">К новостям</a>
@@ -20,53 +20,13 @@
     <div class="news-toolbar">
       <div class="news-views" role="tablist" aria-label="Разделы мониторинга">
         <button id="news-feed-tab" type="button" role="tab" aria-selected="true" aria-controls="news-feed-panel" data-news-view="feed">Лента</button>
-        <button id="news-stats-tab" type="button" role="tab" aria-selected="false" aria-controls="news-stats-panel" tabindex="-1" data-news-view="stats">Статистика</button>
-        <button id="news-sources-tab" type="button" role="tab" aria-selected="false" aria-controls="news-sources-panel" tabindex="-1" data-news-view="sources">Источники</button>
+          <button id="news-sources-tab" type="button" role="tab" aria-selected="false" aria-controls="news-sources-panel" tabindex="-1" data-news-view="sources">Источники</button>
       </div>
       <button id="news-refresh" class="news-button news-button-primary" type="button">Обновить</button>
     </div>
     <p id="news-updated" class="news-updated" role="status">Загрузка новостей…</p>
 
     <section id="news-feed-panel" class="news-panel" role="tabpanel" aria-labelledby="news-feed-tab">
-      <div class="news-filter-panel">
-        <div class="news-filters">
-          <label class="news-search">Поиск<input id="news-search" type="search" placeholder="Заголовок или источник"></label>
-          <label>Период<select id="news-period">
-            <option value="all">Весь период</option><option value="1">Сегодня</option>
-            <option value="7">За 7 дней</option><option value="30">За 30 дней</option><option value="custom">Выбрать даты</option>
-          </select></label>
-          <label>Площадка<select id="news-platform">
-            <option value="all">Все площадки</option><option value="Telegram">Telegram</option><option value="VK">VK</option><option value="sites">Сайты и СМИ</option>
-          </select></label>
-          <label>Источник<select id="news-source"><option value="all">Все источники</option></select></label>
-          <label>Сортировка<select id="news-sort">
-            <option value="new">Сначала новые</option><option value="old">Сначала старые</option>
-            <option value="views">По просмотрам</option><option value="reactions">По реакциям</option>
-            <option value="forwards">По репостам</option><option value="comments">По комментариям</option>
-          </select></label>
-        </div>
-        <div id="news-range" class="news-range" hidden>
-          <label>С <input id="news-from" type="date"></label>
-          <label>По <input id="news-to" type="date"></label>
-        </div>
-        <div class="news-filter-footer">
-          <div class="news-tone-tabs" role="group" aria-label="Тональность новостей">
-            <button type="button" data-news-tone="all" aria-pressed="true">Все <span>0</span></button>
-            <button type="button" data-news-tone="negative" aria-pressed="false">Негативные <span>0</span></button>
-            <button type="button" data-news-tone="neutral" aria-pressed="false">Нейтральные <span>0</span></button>
-            <button type="button" data-news-tone="positive" aria-pressed="false">Позитивные <span>0</span></button>
-          </div>
-          <button id="news-reset" class="news-link-button" type="button" hidden>Сбросить фильтры</button>
-        </div>
-      </div>
-      <div class="news-results-bar"><p id="news-count" aria-live="polite"></p><p id="news-list-hint"></p></div>
-      <div id="news-list" aria-label="Публикации о Лужниках"></div>
-      <p id="news-empty" class="news-empty" hidden>Публикаций по заданным условиям нет.</p>
-      <button id="news-more" class="news-button news-more" type="button" hidden>Показать ещё</button>
-      <p class="news-note">Тональность определяется автоматически. Просмотры, реакции и репосты показаны на момент сбора, если площадка их публикует.</p>
-    </section>
-
-    <section id="news-stats-panel" class="news-panel" role="tabpanel" aria-labelledby="news-stats-tab" hidden>
       <div id="news-stats" class="news-stats" hidden>
         <div class="news-stats-header">
           <div>
@@ -91,12 +51,45 @@
         <p id="news-stats-day" class="news-stats-detail" role="status"></p>
         <p class="news-note">По дате публикации и московскому времени. В подсчёт входят новости из последней выгрузки выбранной ленты.</p>
       </div>
-      <section id="news-stats-articles" class="news-stats-articles" aria-labelledby="news-stats-articles-title" hidden>
-        <h2 id="news-stats-articles-title" class="news-day-heading"></h2>
-        <ul id="news-stats-articles-list" class="news-list" hidden></ul>
-        <p id="news-stats-articles-empty" class="news-empty" hidden>За этот день публикаций нет.</p>
-        <button id="news-stats-articles-more" class="news-button news-more" type="button" hidden>Показать ещё</button>
-      </section>
+      <details id="news-feed-filters" class="news-filter-panel news-feed-filters">
+        <summary>Поиск и фильтры <span id="news-filters-active" hidden>Активны</span></summary>
+        <div class="news-feed-filter-fields">
+          <div class="news-filters">
+            <label class="news-search">Поиск<input id="news-search" type="search" placeholder="Заголовок или источник"></label>
+            <label>Период<select id="news-period">
+              <option value="all">Весь период</option><option value="1">Сегодня</option>
+              <option value="7">За 7 дней</option><option value="30">За 30 дней</option><option value="custom">Выбрать даты</option>
+            </select></label>
+            <label>Площадка<select id="news-platform">
+              <option value="all">Все площадки</option><option value="Telegram">Telegram</option><option value="VK">VK</option><option value="sites">Сайты и СМИ</option>
+            </select></label>
+            <label>Источник<select id="news-source"><option value="all">Все источники</option></select></label>
+            <label>Сортировка<select id="news-sort">
+              <option value="new">Сначала новые</option><option value="old">Сначала старые</option>
+              <option value="views">По просмотрам</option><option value="reactions">По реакциям</option>
+              <option value="forwards">По репостам</option><option value="comments">По комментариям</option>
+            </select></label>
+          </div>
+          <div id="news-range" class="news-range" hidden>
+            <label>С <input id="news-from" type="date"></label>
+            <label>По <input id="news-to" type="date"></label>
+          </div>
+          <div class="news-filter-footer">
+            <div class="news-tone-tabs" role="group" aria-label="Тональность новостей">
+              <button type="button" data-news-tone="all" aria-pressed="true">Все <span>0</span></button>
+              <button type="button" data-news-tone="negative" aria-pressed="false">Негативные <span>0</span></button>
+              <button type="button" data-news-tone="neutral" aria-pressed="false">Нейтральные <span>0</span></button>
+              <button type="button" data-news-tone="positive" aria-pressed="false">Позитивные <span>0</span></button>
+            </div>
+            <button id="news-reset" class="news-link-button" type="button" hidden>Сбросить фильтры</button>
+          </div>
+        </div>
+      </details>
+      <div class="news-results-bar"><p id="news-count" aria-live="polite"></p><p id="news-list-hint"></p></div>
+      <div id="news-list" aria-label="Публикации о Лужниках"></div>
+      <p id="news-empty" class="news-empty" hidden>Публикаций по заданным условиям нет.</p>
+      <button id="news-more" class="news-button news-more" type="button" hidden>Показать ещё</button>
+      <p class="news-note">Тональность определяется автоматически. Просмотры, реакции и репосты показаны на момент сбора, если площадка их публикует.</p>
     </section>
 
     <section id="news-sources-panel" class="news-panel" role="tabpanel" aria-labelledby="news-sources-tab" hidden>

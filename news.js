@@ -8,6 +8,7 @@
     search: byId('news-search'), period: byId('news-period'), platform: byId('news-platform'),
     source: byId('news-source'), sort: byId('news-sort'), from: byId('news-from'), to: byId('news-to')
   };
+  const feedFilters = byId('news-feed-filters');
   const ranking = {
     search: byId('publishers-search'),
     tier: byId('publishers-tier'), sort: byId('publishers-sort'), list: byId('publishers-list'),
@@ -54,10 +55,6 @@
   const statsPeriodKey = 'luzhniki-news-stats-period';
   const statsChart = byId('news-stats-chart');
   const statsDayLabel = byId('news-stats-day');
-  const statsArticles = byId('news-stats-articles');
-  const statsArticlesTitle = byId('news-stats-articles-title');
-  const statsArticlesList = byId('news-stats-articles-list');
-  const statsArticlesMore = byId('news-stats-articles-more');
   const metricNames = {views: 'просм.', reactions: 'реакций', forwards: 'репостов', comments: 'комментариев'};
 
   let items = [];
@@ -71,7 +68,6 @@
   let selectedStatsDay = '';
   const pageSize = {feed: 30, telegram: 40, vk: 40, media: 40, check: 40};
   const limits = {...pageSize};
-  let statsArticlesLimit = pageSize.feed;
 
   function element(tag, className = '', content = '') {
     const node = document.createElement(tag);
@@ -244,8 +240,10 @@
     const upper = period === 'custom' ? filter.to.value : period === 'all' ? '' : today;
     const invalidRange = Boolean(lower && upper && lower > upper);
     byId('news-range').hidden = period !== 'custom';
-    byId('news-reset').hidden = !term && period === 'all' && filter.platform.value === 'all'
-      && filter.source.value === 'all' && sort === 'new' && tone === 'all';
+    const filtersActive = Boolean(term || period !== 'all' || filter.platform.value !== 'all'
+      || filter.source.value !== 'all' || sort !== 'new' || tone !== 'all');
+    byId('news-reset').hidden = !filtersActive;
+    byId('news-filters-active').hidden = !filtersActive;
 
     const matching = invalidRange ? [] : items.filter(item => {
       if (lower && (!item.day || item.day < lower)) return false;
@@ -352,6 +350,7 @@
           resetFeed();
           filter.source.value = row.key;
           selectView('feed', true);
+          feedFilters.open = true;
           filter.source.focus();
         });
       }
@@ -446,40 +445,21 @@
     return `${dayFormat.format(new Date(day))} · Всего ${number.format(counts.total)} · Негативных ${number.format(counts.negative)} · Нейтральных ${number.format(counts.neutral)} · Позитивных ${number.format(counts.positive)}`;
   }
 
-  function renderStatsArticles() {
-    const articles = items.filter(item => item.day === selectedStatsDay).sort((a, b) =>
-      Number(isoDay.test(a.publishedAt)) - Number(isoDay.test(b.publishedAt)) || b.timestamp - a.timestamp);
-    statsArticlesTitle.textContent = `Публикации за ${dayFormat.format(new Date(selectedStatsDay))}`;
-    statsArticlesTitle.append(element('span', '', number.format(articles.length)));
-    statsArticlesList.replaceChildren(...articles.slice(0, statsArticlesLimit).map(item => createArticle(item, true)));
-    statsArticlesList.hidden = articles.length === 0;
-    byId('news-stats-articles-empty').hidden = articles.length > 0;
-    statsArticlesMore.hidden = articles.length <= statsArticlesLimit;
-  }
-
   function selectStatsDay(day, counts) {
-    if (day !== selectedStatsDay) statsArticlesLimit = pageSize.feed;
     selectedStatsDay = day;
     for (const button of statsChart.querySelectorAll('button[data-day]')) {
       button.setAttribute('aria-pressed', String(button.dataset.day === day));
     }
     statsDayLabel.textContent = statsDescription(day, counts);
-    if (view === 'stats' && !statsArticles.hidden) renderStatsArticles();
   }
 
   function openStatsDay(day, counts) {
-    if (view === 'stats') statsArticles.hidden = false;
     selectStatsDay(day, counts);
-
-    if (view === 'feed') {
-      filter.period.value = 'custom';
-      filter.from.value = filter.to.value = day;
-      limits.feed = pageSize.feed;
-      renderFeed();
-    }
-
-    const heading = view === 'feed' ? count : statsArticlesTitle;
-    if (heading.getBoundingClientRect().top > window.innerHeight - 120) heading.scrollIntoView({block: 'center'});
+    filter.period.value = 'custom';
+    filter.from.value = filter.to.value = day;
+    limits.feed = pageSize.feed;
+    renderFeed();
+    if (count.getBoundingClientRect().top > window.innerHeight - 120) count.scrollIntoView({block: 'center'});
   }
 
   function renderStats() {
@@ -511,7 +491,7 @@
     const plot = element('div', 'news-stats-plot');
     const activeDay = statsChart.contains(document.activeElement) ? document.activeElement.dataset.day : '';
     const selected = daily.has(selectedStatsDay) ? selectedStatsDay : last;
-    const revealSelection = statsChart.dataset.period !== statsPeriod.value || statsChart.dataset.view !== view || selected !== selectedStatsDay;
+    const revealSelection = statsChart.dataset.period !== statsPeriod.value || selected !== selectedStatsDay;
     let selectedButton;
     let activeButton;
     for (const [day, counts] of daily) {
@@ -520,7 +500,7 @@
       button.dataset.day = day;
       button.title = statsDescription(day, counts);
       button.setAttribute('aria-label', button.title);
-      button.setAttribute('aria-controls', view === 'feed' ? list.id : statsArticles.id);
+      button.setAttribute('aria-controls', list.id);
       button.addEventListener('click', () => openStatsDay(day, counts));
       if (day === activeDay) activeButton = button;
       if (day === selected) selectedButton = button;
@@ -542,7 +522,6 @@
     }
 
     statsChart.dataset.period = statsPeriod.value;
-    statsChart.dataset.view = view;
     statsChart.style.setProperty('--days', days);
     statsChart.replaceChildren(axis, plot);
     selectStatsDay(selected, daily.get(selected));
@@ -556,9 +535,9 @@
 
   function render() {
     if (!lastSnapshotAt) return;
-    if (view === 'feed' || view === 'stats') {
+    if (view === 'feed') {
       renderStats();
-      if (view === 'feed') renderFeed();
+      renderFeed();
     } else if (sourceView === 'media') renderMedia();
     else if (sourceView === 'check') renderHealth();
     else renderRanking(sourceView === 'vk' ? 'VK' : 'Telegram');
@@ -567,8 +546,6 @@
   function selectView(next, updateUrl, section = sourceView) {
     view = next;
     sourceView = section;
-    const chartPanel = byId(next === 'feed' ? 'news-feed-panel' : 'news-stats-panel');
-    if (next !== 'sources' && statsCard.parentElement !== chartPanel) chartPanel.prepend(statsCard);
     for (const tab of panels) {
       const selected = tab.dataset.newsView === next;
       tab.setAttribute('aria-selected', String(selected));
@@ -582,10 +559,9 @@
     }
     for (const panel of new Set(Object.values(sourceSections))) panel.hidden = panel !== sourceSections[sourceView];
     byId('news-rank-panel').setAttribute('aria-labelledby', sourceView === 'vk' ? 'news-vk-link' : 'news-telegram-link');
-    for (const link of document.querySelectorAll('.topbar nav a')) link.hash = next === 'stats' ? '#stats' : '';
     if (updateUrl) {
       const url = new URL(location.href);
-      url.hash = {feed: '', stats: '#stats', sources: currentLink.hash}[next];
+      url.hash = next === 'feed' ? '' : currentLink.hash;
       history.replaceState(null, '', url);
     }
     render();
@@ -698,11 +674,10 @@
 
   function syncViewFromUrl() {
     const link = sourceLinks.find(item => item.hash === location.hash);
-    if (location.hash === '#stats') selectView('stats', false);
-    else if (link) selectView('sources', false, link.dataset.newsSourceView);
+    if (link) selectView('sources', false, link.dataset.newsSourceView);
     else if (location.hash === '#publishers') selectView('sources', false, 'telegram');
     else if (location.hash === '#sources') selectView('sources', false, 'check');
-    else selectView('feed', false);
+    else selectView('feed', location.hash === '#stats');
   }
 
   watchFilters(Object.values(filter), 'feed');
@@ -720,12 +695,6 @@
   statsPeriod.addEventListener('change', () => {
     sessionStorage.setItem(statsPeriodKey, statsPeriod.value);
     renderStats();
-  });
-  statsArticlesMore.addEventListener('click', () => {
-    const firstNewRow = statsArticlesLimit;
-    statsArticlesLimit += pageSize.feed;
-    renderStatsArticles();
-    statsArticlesList.children[firstNewRow]?.querySelector('.news-title').focus();
   });
   for (const tab of toneTabs) tab.addEventListener('click', () => {
     tone = tab.dataset.newsTone;
