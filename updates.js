@@ -4,6 +4,7 @@
   const plural = (count, one, few, many) => count % 10 === 1 && count % 100 !== 11 ? one : [2,3,4].includes(count % 10) && ![12,13,14].includes(count % 100) ? few : many;
   const text = (tag, value, className) => {const element = document.createElement(tag); element.textContent = value; if (className) element.className = className; return element;};
   const link = (url, label) => {const element = text('a', label); element.href = url; element.target = '_blank'; element.rel = 'noopener noreferrer'; return element;};
+  const repositorySnapshot = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/updates-data.json';
   let data = null;
 
   function diffRow(diff) {
@@ -75,11 +76,26 @@
     $('sources-missing-list').replaceChildren(...missing.map(venue => text('li', `${venue.name} · ${venue.section}`)));
   }
 
+  async function getLatestSnapshot() {
+    const version = Date.now();
+    const urls = [`updates-data.json?t=${version}`];
+    if (location.hostname === 'federegorov.github.io') urls.push(`${repositorySnapshot}?t=${version}`);
+    const results = await Promise.allSettled(urls.map(async url => {
+      const response = await fetch(url, {cache:'no-store', signal:AbortSignal.timeout(6000)});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const snapshot = await response.json();
+      if (!Number.isFinite(Date.parse(snapshot?.generatedAt))) throw new Error('Invalid snapshot date');
+      return snapshot;
+    }));
+    const candidates = results.filter(result => result.status === 'fulfilled').map(result => result.value);
+    if (!candidates.length) throw new Error('No updates snapshot');
+    return candidates.reduce((latest, candidate) => Date.parse(candidate.generatedAt) > Date.parse(latest.generatedAt) ? candidate : latest);
+  }
+
   async function load() {
     try {
-      const response = await fetch(`updates-data.json?t=${Date.now()}`, {cache:'no-store'});
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      data = await response.json();
+      const snapshot = await getLatestSnapshot();
+      if (!data || Date.parse(snapshot.generatedAt) >= Date.parse(data.generatedAt)) data = snapshot;
       const sources = Object.values(data.sources || {});
       const delayed = Date.now() - new Date(data.generatedAt).getTime() > 7 * 60 * 60 * 1000;
       $('updates-checked').textContent = `Последняя проверка: ${formatDate(data.generatedAt)} · первые снимки: ${formatDate(data.firstRunAt)}. Изменение публикуется после повторной проверки.${delayed ? ' Плановая проверка задерживается.' : ''}`;
@@ -93,6 +109,10 @@
       localStorage.setItem('luzhniki-updates-seen', data.generatedAt);
       document.querySelector('.primary-nav a[href="updates.html"] .nav-badge')?.remove();
     } catch {
+      if (data) {
+        $('updates-checked').textContent = `Не удалось загрузить свежую выгрузку. Последняя доступная проверка: ${formatDate(data.generatedAt)}.`;
+        return;
+      }
       $('updates-checked').textContent = 'Данные проверки пока недоступны. Откройте страницу позже.';
       $('changes-empty').hidden = false;
       $('changes-empty').textContent = 'История изменений появится после первой автоматической проверки.';

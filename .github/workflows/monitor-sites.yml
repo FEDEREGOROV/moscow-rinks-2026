@@ -12,7 +12,8 @@ on:
       - bsa-data.js
       - tennis-data.js
   schedule:
-    - cron: '41 */3 * * *'
+    - cron: '17 */3 * * *'
+    - cron: '47 */3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,20 +30,47 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Skip a recent scheduled check
+        id: freshness
+        if: github.event_name == 'schedule'
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          try:
+              checked_at = datetime.fromisoformat(json.loads(Path('updates-data.json').read_text())['generatedAt'])
+              age = datetime.now(timezone.utc) - checked_at
+              skip = timedelta(0) <= age < timedelta(hours=2, minutes=30)
+          except (OSError, ValueError, TypeError, KeyError):
+              skip = False
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print(f'skip={str(skip).lower()}', file=output)
+          if skip:
+              print(f'A recent snapshot already exists from {checked_at.isoformat()}')
+          PY
       - name: Install PDF text reader
+        if: steps.freshness.outputs.skip != 'true'
         run: |
           python -m pip install 'pypdf>=5,<7'
           sudo apt-get update -qq
           sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-rus
       - name: Test change detection
+        if: steps.freshness.outputs.skip != 'true'
         run: python -m unittest discover -s tests -p 'test_monitor_sources.py'
       - name: Check official sources
+        if: steps.freshness.outputs.skip != 'true'
         run: python scripts/monitor_sources.py
       - name: Publish status and RSS
+        if: steps.freshness.outputs.skip != 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
