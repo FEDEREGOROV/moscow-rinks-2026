@@ -185,8 +185,11 @@ body[data-news-feed] .news-list {
 .news-stats-header h2 { margin: 0; color: #17364b; font-size: clamp(20px, 2.5vw, 25px); }
 .news-stats-range { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 4px; }
 .news-stats-range p { margin: 0; color: #526977; font-size: 13px; }
-.news-stats-header label { display: grid; gap: 4px; color: #3d5665; font-size: 13px; font-weight: 650; }
-.news-stats-header select { min-height: 40px; padding: 6px 9px; border: 1px solid #cddbe3; border-radius: 8px; background: #fff; color: #192f3e; font-size: 16px; }
+.news-stats-period { display: grid; gap: 4px; color: #3d5665; font-size: 13px; font-weight: 650; }
+.news-stats-period-buttons { display: flex; gap: 3px; padding: 3px; border: 1px solid #d5e0e7; border-radius: 9px; background: #edf3f6; }
+.news-stats-period-buttons button { min-width: 52px; min-height: 40px; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: #315569; font-size: 14px; font-weight: 700; }
+.news-stats-period-buttons button:hover { background: #dce9ef; }
+.news-stats-period-buttons button[aria-pressed="true"] { background: #175c78; color: #fff; }
 .news-stats-totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 16px 0 6px; }
 .news-stats-totals > div, .news-stats-tile { padding: 10px 12px; border: 1px solid #e4ecf1; border-radius: 9px; background: #f6f9fb; }
 .news-stats-tile { display: flex; flex-direction: column; min-width: 0; text-align: left; }

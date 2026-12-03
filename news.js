@@ -60,7 +60,7 @@
   const statsTones = Object.keys(toneLabels);
   const statsCard = byId('news-stats');
   const statsToneTiles = [...statsCard.querySelectorAll('[data-stats-tone]')];
-  const statsPeriod = byId('news-stats-period');
+  const statsPeriodButtons = [...byId('news-stats-period').querySelectorAll('button')];
   const statsPeriodKey = 'luzhniki-news-stats-period';
   const statsChart = byId('news-stats-chart');
   const statsDayLabel = byId('news-stats-day');
@@ -80,6 +80,7 @@
   let tone = 'all';
   let view = 'feed';
   let sourceView = 'telegram';
+  let statsPeriod = '7';
   let selectedStatsDay = '';
   let followStatsPeriod = false;
   let sourceMentionsLimit = sourceMentionsPageSize;
@@ -601,9 +602,14 @@
   }
 
   function getStatsPeriod() {
-    const days = Number(statsPeriod.value);
+    const days = Number(statsPeriod);
     const last = dayKey(lastSnapshotAt);
     return {days, last, first: last ? daysBefore(last, days - 1) : ''};
+  }
+
+  function setStatsPeriod(period) {
+    statsPeriod = period;
+    for (const button of statsPeriodButtons) button.setAttribute('aria-pressed', String(button.value === period));
   }
 
   function openStatsTone(group) {
@@ -685,7 +691,7 @@
     const plot = element('div', 'news-stats-plot');
     const activeDay = statsChart.contains(document.activeElement) ? document.activeElement.dataset.day : '';
     const detailDay = selectedStatsDay || last;
-    const revealDetailDay = statsChart.dataset.period !== statsPeriod.value || dayOutsidePeriod;
+    const revealDetailDay = statsChart.dataset.period !== statsPeriod || dayOutsidePeriod;
     let detailButton;
     let activeButton;
     for (const [day, counts] of daily) {
@@ -716,7 +722,7 @@
       plot.append(button);
     }
 
-    statsChart.dataset.period = statsPeriod.value;
+    statsChart.dataset.period = statsPeriod;
     statsChart.style.setProperty('--days', days);
     statsChart.replaceChildren(axis, plot);
     statsDayLabel.textContent = statsDescription(detailDay, daily.get(detailDay));
@@ -1007,15 +1013,19 @@
     renderSourceMentions();
   });
   const savedStatsPeriod = sessionStorage.getItem(statsPeriodKey);
-  if ([...statsPeriod.options].some(option => option.value === savedStatsPeriod)) statsPeriod.value = savedStatsPeriod;
-  statsPeriod.addEventListener('change', () => {
-    sessionStorage.setItem(statsPeriodKey, statsPeriod.value);
-    selectedStatsDay = '';
-    render();
-  });
+  if (statsPeriodButtons.some(button => button.value === savedStatsPeriod)) setStatsPeriod(savedStatsPeriod);
+  for (const button of statsPeriodButtons) {
+    button.addEventListener('click', () => {
+      if (button.value === statsPeriod) return;
+      setStatsPeriod(button.value);
+      sessionStorage.setItem(statsPeriodKey, statsPeriod);
+      selectedStatsDay = '';
+      render();
+    });
+  }
   statsResetDay.addEventListener('click', () => {
     selectedStatsDay = '';
-    statsPeriod.focus({preventScroll: true});
+    statsPeriodButtons.find(button => button.value === statsPeriod)?.focus({preventScroll: true});
     render();
   });
   for (const tile of statsToneTiles) tile.addEventListener('click', () => openStatsTone(tile.dataset.statsTone));
