@@ -36,6 +36,7 @@
   };
   const sourceRatingChart = byId('source-rating-chart');
   const sourceRatingBars = byId('source-rating-bars');
+  const sourcePlatformButtons = [...sourceMentions.platform.querySelectorAll('button')];
   const health = {
     search: byId('health-search'), platform: byId('health-platform'), status: byId('health-status'),
     list: byId('news-health-list'), count: byId('news-health-summary'), more: byId('health-more')
@@ -421,7 +422,7 @@
 
   function renderSourceMentions() {
     const isRating = sourceView === 'rating';
-    const platform = isRating ? sourceMentions.platform.value : sourcePlatforms[sourceView];
+    const platform = isRating ? sourceMentions.platform.querySelector('[aria-pressed="true"]').value : sourcePlatforms[sourceView];
     const showSubscribers = platform === 'all' || socialPlatform(platform);
     const period = sourceMentions.period.value;
     const chosenDay = isRating ? '' : statsSelections.sources.day;
@@ -826,7 +827,7 @@
     if (section !== sourceView) sourceMentionsLimit = sourceMentionsPageSize;
     sourceView = section;
     sourceMentions.panel.hidden = section === 'check';
-    sourceMentions.platform.closest('label').hidden = section !== 'rating';
+    sourceMentions.platform.hidden = section !== 'rating';
     sourceMentions.sort.closest('label').hidden = section === 'rating';
     const statsHome = next === 'feed' ? statsFeedHome : sourceMentions.panel.parentElement;
     if (statsCard.parentElement !== statsHome) {
@@ -1101,10 +1102,18 @@
   }
   watchFilters([media.search, media.format, media.sort], 'media');
   watchFilters([health.search, health.platform, health.status], 'check');
-  for (const control of [sourceMentions.search, sourceMentions.period, sourceMentions.platform, sourceMentions.sort]) {
+  for (const control of [sourceMentions.search, sourceMentions.period, sourceMentions.sort]) {
     control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
       sourceMentionsLimit = sourceMentionsPageSize;
       renderSourceMentions();
+    });
+  }
+  for (const button of sourcePlatformButtons) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      for (const option of sourcePlatformButtons) option.setAttribute('aria-pressed', String(option === button));
+      sourceMentionsLimit = sourceMentionsPageSize;
+      if (lastSnapshotAt) renderSourceMentions();
     });
   }
   sourceMentions.more.addEventListener('click', () => {
