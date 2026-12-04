@@ -359,6 +359,8 @@ body[data-news-feed] .news-list {
 .source-rating-segment { flex: 0 0 auto; }
 .source-rating-breakdown { grid-area: breakdown; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; font-variant-numeric: tabular-nums; }
 .source-rating-bar-count { grid-area: count; justify-self: end; font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.source-rating-footer { align-items: center; margin: 8px 0 0; padding-top: 12px; border-top: 1px solid #edf2f5; }
+.source-rating-footer[hidden] { display: none; }
 @media (max-width: 620px) {
   .source-rating-bar { grid-template-areas: 'label count' 'track track' 'breakdown breakdown'; grid-template-columns: minmax(0, 1fr) max-content; gap: 6px 8px; padding: 9px 5px; }
   .source-rating-track { height: 7px; }

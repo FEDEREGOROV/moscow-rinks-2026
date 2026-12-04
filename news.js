@@ -36,6 +36,7 @@
   };
   const sourceRatingChart = byId('source-rating-chart');
   const sourceRatingBars = byId('source-rating-bars');
+  const sourceRatingMore = byId('source-rating-more');
   const sourcePlatformButtons = [...sourceMentions.platform.querySelectorAll('button')];
   const sourcePeriodButtons = [...sourceMentions.period.querySelectorAll('button')];
   const health = {
@@ -92,6 +93,7 @@
     'Telegram:luzhniki_life', 'Telegram:aqualuzhniki_live', 'Telegram:tennis_luzhniki', 'VK:luzhniki', 'VK:aqualuzhniki'
   ]);
   const sourceMentionsPageSize = 12;
+  const sourceRatingPageSize = 6;
 
   let items = [];
   let sources = [];
@@ -103,6 +105,7 @@
   let sourceView = 'rating';
   let followStatsPeriod = false;
   let sourceMentionsLimit = sourceMentionsPageSize;
+  let sourceRatingLimit = sourceRatingPageSize;
   let logHistory = [];
   try {
     const stored = JSON.parse(sessionStorage.getItem(logHistoryKey) || '[]');
@@ -398,8 +401,12 @@
   }
 
   function renderSourceRatingChart(rows, peak, from, to) {
+    const visible = rows.slice(0, sourceRatingLimit);
     sourceRatingChart.hidden = rows.length === 0;
-    sourceRatingBars.replaceChildren(...rows.slice(0, 6).map(row => {
+    byId('source-rating-footer').hidden = rows.length <= sourceRatingPageSize;
+    byId('source-rating-count').textContent = `Показано ${number.format(visible.length)} из ${number.format(rows.length)}`;
+    sourceRatingMore.hidden = visible.length === rows.length;
+    sourceRatingBars.replaceChildren(...visible.map(row => {
       const item = element('li');
       const button = element('button', 'source-rating-bar');
       button.type = 'button';
@@ -430,6 +437,11 @@
       item.append(button);
       return item;
     }));
+  }
+
+  function resetSourceLimits() {
+    sourceMentionsLimit = sourceMentionsPageSize;
+    sourceRatingLimit = sourceRatingPageSize;
   }
 
   function renderSourceMentions() {
@@ -838,7 +850,7 @@
 
   function selectView(next, updateUrl, section = sourceView) {
     view = next;
-    if (section !== sourceView) sourceMentionsLimit = sourceMentionsPageSize;
+    if (section !== sourceView) resetSourceLimits();
     sourceView = section;
     sourceMentions.panel.hidden = section === 'check';
     sourceMentions.platform.hidden = section !== 'rating';
@@ -1118,7 +1130,7 @@
   watchFilters([health.search, health.platform, health.status], 'check');
   for (const control of [sourceMentions.search, sourceMentions.sort]) {
     control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
-      sourceMentionsLimit = sourceMentionsPageSize;
+      resetSourceLimits();
       renderSourceMentions();
     });
   }
@@ -1127,11 +1139,17 @@
       button.addEventListener('click', () => {
         if (button.getAttribute('aria-pressed') === 'true') return;
         setPressedButtonValue(buttons, button.value);
-        sourceMentionsLimit = sourceMentionsPageSize;
+        resetSourceLimits();
         if (lastSnapshotAt) renderSourceMentions();
       });
     }
   }
+  sourceRatingMore.addEventListener('click', () => {
+    const firstNewRow = sourceRatingLimit;
+    sourceRatingLimit += sourceRatingPageSize;
+    renderSourceMentions();
+    sourceRatingBars.children[firstNewRow]?.querySelector('button').focus();
+  });
   sourceMentions.more.addEventListener('click', () => {
     sourceMentionsLimit += sourceMentionsPageSize;
     renderSourceMentions();
