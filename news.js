@@ -37,6 +37,7 @@
   const sourceRatingChart = byId('source-rating-chart');
   const sourceRatingBars = byId('source-rating-bars');
   const sourcePlatformButtons = [...sourceMentions.platform.querySelectorAll('button')];
+  const sourcePeriodButtons = [...sourceMentions.period.querySelectorAll('button')];
   const health = {
     search: byId('health-search'), platform: byId('health-platform'), status: byId('health-status'),
     list: byId('news-health-list'), count: byId('news-health-summary'), more: byId('health-more')
@@ -424,11 +425,11 @@
     const isRating = sourceView === 'rating';
     const platform = isRating ? sourceMentions.platform.querySelector('[aria-pressed="true"]').value : sourcePlatforms[sourceView];
     const showSubscribers = platform === 'all' || socialPlatform(platform);
-    const period = sourceMentions.period.value;
+    const period = sourceMentions.period.querySelector('[aria-pressed="true"]').value;
     const chosenDay = isRating ? '' : statsSelections.sources.day;
     const to = chosenDay || dayKey(lastSnapshotAt);
     const from = chosenDay || (period !== 'all' && to ? daysBefore(to, Number(period) - 1) : '');
-    sourceMentions.period.disabled = Boolean(chosenDay);
+    for (const button of sourcePeriodButtons) button.disabled = Boolean(chosenDay);
     const profiles = new Map(publishers.map(row => [row.key, row]));
     const groups = new Map();
 
@@ -672,8 +673,8 @@
     return {days, last, first: last ? daysBefore(last, days - 1) : ''};
   }
 
-  function showStatsPeriod(period) {
-    for (const button of statsPeriodButtons) button.setAttribute('aria-pressed', String(button.value === period));
+  function setPressedButtonValue(buttons, value) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.value === value));
   }
 
   function openStatsTone(group) {
@@ -836,7 +837,7 @@
       delete statsChart.dataset.period;
     }
     statsCard.hidden = !lastSnapshotAt || (next === 'sources' && ['check', 'rating'].includes(section));
-    showStatsPeriod(statsSelections[next].period);
+    setPressedButtonValue(statsPeriodButtons, statsSelections[next].period);
     if (next === 'sources') for (const tile of statsToneTiles) tile.setAttribute('aria-pressed', 'false');
     for (const tab of panels) {
       const selected = tab.dataset.newsView === next;
@@ -1102,19 +1103,21 @@
   }
   watchFilters([media.search, media.format, media.sort], 'media');
   watchFilters([health.search, health.platform, health.status], 'check');
-  for (const control of [sourceMentions.search, sourceMentions.period, sourceMentions.sort]) {
+  for (const control of [sourceMentions.search, sourceMentions.sort]) {
     control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
       sourceMentionsLimit = sourceMentionsPageSize;
       renderSourceMentions();
     });
   }
-  for (const button of sourcePlatformButtons) {
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-pressed') === 'true') return;
-      for (const option of sourcePlatformButtons) option.setAttribute('aria-pressed', String(option === button));
-      sourceMentionsLimit = sourceMentionsPageSize;
-      if (lastSnapshotAt) renderSourceMentions();
-    });
+  for (const buttons of [sourcePlatformButtons, sourcePeriodButtons]) {
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        setPressedButtonValue(buttons, button.value);
+        sourceMentionsLimit = sourceMentionsPageSize;
+        if (lastSnapshotAt) renderSourceMentions();
+      });
+    }
   }
   sourceMentions.more.addEventListener('click', () => {
     sourceMentionsLimit += sourceMentionsPageSize;
@@ -1124,17 +1127,17 @@
     const saved = sessionStorage.getItem(selection.storageKey);
     if (statsPeriodButtons.some(button => button.value === saved)) selection.period = saved;
   }
-  sourceMentions.period.value = statsSelections.sources.period;
+  setPressedButtonValue(sourcePeriodButtons, statsSelections.sources.period);
   for (const button of statsPeriodButtons) {
     button.addEventListener('click', () => {
       const selection = statsSelections[view];
       if (button.value === selection.period) return;
       selection.period = button.value;
       selection.day = '';
-      showStatsPeriod(selection.period);
+      setPressedButtonValue(statsPeriodButtons, selection.period);
       sessionStorage.setItem(selection.storageKey, selection.period);
       if (view === 'sources') {
-        sourceMentions.period.value = selection.period;
+        setPressedButtonValue(sourcePeriodButtons, selection.period);
         sourceMentionsLimit = sourceMentionsPageSize;
       }
       render();
