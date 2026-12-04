@@ -34,6 +34,8 @@
     platform: byId('source-mentions-platform'), sort: byId('source-mentions-sort'),
     list: byId('source-mentions-list'), more: byId('source-mentions-more')
   };
+  const sourceRatingChart = byId('source-rating-chart');
+  const sourceRatingBars = byId('source-rating-bars');
   const health = {
     search: byId('health-search'), platform: byId('health-platform'), status: byId('health-status'),
     list: byId('news-health-list'), count: byId('news-health-summary'), more: byId('health-more')
@@ -163,6 +165,7 @@
 
   const normalize = value => String(value ?? '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
   const socialPlatform = value => value === 'Telegram' || value === 'VK';
+  const platformLabel = value => value === 'sites' ? 'СМИ / сайт' : value;
   const score = value => Number.isFinite(value) ? value : -1;
   const recent = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : -1;
 
@@ -273,7 +276,7 @@
     const row = element('li');
     const meta = element('div', 'news-article-top');
     meta.append(
-      platformBadge(item.platform === 'sites' ? 'СМИ / сайт' : item.platform),
+      platformBadge(platformLabel(item.platform)),
       externalLink(item.sourceUrl, socialPlatform(item.platform) ? publisherName({name: item.source}) : item.source),
       dateNode(item.publishedAt, grouped)
     );
@@ -370,30 +373,56 @@
     return cell;
   }
 
+  function openPublisherArticles(key, from, to) {
+    resetFeed();
+    filter.source.value = key;
+    if (from && to) {
+      filter.period.value = 'custom';
+      filter.from.value = from;
+      filter.to.value = to;
+    }
+    selectView('feed', true);
+    setFeedFiltersOpen(true);
+    filter.source.focus();
+  }
+
   function publisherMentionsButton(row, from = '', to = '') {
     if (!row.mentions) return element('span', '', '0');
     const button = element('button', 'publisher-mentions', number.format(row.mentions));
     button.type = 'button';
     button.setAttribute('aria-label', `Показать публикации: ${row.label}`);
-    button.addEventListener('click', () => {
-      resetFeed();
-      filter.source.value = row.key;
-      if (from && to) {
-        filter.period.value = 'custom';
-        filter.from.value = from;
-        filter.to.value = to;
-      }
-      selectView('feed', true);
-      setFeedFiltersOpen(true);
-      filter.source.focus();
-    });
+    button.addEventListener('click', () => openPublisherArticles(row.key, from, to));
     return button;
+  }
+
+  function renderSourceRatingChart(rows, peak, from, to) {
+    sourceRatingChart.hidden = rows.length === 0;
+    sourceRatingBars.replaceChildren(...rows.slice(0, 6).map(row => {
+      const item = element('li');
+      const button = element('button', 'source-rating-bar');
+      button.type = 'button';
+      button.dataset.platform = row.platform;
+      const platform = platformLabel(row.platform);
+      button.setAttribute('aria-label', `${row.label} · ${platform} · Публикаций ${number.format(row.mentions)}. Открыть список`);
+      button.addEventListener('click', () => openPublisherArticles(row.key, from, to));
+
+      const label = element('span', 'source-rating-bar-label');
+      label.append(element('span', 'source-rating-bar-name', row.label), platformBadge(platform));
+      const track = element('span', 'source-rating-track');
+      const fill = element('span', 'source-rating-fill');
+      track.setAttribute('aria-hidden', 'true');
+      fill.style.width = `${100 * row.mentions / peak}%`;
+      track.append(fill);
+      button.append(label, track, element('span', 'source-rating-bar-count', number.format(row.mentions)));
+      item.append(button);
+      return item;
+    }));
   }
 
   function renderSourceMentions() {
     const isRating = sourceView === 'rating';
     const platform = isRating ? sourceMentions.platform.value : sourcePlatforms[sourceView];
-    const socials = isRating || socialPlatform(platform);
+    const showSubscribers = platform === 'all' || socialPlatform(platform);
     const period = sourceMentions.period.value;
     const chosenDay = isRating ? '' : statsSelections.sources.day;
     const to = chosenDay || dayKey(lastSnapshotAt);
@@ -403,14 +432,15 @@
     const groups = new Map();
 
     for (const item of items) {
-      const matchesPlatform = platform === 'social' ? socialPlatform(item.platform) : item.platform === platform;
+      const matchesPlatform = platform === 'all' || item.platform === platform;
       if (!matchesPlatform || (from && (item.day < from || item.day > to))) continue;
       let row = groups.get(item.publisher);
       if (!row) {
         const profile = profiles.get(item.publisher);
+        const sourceUrl = item.platform === 'sites' ? (item.host ? `https://${item.host}/` : null) : item.sourceUrl;
         row = {
           key: item.publisher, label: profile?.label || publisherName({name: item.source}),
-          url: profile?.url || (socials ? item.sourceUrl : item.host ? `https://${item.host}/` : null),
+          url: profile?.url || sourceUrl,
           platform: item.platform, host: item.host, official: item.official, audience: profile?.audience || {},
           mentions: 0, views: 0, measured: 0, publishedAt: item.publishedAt, latest: item.timestamp
         };
@@ -432,7 +462,7 @@
     const query = normalize(sourceMentions.search.value);
     const allRows = [...groups.values()];
     const hasViews = allRows.some(row => row.measured > 0);
-    const showViews = socials || hasViews;
+    const showViews = showSubscribers || hasViews;
     if (!isRating) {
       sourceMentions.sort.querySelector('option[value="views"]').disabled = !hasViews;
       if (!hasViews) sourceMentions.sort.value = 'mentions';
@@ -456,7 +486,9 @@
     byId('source-mentions-views').textContent = measured ? number.format(views) : '—';
     byId('source-mentions-coverage').textContent = measured ? coverage(measured, total) : 'Нет данных о просмотрах';
     byId('source-mentions-views-col').hidden = !showViews;
-    byId('source-mentions-subscribers-col').hidden = !socials;
+    byId('source-mentions-subscribers-col').hidden = !showSubscribers;
+    if (isRating) renderSourceRatingChart(rows, allRows[0]?.mentions, from, to);
+    else sourceRatingChart.hidden = true;
 
     sourceMentions.list.replaceChildren(...rows.slice(0, sourceMentionsLimit).map(row => {
       const tr = element('tr');
@@ -471,7 +503,7 @@
         name.append(heading);
       } else name.append(nameLink);
       const subline = element('div', 'publisher-subline');
-      if (isRating) subline.append(platformBadge(row.platform));
+      if (isRating) subline.append(platformBadge(platformLabel(row.platform)));
       if (row.host && row.host !== row.label) subline.append(element('span', 'publisher-detail', row.host));
       if (row.official) subline.append(element('span', 'news-platform', 'Площадка Лужников'));
       if (subline.childElementCount) name.append(subline);
@@ -481,7 +513,7 @@
         if (row.measured) viewsCell.append(element('span', 'publisher-detail', coverage(row.measured, row.mentions)));
         tr.append(viewsCell);
       }
-      if (socials) {
+      if (showSubscribers) {
         const {subscribers, approximate} = row.audience;
         tr.append(valueCell('Подписчики', Number.isFinite(subscribers) ? `${approximate ? '≈ ' : ''}${number.format(subscribers)}` : '—'));
       }

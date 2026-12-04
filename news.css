@@ -316,6 +316,46 @@ body[data-news-feed] .news-list {
   font-variant-numeric: tabular-nums;
 }
 .source-rating-name + .publisher-subline { margin-left: 38px; }
+.source-rating-chart {
+  margin-bottom: 16px;
+  padding: clamp(12px, 2.2vw, 22px);
+  border: 1px solid #dce5eb;
+  border-radius: 12px;
+  background: #fff;
+}
+.source-rating-chart h3 { margin: 0 0 10px; color: #17364b; font-size: 17px; }
+.source-rating-bars { margin: 0; padding: 0; list-style: none; }
+.source-rating-bars li + li { border-top: 1px solid #edf2f5; }
+.source-rating-bar {
+  --bar-color: #2082a2;
+  display: grid;
+  grid-template-areas: 'label track count';
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(3ch, max-content);
+  align-items: center;
+  width: 100%;
+  min-height: 45px;
+  gap: 7px 14px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #17364b;
+  text-align: left;
+  cursor: pointer;
+}
+.source-rating-bar[data-platform="VK"] { --bar-color: #486db7; }
+.source-rating-bar[data-platform="sites"] { --bar-color: #38796b; }
+.source-rating-bar:hover { background: #f0f6f9; }
+.source-rating-bar:focus-visible { outline: 2px solid #276485; outline-offset: -2px; }
+.source-rating-bar-label { grid-area: label; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.source-rating-bar-name { min-width: 0; overflow-wrap: anywhere; font-size: 14px; font-weight: 650; line-height: 1.35; }
+.source-rating-track { grid-area: track; height: 9px; overflow: hidden; border-radius: 10px; background: #edf2f5; }
+.source-rating-fill { display: block; height: 100%; border-radius: inherit; background: var(--bar-color); }
+.source-rating-bar-count { grid-area: count; justify-self: end; font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) {
+  .source-rating-bar { grid-template-areas: 'label count' 'track track'; grid-template-columns: minmax(0, 1fr) max-content; gap: 7px 8px; padding: 9px 5px; }
+  .source-rating-track { height: 7px; }
+}
 .source-directory > summary { color: #185b7c; font-size: 14px; font-weight: 650; cursor: pointer; }
 .source-directory[open] > summary { margin-bottom: 12px; }
 .news-health { overflow: hidden; border: 1px solid #dce5eb; border-radius: 10px; background: #fff; }

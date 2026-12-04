@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <script src="news.js?v=41" defer></script>
+  <script src="news.js?v=42" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=27">
+  <link rel="stylesheet" href="news.css?v=28">
 </head>
 <body data-news-feed="rinks">
   <a class="skip" href="#news-content">К новостям</a>
@@ -186,7 +186,7 @@
               <option value="7">Последние 7 дней</option><option value="14">Последние 14 дней</option><option value="30" selected>Последние 30 дней</option><option value="all">Вся выгрузка</option>
             </select></label>
             <label hidden>Площадка<select id="source-mentions-platform">
-              <option value="social">Telegram и VK</option><option>Telegram</option><option>VK</option>
+              <option value="all">Все площадки</option><option>Telegram</option><option>VK</option><option value="sites">СМИ и сайты</option>
             </select></label>
             <label>Сортировка<select id="source-mentions-sort">
               <option value="mentions">По числу публикаций</option><option value="views">По просмотрам</option>
@@ -198,6 +198,10 @@
           <div><dt>Источники с публикациями</dt><dd id="source-mentions-unique">0</dd></div>
           <div><dt>Просмотры публикаций</dt><dd><span id="source-mentions-views">—</span><small id="source-mentions-coverage"></small></dd></div>
         </dl>
+        <section id="source-rating-chart" class="source-rating-chart" aria-labelledby="source-rating-title" hidden>
+          <h3 id="source-rating-title">Лидеры по публикациям</h3>
+          <ol id="source-rating-bars" class="source-rating-bars" role="list"></ol>
+        </section>
         <div id="source-mentions-table" class="publisher-table-shell" hidden>
           <table class="publisher-table">
             <caption class="sr-only">Рейтинг источников за выбранный период</caption>
