@@ -1,0 +1,26 @@
+name: Recover stale collections
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: recover-stale-collections
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Start missing collections
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/recover_collections.py
