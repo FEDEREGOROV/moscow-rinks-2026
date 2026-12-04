@@ -920,11 +920,22 @@
 
   async function getPublished() {
     const version = Date.now();
-    if (legacySite) {
-      try { return await getJson(`${remote}?t=${version}`); }
-      catch { /* The Pages copy remains available if the repository origin times out. */ }
+    const local = `news-data.json?t=${version}`;
+    if (!legacySite) return getJson(local);
+
+    const results = await Promise.allSettled([
+      getJson(local, {}, 10000),
+      getJson(`${remote}?t=${version}`, {}, 10000)
+    ]);
+    let latest = null;
+    for (const result of results) {
+      if (result.status !== 'fulfilled') continue;
+      const snapshot = result.value;
+      if (!Array.isArray(snapshot?.feeds?.[feed]) || !Number.isFinite(Date.parse(snapshot.updatedAt))) continue;
+      if (!latest || recent(snapshot.updatedAt) > recent(latest.updatedAt)) latest = snapshot;
     }
-    return getJson(`news-data.json?t=${version}`);
+    if (latest) return latest;
+    throw results.find(result => result.status === 'rejected')?.reason || new Error('Выгрузка новостей недоступна');
   }
 
   async function waitForFullSync(since, attemptId) {
