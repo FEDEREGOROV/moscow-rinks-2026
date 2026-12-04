@@ -188,10 +188,6 @@
     "handle": "gazetametro"
   },
   {
-    "name": "Москва",
-    "handle": "infomoscow24"
-  },
-  {
     "name": "Зима в Москве",
     "handle": "moscowfests"
   },
@@ -1406,5 +1402,2557 @@
   {
     "name": "Что там в Ховрино? | М125",
     "handle": "public44153302"
+  },
+  {
+    "name": "Московский спорт",
+    "handle": "moscowsportofficial"
+  },
+  {
+    "name": "Футбольная Школа «Чертаново» Москомспорта",
+    "handle": "chertanovofootball"
+  },
+  {
+    "name": "Спортивная школа ФК \"Строгино\"",
+    "handle": "fcstrogino_academy"
+  },
+  {
+    "name": "Транспорт Москвы©",
+    "handle": "transport_moscow"
+  },
+  {
+    "name": "Коньково на коне | М125",
+    "handle": "public72420828"
+  },
+  {
+    "name": "Московский экспортный центр",
+    "handle": "moscowexport"
+  },
+  {
+    "name": "ФЕДЕРАЦИЯ ЧИР СПОРТА МОСКВЫ",
+    "handle": "cheersportmoscow"
+  },
+  {
+    "name": "Транспорт Москвы",
+    "handle": "moscow__transport"
+  },
+  {
+    "name": "Турниры по футболу для детей Москвы и области",
+    "handle": "footournirsmsk"
+  },
+  {
+    "name": "Федерация конного спорта города Москвы",
+    "handle": "fksmoscow"
+  },
+  {
+    "name": "Футбольный клуб «Зеленоград»",
+    "handle": "fczelenograd"
+  },
+  {
+    "name": "Южное Бутово – Культура спорта и сила искусства",
+    "handle": "cdiksouthbutovo"
+  },
+  {
+    "name": "Футбольная школа Ариарт Москва",
+    "handle": "ariart.moscow"
+  },
+  {
+    "name": "Транспорт Москвы и Области©",
+    "handle": "transport_moscowregion"
+  },
+  {
+    "name": "Любительский футбол в Москве",
+    "handle": "football_v_moskve_ff"
+  },
+  {
+    "name": "СпортЛэнд Московский",
+    "handle": "sportland_moskovskiy"
+  },
+  {
+    "name": "ФК Москва | Любительский футбол в Москве",
+    "handle": "afc.moscow"
+  },
+  {
+    "name": "Футбольный Центр \"МОСКВА\"",
+    "handle": "fc.moskva"
+  },
+  {
+    "name": "Спортинг Клуб Москва",
+    "handle": "sportingclubmoscow"
+  },
+  {
+    "name": "АЭРОХОККЕЙ МОСКВА",
+    "handle": "airhockeymoscow"
+  },
+  {
+    "name": "Футбольные мамы Москвы",
+    "handle": "footballmom_moscow"
+  },
+  {
+    "name": "Футбольный клуб «Строгино»",
+    "handle": "fc_strogino"
+  },
+  {
+    "name": "Федерация компьютерного спорта Москвы | ФКСМ",
+    "handle": "esports_msk"
+  },
+  {
+    "name": "Федерация зимнего плавания в городе Москве",
+    "handle": "fzzpmsk"
+  },
+  {
+    "name": "Москва Подслушано",
+    "handle": "mskmoscowmsk"
+  },
+  {
+    "name": "Мода Метро Москвы | Подслушано",
+    "handle": "moscowmetrofashion"
+  },
+  {
+    "name": "Завтра в Москве | Афиша Москвы",
+    "handle": "zavtra_v_moskve"
+  },
+  {
+    "name": "Москва Бесплатная",
+    "handle": "mos_free"
+  },
+  {
+    "name": "Как живёт Москва",
+    "handle": "moscow_stowok"
+  },
+  {
+    "name": "Фермерское мясо | Москва и МО",
+    "handle": "fermerskoe_msk"
+  },
+  {
+    "name": "Подслушано Москва",
+    "handle": "77over_moscow"
+  },
+  {
+    "name": "Москва: афиша, места, события",
+    "handle": "bestplacesmoscow"
+  },
+  {
+    "name": "Красивые места Москвы и Московской области",
+    "handle": "beatifulmoscowoblast"
+  },
+  {
+    "name": "«Спартак-Москва» | RedWhite",
+    "handle": "redwhite"
+  },
+  {
+    "name": "Тачки за копейки'77 | Москва",
+    "handle": "buy__car_msk"
+  },
+  {
+    "name": "Горбилет Москва – билеты со скидкой",
+    "handle": "gorbilet_moscow"
+  },
+  {
+    "name": "Афиша Москвы",
+    "handle": "interestingmoscowafisha"
+  },
+  {
+    "name": "Вечерняя Москва",
+    "handle": "vmdaily"
+  },
+  {
+    "name": "Москва | МСК",
+    "handle": "moscow_top_news"
+  },
+  {
+    "name": "ЧП Новомосковск",
+    "handle": "chpnmsk"
+  },
+  {
+    "name": "FANS SPARTAK | Фанаты Спартак Москва",
+    "handle": "fans.spartak"
+  },
+  {
+    "name": "Медиа Московского Института Психоанализа",
+    "handle": "inpsycho"
+  },
+  {
+    "name": "Москва|Интересные места Москвы",
+    "handle": "int_moscow"
+  },
+  {
+    "name": "Бесплатные мероприятия для детей в Москве",
+    "handle": "besplatmoscow"
+  },
+  {
+    "name": "Топ СВАО г. Москвы",
+    "handle": "best_svao"
+  },
+  {
+    "name": "Типичная Москва",
+    "handle": "typical_msk"
+  },
+  {
+    "name": "Портал «Москва Наш Город»",
+    "handle": "moskvanashgorod"
+  },
+  {
+    "name": "Москва",
+    "handle": "interesno_msk"
+  },
+  {
+    "name": "Подслушано электрички Москвы",
+    "handle": "elektrichki_moskva"
+  },
+  {
+    "name": "Интересные прогулки по Москве",
+    "handle": "interestedmoscow"
+  },
+  {
+    "name": "Зеленоград ™",
+    "handle": "in_zelenograd"
+  },
+  {
+    "name": "Узнай Москву",
+    "handle": "discovermoscowrussia"
+  },
+  {
+    "name": "Инфопортал Зеленограда",
+    "handle": "zelenograd_netall"
+  },
+  {
+    "name": "МОСКВА НЕДВИЖИМОСТЬ",
+    "handle": "99moscowpublic"
+  },
+  {
+    "name": "Подслушано в Гольяново",
+    "handle": "1golyanovo"
+  },
+  {
+    "name": "Мюзиклы \"Бродвей Москва\" (Театр МДМ)",
+    "handle": "broadwaymoscow"
+  },
+  {
+    "name": "Мир в огне (Московские новости)",
+    "handle": "themoscowdailynews"
+  },
+  {
+    "name": "Московский Планетарий",
+    "handle": "planetarium_mos"
+  },
+  {
+    "name": "Дискотека.рф | клуб МОСКВА",
+    "handle": "club_moscow_spb"
+  },
+  {
+    "name": "Москва Доверие",
+    "handle": "moscowdoverie"
+  },
+  {
+    "name": "Московский район - Санкт-Петербург | Подслушано",
+    "handle": "districtmsk"
+  },
+  {
+    "name": "Московская консерватория имени П. И. Чайковского",
+    "handle": "mosconsv"
+  },
+  {
+    "name": "Бутово Парк 2 - Дрожжино",
+    "handle": "butovopark_2b"
+  },
+  {
+    "name": "Бизнесмены Москвы | Москва",
+    "handle": "bissnesmenmsk"
+  },
+  {
+    "name": "Где танцевать в Москве! ©",
+    "handle": "moscowdance88"
+  },
+  {
+    "name": "ВОКАЛЬНЫЕ КОНКУРСЫ | МОСКВА",
+    "handle": "voicefestmsk"
+  },
+  {
+    "name": "Esthétique Moscow (Интересные места Москвы)",
+    "handle": "esthtique_moscow"
+  },
+  {
+    "name": "Московская Академия Бильярда",
+    "handle": "billiardmsk"
+  },
+  {
+    "name": "Московская консерватория им. П.И. Чайковского",
+    "handle": "concerts_mgk"
+  },
+  {
+    "name": "Москва - Лучший город в мире!",
+    "handle": "bestsmoscow"
+  },
+  {
+    "name": "Уютная Москва/Cozy Moscow",
+    "handle": "cozymoscow"
+  },
+  {
+    "name": "Гид Москвич",
+    "handle": "gid_moskvich"
+  },
+  {
+    "name": "Молодежный парламент города Москвы",
+    "handle": "molparlam"
+  },
+  {
+    "name": "Apple iPhone Москва",
+    "handle": "apple_vmsk"
+  },
+  {
+    "name": "Бизнес идеи | Москва",
+    "handle": "bisnesmsk"
+  },
+  {
+    "name": "Москва ЮАО | Новости",
+    "handle": "news_msk_uao"
+  },
+  {
+    "name": "Телевидение Московской консерватории",
+    "handle": "mosconsvtv"
+  },
+  {
+    "name": "Гиг За Сотку | Бесплатные концерты Москвы",
+    "handle": "gzsmsk"
+  },
+  {
+    "name": "Хокку | арт-маркет в Москве 15 ноября",
+    "handle": "hokkumarket"
+  },
+  {
+    "name": "Недвижимость Москва",
+    "handle": "msk_c"
+  },
+  {
+    "name": "Смайл парк на ВДНХ | Москва",
+    "handle": "smilepark_msk"
+  },
+  {
+    "name": "Балет Москва",
+    "handle": "baletmoskva"
+  },
+  {
+    "name": "Москва Инфо",
+    "handle": "moscowinfonews"
+  },
+  {
+    "name": "Москва • Новости",
+    "handle": "moscow_news"
+  },
+  {
+    "name": "Клуб рыбаков из Москвы и МО",
+    "handle": "fishingmoscow"
+  },
+  {
+    "name": "Я люблю Москву",
+    "handle": "ilovemsk"
+  },
+  {
+    "name": "АСО Москвы | Объединяя студенчество",
+    "handle": "aso_moscow"
+  },
+  {
+    "name": "Сделано в Москве",
+    "handle": "businessinmoscow"
+  },
+  {
+    "name": "Подслушано Бутово парк | Южное Бутово | Москва",
+    "handle": "probutovopark"
+  },
+  {
+    "name": "Донбасс в Москве. Переселенцы, беженцы",
+    "handle": "donbassmoscow"
+  },
+  {
+    "name": "Москва | Бизнес портал",
+    "handle": "bizness_moskva"
+  },
+  {
+    "name": "Москва Афиша | Куда сходить в москве!",
+    "handle": "afischamsk"
+  },
+  {
+    "name": "Форель из Карелии Зеленоград,Клин,Солнечногорск",
+    "handle": "forelzelenograd"
+  },
+  {
+    "name": "ЖФК «Локомотив» Москва",
+    "handle": "lokowomen"
+  },
+  {
+    "name": "Газета «Мой район»: новости Москвы",
+    "handle": "mojrajon"
+  },
+  {
+    "name": "ОЭЗ «Технополис Москва»",
+    "handle": "technopolismoscow"
+  },
+  {
+    "name": "Общественная палата города Москвы",
+    "handle": "moscowop"
+  },
+  {
+    "name": "жк Московский Краснодар GKMSK",
+    "handle": "gkmsk"
+  },
+  {
+    "name": "Единая Россия | Москва",
+    "handle": "ermoscow"
+  },
+  {
+    "name": "Новости Москва | Россия",
+    "handle": "moscow_news_news"
+  },
+  {
+    "name": "Православная молодёжь Москвы",
+    "handle": "pravmol.moscow"
+  },
+  {
+    "name": "Управление Роспотребнадзора по г.Москве",
+    "handle": "rospotrebnadzormoscow"
+  },
+  {
+    "name": "Алло! Пицца Москва",
+    "handle": "allopizza_msk"
+  },
+  {
+    "name": "Fashion Box Москва | фотостудия фотосессия",
+    "handle": "fb_msk"
+  },
+  {
+    "name": "ЭКСПОЦЕНТР Москва | EXPOCENTRE Moscow",
+    "handle": "expocentrmsk"
+  },
+  {
+    "name": "Блудливый Московский",
+    "handle": "bludmoskovskiy"
+  },
+  {
+    "name": "Новомосковский рыбак",
+    "handle": "fishingnmsk"
+  },
+  {
+    "name": "ТРЦ Первый (Новомосковск)",
+    "handle": "1nmsk"
+  },
+  {
+    "name": "Королёв ТВ",
+    "handle": "tvkorolev"
+  },
+  {
+    "name": "ART PARTY • ВЕЧЕРИНКИ В МОСКВЕ 14+",
+    "handle": "art.partymsk"
+  },
+  {
+    "name": "Депо.Москва",
+    "handle": "depo__moscow"
+  },
+  {
+    "name": "Доска объявлений Москва",
+    "handle": "announcementin.moscow"
+  },
+  {
+    "name": "ЖК Бутово-парк",
+    "handle": "msk_butovo_park"
+  },
+  {
+    "name": "Кашира.ру - новости Каширы",
+    "handle": "kashiraru"
+  },
+  {
+    "name": "Фестивали в Москве и Подмосковье 2026 года",
+    "handle": "festivali_moskvy"
+  },
+  {
+    "name": "Новости Новомосковска",
+    "handle": "nmsk_news"
+  },
+  {
+    "name": "Американский Центр в Москве",
+    "handle": "acmoscow"
+  },
+  {
+    "name": "igoevent.com: Москва",
+    "handle": "igoeventmsk"
+  },
+  {
+    "name": "ДЕТСКИЕ ПОСОБИЯ МОСКВА И ОБЛАСТЬ | МАМОЧКИ |МАМЫ",
+    "handle": "detskie_posobiy_msk"
+  },
+  {
+    "name": "Чёрный список Москвы",
+    "handle": "blacklistofmoskow"
+  },
+  {
+    "name": "Культурный центр «ЗЕЛЕНОГРАД»",
+    "handle": "zelenogradcc"
+  },
+  {
+    "name": "БИТВА ЗА МОСКВУ",
+    "handle": "bitva_za_moskvu"
+  },
+  {
+    "name": "Hobby Games — Москва — Настольные игры",
+    "handle": "hobbygames_moskva"
+  },
+  {
+    "name": "Гольяново Измайлово Ивановское",
+    "handle": "golyanovo_izmailovo_ivanovskoe"
+  },
+  {
+    "name": "УФМС ЮВАО России по г. Москве ММЦ в Сахарово.",
+    "handle": "fmsuvaogrupa"
+  },
+  {
+    "name": "Пошив свадебных платьев. Москва",
+    "handle": "afrodita_poshiv_moscow"
+  },
+  {
+    "name": "Вот такой Новомосковск",
+    "handle": "ilovenmsk"
+  },
+  {
+    "name": "Бесплатные печеньки в Москве",
+    "handle": "freecookiesmoscow"
+  },
+  {
+    "name": "Диски Aniku - Москва",
+    "handle": "aniku_msk"
+  },
+  {
+    "name": "Башкиры Москвы",
+    "handle": "bashkort.moscow"
+  },
+  {
+    "name": "Баскетбольный Клуб «Московский»",
+    "handle": "bcmoscowsky"
+  },
+  {
+    "name": "Фотоальбом Москва",
+    "handle": "istmsk"
+  },
+  {
+    "name": "Московский NEWS ТиНАО-Первый Московский",
+    "handle": "moskovskynews"
+  },
+  {
+    "name": "Додо Пицца Новомосковск",
+    "handle": "dodonmsk"
+  },
+  {
+    "name": "Подслушано Хамовники | Арбат | Новости Москва",
+    "handle": "podslushano_afisha_moskva1"
+  },
+  {
+    "name": "Гилель Москва (Hillel Moscow)",
+    "handle": "hillelmoscow"
+  },
+  {
+    "name": "ТАКСИ МОСКВА МЕЖГОРОД",
+    "handle": "taxi_moskva_meshgorod"
+  },
+  {
+    "name": "Подслушано Хорошёвский | Беговой | Афиша Москва",
+    "handle": "podslushano_afisha_moskva3"
+  },
+  {
+    "name": "С/цВЕТЫ - Москва",
+    "handle": "flowerssv.moscow"
+  },
+  {
+    "name": "Подслушано Таганский | Басманный | Афиша Москва",
+    "handle": "podslushano_afisha_moskva7"
+  },
+  {
+    "name": "Подслушано Мещанский | Марьина Роща | Москва",
+    "handle": "podslushano_afisha_moskva4"
+  },
+  {
+    "name": "Быстрые Свидания | Speed dating | Москва",
+    "handle": "bistrie_svidaniya_moskva"
+  },
+  {
+    "name": "Ростокино СВАО Москва М125",
+    "handle": "club68481311"
+  },
+  {
+    "name": "Фотограф на свадьбу Москва",
+    "handle": "fotograf_na_svadbu_moskow"
+  },
+  {
+    "name": "Проспект Вернадского | Вернадка | М125",
+    "handle": "public75664863"
+  },
+  {
+    "name": "ЖФК «Динамо» Москва",
+    "handle": "fcdynamo_women"
+  },
+  {
+    "name": "Бутырский район СВАО М125",
+    "handle": "club70395793"
+  },
+  {
+    "name": "Подслушано Тверской| Пресненский| Новости Москва",
+    "handle": "podslushano_afisha_moskva2"
+  },
+  {
+    "name": "Восточный | Янтарный | Балашиха | М125",
+    "handle": "club68440669"
+  },
+  {
+    "name": "Аэропорт и Сокол М125",
+    "handle": "public75237138"
+  },
+  {
+    "name": "ЖК Москвичка",
+    "handle": "ggmoskvichka"
+  },
+  {
+    "name": "Нагорный район | Москва М125",
+    "handle": "club70758075"
+  },
+  {
+    "name": "Измайлово Северное М125",
+    "handle": "public1405710"
+  },
+  {
+    "name": "Фольклорный Центр \"Москва\"",
+    "handle": "folkmoscow"
+  },
+  {
+    "name": "Подслушано Ростокино| Останкинский| ВДНХ| Москва",
+    "handle": "podslushano_afisha_moskva5"
+  },
+  {
+    "name": "«За Новомосковск»",
+    "handle": "zanmsk"
+  },
+  {
+    "name": "Капотня | М125",
+    "handle": "club68441846"
+  },
+  {
+    "name": "Подслушано Черёмушки| Зюзино| Котловка| Москва",
+    "handle": "podslushano_afisha_moskva11"
+  },
+  {
+    "name": "Концертный зал «Москва»",
+    "handle": "concert_hall_moscow"
+  },
+  {
+    "name": "Алтуфьево ❘ Алтуфан ❘ Алтушка | М125",
+    "handle": "public76350069"
+  },
+  {
+    "name": "Подслушано Замоскворечье | Якиманка | Москва",
+    "handle": "podslushano_afisha_moskva8"
+  },
+  {
+    "name": "Речной и Левобережный | М125",
+    "handle": "club77260154"
+  },
+  {
+    "name": "Подслушано Гагаринский | Академический | Москва",
+    "handle": "podslushano_afisha_moskva10"
+  },
+  {
+    "name": "Филевский парк М125",
+    "handle": "public74998389"
+  },
+  {
+    "name": "Крафтшеринг Москва~Все для творчества даром",
+    "handle": "craftsharing_moscow"
+  },
+  {
+    "name": "Царицыно М125",
+    "handle": "club68439997"
+  },
+  {
+    "name": "Cosmos Москва ВДНХ Отель",
+    "handle": "cosmosvdnh"
+  },
+  {
+    "name": "Ленинский проспект | Гагаринский | М125",
+    "handle": "public72432577"
+  },
+  {
+    "name": "Подслушано Красносельский | Сокольники | Москва",
+    "handle": "podslushano_afisha_moskva6"
+  },
+  {
+    "name": "Детский клуб | Москва | Кунцево",
+    "handle": "ecoklubmsk"
+  },
+  {
+    "name": "ZELAO.RU | Зеленоград",
+    "handle": "zelao_ru"
+  },
+  {
+    "name": "ФОЛЬКЛОРНЫЕ СОБЫТИЯ В МОСКВЕ",
+    "handle": "folkinmoscow"
+  },
+  {
+    "name": "Фотограф Питер, Москва|фотосессии|фотопрогулки",
+    "handle": "fotograf_piter_spb_moskva"
+  },
+  {
+    "name": "Лианозово ❘ СВАО ❘ Москва | М125",
+    "handle": "club72400690"
+  },
+  {
+    "name": "Подслушано Даниловский| Донской | Новости Москва",
+    "handle": "podslushano_afisha_moskva9"
+  },
+  {
+    "name": "Форель из Карелии в Москве",
+    "handle": "ecoforelmsk"
+  },
+  {
+    "name": "Федерация Чирлидинга Москвы(ФЧМ)",
+    "handle": "cheerleaders_msk"
+  },
+  {
+    "name": "ХИЖИНА ХОББИТА Москва и область.",
+    "handle": "hobbitshutmsk"
+  },
+  {
+    "name": "Афиша России - Заведения и Развлечения Москвы",
+    "handle": "billboard.quests.moscow"
+  },
+  {
+    "name": "Котловка М125",
+    "handle": "club68440671"
+  },
+  {
+    "name": "Хорошёво - Мнёвники Москва",
+    "handle": "horoshevo_msk"
+  },
+  {
+    "name": "Замоскворечье и Якиманка | М125",
+    "handle": "public75172316"
+  },
+  {
+    "name": "Даниловский и Донской М125",
+    "handle": "club114354"
+  },
+  {
+    "name": "Марьина Роща | М125",
+    "handle": "public70395773"
+  },
+  {
+    "name": "Свиблово Наше СВАО Москва М125",
+    "handle": "public2326970"
+  },
+  {
+    "name": "Журнал Москва",
+    "handle": "public180826834"
+  },
+  {
+    "name": "Москворечье-Сабурово М125",
+    "handle": "public33409592"
+  },
+  {
+    "name": "Духовное управление мусульман Москвы",
+    "handle": "dum_moscow"
+  },
+  {
+    "name": "ЩенОК. Щенки Москва и Московская область",
+    "handle": "dogs_moscow"
+  },
+  {
+    "name": "ЩУКИНО М125",
+    "handle": "schyk"
+  },
+  {
+    "name": "Центр «Космонавтика и авиация» на ВДНХ",
+    "handle": "cosmos_vdnh"
+  },
+  {
+    "name": "Подслушано Люберцы | Некрасовка | Новости Москва",
+    "handle": "podslushano_afisha_moskvauvao7"
+  },
+  {
+    "name": "ДВОРЕЦ КУЛЬТУРЫ \"ПОДМОСКОВЬЕ\"",
+    "handle": "dk.podmoskovie"
+  },
+  {
+    "name": "Подслушано Одинцово | Власиха | Лесной Городок",
+    "handle": "podslushano_afisha_moskvazao8"
+  },
+  {
+    "name": "Обручевский район М125",
+    "handle": "club68438117"
+  },
+  {
+    "name": "Савеловский М125",
+    "handle": "public74257861"
+  },
+  {
+    "name": "Obni(me) Cuddle Москва | Обнимательные встречи",
+    "handle": "cuddle_moscow"
+  },
+  {
+    "name": "АНО \"Центр волонтерства\" 28 петель\" Москва и МО",
+    "handle": "28petel_moscow"
+  },
+  {
+    "name": "Фотограф Зеленоград, Красногорск, Одинцово",
+    "handle": "fotozelenogradmsk"
+  },
+  {
+    "name": "Подслушано Балашиха | Реутов | Железнодорожный",
+    "handle": "podslushano_afisha_moskvavao"
+  },
+  {
+    "name": "Подслушано Видное | Сапроново | Новости Москва",
+    "handle": "podslushano_afisha_moskvauao6"
+  },
+  {
+    "name": "ООО «Газпром трансгаз Москва»",
+    "handle": "gazprom_transgaz_moskva"
+  },
+  {
+    "name": "Выгодные объявления Москвы",
+    "handle": "addmoscow"
+  },
+  {
+    "name": "Дмитровский САО Москва",
+    "handle": "dmitrovski_sao_msk"
+  },
+  {
+    "name": "Подслушано Раменки| Проспект Вернадского| Москва",
+    "handle": "podslushano_afisha_moskva12"
+  },
+  {
+    "name": "Большая перемена | Москва",
+    "handle": "bolshayaperemena_msk"
+  },
+  {
+    "name": "Подслушано Мытищи | Королев | Новости Москва",
+    "handle": "podslushano_afisha_moskvacvao6"
+  },
+  {
+    "name": "Подслушано Химки | Сходня Афиша Новости Москва",
+    "handle": "podslushano_afisha_moskvacao9"
+  },
+  {
+    "name": "Марфино СВАО М125",
+    "handle": "club69102960"
+  },
+  {
+    "name": "Беговой & Хорошевка М125",
+    "handle": "public75237222"
+  },
+  {
+    "name": "Культурный центр «Московский»",
+    "handle": "ccsmoskovsky"
+  },
+  {
+    "name": "Отель \"Москва\" в Санкт-Петербурге",
+    "handle": "hotelmoscowspb"
+  },
+  {
+    "name": "Покровское-Стрешнево М125",
+    "handle": "club73993392"
+  },
+  {
+    "name": "Куркино СЗАО М125",
+    "handle": "club68439176"
+  },
+  {
+    "name": "Ломоносовский Москва М125",
+    "handle": "club72408021"
+  },
+  {
+    "name": "ОРФ - ПОДХОД. Москва.",
+    "handle": "cluborfmoscow"
+  },
+  {
+    "name": "Московская епархия-РПЦ",
+    "handle": "moskovskaya_yeparkhiya_official"
+  },
+  {
+    "name": "Подслушано Красногорск| Нахабино| Новости Москва",
+    "handle": "podslushano_afisha_moskvaczao3"
+  },
+  {
+    "name": "ФК «Динамо-2» Москва",
+    "handle": "fcdynamo2"
+  },
+  {
+    "name": "Израильский Культурный Центр «Натив» в Москве",
+    "handle": "icc_msk"
+  },
+  {
+    "name": "Экскурсионные поездки в Москву",
+    "handle": "excursions_to_moscow"
+  },
+  {
+    "name": "Ультрас ЦСКА Москва",
+    "handle": "cska_moscow_fanatic"
+  },
+  {
+    "name": "Велосипедизация Москвы",
+    "handle": "i_bike_msk"
+  },
+  {
+    "name": "АРХ МОСКВА",
+    "handle": "arch_moscow"
+  },
+  {
+    "name": "Южнопортовый - Автозаводская - ЗИЛ | М125",
+    "handle": "public90102949"
+  },
+  {
+    "name": "Объединение культурных и досуговых центров ЮЗАО",
+    "handle": "atlant.uzao"
+  },
+  {
+    "name": "Фотограф беременности Москва",
+    "handle": "art.photo.moscow"
+  },
+  {
+    "name": "Шаржи на заказ в Москве. Шаржи по фотографии",
+    "handle": "foto_na_holste_moscow"
+  },
+  {
+    "name": "Центр \"Регион\", бухгалтерские услуги в Москве",
+    "handle": "buh_msk"
+  },
+  {
+    "name": "Парк развлечений «Фанки Таун» в Москве",
+    "handle": "funkytown_moscow"
+  },
+  {
+    "name": "Попутчик Чебоксары Москва",
+    "handle": "cheboksarymoskvapoputchiki"
+  },
+  {
+    "name": "Мисти Парк | Москва | Детские праздники",
+    "handle": "mistypark_msk"
+  },
+  {
+    "name": "#ActivePeople_MSK| Москва |Вечеринки Отдых Афиша",
+    "handle": "activepeople_msk"
+  },
+  {
+    "name": "ИНДИВИДУАЛЬНЫЕ ЗАНЯТИЯ В КЛУБЕ ‹‹БОЕЦ›› |МОСКВА",
+    "handle": "sportclub_boec_moscow"
+  },
+  {
+    "name": "ГАПОУ МО \"Профессиональный колледж \"Московия\"",
+    "handle": "college_moskovia"
+  },
+  {
+    "name": "Подмосковное Время. Новости региона.",
+    "handle": "pdmsk_time"
+  },
+  {
+    "name": "Московское здоровье",
+    "handle": "moshealth"
+  },
+  {
+    "name": "Бутово парк 2 Б - Дрожжино - Щербинка Соседи",
+    "handle": "butovopark2b_drozhzhino"
+  },
+  {
+    "name": "Басманный крут | М125",
+    "handle": "public75237524"
+  },
+  {
+    "name": "DETECTIVE Party | Детективная игра | Москва",
+    "handle": "detectivepartymsk"
+  },
+  {
+    "name": "Нижегородский | Нижегородка | М125",
+    "handle": "public90102735"
+  },
+  {
+    "name": "Спартак Москва | ФАНЫ",
+    "handle": "fcsmfansfromoscow"
+  },
+  {
+    "name": "ЦБС Московского района Санкт-Петербурга",
+    "handle": "cbs_msk"
+  },
+  {
+    "name": "Эстетичные заметки о Москве",
+    "handle": "aesthetics__moscow"
+  },
+  {
+    "name": "Арбат - Смоленская - Кропоткинская | М125",
+    "handle": "myarbat"
+  },
+  {
+    "name": "Грибы в Подмосковье",
+    "handle": "gribi_v_podmoskovje"
+  },
+  {
+    "name": "Тверская Патриаршие Б.Никитская | М125",
+    "handle": "public74950854"
+  },
+  {
+    "name": "Мафия < DOMUS > Москва",
+    "handle": "domus_msk"
+  },
+  {
+    "name": "Медитация и йога I Москва. Искусство жизни",
+    "handle": "artofliving.moscow"
+  },
+  {
+    "name": "ИНТЕГРАЦИЯ’27 Москва",
+    "handle": "integration_moscow"
+  },
+  {
+    "name": "Пища Жизни Москва |Благотворительная Организация",
+    "handle": "ffl_moscow"
+  },
+  {
+    "name": "Департамент ЖКХ Москвы",
+    "handle": "dgkhmoscow"
+  },
+  {
+    "name": "Высшая Школа ИСБ | Москва",
+    "handle": "hmbschoolmoscow"
+  },
+  {
+    "name": "Мещанский | Проспект Мира. ЦАО | М125",
+    "handle": "mesmos"
+  },
+  {
+    "name": "Банкетный зал. Кейтеринг \"Московский\" Киров",
+    "handle": "cafe.moskovskay"
+  },
+  {
+    "name": "GLAMOUR Новомосковск",
+    "handle": "glamour_nmsk"
+  },
+  {
+    "name": "Доска объявлений Зеленоград",
+    "handle": "2zelenograd"
+  },
+  {
+    "name": "Кинотеатр города Новосокольники ДК Воровского",
+    "handle": "center_kino_novosokolniki"
+  },
+  {
+    "name": "Красносельский район Москвы | М125",
+    "handle": "club73994693"
+  },
+  {
+    "name": "Попутчики Чебоксары Москва",
+    "handle": "cheboksary.moskva"
+  },
+  {
+    "name": "Халтура Москва",
+    "handle": "haltura.moskva"
+  },
+  {
+    "name": "Школа танцев DANCE - Хастл в Москве",
+    "handle": "danceschool.moscow"
+  },
+  {
+    "name": "Грибы и ягоды в Подмосковье 2026",
+    "handle": "griby_i_yagody_v_podmoskove"
+  },
+  {
+    "name": "Колледжи Москвы",
+    "handle": "collegemoscow"
+  },
+  {
+    "name": "Удаление вмятин без покраски PDR Москва",
+    "handle": "bezpokras_msk"
+  },
+  {
+    "name": "Все конкурсы, подарки за репост Москва",
+    "handle": "all_contests_moscow"
+  },
+  {
+    "name": "ГБУ ДО «ФСО «Юность Москвы»",
+    "handle": "youthmoscow_mossport"
+  },
+  {
+    "name": "Галактика 2.0 | ВДНХ",
+    "handle": "galakticamoscow"
+  },
+  {
+    "name": "Стилист Анна Московцева",
+    "handle": "buro_anna_moskovtseva"
+  },
+  {
+    "name": "Автоярмарка \"МОСКОВСКАЯ\" Великий Новгород",
+    "handle": "autoyarmarkamoskovskaya"
+  },
+  {
+    "name": "Бутово Парк (Бутово Парк1,2,2Б,2В,Вост. Бутово)",
+    "handle": "butovopark123"
+  },
+  {
+    "name": "Москва-98",
+    "handle": "moscow98_mossport"
+  },
+  {
+    "name": "Интеллектуальные среды. Москва",
+    "handle": "insred_moscow"
+  },
+  {
+    "name": "Флоу | Flow | Москва | Cёрфинг | Аэротруба",
+    "handle": "flow.moscow"
+  },
+  {
+    "name": "CENTER FITNESS Зеленоград",
+    "handle": "centerfitness_zelenograd"
+  },
+  {
+    "name": "ЖК МОСКОВСКИЙ - объявления и новости",
+    "handle": "gk_moskovsky"
+  },
+  {
+    "name": "Медицинские сёстры Москвы (РООМС)",
+    "handle": "rooms_moscow"
+  },
+  {
+    "name": "KIMBERLY CUP | ЕФЛ г.Москва и Московская область",
+    "handle": "efl_moscow"
+  },
+  {
+    "name": "Капля Химчистка мебели Москва и МО",
+    "handle": "himchistka_kaplya_msk"
+  },
+  {
+    "name": "Московский центр боевых искусств",
+    "handle": "mcbi_moskomsporta"
+  },
+  {
+    "name": "Моя Москва. Куда сходить в Москве?",
+    "handle": "gorog_moskva"
+  },
+  {
+    "name": "КиберМосква-ЦИФРОВЫЕ ВОЛОНТЕРЫ",
+    "handle": "cybermsk"
+  },
+  {
+    "name": "Лазерная АФТ эпиляция Москва, Подольск",
+    "handle": "aft_epilyaciy_moscow"
+  },
+  {
+    "name": "Норвежский Парк (верёвочный парк) | Москва",
+    "handle": "norwayparkmsk"
+  },
+  {
+    "name": "Бутово Парк 2Б",
+    "handle": "butovopark2b"
+  },
+  {
+    "name": "Кадровый центр Подмосковья",
+    "handle": "cznpodmoscow"
+  },
+  {
+    "name": "International Gym| Детская гимнастика| Москва",
+    "handle": "igym_moscow"
+  },
+  {
+    "name": "Московская медицина. Cito",
+    "handle": "mmcito"
+  },
+  {
+    "name": "ДнД в Москве | Столп Титанов",
+    "handle": "dnd_moskva"
+  },
+  {
+    "name": "ТАНЦЕВАЛЬНЫЙ АЛЬЯНС МОСКВЫ",
+    "handle": "dancealliancemoscow"
+  },
+  {
+    "name": "Банк еды «Русь» МОСКВА и МО",
+    "handle": "foodbankrusmoscow"
+  },
+  {
+    "name": "КОТЯТА, КОТЫ, КОШКИ В ДАР! МОСКВА И МО.",
+    "handle": "catsinhousemoscow"
+  },
+  {
+    "name": "ЭКОПОДМОСКОВЬЕ / ECOPODMOSKOVIE",
+    "handle": "ecopodmoskovie"
+  },
+  {
+    "name": "InForm • Функционал • Зеленоградск (ПроФитнес)",
+    "handle": "fitness_zelenogradsk"
+  },
+  {
+    "name": "Гитарная школа №1 - Москва и МО (25 адресов)",
+    "handle": "guitarschool_1msk"
+  },
+  {
+    "name": "Московская торгово-промышленная палата / МТПП",
+    "handle": "moscow_tpp"
+  },
+  {
+    "name": "Подслушано Чертаново Северное",
+    "handle": "chertanovos"
+  },
+  {
+    "name": "Концерты,Афиша,Фестивали,Выставки, Москва",
+    "handle": "afichamoscow2015"
+  },
+  {
+    "name": "Форель из Карелии в Москве",
+    "handle": "forel_moscow"
+  },
+  {
+    "name": "МАУ ЦДО \"Дом Москвы\" г.Балахна",
+    "handle": "dommoskvi"
+  },
+  {
+    "name": "Хелипорт Москва / Heliport Moscow / Вертолеты",
+    "handle": "heliportmoscow"
+  },
+  {
+    "name": "Подслушано Чертаново Центральное",
+    "handle": "chertanovotsentr"
+  },
+  {
+    "name": "АСТИ МИТРЕЛЬ (питомник собак в Москве)",
+    "handle": "aussie_in_moscow"
+  },
+  {
+    "name": "Фотограф Юля Дударева (Москва, Спб, Калуга)",
+    "handle": "foto_kaluga_moskva"
+  },
+  {
+    "name": "CAR-BUSTER|Диагностика|Чип-тюнинг|Москва",
+    "handle": "diagnostics_chiptuning_moscow"
+  },
+  {
+    "name": "БАРКРАФТ | Новомосковск",
+    "handle": "barcraft_novomoskovsk"
+  },
+  {
+    "name": "Библиотеки 107, 116, 123 ОКЦ ЮВАО",
+    "handle": "lib_uvao_nizegorod"
+  },
+  {
+    "name": "Я умею | Москва",
+    "handle": "ican__moscow"
+  },
+  {
+    "name": "Добро.Центр в Московском",
+    "handle": "dobrovmoskovskom"
+  },
+  {
+    "name": "Рыбалка в Тульской области, Новомосковский район",
+    "handle": "fishing_nmsk"
+  },
+  {
+    "name": "Новомосковский Юридический Колледж (ЮПК)",
+    "handle": "policecollege.nmsk"
+  },
+  {
+    "name": "Московский культурный центр «Северное Чертаново»",
+    "handle": "chertanovocc"
+  },
+  {
+    "name": "фотостудия Чердак Новомосковск",
+    "handle": "cherdak_nmsk"
+  },
+  {
+    "name": "Электрик Москва",
+    "handle": "electriccompanymoscow"
+  },
+  {
+    "name": "Российский центр капоэйры - Капоэйра в Москве",
+    "handle": "cdo.moscow"
+  },
+  {
+    "name": "Московский продюсерский центр \"Арена\"",
+    "handle": "arena_moscow_fest"
+  },
+  {
+    "name": "Образовательный центр \"ИРИЦА\" | Москва",
+    "handle": "iritsa_msk"
+  },
+  {
+    "name": "Обшивка балконов | Балкон Групп | Москва",
+    "handle": "balkon_grupp_moscow"
+  },
+  {
+    "name": "ARSSC | Просмотры матчей Арсенала в Москве",
+    "handle": "arsscmoscow"
+  },
+  {
+    "name": "Зеленоград Объявления",
+    "handle": "24zelenograd"
+  },
+  {
+    "name": "Ксенон-Сервис автосвет, ремонт фар Москва САО",
+    "handle": "xenonservicemsk"
+  },
+  {
+    "name": "Фитнес Москва",
+    "handle": "fitnes_city_moskva"
+  },
+  {
+    "name": "Gabbiano | Свадебный салон в Москве",
+    "handle": "gabbiano_msk"
+  },
+  {
+    "name": "Афиша Москвы - анонсы событий",
+    "handle": "afishamoscow24"
+  },
+  {
+    "name": "Единая Россия ЮЗАО г.Москвы",
+    "handle": "eruzao"
+  },
+  {
+    "name": "Грузчики Москва! Грузчики от 2000 руб.",
+    "handle": "gruzchiki_moskwa"
+  },
+  {
+    "name": "Хореография в художественной гимнастике. Москва",
+    "handle": "choreographer_msk"
+  },
+  {
+    "name": "Лента новостей Москвы Z Новости Москвы",
+    "handle": "msknewsnet"
+  },
+  {
+    "name": "Хилтон Москва Ленинградская",
+    "handle": "hiltonmoscow"
+  },
+  {
+    "name": "Парикмахер-колорист Дария Кукушина Москва",
+    "handle": "coloristamoskva"
+  },
+  {
+    "name": "Люблинский парк | Марьино ГК ПИК",
+    "handle": "msk_jklublinskiipark"
+  },
+  {
+    "name": "Детективная игра «Detectit» | Москва",
+    "handle": "detectit_msk"
+  },
+  {
+    "name": "Бесплатная Доска Объявлений МОСКВА",
+    "handle": "doskamoskow"
+  },
+  {
+    "name": "НАВИГАТОРЫ ДЕТСТВА | Московский район | СПБ",
+    "handle": "activespbmsk"
+  },
+  {
+    "name": "Москва - мой город!",
+    "handle": "mskmygorod"
+  },
+  {
+    "name": "БРАЗИЛЬСКОЕ ДЖИУ ДЖИТСУ ГРЕЙСИ БАРРА МОСКВА",
+    "handle": "graciebarramoscow"
+  },
+  {
+    "name": "Богатырь-фитнес-Москва",
+    "handle": "bogatyrmoscow"
+  },
+  {
+    "name": "АРТ-ВЕЧЕРИНКИ МОСКВА",
+    "handle": "art_club.moscow"
+  },
+  {
+    "name": "Haval | КорсГрупп | Новомосковск",
+    "handle": "haval_nmsk"
+  },
+  {
+    "name": "Новогоднее шоу «Школа Снежной Королевы» | Москва",
+    "handle": "elkadream_msk"
+  },
+  {
+    "name": "Дороги Московской области",
+    "handle": "idzhmoscowobl"
+  },
+  {
+    "name": "ФК Интер Москва (FC Inter Moscow)",
+    "handle": "fcintermoscow"
+  },
+  {
+    "name": "COLIZEUM Camp Кемерово Московский | Кибер арена",
+    "handle": "colizeum_camp_kemerovo_moskovsky"
+  },
+  {
+    "name": "ЖК Бутово Парк 2, Ленинский р-н, Дрожжино (ПИК)",
+    "handle": "msk_butovopark2"
+  },
+  {
+    "name": "ОТКРЫТИЕ РАСЧЕТНОГО СЧЕТА, РЕГИСТРАЦИЯ ООО И ИП",
+    "handle": "bankmoscowclub"
+  },
+  {
+    "name": "Кератин/Ботокс/Обучение Москва",
+    "handle": "botox_keratin_moscow_1"
+  },
+  {
+    "name": "ЖК Первый Московский Город парк",
+    "handle": "msk_gorodpark"
+  },
+  {
+    "name": "От Мамы к Маме | Москва",
+    "handle": "dlya_mam_moscow"
+  },
+  {
+    "name": "Бон Тур | Москва",
+    "handle": "bontourmsk"
+  },
+  {
+    "name": "Гольяново",
+    "handle": "golyanovo_vao_mos"
+  },
+  {
+    "name": "Крюковские ведомости | Новости Зеленограда",
+    "handle": "krukovo_vedomosti"
+  },
+  {
+    "name": "\"МОСКОВИЯ\" Клуб раннего развития г. Ульяновск",
+    "handle": "club_moskovia73"
+  },
+  {
+    "name": "Библиотека №8 имени А.П. Чехова, г. Москва",
+    "handle": "chehovka_msk"
+  },
+  {
+    "name": "Савёлки | Зеленоград",
+    "handle": "gazeta_savelki"
+  },
+  {
+    "name": "Вести Матушкино | Новости Зеленограда",
+    "handle": "vesti_matushkino"
+  },
+  {
+    "name": "АФРОКУДРИ | АФРОЛОКОНЫ | МОСКВА",
+    "handle": "afrostar_msk"
+  },
+  {
+    "name": "Час Москвы (экскурсии по Москве)",
+    "handle": "hour_moscow"
+  },
+  {
+    "name": "Август-климат — кондиционеры в Москве",
+    "handle": "condicionery_moskva"
+  },
+  {
+    "name": "Клубника в шоколаде Москва,МО/cosmoberry.moscow",
+    "handle": "cosmoberry.moscow"
+  },
+  {
+    "name": "Гимназия №13 г. Новомосковска",
+    "handle": "gimn13_nmsk"
+  },
+  {
+    "name": "Холидей Инн Москва Сокольники",
+    "handle": "holidayinmoscowsokolniki"
+  },
+  {
+    "name": "Управа района Замоскворечье города Москвы",
+    "handle": "upravazmsk"
+  },
+  {
+    "name": "ООО \"ЖКС №3 Московского района\"",
+    "handle": "gks3msk"
+  },
+  {
+    "name": "УФК по г. Москве",
+    "handle": "moscow_ufk"
+  },
+  {
+    "name": "CUBADANCE FAMILY | Зеленоград | Солнечногорск",
+    "handle": "cubadance_zelenograd"
+  },
+  {
+    "name": "STAND UP AFISHA. Бесплатный стендап в Москве",
+    "handle": "standup_afishamsk"
+  },
+  {
+    "name": "ЖК Лесопарковый (ЮАО, Южное Чертаново)",
+    "handle": "msk_lesoparkovyi"
+  },
+  {
+    "name": "Социальные дома Москвы",
+    "handle": "internatymoskvy"
+  },
+  {
+    "name": "ДИАМАНТ Москва - Школа Фотомоделей",
+    "handle": "diaphmoskow"
+  },
+  {
+    "name": "Московское косплей-сообщество",
+    "handle": "cosplay_msk"
+  },
+  {
+    "name": "Стенд Warhammer 40000: всего лишь люди (Москва)",
+    "handle": "40kmoscow"
+  },
+  {
+    "name": "Гуламта | Студенческое объединение в Москве",
+    "handle": "gulamta_msk"
+  },
+  {
+    "name": "ARTSPACE - АРТ ВЕЧЕРИНКИ В МОСКВЕ",
+    "handle": "artspace_moscow"
+  },
+  {
+    "name": "Управа района Восточное Измайлово города Москвы",
+    "handle": "vostochnoeizmailovouprava"
+  },
+  {
+    "name": "[77] Объявления г. Москва",
+    "handle": "4vito_moscow"
+  },
+  {
+    "name": "Доска объявлений Москва",
+    "handle": "doska_obyavleni_moscow"
+  },
+  {
+    "name": "Перевозка животных Москва-Архангельск-Москва",
+    "handle": "animaltrips_arhangelsk_moskva"
+  },
+  {
+    "name": "Cheese please msk экспресс фотосессии в Москве",
+    "handle": "cheese_please_msk"
+  },
+  {
+    "name": "Москва 24 новости",
+    "handle": "moskwa.news"
+  },
+  {
+    "name": "Официальная группа ДЭИР - Москва",
+    "handle": "deir_moscow"
+  },
+  {
+    "name": "Управа района Северное Тушино города Москвы",
+    "handle": "upravasevernoetushino"
+  },
+  {
+    "name": "Квест-шоу Тайна Форта |Москва (ex Красногорск)",
+    "handle": "fortboyard_msk_mo"
+  },
+  {
+    "name": "Гончарная мастерская Chalet Studio | Москва",
+    "handle": "chaletstudiomoscow"
+  },
+  {
+    "name": "Московская Школа Капоэйры CORDÃO DE OURO",
+    "handle": "capoeiramoscow"
+  },
+  {
+    "name": "Москва на ладошке | Экскурсии для школьников",
+    "handle": "detskie_excursii_msk"
+  },
+  {
+    "name": "Шатер \"ЗАЛЕСЬЕ\" Новомосковск",
+    "handle": "club_zalesie_nmsk"
+  },
+  {
+    "name": "Бутово | ЮЗАО",
+    "handle": "butovo_uzao"
+  },
+  {
+    "name": "Доска объявлений г. Москва",
+    "handle": "doska_obyavlenii_moskva"
+  },
+  {
+    "name": "Школа 49 Москва",
+    "handle": "49msk"
+  },
+  {
+    "name": "Центр культуры \"Подмосковье\"",
+    "handle": "dkpodmoskovie"
+  },
+  {
+    "name": "ООО \"ЖКС №2 Московского района\"",
+    "handle": "gks2msk"
+  },
+  {
+    "name": "МОСКВА. Чистки Токаревой Н.П. Офиц. группа",
+    "handle": "i.bereginya.moskva"
+  },
+  {
+    "name": "ДО «ДОН»| Движение Первых | Новомосковск",
+    "handle": "don_nmsk"
+  },
+  {
+    "name": "Архитектура и улицы Москвы",
+    "handle": "empire.moscow"
+  },
+  {
+    "name": "Истра Коттедж | База отдыха",
+    "handle": "istracottagemsk"
+  },
+  {
+    "name": "ЭтноМосква ॐ Творчество и Саморазвитие ॐ",
+    "handle": "etnomoscow"
+  },
+  {
+    "name": "Управа Таганского района города Москвы",
+    "handle": "uprava_taganka"
+  },
+  {
+    "name": "Бретонские народные танцы в Москве",
+    "handle": "bretondancemsk"
+  },
+  {
+    "name": "Чио Чио — Москва | Стрижки от 500₽",
+    "handle": "chiochio_moskva"
+  },
+  {
+    "name": "ПОПУТЧИКИ ЧЕБОКСАРЫ ➤ МОСКВА",
+    "handle": "chebmoscow21"
+  },
+  {
+    "name": "Автобус Алчевск-Москва-Алчевск",
+    "handle": "alchevsk.moskva"
+  },
+  {
+    "name": "Управа района Ростокино города Москвы",
+    "handle": "upravarostokinosvao"
+  },
+  {
+    "name": "РСОО \"Федерация флорбола Московской области\"",
+    "handle": "floorballmoscowregion"
+  },
+  {
+    "name": "Ресницы, брови,обучение Flexcellence(Зеленоград)",
+    "handle": "flexcellence_zelenograd"
+  },
+  {
+    "name": "CyberX | Зеленоград | Компьютерный клуб",
+    "handle": "cyberx_zelenograd"
+  },
+  {
+    "name": "АвторазборкаНовомосковск",
+    "handle": "autorazbornmsk"
+  },
+  {
+    "name": "Баня \"Рок-стар\" на Московской. г. Орёл",
+    "handle": "banianamoscowskoi155"
+  },
+  {
+    "name": "Доска объявлений Москва",
+    "handle": "doska_moskvva"
+  },
+  {
+    "name": "DISCOVER MOSCOW | Культурная Москва",
+    "handle": "discover_moskva"
+  },
+  {
+    "name": "Московская группа Движений Гурджиева",
+    "handle": "gurdjieff_movements_moscow"
+  },
+  {
+    "name": "Федерация Греко-римской борьбы г. Зеленоград",
+    "handle": "grekorimskaya_borba_zelenograd"
+  },
+  {
+    "name": "Бобби Дэззлер - Москва, Сретенский Бульвар",
+    "handle": "bobby_dazzler_moscow"
+  },
+  {
+    "name": "Детская музыкальная школа №1 Новомосковск",
+    "handle": "dmsh1nmoskovsk"
+  },
+  {
+    "name": "Настройка и ведение контекстной рекламы Москва",
+    "handle": "context.moscow"
+  },
+  {
+    "name": "Школа вокала и музыки Арт-Фа в Москве",
+    "handle": "artfa_msk"
+  },
+  {
+    "name": "Hobby Games — Зеленоград — Настольные игры",
+    "handle": "hobbygames_zelenograd"
+  },
+  {
+    "name": "Цветочный календарь Москва и Петербург",
+    "handle": "plant_events_mskspb"
+  },
+  {
+    "name": "ГАК с. Московское",
+    "handle": "gak_moskovskoe"
+  },
+  {
+    "name": "Зеленоград сегодня",
+    "handle": "zelenograd.news"
+  },
+  {
+    "name": "КьютКейкс / - торты на заказ- МОСКВА/ МЫТИЩИ",
+    "handle": "cute_cakes_msk"
+  },
+  {
+    "name": "гнилаялирика | 29.11 – Москва | Свобода",
+    "handle": "gnillirika_msk"
+  },
+  {
+    "name": "Клуб дзюдо, самбо «Барсы» Москва",
+    "handle": "barsy_msk"
+  },
+  {
+    "name": "Московское Автошоу",
+    "handle": "autoshow.moscow"
+  },
+  {
+    "name": "Бабушкинский | СВАО",
+    "handle": "babushkinskiy_svao"
+  },
+  {
+    "name": "Crown Club Москвы и ЦФО (Toyota Crown)",
+    "handle": "crownclubmsk"
+  },
+  {
+    "name": "ЦКиД \"Москворецкий\" | Воскресенск",
+    "handle": "ckidmoskvoreckiy"
+  },
+  {
+    "name": "Сокольники | Богородское",
+    "handle": "sokolniki_bogorodskoe"
+  },
+  {
+    "name": "Управа района Крылатское города Москвы",
+    "handle": "krylatskoemos"
+  },
+  {
+    "name": "Дагестанцы в Москве Кавказцы Чеченцы в Москве",
+    "handle": "dagi_v_moskve"
+  },
+  {
+    "name": "Мы живём в Москве",
+    "handle": "fullmoscow"
+  },
+  {
+    "name": "Компас событий. МОСКВА",
+    "handle": "comoscow"
+  },
+  {
+    "name": "Тушино Строгино Щукино Хорошёво-Мнёвники",
+    "handle": "hm_szao"
+  },
+  {
+    "name": "Отдам, продам, сниму, сдам. Москва (Мск)",
+    "handle": "bbs_moscow"
+  },
+  {
+    "name": "БАЛКОННЫЙ ДОМ | ОБШИВКА БАЛКОНОВ | МОСКВА 1",
+    "handle": "balkon_dom_moscow1"
+  },
+  {
+    "name": "Союзмультпарк | ВДНХ | Москва",
+    "handle": "souzmultpark.vdnh"
+  },
+  {
+    "name": "Чёрный список Москва | Отзывы в Москве",
+    "handle": "chsmoscow77"
+  },
+  {
+    "name": "\"АмБар\" кафе, г.Зеленоградск",
+    "handle": "ambarzelenogradsk"
+  },
+  {
+    "name": "Бухгалтерские услуги г. Москва",
+    "handle": "buhexpert_msk"
+  },
+  {
+    "name": "РО \"ДОСААФ России\" города Москвы",
+    "handle": "dosaafmoscow"
+  },
+  {
+    "name": "AFL Москва | Северо-Запад",
+    "handle": "aflszao"
+  },
+  {
+    "name": "Балконы и лоджии | Остекление и отделка | Москва",
+    "handle": "balkoni_moscow"
+  },
+  {
+    "name": "ШОУ НА СВАДЬБУ АРТИСТЫ НА ПРАЗДНИК МОСКВА.",
+    "handle": "barmanshowmoscow"
+  },
+  {
+    "name": "Экскурсии Fox-Тур | Москва и МО",
+    "handle": "foxtourmsk"
+  },
+  {
+    "name": "''Культурный город'' - Москва.",
+    "handle": "culture.moscow"
+  },
+  {
+    "name": "ЭтноМосква: полевой дневник",
+    "handle": "etnomoskva"
+  },
+  {
+    "name": "Дискусы - Москва",
+    "handle": "discus.fish.moscow"
+  },
+  {
+    "name": "Красота Москва | Мастер & Модель | Бесплатно",
+    "handle": "beauty.moscow777"
+  },
+  {
+    "name": "АЙСЕК в Москве | Международные программы",
+    "handle": "aiesecmoscow"
+  },
+  {
+    "name": "Птицы Москвы и Подмосковья",
+    "handle": "birdsmoscow"
+  },
+  {
+    "name": "ЛисаПарк | Первый авторский театр | Москва",
+    "handle": "lisapark_moscow"
+  },
+  {
+    "name": "Торты | Бенто - торты | Десерты Москва",
+    "handle": "bentocake_msk"
+  },
+  {
+    "name": "Экскурсии по Москве",
+    "handle": "excursionsmoscowbuyy"
+  },
+  {
+    "name": "Продукты из Казахстана «Баурсак» | Москва",
+    "handle": "baursakmsk"
+  },
+  {
+    "name": "Ателье Интерьеров | Поставщик | Москва",
+    "handle": "interio_moscow"
+  },
+  {
+    "name": "AF Школа кизомбы | Москва",
+    "handle": "afrofusionmsk"
+  },
+  {
+    "name": "Доска объявлений | FAIR | Объявления Москва",
+    "handle": "doska_moscow_1"
+  },
+  {
+    "name": "Фонд «Московское время»",
+    "handle": "fondmoscowtime"
+  },
+  {
+    "name": "Лазерная эпиляция в Москве",
+    "handle": "inside_lazer_msk"
+  },
+  {
+    "name": "Посольство Республики Индонезии в Москве",
+    "handle": "indonesiainmoscow"
+  },
+  {
+    "name": "ACARI CIAR™ Москва - корма для собак и кошек",
+    "handle": "acari_ciar_moskva"
+  },
+  {
+    "name": "Фестиваль Восточного Танца БАСТЕТ в Москве",
+    "handle": "bastetmoscow"
+  },
+  {
+    "name": "АССК России | Москва",
+    "handle": "asskr.moscow"
+  },
+  {
+    "name": "CyberX | Москва Медынская | Компьютерный клуб",
+    "handle": "cyberx.msk.medynskaya"
+  },
+  {
+    "name": "Добавь в друзья . Москва",
+    "handle": "dobavdryzeimoskva"
+  },
+  {
+    "name": "Бард-афиша Московского региона",
+    "handle": "bardmoskva"
+  },
+  {
+    "name": "Спидвей Москва",
+    "handle": "clubspeedwaymoscow"
+  },
+  {
+    "name": "Центр Рукопашного Боя (ЦРБ ЮВАО г.Москва)(Рукопа",
+    "handle": "crb_uvao"
+  },
+  {
+    "name": "Афрокосы / Афрокудри Москва Тверь",
+    "handle": "afrokosimsk"
+  },
+  {
+    "name": "foxtrainingmsk | Дрессировка собак Москва",
+    "handle": "foxtrainingmsk"
+  },
+  {
+    "name": "ГУСАРСКАЯ БАЛЛАДА ДУБКИ ОДИНЦОВО ЛЕСНОЙ ГОРОД",
+    "handle": "clubmoscowregion"
+  },
+  {
+    "name": "Болельщики ГК Луч Москва",
+    "handle": "gk_luch_moscow"
+  },
+  {
+    "name": "Любители астрономии и космонавтики - Подмосковье",
+    "handle": "astro_moscowregion"
+  },
+  {
+    "name": "ККИ Берсерк. Турниры в Москве",
+    "handle": "berserk_moscow"
+  },
+  {
+    "name": "Федерация Армрестлинга города Москвы",
+    "handle": "armwrestlingmoscow"
+  },
+  {
+    "name": "COLIZEUM ВДНХ | Компьютерный клуб",
+    "handle": "colizeum_vdnh"
+  },
+  {
+    "name": "Сборная России по футболу",
+    "handle": "teamrussia"
+  },
+  {
+    "name": "Российский футбольный союз | РФС",
+    "handle": "rfsruofficial"
+  },
+  {
+    "name": "Национальная служба новостей - НСН",
+    "handle": "nsn"
+  },
+  {
+    "name": "Музей космонавтики",
+    "handle": "kosmo_museum"
+  },
+  {
+    "name": "Театр имени Евгения Вахтангова",
+    "handle": "vakhtangov_theatre"
+  },
+  {
+    "name": "Музей русского импрессионизма",
+    "handle": "rusimp_su"
+  },
+  {
+    "name": "Государственный Кремлёвский Дворец",
+    "handle": "kremlinpalace"
+  },
+  {
+    "name": "РПЛ / Футбол России",
+    "handle": "metarpl"
+  },
+  {
+    "name": "Игромания Кино",
+    "handle": "igromania_kino"
+  },
+  {
+    "name": "Халтура Шабашка Нефтекамск",
+    "handle": "halturaneftekamsk"
+  },
+  {
+    "name": "Meta | Хоккей",
+    "handle": "hockeymeta"
+  },
+  {
+    "name": "Sports.kz — Спортивный портал Казахстана",
+    "handle": "kzsports"
+  },
+  {
+    "name": "Инцидент Усть-Илимск",
+    "handle": "incident_ustilimsk"
+  },
+  {
+    "name": "PARTY HARD | Дни Рождения | Праздники — МСК",
+    "handle": "hardpartymsk"
+  },
+  {
+    "name": "Новости кино | KinoNews.ru",
+    "handle": "kinonewsru"
+  },
+  {
+    "name": "Политехнический музей",
+    "handle": "polytechmuseum"
+  },
+  {
+    "name": "Concept Moscow",
+    "handle": "conceptmoscow"
+  },
+  {
+    "name": "АВИАПАРК",
+    "handle": "aviaparkmsk"
+  },
+  {
+    "name": "Ангуло / Angulo.Moscow",
+    "handle": "angulo.moscow"
+  },
+  {
+    "name": "Театр Моссовета",
+    "handle": "teatrmossoveta"
+  },
+  {
+    "name": "Русская шахматная школа",
+    "handle": "chessrussianmoscow"
+  },
+  {
+    "name": "Домострой Нефтекамск",
+    "handle": "domostroy_neftekamsk"
+  },
+  {
+    "name": "ХК \"Нефтехимик\" г. Нижнекамск (non_official)",
+    "handle": "hcneftekhimik_nizhnekamsk"
+  },
+  {
+    "name": "AFL | Футбольная лига",
+    "handle": "aflmoscow"
+  },
+  {
+    "name": "Daily Moscow",
+    "handle": "dailymoscowru"
+  },
+  {
+    "name": "Театр на Таганке",
+    "handle": "tagankatheatre"
+  },
+  {
+    "name": "Центр спортивных технологий Москомспорта",
+    "handle": "cst_moskomsport"
+  },
+  {
+    "name": "Big in Moscow / Мальчик за 40 / история и игры",
+    "handle": "biginmoscow"
+  },
+  {
+    "name": "Спорт день за днем",
+    "handle": "sportsdailyru"
+  },
+  {
+    "name": "Музей современной истории России",
+    "handle": "sovr.history"
+  },
+  {
+    "name": "ТРК «Европолис» Ростокино",
+    "handle": "europolis_msk"
+  },
+  {
+    "name": "Дворец творчества детей и молодёжи г.Нефтекамск",
+    "handle": "dtneftekamsk"
+  },
+  {
+    "name": "ЦМШ - Академия исполнительского искусства",
+    "handle": "cmsmoscow"
+  },
+  {
+    "name": "ЖК Пригород Лесное",
+    "handle": "msk_prigorod_lesnoe"
+  },
+  {
+    "name": "Городская Ферма",
+    "handle": "gorferma_vdnh"
+  },
+  {
+    "name": "Додо Пицца Нефтекамск",
+    "handle": "dodoneftekamsk"
+  },
+  {
+    "name": "СРМ — Collection Première Moscow",
+    "handle": "cpmoscow"
+  },
+  {
+    "name": "Богородское",
+    "handle": "msk_bogorodskoe"
+  },
+  {
+    "name": "Cake Me Moscow",
+    "handle": "cakeme.moscow"
+  },
+  {
+    "name": "ШКОЛА ЕДИНОБОРСТВ МСК ‹‹БОЕЦ››",
+    "handle": "moscowsportclubboec"
+  },
+  {
+    "name": "Музей нумизматики МНК",
+    "handle": "museum_mnk"
+  },
+  {
+    "name": "CanoeSport.ru - Гребля на байдарках и каноэ",
+    "handle": "canoesport"
+  },
+  {
+    "name": "Cosmoscow",
+    "handle": "cosmoscowfair"
+  },
+  {
+    "name": "Deep House Moscow",
+    "handle": "deephousemsk"
+  },
+  {
+    "name": "Доброцен Красноуфимск",
+    "handle": "dobrotsen_krasnoufimsk"
+  },
+  {
+    "name": "Голос спорта",
+    "handle": "sportvoice"
+  },
+  {
+    "name": "Интересный Красноуфимск",
+    "handle": "interesnyi_krasnoufimsk"
+  },
+  {
+    "name": "Комнатные Цветы, Животные, Нижнекамск",
+    "handle": "flowers_nizhnekamsk"
+  },
+  {
+    "name": "Spartak Moscow",
+    "handle": "forwardspartakmoscow"
+  },
+  {
+    "name": "Кинопарк Москино",
+    "handle": "kinopark_moscow"
+  },
+  {
+    "name": "Крымский спорт",
+    "handle": "crimeansport"
+  },
+  {
+    "name": "Фермерский дворик | Нефтекамск",
+    "handle": "fermerskoe_neftekamsk"
+  },
+  {
+    "name": "Monkey Park - детский парк развлечений",
+    "handle": "monkeypark_msk"
+  },
+  {
+    "name": "Вокруг света | Путешествия по России",
+    "handle": "vs_travel"
+  },
+  {
+    "name": "Халтура Краснокамск",
+    "handle": "halturakrasnokamsk"
+  },
+  {
+    "name": "ЭЛЕКТРОН Крымск",
+    "handle": "electronkrymsk"
+  },
+  {
+    "name": "КХК - Клуб Хоккейных Команд",
+    "handle": "hockey.moscow"
+  },
+  {
+    "name": "МУ \"БРОННИЦКИЕ НОВОСТИ\"",
+    "handle": "bntv_45"
+  },
+  {
+    "name": "Башмачок Нефтекамск",
+    "handle": "bashmachokneftekamsk"
+  },
+  {
+    "name": "ДомоСтрой | Красноуфимск",
+    "handle": "domostroy_krasnoufimsk"
+  },
+  {
+    "name": "Парк Яуза",
+    "handle": "public194070141"
+  },
+  {
+    "name": "Додо Пицца Краснокамск",
+    "handle": "dodokmsk"
+  },
+  {
+    "name": "Beverly Hills Moscow",
+    "handle": "beverly_hills_moscow"
+  },
+  {
+    "name": "Приют для собак \"Умка\" (Гальперина,20, Закамск)",
+    "handle": "dogzakamsk"
+  },
+  {
+    "name": "Birdwatching Moscow",
+    "handle": "birdwatching_moscow"
+  },
+  {
+    "name": "ТРК «Сити Молл» | Нижнекамск",
+    "handle": "citymallnkamsk"
+  },
+  {
+    "name": "Федерация хорового и вокального искусства",
+    "handle": "federationchoralvocalart"
+  },
+  {
+    "name": "Спортивная команда ”Imperial_horses_moscow\"",
+    "handle": "imperialhorsesmoscow"
+  },
+  {
+    "name": "Музыкальная жизнь",
+    "handle": "musliferu"
+  },
+  {
+    "name": "Моторспорт Экспо",
+    "handle": "motorsportexpo.moscow"
+  },
+  {
+    "name": "Управа района Коммунарка",
+    "handle": "upravakommunarka"
+  },
+  {
+    "name": "Город неравнодушных",
+    "handle": "gnmoscow"
+  },
+  {
+    "name": "Доброцен Краснокамск",
+    "handle": "dobrotsen_krasnokamsk"
+  },
+  {
+    "name": "Тульский футбол",
+    "handle": "tula_football"
+  },
+  {
+    "name": "Атом-спорт",
+    "handle": "atomsport_msk"
+  },
+  {
+    "name": "Crazy garage Krymsk",
+    "handle": "crazy_garage_krymsk"
+  },
+  {
+    "name": "Доброцен Нефтекамск",
+    "handle": "dobrotsen_neftekamsk"
+  },
+  {
+    "name": "ЦВЕТЫ 24/7 Красноуфимск НелАнж",
+    "handle": "flowerskrasnoufimsk"
+  },
+  {
+    "name": "Царскосельский публичный Дом Культуры",
+    "handle": "gutsait_moskovskaya20"
+  },
+  {
+    "name": "Дом культуры Коммунарка",
+    "handle": "dkkommunarka"
+  },
+  {
+    "name": "Клинические исследования",
+    "handle": "comed_moskov"
+  },
+  {
+    "name": "АЛГА| НЕФТЕКАМСК | ЗОНА АКТИВНОГО ОТДЫХА",
+    "handle": "alga_neftekamsk"
+  },
+  {
+    "name": "ДЕТСКО-ЮНОШЕСКАЯ СПОРТИВНАЯ ШКОЛА \"ЯНТАРЬ\"",
+    "handle": "fokzelenogradsk"
+  },
+  {
+    "name": "Рыболовный Нефтекамск-рыбалка в Нефтекамске",
+    "handle": "fisherneftekamsk"
+  },
+  {
+    "name": "Грибная аптека Ирины Филипповой",
+    "handle": "gribnayaaptekamsk"
+  },
+  {
+    "name": "Воздушная гимнастика, растяжка AirDanceMoscow",
+    "handle": "airdancemoscow"
+  },
+  {
+    "name": "МАУДО \"Центр детского творчества\" г. Краснокамск",
+    "handle": "cdt_krasnokamsk"
+  },
+  {
+    "name": "ЖК ДОМодедово Парк",
+    "handle": "msk_domodedovopark"
+  },
+  {
+    "name": "Выставка зооиндустрии \"ПаркЗоо\"",
+    "handle": "parkzoo_msk"
+  },
+  {
+    "name": "Кафе \"Дежавю\" Краснокамск / Роллы / Пиццы",
+    "handle": "cafe_dejavukrasnokamsk"
+  },
+  {
+    "name": "МБУ ДО \"Дворец детского (юношеского) творчества\"",
+    "handle": "ddutnmsk"
+  },
+  {
+    "name": "Журнал «Футбол»",
+    "handle": "sovsportru"
+  },
+  {
+    "name": "Курсы | Учебный центр | Краснокамск",
+    "handle": "curs_krasnokamsk"
+  },
+  {
+    "name": "МОАУ \"Башкирская гимназия\" г. Нефтекамск",
+    "handle": "bg.neftekamsk"
+  },
+  {
+    "name": "Академия китайского языка",
+    "handle": "chinese_msk"
+  },
+  {
+    "name": "ESTIEM Moscow",
+    "handle": "estiem_moscow"
+  },
+  {
+    "name": "ГКБ №31 им. академика Г.М. Савельевой",
+    "handle": "gkb31msk"
+  },
+  {
+    "name": "Додо Пицца Зеленокумск",
+    "handle": "dodozelenokumsk"
+  },
+  {
+    "name": "ЖК Оранж Парк | Котельники | ГК ПИК",
+    "handle": "msk_orangpark"
+  },
+  {
+    "name": "Нефтекамск Медцентр Академия Здоровья",
+    "handle": "academ18_neftekamsk"
+  },
+  {
+    "name": "НЕФТЕКАМСК | ФОТОСТУДИЯ ЦИКЛОРАМА",
+    "handle": "cyclorama.neftekamsk"
+  },
+  {
+    "name": "Детская школа искусств г. Нефтекамск",
+    "handle": "dschineftekamsk"
+  },
+  {
+    "name": "Чио Чио — Нижнекамск | Стрижки от 500₽",
+    "handle": "chiochio_nizhnekamsk"
+  },
+  {
+    "name": "Другие Миры | Another World | VR парк",
+    "handle": "anotherworld.nizhnekamsk"
+  },
+  {
+    "name": "ЖК Прима Парк",
+    "handle": "msk_primapark"
+  },
+  {
+    "name": "Ё-Фест - Фестиваль про буквы",
+    "handle": "efestmsk"
+  },
+  {
+    "name": "fotobus.msk",
+    "handle": "fotobusmsk"
+  },
+  {
+    "name": "CHERDAK|Краснокамск",
+    "handle": "cherdak_krasnokamsk"
+  },
+  {
+    "name": "Школа Скорочтения IQ007 Нефтекамск",
+    "handle": "iq007neftekamsk"
+  },
+  {
+    "name": "ЖК Город Счастья | Домодедово",
+    "handle": "msk_gorodschastiya"
+  },
+  {
+    "name": "FUDO MYO DOJO Будзинкан МСК. НИНДЗЯ. NINJA.",
+    "handle": "bujinkanmoscow"
+  },
+  {
+    "name": "Едем в Красноуфимск",
+    "handle": "edemvkrasnoufimsk"
+  },
+  {
+    "name": "Игровая комната Волшебный Дворик Красноуфимск.",
+    "handle": "detckuiclubkrasnoufimsk"
+  },
+  {
+    "name": "-/correct sound/- _Автозвук_Волоколамск",
+    "handle": "correct_sound_volokolamsk50"
+  },
+  {
+    "name": "Этажи | Недвижимость | Нефтекамск",
+    "handle": "etagi.neftekamsk"
+  },
+  {
+    "name": "The Gazette Fandom | Part: Moscow",
+    "handle": "gazette_msc"
+  },
+  {
+    "name": "ФЕДЕРАЦИЯ ДЕЯТЕЛЕЙ КУЛЬТУРЫ И ИСКУССТВА",
+    "handle": "fdkimoscow"
+  },
+  {
+    "name": "БУ Автозвук - Крымск || Абинск || Новороссийск",
+    "handle": "autozvykkrymsk123"
+  },
+  {
+    "name": "«Дом культуры железнодорожников»",
+    "handle": "dkzhnovomoskovsk"
+  },
+  {
+    "name": "Мастер и модель Нефтекамск 🫶",
+    "handle": "club_model_neftekamsk"
+  },
+  {
+    "name": "ЖК Саларьево Парк (НАО, Новое-Переделкино)",
+    "handle": "msk_salarievopark"
+  },
+  {
+    "name": "COLIZEUM Коммунарка | Компьютерный клуб",
+    "handle": "colizeum_kommunarka"
+  },
+  {
+    "name": "Волоколамск Объявления",
+    "handle": "24volokolamsk"
+  },
+  {
+    "name": "Театр \"The BEST SHOW\" Ксении Сафи",
+    "handle": "bestshow_moscow"
+  },
+  {
+    "name": "Фотослужба \"Коммунарка\"",
+    "handle": "fotokommunarka"
+  },
+  {
+    "name": "Это Форель для Волоколамска",
+    "handle": "etoforelvolokolamsk"
+  },
+  {
+    "name": "Федерация Футбола Нижнекамска",
+    "handle": "gflnkamsk"
+  },
+  {
+    "name": "Мотоклуб \"BLACKSMITHS МС Moscow\"",
+    "handle": "blacksmiths_mc_moscow"
+  },
+  {
+    "name": "Футбольный Клуб Нефтекамск | г. Нефтекамск",
+    "handle": "footballneftekamsk"
+  },
+  {
+    "name": "Соляная пещера \"Дыхание моря\" Краснокамск",
+    "handle": "dyhanie_morya_krasnokamsk"
+  },
+  {
+    "name": "ЭнергоСнаб - энергия вашего мероприятия",
+    "handle": "energosnabmsk"
+  },
+  {
+    "name": "Доска объявлений Волоколамск",
+    "handle": "2volokolamsk"
+  },
+  {
+    "name": "Кинотеатр МАУК \"ДК им. И.И. Наймушина\"",
+    "handle": "center_kino_ustilimsk"
+  },
+  {
+    "name": "АНО ДоброМама_МСК",
+    "handle": "bf_dobromama_msk"
+  },
+  {
+    "name": "Официальная страница выставки Aquaflame",
+    "handle": "aquatherm_moscow"
+  },
+  {
+    "name": "Доска объявлений МСК",
+    "handle": "noticeboardmoscow"
+  },
+  {
+    "name": "МБОУ СОШ №25 Крымск",
+    "handle": "25schoolkrymsk"
+  },
+  {
+    "name": "Соседский центр Первый квартал",
+    "handle": "cc.brusnika_moscow"
+  },
+  {
+    "name": "Архитектурно-строительное бюро г. Зеленокумска",
+    "handle": "asb_zelenokumsk"
+  },
+  {
+    "name": "ГБУЗ \"Крымская ЦРБ\" МЗ КК",
+    "handle": "crbkrymsk"
+  },
+  {
+    "name": "Художественная гимнастика г.Нефтекамск",
+    "handle": "1rg_neftekamsk"
+  },
+  {
+    "name": "Skypark Moscow",
+    "handle": "skyparkmoscow"
+  },
+  {
+    "name": "MusicEvents.Moscow",
+    "handle": "musiceventsmoscow"
+  },
+  {
+    "name": "Сокольнический дом культуры",
+    "handle": "dk_sokolniki"
+  },
+  {
+    "name": "Доброцен Крымск",
+    "handle": "dobrotsen_krymsk"
+  },
+  {
+    "name": "Молодёжная палата района Марфино",
+    "handle": "mpmarfino"
+  },
+  {
+    "name": "Фермеры Садоводы Нижнекамск 2",
+    "handle": "fermerfood_nizhnekmsk"
+  },
+  {
+    "name": "ПОДГУЗНИКИ НЕФТЕКАМСК Аистёнок",
+    "handle": "aistenok.neftekamsk"
+  },
+  {
+    "name": "Пермская сырная ферма",
+    "handle": "cheese_krasnokamsk"
+  },
+  {
+    "name": "Дом Фасадов | Нефтекамск",
+    "handle": "domfasadov_neftekamsk"
+  },
+  {
+    "name": "ИНСЕКТОПИЯ | выставка экзотических животных",
+    "handle": "insectopia_moscow"
+  },
+  {
+    "name": "Центр ОБОИ Нефтекамск",
+    "handle": "centr_oboi_neftekamsk"
+  },
+  {
+    "name": "Бесплатные забеги",
+    "handle": "sportinmsk"
+  },
+  {
+    "name": "Best Athlete - спортивный центр",
+    "handle": "bestathletemsk"
+  },
+  {
+    "name": "Фитнес-клуб \"Сафари\" Нефтекамск",
+    "handle": "club_safari_neftekamsk"
+  },
+  {
+    "name": "Верховая езда. Конный клуб Ривия. Видное, Мск",
+    "handle": "rivia_horse_sportclub_msk"
+  },
+  {
+    "name": "Сплавы на байдарках и сапах МСК и МО Akulovmsk",
+    "handle": "akulovmsk"
+  },
+  {
+    "name": "BEST Moscow в МГТУ им. Н.Э. Баумана",
+    "handle": "best_moscow"
+  },
+  {
+    "name": "Pole Dance и растяжка в Закамске",
+    "handle": "clubpolezakamsk"
+  },
+  {
+    "name": "ЭтоТанцы | Абинск Крымск | сеть школ с лицензией",
+    "handle": "etotancy.abinsk.krymsk"
+  },
+  {
+    "name": "Хоросапиенс Мск Классик Про • Любительский хор",
+    "handle": "hor_moskva_horosapiens_classic"
+  },
+  {
+    "name": "IHOP-Moscow",
+    "handle": "ihopmoscow"
+  },
+  {
+    "name": "AMSTERMSK / АМСТЕР МСК",
+    "handle": "amster_msk"
   }
 ]

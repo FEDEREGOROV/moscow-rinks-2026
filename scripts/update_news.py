@@ -604,19 +604,6 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
     publishers = tuple((label, site, url, "rss") for label, site, url in PUBLISHER_FEEDS) + ADDITIONAL_PUBLISHERS
     direct = [row for row in publishers if row[3] != "google"]
     indexed = [row for row in publishers if row[3] == "google"]
-    with ThreadPoolExecutor(max_workers=10) as direct_pool, ThreadPoolExecutor(max_workers=4) as indexed_pool:
-        direct_results = direct_pool.map(read_publisher, direct)
-        indexed_results = indexed_pool.map(read_publisher, indexed)
-        for articles, source in chain(direct_results, indexed_results):
-            sources.append(source)
-            for article in articles:
-                if article["publishedAt"][:10] < cutoff[:10]:
-                    continue
-                if LUZHNIKI_WORD.search(article["title"]):
-                    feeds["luzhniki"].append(article)
-                if RINK_WORD.search(article["title"]):
-                    feeds["rinks"].append(article)
-
     previous_sources = {source.get("url"): source for source in existing.get("sources", []) if isinstance(source, dict)}
 
     def social_result(label: str, url: str, found: list[dict], profile: dict, error: str = "") -> tuple[list[dict], dict]:
@@ -646,18 +633,6 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
             print(f"Не удалось получить Telegram {channel}: {error}", file=sys.stderr)
             return social_result(label, url, [], {}, str(error))
 
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for found, source in pool.map(read_telegram, TELEGRAM_CHANNELS):
-            for article in found:
-                if article["publishedAt"] < cutoff:
-                    continue
-                content = article.pop("matchText")
-                article["sentiment"] = classify_sentiment(content)
-                if LUZHNIKI_WORD.search(content):
-                    feeds["luzhniki"].append(article)
-                if RINK_WORD.search(content):
-                    feeds["rinks"].append(article)
-            sources.append(source)
     def read_vk(row: tuple[str, str]) -> tuple[list[dict], dict]:
         label, community = row
         url = f"https://vk.ru/{community}"
@@ -671,8 +646,38 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
             print(f"Не удалось получить VK {community}: {error}", file=sys.stderr)
             return social_result(label, url, [], profile, str(error))
 
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        vk_results = list(pool.map(read_vk, VK_COMMUNITIES))
+    with (
+        ThreadPoolExecutor(max_workers=10) as direct_pool,
+        ThreadPoolExecutor(max_workers=4) as indexed_pool,
+        ThreadPoolExecutor(max_workers=6) as telegram_pool,
+        ThreadPoolExecutor(max_workers=5) as vk_pool,
+    ):
+        direct_results = direct_pool.map(read_publisher, direct)
+        indexed_results = indexed_pool.map(read_publisher, indexed)
+        telegram_results = telegram_pool.map(read_telegram, TELEGRAM_CHANNELS)
+        vk_results = list(vk_pool.map(read_vk, VK_COMMUNITIES))
+
+        for articles, source in chain(direct_results, indexed_results):
+            sources.append(source)
+            for article in articles:
+                if article["publishedAt"][:10] < cutoff[:10]:
+                    continue
+                if LUZHNIKI_WORD.search(article["title"]):
+                    feeds["luzhniki"].append(article)
+                if RINK_WORD.search(article["title"]):
+                    feeds["rinks"].append(article)
+
+        for found, source in telegram_results:
+            for article in found:
+                if article["publishedAt"] < cutoff:
+                    continue
+                content = article.pop("matchText")
+                article["sentiment"] = classify_sentiment(content)
+                if LUZHNIKI_WORD.search(content):
+                    feeds["luzhniki"].append(article)
+                if RINK_WORD.search(content):
+                    feeds["rinks"].append(article)
+            sources.append(source)
     retry_indices = [i for i, (_, source) in enumerate(vk_results) if not source["ok"]]
     if retry_indices:
         with ThreadPoolExecutor(max_workers=2) as pool:
@@ -699,7 +704,7 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
     return feeds, sources
 
 
-def merge(old: list[dict], new: list[dict], cutoff: str) -> list[dict]:
+def merge(old: list[dict], new: list[dict], cutoff: str, keep_from: str | None = None) -> list[dict]:
     by_story: dict[tuple[str, str], dict] = {}
     for article in old + new:
         if not isinstance(article, dict) or article.get("publishedAt", "")[:10] < cutoff[:10] or not https_url(article.get("url")):
@@ -719,7 +724,10 @@ def merge(old: list[dict], new: list[dict], cutoff: str) -> list[dict]:
             if previous:
                 chosen["id"] = previous.get("id", chosen.get("id"))
             by_story[key] = chosen
-    return sorted(by_story.values(), key=lambda article: article["publishedAt"], reverse=True)[:1500]
+    ordered = sorted(by_story.values(), key=lambda article: article["publishedAt"], reverse=True)
+    # Keep every collected post in the visible 30-day statistics window.
+    recent_count = sum(article["publishedAt"][:10] >= keep_from for article in ordered) if keep_from else 0
+    return ordered[:max(1500, recent_count)]
 
 
 def main() -> None:
@@ -730,7 +738,8 @@ def main() -> None:
     if success == 0:
         raise SystemExit("Все источники недоступны; текущий снимок сохранён")
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
-    feeds = {name: merge(existing.get("feeds", {}).get(name, []), new[name], cutoff) for name in ("luzhniki", "rinks")}
+    keep_from = (now - timedelta(days=31)).date().isoformat()
+    feeds = {name: merge(existing.get("feeds", {}).get(name, []), new[name], cutoff, keep_from) for name in new}
     data = {
         "schemaVersion": 1,
         "updatedAt": now.isoformat(timespec="seconds").replace("+00:00", "Z"),

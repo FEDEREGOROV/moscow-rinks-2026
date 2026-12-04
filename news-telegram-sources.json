@@ -1534,5 +1534,2405 @@
   {
     "name": "Бесплатно для детей в Москве",
     "handle": "deti_moskva"
+  },
+  {
+    "name": "Московский спорт",
+    "handle": "moscowsportofficial"
+  },
+  {
+    "name": "Музей Транспорта Москвы",
+    "handle": "mtmuseum"
+  },
+  {
+    "name": "ДИНАМО (МОСКВА) Клуб по хоккею с мячом",
+    "handle": "bandydynamo"
+  },
+  {
+    "name": "Спортивный клуб \"Лесная\" (Москва, Троицк) ❄️",
+    "handle": "bazalesnaya"
+  },
+  {
+    "name": "Спортинг Клуб Москва",
+    "handle": "sportingclubmoscow"
+  },
+  {
+    "name": "Поиграть в футбол, мини-футбол и футзал в Москве. Футзал в ЮЗАО поиграть в футбол в зале. С кем и где поиграть в футбол. СОЮЗ",
+    "handle": "mini_football_moscow"
+  },
+  {
+    "name": "Ночная хоккейная лига | Москва",
+    "handle": "nhliga_msk"
+  },
+  {
+    "name": "Хендлинг центр ЗООСПОРТ | Москва",
+    "handle": "zoosport24_ru"
+  },
+  {
+    "name": "Москва сегодня",
+    "handle": "moscow"
+  },
+  {
+    "name": "Московская Хроника",
+    "handle": "mosnews"
+  },
+  {
+    "name": "СМИ Россия не Москва",
+    "handle": "smi_rf_moskva"
+  },
+  {
+    "name": "Москва 24/7",
+    "handle": "msk7days"
+  },
+  {
+    "name": "Что там, Москва?",
+    "handle": "newsmoscow"
+  },
+  {
+    "name": "Московская прачечная",
+    "handle": "moscow_laundry"
+  },
+  {
+    "name": "Москвичка",
+    "handle": "moskvichca"
+  },
+  {
+    "name": "Гуляй, Москва",
+    "handle": "moswalker"
+  },
+  {
+    "name": "Москва радует • Афиша",
+    "handle": "moscow_happy"
+  },
+  {
+    "name": "Вечерняя Москва / Афиша Новости",
+    "handle": "moscowes"
+  },
+  {
+    "name": "Расскажи, Москва",
+    "handle": "vmoskve198"
+  },
+  {
+    "name": "Обменники Валюты Москва",
+    "handle": "obmen_valyuty"
+  },
+  {
+    "name": "Моя Москва",
+    "handle": "moscow_smi"
+  },
+  {
+    "name": "Главный по Недвижке | Москва",
+    "handle": "glavmo"
+  },
+  {
+    "name": "РестоМАН | Москва",
+    "handle": "restomano"
+  },
+  {
+    "name": "Глаз Москвы • Новости",
+    "handle": "glaz_moscow"
+  },
+  {
+    "name": "Привет, Москва! Новости, события, афиши столицы",
+    "handle": "pri_msk"
+  },
+  {
+    "name": "Подслушано Метро Москвы",
+    "handle": "pmmgo1"
+  },
+  {
+    "name": "Недвижимость PRO | Москва МО",
+    "handle": "nedmos"
+  },
+  {
+    "name": "Москва 2033",
+    "handle": "mosheadlines"
+  },
+  {
+    "name": "Привет, Москва!",
+    "handle": "progorodmsk"
+  },
+  {
+    "name": "Москва детская | Афиша",
+    "handle": "msk_det"
+  },
+  {
+    "name": "Москва Строит | Недвижимость",
+    "handle": "stroitmoscow"
+  },
+  {
+    "name": "Московская афиша",
+    "handle": "moscowtopafisha"
+  },
+  {
+    "name": "Строительный Вестник | Москва МО",
+    "handle": "stroyvestnik"
+  },
+  {
+    "name": "Московская ЩУКА",
+    "handle": "moscow_pike"
+  },
+  {
+    "name": "MOEX - Московская биржа",
+    "handle": "moscowexchangeofficial"
+  },
+  {
+    "name": "ВЧК-ОГПУ МОСКВА",
+    "handle": "vchkogpumos"
+  },
+  {
+    "name": "МосКульт - спектакли, концерты, выставки, культурные мероприятия Москвы",
+    "handle": "mosckult"
+  },
+  {
+    "name": "UNIQUE Московский",
+    "handle": "uniquemsk"
+  },
+  {
+    "name": "ВКУСОНОМИКА • Москва by TheTaste.io",
+    "handle": "vkusonomika"
+  },
+  {
+    "name": "Novostroyman. Москва. Недвижимость",
+    "handle": "novostroyman"
+  },
+  {
+    "name": "ЛОКАЛС | Локации Москвы",
+    "handle": "localshere"
+  },
+  {
+    "name": "Из Москвы на выходные 🚂",
+    "handle": "izmoskvynavyhodnye"
+  },
+  {
+    "name": "ЕРМосква",
+    "handle": "ermoscow"
+  },
+  {
+    "name": "Скидки Распродажи Акции в Москве И Подмосковье",
+    "handle": "discountmsk"
+  },
+  {
+    "name": "Вороны-москвички",
+    "handle": "mosvorona"
+  },
+  {
+    "name": "Элитная недвижимость Москвы",
+    "handle": "eliterealestatemoscow"
+  },
+  {
+    "name": "#СтартПродаж - Недвижимость Москвы и Подмосковья",
+    "handle": "startyprodazh"
+  },
+  {
+    "name": "Недвижимость Москвы от Светланы Наумовой",
+    "handle": "svetlana_nedvizka_moscow"
+  },
+  {
+    "name": "Москва против войны",
+    "handle": "msk_gde"
+  },
+  {
+    "name": "«Северный человек» Москва",
+    "handle": "moskvasevchelovek"
+  },
+  {
+    "name": "Косметика Москва ОРИГИНАЛ AROMATIKA CLUB",
+    "handle": "outletel"
+  },
+  {
+    "name": "Суды общей юрисдикции города Москвы",
+    "handle": "moscowcourts"
+  },
+  {
+    "name": "Грузчики МОСКВА",
+    "handle": "gruzchiki_rabota_podrabotka"
+  },
+  {
+    "name": "Старгород Москва 🏘",
+    "handle": "oldmoscow7"
+  },
+  {
+    "name": "Инпсихо | Медиа Московского Института Психоанализа",
+    "handle": "inpsycho"
+  },
+  {
+    "name": "ПРОКУРАТУРА МОСКВЫ",
+    "handle": "moscowproc"
+  },
+  {
+    "name": "Спартак Москва | Spartak Moscow",
+    "handle": "tg_spartak"
+  },
+  {
+    "name": "Москва за гранью",
+    "handle": "msk_zagranyu"
+  },
+  {
+    "name": "Whitewill | Недвижимость Москвы и Санкт-Петербурга",
+    "handle": "whitewillestate"
+  },
+  {
+    "name": "ТЯК «Москва»",
+    "handle": "optmoskvaru"
+  },
+  {
+    "name": "Куда сходить Москва",
+    "handle": "kyda_moscow"
+  },
+  {
+    "name": "Легендарная Москва",
+    "handle": "legendarymoscow"
+  },
+  {
+    "name": "Няни Москва и МО 🧸 🎈",
+    "handle": "moscow_nyanya"
+  },
+  {
+    "name": "Общепит Москвы",
+    "handle": "obshepit_moscow"
+  },
+  {
+    "name": "Телеблог Москва",
+    "handle": "moskovskaya_oblast0"
+  },
+  {
+    "name": "TrendAgent Москва",
+    "handle": "trendagent_msk"
+  },
+  {
+    "name": "ЕЛИСЕЕВЫ.GO 🎭 | ЕЛИСЕЕВЫ.ГОУ Москва",
+    "handle": "dosug_olga_myrrr"
+  },
+  {
+    "name": "Горящие туры из Казани и Москвы | Раннее бронирование | Билеты, путевки (турагентство 7day.travel)",
+    "handle": "travel_7day"
+  },
+  {
+    "name": "Москва - и точка",
+    "handle": "moskvatochka"
+  },
+  {
+    "name": "Платные опросы (Москва)",
+    "handle": "oprosimoskva"
+  },
+  {
+    "name": "Московские истории 🎞",
+    "handle": "msk_stories"
+  },
+  {
+    "name": "Интересное в Москве",
+    "handle": "moscowinter"
+  },
+  {
+    "name": "Едим и Показываем | Москва",
+    "handle": "vkysno_msc"
+  },
+  {
+    "name": "Недвижимость Москва",
+    "handle": "rentalms"
+  },
+  {
+    "name": "Right People | Нетворкинг Москва",
+    "handle": "rightpeoplemsk"
+  },
+  {
+    "name": "Москва-Третий Рим 3rm.info @moskva3rim",
+    "handle": "moskva3rim"
+  },
+  {
+    "name": "Модели и фотографы TFP. Москва МСК",
+    "handle": "modeltfpmsk"
+  },
+  {
+    "name": "Go to eat | Москва Афиша",
+    "handle": "gotoeatmsk"
+  },
+  {
+    "name": "Канал СоцРесурс. Москва",
+    "handle": "socresource"
+  },
+  {
+    "name": "БИЛЕТЫ: Москва и СПб | Горящие авиабилеты и туры",
+    "handle": "bilety_mskspb"
+  },
+  {
+    "name": "Шопоголик из Москвы",
+    "handle": "promo_queen"
+  },
+  {
+    "name": "МОТОМОСКВА & МОТОРОССИЯ",
+    "handle": "motomoskva_pro"
+  },
+  {
+    "name": "Старт карьеры в Команде Москвы",
+    "handle": "moscow_career"
+  },
+  {
+    "name": "Москва | Кремль | Путин",
+    "handle": "putin6"
+  },
+  {
+    "name": "Модели Съемки Москва",
+    "handle": "modeli_kastingi_msk"
+  },
+  {
+    "name": "Жильё Москва и МО 🏘",
+    "handle": "arendamsk_mo"
+  },
+  {
+    "name": "📍 Няни Москвы/Подмосковья",
+    "handle": "nyanya_russia"
+  },
+  {
+    "name": "Церковь «Слово жизни» Москва",
+    "handle": "wolrus_msk"
+  },
+  {
+    "name": "Restoclub Москва",
+    "handle": "restoclub_msk"
+  },
+  {
+    "name": "Социальный фонд России по г. Москве и Московской области",
+    "handle": "sfr_moskva_i_moskovskayaoblast"
+  },
+  {
+    "name": "ПОЛИТМОСКВА",
+    "handle": "politmoskva"
+  },
+  {
+    "name": "Беременность, роды и уход за новорожденным | Роды в Москве",
+    "handle": "roddom_msk"
+  },
+  {
+    "name": "Клубы Москва | Бары | Заведения",
+    "handle": "club_moskva"
+  },
+  {
+    "name": "Французский институт в России - Москва",
+    "handle": "ifrussiemoscou"
+  },
+  {
+    "name": "RestoRaids Москва",
+    "handle": "restoraids"
+  },
+  {
+    "name": "Вика про места Москвы",
+    "handle": "viktoriadbr"
+  },
+  {
+    "name": "Роспотребнадзор Москва",
+    "handle": "rospotrebnadzormoscow"
+  },
+  {
+    "name": "ЗАГС.Москва",
+    "handle": "zagsmoscow"
+  },
+  {
+    "name": "Московская школа кино",
+    "handle": "moscowfilmschool"
+  },
+  {
+    "name": "Рестики Москвы",
+    "handle": "restikimoscow"
+  },
+  {
+    "name": "Аляутдинов Ильдар - Муфтий Москвы",
+    "handle": "alyautdinovildar"
+  },
+  {
+    "name": "Москва | Питер | Бизнес",
+    "handle": "moscowpiterbusiness"
+  },
+  {
+    "name": "Пособия для Родителей Москва",
+    "handle": "moskvaviplati"
+  },
+  {
+    "name": "Хокку | арт-маркет в Москве и Питере",
+    "handle": "hokkumarket"
+  },
+  {
+    "name": "Недвижимость | Москва",
+    "handle": "nedvigamsc"
+  },
+  {
+    "name": "Бизнес мероприятия Москвы",
+    "handle": "bizmosnews"
+  },
+  {
+    "name": "Мюзиклы «Бродвей Москва»",
+    "handle": "broadwaymoscow"
+  },
+  {
+    "name": "Уютная Москва/Cozy Moscow",
+    "handle": "cozymoscow"
+  },
+  {
+    "name": "MSKstaff Официанты Москвы",
+    "handle": "mskstaff"
+  },
+  {
+    "name": "Москва | Выставки | Фестивали",
+    "handle": "str_msk"
+  },
+  {
+    "name": "Росгвардия. Москва",
+    "handle": "gu_moscow_rosgvard"
+  },
+  {
+    "name": "Льготы многодетным Москвы",
+    "handle": "kanal_mnogodetki"
+  },
+  {
+    "name": "Москва — столица здоровья | Операции по ОМС",
+    "handle": "msz_msk"
+  },
+  {
+    "name": "Федерация ХГ Москвы",
+    "handle": "mos_rg"
+  },
+  {
+    "name": "Листва: Москва",
+    "handle": "listva_books_msk"
+  },
+  {
+    "name": "Ультра | Спартак Москва",
+    "handle": "ultra_spartak"
+  },
+  {
+    "name": "Реновация и Строительство | Москва",
+    "handle": "mosrenova"
+  },
+  {
+    "name": "💚 🔞 🔥 ГЕТЕРО СВИНГ ПАТИ ! Москва !18+ ❤️",
+    "handle": "swingznacom"
+  },
+  {
+    "name": "«Спартак-Москва» | RedWhitе",
+    "handle": "fcsm_redwhite"
+  },
+  {
+    "name": "Москва | Женский уголок",
+    "handle": "mos_women"
+  },
+  {
+    "name": "СЕКС 💜 АФИША | Москва. Афиша обо всём сексуальном. 18+",
+    "handle": "sexafisha"
+  },
+  {
+    "name": "доктор Марьяна Абрицова проктолог Москва",
+    "handle": "doctorabritsova"
+  },
+  {
+    "name": "РЫБАЛКА В МОСКВЕ И ПОДМОСКОВЬЕ",
+    "handle": "rubalkamoskva"
+  },
+  {
+    "name": "FastLife | Быстрые свидания в Москве",
+    "handle": "fastlife_msk"
+  },
+  {
+    "name": "Стройка Live - Москва Санкт Петербург",
+    "handle": "stroit9"
+  },
+  {
+    "name": "Своп канал Москва",
+    "handle": "swapmoscow"
+  },
+  {
+    "name": "Посольство Индии в Москве",
+    "handle": "indianembassymoscow"
+  },
+  {
+    "name": "Торги и закупки Москвы",
+    "handle": "competitionis"
+  },
+  {
+    "name": "Детский уролог Москва",
+    "handle": "urokids"
+  },
+  {
+    "name": "FANS SPARTAK | Фанаты Спартак Москва",
+    "handle": "fansspartak"
+  },
+  {
+    "name": "Садовый центр Gardens | Москва",
+    "handle": "gardens_sad"
+  },
+  {
+    "name": "Недвижимость Москвы - Актуальные новости",
+    "handle": "mosnedv"
+  },
+  {
+    "name": "ХАНОЙ-МОСКВА",
+    "handle": "hanoimoscow"
+  },
+  {
+    "name": "Горящие туры из Казани и Москвы | Раннее бронирование 2026 | Путевки, билеты (турагентство)",
+    "handle": "anextour_kzn"
+  },
+  {
+    "name": "2DaysTrip | Из Москвы",
+    "handle": "twodaystrip"
+  },
+  {
+    "name": "УФК по г. Москве",
+    "handle": "ufk_moscow"
+  },
+  {
+    "name": "Молодая Гвардия Москвы",
+    "handle": "mger_77"
+  },
+  {
+    "name": "Роддом ЦКБ Управделами Президента РФ Москва",
+    "handle": "roddom_ckb"
+  },
+  {
+    "name": "Фабрика корпусной мебели Москва и МО",
+    "handle": "fabrikamebelimoscow"
+  },
+  {
+    "name": "Нмаркет.ПРО Москва",
+    "handle": "nmarketpromsk"
+  },
+  {
+    "name": "Эталон.ПРО Москва",
+    "handle": "etaloninv"
+  },
+  {
+    "name": "Чем заняться в Москве",
+    "handle": "moscow_hedonism"
+  },
+  {
+    "name": "Sciencely [Сайнсли] Москва",
+    "handle": "sciencely"
+  },
+  {
+    "name": "Посольство Германии в Москве",
+    "handle": "germania_online"
+  },
+  {
+    "name": "Небо над Москвой 🌤 ☔️ |Погода",
+    "handle": "meteum_msk"
+  },
+  {
+    "name": "Армянская Церковь в Москве",
+    "handle": "armchurchmoscow"
+  },
+  {
+    "name": "Подслушано ЮВАО Москва",
+    "handle": "moskvauvao"
+  },
+  {
+    "name": "Турагентство Уфа Москва Sunshine Travel",
+    "handle": "turizmufa2"
+  },
+  {
+    "name": "ЖФК «Локомотив» Москва",
+    "handle": "lokowomen"
+  },
+  {
+    "name": "Медскан | Hadassah. Международная медицина в Москве",
+    "handle": "hadassah_medical_moscow"
+  },
+  {
+    "name": "Event ,обьявление|Москва",
+    "handle": "rabotakastingi"
+  },
+  {
+    "name": "Школа338.Москва",
+    "handle": "school338official"
+  },
+  {
+    "name": "Дегустации вин Москва",
+    "handle": "winetastingmsk"
+  },
+  {
+    "name": "Философская афиша Москвы",
+    "handle": "philosophy177"
+  },
+  {
+    "name": "Партия «Новые люди» | Москва",
+    "handle": "newpeoplemsk"
+  },
+  {
+    "name": "ПЕРВЫЙ ПРАВОВОЙ КАНАЛ МОСКВЫ",
+    "handle": "pravomos"
+  },
+  {
+    "name": "Интересные прогулки по Москве",
+    "handle": "interestedmoscow"
+  },
+  {
+    "name": "Где танцевать в Москве! ©",
+    "handle": "dance88"
+  },
+  {
+    "name": "Новости Москвы",
+    "handle": "moskownovosti"
+  },
+  {
+    "name": "Москва сейчас",
+    "handle": "mos_now"
+  },
+  {
+    "name": "DIGEST | Выступи в Москве",
+    "handle": "digest_msk"
+  },
+  {
+    "name": "Проректор МотоМосква",
+    "handle": "prorector_msk"
+  },
+  {
+    "name": "Ortodony | Брекеты | Ортодонт | Москва",
+    "handle": "ortodony"
+  },
+  {
+    "name": "РК «Динамо» Москва",
+    "handle": "dynamo_rug"
+  },
+  {
+    "name": "Ольга Мажуть | Недвижимость Москвы",
+    "handle": "pokvartiram1"
+  },
+  {
+    "name": "❤️ Я люблю Москву",
+    "handle": "mosdmm"
+  },
+  {
+    "name": "МХК «Динамо» Москва",
+    "handle": "mhk_dynamo"
+  },
+  {
+    "name": "Ткани Коллекция Москва I.Collection",
+    "handle": "icollection_ru"
+  },
+  {
+    "name": "СОСЕДИ СВАО",
+    "handle": "odsosedi_svao"
+  },
+  {
+    "name": "ГКБ Юдина (г. Москва)",
+    "handle": "gkb_yudina"
+  },
+  {
+    "name": "Ретро ВАО Москва",
+    "handle": "vaomoscow"
+  },
+  {
+    "name": "Москва Дениса Богуша",
+    "handle": "da_bogush"
+  },
+  {
+    "name": "Олег Торсунов • Москва",
+    "handle": "torsunov_oleg"
+  },
+  {
+    "name": "Съёмки и модели | Москва | Питер",
+    "handle": "mpphotographer"
+  },
+  {
+    "name": "Анонсы \"Vintage\". Тот самый легендарный клуб Москвы",
+    "handle": "vintage_news"
+  },
+  {
+    "name": "Цветочный календарь Москва и Петербург",
+    "handle": "plant_events_mskspb"
+  },
+  {
+    "name": "Попутчики, поездки, водители Москва, Спб, Рига, Таллин, Минск, Вильнюс",
+    "handle": "izrigi"
+  },
+  {
+    "name": "Православная молодёжь Москвы",
+    "handle": "pravmol_moscow"
+  },
+  {
+    "name": "Клинические исследования (Москва, Сеченовский университет)",
+    "handle": "sechenov_trial"
+  },
+  {
+    "name": "Правый Руль Москва",
+    "handle": "keicarbaza"
+  },
+  {
+    "name": "ЧЕЧЕНЦЫ В МОСКВЕ_𝟗𝟓",
+    "handle": "chechenmsc95"
+  },
+  {
+    "name": "Посольство Великобритании в Москве",
+    "handle": "britishembspokesperson"
+  },
+  {
+    "name": "Канал Дети-Инвалиды. СоцРесурс.(Москва)",
+    "handle": "k_deti_inv"
+  },
+  {
+    "name": "⚡️ ⚡️ ⚡️ Дружим против Собянина, спасаем и улучшаем Москву ❗️ ❗️ ❗️",
+    "handle": "xah345345"
+  },
+  {
+    "name": "Гусар впереди 🔝 Динамо Москва ⚪️ 🔵",
+    "handle": "vperedgusari"
+  },
+  {
+    "name": "Москва и Бизнес",
+    "handle": "moscowdeal"
+  },
+  {
+    "name": "КПРФ Москва",
+    "handle": "kprf_msk"
+  },
+  {
+    "name": "MFS | Московская школа флористики",
+    "handle": "moscowflowerschool"
+  },
+  {
+    "name": "Василий Вишневский. Москва-Рязань",
+    "handle": "fotoparuscom"
+  },
+  {
+    "name": "МГО ВОГ | Все новости Москвы",
+    "handle": "deafnewsall"
+  },
+  {
+    "name": "ОЭЗ «Технополис Москва»",
+    "handle": "technopolismoscow"
+  },
+  {
+    "name": "НАТИВ Москва",
+    "handle": "iccmoscow"
+  },
+  {
+    "name": "Модели на неделе TFP СПб / Москва",
+    "handle": "modelispb"
+  },
+  {
+    "name": "🐶 🐱 Пропал/Найден питомец (собака, кошка) (Москва и МО)",
+    "handle": "dogseeker"
+  },
+  {
+    "name": "Кондитерская «Сальве Адоре» / Москва",
+    "handle": "salweadoremoscow"
+  },
+  {
+    "name": "Дешёвые билеты из Москвы | Чартеры Москва",
+    "handle": "ticketmsk"
+  },
+  {
+    "name": "Obni(me) Москва | Обнимательные встречи | Cuddle_moscow",
+    "handle": "cuddle_moscow"
+  },
+  {
+    "name": "Москва и Область. Главное",
+    "handle": "moscowglavnoe"
+  },
+  {
+    "name": "Москва + Подмосковье ТУТ",
+    "handle": "news_moskva"
+  },
+  {
+    "name": "Юбилейный НРФ | Неделя рекламы в Москве",
+    "handle": "national_advertising_forum"
+  },
+  {
+    "name": "Волейбольный клуб «Динамо» (Москва)",
+    "handle": "vldinamo"
+  },
+  {
+    "name": "Вокальные конкурсы |Москва",
+    "handle": "voicefestmsk"
+  },
+  {
+    "name": "Fratriashop.ru «Спартак» Москва",
+    "handle": "fratriashop_ru"
+  },
+  {
+    "name": "Топ ВАО г. Москвы",
+    "handle": "best_vao"
+  },
+  {
+    "name": "Управа Бутырского района города Москвы",
+    "handle": "upravabutyrskiy"
+  },
+  {
+    "name": "Департамент городского имущества города Москвы",
+    "handle": "mos_dgi"
+  },
+  {
+    "name": "Москва Аналитическая",
+    "handle": "mosanalitica"
+  },
+  {
+    "name": "ЖФК «Динамо» Москва",
+    "handle": "fcdynamo_women"
+  },
+  {
+    "name": "Мама Выхино | Досуг в Москве",
+    "handle": "mama_vykhino"
+  },
+  {
+    "name": "Канал ПСРЗ г. Москвы",
+    "handle": "psrzmoscow"
+  },
+  {
+    "name": "Короче, Москва",
+    "handle": "koroche_moscow"
+  },
+  {
+    "name": "Управа района Северный города Москвы",
+    "handle": "upravaseverniysvao"
+  },
+  {
+    "name": "Кузовной ремонт Москва - SRCRUSSIA",
+    "handle": "smartrepaircenter"
+  },
+  {
+    "name": "ХК «Звезда» Москва",
+    "handle": "star_hockey"
+  },
+  {
+    "name": "АРХ МОСКВА",
+    "handle": "archmoscow2022"
+  },
+  {
+    "name": "Мамаход Москва - здесь мамы на культурном вайбе",
+    "handle": "mamahodmsk"
+  },
+  {
+    "name": "ЧСтные новости Москвы 🚨",
+    "handle": "dgonews"
+  },
+  {
+    "name": "Рупор Москвы",
+    "handle": "moscow_rupor"
+  },
+  {
+    "name": "Семейные центры города Москвы",
+    "handle": "moysemeyniycentr"
+  },
+  {
+    "name": "Моя Москва 🇷🇺",
+    "handle": "moscowme"
+  },
+  {
+    "name": "Лайфстайл Москва",
+    "handle": "ls_moskva"
+  },
+  {
+    "name": "Мамы Москвы",
+    "handle": "mos_mam"
+  },
+  {
+    "name": "О Бизнесе| Малый бизнес Москвы",
+    "handle": "businesstgru"
+  },
+  {
+    "name": "ФК «Динамо-2» Москва",
+    "handle": "fcdynamo2"
+  },
+  {
+    "name": "Управа Лосиноостровского района города Москвы",
+    "handle": "uprava_losinka"
+  },
+  {
+    "name": "Кстати, Москва",
+    "handle": "moscowkstati"
+  },
+  {
+    "name": "Храм Кришны в Москве",
+    "handle": "krishnatemple"
+  },
+  {
+    "name": "Академия ФК «Торпедо Москва»",
+    "handle": "academytorpedo"
+  },
+  {
+    "name": "Управа района Марьина Роща города Москвы",
+    "handle": "uprava_marinaroscha"
+  },
+  {
+    "name": "Музеолог из Москвы",
+    "handle": "museologfrommoscow"
+  },
+  {
+    "name": "Школа 444 Москва",
+    "handle": "school_444_msk"
+  },
+  {
+    "name": "Погода в Москве",
+    "handle": "weather_moskva"
+  },
+  {
+    "name": "ИМЭС | ВУЗ МОСКВЫ",
+    "handle": "imesmoscow"
+  },
+  {
+    "name": "Газпром трансгаз Москва",
+    "handle": "gazprom_gtm"
+  },
+  {
+    "name": "Оповещения Москва и Московская область",
+    "handle": "notifications77"
+  },
+  {
+    "name": "Стройнадзор Москвы",
+    "handle": "stroinadzormsk"
+  },
+  {
+    "name": "Управа района Северное Медведково города Москвы",
+    "handle": "uprava_sev_medvedkovo"
+  },
+  {
+    "name": "Регби | РК ЦСКА Москва",
+    "handle": "cska_rugby"
+  },
+  {
+    "name": "7ЦВЕТОВ Москва",
+    "handle": "sevenflowersmsk"
+  },
+  {
+    "name": "Управа Алексеевского района города Москвы",
+    "handle": "uprava_alexeevsky"
+  },
+  {
+    "name": "◪ Массовые старты по ориентированию в Москве",
+    "handle": "moscoworienteering"
+  },
+  {
+    "name": "Уголки Москвы",
+    "handle": "mosocwmaps"
+  },
+  {
+    "name": "Управа Ярославского района города Москвы",
+    "handle": "uprava_yaroslavsky"
+  },
+  {
+    "name": "Управа района Лианозово города Москвы",
+    "handle": "uprava_lianozovo"
+  },
+  {
+    "name": "Управа района Свиблово города Москвы",
+    "handle": "uprava_sviblovo"
+  },
+  {
+    "name": "Москва | Происшествия",
+    "handle": "rusmsk"
+  },
+  {
+    "name": "Контроль и алкоголь в Москве",
+    "handle": "kamdt"
+  },
+  {
+    "name": "Турагентство Витамин Д | Горящие туры 🔥 Калуга, Москва",
+    "handle": "vitamind40"
+  },
+  {
+    "name": "Управа Бабушкинского района города Москвы",
+    "handle": "uprava_babushkinsky"
+  },
+  {
+    "name": "Пойдём гулять! Гид по Москве Алёна Ворошилова",
+    "handle": "poydem_gylat"
+  },
+  {
+    "name": "Управа района Марфино города Москвы",
+    "handle": "uprava_marfino"
+  },
+  {
+    "name": "Бибирево. Главное М125",
+    "handle": "bibirclub"
+  },
+  {
+    "name": "Управа Района Южное Медведково города Москвы",
+    "handle": "uprava_yuzh_medved"
+  },
+  {
+    "name": "МОСКОВСКИЕ СДЕЛКИ NEWS ®",
+    "handle": "mossdelki"
+  },
+  {
+    "name": "Москва-98",
+    "handle": "moscow98"
+  },
+  {
+    "name": "БЕЖЕНЦЫ МОСКВА И МО",
+    "handle": "need2help"
+  },
+  {
+    "name": "Рязанка Москва М125",
+    "handle": "ryazansciy"
+  },
+  {
+    "name": "Ткани FF Москва",
+    "handle": "tkaniff_msk"
+  },
+  {
+    "name": "Москва/театры/выставки",
+    "handle": "ma_le_mi"
+  },
+  {
+    "name": "Интересная Москва 📣",
+    "handle": "smi24news"
+  },
+  {
+    "name": "НАСТЯ ПРО НЕДВИЖИМОСТЬ: Москва Химки продам куплю сдам сниму",
+    "handle": "nedvizhmsk"
+  },
+  {
+    "name": "Текстильщики Москва М125",
+    "handle": "textilsh"
+  },
+  {
+    "name": "Медитация в Москве - meditate.msk",
+    "handle": "meditate_msk"
+  },
+  {
+    "name": "Управа района Ростокино города Москвы",
+    "handle": "upravarostokino"
+  },
+  {
+    "name": "Автодор Москвы",
+    "handle": "gbu_avtodor"
+  },
+  {
+    "name": "Коммерческая недвижимость Москвы",
+    "handle": "commercialrealestatemoscow"
+  },
+  {
+    "name": "МЛБЛ-Москва",
+    "handle": "mlblmoscow"
+  },
+  {
+    "name": "Москва с архивистом/Оксана Бухина/Экскурсовод по Москве",
+    "handle": "oxanabukhina"
+  },
+  {
+    "name": "Управа Останкинского района города Москвы",
+    "handle": "uprava_ostankino"
+  },
+  {
+    "name": "Квиз, плиз! в Москве",
+    "handle": "quizplease_moscow"
+  },
+  {
+    "name": "Управа Алтуфьевского района города Москвы",
+    "handle": "upravaaltuf"
+  },
+  {
+    "name": "Окрашивание 1000₽ СПб | Москва",
+    "handle": "spb_hair"
+  },
+  {
+    "name": "Московская торгово-промышленная палата/МТПП",
+    "handle": "mostppnews"
+  },
+  {
+    "name": "ОАТИ города Москвы",
+    "handle": "mosoati"
+  },
+  {
+    "name": "Департамент ЖКХ Москвы",
+    "handle": "dgkhmos"
+  },
+  {
+    "name": "Картинг Москва 🏆",
+    "handle": "kartingmsk"
+  },
+  {
+    "name": "ЛАРКИН ПРО РЕМОНТ | МОСКВА",
+    "handle": "larkinpro"
+  },
+  {
+    "name": "Ревматолог Король Валерия Георгиевна г.Москва",
+    "handle": "doctorkorol"
+  },
+  {
+    "name": "Услуги | Москва-24",
+    "handle": "mos24service"
+  },
+  {
+    "name": "Боксерский клуб «Торпедо» Москва",
+    "handle": "torpedoboxing"
+  },
+  {
+    "name": "Флавомаркет | Цветы оптом в Москве",
+    "handle": "optflavomarket"
+  },
+  {
+    "name": "НЕСКУЧНЫЕ ЭКСКУРСИИ 📍 МОСКВА",
+    "handle": "nikguide"
+  },
+  {
+    "name": "Колумб32 туры Москва Брянск Питер",
+    "handle": "kolumb32"
+  },
+  {
+    "name": "Культура Севера Москвы",
+    "handle": "bibliosever"
+  },
+  {
+    "name": "Волоколамск. Старший брат Москвы",
+    "handle": "volokolamsk8"
+  },
+  {
+    "name": "Центр художественной гимнастики ЦХГ№1 Москва",
+    "handle": "rgcenter1"
+  },
+  {
+    "name": "Школа «Интеграл». Москва. ЗАО",
+    "handle": "school_integral"
+  },
+  {
+    "name": "Институт Листа - Венгерский культурный центр в Москве",
+    "handle": "lisztintezet"
+  },
+  {
+    "name": "Общественная палата Москвы",
+    "handle": "opm_msk"
+  },
+  {
+    "name": "ГБОУ Школа 179 г. Москвы — Школа Константинова",
+    "handle": "school179moscow"
+  },
+  {
+    "name": "Клуб Цветоводы Москвы",
+    "handle": "clubcm"
+  },
+  {
+    "name": "Экономная Москва",
+    "handle": "besplatnoekino"
+  },
+  {
+    "name": "Гинеколог Петросян Анна Сергеевна | Москва",
+    "handle": "petrosyanannas"
+  },
+  {
+    "name": "Осетины Москва-Питер",
+    "handle": "msk15ru"
+  },
+  {
+    "name": "Записки инвестора. Недвижимость Дубай- Абу-Даби -Москва",
+    "handle": "investdubaiii"
+  },
+  {
+    "name": "Мисти Парк Москва Чертаново",
+    "handle": "mistypark_msk"
+  },
+  {
+    "name": "Новости Москва",
+    "handle": "novosty_moskow"
+  },
+  {
+    "name": "МоскваХод. Прогулки по Москве",
+    "handle": "moskvahod"
+  },
+  {
+    "name": "Бродвей Москва",
+    "handle": "bwaymsk"
+  },
+  {
+    "name": "Гилель Москва",
+    "handle": "hillelmos"
+  },
+  {
+    "name": "Мамы и дети Москва и М.О",
+    "handle": "mamymoskvalove"
+  },
+  {
+    "name": "Москва народная",
+    "handle": "net_prinujdeniu"
+  },
+  {
+    "name": "Федерация вольной борьбы Москвы",
+    "handle": "mos_wrest"
+  },
+  {
+    "name": "Бюро Тканей Москва",
+    "handle": "burotkanimoscow"
+  },
+  {
+    "name": "Гимнастический клуб Динамо-Москва",
+    "handle": "dynamogym"
+  },
+  {
+    "name": "Петровичев | Москва Вторичная | Недвижимость | Риэлтор",
+    "handle": "agent_pma"
+  },
+  {
+    "name": "Новаторы Москвы",
+    "handle": "novator_msk"
+  },
+  {
+    "name": "Mosdisplay — ремонт Apple техники в Москве",
+    "handle": "mosdisplay_channel"
+  },
+  {
+    "name": "Мамы и дети | Москва",
+    "handle": "mamy_moskva"
+  },
+  {
+    "name": "МетроNews 🗞️ . Метро Москвы",
+    "handle": "moscowmettopoliten"
+  },
+  {
+    "name": "Клуб «Шагаю по Москве»",
+    "handle": "moscowsteps"
+  },
+  {
+    "name": "Массовка 🎬 тв-шоу Москва/TV show in MOSCOW 🎬",
+    "handle": "tvshowmassovki"
+  },
+  {
+    "name": "Посмотри Москву с Наташей Леоновой и друзьями",
+    "handle": "seeandgoru"
+  },
+  {
+    "name": "Наша Москва",
+    "handle": "moskvanasha"
+  },
+  {
+    "name": "ЮВАО сейчас | Москва",
+    "handle": "uvao_now"
+  },
+  {
+    "name": "Два ботаника - Комнатные растения в Москве",
+    "handle": "dva_botanika"
+  },
+  {
+    "name": "Управа Краснопахорского района города Москвы",
+    "handle": "krasnopahorskoe"
+  },
+  {
+    "name": "Армянский музей Москвы",
+    "handle": "armmuseum"
+  },
+  {
+    "name": "Мамы Москвы. Мамочки Москва",
+    "handle": "mamymoskva"
+  },
+  {
+    "name": "САО сейчас | Москва",
+    "handle": "sao_now"
+  },
+  {
+    "name": "Рыбный Базар Москва",
+    "handle": "rbmoscow"
+  },
+  {
+    "name": "Церковь «Благая весть» Москва",
+    "handle": "mgnchurch"
+  },
+  {
+    "name": "Балет Москва",
+    "handle": "baletmoskva"
+  },
+  {
+    "name": "Братеево | Зябликово ❤️ Москва",
+    "handle": "newbrateevo"
+  },
+  {
+    "name": "Клуб инвесторов Москвы (КИМ)",
+    "handle": "clubinvestmsk"
+  },
+  {
+    "name": "В Москве солнечно",
+    "handle": "itsalwayssunnyinmoscow"
+  },
+  {
+    "name": "Совет муниципальных образований города Москвы",
+    "handle": "amomru"
+  },
+  {
+    "name": "ЮЗАО сейчас | Москва",
+    "handle": "uzao_now"
+  },
+  {
+    "name": "Чемпионат Москвы среди ЛФК // МФФ",
+    "handle": "mosff_lfc"
+  },
+  {
+    "name": "ЮАО сейчас | Москва",
+    "handle": "uao_now"
+  },
+  {
+    "name": "Игра Го в Москве",
+    "handle": "mfgoru"
+  },
+  {
+    "name": "ЛДПР Москва",
+    "handle": "ldpr_moscow"
+  },
+  {
+    "name": "Бизнес-Омбудсмен Москвы",
+    "handle": "mos_ombudsman"
+  },
+  {
+    "name": "Правила Камня | изделия из искусственного камня, столешницы, фартуки • Москва",
+    "handle": "pravila_kamnya"
+  },
+  {
+    "name": "Контактная Импровизация в Москве",
+    "handle": "cimsk"
+  },
+  {
+    "name": "Обручевский район Москвы М125",
+    "handle": "obruc"
+  },
+  {
+    "name": "Куда сходить в Москве? Места Москвы • Блогер Москва",
+    "handle": "varfolomeeva_event"
+  },
+  {
+    "name": "РООМС Москвы",
+    "handle": "rooms_msk"
+  },
+  {
+    "name": "Тимирязевский Москва М125",
+    "handle": "timiryazevs"
+  },
+  {
+    "name": "Тортомастер Москва",
+    "handle": "tortomaster_msk"
+  },
+  {
+    "name": "Следопыт - город Москва",
+    "handle": "lovemoscow24"
+  },
+  {
+    "name": "Всё о Москве",
+    "handle": "vseomoskve"
+  },
+  {
+    "name": "Управа района Вешняки города Москвы",
+    "handle": "uprava_veshnyaki"
+  },
+  {
+    "name": "Пленэр-Москва (канал)",
+    "handle": "yourplener"
+  },
+  {
+    "name": "Дороги Москвы - мониторинг новостей",
+    "handle": "mosroadsmonitoring"
+  },
+  {
+    "name": "Xiaomi и Суббренды Оптом в Москве",
+    "handle": "optinstock"
+  },
+  {
+    "name": "Полпредство Бурятии в Москве",
+    "handle": "pprbmsk"
+  },
+  {
+    "name": "Измайлово Москва",
+    "handle": "izmailovo_moscow"
+  },
+  {
+    "name": "BLA BLA BAR Москва",
+    "handle": "bbbmsk"
+  },
+  {
+    "name": "Бекасово | Киевский и Новофедоровское М125",
+    "handle": "kievmos"
+  },
+  {
+    "name": "Басманный район Москвы М125",
+    "handle": "basmanni"
+  },
+  {
+    "name": "Московские хроники",
+    "handle": "moscow_timess"
+  },
+  {
+    "name": "ТОРГИ-РУ. Москва. Недвижимость с торгов и аукционов",
+    "handle": "torgirumsk"
+  },
+  {
+    "name": "Москва в цвете",
+    "handle": "moscow_in_color"
+  },
+  {
+    "name": "JEvents Еврейская Москва",
+    "handle": "jevents_msk"
+  },
+  {
+    "name": "Мещанский район Москвы М125",
+    "handle": "meschanka"
+  },
+  {
+    "name": "МетроГородок / ВАО М125",
+    "handle": "metrog"
+  },
+  {
+    "name": "Сапронов | Яуза | Москва",
+    "handle": "sapronov_as"
+  },
+  {
+    "name": "Левобережный Москва М125",
+    "handle": "levoberez"
+  },
+  {
+    "name": "КОСиМП | Комитет общественных связей и молодёжной политики города Москвы",
+    "handle": "moscow_kos"
+  },
+  {
+    "name": "Бутово Москва ❤️ М125",
+    "handle": "butovobest"
+  },
+  {
+    "name": "Ломоносовский район Москвы М125",
+    "handle": "lomonosovsk"
+  },
+  {
+    "name": "Александр Колотий | Риелтор | Недвижимость Москва и МО",
+    "handle": "a_kolotii"
+  },
+  {
+    "name": "Новости Москвы и МО",
+    "handle": "mosknovosti"
+  },
+  {
+    "name": "Щербинка и Рязановское | ТиНАО | М125",
+    "handle": "scherbink"
+  },
+  {
+    "name": "ТанцБАЗА ⚡️ ТАНЦЫ ⚡️ МОСКВА",
+    "handle": "tancbazadance"
+  },
+  {
+    "name": "Сатмаркет ТО Москва www.satmarket.ru",
+    "handle": "satmarket_kanal"
+  },
+  {
+    "name": "Москва | Куда пойти | Новости",
+    "handle": "moskvazdes"
+  },
+  {
+    "name": "Студия керамики Terracat Studio, Москва",
+    "handle": "terracatstudio"
+  },
+  {
+    "name": "ДеафТурМ Экскурсии и мероприятий для глухих и слабослышащих (инфо из Москвы) Организатор LolaMLN с 14 января 2022",
+    "handle": "lolamln23"
+  },
+  {
+    "name": "Фотограф Москва | Сергей Прозвицкий",
+    "handle": "prozvitsky_ph"
+  },
+  {
+    "name": "Институт госзакупок, Москва",
+    "handle": "roszakupki_ru"
+  },
+  {
+    "name": "СДЮШОР Крылья Советов Москва",
+    "handle": "ks_sdyushor"
+  },
+  {
+    "name": "Рыбалка в Москве и Московской области",
+    "handle": "fishing_moskva"
+  },
+  {
+    "name": "Красносельский район Москвы | М125",
+    "handle": "krasnosels"
+  },
+  {
+    "name": "ИВЦ МВА г. Москва",
+    "handle": "ivcmoscow"
+  },
+  {
+    "name": "Анонсы Club77 | Роллеры Москвы",
+    "handle": "club77go"
+  },
+  {
+    "name": "«Школа 64» | Москва",
+    "handle": "sch64_mos"
+  },
+  {
+    "name": "СОСЕДИ Новая Москва (ТиНАО)",
+    "handle": "sosedi_tinao"
+  },
+  {
+    "name": "Кинотеатр «Москва»",
+    "handle": "cinemamoscow"
+  },
+  {
+    "name": "Школа 1862. Москва. ЮАО",
+    "handle": "school1862"
+  },
+  {
+    "name": "Недвижимость в Москве и МО | Наталья Волкова",
+    "handle": "volna_rieltor"
+  },
+  {
+    "name": "Москва | Дешевые авиабилеты ✈ ︎ [КУДАИЗ.РФ]",
+    "handle": "kudaizrf_moscow"
+  },
+  {
+    "name": "5 Prism| МОСКВА",
+    "handle": "moscow_5prism"
+  },
+  {
+    "name": "ЗАО сейчас | Москва",
+    "handle": "zao_now"
+  },
+  {
+    "name": "Бабочкарий Флай-Флай — ферма бабочек в Москве",
+    "handle": "babochki_flyflyru"
+  },
+  {
+    "name": "ФК «Локомотив» Москва",
+    "handle": "lokomotivmoscowfc"
+  },
+  {
+    "name": "АФИША ТУШИНО МОСКВА",
+    "handle": "afisha_tushino"
+  },
+  {
+    "name": "КАНАЛ Бизнес-сообщества \"Клуб выпускников Президентской программы Москвы и Московской области\"",
+    "handle": "pprogrf"
+  },
+  {
+    "name": "Cars&Go | Авто Москва",
+    "handle": "carsgo1"
+  },
+  {
+    "name": "Приют в Печатниках | Москва",
+    "handle": "pechatniki_pets"
+  },
+  {
+    "name": "Росреестр по Москве",
+    "handle": "rosreestr77"
+  },
+  {
+    "name": "Институт Heartfulness Москва",
+    "handle": "heartfulnessinstitutemoscow"
+  },
+  {
+    "name": "Вода Москвы | Мосводоканал",
+    "handle": "vodamoskvy"
+  },
+  {
+    "name": "СЗАО сейчас | Москва",
+    "handle": "szao_now"
+  },
+  {
+    "name": "ZARA, ЛЮКС в Москве и не только",
+    "handle": "zapreshchenke_vhod_razreshen"
+  },
+  {
+    "name": "Школа 508 (Москва)",
+    "handle": "gbou508sch"
+  },
+  {
+    "name": "Мамы Москвы",
+    "handle": "mam_moscow"
+  },
+  {
+    "name": "Зеленоград Москва ❤️",
+    "handle": "zelenogradbest"
+  },
+  {
+    "name": "gamedev events Москва",
+    "handle": "gamedev_events_msk"
+  },
+  {
+    "name": "Мартовская Москва",
+    "handle": "martavesna"
+  },
+  {
+    "name": "Театры Концерты Скидки на билеты Творческие события в Москве - спектакли, концерты, постановки, выступления. Афиша. События.",
+    "handle": "teatr_moskva"
+  },
+  {
+    "name": "Заманча — лучшие татарские мероприятия Москвы",
+    "handle": "zamancha"
+  },
+  {
+    "name": "Пламя Москвы / flame moscow",
+    "handle": "flamemoscow"
+  },
+  {
+    "name": "Школа №2000. Москва. Официальный канал.",
+    "handle": "sch2000edu"
+  },
+  {
+    "name": "Школа 534 Москва",
+    "handle": "school534moscow"
+  },
+  {
+    "name": "Лиза Блинова о Москве",
+    "handle": "eablinova"
+  },
+  {
+    "name": "КРЦ «Москва» г. Каспийск",
+    "handle": "kinoteatr_moscow"
+  },
+  {
+    "name": "ОЛИМП | Сборная Москвы по экологии | ЦПМ",
+    "handle": "ecomoscow_olymp"
+  },
+  {
+    "name": "Заметки Москваголика (Анна Рубченкова) @anna_moskvaholic",
+    "handle": "moskvaholic"
+  },
+  {
+    "name": "Школа 67 Москва",
+    "handle": "moschool67"
+  },
+  {
+    "name": "Москва | ХАЛТУРА",
+    "handle": "moskva_ish_reklamaaa"
+  },
+  {
+    "name": "СОСЕДИ ЮЗАО",
+    "handle": "sosedi_yuzao"
+  },
+  {
+    "name": "Газпром межрегионгаз Москва",
+    "handle": "gazprom_mrg_msk"
+  },
+  {
+    "name": "Байдарки SUP борды Москва Akulovmsk",
+    "handle": "akulovmsk"
+  },
+  {
+    "name": "ОТ «Что?Где?Когда?» Москва",
+    "handle": "otchgkmsk"
+  },
+  {
+    "name": "Команда помощи пуделям и мелкашам.Москва",
+    "handle": "helppoodle"
+  },
+  {
+    "name": "Крастелев. МОСКВА",
+    "handle": "krastelev_moskva"
+  },
+  {
+    "name": "Москва Дарит Новости",
+    "handle": "mos_dar"
+  },
+  {
+    "name": "Особые семейные центры города Москвы",
+    "handle": "moyosobiysemeyniycentr"
+  },
+  {
+    "name": "Time Club | Сеть антикафе | Москва",
+    "handle": "timeclub24"
+  },
+  {
+    "name": "Экономика, которую мы заслужили: Москва",
+    "handle": "business21ve"
+  },
+  {
+    "name": "Квиз Эйнштейн Party | Detective Party | Эйни Бинго Москва",
+    "handle": "albertparty"
+  },
+  {
+    "name": "СМЕРШ Москва",
+    "handle": "smershmsk"
+  },
+  {
+    "name": "Приют Некрасовка, 7 сектор, Москва",
+    "handle": "sobaki_nekrasovka"
+  },
+  {
+    "name": "ФК «Смена» Москва",
+    "handle": "fcsmenamoscow"
+  },
+  {
+    "name": "Москва-Иерусалим",
+    "handle": "moscowisrael"
+  },
+  {
+    "name": "Тревожная Москва",
+    "handle": "anxiety_moscow"
+  },
+  {
+    "name": "Школа №1741 МОСКВА",
+    "handle": "school1741_moscow"
+  },
+  {
+    "name": "Lite StandUp | Комедийные шоу в Москве",
+    "handle": "lite_standup"
+  },
+  {
+    "name": "📣 СК 📣 | канал 18+ | вечеринки | Уфа | Москва | Питер| Екатеринбург | Казань | свингеры | для взрослых",
+    "handle": "swingparty_info"
+  },
+  {
+    "name": "ТиНАО | Новая Москва",
+    "handle": "tinao_now"
+  },
+  {
+    "name": "Платки Москва | Палантины Шарфы | platok sharfy shawl",
+    "handle": "platokmsk"
+  },
+  {
+    "name": "На Псков! Авторский канал о поездках трансферах в СПб Москву Ригу Таллин и Псков. Граница Шумилкино- Luhamaa Koidula",
+    "handle": "vpskv"
+  },
+  {
+    "name": "МОСКВА-СИТИ ВЗГЛЯД ИЗНУТРИ Максим Ходырев",
+    "handle": "mcityonline"
+  },
+  {
+    "name": "УКЦ - Учебно-координационный центр \"Гиды и экскурсоводы\" в г. Москве",
+    "handle": "studygid"
+  },
+  {
+    "name": "Я в деле | Москва",
+    "handle": "ya_v_dele_msk"
+  },
+  {
+    "name": "«Голос Внутри» г. Москва",
+    "handle": "golosvnutrimsk"
+  },
+  {
+    "name": "Греческий Культурный Центр в Москве 🇬🇷 🇷🇺 HECUCENTER",
+    "handle": "greekculturalcenter"
+  },
+  {
+    "name": "Карпенко Алик Викторович | травматолог-ортопед | Москва",
+    "handle": "karpenkoav"
+  },
+  {
+    "name": "Школа №806 г. Москва",
+    "handle": "school806"
+  },
+  {
+    "name": "ЦАО сейчас | Москва",
+    "handle": "cao_now"
+  },
+  {
+    "name": "МОСКВА | Деловые новости | Бизнес",
+    "handle": "cashbooxdolar"
+  },
+  {
+    "name": "Управа района Новокосино города Москвы",
+    "handle": "myrayonnovokos"
+  },
+  {
+    "name": "Питер везде! Поездки, трансферы и попутчики - Петербург Таллин Хельсинки Рига Москва",
+    "handle": "vezdespb"
+  },
+  {
+    "name": "Рулонные`Римские шторы` Жалюзи` Карнизы` Москва 7Штор",
+    "handle": "semshtor"
+  },
+  {
+    "name": "Церковь Москва | ЦХМ",
+    "handle": "chmmoscow"
+  },
+  {
+    "name": "Клуб московских одинэсников",
+    "handle": "moscowclub1c"
+  },
+  {
+    "name": "МОСКВА | МЫТИЩИ | МАМОЧКИ",
+    "handle": "moskvamm"
+  },
+  {
+    "name": "КСТ │ СТРОИТЕЛЬСТВО │ Казань, Москва",
+    "handle": "kst_kazan"
+  },
+  {
+    "name": "DANCE SPACE | Москва | Танцевальная афиша",
+    "handle": "mskdance"
+  },
+  {
+    "name": "Отрадное Москва М125",
+    "handle": "otradnoesvao"
+  },
+  {
+    "name": "SOBAKINAZHIZN ПРИЮТ НЕКРАСОВКА, МОСКВА",
+    "handle": "sobakina_zhizn"
+  },
+  {
+    "name": "Волонтерская Рота Москвы",
+    "handle": "volrota_msk"
+  },
+  {
+    "name": "Реальная жизнь ЦАО|МОСКВА",
+    "handle": "reallifecenter"
+  },
+  {
+    "name": "ХШ «Авангард» Москва",
+    "handle": "avangardmoscow"
+  },
+  {
+    "name": "Управа Дмитровского района города Москвы",
+    "handle": "up_dmit"
+  },
+  {
+    "name": "Управа района Зябликово города Москвы",
+    "handle": "zyablikovo_official"
+  },
+  {
+    "name": "Депнац Москвы",
+    "handle": "depnpol"
+  },
+  {
+    "name": "Зеленоград - СПУТНИК Москвы",
+    "handle": "zelenograds"
+  },
+  {
+    "name": "МОСКВА | Дети и родители - развитие и воспитание",
+    "handle": "mamik_papik"
+  },
+  {
+    "name": "DRIVE2 Москва официальный канал",
+    "handle": "drive2msk"
+  },
+  {
+    "name": "ЦСКА МОСКВА | Фанаты ЦСКА",
+    "handle": "mycska1911"
+  },
+  {
+    "name": "Управа района Аэропорт города Москвы",
+    "handle": "sao_aeroport"
+  },
+  {
+    "name": "Школа танцев ГЕРМЕС Москва Север",
+    "handle": "hermesdanceschool"
+  },
+  {
+    "name": "К Москве Поездки трансферы водители попутчики. По России и Европе",
+    "handle": "kmoskve"
+  },
+  {
+    "name": "Москва, Дорогая",
+    "handle": "moskvadorogaya"
+  },
+  {
+    "name": "Автономия Татар Москвы",
+    "handle": "avtonomiyatatar"
+  },
+  {
+    "name": "Клуб добряков Москва",
+    "handle": "dobryaki_moscow"
+  },
+  {
+    "name": "МОСКВА НОВОСТИ",
+    "handle": "mosk_event"
+  },
+  {
+    "name": "«Дом Божий» Москва",
+    "handle": "lukyanovmoscow"
+  },
+  {
+    "name": "Новости Москвы | Московская обл",
+    "handle": "moskva_fishki"
+  },
+  {
+    "name": "ЛУЧШИЕ ГОРЯЩИЕ ПУТЕВКИ ИЗ СПБ И МОСКВЫ",
+    "handle": "sunorange"
+  },
+  {
+    "name": "Управа района Перово города Москвы",
+    "handle": "uprava_perovo"
+  },
+  {
+    "name": "АП Сервис [Москва]",
+    "handle": "apservicemsk"
+  },
+  {
+    "name": "Спартак Москва",
+    "handle": "redwhitenewsspartak"
+  },
+  {
+    "name": "Экскурсии и туры Москва и другие города России . Гид Татьяна Лебедева 🌸 🍀",
+    "handle": "tatoshalta"
+  },
+  {
+    "name": "Инга Лев. Москва со мной",
+    "handle": "ingaalev"
+  },
+  {
+    "name": "Мама знает лучше Москва",
+    "handle": "mama_znaet_luchshe"
+  },
+  {
+    "name": "От Москвы до Владивостока: Путешествие по России",
+    "handle": "moscowtovladivostok"
+  },
+  {
+    "name": "Швейцарские Часы выкуп МОСКВА",
+    "handle": "original_swisswatches"
+  },
+  {
+    "name": "Подслушано МАМЫ Москвы",
+    "handle": "p_metro"
+  },
+  {
+    "name": "Мудрые родители ♥️ Семья ♥️ Дети ♥️ Москва",
+    "handle": "roditelimoskva"
+  },
+  {
+    "name": "ЛОКОМОТИВ МОСКВА",
+    "handle": "sport_mosk"
+  },
+  {
+    "name": "После Пар - студивенты в Москве 🎫",
+    "handle": "studeventsmsk"
+  },
+  {
+    "name": "Такса911 Москва",
+    "handle": "taksa911moscow"
+  },
+  {
+    "name": "БУДУЩАЯ МАМА | Москва",
+    "handle": "budu_mam"
+  },
+  {
+    "name": "Нетипичная Москва",
+    "handle": "netip_msc"
+  },
+  {
+    "name": "ХК Спартак Москва",
+    "handle": "spartakhc_rf"
+  },
+  {
+    "name": "МОСКВА КАРГО",
+    "handle": "svo_moscowcargo"
+  },
+  {
+    "name": "Чисто для Вас • Клининг • Москва",
+    "handle": "clean_4u"
+  },
+  {
+    "name": "Екатерина Еременко - волшебный риелтор в Москве. ❤️",
+    "handle": "realtor_ekaterina_eremenko"
+  },
+  {
+    "name": "БИЗНЕС МАМА в Москве",
+    "handle": "work_in_moscoow"
+  },
+  {
+    "name": "Представительство ДНР в Москве",
+    "handle": "dprembassy"
+  },
+  {
+    "name": "КМЭПТ | КОЛЛЕДЖ МОСКВЫ",
+    "handle": "kmept_college"
+  },
+  {
+    "name": "Справедливая Москва",
+    "handle": "srmsk"
+  },
+  {
+    "name": "Перманентный макияж от Ирины Пивоваровой | Москва",
+    "handle": "tatuazh_moskva"
+  },
+  {
+    "name": "УчимЗнаем - Флагманская школа - Москва",
+    "handle": "uchimznaem"
+  },
+  {
+    "name": "Педиатр Лизавета 👩‍⚕️ Москва",
+    "handle": "doc_lisaveta"
+  },
+  {
+    "name": "FANATIC | Спартак Москва",
+    "handle": "fanatic_spartak"
+  },
+  {
+    "name": "Говорит Москва деловая",
+    "handle": "govoritmoskva_1"
+  },
+  {
+    "name": "«Фольклорный центр «Москва» 🎭",
+    "handle": "moscowfc"
+  },
+  {
+    "name": "Школа №15 (г. Москва)",
+    "handle": "sch15mos"
+  },
+  {
+    "name": "ПФК ЦСКА МОСКВА | СООБЩЕСТВО ФАНАТОВ",
+    "handle": "cska_moscva"
+  },
+  {
+    "name": "Пешком по Москве",
+    "handle": "mskwalk"
+  },
+  {
+    "name": "ДК Льва Лурье в Москве",
+    "handle": "dkluriemos"
+  },
+  {
+    "name": "Афиша и новости Москвы",
+    "handle": "moscow24online"
+  },
+  {
+    "name": "Новости для Мам | Москва",
+    "handle": "moscowtop1"
+  },
+  {
+    "name": "Московские Гуляки",
+    "handle": "mos_gul"
+  },
+  {
+    "name": "Фанаты Спартак Москва",
+    "handle": "spartakmoscowoleo"
+  },
+  {
+    "name": "Интересное в Москве | Новости",
+    "handle": "vse_o_moskve"
+  },
+  {
+    "name": "Экономика МОСКВА",
+    "handle": "breaking_vtv"
+  },
+  {
+    "name": "Храм святителя Филарета Московского при Патриаршем Подворье иконы Божией Матери \"Скоропослушница\" в Зеленограде г. Москвы",
+    "handle": "dobrohram"
+  },
+  {
+    "name": "Москва моя любовь ❤️",
+    "handle": "msk_lovely"
+  },
+  {
+    "name": "Управа Савеловского района города Москвы",
+    "handle": "upravasavelovskogo"
+  },
+  {
+    "name": "Я беременна | Я мама | Москва",
+    "handle": "podmoskovie_life"
+  },
+  {
+    "name": "Волейбольный Клуб Динамо (Москва)",
+    "handle": "vc_dynamomoscow"
+  },
+  {
+    "name": "Химчистка мягкой мебели на дому Москва МО Санкт-Петербург уберем пятна любой сложности",
+    "handle": "washpartner"
+  },
+  {
+    "name": "Stoolgroup аутлет (г. Москва)",
+    "handle": "stoolgroup_outlet"
+  },
+  {
+    "name": "Управа Района Ховрино города Москвы",
+    "handle": "upravakhovrino"
+  },
+  {
+    "name": "Федерация триатлона г.Москвы",
+    "handle": "mostriathlon"
+  },
+  {
+    "name": "Управа района Левобережный города Москвы",
+    "handle": "upravalevobereznui"
+  },
+  {
+    "name": "Женский бизнес Москвы",
+    "handle": "oporawomanmsk"
+  },
+  {
+    "name": "Кадастр.Москва / Cadastre.ru",
+    "handle": "gkn77ru"
+  },
+  {
+    "name": "Инфоканал ВОРДИ Москва",
+    "handle": "movordizao"
+  },
+  {
+    "name": "Народное пение. Москва-Троицк",
+    "handle": "folksongmoscow"
+  },
+  {
+    "name": "ЗелАО сейчас | Москва",
+    "handle": "zelao_now"
+  },
+  {
+    "name": "Виртуозы Москвы",
+    "handle": "moscow_virtuosi"
+  },
+  {
+    "name": "Управа района Западное Дегунино города Москвы",
+    "handle": "zapdegunino"
+  },
+  {
+    "name": "Управа Головинского района города Москвы",
+    "handle": "golovinsky_raion"
+  },
+  {
+    "name": "Москва районы 🔥",
+    "handle": "areamsk"
+  },
+  {
+    "name": "Прогулки по Москве с Эрикой Венберг 🔺 MoscowWalks&Erika Venberg",
+    "handle": "moscowwalks_erikavenberg"
+  },
+  {
+    "name": "Управа Войковского района города Москвы",
+    "handle": "upravavoik"
+  },
+  {
+    "name": "✨ БАНИКА - каркасные бани «под ключ» в С-Петербурге и Москве",
+    "handle": "banika_bany"
+  },
+  {
+    "name": "Авазар Бус - автобус Москва — Ереван",
+    "handle": "avazarbus_89686004848"
+  },
+  {
+    "name": "Психотерапевт Тугушева Елена Дмитриевна Москва",
+    "handle": "tugusheva_psy"
+  },
+  {
+    "name": "Гончарная мастерская «Гончар и Художник» | Москва",
+    "handle": "gonchar_hudozhnik"
+  },
+  {
+    "name": "Эндоваскулярный хирург Москва dr_mikhailstrutsenko",
+    "handle": "dr_mikhailstrutsenko"
+  },
+  {
+    "name": "Археология Москвы: Екатерина Святицкая о любопытных вещах и фактах",
+    "handle": "ekaterinasky"
+  },
+  {
+    "name": "Управа Хорошевского района города Москвы",
+    "handle": "uprava_horoshevskogo_raiona"
+  },
+  {
+    "name": "Дзен в Москве — медитация дзадзен",
+    "handle": "mos_zen"
+  },
+  {
+    "name": "Управа района Сокол города Москвы",
+    "handle": "uprava_sokol"
+  },
+  {
+    "name": "Красивые номера телефонов SIMKA.SHOP Санкт-Петербург, СПб, Питер, Калининград, Великий Новгород, Москва, Псков, Тверь,",
+    "handle": "krasivyenomeraspb"
+  },
+  {
+    "name": "Управа района Коптево города Москвы",
+    "handle": "upravakoptevo"
+  },
+  {
+    "name": "ВАО|Москва|Главное",
+    "handle": "vaobest"
+  },
+  {
+    "name": "Управа района Метрогородок города Москвы",
+    "handle": "metrogorodok_uprava"
+  },
+  {
+    "name": "Москва. Новокосино!",
+    "handle": "myrayonovokosino"
+  },
+  {
+    "name": "Московская недвижимость для жизни и инвестиций",
+    "handle": "pervoeagentstvotheone"
+  },
+  {
+    "name": "Экскурсии в Москве. Гид Наталья Соболева",
+    "handle": "gidessa"
+  },
+  {
+    "name": "Управа района Восточное Дегунино города Москвы",
+    "handle": "uprava_vostochnoe_degunino"
+  },
+  {
+    "name": "Стекольная корпорация|Стекло|Зеркала|Перегородки|Душевые|Москва ск-гласс",
+    "handle": "ck_glass"
+  },
+  {
+    "name": "Управа Тимирязевского района города Москвы",
+    "handle": "uprava_timiryazevskiy_raion"
+  },
+  {
+    "name": "Пойдём со мной? Москва",
+    "handle": "comewithme_news"
+  },
+  {
+    "name": "Управа района Беговой города Москвы",
+    "handle": "uprava_raiona_begovoi1"
+  },
+  {
+    "name": "Вести Москва️ | Новости | ЧП | ДТП | Видео | Сегодня",
+    "handle": "msc_vesti"
+  },
+  {
+    "name": "ДКР города Москвы",
+    "handle": "dkrmos"
+  },
+  {
+    "name": "Ретушь и шитье седины/ аиртач/выход из темного/ блонд без порошка/ Москва, Щукинская",
+    "handle": "bellicapelli_tatyana"
+  },
+  {
+    "name": "Федерация кёрлинга Москвы",
+    "handle": "moscowcurling"
+  },
+  {
+    "name": "ШактиМа йога-центр | Москва | shaktima.vercel.app",
+    "handle": "mdc_shaktima"
+  },
+  {
+    "name": "Москва-Тбилиси",
+    "handle": "geodiaspora"
+  },
+  {
+    "name": "Italo Calvino Итальянская Школа в Москве | c 1973 г.",
+    "handle": "italocalvinodimosca"
+  },
+  {
+    "name": "Солнцево | район Солнцево | ЗАО Москва",
+    "handle": "solncevo_mosow"
+  },
+  {
+    "name": "Boxer&Co 🤍 Москва",
+    "handle": "helpboxer"
+  },
+  {
+    "name": "Роскадастр по Москве",
+    "handle": "kadastr_msk"
+  },
+  {
+    "name": "Москва. Косино-Ухтомский!",
+    "handle": "myrayonkosinouh"
+  },
+  {
+    "name": "Ландшафтный дизайн Москва 🪻",
+    "handle": "dizain_sad"
+  },
+  {
+    "name": "Прокуратура ЮВАО г. Москвы",
+    "handle": "prok_uvao"
+  },
+  {
+    "name": "Управа Бескудниковского района города Москвы",
+    "handle": "uprava_beskudnikovo"
+  },
+  {
+    "name": "Черный список. Флористика. Москва.",
+    "handle": "blackflormoscow"
+  },
+  {
+    "name": "Мария Лопухина 📡 ЭХОКГ, кардиолог, Москва",
+    "handle": "ehokgcardio"
+  },
+  {
+    "name": "ЦАО|Москва|Главное",
+    "handle": "caobest"
+  },
+  {
+    "name": "Управа Молжаниновского района города Москвы",
+    "handle": "molzhaninovskiy_raion"
+  },
+  {
+    "name": "Pаrfumeria Москва",
+    "handle": "perfumeria777"
+  },
+  {
+    "name": "Москва - Афиша",
+    "handle": "moskva_afisha1"
+  },
+  {
+    "name": "KidWay Москва",
+    "handle": "kidway_msk"
+  },
+  {
+    "name": "Измайлово и Гольяново Москва",
+    "handle": "izmaiiovo_online"
+  },
+  {
+    "name": "Моя Москва",
+    "handle": "my_msk_my"
+  },
+  {
+    "name": "Москва Реальная",
+    "handle": "msc_real"
+  },
+  {
+    "name": "Интересная Москва",
+    "handle": "msc_interesting"
+  },
+  {
+    "name": "Мамочки Москва МО",
+    "handle": "immamik"
+  },
+  {
+    "name": "Архитектурный клуб «Москва глазами инженера»",
+    "handle": "archclubmgi"
+  },
+  {
+    "name": "Москва |Достопримечательности |Туризм",
+    "handle": "moskvamoskow"
+  },
+  {
+    "name": "Подслушано Москва",
+    "handle": "moskowiya"
+  },
+  {
+    "name": "Москва Live 24/7",
+    "handle": "moskow_tg"
+  },
+  {
+    "name": "Московская область - Москва Телеблог Москва Балашиха Подольск Мытищи Химки Люберцы Королев Красногорск - Реклама Электросталь",
+    "handle": "siti_moskva1"
+  },
+  {
+    "name": "Бизнес Москва: мероприятия, конференции",
+    "handle": "moscowbiznes"
+  },
+  {
+    "name": "МотоМосква.ДТП",
+    "handle": "motomskdtp"
+  },
+  {
+    "name": "Старые фото Москвы",
+    "handle": "old_photo_msk"
+  },
+  {
+    "name": "WHERETOGO Москва",
+    "handle": "wheretogomoscow"
+  },
+  {
+    "name": "Найти IT – 14 октября, Москва, Main Stage",
+    "handle": "findit_msk"
+  },
+  {
+    "name": "Гинеколог Бардин (Москва)",
+    "handle": "education_keks"
+  },
+  {
+    "name": "За кадром TRIPLE F / 18+ МОСКВА",
+    "handle": "tripleffpm"
+  },
+  {
+    "name": "В Добрые Руки Москва и МО",
+    "handle": "zoopoiskuao_vdar"
+  },
+  {
+    "name": "Пространство Политика | Москва",
+    "handle": "prostpolitika"
+  },
+  {
+    "name": "Митино ❤️ Москва",
+    "handle": "mitino_best"
+  },
+  {
+    "name": "ГБУ ДО «ФСО «Юность Москвы»",
+    "handle": "youthmoscow_mossport"
+  },
+  {
+    "name": "Спартак Москва - фанклуб",
+    "handle": "spartakpeople"
+  },
+  {
+    "name": "МОСКВА-СИТИ : НОВОСТИ",
+    "handle": "themoscowcity"
+  },
+  {
+    "name": "Мама, я в Москве! Kids",
+    "handle": "moscowcallingkids"
+  },
+  {
+    "name": "Ростелеком: для своих в Москве",
+    "handle": "rtc_live"
   }
 ]

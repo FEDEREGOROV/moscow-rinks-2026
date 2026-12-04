@@ -1798,5 +1798,4073 @@
     "site": "https://nekrasovka.mos.ru/",
     "url": "https://news.google.com/rss/search?q=site%3Anekrasovka.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
     "kind": "google"
+  },
+  {
+    "name": "Московский хоккей",
+    "site": "https://mos-hockey.ru/",
+    "url": "https://mos-hockey.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Московский экспортный центр",
+    "site": "https://moscow-export.com/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoscow-export.com+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Shounen - новостной бизнес портал Москвы",
+    "site": "https://shounen.ru/",
+    "url": "https://shounen.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "КП Москва",
+    "site": "https://www.msk.kp.ru/",
+    "url": "https://www.msk.kp.ru/rss/allsections.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Москва. Все новости",
+    "site": "https://ru24.net/",
+    "url": "https://ru24.net/moscow/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Московская область 24",
+    "site": "https://mo-24.ru/",
+    "url": "https://mo-24.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Московские Новости",
+    "site": "https://moscowsnews.ru/",
+    "url": "https://moscowsnews.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Московский Аналитический Центр Критически Важного Анализа",
+    "site": "https://mackva.ru/",
+    "url": "https://mackva.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новомосковск - информационное агентство",
+    "site": "https://zanmsk.ru/",
+    "url": "https://zanmsk.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новости московского региона",
+    "site": "https://www.regnews.info/",
+    "url": "https://www.regnews.info/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Орехово-Зуевское Социальное радио",
+    "site": "https://ozradio.ru/",
+    "url": "https://ozradio.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Портал города Московский (Новая Москва)",
+    "site": "https://gradmsk.ru/",
+    "url": "https://gradmsk.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Ритм Москвы - новостной портал России",
+    "site": "https://mskfast.ru/",
+    "url": "https://mskfast.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Север Подмосковья",
+    "site": "https://sever-podmoskovia.ru/",
+    "url": "https://sever-podmoskovia.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Социальная служба Подмосковья",
+    "site": "https://socsp.ru/",
+    "url": "https://socsp.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "KudaGiD - портал об отдыхе и развлечениях в Москве",
+    "site": "https://kudagid.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akudagid.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Агентство Новостей Подмосковья",
+    "site": "https://www.mosoblpress.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosoblpress.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Журнал \"Московская медицина\"",
+    "site": "https://journal-niioz.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ajournal-niioz.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Литературный журнал \"Москва\"",
+    "site": "https://moskvam.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoskvam.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК в Московской области",
+    "site": "https://www.mk-mosobl.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amk-mosobl.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Москва ресторанная",
+    "site": "https://moscowrestaurant.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoscowrestaurant.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Москва-Сити (недвижимость, бизнес, финансы, новости)",
+    "site": "https://moscow-city.guide/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoscow-city.guide+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московская область",
+    "site": "https://mosreg.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosreg.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московская перспектива",
+    "site": "https://mperspektiva.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amperspektiva.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московский педагог",
+    "site": "https://spo-edu.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aspo-edu.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Московское инновационное агентство",
+    "site": "https://innoagency.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ainnoagency.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Моя Москва.онлайн",
+    "site": "https://mymsk.online/",
+    "url": "https://news.google.com/rss/search?q=site%3Amymsk.online+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Наше Москворечье-Сабурово",
+    "site": "https://gazeta-nashe-moskvoreche-saburovo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazeta-nashe-moskvoreche-saburovo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости Зеленограда",
+    "site": "https://zelaomos.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Azelaomos.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости Москвы и Российской Федерации",
+    "site": "https://gos.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Agos.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новостной портал Москвы",
+    "site": "https://moscow-baku.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoscow-baku.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Официальный сайт Мэра Москвы",
+    "site": "https://dorogomilovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adorogomilovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Официальный сайт Мэра Москвы",
+    "site": "https://mitino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amitino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Портал открытых данных Москвы",
+    "site": "https://data.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adata.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Телевидение и радио Московской консерватории",
+    "site": "https://mosconsv.tv/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosconsv.tv+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Гольяново",
+    "site": "https://golyanovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agolyanovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Замоскворечье",
+    "site": "https://zmsk.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azmsk.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Марьина Роща",
+    "site": "https://marina-roscha.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amarina-roscha.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Москворечье-Сабурово",
+    "site": "https://moskvoreche-saburovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoskvoreche-saburovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Орехово-Борисово Северное",
+    "site": "https://sevorehovo-borisovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asevorehovo-borisovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Орехово-Борисово Южное",
+    "site": "https://orehovo-borisovo-juzhnoe.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aorehovo-borisovo-juzhnoe.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Рязанский район",
+    "site": "https://ryazansky.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aryazansky.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Северное Бутово",
+    "site": "https://sevbutovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asevbutovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Чертаново Северное",
+    "site": "https://chertanovo-severnoe.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Achertanovo-severnoe.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Чертаново Центральное",
+    "site": "https://chertanovocentr.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Achertanovocentr.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Южное Бутово",
+    "site": "https://ubutovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aubutovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Федерация шахмат Москвы",
+    "site": "https://mskchess.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amskchess.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "XX-Football. Спортивно-новостной блог",
+    "site": "https://xx-football.com/",
+    "url": "https://xx-football.com/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "АНДРЕИЧ СПОРТ",
+    "site": "https://sport-andreich.ru/",
+    "url": "https://sport-andreich.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Все о спорте",
+    "site": "https://zhodinofoot.com/",
+    "url": "https://zhodinofoot.com/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Ежедневные Новости Спорта",
+    "site": "https://366sport.ru/",
+    "url": "https://366sport.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "ИА \"Центр спортивной информации\"",
+    "site": "https://sportssmi.ru/",
+    "url": "https://sportssmi.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Киберспорт 366",
+    "site": "https://366esport.ru/",
+    "url": "https://366esport.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Крымский спорт",
+    "site": "https://www.crimeansport.ru/",
+    "url": "https://www.crimeansport.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Мир велоспорта",
+    "site": "https://worldvelosport.com/",
+    "url": "https://worldvelosport.com/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Питер спортивный",
+    "site": "https://sportpeterburg.ru/",
+    "url": "https://sportpeterburg.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "ПроСпортНьюс",
+    "site": "https://prosportnews.ru/",
+    "url": "https://prosportnews.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Российский спортсмен",
+    "site": "https://allsport365.ru/",
+    "url": "https://allsport365.ru/?feed=rss2",
+    "kind": "rss"
+  },
+  {
+    "name": "Российский Стадион",
+    "site": "https://stadium.ru/",
+    "url": "https://stadium.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "СИЛА СПОРТА",
+    "site": "https://silasporta.ru/",
+    "url": "https://silasporta.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "СПОРТ",
+    "site": "https://reddirzdrv.ru/",
+    "url": "https://reddirzdrv.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Спорт Кло",
+    "site": "https://sportclo.ru/",
+    "url": "https://sportclo.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Спорт Клуб",
+    "site": "https://nv-sportclub.ru/",
+    "url": "https://nv-sportclub.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Спорт Лайн Эксперт",
+    "site": "https://sportline-expert.ru/",
+    "url": "https://sportline-expert.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Спортал пресс",
+    "site": "https://sportal.press/",
+    "url": "https://sportal.press/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Спортивный дайджест",
+    "site": "https://freeridecup.com/",
+    "url": "https://freeridecup.com/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Спортивный портал Казахстана",
+    "site": "https://www.sports.kz/",
+    "url": "https://www.sports.kz/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "СПОРТИГРАМ",
+    "site": "https://sportigram.ru/",
+    "url": "https://sportigram.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Спортипро",
+    "site": "https://sportipro.ru/",
+    "url": "https://sportipro.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "СпортМапс",
+    "site": "https://sportmaps.ru/",
+    "url": "https://sportmaps.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Спортпресса",
+    "site": "https://sportpressa.ru/",
+    "url": "https://sportpressa.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Тульский футбол",
+    "site": "https://tula-football.ru/",
+    "url": "https://tula-football.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Урбан Спорт",
+    "site": "https://urban-sport.ru/",
+    "url": "https://urban-sport.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Футбол на Euro-Football",
+    "site": "https://euro-football.ru/",
+    "url": "https://www.euro-football.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Футбол на Soccer.ru",
+    "site": "https://www.soccer.ru/",
+    "url": "https://www.soccer.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "SportSchools.ru - Каталог Спортивных Организаций",
+    "site": "https://sportschools.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asportschools.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Агентство спортивных новостей \"Тюменская арена\"",
+    "site": "https://asnta.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aasnta.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "БО Спорт",
+    "site": "https://sport.business-gazeta.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asport.business-gazeta.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Голос спорта",
+    "site": "https://sportvoice.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asportvoice.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ЕВРОФУТБОЛ (EUROFOOTBALL)",
+    "site": "https://eurofootball.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aeurofootball.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "журнал \"Физкультура и спорт\"",
+    "site": "https://fis1922.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Afis1922.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Нева.Спорт",
+    "site": "https://nevasport.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anevasport.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости из мира спорта",
+    "site": "https://mir-sports.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amir-sports.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости спорта, анонсы матчей и информация о спортивных событиях",
+    "site": "https://sportivnaya-translyaciya.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asportivnaya-translyaciya.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новостной портал о хоккее",
+    "site": "https://www.hockey-world.net/",
+    "url": "https://news.google.com/rss/search?q=site%3Ahockey-world.net+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "официальный сайт омского хоккейного клуба \"Авангард\"",
+    "site": "https://hawk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ahawk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Расписание общественного транспорта",
+    "site": "https://goonbus.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agoonbus.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Сайт болельщиков футбольного клуба Милан",
+    "site": "https://milanac.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amilanac.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "сайт Федерации хоккея России",
+    "site": "https://fhr.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Afhr.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Спорт и отдых",
+    "site": "https://ski.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aski.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "СПОРТ НЬЮЗ ДЭЙЛИ / SPORTNEWSDAILY.RU",
+    "site": "https://sportnewsdaily.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asportnewsdaily.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Спорт Якутии",
+    "site": "https://sportyakutia.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asportyakutia.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "СПОРТА СМИ",
+    "site": "https://sporta.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asporta.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Спортер-Молдова",
+    "site": "https://sporter.md/",
+    "url": "https://news.google.com/rss/search?q=site%3Asporter.md+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Спортивный новостной сайт «Спорт уик-энд»",
+    "site": "https://www.sport-weekend.com/",
+    "url": "https://news.google.com/rss/search?q=site%3Asport-weekend.com+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Спортиум",
+    "site": "https://sportoriums.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asportoriums.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Футбольный клуб \"Урал\"",
+    "site": "https://fc-ural.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Afc-ural.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "\"Деловая перспектива\"",
+    "site": "https://dpcity.ru/",
+    "url": "https://dpcity.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "161.РУ",
+    "site": "https://161.ru/",
+    "url": "https://161.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "1istochnik",
+    "site": "https://1istochnik.ru/",
+    "url": "https://1istochnik.ru/rss/all",
+    "kind": "rss"
+  },
+  {
+    "name": "1Рнд",
+    "site": "https://www.1rnd.ru/",
+    "url": "https://www.1rnd.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "3mv - военно-политическое обозрение",
+    "site": "https://3mv.ru/",
+    "url": "https://3mv.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "45.РУ",
+    "site": "https://45.ru/",
+    "url": "https://45.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "46 ТВ",
+    "site": "https://46tv.ru/",
+    "url": "https://46tv.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "47 новостей из Ленинградской области",
+    "site": "https://47news.ru/",
+    "url": "https://47news.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "53 новости",
+    "site": "https://53news.ru/",
+    "url": "https://53news.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "56.РУ",
+    "site": "https://56.ru/",
+    "url": "https://56.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "59.РУ",
+    "site": "https://59.ru/",
+    "url": "https://59.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "7 канал Красноярск",
+    "site": "https://trk7.ru/",
+    "url": "https://trk7.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "72.РУ",
+    "site": "https://72.ru/",
+    "url": "https://72.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "76.РУ",
+    "site": "https://76.ru/",
+    "url": "https://76.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "7info.ru",
+    "site": "https://7info.ru/",
+    "url": "https://7info.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "86.РУ",
+    "site": "https://86.ru/",
+    "url": "https://86.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "93.РУ",
+    "site": "https://93.ru/",
+    "url": "https://93.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "ACADEMIA: музыкознание, исполнительство, педагогика",
+    "site": "https://axu.ru/",
+    "url": "https://axu.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "ATVMEDIA.RU",
+    "site": "https://atvmedia.ru/",
+    "url": "https://atvmedia.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "belizv",
+    "site": "https://belizvest.ru/",
+    "url": "https://belizvest.ru/rss/yandex.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Bloknot",
+    "site": "https://bloknot.ru/",
+    "url": "https://bloknot.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "BUSINESS",
+    "site": "https://gazetabiznes.ru/",
+    "url": "https://gazetabiznes.ru/comments/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "CelebrityTV",
+    "site": "https://celebritytv.ru/",
+    "url": "https://celebritytv.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "DAY.RU",
+    "site": "https://day.ru/",
+    "url": "https://day.ru/rss/smi24.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Delovoe.TV",
+    "site": "https://delovoe.tv/",
+    "url": "https://delovoe.tv/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "exo-ykt",
+    "site": "https://exo-ykt.ru/",
+    "url": "https://exo-ykt.ru/feed/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Gazeta.SPb",
+    "site": "https://gazeta.spb.ru/",
+    "url": "https://gazeta.spb.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Go31.ru",
+    "site": "https://www.go31.ru/",
+    "url": "https://www.go31.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "gorodarmavir.ru",
+    "site": "https://gorodarmavir.ru/",
+    "url": "https://gorodarmavir.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "gtrk-vyatka.ru ИКС 1360 Вести Вятка",
+    "site": "https://www.gtrk-vyatka.ru/",
+    "url": "https://www.gtrk-vyatka.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Infopro54.ru",
+    "site": "https://infopro54.ru/",
+    "url": "https://infopro54.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "intofact.ru",
+    "site": "https://intofact.ru/",
+    "url": "https://intofact.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "KazanFirst.ru",
+    "site": "https://kazanfirst.ru/",
+    "url": "https://kazanfirst.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Ki-news.ru (Краснодарские известия. Новости)",
+    "site": "https://ki-news.ru/",
+    "url": "https://ki-news.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "kubnews",
+    "site": "https://kubnews.ru/",
+    "url": "https://kubnews.ru:443/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Metaratings",
+    "site": "https://metaratings.ru/",
+    "url": "https://metaratings.ru/metanews.xml",
+    "kind": "sitemap"
+  },
+  {
+    "name": "MOYALMETEVSK",
+    "site": "https://moyalmetevsk.ru/",
+    "url": "https://moyalmetevsk.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "MySlo",
+    "site": "https://myslo.ru/",
+    "url": "https://myslo.ru/rss/blogs/",
+    "kind": "rss"
+  },
+  {
+    "name": "n-e-n.ru",
+    "site": "https://n-e-n.ru/",
+    "url": "https://n-e-n.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "N4K.RU",
+    "site": "https://n4k.ru/",
+    "url": "https://n4k.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Nashazhizn",
+    "site": "https://nashazhizn164.ru/",
+    "url": "https://nashazhizn164.ru/rss.php",
+    "kind": "rss"
+  },
+  {
+    "name": "news.rambler.ru",
+    "site": "https://news.rambler.ru/",
+    "url": "https://news.rambler.ru/rss/head/?limit=100",
+    "kind": "rss"
+  },
+  {
+    "name": "NewsInfo",
+    "site": "https://www.newsinfo.ru/",
+    "url": "https://www.newsinfo.ru/rss/preview",
+    "kind": "rss"
+  },
+  {
+    "name": "Newslab.ru",
+    "site": "https://newslab.ru/",
+    "url": "https://newslab.ru/news/all/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "NewsVo",
+    "site": "https://newsvo.ru/",
+    "url": "https://newsvo.ru/yandex.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "ngnovoros.ru",
+    "site": "https://ngnovoros.ru/",
+    "url": "https://ngnovoros.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "NGS24.RU",
+    "site": "https://ngs24.ru/",
+    "url": "https://ngs24.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "NGS42.RU",
+    "site": "https://ngs42.ru/",
+    "url": "https://ngs42.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "NGS55.RU",
+    "site": "https://ngs55.ru/",
+    "url": "https://ngs55.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "orelgrad.ru",
+    "site": "https://orelgrad.ru/",
+    "url": "https://orelgrad.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "oren1.ru",
+    "site": "https://oren1.ru/",
+    "url": "https://oren1.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "PRAVDA.RU",
+    "site": "https://www.pravda.ru/",
+    "url": "https://www.pravda.ru/export.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "PRIMPRESS.RU",
+    "site": "https://primpress.ru/",
+    "url": "https://primpress.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "PROGORODCHELNY",
+    "site": "https://progorodchelny.ru/",
+    "url": "https://progorodchelny.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "PROгород Казань",
+    "site": "https://prokazan.ru/",
+    "url": "https://prokazan.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Pulsepen: новости и статьи",
+    "site": "https://pulsepen.ru/",
+    "url": "https://pulsepen.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "putin-today.ru",
+    "site": "https://www.putin-today.ru/",
+    "url": "https://www.putin-today.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "RIA56.RU",
+    "site": "https://ria56.ru/",
+    "url": "https://ria56.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Rt-online - Газета Республика Татарстан",
+    "site": "https://rt-online.ru/",
+    "url": "https://rt-online.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "RuKavkaz",
+    "site": "https://rukavkaz.ru/",
+    "url": "https://rukavkaz.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "russian.rt.com",
+    "site": "https://russiatoday.ru/",
+    "url": "https://russiatoday.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "rznonline.ru",
+    "site": "https://rznonline.ru/",
+    "url": "https://rznonline.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "SAMARAONLINE24",
+    "site": "https://samaraonline24.ru/",
+    "url": "https://samaraonline24.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "SGPRESS",
+    "site": "https://sgpress.ru/",
+    "url": "https://sgpress.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Sibkray.ru",
+    "site": "https://sibkray.ru/",
+    "url": "https://sibkray.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "sng.fm",
+    "site": "https://sng.fm/",
+    "url": "https://sng.fm/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "SOCHISTREAM.RU - Новостной портал Сочи",
+    "site": "https://sochistream.ru/",
+    "url": "https://sochistream.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "tech99.co",
+    "site": "https://tech99.co/",
+    "url": "https://tech99.co/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "TLT.ru - Новости Тольятти",
+    "site": "https://tlt.ru/",
+    "url": "https://tlt.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "TOGLIATTI24",
+    "site": "https://togliatti24.ru/",
+    "url": "https://togliatti24.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "tosmi.ru",
+    "site": "https://tosmi.ru/",
+    "url": "https://tosmi.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "UfacityNews.ru",
+    "site": "https://ufacitynews.ru/",
+    "url": "https://ufacitynews.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Vd-tv.ru",
+    "site": "https://vd-tv.ru/",
+    "url": "https://vd-tv.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Vladnews.ru",
+    "site": "https://vladnews.ru/",
+    "url": "https://vladnews.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "VosTV",
+    "site": "https://vostv.ru/",
+    "url": "https://vostv.ru/?format=feed",
+    "kind": "rss"
+  },
+  {
+    "name": "WWW.GORODKIROV.RU",
+    "site": "https://gorodkirov.ru/",
+    "url": "https://gorodkirov.ru/rss/allnews.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "www.pg11.ru",
+    "site": "https://pg11.ru/",
+    "url": "https://pg11.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "WWW.PG12.RU",
+    "site": "https://pg12.ru/",
+    "url": "https://pg12.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "www.prochepetsk.ru",
+    "site": "https://prochepetsk.ru/",
+    "url": "https://prochepetsk.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "www.progorod58.ru",
+    "site": "https://progorod58.ru/",
+    "url": "https://progorod58.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "WWW.PROGOROD59.RU",
+    "site": "https://progorod59.ru/",
+    "url": "https://progorod59.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "www.progorod76.ru",
+    "site": "https://progorod76.ru/",
+    "url": "https://progorod76.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "WWW.PROGORODNN.RU",
+    "site": "https://progorodnn.ru/",
+    "url": "https://progorodnn.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "www.progoroduhta.ru",
+    "site": "https://progoroduhta.ru/",
+    "url": "https://progoroduhta.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "www.ruffnews.ru",
+    "site": "https://ruffnews.ru/",
+    "url": "https://ruffnews.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "www.RUZARIA.RU",
+    "site": "https://ruzaria.ru/",
+    "url": "https://ruzaria.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "www.ya62.ru",
+    "site": "https://ya62.ru/",
+    "url": "https://ya62.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "YAKUTIA-DAILY.RU",
+    "site": "https://yakutia-daily.ru/",
+    "url": "https://yakutia-daily.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Авангард 32",
+    "site": "https://klimovo-avangard.ru/",
+    "url": "https://klimovo-avangard.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "АвтоВзгляд",
+    "site": "https://www.avtovzglyad.ru/",
+    "url": "https://www.avtovzglyad.ru/rss/index.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Агентство Братьев Мухоморовых",
+    "site": "https://www.echosevera.ru/",
+    "url": "https://www.echosevera.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Агентство новостей «Джаст-Медиа»",
+    "site": "https://www.justmedia.ru/",
+    "url": "https://www.justmedia.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Агентство новостей «Доступ»",
+    "site": "https://dostup1.ru/",
+    "url": "https://dostup1.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Агентство официальных новостей",
+    "site": "https://dixinews.ru/",
+    "url": "https://dixinews.ru/yandex-31.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "АСТВ.ру",
+    "site": "https://astv.ru/",
+    "url": "https://astv.ru/rss/lenta",
+    "kind": "rss"
+  },
+  {
+    "name": "Барнаул онлайн",
+    "site": "https://ngs22.ru/",
+    "url": "https://ngs22.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Бердск Онлайн",
+    "site": "https://berdsk-online.ru/",
+    "url": "https://berdsk-online.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "БНК Информационное агентство республики Коми",
+    "site": "https://www.bnkomi.ru/",
+    "url": "https://www.bnkomi.ru/rss/news",
+    "kind": "rss"
+  },
+  {
+    "name": "БрянскToday",
+    "site": "https://bryansktoday.ru/",
+    "url": "https://bryansktoday.ru/export/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Брянский Ворчун",
+    "site": "https://avchernov.ru/",
+    "url": "https://avchernov.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "В курсе.ру",
+    "site": "https://v-kurse.ru/",
+    "url": "https://v-kurse.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "В1.РУ",
+    "site": "https://v1.ru/",
+    "url": "https://v1.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Вести Воронеж",
+    "site": "https://vestivrn.ru/",
+    "url": "https://vestivrn.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Вести Кузбасс",
+    "site": "https://vesti42.ru/",
+    "url": "https://vesti42.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Вести образования",
+    "site": "https://vogazeta.ru/",
+    "url": "https://vogazeta.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Вечерний Магнитогорск",
+    "site": "https://vecherka74.ru/",
+    "url": "https://vecherka74.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Видновские вести",
+    "site": "https://vesti-vidnoe.ru/",
+    "url": "https://vesti-vidnoe.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Владивосток онлайн",
+    "site": "https://vladivostok1.ru/",
+    "url": "https://vladivostok1.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Волгоградская правда.ру",
+    "site": "https://vpravda.ru/",
+    "url": "https://vpravda.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Воронеж онлайн",
+    "site": "https://voronezh1.ru/",
+    "url": "https://voronezh1.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Воронежский городской портал - 36on.ru",
+    "site": "https://36on.ru/",
+    "url": "https://36on.ru/main/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Восток России",
+    "site": "https://eastrussia.ru/",
+    "url": "https://www.eastrussia.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Выксунский рабочий",
+    "site": "https://vr-vyksa.ru/",
+    "url": "https://vr-vyksa.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Главный репортер",
+    "site": "https://hankook-frixa.ru/",
+    "url": "https://hankook-frixa.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Говорят Теле- и Радиокомпании Смоленска",
+    "site": "https://www.gtrksmol.ru/",
+    "url": "https://www.gtrksmol.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "ГОЛОС РЕГИОНОВ",
+    "site": "https://regionvoice.ru/",
+    "url": "https://regionvoice.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Городок Газета Киселевска",
+    "site": "https://gorodok.bz/",
+    "url": "https://gorodok.bz/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Городской интерактивный портал \"ОТКРЫТЫЙ НИЖНИЙ\"",
+    "site": "https://www.opennov.ru/",
+    "url": "https://www.opennov.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Городской информационный портал «Прокопьевск.ру»",
+    "site": "https://prokopievsk.ru/",
+    "url": "https://prokopievsk.ru/news/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Городской портал \"Вологда-поиск\"",
+    "site": "https://vologda-poisk.ru/",
+    "url": "https://vologda-poisk.ru/rss/news_google.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Городской портал \"Череповец-поиск\"",
+    "site": "https://cher-poisk.ru/",
+    "url": "https://cher-poisk.ru/rss/news_google.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Городской портал Россоши",
+    "site": "https://rossoshru.ru/",
+    "url": "https://rossoshru.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Городской портал Томск.ру",
+    "site": "https://www.tomsk.ru/",
+    "url": "https://www.tomsk.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Городской портал, СМИ с тематическими каталогами",
+    "site": "https://giport.ru/",
+    "url": "https://giport.ru/sitemap-news.xml",
+    "kind": "sitemap"
+  },
+  {
+    "name": "ГТРК \"Тула\"",
+    "site": "https://vestitula.ru/",
+    "url": "https://vestitula.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "ГТРК Владимир",
+    "site": "https://vladtv.ru/",
+    "url": "https://vladtv.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "ГТРК Самара",
+    "site": "https://tvsamara.ru/",
+    "url": "https://tvsamara.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Губернiя Daily",
+    "site": "https://gubdaily.ru/",
+    "url": "https://gubdaily.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Дагестанская правда",
+    "site": "https://dagpravda.ru/",
+    "url": "https://dagpravda.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Дайджест российской прессы",
+    "site": "https://www.infolegal.ru/",
+    "url": "https://www.infolegal.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "ДЕЛА",
+    "site": "https://dela.ru/",
+    "url": "https://dela.ru/rss/lenta.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "День за днём",
+    "site": "https://berserktcg.ru/",
+    "url": "https://berserktcg.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Другой город",
+    "site": "https://drugoigorod.ru/",
+    "url": "https://drugoigorod.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Е1.РУ Екатеринбург Онлайн",
+    "site": "https://www.e1.ru/",
+    "url": "https://www.e1.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Жирятинский край 32",
+    "site": "https://zhiryatinskii-kray.ru/",
+    "url": "https://zhiryatinskii-kray.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Законодательство, Законы",
+    "site": "https://ishi-tut.ru/",
+    "url": "https://ishi-tut.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Запад 24",
+    "site": "https://zapad24.ru/",
+    "url": "https://zapad24.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Знамя труда32",
+    "site": "https://znamya-truda32.ru/",
+    "url": "https://znamya-truda32.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "ИА PenzaNews",
+    "site": "https://penzanews.ru/",
+    "url": "https://penzanews.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "ИА REX",
+    "site": "https://iarex.ru/",
+    "url": "https://iarex.ru:443/rss/standart/",
+    "kind": "rss"
+  },
+  {
+    "name": "ИА «Амител»",
+    "site": "https://www.amic.ru/",
+    "url": "https://www.amic.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "ИА «Город Новостей»",
+    "site": "https://city-n.ru/",
+    "url": "https://city-n.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "ИА «Порт Амур»",
+    "site": "https://portamur.ru/",
+    "url": "https://portamur.ru/news/rss.php",
+    "kind": "rss"
+  },
+  {
+    "name": "ИА «Регион 29»",
+    "site": "https://region29.ru/",
+    "url": "https://region29.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "ИА Реалист",
+    "site": "https://realtribune.ru/",
+    "url": "https://realtribune.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Игромания. Новости мероприятий",
+    "site": "https://www.igromania.ru/",
+    "url": "https://www.igromania.ru/rss/news.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Ижлайф",
+    "site": "https://izhlife.ru/",
+    "url": "https://izhlife.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Интернет-газета \"БРЯНСКИЕ НОВОСТИ\"",
+    "site": "https://www.bragazeta.ru/",
+    "url": "https://www.bragazeta.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Интернет-газета \"ГЛАС НАРОДА\"",
+    "site": "https://glasnarod.ru/",
+    "url": "https://glasnarod.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "интернет-портал \"Строительный эксперт\"",
+    "site": "https://ardexpert.ru/",
+    "url": "https://ardexpert.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Инфокс.Ру / Infox.ru",
+    "site": "https://www.infox.ru/",
+    "url": "https://www.infox.ru/export/rss_yandex.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Информагентство \"О чем говорит Смоленск\"",
+    "site": "https://smolensk-i.ru/",
+    "url": "https://smolensk-i.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационно новостной портал \"Новости Дня\"",
+    "site": "https://novosti-dny.ru/",
+    "url": "https://novosti-dny.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационно-деловой портал \"Сiбдепо\"",
+    "site": "https://sibdepo.ru/",
+    "url": "https://sibdepo.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационно-новостной портал \"КаспийИнфо\"",
+    "site": "https://kaspyinfo.ru/",
+    "url": "https://kaspyinfo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство",
+    "site": "https://info-2019.ru/",
+    "url": "https://info-2019.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство \"Башинформ\"",
+    "site": "https://www.bashinform.ru/",
+    "url": "https://www.bashinform.ru/rss/yandex.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство \"Все новости\"",
+    "site": "https://vsenovostint.ru/",
+    "url": "https://vsenovostint.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство \"Живая Кубань\"",
+    "site": "https://www.livekuban.ru/",
+    "url": "https://www.livekuban.ru/news/zen-rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное Агентство \"Зебра-Медиа\"",
+    "site": "https://zebra-media.online/",
+    "url": "https://zebra-media.online/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство \"Комиинформ\"",
+    "site": "https://komiinform.ru/",
+    "url": "https://komiinform.ru/rss/newsRss",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство \"Урал-пресс-информ\"",
+    "site": "https://uralpress.ru/",
+    "url": "https://uralpress.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство AmurMedia",
+    "site": "https://amurmedia.ru/",
+    "url": "https://amurmedia.ru/export/new/news_main77.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство MagadanMedia",
+    "site": "https://magadanmedia.ru/",
+    "url": "https://magadanmedia.ru/export/new/news_main31.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство PrimaMedia",
+    "site": "https://primamedia.ru/",
+    "url": "https://primamedia.ru/export/new/news_main43.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство riatomsk.ru",
+    "site": "https://www.riatomsk.ru/",
+    "url": "https://www.riatomsk.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство SakhalinMedia",
+    "site": "https://sakhalinmedia.ru/",
+    "url": "https://sakhalinmedia.ru/export/new/news_main64.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство UssurMedia (УссурМедиа)",
+    "site": "https://ussurmedia.ru/",
+    "url": "https://ussurmedia.ru/export/new/news_main117.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационное агентство СеверПост.ru",
+    "site": "https://severpost.ru/",
+    "url": "https://severpost.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационный портал КО44.RU - Новости Костромы и Костромской области",
+    "site": "https://ko44.ru/",
+    "url": "https://ko44.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Информационный сайт города Сергиев Посад",
+    "site": "https://www.sergievgrad.ru/",
+    "url": "https://www.sergievgrad.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Ирсити.РУ",
+    "site": "https://ircity.ru/",
+    "url": "https://ircity.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Искитимская газета",
+    "site": "https://iskitim-gazeta.ru/",
+    "url": "https://iskitim-gazeta.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Калуга-Поиск",
+    "site": "https://www.kaluga-poisk.ru/",
+    "url": "https://www.kaluga-poisk.ru/rss/news_google.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Караван Ярмарка",
+    "site": "https://karavantver.ru/",
+    "url": "https://karavantver.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Кашира.ру",
+    "site": "https://kashira.ru/",
+    "url": "https://kashira.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "КомиОнлайн",
+    "site": "https://komionline.ru/",
+    "url": "https://komionline.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Красногорск",
+    "site": "https://krasnogorsk-adm.ru/",
+    "url": "https://krasnogorsk-adm.ru/news/news.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Красноярк 24",
+    "site": "https://tvknews.ru/",
+    "url": "https://tvknews.ru/publications/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Красный Север",
+    "site": "https://ks-yanao.ru/",
+    "url": "https://ks-yanao.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Крымская газета",
+    "site": "https://gazetacrimea.ru/",
+    "url": "https://gazetacrimea.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Кугарчинские вести",
+    "site": "https://kugvesti.ru/",
+    "url": "https://kugvesti.ru/rss/yandex.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Лайфпоси",
+    "site": "https://lifeposi.ru/",
+    "url": "https://lifeposi.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Липецкое Время",
+    "site": "https://lipetsktime.ru/",
+    "url": "https://lipetsktime.ru/rss.php",
+    "kind": "rss"
+  },
+  {
+    "name": "Листай.ру",
+    "site": "https://listaj.ru/",
+    "url": "https://listaj.ru/comments/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Мглинские вести 32",
+    "site": "https://vesti-mglin.ru/",
+    "url": "https://vesti-mglin.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "МедиаПоток",
+    "site": "https://potokmedia.ru/",
+    "url": "https://potokmedia.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Местное время",
+    "site": "https://rubtsovskmv.ru/",
+    "url": "https://rubtsovskmv.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Мир каждый день",
+    "site": "https://win61.ru/",
+    "url": "https://win61.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Молодежь Смоленщины",
+    "site": "https://www.molodezh67.ru/",
+    "url": "https://www.molodezh67.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "МордовМедиа",
+    "site": "https://www.mordovmedia.ru/",
+    "url": "https://www.mordovmedia.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "МР-7.ру",
+    "site": "https://mr-7.ru/",
+    "url": "https://mr-7.ru/feed/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Научный портал",
+    "site": "https://www.msau.ru/",
+    "url": "https://www.msau.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "НГС.НОВОСТИ",
+    "site": "https://ngs.ru/",
+    "url": "https://ngs.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "НИА «Нижний Новгород»",
+    "site": "https://niann.ru/",
+    "url": "https://niann.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Нижегородская правда",
+    "site": "https://pravda-nn.ru/",
+    "url": "https://pravda-nn.ru/sitemap-news.xml",
+    "kind": "sitemap"
+  },
+  {
+    "name": "НН.РУ",
+    "site": "https://www.nn.ru/",
+    "url": "https://www.nn.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Новая Кубань",
+    "site": "https://newkuban.ru/",
+    "url": "https://newkuban.ru/feeds/yandex-dzen-news.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Новое Раменское",
+    "site": "https://ramradio.ru/",
+    "url": "https://ramradio.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новосвят",
+    "site": "https://novosvyat.ru/",
+    "url": "https://novosvyat.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новости",
+    "site": "https://spbpskov.ru/",
+    "url": "https://spbpskov.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новости",
+    "site": "https://xpicture.ru/",
+    "url": "https://xpicture.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новости",
+    "site": "https://h6vf.ru/",
+    "url": "https://h6vf.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новости",
+    "site": "https://sohrani-mir.ru/",
+    "url": "https://sohrani-mir.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новости Mail",
+    "site": "https://news.mail.ru/",
+    "url": "https://news.mail.ru/rss/90/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новости Владивостока (VL.ru)",
+    "site": "https://www.newsvl.ru/",
+    "url": "https://www.newsvl.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новости Дня",
+    "site": "https://novostidnja.ru/",
+    "url": "https://novostidnja.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Новости Калининграда",
+    "site": "https://kaliningradfirst.ru/",
+    "url": "https://kaliningradfirst.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Новости кино (KinoNews.ru)",
+    "site": "https://www.kinonews.ru/",
+    "url": "https://www.kinonews.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Новости Якутска",
+    "site": "https://14.ru/",
+    "url": "https://14.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Новостной блогер",
+    "site": "https://vk-cheats.ru/",
+    "url": "https://vk-cheats.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Новостной портал battime.ru",
+    "site": "https://battime.ru/",
+    "url": "https://battime.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Новостной портал donday.ru",
+    "site": "https://donday.ru/",
+    "url": "https://donday.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Новостной портал Волгоград-ТРВ",
+    "site": "https://volgograd-trv.ru/",
+    "url": "https://volgograd-trv.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Номер Один",
+    "site": "https://gazeta-n1.ru/",
+    "url": "https://gazeta-n1.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Обозреватель.Врн",
+    "site": "https://obozvrn.ru/",
+    "url": "https://obozvrn.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Общественное мнение",
+    "site": "https://om-saratov.ru/",
+    "url": "https://om-saratov.ru/system/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Общественные новости",
+    "site": "https://dzerlive.ru/",
+    "url": "https://dzerlive.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Объединенный портал муниципальных СМИ г. Видное",
+    "site": "https://smi-vidnoe.ru/",
+    "url": "https://smi-vidnoe.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Одинцово",
+    "site": "https://odin.ru/",
+    "url": "https://odin.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "ОИНФО",
+    "site": "https://oinfo.ru/",
+    "url": "https://oinfo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Онлайн47.ру",
+    "site": "https://online47.ru/",
+    "url": "https://online47.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "ОрелТаймс",
+    "site": "https://oreltimes.ru/",
+    "url": "https://oreltimes.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Открытая Дубна",
+    "site": "https://open-dubna.ru/",
+    "url": "https://open-dubna.ru/?format=feed&type=rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Официальный сайт газеты \"Приазовские степи\"",
+    "site": "https://priazovka.ru/",
+    "url": "https://priazovka.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Официальный сайт города Череповца",
+    "site": "https://cherinfo.ru/",
+    "url": "https://cherinfo.ru/rss/news",
+    "kind": "rss"
+  },
+  {
+    "name": "Парламентская газета",
+    "site": "https://www.pnp.ru/",
+    "url": "https://www.pnp.ru/rss/index.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Пенза-Обзор",
+    "site": "https://penzaobzor.ru/",
+    "url": "https://penzaobzor.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Первое Городское — Саяногорск",
+    "site": "https://first-city.ru/",
+    "url": "https://first-city.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Петербург2.ру",
+    "site": "https://peterburg2.ru/",
+    "url": "https://peterburg2.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Петрозаводск говорит",
+    "site": "https://ptzgovorit.ru/",
+    "url": "https://ptzgovorit.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Политический калейдоскоп",
+    "site": "https://k-politika.ru/",
+    "url": "https://k-politika.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Политический Эксперт",
+    "site": "https://maiso.ru/",
+    "url": "https://maiso.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Портал \"ГородВО\"",
+    "site": "https://gorodvo.ru/",
+    "url": "https://gorodvo.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Портал \"Логос\" LOGOS",
+    "site": "https://logos44.ru/",
+    "url": "https://logos44.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Последние новости",
+    "site": "https://rescentr.ru/",
+    "url": "https://rescentr.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Последние события в мире",
+    "site": "https://www.newalaska.ru/",
+    "url": "https://www.newalaska.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Правда Севера",
+    "site": "https://pravdasevera.ru/",
+    "url": "https://pravdasevera.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Право ру",
+    "site": "https://pravo.ru/",
+    "url": "https://pravo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Прибой. Геленджик",
+    "site": "https://gelpriboy.ru/",
+    "url": "https://gelpriboy.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Про Город Владимир",
+    "site": "https://progorod33.ru/",
+    "url": "https://progorod33.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Про Город Чебоксары",
+    "site": "https://pg21.ru/",
+    "url": "https://pg21.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Прогород 21",
+    "site": "https://pgn21.ru/",
+    "url": "https://pgn21.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Прогород Самара",
+    "site": "https://progorodsamara.ru/",
+    "url": "https://progorodsamara.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Пульс дня",
+    "site": "https://pulseday.ru/",
+    "url": "https://pulseday.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Пятый угол",
+    "site": "https://5ugol.news/",
+    "url": "https://5ugol.news/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Радио Комсомольская правда",
+    "site": "https://radiokp.ru/",
+    "url": "https://radiokp.ru/rss/google.xml",
+    "kind": "sitemap"
+  },
+  {
+    "name": "Радио Мытищи",
+    "site": "https://radiomyt.ru/",
+    "url": "https://radiomyt.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Раменское телевидение",
+    "site": "https://ramtv.ru/",
+    "url": "https://ramtv.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Региональное Информационное Агентство Биробиджан",
+    "site": "https://riabir.ru/",
+    "url": "https://riabir.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Региональное информационное агентство СуперОмск",
+    "site": "https://superomsk.ru/",
+    "url": "https://superomsk.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Республиканское информационное агентство \"Калмыкия\"",
+    "site": "https://riakalm.ru/",
+    "url": "https://riakalm.ru/?format=feed&type=rss",
+    "kind": "rss"
+  },
+  {
+    "name": "РИА \"Воронеж\"",
+    "site": "https://riavrn.ru/",
+    "url": "https://riavrn.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "РИА «Время Н»",
+    "site": "https://www.vremyan.ru/",
+    "url": "https://www.vremyan.ru/rss/news.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "РИАМО в Балашихе",
+    "site": "https://riamobalashiha.ru/",
+    "url": "https://riamobalashiha.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "РИАМО в Домодедово",
+    "site": "https://domodedovoriamo.ru/",
+    "url": "https://domodedovoriamo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "РИАМО в Королеве",
+    "site": "https://korolevriamo.ru/",
+    "url": "https://korolevriamo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "РИАМО в Красногорске",
+    "site": "https://krasnogorskriamo.ru/",
+    "url": "https://krasnogorskriamo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "РИАМО в Люберцах",
+    "site": "https://lubertsyriamo.ru/",
+    "url": "https://lubertsyriamo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "РИАМО в Мытищах",
+    "site": "https://mytischiriamo.ru/",
+    "url": "https://mytischiriamo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "РИАМО в Подольске",
+    "site": "https://podolskriamo.ru/",
+    "url": "https://podolskriamo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "РИАМО в Реутове",
+    "site": "https://reutovriamo.ru/",
+    "url": "https://reutovriamo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "РИАМО в Сергиевом Посаде",
+    "site": "https://sergposadriamo.ru/",
+    "url": "https://sergposadriamo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "РИАМО в Щелково",
+    "site": "https://schelkovoriamo.ru/",
+    "url": "https://schelkovoriamo.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Ридус",
+    "site": "https://www.ridus.ru/",
+    "url": "https://www.ridus.ru/rss/news",
+    "kind": "rss"
+  },
+  {
+    "name": "Родники.Мытищи",
+    "site": "https://rodniki-gazeta.ru/",
+    "url": "https://rodniki-gazeta.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Российское информационное агентство \"Регион онлайн\"",
+    "site": "https://news-r.ru/",
+    "url": "https://news-r.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Российское информационное агентство URA.RU",
+    "site": "https://ura.news/",
+    "url": "https://ura.news/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Самара 450",
+    "site": "https://450media.ru/",
+    "url": "https://450media.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "сетевое издание WWW.PROGOROD43.RU",
+    "site": "https://progorod43.ru/",
+    "url": "https://progorod43.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Сетевое издание «Большой Ростов»",
+    "site": "https://big-rostov.ru/",
+    "url": "https://big-rostov.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Смоленск в сети",
+    "site": "https://www.netsmol.ru/",
+    "url": "https://www.netsmol.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Смоленские новости",
+    "site": "https://www.smolensk2.ru/",
+    "url": "https://www.smolensk2.ru/rss.php",
+    "kind": "rss"
+  },
+  {
+    "name": "Сочи онлайн",
+    "site": "https://sochi1.ru/",
+    "url": "https://sochi1.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Стерлеград.ру",
+    "site": "https://sterlegrad.ru/",
+    "url": "https://sterlegrad.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Таганский муниципальный округ",
+    "site": "https://mo-taganka.moscow/",
+    "url": "https://mo-taganka.moscow/?feed=rss2",
+    "kind": "rss"
+  },
+  {
+    "name": "Татар-информ (Tatar-inform)",
+    "site": "https://www.tatar-inform.ru/",
+    "url": "https://www.tatar-inform.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "ТВ БРИКС / TV BRICS",
+    "site": "https://tvbrics.com/",
+    "url": "https://tvbrics.com/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "ТВ Центр (Оф. СМИ) + бонус",
+    "site": "https://tvcenter.ru/",
+    "url": "https://tvcenter.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Тверской Областной Портал",
+    "site": "https://toptver.ru/",
+    "url": "https://toptver.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Твой Бор",
+    "site": "https://tvoy-bor.ru/",
+    "url": "https://tvoy-bor.ru/sitemap-news.xml",
+    "kind": "sitemap"
+  },
+  {
+    "name": "Твой Смоленск",
+    "site": "https://ts1.ru/",
+    "url": "https://ts1.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "Телеканал «Санкт-Петербург»",
+    "site": "https://tvspb.ru/",
+    "url": "https://tvspb.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Телеканал «ХАБАРОВСК»",
+    "site": "https://khabarovsktv.ru/",
+    "url": "https://khabarovsktv.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Телекомпания КТВ-ЛУЧ",
+    "site": "https://ktv-ray.ru/",
+    "url": "https://ktv-ray.ru/feed.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Телерадиокомпания Ника",
+    "site": "https://nikatv.ru/",
+    "url": "https://nikatv.ru/rss/news",
+    "kind": "rss"
+  },
+  {
+    "name": "Тольятти онлайн",
+    "site": "https://tolyatty.ru/",
+    "url": "https://tolyatty.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "ТОП-СМИ - крупный сайт новостей миллионник!",
+    "site": "https://topnews.ru/",
+    "url": "https://topnews.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Трастовый и старейший мультипортал рунета КМ.РУ",
+    "site": "https://www.km.ru/",
+    "url": "https://www.km.ru/rss/main",
+    "kind": "rss"
+  },
+  {
+    "name": "Тульская Служба Новостей",
+    "site": "https://tsn24.ru/",
+    "url": "https://tsn24.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Тюменская линия",
+    "site": "https://t-l.ru/",
+    "url": "https://t-l.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Тюменская область сегодня",
+    "site": "https://tumentoday.ru/",
+    "url": "https://tumentoday.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "УлПресса",
+    "site": "https://ulpressa.ru/",
+    "url": "https://ulpressa.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Уфа1.РУ",
+    "site": "https://ufa1.ru/",
+    "url": "https://ufa1.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Фактрум",
+    "site": "https://www.factroom.ru/",
+    "url": "https://www.factroom.ru/feed",
+    "kind": "rss"
+  },
+  {
+    "name": "ФОНТАНКА.РУ",
+    "site": "https://www.fontanka.ru/",
+    "url": "https://www.fontanka.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Форпост Северо-Запад",
+    "site": "https://forpost-sz.ru/",
+    "url": "https://forpost-sz.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "ХибИнформБюро",
+    "site": "https://hibinform.ru/",
+    "url": "https://hibinform.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Чебоксары Live",
+    "site": "https://cheb-live.ru/",
+    "url": "https://cheb-live.ru/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Челнинские известия",
+    "site": "https://chelny-izvest.ru/",
+    "url": "https://chelny-izvest.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Чита.РУ",
+    "site": "https://www.chita.ru/",
+    "url": "https://www.chita.ru/rss-feeds/rss.xml",
+    "kind": "rss"
+  },
+  {
+    "name": "Юга.ру",
+    "site": "https://www.yuga.ru/",
+    "url": "https://www.yuga.ru/news.rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Южноуральская панорама Онлайн",
+    "site": "https://up74.ru/",
+    "url": "https://up74.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Якутское-Саха Информационное Агентство (ЯСИА)",
+    "site": "https://ysia.ru/",
+    "url": "https://ysia.ru/feed/",
+    "kind": "rss"
+  },
+  {
+    "name": "Ямал 1",
+    "site": "https://yamal1.ru/",
+    "url": "https://yamal1.ru/rss/",
+    "kind": "rss"
+  },
+  {
+    "name": "Ямал-Медиа",
+    "site": "https://yamal-media.ru/",
+    "url": "https://yamal-media.ru/rss",
+    "kind": "rss"
+  },
+  {
+    "name": "Ясно",
+    "site": "https://yasnonews.ru/",
+    "url": "https://yasnonews.ru/rss_mainnews.php",
+    "kind": "rss"
+  },
+  {
+    "name": "\"Страна 39\" (\"Strana 39\")",
+    "site": "https://strana39.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Astrana39.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "3news.ru",
+    "site": "https://3news.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3A3news.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "47channel.ru",
+    "site": "https://47channel.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3A47channel.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "62INFO.RU",
+    "site": "https://62info.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3A62info.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ABBV NEWS",
+    "site": "https://abbv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aabbv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Ampravda.ru",
+    "site": "https://ampravda.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aampravda.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "AVTORADIO.RU",
+    "site": "https://www.avtoradio.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aavtoradio.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "BALTIC NEWS",
+    "site": "https://balticnews.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abalticnews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Blog Fiesta",
+    "site": "https://www.fiesta.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Afiesta.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Carexpo",
+    "site": "https://carexpo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Acarexpo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "chastnik-m.ru",
+    "site": "https://chastnik-m.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Achastnik-m.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Colta.ru",
+    "site": "https://colta.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Acolta.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "DAVYDOV.IN",
+    "site": "https://davydov.in/",
+    "url": "https://news.google.com/rss/search?q=site%3Adavydov.in+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Donnews.ru",
+    "site": "https://www.donnews.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adonnews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "FCLMNEWS.RU",
+    "site": "https://fclm.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Afclm.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "gorcom36",
+    "site": "https://gorcom36.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agorcom36.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "GORNOVOSTI.RU",
+    "site": "https://gornovosti.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agornovosti.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "IvanovoNews",
+    "site": "https://www.ivanovonews.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aivanovonews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Izvestno.ru",
+    "site": "https://i3vestno.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ai3vestno.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Journal of Language and Education",
+    "site": "https://jle.hse.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ajle.hse.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "K1NEWS.RU - Главный портал Костромы",
+    "site": "https://k1news.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ak1news.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Klops.ru",
+    "site": "https://klops.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aklops.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "kolomna-news.ru",
+    "site": "https://kolomna-news.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akolomna-news.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "kolomna-spravka.ru",
+    "site": "https://kolomna-spravka.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akolomna-spravka.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "KubanPress",
+    "site": "https://kubanpress.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akubanpress.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "KURSKCITY",
+    "site": "https://kurskcity.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akurskcity.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "LenTV24.ru",
+    "site": "https://lentv24.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Alentv24.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Like&Go: городской журнал о местах и событиях",
+    "site": "https://likengo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Alikengo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "likeni.ru",
+    "site": "https://www.likeni.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Alikeni.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "LiveSport.Ru",
+    "site": "https://livesport.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Alivesport.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "MOE! Online",
+    "site": "https://moe-online.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoe-online.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Monavista",
+    "site": "https://monavista.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amonavista.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://krylatskoe.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akrylatskoe.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://novo-peredelkino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anovo-peredelkino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://vernadskogo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avernadskogo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://troparevo-nikulino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atroparevo-nikulino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://filevsky-park.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Afilevsky-park.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://fili-davydkovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Afili-davydkovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://ivanovskoe.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aivanovskoe.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://izmaylowo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aizmaylowo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://golovinskiy.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agolovinskiy.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://dmitrovskiy.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Admitrovskiy.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://levoberezhny.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Alevoberezhny.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://beskudnikovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abeskudnikovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://koptevo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akoptevo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://savelovskiy.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asavelovskiy.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://sokol.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asokol.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://begovoy.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abegovoy.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://schukino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aschukino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://horoshevo-mnevniki.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ahoroshevo-mnevniki.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mos.ru",
+    "site": "https://moscow2030.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoscow2030.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "mosapteki.ru / мосаптеки.ру",
+    "site": "https://mosapteki.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amosapteki.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "MoscowMap",
+    "site": "https://www.moscowmap.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoscowmap.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Moslenta",
+    "site": "https://moslenta.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoslenta.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "NewsMiass.ru",
+    "site": "https://newsmiass.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anewsmiass.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "otomkak.ru",
+    "site": "https://otomkak.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aotomkak.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "prosodia.ru",
+    "site": "https://prosodia.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aprosodia.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Readovka.news",
+    "site": "https://readovka.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Areadovka.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "RIAC34.RU",
+    "site": "https://riac34.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ariac34.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ROSTOF.RU",
+    "site": "https://rostof.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Arostof.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "SakhaNews",
+    "site": "https://1sn.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3A1sn.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Smitanka - региональный портал - Смитанка",
+    "site": "https://smitanka.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asmitanka.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "SMOLNAROD.RU",
+    "site": "https://smolnarod.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asmolnarod.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "solntv",
+    "site": "https://senezh.press/",
+    "url": "https://news.google.com/rss/search?q=site%3Asenezh.press+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "spbdnevnik.ru",
+    "site": "https://spbdnevnik.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aspbdnevnik.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "spbvedomosti.ru",
+    "site": "https://spbvedomosti.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aspbvedomosti.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "SUPER",
+    "site": "https://super.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asuper.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "TIMEOUT.RU",
+    "site": "https://www.timeout.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atimeout.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "TVERIGRAD.RU",
+    "site": "https://tverigrad.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atverigrad.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "TVTVER.RU",
+    "site": "https://tvtver.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atvtver.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "vedtver.ru",
+    "site": "https://vedtver.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avedtver.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "vg-news.ru",
+    "site": "https://vg-news.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avg-news.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "vl.ru",
+    "site": "https://www.vl.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avl.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "vtomske.ru",
+    "site": "https://vtomske.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avtomske.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "World news and Showbiz news",
+    "site": "https://news-w.org/",
+    "url": "https://news.google.com/rss/search?q=site%3Anews-w.org+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "worldinform.ru",
+    "site": "https://worldinform.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aworldinform.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Zab.ru",
+    "site": "https://zab.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azab.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "«Новости - Сегодня»",
+    "site": "https://psinom.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Apsinom.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Агентство новостей",
+    "site": "https://v-tagile.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Av-tagile.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Алтапресс",
+    "site": "https://altapress.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aaltapress.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Аргументы неделi. Крым",
+    "site": "https://an-crimea.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aan-crimea.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Байкал24",
+    "site": "https://baikal24.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abaikal24.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "БК55",
+    "site": "https://bk55.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abk55.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Блокнот Волгодонск",
+    "site": "https://bloknot-volgodonsk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abloknot-volgodonsk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Блокнот Волжский",
+    "site": "https://bloknot-volzhsky.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abloknot-volzhsky.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Блокнот Воронеж",
+    "site": "https://bloknot-voronezh.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abloknot-voronezh.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Блокнот Камышин (Волгоградская область)",
+    "site": "https://bloknot-kamyshin.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abloknot-kamyshin.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Блокнот Краснодар",
+    "site": "https://bloknot-krasnodar.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abloknot-krasnodar.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Блокнот Новороссийск",
+    "site": "https://bloknot-novorossiysk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abloknot-novorossiysk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Блокнот Ростов",
+    "site": "https://bloknot-rostov.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abloknot-rostov.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Блокнот Ставрополь",
+    "site": "https://bloknot-stavropol.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abloknot-stavropol.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Блокнот Таганрог",
+    "site": "https://bloknot-taganrog.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abloknot-taganrog.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Бомбардир",
+    "site": "https://bombardir.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abombardir.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Бриф24",
+    "site": "https://brief24.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abrief24.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Бронницкие новости",
+    "site": "https://bronnitsy.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abronnitsy.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Вестник Сургутского района",
+    "site": "https://vestniksr.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avestniksr.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Виаком",
+    "site": "https://weacom.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aweacom.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Волоколамское шоссе",
+    "site": "https://volokolamskoe-shosse.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avolokolamskoe-shosse.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Воронежские новости",
+    "site": "https://voronezhnews.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avoronezhnews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Все о доме, строительстве, бизнесе и финансах, красоте и моде",
+    "site": "https://moiton.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoiton.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Выбор Красногорья",
+    "site": "https://vybor-krasnogoria.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avybor-krasnogoria.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Газета Метро",
+    "site": "https://www.gazetametro.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agazetametro.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ГлобалМедиа",
+    "site": "https://globalmsk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aglobalmsk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Говорит Нотарь",
+    "site": "https://notar.media/",
+    "url": "https://news.google.com/rss/search?q=site%3Anotar.media+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "городской портал \"Свойкировский.рф\"",
+    "site": "https://kirov-portal.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akirov-portal.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ГТРК Тамбов",
+    "site": "https://vestitambov.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avestitambov.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Гусь-Инфо",
+    "site": "https://gus-info.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agus-info.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ДЕЙТА",
+    "site": "https://deita.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adeita.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Домовёнок",
+    "site": "https://domovenok-press.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adomovenok-press.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Друг для друга Курск Онлайн",
+    "site": "https://dddkursk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adddkursk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Дубна-inform",
+    "site": "https://dubna-inform.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adubna-inform.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Дубна.Ru",
+    "site": "https://dubna.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adubna.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Европа Плюс",
+    "site": "https://europaplus.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aeuropaplus.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Журнал Начальная школа",
+    "site": "https://n-shkola.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3An-shkola.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ЗакС.Ру",
+    "site": "https://zaks.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azaks.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Зебра-ТВ",
+    "site": "https://zebra-tv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azebra-tv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Земля Подольская",
+    "site": "https://zempodolsk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azempodolsk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Змеиногорский вестник",
+    "site": "https://zmnvest.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azmnvest.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ИА \"Взгляд-инфо\"",
+    "site": "https://www.vzsar.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avzsar.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ИА «Кам 24»",
+    "site": "https://kam24.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akam24.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ИА Хакасия",
+    "site": "https://19rusinfo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3A19rusinfo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Ивановские новости",
+    "site": "https://newsivanovo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anewsivanovo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Идентичность северных окраин",
+    "site": "https://northsides.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anorthsides.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Интернет-газета \"Четвёртая Власть\"",
+    "site": "https://www.4vsar.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3A4vsar.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Интернет-издание Пруфы.рф",
+    "site": "https://prufy.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aprufy.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Интерфакс - Россия",
+    "site": "https://interfax-russia.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ainterfax-russia.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Инфониак - информационный портал",
+    "site": "https://infoniac.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ainfoniac.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационно-аналитический портал Калининграда",
+    "site": "https://kgd.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akgd.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационное агентство \"ВК Пресс\" (ИА \"ВК Пресс\")",
+    "site": "https://www.vkpress.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avkpress.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационное агентство \"Высота 102\"",
+    "site": "https://v102.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Av102.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационное агентство \"Победа26\"",
+    "site": "https://pobeda26.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Apobeda26.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационное агентство \"Республика\"",
+    "site": "https://rk.karelia.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ark.karelia.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационное Агентство \"Сахалин-Сити\"",
+    "site": "https://citysakh.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Acitysakh.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационное агентство \"Уралинформбюро\"",
+    "site": "https://www.uralinform.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Auralinform.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационное агентство Ivyborg.ru",
+    "site": "https://ivbg.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aivbg.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационное агентство Русский Запад (Westruss news agency)",
+    "site": "https://ruwest.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aruwest.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационный портал \"Алтайская правда\"",
+    "site": "https://www.ap22.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aap22.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационный портал \"Новгородские ведомости\"",
+    "site": "https://novvedomosti.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anovvedomosti.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Информационный портал Новости N",
+    "site": "https://newsn.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anewsn.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Истра Сегодня новости электронная версия газеты",
+    "site": "https://istraria.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aistraria.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Калужские новости",
+    "site": "https://kaluganews.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akaluganews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Калужский перекрёсток",
+    "site": "https://www.kp40.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akp40.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Карьерист",
+    "site": "https://careerist.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Acareerist.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Квартал СП",
+    "site": "https://sergievposadpress.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asergievposadpress.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Киров.Ru",
+    "site": "https://kirov.online/",
+    "url": "https://news.google.com/rss/search?q=site%3Akirov.online+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Клинские новости",
+    "site": "https://klin-novosti.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aklin-novosti.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Коммерческие вести",
+    "site": "https://kvnews.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akvnews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "КОРОЛЁВ-ТВ",
+    "site": "https://korolev-tv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akorolev-tv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Красноуфимск онлайн",
+    "site": "https://ksk66.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aksk66.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Крупный посещаемый новостной портал",
+    "site": "https://newtvnews.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anewtvnews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "КУ66",
+    "site": "https://ku66.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aku66.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Лекторий \"Достоевский\"",
+    "site": "https://dostoverno.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adostoverno.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Любимый город - сеть порталов",
+    "site": "https://lyubimiigorod.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Alyubimiigorod.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Магадан - информационный сервер",
+    "site": "https://kolyma.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akolyma.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Марийская правда",
+    "site": "https://www.marpravda.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amarpravda.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МариМедиа",
+    "site": "https://www.marimedia.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amarimedia.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Миасс.ру",
+    "site": "https://miass.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amiass.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК - в Питере",
+    "site": "https://spb.mk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aspb.mk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК - в Туле",
+    "site": "https://tula.mk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atula.mk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК - Поволжье",
+    "site": "https://kazan.mk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akazan.mk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК в Астрахани",
+    "site": "https://ast.mk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aast.mk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК в Волгограде",
+    "site": "https://volg.mk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avolg.mk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК в Иваново",
+    "site": "https://www.mkivanovo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amkivanovo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК в Калининграде",
+    "site": "https://www.mk-kaliningrad.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amk-kaliningrad.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК в Кузбассе",
+    "site": "https://www.mk-kuzbass.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amk-kuzbass.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК в Марий Эл",
+    "site": "https://www.mk-mari.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amk-mari.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК в Новосибирске",
+    "site": "https://novos.mk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anovos.mk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК в Серпухове",
+    "site": "https://serp.mk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aserp.mk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК в Твери",
+    "site": "https://tver.mk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atver.mk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "МК-Урал. Свердловская и Курганская область",
+    "site": "https://eburg.mk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aeburg.mk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Можайск Медиа",
+    "site": "https://mozhaysksg.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amozhaysksg.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Мой Бийск",
+    "site": "https://mybiysk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amybiysk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Москино",
+    "site": "https://moskino.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoskino.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Москультура",
+    "site": "https://moscultura.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amoscultura.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Музей-заповедник Архангельское",
+    "site": "https://arhangelskoe.su/",
+    "url": "https://news.google.com/rss/search?q=site%3Aarhangelskoe.su+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Накануне.RU",
+    "site": "https://www.nakanune.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anakanune.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Наро-Фоминский Вестник",
+    "site": "https://nf-vestnik.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anf-vestnik.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Наукоград Реутов",
+    "site": "https://naukograd-reutov.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anaukograd-reutov.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Национальный вещатель Республики Татарстан.",
+    "site": "https://tnv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atnv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Наш район-Одинцово",
+    "site": "https://nr-odincovo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anr-odincovo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новое телеграфное агентство Приволжье",
+    "site": "https://nta-pfo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anta-pfo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости",
+    "site": "https://tocrypto.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atocrypto.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости",
+    "site": "https://roadnice.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aroadnice.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости Балашихи",
+    "site": "https://balashiha-news.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abalashiha-news.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости Брянска",
+    "site": "https://newsbryansk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anewsbryansk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "НОВОСТИ ЛИПЕЦКА",
+    "site": "https://newslipetsk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anewslipetsk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости севера столицы",
+    "site": "https://saomos.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Asaomos.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости северо-востока столицы",
+    "site": "https://svaomos.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Asvaomos.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости Твери",
+    "site": "https://tverlife.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atverlife.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новости, СМИ",
+    "site": "https://1001guru.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3A1001guru.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новостной канал государственной телерадиокомпании \"Дон-ТР\"",
+    "site": "https://dontr.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adontr.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новостной портал",
+    "site": "https://zetfail.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Azetfail.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новостной портал",
+    "site": "https://mixer-1ruplus.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amixer-1ruplus.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новостной портал",
+    "site": "https://dfprices.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adfprices.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новостной портал",
+    "site": "https://plometei.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aplometei.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новостной портал",
+    "site": "https://diok.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adiok.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новостной портал",
+    "site": "https://m-stroganov.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Am-stroganov.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новостной портал \"Сарафан 23\"",
+    "site": "https://sarafan23.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asarafan23.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Новостной сайт",
+    "site": "https://facenewss.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Afacenewss.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Ньюсрум24",
+    "site": "https://newsroom24.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anewsroom24.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Область 45 — Информационно-деловой портал",
+    "site": "https://oblast45.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aoblast45.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Общественное телевидение-Серпухов (ОТВ-Серпухов)",
+    "site": "https://otv-media.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aotv-media.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Общественный информационный портал",
+    "site": "https://gorod-kimry.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agorod-kimry.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Окружная интернет-газета Правда УрФО",
+    "site": "https://pravdaurfo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Apravdaurfo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Онлайн Тамбов.ру",
+    "site": "https://www.onlinetambov.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aonlinetambov.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Орловские новости",
+    "site": "https://newsorel.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anewsorel.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Официальный интернет-портал правовой информации Иркутской области",
+    "site": "https://www.ogirk.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aogirk.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Официальный Подольск",
+    "site": "https://podolskofficial.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Apodolskofficial.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ПЕРВЫЙ ТУЛЬСКИЙ",
+    "site": "https://1tulatv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3A1tulatv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Подъём",
+    "site": "https://pdmnews.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Apdmnews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Портал \"ГородЧе\"",
+    "site": "https://www.gorodche.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agorodche.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Последние новости Тюмени",
+    "site": "https://kfaktiv.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akfaktiv.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Радио 7",
+    "site": "https://radio7.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aradio7.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Радио Звезда",
+    "site": "https://radiozvezda.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aradiozvezda.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Реальное время",
+    "site": "https://realnoevremya.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Arealnoevremya.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "РИА \"ТОП68\"",
+    "site": "https://top68.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atop68.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Российская общественная палата",
+    "site": "https://oprf.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aoprf.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "РУЗА",
+    "site": "https://ruza.news/",
+    "url": "https://news.google.com/rss/search?q=site%3Aruza.news+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Русское географическое общество",
+    "site": "https://rgo.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Argo.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Рязанские новости",
+    "site": "https://ryazannews.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aryazannews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "САРИНФОРМ",
+    "site": "https://sarinform.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asarinform.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Свободная пресса",
+    "site": "https://svpressa.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asvpressa.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Север-пресс",
+    "site": "https://sever-press.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asever-press.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Слухи и факты",
+    "site": "https://1000inf.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3A1000inf.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "СМИ2",
+    "site": "https://smi2.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asmi2.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Столица на Онего",
+    "site": "https://stolicaonego.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Astolicaonego.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Суть Инфо",
+    "site": "https://www.sutynews.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asutynews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Телекомпания ТВ-21",
+    "site": "https://www.tv21.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atv21.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "ТИА Новости Твери",
+    "site": "https://tvernews.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atvernews.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Троицк",
+    "site": "https://troitsk.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atroitsk.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Тульские новости",
+    "site": "https://newstula.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anewstula.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Тюменская Интернет-газета \"Вслух.ру\"",
+    "site": "https://vsluh.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avsluh.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Бирюлёво Восточное",
+    "site": "https://bv.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abv.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Бирюлёво Западное",
+    "site": "https://birulevo-zapadnoe.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abirulevo-zapadnoe.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Богородское",
+    "site": "https://bogorodskoe.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abogorodskoe.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Братеево",
+    "site": "https://brateevo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abrateevo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Бутырский район",
+    "site": "https://butyrsky.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Abutyrsky.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Вешняки",
+    "site": "https://veshnyaki.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aveshnyaki.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Внуково",
+    "site": "https://vnukovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avnukovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Восточный",
+    "site": "https://vostochniy.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avostochniy.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Выхино-Жулебино",
+    "site": "https://vyhino-zhulebino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Avyhino-zhulebino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Гагаринский район",
+    "site": "https://gagarin.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Agagarin.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Даниловский район",
+    "site": "https://danilovsky.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Adanilovsky.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Косино-Ухтомский",
+    "site": "https://kosino-uhtomski.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akosino-uhtomski.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Котловка",
+    "site": "https://kotlovka.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akotlovka.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Красносельский район",
+    "site": "https://krasnoselsky.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akrasnoselsky.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Крюково",
+    "site": "https://krukovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akrukovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Кунцево",
+    "site": "https://kuntsevo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Akuntsevo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Лефортово",
+    "site": "https://lefortovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Alefortovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Лосиноостровский район",
+    "site": "https://losinka.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Alosinka.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Люблино",
+    "site": "https://lublino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Alublino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Матушкино",
+    "site": "https://matushkino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Amatushkino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Метрогородок",
+    "site": "https://metrogorodok.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ametrogorodok.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Мещанский район",
+    "site": "https://meschanka.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ameschanka.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Нагатино-Садовники",
+    "site": "https://nagatino-sadovniki.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anagatino-sadovniki.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Нагорный район",
+    "site": "https://nagorny.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anagorny.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Новогиреево",
+    "site": "https://novogireevo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Anovogireevo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Обручевский район",
+    "site": "https://obruchev.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aobruchev.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Отрадное",
+    "site": "https://otradnoe.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aotradnoe.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Очаково-Матвеевское",
+    "site": "https://ochakovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aochakovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Перово",
+    "site": "https://perovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aperovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Печатники",
+    "site": "https://pechatniki.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Apechatniki.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Раменки",
+    "site": "https://ramenki.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aramenki.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Ростокино",
+    "site": "https://rostokino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Arostokino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Савёлки",
+    "site": "https://savelki.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asavelki.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Северный",
+    "site": "https://severny.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Aseverny.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Силино",
+    "site": "https://silino.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asilino.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Соколиная Гора",
+    "site": "https://sokolinka.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asokolinka.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Солнцево",
+    "site": "https://solntsevo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Asolntsevo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Старое Крюково",
+    "site": "https://st-krukovo.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ast-krukovo.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Текстильщики",
+    "site": "https://tekstilschiky.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Atekstilschiky.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Южнопортовый район",
+    "site": "https://uzhnoport.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Auzhnoport.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Якиманка",
+    "site": "https://yakimanka.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ayakimanka.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
+  },
+  {
+    "name": "Управа · Ярославский район",
+    "site": "https://yaroslavsky.mos.ru/",
+    "url": "https://news.google.com/rss/search?q=site%3Ayaroslavsky.mos.ru+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google"
   }
 ]

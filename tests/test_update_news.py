@@ -11,18 +11,21 @@ spec.loader.exec_module(news)
 
 class NewsFeedTest(unittest.TestCase):
     def test_curated_source_lists_have_unique_addresses(self):
-        self.assertEqual(len(news.TELEGRAM_CHANNELS), 400)
-        self.assertEqual(len({handle.casefold() for _, handle in news.TELEGRAM_CHANNELS}), 400)
-        self.assertEqual(len(news.VK_COMMUNITIES), 363)
-        self.assertEqual(len({handle.casefold() for _, handle in news.VK_COMMUNITIES}), 363)
+        for channels in (news.TELEGRAM_CHANNELS, news.VK_COMMUNITIES):
+            self.assertEqual(len(channels), 1000)
+            self.assertEqual(len({handle.casefold() for _, handle in channels}), len(channels))
 
     def test_new_publisher_feeds_use_distinct_domains(self):
         from urllib.parse import urlparse
-        existing = {urlparse(site).hostname.removeprefix("www.") for _, site, _ in news.PUBLISHER_FEEDS}
-        hosts = {urlparse(site).hostname.removeprefix("www.") for _, site, _, _ in news.ADDITIONAL_PUBLISHERS}
-        self.assertEqual(len(news.ADDITIONAL_PUBLISHERS), 300)
-        self.assertEqual(len(hosts), 300)
+        def hostname(site):
+            return urlparse(site).hostname.removeprefix("www.").encode("idna")
+
+        builtin = news.PUBLISHER_FEEDS + news.OFFICIAL_SITEMAPS
+        existing = {hostname(site) for _, site, _ in builtin}
+        hosts = {hostname(site) for _, site, _, _ in news.ADDITIONAL_PUBLISHERS}
+        self.assertEqual(len(hosts), len(news.ADDITIONAL_PUBLISHERS))
         self.assertFalse(hosts & existing)
+        self.assertEqual(len(hosts | existing), 1000)
 
     def test_indexed_publisher_keeps_only_the_configured_domain(self):
         xml = """<rss><channel>
@@ -122,6 +125,20 @@ class NewsFeedTest(unittest.TestCase):
         new = {**old, "engagement": {"views": 200}}
         merged = news.merge([old], [new], "2026-11-01T00:00:00Z")
         self.assertEqual(merged[0]["engagement"]["views"], 200)
+
+    def test_retains_recent_statistics_when_feed_exceeds_archive_limit(self):
+        posts = [
+            {
+                "title": f"Публикация {index}",
+                "url": f"https://example.com/news/{index}",
+                "sourceUrl": "https://example.com/",
+                "publishedAt": "2026-11-15" if index < 1502 else "2026-10-15",
+            }
+            for index in range(1503)
+        ]
+        merged = news.merge([], posts, "2026-10-01", "2026-11-05")
+        self.assertEqual(len(merged), 1502)
+        self.assertEqual(merged[-1]["publishedAt"], "2026-11-15")
 
     def test_sentiment_keeps_ambiguous_news_neutral(self):
         self.assertEqual(news.classify_sentiment("Каток закрыт из-за аварии"), "negative")
