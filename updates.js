@@ -6,8 +6,27 @@
   const link = (url, label) => {const element = text('a', label); element.href = url; element.target = '_blank'; element.rel = 'noopener noreferrer'; return element;};
   const repositorySnapshot = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/updates-data.json';
   const categories = ['Цена', 'Расписание', 'Акция', 'Условия', 'Статус', 'Содержимое'];
+  const topicSections = new Map([['rinks', 'Катки'], ['aquaparks', 'Аквакомплексы'], ['bsa', 'Арены'], ['tennis', 'Теннис']]);
+  const requestedTopic = new URLSearchParams(location.search).get('object');
+  const topic = requestedTopic === 'luzhniki' || topicSections.has(requestedTopic) ? requestedTopic : 'all';
+  const venueSelect = $('updates-venue');
   let data = null;
   let changes = [];
+
+  for (const item of document.querySelectorAll('[data-updates-topic]')) {
+    if (item.dataset.updatesTopic === topic) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  }
+
+  function matchesTopic(sections, venues) {
+    if (topic === 'all') return true;
+    if (topic === 'luzhniki') return venues.some(name => /«Лужники»\s*$/iu.test(name));
+    return sections.includes(topicSections.get(topic));
+  }
+
+  function scopeVenues(selected = '') {
+    return (data.venues || []).filter(venue => matchesTopic([venue.section], [venue.name]) && (!selected || venue.name === selected));
+  }
 
   function wording(value) {
     return (value || '').normalize('NFKC').toLocaleLowerCase('ru').replace(/[‑–—−]/g, '-')
@@ -107,16 +126,12 @@
     return card;
   }
 
-  function renderChanges() {
+  function renderChanges(scopedChanges) {
     const term = wording($('updates-search').value);
-    const section = $('updates-section').value;
     const type = $('updates-type').value;
-    const venue = $('updates-venue').value;
     const list = $('changes-list');
     const cards = [];
-    for (const change of changes) {
-      if (section !== 'all' && !change.sections.includes(section)) continue;
-      if (venue && !change.venues.includes(venue)) continue;
+    for (const change of scopedChanges) {
       const matchPage = !term || wording([...change.venues, ...change.roles, change.url].join(' ')).includes(term);
       const visible = change.differences.filter(diff => (type === 'all' || diff.type === type)
         && (matchPage || [diff.before, diff.after, diff.beforeLocation, diff.afterLocation].some(value => wording(value).includes(term))));
@@ -128,17 +143,17 @@
   }
 
   function updateVenueOptions() {
-    const select = $('updates-venue');
-    const value = select.value;
-    const venues = [...new Set(changes.flatMap(change => change.venues))].sort((a, b) => a.localeCompare(b, 'ru'));
-    select.replaceChildren(new Option('Все площадки', ''), ...venues.map(venue => new Option(venue, venue)));
-    if (venues.includes(value)) select.value = value;
+    const previous = venueSelect.value;
+    const names = [...new Set(scopeVenues().map(venue => venue.name))].sort((a, b) => a.localeCompare(b, 'ru'));
+    venueSelect.replaceChildren(new Option('Все площадки', ''), ...names.map(name => new Option(name, name)));
+    venueSelect.disabled = names.length === 0;
+    if (names.includes(previous)) venueSelect.value = previous;
   }
 
-  function renderSources() {
+  function renderSources(scopedSources, venues) {
     const filter = $('source-status').value;
-    const sources = Object.values(data.sources || {}).sort((a,b) => ({error:0,no_data:1,ok:2}[a.status] ?? 3) - ({error:0,no_data:1,ok:2}[b.status] ?? 3) || a.venues[0].localeCompare(b.venues[0], 'ru'));
-    const matches = sources.filter(source => filter === 'all' || source.status === filter);
+    const matches = scopedSources.filter(source => filter === 'all' || source.status === filter)
+      .sort((a,b) => ({error:0,no_data:1,ok:2}[a.status] ?? 3) - ({error:0,no_data:1,ok:2}[b.status] ?? 3) || a.venues[0].localeCompare(b.venues[0], 'ru'));
     const list = $('sources-list');
     list.replaceChildren();
     const labels = {ok:'Прочитано', no_data:'Нет извлекаемых данных', error:'Ошибка доступа'};
@@ -152,11 +167,30 @@
       row.append(venue, link(source.url, source.url), status);
       list.append(row);
     }
-    $('sources-count').textContent = `${matches.length} из ${sources.length}`;
-    const missing = (data.venues || []).filter(venue => !venue.monitored);
+    list.hidden = matches.length === 0;
+    $('sources-empty').hidden = matches.length > 0;
+    $('sources-count').textContent = `${matches.length} из ${scopedSources.length}`;
+    const missing = venues.filter(venue => !venue.monitored);
     $('sources-missing').hidden = missing.length === 0;
     $('sources-missing-title').textContent = `Без актуального официального источника: ${missing.length} ${plural(missing.length, 'объект', 'объекта', 'объектов')}`;
     $('sources-missing-list').replaceChildren(...missing.map(venue => text('li', `${venue.name} · ${venue.section}`)));
+  }
+
+  function matchesSelection(record) {
+    const selected = venueSelect.value;
+    return matchesTopic(record.sections, record.venues) && (!selected || record.venues.includes(selected));
+  }
+
+  function renderOverview() {
+    const venues = scopeVenues(venueSelect.value);
+    const sources = Object.values(data.sources || {}).filter(matchesSelection);
+    const scopedChanges = changes.filter(matchesSelection);
+    $('stat-venues').textContent = venues.length;
+    $('stat-sources').textContent = sources.length;
+    $('stat-ok').textContent = sources.filter(source => source.status === 'ok').length;
+    $('stat-changes').textContent = scopedChanges.length;
+    renderChanges(scopedChanges);
+    renderSources(sources, venues);
   }
 
   async function getLatestSnapshot() {
@@ -179,21 +213,15 @@
     try {
       const snapshot = await getLatestSnapshot();
       if (!data || Date.parse(snapshot.generatedAt) >= Date.parse(data.generatedAt)) data = snapshot;
-      const sources = Object.values(data.sources || {});
       changes = (data.changes || []).map(change => ({...change, differences: readableDifferences(change.differences)}))
         .filter(change => change.differences.length);
       const delayed = Date.now() - new Date(data.generatedAt).getTime() > 7 * 60 * 60 * 1000;
       $('updates-checked').textContent = `Последняя проверка: ${formatDate(data.generatedAt)} · первые снимки: ${formatDate(data.firstRunAt)}. Изменение публикуется после повторной проверки.${delayed ? ' Плановая проверка задерживается.' : ''}`;
       $('updates-checked').classList.toggle('is-delayed', delayed);
-      $('stat-venues').textContent = (data.venues || []).length;
-      $('stat-sources').textContent = sources.length;
-      $('stat-ok').textContent = sources.filter(source => source.status === 'ok').length;
-      $('stat-changes').textContent = changes.length;
+      $('changes-empty').textContent = 'Подтверждённых изменений по выбранным условиям пока нет.';
       updateVenueOptions();
-      renderChanges();
-      renderSources();
-      localStorage.setItem('luzhniki-updates-seen', data.generatedAt);
-      document.querySelector('.primary-nav a[href="updates.html"] .nav-badge')?.remove();
+      renderOverview();
+      if (topic === 'all') localStorage.setItem('luzhniki-updates-seen', data.generatedAt);
     } catch {
       if (data) {
         $('updates-checked').textContent = `Не удалось загрузить свежую выгрузку. Последняя доступная проверка: ${formatDate(data.generatedAt)}.`;
@@ -204,8 +232,10 @@
       $('changes-empty').textContent = 'История изменений появится после первой автоматической проверки.';
     }
   }
-  for (const id of ['updates-search','updates-section','updates-venue','updates-type']) $(id).addEventListener('input', () => data && renderChanges());
-  $('source-status').addEventListener('input', () => data && renderSources());
+  venueSelect.addEventListener('change', () => data && renderOverview());
+  $('updates-search').addEventListener('input', () => data && renderChanges(changes.filter(matchesSelection)));
+  $('updates-type').addEventListener('change', () => data && renderChanges(changes.filter(matchesSelection)));
+  $('source-status').addEventListener('change', () => data && renderSources(Object.values(data.sources || {}).filter(matchesSelection), scopeVenues(venueSelect.value)));
   load();
   setInterval(load, 5 * 60 * 1000);
 })();

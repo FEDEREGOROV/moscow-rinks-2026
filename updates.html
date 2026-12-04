@@ -10,16 +10,30 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <link rel="stylesheet" href="updates.css?v=3">
-  <script src="updates.js?v=4" defer></script>
+  <link rel="stylesheet" href="updates.css?v=4">
+  <script src="updates.js?v=5" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
 </head>
 <body>
   <a class="skip" href="#updates-content">К изменениям</a>
-  <header class="topbar wrap"><span class="site-title">Обновления объектов</span><nav aria-label="Разделы обновлений"><a href="#changes" aria-current="page">Изменения</a><a href="#sources">Источники</a></nav></header>
+  <header class="topbar wrap">
+    <span class="site-title">Обновления объектов</span>
+    <nav class="updates-topic-nav" aria-label="Темы обновлений">
+      <a href="updates.html" data-updates-topic="all" aria-current="page">Все</a>
+      <a href="updates.html?object=luzhniki" data-updates-topic="luzhniki">Лужники</a>
+      <a href="updates.html?object=rinks" data-updates-topic="rinks">Катки</a>
+      <a href="updates.html?object=aquaparks" data-updates-topic="aquaparks">Аквапарки</a>
+      <a href="updates.html?object=bsa" data-updates-topic="bsa">Арены и стадионы</a>
+      <a href="updates.html?object=tennis" data-updates-topic="tennis">Теннис</a>
+    </nav>
+  </header>
   <main class="wrap" id="updates-content">
     <div class="page-heading updates-heading"><div><h1>Изменения на сайтах объектов</h1><p>Официальные страницы · цены, часы, акции и условия</p></div><a class="updates-rss" href="updates.xml" type="application/rss+xml">Подписаться на RSS ↗</a></div>
     <p class="updates-checked" id="updates-checked" role="status">Загрузка данных проверки…</p>
+    <div class="updates-overview">
+      <label class="updates-venue-filter">Объект <select id="updates-venue" disabled><option value="">Все площадки</option></select></label>
+      <nav class="updates-jumps" aria-label="Разделы обновлений"><a href="#changes">Изменения</a><a href="#sources">Проверка источников</a></nav>
+    </div>
     <section class="updates-stats" aria-label="Статистика проверки">
       <div><strong id="stat-venues">—</strong><span>объектов в каталоге</span></div>
       <div><strong id="stat-sources">—</strong><span>официальных страниц</span></div>
@@ -30,8 +44,6 @@
       <div class="updates-section-title"><div><h2 id="changes-title">Подтверждённые изменения</h2><p>Сравнение фрагментов официальных страниц после повторной проверки.</p></div><span id="changes-count"></span></div>
       <div class="updates-tools">
         <label class="searchbox"><span class="sr-only">Поиск объекта или изменения</span><input id="updates-search" type="search" placeholder="Объект, источник, цена…"></label>
-        <label>Раздел <select id="updates-section"><option value="all">Все разделы</option><option>Катки</option><option>Аквакомплексы</option><option>Арены</option><option>Теннис</option></select></label>
-        <label>Объект <select id="updates-venue"><option value="">Все площадки</option></select></label>
         <label>Тип <select id="updates-type"><option value="all">Все изменения</option><option>Цена</option><option>Расписание</option><option>Акция</option><option>Условия</option><option>Статус</option><option>Содержимое</option></select></label>
       </div>
       <div id="changes-list" class="changes-list" aria-live="polite"></div>
@@ -40,7 +52,8 @@
     <section id="sources" aria-labelledby="sources-title">
       <div class="updates-section-title"><div><h2 id="sources-title">Проверка источников</h2><p>Здесь видны недоступные страницы и объекты без актуального источника.</p></div><span id="sources-count"></span></div>
       <div class="updates-source-filter"><label>Статус <select id="source-status"><option value="all">Все источники</option><option value="ok">Прочитано</option><option value="no_data">Нет извлекаемых данных</option><option value="error">Ошибка доступа</option></select></label></div>
-      <div class="updates-source-list" id="sources-list"></div>
+      <div class="updates-source-list" id="sources-list" hidden></div>
+      <p class="updates-empty" id="sources-empty" hidden>По выбранным условиям источников нет.</p>
       <details id="sources-missing" class="updates-missing" hidden><summary id="sources-missing-title"></summary><ul id="sources-missing-list"></ul></details>
     </section>
   </main>
