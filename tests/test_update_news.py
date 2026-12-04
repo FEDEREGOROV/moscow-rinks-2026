@@ -92,6 +92,10 @@ class NewsFeedTest(unittest.TestCase):
             ("Опубликовано расписание теннисных кортов", {"tennis"}),
             ("В городе пройдёт открытый турнир по теннису", {"tennis"}),
             ("Открылись аквапарк и теннисный центр", {"aquaparks", "tennis"}),
+            ("По стадиону проведут экскурсию", {"bsa", "excursions"}),
+            ("Обновили экскурсионные маршруты по городу", {"excursions"}),
+            ("Лучшие экскурсоводы столицы получили награды", {"excursions"}),
+            ("Экскурс в историю российского спорта", set()),
             ("Турнир по настольному теннису", set()),
             ("БСА опубликовала финансовый прогноз", set()),
             ("Выступление на международной арене", set()),
@@ -107,6 +111,15 @@ class NewsFeedTest(unittest.TestCase):
         article = {"title": "Льготы в декабре", "sourceUrl": "https://aqua.luzhniki.ru/"}
         news.append_object_articles(feeds, article, article["title"])
         self.assertEqual(feeds["aquaparks"], [article])
+
+    def test_missing_excursions_feed_gets_past_articles_from_other_topics(self):
+        tour = {"id": "tour", "title": "Экскурсия по стадиону", "url": "https://example.com/tour", "publishedAt": "2026-12-01"}
+        match = {**tour, "id": "match", "title": "На стадионе пройдёт матч", "url": "https://example.com/match"}
+        existing = {"luzhniki": [tour], "bsa": [tour, match], "aquaparks": [], "tennis": []}
+        migrated = news.merge_feeds(news.backfill_object_feeds(existing), {}, "2026-11-01")
+        self.assertNotIn("excursions", existing)
+        self.assertEqual([article["id"] for article in migrated["excursions"]], ["tour"])
+        self.assertEqual({article["id"] for article in migrated["bsa"]}, {"tour", "match"})
 
     def test_official_sitemap_and_article_date(self):
         sitemap = b'''<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -1,5 +1,5 @@
 (() => {
-  const topicLabels = {luzhniki: 'о Лужниках', rinks: 'о катках', aquaparks: 'об аквапарках', bsa: 'об аренах и стадионах', tennis: 'о теннисе'};
+  const topicLabels = {luzhniki: 'о Лужниках', rinks: 'о катках', aquaparks: 'об аквапарках', bsa: 'об аренах и стадионах', tennis: 'о теннисе', excursions: 'об экскурсиях'};
   const defaultFeed = document.body.dataset.newsFeed;
   const requestedTopic = new URLSearchParams(location.search).get('object');
   const feed = defaultFeed === 'luzhniki' && Object.hasOwn(topicLabels, requestedTopic) ? requestedTopic : defaultFeed;

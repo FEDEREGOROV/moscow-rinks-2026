@@ -45,9 +45,13 @@ OBJECT_WORDS = {
         re.I,
     ),
     "tennis": re.compile(r"\b(?:теннис\w*|спортвсегда[\s«\"]+янтар[ьяею]|нтц[^.!?\n]{0,30}самаранч\w*)\b", re.I),
+    "excursions": re.compile(r"\bэкскурс(?:и\w*|овод\w*)\b", re.I),
 }
 TABLE_TENNIS = re.compile(r"\bнастольн\w+\s+теннис\w*\b", re.I)
-FEED_NAMES = {"luzhniki": "Лужники", "rinks": "катки", "aquaparks": "аквапарки", "bsa": "арены и стадионы", "tennis": "теннис"}
+FEED_NAMES = {
+    "luzhniki": "Лужники", "rinks": "катки", "aquaparks": "аквапарки",
+    "bsa": "арены и стадионы", "tennis": "теннис", "excursions": "экскурсии",
+}
 NEGATIVE_WORDS = re.compile(r"\b(?:закрыт\w*|закрыл\w*|не работает|не будут? работать|отмен\w*|подорож\w*|травм\w*|пострад\w*|пожар\w*|авари\w*|штраф\w*|жалоб\w*|очеред\w*|срыв\w*|задерж\w*|опасн\w*|мошенн\w*|нарушен\w*|обруш\w*|дефицит\w*|убыт\w*)\b", re.I)
 POSITIVE_WORDS = re.compile(r"\b(?:бесплатн\w*|скидк\w*|подар\w*|розыгрыш\w*|побед\w*|рекорд\w*|праздник\w*|фестиваль\w*|улучш\w*|награ\w*)\b", re.I)
 PUBLISHER_FEEDS = (
@@ -93,6 +97,8 @@ GOOGLE_QUERIES = (
     ("спортивная арена when:30d", "bsa"),
     ("теннис when:30d", "tennis"),
     ("теннисные корты when:30d", "tennis"),
+    ("экскурсии Москва when:30d", "excursions"),
+    ("экскурсии Лужники when:30d", "excursions"),
 )
 NON_NEWS_HOSTS = {"kudamoscow.ru"}
 OFFICIAL_SITEMAPS = (
@@ -616,6 +622,15 @@ def append_object_articles(feeds: dict[str, list[dict]], article: dict, text: st
             feeds[name].append(article)
 
 
+def backfill_object_feeds(feeds: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    if OBJECT_WORDS.keys() <= feeds.keys():
+        return feeds
+    archive = {name: [] for name in OBJECT_WORDS}
+    for article in chain.from_iterable(feeds.values()):
+        append_object_articles(archive, article, article["title"])
+    return {**feeds, **{name: articles for name, articles in archive.items() if name not in feeds}}
+
+
 def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[dict]]:
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     feeds: dict[str, list[dict]] = {name: [] for name in FEED_NAMES}
@@ -855,7 +870,7 @@ def main() -> None:
         collected = datetime.fromisoformat(updated.replace("Z", "+00:00"))
         cutoff_date = (collected - timedelta(days=120)).date().isoformat()
         keep_from = (collected - timedelta(days=31)).date().isoformat()
-        existing["feeds"] = merge_feeds(existing["feeds"], {}, cutoff_date, keep_from)
+        existing["feeds"] = merge_feeds(backfill_object_feeds(existing["feeds"]), {}, cutoff_date, keep_from)
         save_snapshot(DATABASE, OUTPUT, existing, updated)
         print("Снимок перенесён в SQLite без изменения времени сбора")
         return
@@ -865,13 +880,7 @@ def main() -> None:
         raise SystemExit("Все источники недоступны; текущий снимок сохранён")
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     keep_from = (now - timedelta(days=31)).date().isoformat()
-    previous_feeds = existing.get("feeds", {})
-    if any(name not in previous_feeds for name in OBJECT_WORDS):
-        archive = {name: [] for name in OBJECT_WORDS}
-        for article in chain.from_iterable(previous_feeds.values()):
-            append_object_articles(archive, article, article["title"])
-        for name, articles in archive.items():
-            previous_feeds.setdefault(name, articles)
+    previous_feeds = backfill_object_feeds(existing.get("feeds", {}))
     feeds = merge_feeds(previous_feeds, new, cutoff, keep_from)
     data = {
         "schemaVersion": 1,
