@@ -82,6 +82,33 @@ class NewsFeedTest(unittest.TestCase):
         self.assertIsNotNone(news.RINK_WORD.search("Пять катков открылись"))
         self.assertIsNone(news.RINK_WORD.search("Кататься на коньках"))
 
+    def test_object_filters_match_venue_names_and_inflected_phrases(self):
+        cases = (
+            ("В аквакомплексе открыли детскую зону", {"aquaparks"}),
+            ("Обновили тарифы в Мореоне", {"aquaparks"}),
+            ("Концерт на Большой спортивной арене", {"bsa"}),
+            ("В области строят новый стадион", {"bsa"}),
+            ("Матч на ВЭБ‑Арене", {"bsa"}),
+            ("На БСА пройдет концерт в Лужниках", {"bsa"}),
+            ("Опубликовано расписание теннисных кортов", {"tennis"}),
+            ("В городе пройдёт открытый турнир по теннису", {"tennis"}),
+            ("Открылись аквапарк и теннисный центр", {"aquaparks", "tennis"}),
+            ("Турнир по настольному теннису", set()),
+            ("БСА опубликовала финансовый прогноз", set()),
+            ("Выступление на международной арене", set()),
+        )
+        for text, expected in cases:
+            with self.subTest(text=text):
+                feeds = {name: [] for name in news.OBJECT_WORDS}
+                news.append_object_articles(feeds, {"title": text[:20]}, text)
+                self.assertEqual({name for name, posts in feeds.items() if posts}, expected)
+
+    def test_aquacomplex_official_posts_can_omit_venue_name(self):
+        feeds = {name: [] for name in news.OBJECT_WORDS}
+        article = {"title": "Льготы в декабре", "sourceUrl": "https://aqua.luzhniki.ru/"}
+        news.append_object_articles(feeds, article, article["title"])
+        self.assertEqual(feeds["aquaparks"], [article])
+
     def test_official_sitemap_and_article_date(self):
         sitemap = b'''<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
           <url><loc>https://www.luzhniki.ru/news/new-rink/</loc><lastmod>2026-11-27</lastmod></url>

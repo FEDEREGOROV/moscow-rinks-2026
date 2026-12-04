@@ -30,6 +30,17 @@ OUTPUT = Path(__file__).resolve().parents[1] / "news-data.json"
 GOOGLE_RSS = "https://news.google.com/rss/search"
 RINK_WORD = re.compile(r"(?<!\w)кат(?:ок|ка|ку|ке|ки|ков|кам|ками|ках|ком)(?!\w)", re.I)
 LUZHNIKI_WORD = re.compile(r"(?<!\w)лужник\w*", re.I)
+OBJECT_WORDS = {
+    "aquaparks": re.compile(r"\b(?:аква[\s-]?(?:парк|комплекс)\w*|мореон\w*|кариби[яиюе]|ква[\s‑–—-]+ква\s+парк\w*)\b", re.I),
+    "bsa": re.compile(
+        r"\b(?:(?:спортивн\w+|футбольн\w+|ледов\w+)\s+арен\w*|бса[\s«\"]+лужник\w*|"
+        r"стадион\w*|(?:лукойл|вэб|ржд|втб|открытие)[\s‑–—-]+арен\w*|арен\w+\s+цска)\b",
+        re.I,
+    ),
+    "tennis": re.compile(r"\b(?:теннис\w*|спортвсегда[\s«\"]+янтар[ьяею]|нтц[^.!?\n]{0,30}самаранч\w*)\b", re.I),
+}
+TABLE_TENNIS = re.compile(r"\bнастольн\w+\s+теннис\w*\b", re.I)
+FEED_NAMES = {"luzhniki": "Лужники", "rinks": "катки", "aquaparks": "аквапарки", "bsa": "арены и стадионы", "tennis": "теннис"}
 NEGATIVE_WORDS = re.compile(r"\b(?:закрыт\w*|закрыл\w*|не работает|не будут? работать|отмен\w*|подорож\w*|травм\w*|пострад\w*|пожар\w*|авари\w*|штраф\w*|жалоб\w*|очеред\w*|срыв\w*|задерж\w*|опасн\w*|мошенн\w*|нарушен\w*|обруш\w*|дефицит\w*|убыт\w*)\b", re.I)
 POSITIVE_WORDS = re.compile(r"\b(?:бесплатн\w*|скидк\w*|подар\w*|розыгрыш\w*|побед\w*|рекорд\w*|праздник\w*|фестиваль\w*|улучш\w*|награ\w*)\b", re.I)
 PUBLISHER_FEEDS = (
@@ -69,6 +80,12 @@ GOOGLE_QUERIES = (
     ("катки Москва when:30d", "rinks"),
     ("ледовая площадка Москва when:30d", "rinks"),
     ("ГУМ-каток when:30d", "rinks"),
+    ("аквапарк when:30d", "aquaparks"),
+    ("аквакомплекс when:30d", "aquaparks"),
+    ("стадион when:30d", "bsa"),
+    ("спортивная арена when:30d", "bsa"),
+    ("теннис when:30d", "tennis"),
+    ("теннисные корты when:30d", "tennis"),
 )
 NON_NEWS_HOSTS = {"kudamoscow.ru"}
 OFFICIAL_SITEMAPS = (
@@ -583,18 +600,34 @@ def collect_official(existing: dict, cutoff_date: str) -> tuple[list[dict], list
     return [article for article in articles if article["publishedAt"][:10] >= cutoff_date], sources
 
 
+def append_object_articles(feeds: dict[str, list[dict]], article: dict, text: str) -> None:
+    aqua_site = urllib.parse.urlparse(article.get("sourceUrl") or "").hostname == "aqua.luzhniki.ru"
+    arena_context = re.search(r"\bБСА\b", text) and re.search(r"лужник|стадион|арен", text, re.I)
+    for name, pattern in OBJECT_WORDS.items():
+        topic_text = TABLE_TENNIS.sub("", text) if name == "tennis" else text
+        if pattern.search(topic_text) or (name == "aquaparks" and aqua_site) or (name == "bsa" and arena_context):
+            feeds[name].append(article)
+
+
 def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[dict]]:
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
-    feeds: dict[str, list[dict]] = {"luzhniki": [], "rinks": []}
+    feeds: dict[str, list[dict]] = {name: [] for name in FEED_NAMES}
     official, sources = collect_official(existing, cutoff[:10])
     feeds["luzhniki"].extend(official)
     feeds["rinks"].extend(article for article in official if RINK_WORD.search(article["title"]))
+    for article in official:
+        append_object_articles(feeds, article, article["title"])
     for query, category in GOOGLE_QUERIES:
         url = google_url(query)
         try:
             found = parse_feed(fetch(url), via="Google News RSS")
-            keyword = LUZHNIKI_WORD if category == "luzhniki" else RINK_WORD
-            feeds[category].extend(article for article in found if article["publishedAt"] >= cutoff and keyword.search(article["title"]))
+            keyword = {"luzhniki": LUZHNIKI_WORD, "rinks": RINK_WORD}.get(category)
+            for article in found:
+                if article["publishedAt"] < cutoff:
+                    continue
+                if keyword and keyword.search(article["title"]):
+                    feeds[category].append(article)
+                append_object_articles(feeds, article, article["title"])
             sources.append({"name": f"Google News: {query}", "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
             print(f"Google News RSS {query}: {len(found)}", file=sys.stderr)
         except (OSError, ET.ParseError, ValueError) as error:
@@ -666,6 +699,7 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
                     feeds["luzhniki"].append(article)
                 if RINK_WORD.search(article["title"]):
                     feeds["rinks"].append(article)
+                append_object_articles(feeds, article, article["title"])
 
         for found, source in telegram_results:
             for article in found:
@@ -677,6 +711,7 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
                     feeds["luzhniki"].append(article)
                 if RINK_WORD.search(content):
                     feeds["rinks"].append(article)
+                append_object_articles(feeds, article, content)
             sources.append(source)
     retry_indices = [i for i, (_, source) in enumerate(vk_results) if not source["ok"]]
     if retry_indices:
@@ -695,6 +730,7 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
                 feeds["luzhniki"].append(article)
             if RINK_WORD.search(content):
                 feeds["rinks"].append(article)
+            append_object_articles(feeds, article, content)
         sources.append(source)
     for source in sources:
         if "type" in source:
@@ -739,7 +775,14 @@ def main() -> None:
         raise SystemExit("Все источники недоступны; текущий снимок сохранён")
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     keep_from = (now - timedelta(days=31)).date().isoformat()
-    feeds = {name: merge(existing.get("feeds", {}).get(name, []), new[name], cutoff, keep_from) for name in new}
+    previous_feeds = existing.get("feeds", {})
+    if any(name not in previous_feeds for name in OBJECT_WORDS):
+        archive = {name: [] for name in OBJECT_WORDS}
+        for article in chain.from_iterable(previous_feeds.values()):
+            append_object_articles(archive, article, article["title"])
+        for name, articles in archive.items():
+            previous_feeds.setdefault(name, articles)
+    feeds = {name: merge(previous_feeds.get(name, []), articles, cutoff, keep_from) for name, articles in new.items()}
     data = {
         "schemaVersion": 1,
         "updatedAt": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
@@ -747,7 +790,8 @@ def main() -> None:
         "feeds": feeds,
     }
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
-    print(f"Лужники: {len(feeds['luzhniki'])}; катки: {len(feeds['rinks'])}; доступных источников: {success}")
+    counts = "; ".join(f"{FEED_NAMES[name]}: {len(articles)}" for name, articles in feeds.items())
+    print(f"{counts}; доступных источников: {success}")
 
 
 if __name__ == "__main__":
