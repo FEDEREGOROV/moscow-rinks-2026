@@ -29,6 +29,7 @@
   };
   const panels = [...document.querySelectorAll('[data-news-view]')];
   const sourceLinks = [...document.querySelectorAll('[data-news-source-view]')];
+  const sourcePlatforms = {telegram: 'Telegram', vk: 'VK', media: 'sites'};
   const sourceSections = {
     telegram: byId('news-rank-panel'), vk: byId('news-rank-panel'),
     media: byId('news-media-panel'), check: byId('news-health-panel')
@@ -59,9 +60,14 @@
   const toneLabels = {negative: 'Негативная', neutral: 'Нейтральная', positive: 'Позитивная'};
   const statsTones = Object.keys(toneLabels);
   const statsCard = byId('news-stats');
+  const statsFeedHome = statsCard.parentElement;
+  const statsTitle = statsCard.querySelector('h2');
   const statsToneTiles = [...statsCard.querySelectorAll('[data-stats-tone]')];
   const statsPeriodButtons = [...byId('news-stats-period').querySelectorAll('button')];
-  const statsPeriodKey = 'luzhniki-news-stats-period';
+  const statsSelections = {
+    feed: {period: '7', day: '', storageKey: 'luzhniki-news-stats-period'},
+    sources: {period: '30', day: '', storageKey: 'luzhniki-news-source-stats-period'}
+  };
   const statsChart = byId('news-stats-chart');
   const statsDayLabel = byId('news-stats-day');
   const statsResetDay = byId('news-stats-reset-day');
@@ -80,8 +86,6 @@
   let tone = 'all';
   let view = 'feed';
   let sourceView = 'telegram';
-  let statsPeriod = '7';
-  let selectedStatsDay = '';
   let followStatsPeriod = false;
   let sourceMentionsLimit = sourceMentionsPageSize;
   let logHistory = [];
@@ -376,11 +380,13 @@
   }
 
   function renderSourceMentions() {
-    const platform = {telegram: 'Telegram', vk: 'VK', media: 'sites'}[sourceView];
+    const platform = sourcePlatforms[sourceView];
     const socials = socialPlatform(platform);
     const period = sourceMentions.period.value;
-    const to = dayKey(lastSnapshotAt);
-    const from = period !== 'all' && to ? daysBefore(to, Number(period) - 1) : '';
+    const chosenDay = statsSelections.sources.day;
+    const to = chosenDay || dayKey(lastSnapshotAt);
+    const from = chosenDay || (period !== 'all' && to ? daysBefore(to, Number(period) - 1) : '');
+    sourceMentions.period.disabled = Boolean(chosenDay);
     const profiles = new Map(publishers.map(row => [row.key, row]));
     const groups = new Map();
 
@@ -427,7 +433,8 @@
     const views = rows.reduce((sum, row) => sum + row.views, 0);
     const coverage = (sample, count) => `${number.format(sample)} из ${number.format(count)} со счётчиком`;
     byId('source-mentions-title').textContent = feed === 'luzhniki' ? 'Кто пишет о Лужниках' : 'Кто пишет о катках';
-    byId('source-mentions-range').textContent = from ? `${formatDate(from)} — ${formatDate(to)}` : 'Вся доступная выгрузка';
+    byId('source-mentions-range').textContent = chosenDay ? formatDate(chosenDay)
+      : from ? `${formatDate(from)} — ${formatDate(to)}` : 'Вся доступная выгрузка';
     byId('source-mentions-total').textContent = number.format(total);
     byId('source-mentions-unique').textContent = number.format(rows.length);
     byId('source-mentions-views').textContent = measured ? number.format(views) : '—';
@@ -589,8 +596,9 @@
   }
 
   function openStatsDay(day) {
-    selectedStatsDay = day;
-    followStatsPeriod = true;
+    statsSelections[view].day = day;
+    if (view === 'feed') followStatsPeriod = true;
+    else sourceMentionsLimit = sourceMentionsPageSize;
     render();
   }
 
@@ -601,26 +609,31 @@
     filter.to.value = to;
   }
 
-  function getStatsPeriod() {
-    const days = Number(statsPeriod);
+  function getStatsPeriod(period) {
+    const days = Number(period);
     const last = dayKey(lastSnapshotAt);
     return {days, last, first: last ? daysBefore(last, days - 1) : ''};
   }
 
-  function setStatsPeriod(period) {
-    statsPeriod = period;
+  function showStatsPeriod(period) {
     for (const button of statsPeriodButtons) button.setAttribute('aria-pressed', String(button.value === period));
   }
 
   function openStatsTone(group) {
-    const {first, last} = getStatsPeriod();
+    const {period, day} = statsSelections[view];
+    const {first, last} = getStatsPeriod(period);
     if (!last) return;
+    const platform = view === 'sources' ? sourcePlatforms[sourceView] : '';
     const sort = filter.sort.value;
     resetFeed();
     filter.sort.value = sort;
     tone = group === 'total' ? 'all' : group;
-    followStatsPeriod = true;
-    setFeedDates(selectedStatsDay || first, selectedStatsDay || last);
+    followStatsPeriod = !platform;
+    setFeedDates(day || first, day || last);
+    if (platform) {
+      filter.platform.value = platform;
+      selectView('feed', true);
+    }
     showNewsResults();
   }
 
@@ -645,21 +658,24 @@
     byId(`news-stats-${group}-metrics`).replaceChildren(list);
   }
 
-  function renderStats() {
-    const {days, first, last} = getStatsPeriod();
+  function renderStats(articles) {
+    const selection = statsSelections[view];
+    const {period} = selection;
+    const {days, first, last} = getStatsPeriod(period);
     if (!last) return;
     const totals = {total: 0, negative: 0, neutral: 0, positive: 0};
     const engagement = Object.fromEntries(Object.keys(totals).map(group => [group,
       Object.fromEntries(Object.keys(statsMetrics).map(metric => [metric, {sum: 0, measured: 0}]))]));
     const daily = new Map(Array.from({length: days}, (_, index) => [daysBefore(last, days - 1 - index), {...totals}]));
-    const dayOutsidePeriod = selectedStatsDay && !daily.has(selectedStatsDay);
-    if (dayOutsidePeriod) selectedStatsDay = '';
-    for (const item of items) {
+    const dayOutsidePeriod = selection.day && !daily.has(selection.day);
+    if (dayOutsidePeriod) selection.day = '';
+    const selectedDay = selection.day;
+    for (const item of articles) {
       const counts = daily.get(item.day);
       if (!counts) continue;
       counts.total += 1;
       counts[item.sentiment] += 1;
-      if (selectedStatsDay && item.day !== selectedStatsDay) continue;
+      if (selectedDay && item.day !== selectedDay) continue;
       for (const group of ['total', item.sentiment]) {
         totals[group] += 1;
         for (const [metric, stat] of Object.entries(engagement[group])) {
@@ -671,11 +687,11 @@
       }
     }
 
-    if (followStatsPeriod) setFeedDates(selectedStatsDay || first, selectedStatsDay || last);
-    byId('news-stats-range').textContent = selectedStatsDay
-      ? dayFormat.format(new Date(selectedStatsDay))
+    if (view === 'feed' && followStatsPeriod) setFeedDates(selectedDay || first, selectedDay || last);
+    byId('news-stats-range').textContent = selectedDay
+      ? dayFormat.format(new Date(selectedDay))
       : `${dayFormat.format(new Date(first))} — ${dayFormat.format(new Date(last))}`;
-    statsResetDay.hidden = !selectedStatsDay;
+    statsResetDay.hidden = !selectedDay;
     for (const [group, count] of Object.entries(totals)) {
       byId(`news-stats-${group}`).textContent = number.format(count);
       renderStatsMetrics(group, engagement[group], count);
@@ -690,8 +706,8 @@
 
     const plot = element('div', 'news-stats-plot');
     const activeDay = statsChart.contains(document.activeElement) ? document.activeElement.dataset.day : '';
-    const detailDay = selectedStatsDay || last;
-    const revealDetailDay = statsChart.dataset.period !== statsPeriod || dayOutsidePeriod;
+    const detailDay = selectedDay || last;
+    const revealDetailDay = statsChart.dataset.period !== period || dayOutsidePeriod;
     let detailButton;
     let activeButton;
     for (const [day, counts] of daily) {
@@ -700,8 +716,8 @@
       button.dataset.day = day;
       button.title = statsDescription(day, counts);
       button.setAttribute('aria-label', button.title);
-      button.setAttribute('aria-controls', list.id);
-      button.setAttribute('aria-pressed', String(day === selectedStatsDay));
+      button.setAttribute('aria-controls', view === 'feed' ? list.id : sourceMentions.panel.id);
+      button.setAttribute('aria-pressed', String(day === selectedDay));
       button.addEventListener('click', () => openStatsDay(day));
       if (day === activeDay) activeButton = button;
       if (day === detailDay) detailButton = button;
@@ -722,7 +738,7 @@
       plot.append(button);
     }
 
-    statsChart.dataset.period = statsPeriod;
+    statsChart.dataset.period = period;
     statsChart.style.setProperty('--days', days);
     statsChart.replaceChildren(axis, plot);
     statsDayLabel.textContent = statsDescription(detailDay, daily.get(detailDay));
@@ -737,10 +753,11 @@
   function render() {
     if (!lastSnapshotAt) return;
     if (view === 'feed') {
-      renderStats();
+      renderStats(items);
       renderFeed();
     } else if (sourceView === 'check') renderHealth();
     else {
+      renderStats(items.filter(item => item.platform === sourcePlatforms[sourceView]));
       renderSourceMentions();
       if (sourceView === 'media') renderMedia();
       else renderRanking(sourceView === 'vk' ? 'VK' : 'Telegram');
@@ -752,6 +769,15 @@
     if (section !== sourceView) sourceMentionsLimit = sourceMentionsPageSize;
     sourceView = section;
     sourceMentions.panel.hidden = section === 'check';
+    const statsHome = next === 'feed' ? statsFeedHome : sourceMentions.panel.parentElement;
+    if (statsCard.parentElement !== statsHome) {
+      if (next === 'feed') statsHome.prepend(statsCard);
+      else sourceMentions.panel.before(statsCard);
+      delete statsChart.dataset.period;
+    }
+    statsCard.hidden = !lastSnapshotAt || (next === 'sources' && section === 'check');
+    showStatsPeriod(statsSelections[next].period);
+    if (next === 'sources') for (const tile of statsToneTiles) tile.setAttribute('aria-pressed', 'false');
     for (const tab of panels) {
       const selected = tab.dataset.newsView === next;
       tab.setAttribute('aria-selected', String(selected));
@@ -759,6 +785,7 @@
       byId(tab.getAttribute('aria-controls')).hidden = !selected;
     }
     const currentLink = sourceLinks.find(link => link.dataset.newsSourceView === sourceView);
+    statsTitle.textContent = next === 'feed' ? 'Публикации по дням' : `Публикации по дням · ${currentLink.textContent.trim()}`;
     for (const link of sourceLinks) {
       if (link === currentLink) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
@@ -1012,20 +1039,31 @@
     sourceMentionsLimit += sourceMentionsPageSize;
     renderSourceMentions();
   });
-  const savedStatsPeriod = sessionStorage.getItem(statsPeriodKey);
-  if (statsPeriodButtons.some(button => button.value === savedStatsPeriod)) setStatsPeriod(savedStatsPeriod);
+  for (const selection of Object.values(statsSelections)) {
+    const saved = sessionStorage.getItem(selection.storageKey);
+    if (statsPeriodButtons.some(button => button.value === saved)) selection.period = saved;
+  }
+  sourceMentions.period.value = statsSelections.sources.period;
   for (const button of statsPeriodButtons) {
     button.addEventListener('click', () => {
-      if (button.value === statsPeriod) return;
-      setStatsPeriod(button.value);
-      sessionStorage.setItem(statsPeriodKey, statsPeriod);
-      selectedStatsDay = '';
+      const selection = statsSelections[view];
+      if (button.value === selection.period) return;
+      selection.period = button.value;
+      selection.day = '';
+      showStatsPeriod(selection.period);
+      sessionStorage.setItem(selection.storageKey, selection.period);
+      if (view === 'sources') {
+        sourceMentions.period.value = selection.period;
+        sourceMentionsLimit = sourceMentionsPageSize;
+      }
       render();
     });
   }
   statsResetDay.addEventListener('click', () => {
-    selectedStatsDay = '';
-    statsPeriodButtons.find(button => button.value === statsPeriod)?.focus({preventScroll: true});
+    const selection = statsSelections[view];
+    selection.day = '';
+    statsPeriodButtons.find(button => button.value === selection.period)?.focus({preventScroll: true});
+    if (view === 'sources') sourceMentionsLimit = sourceMentionsPageSize;
     render();
   });
   for (const tile of statsToneTiles) tile.addEventListener('click', () => openStatsTone(tile.dataset.statsTone));
