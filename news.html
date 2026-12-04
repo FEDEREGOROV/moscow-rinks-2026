@@ -9,13 +9,22 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <script src="news.js?v=38" defer></script>
+  <script src="news.js?v=39" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=25">
+  <link rel="stylesheet" href="news.css?v=26">
 </head>
 <body data-news-feed="luzhniki">
   <a class="skip" href="#news-content">К новостям</a>
-  <header class="topbar wrap"><span class="site-title">Новости</span><nav aria-label="Разделы новостей"><a href="news.html" aria-current="page">Лужники</a><a href="news-rinks.html">Каток</a></nav></header>
+  <header class="topbar wrap">
+    <span class="site-title">Новости</span>
+    <nav class="news-topic-nav" aria-label="Темы новостей">
+      <a href="news.html" data-news-topic="luzhniki" aria-current="page">Лужники</a>
+      <a href="news-rinks.html" data-news-topic="rinks">Каток</a>
+      <a href="news.html?object=aquaparks" data-news-topic="aquaparks">Аквапарки</a>
+      <a href="news.html?object=bsa" data-news-topic="bsa">Арены и стадионы</a>
+      <a href="news.html?object=tennis" data-news-topic="tennis">Теннис</a>
+    </nav>
+  </header>
   <main class="wrap" id="news-content">
     <div class="news-toolbar">
       <div class="news-views" role="tablist" aria-label="Разделы мониторинга">

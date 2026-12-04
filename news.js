@@ -1,8 +1,18 @@
 (() => {
-  const feed = document.body.dataset.newsFeed;
+  const topicLabels = {luzhniki: 'о Лужниках', rinks: 'о катках', aquaparks: 'об аквапарках', bsa: 'об аренах и стадионах', tennis: 'о теннисе'};
+  const defaultFeed = document.body.dataset.newsFeed;
+  const requestedTopic = new URLSearchParams(location.search).get('object');
+  const feed = defaultFeed === 'luzhniki' && Object.hasOwn(topicLabels, requestedTopic) ? requestedTopic : defaultFeed;
   const byId = id => document.getElementById(id);
   const list = byId('news-list');
-  if (!list || !['luzhniki', 'rinks'].includes(feed)) return;
+  if (!list || !Object.hasOwn(topicLabels, feed)) return;
+  const topicLinks = [...document.querySelectorAll('[data-news-topic]')];
+  for (const link of topicLinks) {
+    if (link.dataset.newsTopic === feed) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  if (feed !== defaultFeed) document.title = `Новости ${topicLabels[feed]}`;
+  list.setAttribute('aria-label', `Публикации ${topicLabels[feed]}`);
 
   const filter = {
     search: byId('news-search'), period: byId('news-period'), platform: byId('news-platform'),
@@ -432,7 +442,7 @@
     const measured = rows.reduce((sum, row) => sum + row.measured, 0);
     const views = rows.reduce((sum, row) => sum + row.views, 0);
     const coverage = (sample, count) => `${number.format(sample)} из ${number.format(count)} со счётчиком`;
-    byId('source-mentions-title').textContent = feed === 'luzhniki' ? 'Кто пишет о Лужниках' : 'Кто пишет о катках';
+    byId('source-mentions-title').textContent = `Кто пишет ${topicLabels[feed]}`;
     byId('source-mentions-range').textContent = chosenDay ? formatDate(chosenDay)
       : from ? `${formatDate(from)} — ${formatDate(to)}` : 'Вся доступная выгрузка';
     byId('source-mentions-total').textContent = number.format(total);
@@ -792,9 +802,11 @@
     }
     for (const panel of new Set(Object.values(sourceSections))) panel.hidden = panel !== sourceSections[sourceView];
     byId('news-rank-panel').setAttribute('aria-labelledby', sourceView === 'vk' ? 'news-vk-link' : 'news-telegram-link');
+    const sectionHash = next === 'feed' ? '' : currentLink.hash;
+    for (const link of topicLinks) link.hash = sectionHash;
     if (updateUrl) {
       const url = new URL(location.href);
-      url.hash = next === 'feed' ? '' : currentLink.hash;
+      url.hash = sectionHash;
       history.replaceState(null, '', url);
     }
     render();
@@ -981,7 +993,7 @@
       const liveSources = snapshot?.sources ?? [];
       const hasPublishedRanking = publishedSources.some(source => source.audience);
       const hasLiveRanking = liveSources.some(source => source.audience);
-      const display = publishedSources.length > liveSources.length || (hasPublishedRanking && !hasLiveRanking)
+      const display = !Array.isArray(snapshot?.feeds?.[feed]) || publishedSources.length > liveSources.length || (hasPublishedRanking && !hasLiveRanking)
         ? published : snapshot;
       if (display && (!lastSnapshotAt || recent(display.updatedAt) >= recent(lastSnapshotAt))) setData(display);
       const found = items.filter(item => !previousIds.has(item.id)).length;

@@ -1,5 +1,9 @@
 .news-heading { align-items: center; }
 .news-heading .news-button { flex: 0 0 auto; align-self: center; }
+@media (max-width: 620px) {
+  .topbar .news-topic-nav { flex-wrap: wrap; height: auto; gap: 0 16px; overflow: visible; }
+  .topbar .news-topic-nav a { min-height: 36px; }
+}
 .news-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
 .news-update-actions { display: flex; align-items: center; gap: 7px; }
 .news-toolbar > .news-update-actions { flex: 0 0 auto; margin-left: auto; }
