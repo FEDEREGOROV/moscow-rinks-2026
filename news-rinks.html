@@ -9,7 +9,7 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <script src="news.js?v=35" defer></script>
+  <script src="news.js?v=36" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
   <link rel="stylesheet" href="news.css?v=25">
 </head>
@@ -45,10 +45,8 @@
         <a id="news-log-check" href="#sources-check" hidden>Ошибки отдельных источников</a>
       </section>
       <section class="news-log-section">
-        <h3>Запуск с сайта</h3>
+        <h3>Текущее подключение</h3>
         <p id="news-log-connection" role="status">Проверяю подключение…</p>
-        <p id="news-log-empty">В этой вкладке попыток обновления ещё не было.</p>
-        <ul id="news-log-history" class="news-log-list"></ul>
       </section>
       <section class="news-log-section">
         <div class="news-log-section-heading">
@@ -57,6 +55,11 @@
         </div>
         <p id="news-log-runs-status" role="status">Загрузка журнала…</p>
         <ul id="news-log-runs" class="news-log-list"></ul>
+      </section>
+      <section class="news-log-section">
+        <h3>История попыток в этой вкладке</h3>
+        <p id="news-log-empty">Ручных попыток обновления пока нет.</p>
+        <ul id="news-log-history" class="news-log-list"></ul>
       </section>
     </dialog>
 

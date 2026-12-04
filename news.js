@@ -799,7 +799,7 @@
     byId('news-log-empty').hidden = logHistory.length > 0;
     byId('news-log-history').replaceChildren(...logHistory.map(entry => {
       const row = element('li', entry.failed ? 'is-error' : '');
-      row.append(element('strong', '', entry.message), dateNode(entry.at));
+      row.append(dateNode(entry.at), element('strong', '', entry.message));
       return row;
     }));
   }
@@ -850,7 +850,7 @@
         }
         connection.classList.toggle('is-error', !data.fullSyncConfigured);
         connection.textContent = data.fullSyncConfigured
-          ? 'Ключ GitHub Actions задан на сервере.'
+          ? 'Ключ для ручного запуска настроен.'
           : 'Полный сбор с кнопки недоступен. На сервере отсутствует ключ GitHub Actions.';
       }).catch(error => {
         connection.classList.add('is-error');
