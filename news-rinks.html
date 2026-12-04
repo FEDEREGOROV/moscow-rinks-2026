@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <script src="news.js?v=44" defer></script>
+  <script src="news.js?v=45" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=30">
+  <link rel="stylesheet" href="news.css?v=31">
 </head>
 <body data-news-feed="rinks">
   <a class="skip" href="#news-content">К новостям</a>
@@ -207,7 +207,14 @@
           <div><dt>Просмотры публикаций</dt><dd><span id="source-mentions-views">—</span><small id="source-mentions-coverage"></small></dd></div>
         </dl>
         <section id="source-rating-chart" class="source-rating-chart" aria-labelledby="source-rating-title" hidden>
-          <h3 id="source-rating-title">Лидеры по публикациям</h3>
+          <div class="source-rating-header">
+            <h3 id="source-rating-title">Лидеры среди внешних источников</h3>
+            <ul class="source-rating-legend" role="list" aria-label="Тональность публикаций">
+              <li><span class="news-stats-key is-negative" aria-hidden="true"></span>Негативные</li>
+              <li><span class="news-stats-key is-neutral" aria-hidden="true"></span>Нейтральные</li>
+              <li><span class="news-stats-key is-positive" aria-hidden="true"></span>Позитивные</li>
+            </ul>
+          </div>
           <ol id="source-rating-bars" class="source-rating-bars" role="list"></ol>
         </section>
         <div id="source-mentions-table" class="publisher-table-shell" hidden>

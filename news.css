@@ -207,9 +207,9 @@ body[data-news-feed] .news-list {
 .news-stats-metric-label { color: #476272; font-weight: 500; }
 .news-stats-metric-amount { margin-left: auto; color: #24495d; font-weight: 650; }
 .news-stats-key { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 3px; }
-.news-stats .is-negative { background: #b94d48; }
-.news-stats .is-neutral { background: #6a879d; }
-.news-stats .is-positive { background: #238267; }
+:is(.news-stats, .source-rating-chart) .is-negative { background: #b94d48; }
+:is(.news-stats, .source-rating-chart) .is-neutral { background: #6a879d; }
+:is(.news-stats, .source-rating-chart) .is-positive { background: #238267; }
 .news-stats-viewport { overflow-x: auto; padding: 23px 0 29px; scroll-padding-inline-start: var(--axis-width); scrollbar-width: thin; }
 .news-stats-chart { position: relative; display: grid; grid-template-columns: var(--axis-width) minmax(0, 1fr); min-width: calc(var(--axis-width) + var(--days) * var(--column-width)); }
 .news-stats-chart[data-period="30"] { --column-width: 29px; }
@@ -329,14 +329,16 @@ body[data-news-feed] .news-list {
   border-radius: 12px;
   background: #fff;
 }
-.source-rating-chart h3 { margin: 0 0 10px; color: #17364b; font-size: 17px; }
+.source-rating-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 7px 16px; margin-bottom: 10px; }
+.source-rating-chart h3 { margin: 0; color: #17364b; font-size: 17px; }
+.source-rating-legend { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 0; padding: 0; list-style: none; }
+.source-rating-legend li, .source-rating-tone { display: inline-flex; align-items: center; gap: 5px; color: #435d6e; font-size: 12px; }
 .source-rating-bars { margin: 0; padding: 0; list-style: none; }
 .source-rating-bars li + li { border-top: 1px solid #edf2f5; }
 .source-rating-bar {
-  --bar-color: #2082a2;
   display: grid;
-  grid-template-areas: 'label track count';
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(3ch, max-content);
+  grid-template-areas: 'label track breakdown count';
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 8rem 5ch;
   align-items: center;
   width: 100%;
   min-height: 45px;
@@ -349,18 +351,18 @@ body[data-news-feed] .news-list {
   text-align: left;
   cursor: pointer;
 }
-.source-rating-bar[data-platform="VK"] { --bar-color: #486db7; }
-.source-rating-bar[data-platform="sites"] { --bar-color: #38796b; }
 .source-rating-bar:hover { background: #f0f6f9; }
 .source-rating-bar:focus-visible { outline: 2px solid #276485; outline-offset: -2px; }
 .source-rating-bar-label { grid-area: label; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
 .source-rating-bar-name { min-width: 0; overflow-wrap: anywhere; font-size: 14px; font-weight: 650; line-height: 1.35; }
-.source-rating-track { grid-area: track; height: 9px; overflow: hidden; border-radius: 10px; background: #edf2f5; }
-.source-rating-fill { display: block; height: 100%; border-radius: inherit; background: var(--bar-color); }
+.source-rating-track { grid-area: track; display: flex; height: 9px; overflow: hidden; border-radius: 10px; background: #edf2f5; }
+.source-rating-segment { flex: 0 0 auto; }
+.source-rating-breakdown { grid-area: breakdown; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; font-variant-numeric: tabular-nums; }
 .source-rating-bar-count { grid-area: count; justify-self: end; font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; }
 @media (max-width: 620px) {
-  .source-rating-bar { grid-template-areas: 'label count' 'track track'; grid-template-columns: minmax(0, 1fr) max-content; gap: 7px 8px; padding: 9px 5px; }
+  .source-rating-bar { grid-template-areas: 'label count' 'track track' 'breakdown breakdown'; grid-template-columns: minmax(0, 1fr) max-content; gap: 6px 8px; padding: 9px 5px; }
   .source-rating-track { height: 7px; }
+  .source-rating-breakdown { width: min(100%, 8rem); }
 }
 .source-directory > summary { color: #185b7c; font-size: 14px; font-weight: 650; cursor: pointer; }
 .source-directory[open] > summary { margin-bottom: 12px; }

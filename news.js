@@ -405,17 +405,28 @@
       button.type = 'button';
       button.dataset.platform = row.platform;
       const platform = platformLabel(row.platform);
-      button.setAttribute('aria-label', `${row.label} · ${platform} · Публикаций ${number.format(row.mentions)}. Открыть список`);
+      const {negative, neutral, positive} = row.tones;
+      button.setAttribute('aria-label', `${row.label} · ${platform} · Публикаций ${number.format(row.mentions)}. Негативных ${number.format(negative)}, нейтральных ${number.format(neutral)}, позитивных ${number.format(positive)}. Открыть список`);
       button.addEventListener('click', () => openPublisherArticles(row.key, from, to));
 
       const label = element('span', 'source-rating-bar-label');
       label.append(element('span', 'source-rating-bar-name', row.label), platformBadge(platform));
       const track = element('span', 'source-rating-track');
-      const fill = element('span', 'source-rating-fill');
+      const breakdown = element('span', 'source-rating-breakdown');
       track.setAttribute('aria-hidden', 'true');
-      fill.style.width = `${100 * row.mentions / peak}%`;
-      track.append(fill);
-      button.append(label, track, element('span', 'source-rating-bar-count', number.format(row.mentions)));
+      for (const tone of statsTones) {
+        const count = row.tones[tone];
+        const value = element('span', 'source-rating-tone');
+        value.dataset.tone = tone;
+        value.append(element('span', `news-stats-key is-${tone}`), number.format(count));
+        breakdown.append(value);
+        if (count > 0) {
+          const segment = element('span', `source-rating-segment is-${tone}`);
+          segment.style.width = `${100 * count / peak}%`;
+          track.append(segment);
+        }
+      }
+      button.append(label, track, breakdown, element('span', 'source-rating-bar-count', number.format(row.mentions)));
       item.append(button);
       return item;
     }));
@@ -435,7 +446,7 @@
 
     for (const item of items) {
       const matchesPlatform = platform === 'all' || item.platform === platform;
-      if (!matchesPlatform || (from && (item.day < from || item.day > to))) continue;
+      if ((isRating && item.official) || !matchesPlatform || (from && (item.day < from || item.day > to))) continue;
       let row = groups.get(item.publisher);
       if (!row) {
         const profile = profiles.get(item.publisher);
@@ -444,11 +455,13 @@
           key: item.publisher, label: profile?.label || publisherName({name: item.source}),
           url: profile?.url || sourceUrl,
           platform: item.platform, host: item.host, official: item.official, audience: profile?.audience || {},
-          mentions: 0, views: 0, measured: 0, publishedAt: item.publishedAt, latest: item.timestamp
+          mentions: 0, tones: {negative: 0, neutral: 0, positive: 0},
+          views: 0, measured: 0, publishedAt: item.publishedAt, latest: item.timestamp
         };
         groups.set(row.key, row);
       }
       row.mentions += 1;
+      row.tones[item.sentiment] += 1;
       if (row.label === row.host && item.source !== row.host) row.label = item.source;
       if (item.timestamp > row.latest) {
         row.publishedAt = item.publishedAt;
