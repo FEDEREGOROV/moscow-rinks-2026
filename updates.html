@@ -10,8 +10,8 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=8" defer></script>
   <link rel="stylesheet" href="styles.css?v=77">
-  <link rel="stylesheet" href="updates.css?v=1">
-  <script src="updates.js?v=3" defer></script>
+  <link rel="stylesheet" href="updates.css?v=2">
+  <script src="updates.js?v=4" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
 </head>
 <body>
@@ -24,14 +24,15 @@
       <div><strong id="stat-venues">—</strong><span>объектов в каталоге</span></div>
       <div><strong id="stat-sources">—</strong><span>официальных страниц</span></div>
       <div><strong id="stat-ok">—</strong><span>прочитано</span></div>
-      <div><strong id="stat-changes">—</strong><span>изменений подтверждено</span></div>
+      <div><strong id="stat-changes">—</strong><span>записей с изменениями</span></div>
     </section>
     <section id="changes" aria-labelledby="changes-title">
-      <div class="updates-section-title"><div><h2 id="changes-title">Подтверждённые изменения</h2><p>История начинается с первого успешного чтения источника.</p></div><span id="changes-count"></span></div>
+      <div class="updates-section-title"><div><h2 id="changes-title">Подтверждённые изменения</h2><p>Сравнение фрагментов официальных страниц после повторной проверки.</p></div><span id="changes-count"></span></div>
       <div class="updates-tools">
         <label class="searchbox"><span class="sr-only">Поиск объекта или изменения</span><input id="updates-search" type="search" placeholder="Объект, источник, цена…"></label>
-        <label>Раздел <select id="updates-section"><option value="all">Все объекты</option><option>Катки</option><option>Аквакомплексы</option><option>Арены</option><option>Теннис</option></select></label>
-        <label>Тип <select id="updates-type"><option value="all">Все изменения</option><option>Цена</option><option>Расписание</option><option>Акция</option><option>Статус</option><option>Содержимое</option></select></label>
+        <label>Раздел <select id="updates-section"><option value="all">Все разделы</option><option>Катки</option><option>Аквакомплексы</option><option>Арены</option><option>Теннис</option></select></label>
+        <label>Объект <select id="updates-venue"><option value="">Все площадки</option></select></label>
+        <label>Тип <select id="updates-type"><option value="all">Все изменения</option><option>Цена</option><option>Расписание</option><option>Акция</option><option>Условия</option><option>Статус</option><option>Содержимое</option></select></label>
       </div>
       <div id="changes-list" class="changes-list" aria-live="polite"></div>
       <p id="changes-empty" class="updates-empty" hidden>Подтверждённых изменений по выбранным условиям пока нет.</p>

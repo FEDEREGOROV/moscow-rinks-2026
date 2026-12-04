@@ -5,51 +5,134 @@
   const text = (tag, value, className) => {const element = document.createElement(tag); element.textContent = value; if (className) element.className = className; return element;};
   const link = (url, label) => {const element = text('a', label); element.href = url; element.target = '_blank'; element.rel = 'noopener noreferrer'; return element;};
   const repositorySnapshot = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/updates-data.json';
+  const categories = ['Цена', 'Расписание', 'Акция', 'Условия', 'Статус', 'Содержимое'];
   let data = null;
+  let changes = [];
+
+  function wording(value) {
+    return (value || '').normalize('NFKC').toLocaleLowerCase('ru').replace(/[‑–—−]/g, '-')
+      .replace(/\s*([:;,!?«»-])\s*/g, '$1').replace(/\s+/g, ' ').trim();
+  }
+
+  function readableDifferences(differences) {
+    const seen = new Set();
+    return differences.flatMap(diff => {
+      const before = wording(diff.before);
+      const after = wording(diff.after);
+      if (before === after) return [];
+      const type = diff.type === 'Акция' && /(?:^|\s)возврат\S*/iu.test(`${diff.before || ''} ${diff.after || ''}`) ? 'Условия' : diff.type;
+      const key = JSON.stringify([type, before, after, diff.beforeLocation || '', diff.afterLocation || '']);
+      if (seen.has(key)) return [];
+      seen.add(key);
+      return [{...diff, type}];
+    });
+  }
+
+  function compareWords(before, after) {
+    const words = [before.split(' '), after.split(' ')];
+    const shortest = Math.min(words[0].length, words[1].length);
+    let start = 0;
+    let end = 0;
+    while (start < shortest && words[0][start] === words[1][start]) start++;
+    while (end < shortest - start && words[0].at(-1 - end) === words[1].at(-1 - end)) end++;
+    return words.map(side => ({
+      prefix: side.slice(0, start).join(' '),
+      changed: side.slice(start, side.length - end).join(' '),
+      suffix: side.slice(side.length - end).join(' ')
+    }));
+  }
+
+  function diffCell(className, label, value, location, comparison) {
+    const cell = text('div', '', className);
+    cell.append(text('small', label, 'change-value-label'));
+    if (location) cell.append(text('span', `Раздел страницы · ${location}`, 'change-location'));
+    const paragraph = text('p', '');
+    if (comparison?.changed) {
+      if (comparison.prefix) paragraph.append(`${comparison.prefix} `);
+      paragraph.append(text('mark', comparison.changed));
+      if (comparison.suffix) paragraph.append(` ${comparison.suffix}`);
+    } else paragraph.textContent = value;
+    cell.append(paragraph);
+    return cell;
+  }
 
   function diffRow(diff) {
     const row = text('div', '', 'change-diff');
-    for (const [kind, label, value] of [['change-before','Было',diff.before],['change-after','Стало',diff.after]]) {
-      const cell = text('div', '', kind);
-      cell.append(text('small', label), text('p', value || '—'));
-      row.append(cell);
+    const paired = diff.before && diff.after;
+    if (paired) {
+      const [before, after] = compareWords(diff.before, diff.after);
+      row.append(diffCell('change-before', 'Было', diff.before, diff.beforeLocation, before),
+        diffCell('change-after', 'Стало', diff.after, diff.afterLocation, after));
+    } else {
+      row.classList.add('change-diff-single');
+      row.append(diff.after ? diffCell('change-after', 'Появилось на странице', diff.after, diff.afterLocation)
+        : diffCell('change-before', 'Убрано со страницы', diff.before, diff.beforeLocation));
     }
     return row;
   }
 
+  function changeGroup(type, group) {
+    const section = text('div', '', 'change-group');
+    const paired = group.filter(diff => diff.before && diff.after);
+    const remaining = group.filter(diff => !diff.before || !diff.after);
+    const ordered = [...paired, ...remaining];
+    section.append(text('h4', type, 'change-type'));
+    section.append(...ordered.slice(0, 3).map(diffRow));
+    if (ordered.length > 3) {
+      const more = text('details', '', 'change-more');
+      more.append(text('summary', `Ещё ${ordered.length - 3} ${plural(ordered.length - 3, 'фрагмент', 'фрагмента', 'фрагментов')}`));
+      more.append(...ordered.slice(3).map(diffRow));
+      section.append(more);
+    }
+    return section;
+  }
+
+  function sourceCard(change, visible) {
+    const card = text('article', '', 'change-card');
+    const head = text('div', '', 'change-head');
+    const intro = text('div', '');
+    intro.append(text('h3', change.venues.join(', ')), text('div', change.sections.join(' · '), 'change-meta'));
+    const confirmed = text('time', `Подтверждено ${formatDate(change.detectedAt)}`);
+    confirmed.dateTime = change.detectedAt;
+    head.append(intro, confirmed);
+    const source = text('div', '', 'change-source');
+    const page = new URL(change.url);
+    source.append(text('span', 'Где на сайте', 'change-source-label'), link(change.url, change.roles.join(' / ') || 'Страница источника'),
+      text('span', `${page.hostname}${page.pathname}${page.search}`, 'change-address'));
+    card.append(head, source);
+    for (const type of categories) {
+      const group = visible.filter(diff => diff.type === type);
+      if (group.length) card.append(changeGroup(type, group));
+    }
+    return card;
+  }
+
   function renderChanges() {
-    const term = $('updates-search').value.trim().toLocaleLowerCase('ru');
+    const term = wording($('updates-search').value);
     const section = $('updates-section').value;
     const type = $('updates-type').value;
-    const matches = (data.changes || []).filter(change => {
-      if (section !== 'all' && !change.sections.includes(section)) return false;
-      if (type !== 'all' && !change.differences.some(diff => diff.type === type)) return false;
-      return !term || [change.venues.join(' '), change.url, change.differences.map(diff => `${diff.before || ''} ${diff.after || ''}`).join(' ')].join(' ').toLocaleLowerCase('ru').includes(term);
-    });
+    const venue = $('updates-venue').value;
     const list = $('changes-list');
-    list.replaceChildren();
-    for (const change of matches) {
-      const visible = type === 'all' ? change.differences : change.differences.filter(diff => diff.type === type);
-      const card = text('article', '', 'change-card');
-      const head = text('div', '', 'change-head');
-      const intro = text('div', '');
-      intro.append(text('h3', change.venues.join(', ')), text('div', `${change.sections.join(' · ')} · ${change.roles.join(', ')}`, 'change-meta'));
-      head.append(intro, text('time', formatDate(change.detectedAt)));
-      card.append(head);
-      for (const diff of visible.slice(0, 3)) {
-        card.append(text('span', diff.type, 'change-type'), diffRow(diff));
-      }
-      if (visible.length > 3) {
-        const more = text('details', '', 'change-more');
-        more.append(text('summary', `Ещё ${visible.length - 3} изменений`));
-        for (const diff of visible.slice(3)) more.append(text('span', diff.type, 'change-type'), diffRow(diff));
-        card.append(more);
-      }
-      card.append(link(change.url, 'Открыть официальный источник ↗'));
-      list.append(card);
+    const cards = [];
+    for (const change of changes) {
+      if (section !== 'all' && !change.sections.includes(section)) continue;
+      if (venue && !change.venues.includes(venue)) continue;
+      const matchPage = !term || wording([...change.venues, ...change.roles, change.url].join(' ')).includes(term);
+      const visible = change.differences.filter(diff => (type === 'all' || diff.type === type)
+        && (matchPage || [diff.before, diff.after, diff.beforeLocation, diff.afterLocation].some(value => wording(value).includes(term))));
+      if (visible.length) cards.push(sourceCard(change, visible));
     }
-    $('changes-count').textContent = `${matches.length} ${plural(matches.length, 'запись', 'записи', 'записей')}`;
-    $('changes-empty').hidden = matches.length > 0;
+    list.replaceChildren(...cards);
+    $('changes-count').textContent = `${cards.length} ${plural(cards.length, 'запись', 'записи', 'записей')}`;
+    $('changes-empty').hidden = cards.length > 0;
+  }
+
+  function updateVenueOptions() {
+    const select = $('updates-venue');
+    const value = select.value;
+    const venues = [...new Set(changes.flatMap(change => change.venues))].sort((a, b) => a.localeCompare(b, 'ru'));
+    select.replaceChildren(new Option('Все площадки', ''), ...venues.map(venue => new Option(venue, venue)));
+    if (venues.includes(value)) select.value = value;
   }
 
   function renderSources() {
@@ -97,13 +180,16 @@
       const snapshot = await getLatestSnapshot();
       if (!data || Date.parse(snapshot.generatedAt) >= Date.parse(data.generatedAt)) data = snapshot;
       const sources = Object.values(data.sources || {});
+      changes = (data.changes || []).map(change => ({...change, differences: readableDifferences(change.differences)}))
+        .filter(change => change.differences.length);
       const delayed = Date.now() - new Date(data.generatedAt).getTime() > 7 * 60 * 60 * 1000;
       $('updates-checked').textContent = `Последняя проверка: ${formatDate(data.generatedAt)} · первые снимки: ${formatDate(data.firstRunAt)}. Изменение публикуется после повторной проверки.${delayed ? ' Плановая проверка задерживается.' : ''}`;
       $('updates-checked').classList.toggle('is-delayed', delayed);
       $('stat-venues').textContent = (data.venues || []).length;
       $('stat-sources').textContent = sources.length;
       $('stat-ok').textContent = sources.filter(source => source.status === 'ok').length;
-      $('stat-changes').textContent = (data.changes || []).length;
+      $('stat-changes').textContent = changes.length;
+      updateVenueOptions();
       renderChanges();
       renderSources();
       localStorage.setItem('luzhniki-updates-seen', data.generatedAt);
@@ -118,7 +204,7 @@
       $('changes-empty').textContent = 'История изменений появится после первой автоматической проверки.';
     }
   }
-  for (const id of ['updates-search','updates-section','updates-type']) $(id).addEventListener('input', () => data && renderChanges());
+  for (const id of ['updates-search','updates-section','updates-venue','updates-type']) $(id).addEventListener('input', () => data && renderChanges());
   $('source-status').addEventListener('input', () => data && renderSources());
   load();
   setInterval(load, 5 * 60 * 1000);

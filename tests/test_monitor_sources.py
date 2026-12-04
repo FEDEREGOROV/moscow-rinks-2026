@@ -21,6 +21,25 @@ class MonitorSourcesTest(unittest.TestCase):
         changes = make_diff(["Взрослый билет — 500 ₽"], ["Взрослый билет — 700 ₽"])
         self.assertEqual(changes, [{"type": "Цена", "before": "Взрослый билет — 500 ₽", "after": "Взрослый билет — 700 ₽"}])
 
+    def test_title_location_is_retained_and_ambiguous_titles_are_omitted(self):
+        locations = {}
+        extract_html('<main><h1>Прайс</h1><h2>Прокат</h2><p>Прокат коньков — 700 рублей</p><p>Детский входной билет — 300 рублей</p><h2>Вход</h2><p>Детский входной билет — 300 рублей</p></main>', locations)
+        self.assertEqual(locations['Прокат коньков — 700 рублей'], 'Прайс › Прокат')
+        self.assertFalse(locations.get('Детский входной билет — 300 рублей'))
+
+    def test_changed_price_has_page_location_and_does_not_pair_different_sections(self):
+        old, new = 'Входной взрослый билет — 500 ₽', 'Входной взрослый билет — 700 ₽'
+        same = make_diff([old], [new], {old: 'Будни'}, {new: 'Будни'})
+        self.assertEqual(same, [{'type': 'Цена', 'before': old, 'after': new, 'beforeLocation': 'Будни', 'afterLocation': 'Будни'}])
+        different = make_diff([old], [new], {old: 'Будни'}, {new: 'Выходные'})
+        self.assertEqual(len(different), 2)
+        self.assertFalse(any(row['before'] and row['after'] for row in different))
+
+    def test_typography_is_not_a_change_and_refund_is_a_condition(self):
+        old = 'Дети до 110 см – бесплатно'
+        self.assertEqual(make_diff([old, 'Дети до 110 см — бесплатно'], ['Дети до 110 см — бесплатно']), [])
+        self.assertEqual(make_diff([], ['Возврат 100% стоимости билета'])[0]['type'], 'Условия')
+
     def test_object_text_fallback(self):
         page = '<main><p>Большая спортивная арена принимает футбольные матчи и концерты.</p></main>'
         self.assertEqual(extract_html(page), ["Большая спортивная арена принимает футбольные матчи и концерты."])
@@ -59,6 +78,17 @@ class MonitorSourcesTest(unittest.TestCase):
         result = update_state(baseline, [self.source], {url: ("no_data", [], "captcha")}, "2026-11-29T11:00:00Z")
         self.assertEqual(next(iter(result["sources"].values()))["facts"], ["Вход — 500 ₽"])
         self.assertEqual(result["changes"], [])
+
+    def test_confirmed_change_carries_heading_on_both_sides(self):
+        url = self.source['url']
+        old, new = 'Прокат коньков — 500 ₽', 'Прокат коньков — 700 ₽'
+        baseline = update_state({}, [self.source], {url: ('ok', [old], '', {old: 'Цены › Прокат'})}, '2026-11-29T08:00:00Z')
+        current = ('ok', [new], '', {new: 'Цены › Прокат'})
+        pending = update_state(baseline, [self.source], {url: current}, '2026-11-29T11:00:00Z')
+        confirmed = update_state(pending, [self.source], {url: current}, '2026-11-29T14:00:00Z')
+        diff = confirmed['changes'][0]['differences'][0]
+        self.assertEqual(diff['beforeLocation'], 'Цены › Прокат')
+        self.assertEqual(diff['afterLocation'], 'Цены › Прокат')
 
 
 if __name__ == "__main__":

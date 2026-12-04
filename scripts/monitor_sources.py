@@ -23,6 +23,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import unicodedata
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "updates-data.json"
@@ -33,13 +35,23 @@ GLOBAL_SIGN_INTERMEDIATE = "https://secure.globalsign.com/cacert/gsgccr46ovtlsca
 GLOBAL_SIGN_SHA256 = "d160e2de4e56cb10b66c1cb0adcb79cf93c78dcd9db30c2018220262c04063f9"
 MONEY = re.compile(r"(?:\d[\d\s\u00a0]*\s*(?:₽|руб\.?|р\./|р\b))", re.I)
 TIME = re.compile(r"\b(?:[01]?\d|2[0-3])[:.]\d\d\b")
+CLOCK = re.compile(r"(?<!\d)(?<!\d\.)(?:[01]?\d|2[0-3])[:.][0-5]\d(?!\d|\.\d)")
 PROMO = re.compile(r"\b(?:акци\w*|скидк\w*|промокод\w*|бесплатн\w*)\b|\d+\s*%", re.I)
+CONDITIONS = re.compile(r"\b(?:возврат\w*|возвраща\w*)\b", re.I)
 SCHEDULE = re.compile(r"\b(?:расписани\w*|режим\w*|сеанс\w*|время\s+работы|часы\s+работы|ежедневно|понедельник|вторник|среда|четверг|пятница|суббота|воскресенье|будни|выходные)\b", re.I)
 STATUS = re.compile(r"\b(?:открыти\w*|закрыт\w*|не\s+работа\w*|временно\s+не\s+работа\w*)\b", re.I)
 OBJECT = re.compile(r"\b(?:каток|катка|катке|катки|л[её]д|арена|арены|арене|стадион|корт|кортов|теннис|аквапарк|аквакомплекс|бассейн|прокат|посещение|билет)\b", re.I)
 NOISE = re.compile(r"captcha|access denied|cloudflare|enable javascript|проверка браузера|доступ ограничен", re.I)
 BLOCKS = {"address", "article", "blockquote", "br", "dd", "div", "dl", "dt", "h1", "h2", "h3", "h4", "h5", "h6", "li", "main", "p", "section", "td", "th", "tr"}
+HEADINGS = {f"h{rank}": rank for rank in range(1, 7)}
 SKIP = {"script", "style", "svg", "nav", "footer", "header", "form", "noscript"}
+
+
+class Reading(NamedTuple):
+    status: str
+    facts: list[str]
+    error: str
+    locations: dict[str, str] | None = None
 
 
 def now() -> str:
@@ -55,12 +67,21 @@ class VisibleLines(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
         self.lines: list[str] = []
+        self.paths: list[str] = []
+        self.headings: list[tuple[int, str]] = []
+        self.heading_level: int | None = None
         self.skipped: list[str] = []
 
     def flush(self) -> None:
         line = clean(" ".join(self.parts))
-        if line and (not self.lines or line != self.lines[-1]):
-            self.lines.append(line)
+        if line:
+            if self.heading_level is not None:
+                self.headings = [(level, value) for level, value in self.headings if level < self.heading_level]
+                self.headings.append((self.heading_level, line[:120]))
+            path = " › ".join(value for _, value in self.headings[-2:])
+            if not self.lines or line != self.lines[-1] or path != self.paths[-1]:
+                self.lines.append(line)
+                self.paths.append(path)
         self.parts = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -68,6 +89,8 @@ class VisibleLines(HTMLParser):
             self.skipped.append(tag)
         if not self.skipped and tag in BLOCKS:
             self.flush()
+            if tag in HEADINGS:
+                self.heading_level = HEADINGS[tag]
 
     def handle_endtag(self, tag: str) -> None:
         if self.skipped:
@@ -76,17 +99,33 @@ class VisibleLines(HTMLParser):
             return
         if tag in BLOCKS:
             self.flush()
+            if tag in HEADINGS:
+                self.heading_level = None
 
     def handle_data(self, data: str) -> None:
         if not self.skipped:
             self.parts.append(data)
 
 
-def extract_html(body: str) -> list[str]:
+def remember_location(locations: dict[str, str], fact: str, path: str) -> None:
+    if locations.setdefault(fact, path) != path:
+        locations[fact] = ""
+
+
+def extract_html(body: str, locations: dict[str, str] | None = None) -> list[str]:
     parser = VisibleLines()
     parser.feed(body)
     parser.flush()
-    return select_facts(parser.lines) or select_content(parser.lines)
+    facts = select_facts(parser.lines, parser.paths, locations)
+    if facts:
+        return facts
+    content = select_content(parser.lines)
+    if locations is not None:
+        relevant = set(content)
+        for line, path in zip(parser.lines, parser.paths):
+            if line in relevant:
+                remember_location(locations, line, path)
+    return content
 
 
 def select_content(lines: list[str]) -> list[str]:
@@ -95,11 +134,11 @@ def select_content(lines: list[str]) -> list[str]:
     return sorted(found, key=lambda value: (value.casefold(), value))[:80]
 
 
-def select_facts(lines: list[str]) -> list[str]:
+def select_facts(lines: list[str], paths: list[str] | None = None, locations: dict[str, str] | None = None) -> list[str]:
     facts: set[str] = set()
     heading = ""
     prior = ""
-    for raw in lines:
+    for index, raw in enumerate(lines):
         line = clean(raw)
         if not line or len(line) > 260 or NOISE.search(line):
             continue
@@ -115,6 +154,8 @@ def select_facts(lines: list[str]) -> list[str]:
             elif has_time and not SCHEDULE.search(line) and heading:
                 line = f"{heading}: {line}"
             facts.add(line)
+            if paths is not None and locations is not None:
+                remember_location(locations, line, paths[index])
         prior = clean(raw)
     return sorted(facts, key=lambda value: (value.casefold(), value))[:MAX_FACTS]
 
@@ -134,7 +175,7 @@ def extract_gum(data: dict) -> list[str]:
     return sorted(set(facts), key=lambda value: (value.casefold(), value))
 
 
-def ocr_pdf(raw: bytes) -> list[str]:
+def ocr_pdf(raw: bytes) -> list[tuple[str, str]]:
     """Read image-only official price lists when the runner has OCR installed."""
     with tempfile.TemporaryDirectory() as directory:
         document = Path(directory) / "source.pdf"
@@ -144,7 +185,8 @@ def ocr_pdf(raw: bytes) -> list[str]:
         lines = []
         for image in sorted(Path(directory).glob("page-*.png")):
             result = subprocess.run(["tesseract", str(image), "stdout", "-l", "rus+eng"], check=True, capture_output=True, timeout=45)
-            lines.extend(result.stdout.decode("utf-8", errors="replace").splitlines())
+            page = int(image.stem.rsplit("-", 1)[1])
+            lines.extend((line, f"Страница {page} PDF") for line in result.stdout.decode("utf-8", errors="replace").splitlines())
         return lines
 
 
@@ -179,49 +221,52 @@ def open_verified(request: urllib.request.Request, url: str) -> tuple[str, bytes
     raise RuntimeError("Не удалось загрузить источник")
 
 
-def read_source(source: dict) -> tuple[str, list[str], str]:
+def read_source(source: dict) -> Reading:
     url = source["url"]
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf,application/json;q=0.9,*/*;q=0.7", "Accept-Language": "ru-RU,ru;q=0.9"})
+    locations: dict[str, str] = {}
     try:
         content_type, raw = open_verified(request, url)
         if len(raw) > MAX_BYTES:
-            return "error", [], "Документ больше 5 МБ"
+            return Reading("error", [], "Документ больше 5 МБ")
         if url.lower().split("?")[0].endswith(".pdf") or "application/pdf" in content_type:
             try:
                 from pypdf import PdfReader
             except ImportError:
-                return "error", [], "Не установлен модуль чтения PDF"
+                return Reading("error", [], "Не установлен модуль чтения PDF")
             reader = PdfReader(io.BytesIO(raw))
             lines = []
-            for page in reader.pages[:30]:
-                lines.extend((page.extract_text() or "").splitlines())
-            if not any(clean(line) for line in lines):
+            for index, page in enumerate(reader.pages[:30], start=1):
+                lines.extend((line, f"Страница {index} PDF") for line in (page.extract_text() or "").splitlines())
+            if not any(clean(line) for line, _ in lines):
                 try:
                     lines = ocr_pdf(raw)
                 except (OSError, subprocess.SubprocessError):
                     pass
-            facts = select_facts(lines)
+            facts = select_facts([line for line, _ in lines], [path for _, path in lines], locations)
         elif "api/?date=" in url and "gum-katok.ru" in url:
             facts = extract_gum(json.loads(raw.decode("utf-8-sig")))
         else:
             charset = re.search(r"charset=([\w-]+)", content_type)
             page = raw.decode(charset.group(1) if charset else "utf-8", errors="replace")
             if NOISE.search(page[:10000]) and len(page) < 25000:
-                return "error", [], "Сайт ограничил доступ к странице"
-            facts = extract_html(page)
+                return Reading("error", [], "Сайт ограничил доступ к странице")
+            facts = extract_html(page, locations)
         if not facts:
-            return "no_data", [], "Не удалось извлечь цены, расписание или условия"
-        return "ok", facts, ""
+            return Reading("no_data", [], "Не удалось извлечь цены, расписание или условия")
+        return Reading("ok", facts, "", {fact: locations[fact] for fact in facts if locations.get(fact)})
     except Exception as error:
-        return "error", [], str(error)[:180]
+        return Reading("error", [], str(error)[:180])
 
 
 def category(line: str) -> str:
+    if CONDITIONS.search(line):
+        return "Условия"
     if MONEY.search(line) or "₽" in line:
         return "Цена"
     if PROMO.search(line):
         return "Акция"
-    if TIME.search(line) or SCHEDULE.search(line):
+    if CLOCK.search(line) or SCHEDULE.search(line):
         return "Расписание"
     if STATUS.search(line):
         return "Статус"
@@ -233,58 +278,81 @@ def comparable(line: str) -> str:
     if kind == "Цена":
         line = MONEY.sub("# ₽", line)
     elif kind == "Расписание":
-        line = TIME.sub("##:##", line)
+        line = CLOCK.sub("##:##", line)
     elif kind == "Акция":
         line = re.sub(r"\d+\s*%", "#%", line)
     return clean(line).casefold()
 
 
-def make_diff(before: list[str], after: list[str]) -> list[dict]:
-    removed = sorted(set(before) - set(after))
-    added = sorted(set(after) - set(before))
+def typography_key(value: str) -> str:
+    value = unicodedata.normalize("NFKC", value).casefold()
+    value = re.sub(r"[‑–—−]", "-", value)
+    value = re.sub(r"\s*([:;,!?«»-])\s*", r"\1", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def make_diff(before: list[str], after: list[str], before_locations: dict | None = None, after_locations: dict | None = None) -> list[dict]:
+    before_locations = before_locations or {}
+    after_locations = after_locations or {}
+    old_by_text = {typography_key(value): value for value in sorted(before)}
+    new_by_text = {typography_key(value): value for value in sorted(after)}
+    removed = sorted(value for key, value in old_by_text.items() if key not in new_by_text)
+    added = sorted(value for key, value in new_by_text.items() if key not in old_by_text)
     changes = []
+
+    def same_location(old: str, new: str) -> bool:
+        first, second = before_locations.get(old), after_locations.get(new)
+        return not first or not second or typography_key(first) == typography_key(second)
+
+    def change(old: str | None, new: str | None) -> dict:
+        result = {"type": category(old or new), "before": old, "after": new}
+        if old in before_locations:
+            result["beforeLocation"] = before_locations[old]
+        if new in after_locations:
+            result["afterLocation"] = after_locations[new]
+        return result
+
     for old in removed:
         # Pair only an unambiguous tariff/session label. A generic "from 300 ₽"
         # must never be paired with a different session merely by similarity.
-        same = [new for new in added if category(old) == category(new) and comparable(old) == comparable(new)]
+        same = [new for new in added if category(old) == category(new) and comparable(old) == comparable(new) and same_location(old, new)]
         old_same = [other for other in removed if comparable(other) == comparable(old)]
         match = same[0] if len(same) == len(old_same) == 1 else None
         if not match and category(old) == "Содержимое":
-            similar = [(difflib.SequenceMatcher(None, old, new).ratio(), new) for new in added if category(new) == "Содержимое"]
+            similar = [(difflib.SequenceMatcher(None, old, new).ratio(), new) for new in added if category(new) == "Содержимое" and same_location(old, new)]
             similar.sort(reverse=True)
             if similar and similar[0][0] >= 0.86 and (len(similar) == 1 or similar[0][0] - similar[1][0] >= 0.08):
                 match = similar[0][1]
         if match:
             added.remove(match)
-            changes.append({"type": category(old), "before": old, "after": match})
-        else:
-            changes.append({"type": category(old), "before": old, "after": None})
-    changes.extend({"type": category(new), "before": None, "after": new} for new in added)
+        changes.append(change(old, match))
+    changes.extend(change(None, new) for new in added)
     return changes
 
 
 def update_state(previous: dict, sources: list[dict], results: dict, checked_at: str) -> dict:
     prior_sources = previous.get("sources", {})
-    history = previous.get("changes", [])
+    history = list(previous.get("changes", []))
     current = {}
     for source in sources:
         url = source["url"]
         key = hashlib.sha256(url.encode()).hexdigest()[:16]
         old = prior_sources.get(key, {})
-        status, facts, error = results[url]
-        record = {**source, "status": status, "checkedAt": checked_at, "lastSuccessAt": old.get("lastSuccessAt"), "error": error, "facts": old.get("facts", []), "candidate": old.get("candidate")}
+        status, facts, error, *details = results[url]
+        locations = (details[0] or {}) if details else {}
+        record = {**source, "status": status, "checkedAt": checked_at, "lastSuccessAt": old.get("lastSuccessAt"), "error": error, "facts": old.get("facts", []), "locations": old.get("locations", {}), "candidate": old.get("candidate")}
         if status == "ok":
             record["lastSuccessAt"] = checked_at
-            if not old.get("facts"):
+            if not old.get("facts") or set(facts) == set(old["facts"]):
                 record["facts"] = facts
-                record["candidate"] = None
-            elif set(facts) == set(old["facts"]):
+                record["locations"] = locations
                 record["candidate"] = None
             elif set((old.get("candidate") or {}).get("facts", [])) == set(facts):
-                differences = make_diff(old["facts"], facts)
+                differences = make_diff(old["facts"], facts, record["locations"], locations)
                 if differences:
                     history.insert(0, {"id": hashlib.sha256((url + checked_at).encode()).hexdigest()[:16], "detectedAt": checked_at, "firstSeenAt": old["candidate"]["firstSeenAt"], "url": url, "sections": source["sections"], "venues": source["venues"], "roles": source["roles"], "differences": differences})
                 record["facts"] = facts
+                record["locations"] = locations
                 record["candidate"] = None
             else:
                 record["candidate"] = {"facts": facts, "firstSeenAt": checked_at}
