@@ -295,10 +295,27 @@ body[data-news-feed] .news-list {
 .source-mentions-heading h2 { margin: 0; color: #17364b; font-size: clamp(20px, 2.5vw, 25px); }
 .source-mentions-heading p { margin: 0; color: #526977; font-size: 13px; }
 .news-filters-compact.source-mentions-filters { grid-template-columns: minmax(160px, 1.4fr) repeat(2, minmax(160px, 1fr)); }
+.source-mentions-filters label[hidden] { display: none; }
 .source-mentions-totals { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0; }
 .source-mentions-totals small { display: block; margin-top: 2px; color: #526977; font-size: 11px; font-weight: 400; }
 .source-mentions .publisher-name-cell { width: 32%; }
 .source-mentions .publisher-mentions { font-size: 15px; }
+.source-rating-name { display: flex; align-items: center; gap: 9px; }
+.source-rating-place {
+  display: inline-flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  align-items: center;
+  min-width: 29px;
+  min-height: 27px;
+  padding-inline: 5px;
+  border-radius: 6px;
+  background: #eaf1f5;
+  color: #295570;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.source-rating-name + .publisher-subline { margin-left: 38px; }
 .source-directory > summary { color: #185b7c; font-size: 14px; font-weight: 650; cursor: pointer; }
 .source-directory[open] > summary { margin-bottom: 12px; }
 .news-health { overflow: hidden; border: 1px solid #dce5eb; border-radius: 10px; background: #fff; }

@@ -31,7 +31,8 @@
   };
   const sourceMentions = {
     panel: byId('source-mentions'), search: byId('source-mentions-search'), period: byId('source-mentions-period'),
-    sort: byId('source-mentions-sort'), list: byId('source-mentions-list'), more: byId('source-mentions-more')
+    platform: byId('source-mentions-platform'), sort: byId('source-mentions-sort'),
+    list: byId('source-mentions-list'), more: byId('source-mentions-more')
   };
   const health = {
     search: byId('health-search'), platform: byId('health-platform'), status: byId('health-status'),
@@ -95,7 +96,7 @@
   let loading = false;
   let tone = 'all';
   let view = 'feed';
-  let sourceView = 'telegram';
+  let sourceView = 'rating';
   let followStatsPeriod = false;
   let sourceMentionsLimit = sourceMentionsPageSize;
   let logHistory = [];
@@ -390,10 +391,11 @@
   }
 
   function renderSourceMentions() {
-    const platform = sourcePlatforms[sourceView];
-    const socials = socialPlatform(platform);
+    const isRating = sourceView === 'rating';
+    const platform = isRating ? sourceMentions.platform.value : sourcePlatforms[sourceView];
+    const socials = isRating || socialPlatform(platform);
     const period = sourceMentions.period.value;
-    const chosenDay = statsSelections.sources.day;
+    const chosenDay = isRating ? '' : statsSelections.sources.day;
     const to = chosenDay || dayKey(lastSnapshotAt);
     const from = chosenDay || (period !== 'all' && to ? daysBefore(to, Number(period) - 1) : '');
     sourceMentions.period.disabled = Boolean(chosenDay);
@@ -401,14 +403,15 @@
     const groups = new Map();
 
     for (const item of items) {
-      if (item.platform !== platform || (from && (item.day < from || item.day > to))) continue;
+      const matchesPlatform = platform === 'social' ? socialPlatform(item.platform) : item.platform === platform;
+      if (!matchesPlatform || (from && (item.day < from || item.day > to))) continue;
       let row = groups.get(item.publisher);
       if (!row) {
         const profile = profiles.get(item.publisher);
         row = {
           key: item.publisher, label: profile?.label || publisherName({name: item.source}),
           url: profile?.url || (socials ? item.sourceUrl : item.host ? `https://${item.host}/` : null),
-          host: item.host, official: item.official, audience: profile?.audience || {},
+          platform: item.platform, host: item.host, official: item.official, audience: profile?.audience || {},
           mentions: 0, views: 0, measured: 0, publishedAt: item.publishedAt, latest: item.timestamp
         };
         groups.set(row.key, row);
@@ -430,19 +433,22 @@
     const allRows = [...groups.values()];
     const hasViews = allRows.some(row => row.measured > 0);
     const showViews = socials || hasViews;
-    sourceMentions.sort.querySelector('option[value="views"]').disabled = !hasViews;
-    if (!hasViews) sourceMentions.sort.value = 'mentions';
-    const rows = allRows.filter(row => !query || normalize(`${row.label} ${row.host} ${row.url || ''}`).includes(query));
-    const byViews = sourceMentions.sort.value === 'views';
+    if (!isRating) {
+      sourceMentions.sort.querySelector('option[value="views"]').disabled = !hasViews;
+      if (!hasViews) sourceMentions.sort.value = 'mentions';
+    }
+    const byViews = !isRating && sourceMentions.sort.value === 'views';
     const observed = row => row.measured ? row.views : -1;
-    rows.sort((a, b) => (byViews ? observed(b) - observed(a) : 0)
+    allRows.sort((a, b) => (byViews ? observed(b) - observed(a) : 0)
       || b.mentions - a.mentions || observed(b) - observed(a) || collator.compare(a.label, b.label));
+    allRows.forEach((row, index) => { row.place = index + 1; });
+    const rows = allRows.filter(row => !query || normalize(`${row.label} ${row.host} ${row.url || ''}`).includes(query));
 
     const total = rows.reduce((sum, row) => sum + row.mentions, 0);
     const measured = rows.reduce((sum, row) => sum + row.measured, 0);
     const views = rows.reduce((sum, row) => sum + row.views, 0);
     const coverage = (sample, count) => `${number.format(sample)} из ${number.format(count)} со счётчиком`;
-    byId('source-mentions-title').textContent = `Кто пишет ${topicLabels[feed]}`;
+    byId('source-mentions-title').textContent = `${isRating ? 'Кто чаще пишет' : 'Кто пишет'} ${topicLabels[feed]}`;
     byId('source-mentions-range').textContent = chosenDay ? formatDate(chosenDay)
       : from ? `${formatDate(from)} — ${formatDate(to)}` : 'Вся доступная выгрузка';
     byId('source-mentions-total').textContent = number.format(total);
@@ -456,8 +462,16 @@
       const tr = element('tr');
       const name = element('th', 'publisher-name-cell');
       name.scope = 'row';
-      name.append(externalLink(row.url, row.label, 'publisher-name'));
+      const nameLink = externalLink(row.url, row.label, 'publisher-name');
+      if (isRating) {
+        const heading = element('div', 'source-rating-name');
+        const place = element('span', 'source-rating-place', number.format(row.place));
+        place.prepend(element('span', 'sr-only', 'Место '));
+        heading.append(place, nameLink);
+        name.append(heading);
+      } else name.append(nameLink);
       const subline = element('div', 'publisher-subline');
+      if (isRating) subline.append(platformBadge(row.platform));
       if (row.host && row.host !== row.label) subline.append(element('span', 'publisher-detail', row.host));
       if (row.official) subline.append(element('span', 'news-platform', 'Площадка Лужников'));
       if (subline.childElementCount) name.append(subline);
@@ -766,6 +780,7 @@
       renderStats(items);
       renderFeed();
     } else if (sourceView === 'check') renderHealth();
+    else if (sourceView === 'rating') renderSourceMentions();
     else {
       renderStats(items.filter(item => item.platform === sourcePlatforms[sourceView]));
       renderSourceMentions();
@@ -779,13 +794,15 @@
     if (section !== sourceView) sourceMentionsLimit = sourceMentionsPageSize;
     sourceView = section;
     sourceMentions.panel.hidden = section === 'check';
+    sourceMentions.platform.closest('label').hidden = section !== 'rating';
+    sourceMentions.sort.closest('label').hidden = section === 'rating';
     const statsHome = next === 'feed' ? statsFeedHome : sourceMentions.panel.parentElement;
     if (statsCard.parentElement !== statsHome) {
       if (next === 'feed') statsHome.prepend(statsCard);
       else sourceMentions.panel.before(statsCard);
       delete statsChart.dataset.period;
     }
-    statsCard.hidden = !lastSnapshotAt || (next === 'sources' && section === 'check');
+    statsCard.hidden = !lastSnapshotAt || (next === 'sources' && ['check', 'rating'].includes(section));
     showStatsPeriod(statsSelections[next].period);
     if (next === 'sources') for (const tile of statsToneTiles) tile.setAttribute('aria-pressed', 'false');
     for (const tab of panels) {
@@ -1052,7 +1069,7 @@
   }
   watchFilters([media.search, media.format, media.sort], 'media');
   watchFilters([health.search, health.platform, health.status], 'check');
-  for (const control of [sourceMentions.search, sourceMentions.period, sourceMentions.sort]) {
+  for (const control of [sourceMentions.search, sourceMentions.period, sourceMentions.platform, sourceMentions.sort]) {
     control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
       sourceMentionsLimit = sourceMentionsPageSize;
       renderSourceMentions();
