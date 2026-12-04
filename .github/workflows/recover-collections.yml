@@ -2,6 +2,10 @@ name: Recover stale collections
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Update news', 'Update official promotions', 'Monitor official sites']
+    types: [completed]
+    branches: [main]
 
 permissions:
   actions: write
@@ -13,6 +17,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
