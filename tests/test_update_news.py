@@ -1,12 +1,11 @@
-import importlib.util
+import json
+import sqlite3
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "update_news.py"
-spec = importlib.util.spec_from_file_location("update_news", SCRIPT)
-news = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(news)
+from scripts import news_store
+from scripts import update_news as news
 
 
 class NewsFeedTest(unittest.TestCase):
@@ -152,6 +151,44 @@ class NewsFeedTest(unittest.TestCase):
         new = {**old, "engagement": {"views": 200}}
         merged = news.merge([old], [new], "2026-11-01T00:00:00Z")
         self.assertEqual(merged[0]["engagement"]["views"], 200)
+
+    def test_one_publication_keeps_consistent_metrics_across_topics(self):
+        initial = {"id": "first", "title": "Стадион и каток", "source": "Канал",
+                   "url": "https://t.me/News/42?utm_source=newsletter", "sourceUrl": "https://t.me/News",
+                   "publishedAt": "2026-12-01T07:00:00Z", "via": "Telegram", "engagement": {"views": 100}}
+        latest = {**initial, "id": "second", "url": "https://t.me/s/news/42#post", "engagement": {"views": 200}}
+        merged = news.merge_feeds({"rinks": [initial]}, {"bsa": [latest]}, "2026-11-01")
+        self.assertEqual(merged["rinks"], merged["bsa"])
+        self.assertEqual(merged["rinks"][0]["id"], "first")
+        self.assertEqual(merged["rinks"][0]["engagement"], {"views": 200})
+
+    def test_recurring_same_headline_from_one_publisher_is_not_collapsed(self):
+        monday = {"title": "Расписание катка", "source": "Газета", "sourceUrl": "https://example.com/",
+                  "url": "https://example.com/monday", "publishedAt": "2026-12-01", "via": "RSS"}
+        friday = {**monday, "url": "https://example.com/friday", "publishedAt": "2026-12-04"}
+        self.assertEqual(len(news.merge([], [monday, friday], "2026-11-01")), 2)
+
+    def test_sqlite_projects_one_publication_to_both_topics_and_keeps_last_good_export(self):
+        article = {"id": "a", "title": "Аквапарк у стадиона", "url": "https://example.com/a", "source": "Газета",
+                   "sourceUrl": "https://example.com/", "publishedAt": "2026-12-01", "via": "RSS", "sentiment": "neutral"}
+        source = {"url": "https://example.com/rss", "name": "Газета", "type": "СМИ / RSS", "checkedAt": "2026-12-01T11:00:00Z",
+                  "ok": True, "count": 1}
+        snapshot = {"schemaVersion": 1, "updatedAt": "2026-12-01T11:00:00Z", "sources": [source],
+                    "feeds": {"aquaparks": [article], "bsa": [article]}}
+        with TemporaryDirectory() as work:
+            db, export = Path(work) / "news.sqlite3", Path(work) / "news-data.json"
+            export.write_text(json.dumps(snapshot), encoding="utf-8")
+            self.assertEqual(news_store.load_snapshot(db, export), snapshot)
+            news_store.save_snapshot(db, export, snapshot, snapshot["updatedAt"])
+            self.assertEqual(news_store.load_snapshot(db, export), snapshot)
+            with news_store.open_readonly(db) as db_connection:
+                self.assertEqual(db_connection.execute("SELECT COUNT(*) FROM publication").fetchone()[0], 1)
+                self.assertEqual(db_connection.execute("SELECT COUNT(*) FROM publication_topic").fetchone()[0], 2)
+            failed = {**snapshot, "updatedAt": "2026-12-01T12:00:00Z", "sources": [{**source, "ok": False}]}
+            with self.assertRaises(sqlite3.IntegrityError):
+                news_store.save_snapshot(db, export, failed, failed["updatedAt"])
+            self.assertEqual(news_store.load_snapshot(db, export), snapshot)
+            self.assertEqual(json.loads(export.read_text(encoding="utf-8")), snapshot)
 
     def test_retains_recent_statistics_when_feed_exceeds_archive_limit(self):
         posts = [

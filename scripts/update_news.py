@@ -16,6 +16,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
@@ -25,8 +26,14 @@ from statistics import median
 from functools import lru_cache
 from bs4 import BeautifulSoup
 
+if __package__:
+    from .news_store import load_snapshot, save_snapshot
+else:
+    from news_store import load_snapshot, save_snapshot
+
 
 OUTPUT = Path(__file__).resolve().parents[1] / "news-data.json"
+DATABASE = OUTPUT.parent / ".news-store" / "news.sqlite3"
 GOOGLE_RSS = "https://news.google.com/rss/search"
 RINK_WORD = re.compile(r"(?<!\w)кат(?:ок|ка|ку|ке|ки|ков|кам|ками|ках|ком)(?!\w)", re.I)
 LUZHNIKI_WORD = re.compile(r"(?<!\w)лужник\w*", re.I)
@@ -740,35 +747,118 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
     return feeds, sources
 
 
+def canonical_url(value: str) -> str:
+    parsed = urllib.parse.urlsplit(value)
+    host = parsed.netloc.casefold()
+    path = parsed.path
+    if host in {"t.me", "telegram.me"}:
+        host = "t.me"
+        path = (path.removeprefix("/s") if path.startswith("/s/") else path).casefold()
+    if host in {"vk.com", "www.vk.com", "vk.ru", "www.vk.ru"}:
+        host = "vk.ru"
+    if host == "news.google.com":
+        path = path.removeprefix("/rss") if path.startswith("/rss/articles/") else path
+    query = [(key, value) for key, value in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+             if not key.casefold().startswith("utm_") and key.casefold() not in {"fbclid", "gclid", "ysclid", "yclid"}
+             and not (host == "news.google.com" and key == "oc")]
+    return urllib.parse.urlunsplit(("https", host, path, urllib.parse.urlencode(query), ""))
+
+
+def publisher_story(article: dict) -> tuple[str, str, str] | None:
+    publisher = (urllib.parse.urlsplit(article.get("sourceUrl") or "").hostname or "").removeprefix("www.")
+    if not publisher or publisher == "news.google.com" or article.get("via") in {"Telegram", "VK"}:
+        return None
+    title = re.sub(r"\W+", " ", article["title"].casefold()).strip()
+    return (publisher, title, article["publishedAt"][:10]) if title else None
+
+
+def publication_priority(article: dict) -> int:
+    via = article.get("via", "")
+    if via.endswith(" sitemap"):
+        return 2
+    return int(via != "Google News RSS")
+
+
+@dataclass
+class Publication:
+    article: dict
+    topics: set[str]
+    rank: tuple[int, bool, str]
+    previous_id: str | None
+
+
+def merge_feeds(old: dict, new: dict, cutoff: str, keep_from: str | None = None) -> dict:
+    by_url: dict[str, Publication] = {}
+    for feeds, fresh in ((old, False), (new, True)):
+        for topic, articles in feeds.items():
+            for article in articles:
+                if not isinstance(article, dict) or not https_url(article.get("url")):
+                    continue
+                title, published = article.get("title"), article.get("publishedAt", "")
+                if not isinstance(title, str) or not title.strip() or not isinstance(published, str) or published[:10] < cutoff[:10]:
+                    continue
+                publisher = (urllib.parse.urlsplit(article.get("sourceUrl") or "").hostname or "").removeprefix("www.")
+                if publisher in NON_NEWS_HOSTS:
+                    continue
+                key = canonical_url(article["url"])
+                rank = (publication_priority(article), fresh, published)
+                entry = by_url.setdefault(key, Publication(article, set(), rank, None))
+                entry.topics.add(topic)
+                if not fresh and entry.previous_id is None:
+                    entry.previous_id = article.get("id")
+                if rank >= entry.rank:
+                    entry.article, entry.rank = article, rank
+
+    direct: dict[tuple[str, str, str], list[Publication]] = {}
+    for entry in by_url.values():
+        story = publisher_story(entry.article)
+        if story and entry.article.get("via") != "Google News RSS":
+            direct.setdefault(story, []).append(entry)
+    for key, entry in tuple(by_url.items()):
+        if entry.article.get("via") != "Google News RSS":
+            continue
+        matches = direct.get(publisher_story(entry.article), [])
+        if len(matches) == 1:
+            target = matches[0]
+            target.topics.update(entry.topics)
+            target.previous_id = target.previous_id or entry.previous_id
+            del by_url[key]
+
+    result: dict[str, list[dict]] = {name: [] for name in dict.fromkeys(chain(old, new))}
+    used_ids: set[str] = set()
+    for key, entry in sorted(by_url.items(), key=lambda pair: pair[1].article["publishedAt"], reverse=True):
+        article = entry.article.copy()
+        article_id = entry.previous_id or article.get("id")
+        if not article_id or article_id in used_ids:
+            article_id = hashlib.sha256(key.encode()).hexdigest()
+        used_ids.add(article_id)
+        article["id"] = article_id
+        article["sentiment"] = article.get("sentiment") or classify_sentiment(article["title"])
+        for topic in entry.topics:
+            result[topic].append(article)
+    for topic, articles in result.items():
+        # Keep every collected post in the visible 30-day statistics window.
+        recent_count = sum(article["publishedAt"][:10] >= keep_from for article in articles) if keep_from else 0
+        result[topic] = articles[:max(1500, recent_count)]
+    return result
+
+
 def merge(old: list[dict], new: list[dict], cutoff: str, keep_from: str | None = None) -> list[dict]:
-    by_story: dict[tuple[str, str], dict] = {}
-    for article in old + new:
-        if not isinstance(article, dict) or article.get("publishedAt", "")[:10] < cutoff[:10] or not https_url(article.get("url")):
-            continue
-        publisher = urllib.parse.urlparse(article.get("sourceUrl", "")).netloc.removeprefix("www.")
-        if publisher in NON_NEWS_HOSTS:
-            continue
-        title = re.sub(r"\W+", " ", article.get("title", "").casefold()).strip()
-        if not title:
-            continue
-        key = ("social", article["url"]) if article.get("via") in {"Telegram", "VK"} else (publisher, title)
-        previous = by_story.get(key)
-        priority = lambda item: 2 if str(item.get("via", "")).endswith(" sitemap") else 1 if item.get("via") != "Google News RSS" else 0
-        if previous is None or priority(article) > priority(previous) or (priority(article) == priority(previous) and article["publishedAt"] >= previous["publishedAt"]):
-            chosen = article.copy()
-            chosen["sentiment"] = article.get("sentiment") or classify_sentiment(article["title"])
-            if previous:
-                chosen["id"] = previous.get("id", chosen.get("id"))
-            by_story[key] = chosen
-    ordered = sorted(by_story.values(), key=lambda article: article["publishedAt"], reverse=True)
-    # Keep every collected post in the visible 30-day statistics window.
-    recent_count = sum(article["publishedAt"][:10] >= keep_from for article in ordered) if keep_from else 0
-    return ordered[:max(1500, recent_count)]
+    return merge_feeds({"feed": old}, {"feed": new}, cutoff, keep_from)["feed"]
 
 
 def main() -> None:
     now = datetime.now(timezone.utc)
-    existing = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {"feeds": {"luzhniki": [], "rinks": []}}
+    existing = load_snapshot(DATABASE, OUTPUT)
+    if sys.argv[1:] == ["--migrate-existing"]:
+        updated = existing["updatedAt"]
+        collected = datetime.fromisoformat(updated.replace("Z", "+00:00"))
+        cutoff_date = (collected - timedelta(days=120)).date().isoformat()
+        keep_from = (collected - timedelta(days=31)).date().isoformat()
+        existing["feeds"] = merge_feeds(existing["feeds"], {}, cutoff_date, keep_from)
+        save_snapshot(DATABASE, OUTPUT, existing, updated)
+        print("Снимок перенесён в SQLite без изменения времени сбора")
+        return
     new, sources = collect(now, existing)
     success = sum(source["ok"] for source in sources)
     if success == 0:
@@ -782,14 +872,15 @@ def main() -> None:
             append_object_articles(archive, article, article["title"])
         for name, articles in archive.items():
             previous_feeds.setdefault(name, articles)
-    feeds = {name: merge(previous_feeds.get(name, []), articles, cutoff, keep_from) for name, articles in new.items()}
+    feeds = merge_feeds(previous_feeds, new, cutoff, keep_from)
     data = {
         "schemaVersion": 1,
         "updatedAt": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "sources": sources,
         "feeds": feeds,
     }
-    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    finished_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    save_snapshot(DATABASE, OUTPUT, data, finished_at)
     counts = "; ".join(f"{FEED_NAMES[name]}: {len(articles)}" for name, articles in feeds.items())
     print(f"{counts}; доступных источников: {success}")
 
