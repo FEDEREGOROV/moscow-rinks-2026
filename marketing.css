@@ -9,7 +9,7 @@
 .marketing-counter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px;border:1px solid var(--marketing-line);border-radius:8px;background:#f8fafc}
 .marketing-counter a,.marketing-text-link{color:#55417e;font-size:13px;font-weight:650;text-underline-offset:3px}
 .campaign-fields label{display:flex;flex-direction:column;gap:5px;min-width:0;color:#435c6e;font-size:13px;font-weight:650}
-.campaign-fields :is(input,select),.campaign-picker select,.marketing-button{min-height:42px;width:100%;padding:7px 10px;border:1px solid #d5dfe8;border-radius:7px;background:#fff;color:var(--marketing-text);font:inherit;font-size:14px}
+.campaign-fields :is(input,select),.marketing-button{min-height:42px;width:100%;padding:7px 10px;border:1px solid #d5dfe8;border-radius:7px;background:#fff;color:var(--marketing-text);font:inherit;font-size:14px}
 .campaign-fields :is(input,select){min-width:0}
 .marketing-button{width:auto;color:#55417e;font-weight:700;cursor:pointer}
 .marketing-button:hover,.marketing-button[aria-pressed=true]{border-color:#bba8da;background:#f3eef9}
@@ -29,8 +29,15 @@
 .campaign-shortcut-filters .marketing-button{min-height:38px;padding:6px 10px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#475f6d;font-size:13px}
 .campaign-shortcut-filters .marketing-button:hover{background:#f1f8f7}
 .campaign-shortcut-filters .marketing-button[aria-pressed=true]{border-bottom-color:var(--campaign-accent);color:var(--campaign-accent)}
-.campaign-picker{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--marketing-muted);font-size:13px}
-.campaign-picker select{width:min(360px,100%);min-width:0;min-height:36px}
+.campaign-list{margin:12px 0 0;padding:0;list-style:none}
+.campaign-list>li{border-bottom:1px solid var(--campaign-line)}
+.campaign-list-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:5px;background:#fff;color:var(--campaign-ink);font:inherit;font-size:14px;font-weight:650;text-align:left;overflow-wrap:anywhere}
+.campaign-list-toggle::after{content:"";flex:none;width:7px;height:7px;margin:0 3px 4px 0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.campaign-list-toggle:is(:hover,[aria-expanded=true]){background:#edf6f5;color:var(--campaign-accent)}
+.campaign-list-toggle[aria-expanded=true]::after{margin-bottom:0;transform:rotate(225deg)}
+.campaign-list #campaign-detail{padding:0 10px 12px}
+.campaign-list .campaign-case{margin-top:10px}
+.campaign-list .campaign-heading{margin-bottom:5px}
 .campaign-editor{margin-top:13px;padding:14px;border:1px solid var(--marketing-line);border-radius:9px;background:#f8fafc}
 .campaign-editor fieldset{margin:12px 0;padding:10px 12px 12px;min-width:0;border:1px solid var(--marketing-line);border-radius:8px;background:#fff}
 .campaign-editor legend{padding:0 6px;color:var(--marketing-text);font-weight:750}

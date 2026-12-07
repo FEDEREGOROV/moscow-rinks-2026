@@ -6,6 +6,7 @@
   const refresh = $('campaign-refresh');
   const remove = $('campaign-delete');
   const list = $('campaign-list');
+  const detail = $('campaign-detail');
   const scopes = $('campaign-scopes');
   const periods = $('campaign-period');
   const management = $('campaign-management');
@@ -34,7 +35,7 @@
   const refreshAfter = 5 * 60 * 1000;
   let campaigns = [];
   let venue = 'aqua';
-  let selected = 'blackfriday-2026-aqua';
+  let selected = null;
   let scope = 'all';
   let period = 'sale';
   let editing;
@@ -102,11 +103,42 @@
   function drawList() {
     const items = campaigns.filter(item => item.venue === venue).sort((a, b) => b.from.localeCompare(a.from));
     for (const control of venueButtons) control.setAttribute('aria-pressed', String(control.dataset.venue === venue));
-    if (!items.some(item => item.id === selected)) selected = items[0]?.id;
-    $('campaign-choice').hidden = items.length < 2;
-    list.replaceChildren(...items.map(item => option(item.id, item.title + ' · ' + (item.from ? date(item.from) : 'без даты'))));
-    if (selected) list.value = selected;
+    if (!items.some(item => item.id === selected)) selected = null;
+    const focused = document.activeElement;
+    const focusedId = focused?.dataset.campaignId;
+    let restoredFocus;
+    list.replaceChildren(...items.map(item => {
+      const row = node('li');
+      const control = node('button', item.title, 'campaign-list-toggle');
+      control.type = 'button';
+      control.dataset.campaignId = item.id;
+      control.setAttribute('aria-expanded', 'false');
+      control.setAttribute('aria-controls', detail.id);
+      control.setAttribute('aria-description', item.from ? date(item.from) : 'Дата не указана');
+      if (item.id === focusedId) restoredFocus = control;
+      row.append(control);
+      return row;
+    }));
+    list.hidden = !items.length;
+    placeDetail();
+    if (detail.contains(focused)) focused.focus({preventScroll:true});
+    restoredFocus?.focus({preventScroll:true});
     $('campaign-list-status').textContent = items.length ? '' : 'Для этого объекта пока нет сохранённых акций.';
+  }
+
+  function placeDetail() {
+    let expanded;
+    for (const row of list.children) {
+      const control = row.firstElementChild;
+      const open = control.dataset.campaignId === selected;
+      control.setAttribute('aria-expanded', String(open));
+      if (open) expanded = control;
+    }
+    if (expanded) {
+      if (expanded.nextElementSibling !== detail) expanded.after(detail);
+    } else if (list.previousElementSibling !== detail) {
+      list.before(detail);
+    }
   }
 
   function copyCell(href, label, openLink = false) {
@@ -368,10 +400,16 @@
 
   function selectCampaign(id, nextVenue = venue) {
     selected = id;
-    venue = nextVenue;
     scope = 'all';
     period = 'sale';
-    drawList();
+    if (venue !== nextVenue) {
+      venue = nextVenue;
+      drawList();
+    } else {
+      placeDetail();
+    }
+    management.open = false;
+    $('campaign-links').open = false;
     drawCase();
     void loadReport();
   }
@@ -453,6 +491,7 @@
       writeGeneration++;
       campaigns = [item, ...campaigns.filter(entry => entry.id !== item.id)].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
       closeEditor();
+      if (item.venue === venue) drawList();
       selectCampaign(item.id, item.venue);
       $('campaign-list-status').textContent = 'Акция сохранена.';
       management.open = false;
@@ -470,7 +509,13 @@
     period = periods.value;
     void loadReport();
   });
-  list.addEventListener('change', () => selectCampaign(list.value));
+  list.addEventListener('click', event => {
+    const control = event.target.closest('button[data-campaign-id]');
+    if (!control) return;
+    const id = control.dataset.campaignId;
+    selectCampaign(id === selected ? null : id);
+    control.scrollIntoView({block:'nearest'});
+  });
   function selectScope(value) {
     scope = value;
     syncScope();
@@ -502,9 +547,8 @@
       if (selected === item.id) {
         selectCampaign(null, item.venue);
         management.querySelector('summary').focus({preventScroll:true});
-      } else {
-        drawList();
       }
+      drawList();
       $('campaign-list-status').textContent = 'Акция удалена.';
     } catch (error) {
       $('campaign-list-status').textContent = error.message;
