@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/update-social.yml
       - scripts/collect_social.py
+      - tests/test_collect_social.py
   schedule:
     - cron: '37 6 * * *'
   workflow_dispatch:
@@ -31,7 +32,11 @@ jobs:
           python-version: '3.12'
       - name: Install HTML parser
         run: python -m pip install beautifulsoup4
+      - name: Test channel collectors
+        run: python -m unittest discover -s tests -p test_collect_social.py
       - name: Collect public channel statistics
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: python scripts/collect_social.py
       - name: Publish new snapshot
         run: |

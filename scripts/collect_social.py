@@ -4,11 +4,12 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
-from urllib.error import URLError
-from urllib.parse import urlparse
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
@@ -19,6 +20,7 @@ from update_news import compact_count, vk_audience, vk_prefetch
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "social-data.json"
 MOSCOW = timezone(timedelta(hours=3))
+APIFY_PROFILES = "https://api.apify.com/v2/actors/apify~instagram-profile-scraper/run-sync-get-dataset-items"
 ACCOUNTS = (
     ("luzhniki", "Telegram", "luzhniki_life"),
     ("luzhniki", "Instagram", "luzhniki_official"),
@@ -164,6 +166,48 @@ def collect_instagram(handle):
     return profile(number(raw), bool(re.search(r"[KMB]$", raw.strip(), re.I)), totalPosts=number(posts)), []
 
 
+def collect_apify_instagram(handles, token):
+    query = urlencode({
+        "timeout": 100,
+        "maxTotalChargeUsd": "0.02",
+        "restartOnError": "false",
+        "fields": "username,followersCount,postsCount,error",
+    })
+    request = Request(
+        f"{APIFY_PROFILES}?{query}",
+        data=json.dumps({"usernames": handles, "includeAboutSection": False}).encode(),
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+    )
+    try:
+        with urlopen(request, timeout=120) as response:
+            rows = json.load(response)
+    except HTTPError as error:
+        print(f"Apify Instagram: HTTP {error.code}")
+        return {}
+    except (OSError, ValueError):
+        print("Apify Instagram: не удалось получить данные")
+        return {}
+    if not isinstance(rows, list):
+        print("Apify Instagram: ответ не содержит список профилей")
+        return {}
+
+    expected = {name.casefold(): name for name in handles}
+    profiles = {}
+    for row in rows:
+        if not isinstance(row, dict) or row.get("error"):
+            continue
+        username = row.get("username")
+        name = expected.get(username.casefold()) if isinstance(username, str) else None
+        count = row.get("followersCount")
+        if name is None or not numeric(count):
+            continue
+        posts = row.get("postsCount")
+        measurements = {"totalPosts": posts} if numeric(posts) else {}
+        profiles[name] = profile(count, source="apify", **measurements)
+    print(f"Apify Instagram: точные значения для {len(profiles)} из {len(handles)} аккаунтов")
+    return profiles
+
+
 def collect_max(handle):
     raw = fetch(f"https://max.ru/{handle}")
     soup = BeautifulSoup(raw, "html.parser")
@@ -179,12 +223,18 @@ def collect_max(handle):
     return result, posts
 
 
-def collect(state):
+def collect(state, apify_profiles=None):
     platform, handle = state["platform"], state["handle"]
     try:
         if platform == "Telegram":
             return collect_telegram(handle, state["isGroup"], state)
-        return {"VK": collect_vk, "Instagram": collect_instagram, "MAX": collect_max}[platform](handle)
+        if platform == "Instagram":
+            if apify_profiles is not None:
+                return apify_profiles.get(handle, {}), []
+            if any(row.get("source") == "apify" for row in state.get("history", [])):
+                return {}, []
+            return collect_instagram(handle)
+        return {"VK": collect_vk, "MAX": collect_max}[platform](handle)
     except (URLError, OSError, ValueError, OverflowError) as error:
         print(f"{platform} @{handle}: {error}")
         return {}, []
@@ -256,8 +306,13 @@ def main(seed):
         accounts.append({**old, "id": key, "brand": brand, "platform": platform, "handle": handle, "url": url, "isGroup": brand == "padel"})
     if seed:
         seed_vk_history(accounts)
+    token = os.environ.get("APIFY_TOKEN", "").strip()
+    instagram = [account["handle"] for account in accounts if account["platform"] == "Instagram"]
+    if not token:
+        print("Apify Instagram: APIFY_TOKEN не задан")
+    apify_profiles = collect_apify_instagram(instagram, token) if token else None
     with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(pool.map(collect, accounts))
+        results = list(pool.map(lambda account: collect(account, apify_profiles), accounts))
     now = datetime.now(timezone.utc)
     at, cutoff = stamp(now), stamp(now - timedelta(days=400))
     for account, (result, posts) in zip(accounts, results):
