@@ -11,7 +11,6 @@
 .social-brand-switcher{background:#f2f6f8;border-color:#e3eaf0}
 .social-brand-switcher button[aria-pressed=true]{border-color:#62448b;background:#674694;color:#fff;box-shadow:0 1px 2px #1c384d12}
 .social-platforms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
-.social-platforms[hidden]{display:none}
 .social-platform-card{--platform-ink:#55417e;--platform-tint:#f5f0fa;display:grid;grid-template-rows:auto 1fr auto;gap:7px;min-width:0;padding:12px;border:1px solid #e1e9ee;border-radius:9px;background:#f8fafc;color:var(--marketing-text);text-align:left;font:inherit;cursor:pointer}
 .social-platform-card[data-platform=Telegram]{--platform-ink:#196388;--platform-tint:#ecf6fb}
 .social-platform-card[data-platform=Instagram]{--platform-ink:#89406d;--platform-tint:#fcf1f7}
@@ -25,18 +24,10 @@
 .social-platform-audience strong{font-size:clamp(20px,2.4vw,27px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .social-platform-note.social-plus{color:#17674e}
 .social-platform-note.social-minus{color:#a03950}
-.social-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0 15px}
-.social-kpi{display:grid;gap:4px;align-content:start;min-width:0;padding:12px 13px;border:1px solid #e1e9ee;border-radius:9px;background:#f6f9fb;text-align:left;font:inherit;cursor:pointer}
-.social-kpi:hover,.social-kpi[aria-pressed=true]{border-color:#bca9d6;background:#f5f0fa}
-.social-kpi[aria-pressed=true]{box-shadow:inset 0 0 0 1px #bca9d6}
-.social-kpi span{color:#415a6a;font-size:13px;font-weight:650}
-.social-kpi strong{color:#18384c;font-size:clamp(21px,2.6vw,32px);font-weight:760;letter-spacing:-.025em;line-height:1.22;font-variant-numeric:tabular-nums}
-.social-kpi small{color:var(--marketing-muted);font-size:12px;line-height:1.32}
-.social-object-label{display:none}
-[data-scope=object] .social-kpis{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 8px}
-[data-scope=object] .social-kpi{padding:7px 10px;min-height:36px;border-radius:7px}
-[data-scope=object] .social-kpi :is(strong,small,.social-overview-label){display:none}
-[data-scope=object] .social-object-label{display:block}
+.social-metrics{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 8px}
+.social-metrics button{min-height:36px;padding:7px 10px;border:1px solid #e1e9ee;border-radius:7px;background:#f6f9fb;color:#415a6a;text-align:left;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.social-metrics button:hover,.social-metrics button[aria-pressed=true]{border-color:#bca9d6;background:#f5f0fa}
+.social-metrics button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #bca9d6}
 .social-chart{padding:15px 15px 11px;border:1px solid var(--marketing-line);border-radius:11px}
 .social-chart h3{font-size:17px}
 .social-plot{display:block;width:100%;height:225px;margin-top:8px;cursor:crosshair}
@@ -70,8 +61,8 @@
 .social-chip[data-platform=VK]{background:#2c59a0}
 .social-chip[data-platform=Instagram]{background:#89406d}
 .social-chip[data-platform=MAX]{background:#6244a0}
-.social-table .social-plus,.social-kpi .social-plus{color:#17674e}
-.social-table .social-minus,.social-kpi .social-minus{color:#a03950}
+.social-table .social-plus{color:#17674e}
+.social-table .social-minus{color:#a03950}
 .social-value{font-weight:720;white-space:nowrap}
 .social-open{color:#55417e;font-size:12px;font-weight:700;white-space:nowrap;text-underline-offset:3px}
 @media(max-width:850px){
@@ -82,8 +73,6 @@
 @media(max-width:640px){
   .social-header .social-switcher{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
   .social-header .social-switcher button{padding-inline:3px;font-size:12px}
-  .social-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .social-kpi{padding:9px}
   .social-platform-card{padding:9px}
   .social-chart{padding:11px 8px}
   .social-table,.social-table tbody{display:block;width:100%}

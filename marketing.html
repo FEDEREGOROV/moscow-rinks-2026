@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="styles.css?v=78">
   <link rel="stylesheet" href="design.css?v=2">
   <link rel="stylesheet" href="marketing.css?v=1">
-  <link rel="stylesheet" href="marketing-social.css?v=3">
+  <link rel="stylesheet" href="marketing-social.css?v=4">
   <script src="marketing.js?v=1" defer></script>
   <script src="marketing-social-chart.js?v=1" defer></script>
-  <script src="marketing-social.js?v=3" defer></script>
+  <script src="marketing-social.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#social">К сводке</a>
@@ -35,19 +35,18 @@
       <div id="social-content" hidden>
         <div class="social-controls">
           <div class="social-switcher social-brand-switcher" role="group" aria-label="Объекты Лужников">
-            <button type="button" data-social-brand="all" aria-pressed="true">Все объекты</button>
-            <button type="button" data-social-brand="luzhniki" aria-pressed="false">Лужники</button>
+            <button type="button" data-social-brand="luzhniki" aria-pressed="true">Лужники</button>
             <button type="button" data-social-brand="aqua" aria-pressed="false">Аквапарк</button>
             <button type="button" data-social-brand="tennis" aria-pressed="false">Дворец тенниса</button>
             <button type="button" data-social-brand="padel" aria-pressed="false">Академия падела</button>
           </div>
         </div>
-        <div class="social-platforms" id="social-platforms" role="group" aria-label="Каналы объекта" hidden></div>
-        <div class="social-kpis" role="group" aria-label="Показатель графика">
-          <button type="button" class="social-kpi" data-social-metric="audience" aria-pressed="false" aria-controls="social-plot"><span>Подписчики и участники</span><strong id="social-audience"></strong><small id="social-audience-note"></small></button>
-          <button type="button" class="social-kpi" data-social-metric="change" aria-pressed="true" aria-controls="social-plot"><span class="social-overview-label">Изменение за период</span><span class="social-object-label">Изменение аудитории</span><strong id="social-change"></strong><small id="social-change-note"></small></button>
-          <button type="button" class="social-kpi" data-social-metric="posts" aria-pressed="false" aria-controls="social-plot"><span>Публикации</span><strong id="social-posts"></strong><small id="social-posts-note"></small></button>
-          <button type="button" class="social-kpi" data-social-metric="views" aria-pressed="false" aria-controls="social-plot"><span>Просмотры публикаций</span><strong id="social-views"></strong><small id="social-views-note"></small></button>
+        <div class="social-platforms" id="social-platforms" role="group" aria-label="Каналы объекта"></div>
+        <div class="social-metrics" role="group" aria-label="Показатель графика">
+          <button type="button" data-social-metric="audience" aria-pressed="false" aria-controls="social-plot">Подписчики и участники</button>
+          <button type="button" data-social-metric="change" aria-pressed="true" aria-controls="social-plot">Изменение аудитории</button>
+          <button type="button" data-social-metric="posts" aria-pressed="false" aria-controls="social-plot">Публикации</button>
+          <button type="button" data-social-metric="views" aria-pressed="false" aria-controls="social-plot">Просмотры публикаций</button>
         </div>
         <section class="social-chart" aria-labelledby="social-chart-title">
           <div class="marketing-panel-head">

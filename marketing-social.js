@@ -18,7 +18,7 @@
   const rawSnapshot = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/social-data.json';
   let snapshot;
   let selectedPeriod = 'week';
-  let selectedBrand = 'all';
+  let selectedBrand = 'luzhniki';
   let selectedMetric = 'change';
   let selectedAccount;
   let selectedDate;
@@ -93,35 +93,7 @@
     element.classList.toggle('social-minus', value < 0);
   }
 
-  function kpi(id, value, note) {
-    $(id).textContent = value;
-    $(`${id}-note`).textContent = note;
-  }
-
-  function renderTotals(entries) {
-    const audience = entries.filter(entry => entry.current);
-    const change = entries.filter(entry => entry.change !== null);
-    const posts = entries.filter(entry => entry.count !== null);
-    const views = entries.filter(entry => entry.views.count);
-    const total = (list, getter) => list.reduce((sum, entry) => sum + getter(entry), 0);
-    const audienceTotal = total(audience, entry => entry.current.value);
-    const isApproximate = audience.some(entry => entry.current.approximate);
-    const changeTotal = total(change, entry => entry.change);
-    const postTotal = total(posts, entry => entry.count);
-    kpi('social-audience', audience.length ? audienceLabel({value:audienceTotal, approximate:isApproximate}) : '—', `Последний замер · ${audience.length} из ${entries.length} каналов`);
-    const prefix = change.some(entry => entry.current.approximate) ? '≈ ' : '';
-    kpi('social-change', change.length ? prefix + signed.format(changeTotal) : '—', change.length ? `По ${change.length} из ${entries.length} аккаунтов` : 'Нет пары замеров на границах периода');
-    colorChange(change.length ? changeTotal : 0, $('social-change'));
-    const complete = posts.length && posts.every(entry => entry.coverageComplete) && posts.length === entries.length;
-    kpi('social-posts', posts.length ? (complete ? '' : '≥ ') + format.format(postTotal) : '—', posts.length ? `По ${posts.length} из ${entries.length} аккаунтов` : 'Нет данных за период');
-    kpi('social-views', views.length ? format.format(total(views, entry => entry.views.total)) : '—', views.length ? `${format.format(total(views, entry => entry.views.count))} публикаций со счётчиком` : 'Нет открытых счётчиков за период');
-  }
-
   function renderPlatforms(entries) {
-    const show = selectedBrand !== 'all';
-    content.dataset.scope = show ? 'object' : 'overview';
-    platforms.hidden = !show;
-    if (!show) return;
     const focused = platforms.contains(document.activeElement) ? document.activeElement.dataset.platformAccount : null;
     platforms.replaceChildren(...entries.map(({account, current, change}) => {
       const card = node('button', '', 'social-platform-card');
@@ -264,28 +236,21 @@
   }
 
   function renderTable(entries) {
-    const fragment = document.createDocumentFragment();
-    for (const [brand, label] of Object.entries(brands)) {
-      const group = entries.filter(entry => entry.account.brand === brand);
-      if (!group.length) continue;
-      const header = node('tr', '', 'social-group');
-      const name = node('th', label);
-      name.colSpan = 7;
-      header.append(name);
-      fragment.append(header, ...group.map(entry => renderRow(entry, entry.account.id === selectedAccount)));
-    }
-    rows.replaceChildren(fragment);
+    const header = node('tr', '', 'social-group');
+    const name = node('th', brands[selectedBrand]);
+    name.colSpan = 7;
+    header.append(name);
+    rows.replaceChildren(header, ...entries.map(entry => renderRow(entry, entry.account.id === selectedAccount)));
   }
 
   function render() {
     if (!snapshot) return;
     const range = reportPeriod();
-    const accounts = snapshot.accounts.filter(account => selectedBrand === 'all' || account.brand === selectedBrand);
+    const accounts = snapshot.accounts.filter(account => account.brand === selectedBrand);
     const channel = accounts.find(account => account.id === selectedAccount);
     const entries = accounts.map(account => summarize(account, range));
     $('social-range').textContent = range.start === range.today ? dateLabel(range.today) : `${dateLabel(range.start)} — ${dateLabel(range.today)}`;
     renderPlatforms(entries);
-    renderTotals(channel ? entries.filter(entry => entry.account === channel) : entries);
 
     points = dailyPoints(channel ? [channel] : accounts, range);
     const captions = {
@@ -294,12 +259,10 @@
       posts:'По дате публикации',
       views:'Текущие счётчики просмотров по дате публикации',
     };
-    const scope = channel ? `${brands[channel.brand]} · ${channel.platform} @${channel.handle}` : selectedBrand === 'all' ? 'Все каналы' : brands[selectedBrand];
+    const scope = channel ? `${brands[channel.brand]} · ${channel.platform} @${channel.handle}` : brands[selectedBrand];
     $('social-chart-title').textContent = `${chartNames[selectedMetric]} по дням`;
     $('social-chart-caption').textContent = `${scope} · ${captions[selectedMetric]}`;
-    const clearChannel = $('social-detail-close');
-    clearChannel.hidden = !channel;
-    clearChannel.textContent = selectedBrand === 'all' ? 'Все каналы' : 'Все каналы объекта';
+    $('social-detail-close').hidden = !channel;
     $('social-reset-day').hidden = !selectedDate;
     const option = (value, label) => {
       const item = node('option', label);
@@ -337,8 +300,8 @@
         || data.accounts.some(account => !Array.isArray(account.history) || !Array.isArray(account.posts))) return;
       if (snapshot && snapshot.generatedAt >= data.generatedAt) return;
       snapshot = data;
-      $('social-freshness').textContent = `Проверка ${dateAndTime.format(new Date(data.generatedAt))} МСК · ${data.accounts.length} аккаунтов`;
-      $('social-content').hidden = false;
+      $('social-freshness').textContent = `Проверка ${dateAndTime.format(new Date(data.generatedAt))} МСК`;
+      content.hidden = false;
       render();
     } catch {
       // The bundled snapshot is available if the repository origin times out.
@@ -386,7 +349,7 @@
     const account = selectedAccount;
     selectedAccount = null;
     render();
-    const card = !platforms.hidden && platforms.querySelector(`button[data-platform-account="${account}"]`);
+    const card = platforms.querySelector(`button[data-platform-account="${account}"]`);
     (card || rows.querySelector(`button[data-account="${account}"]`))?.focus();
   });
   if (document.documentElement.classList.contains('access-locked')) document.addEventListener('access-unlocked', start, {once:true});
