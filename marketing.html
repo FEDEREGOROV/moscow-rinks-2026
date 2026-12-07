@@ -10,9 +10,9 @@
   <script src="section-nav.js?v=9" defer></script>
   <link rel="stylesheet" href="styles.css?v=78">
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="marketing.css?v=8">
+  <link rel="stylesheet" href="marketing.css?v=9">
   <link rel="stylesheet" href="marketing-social.css?v=6">
-  <script src="marketing.js?v=8" defer></script>
+  <script src="marketing.js?v=9" defer></script>
   <script src="marketing-social-chart.js?v=3" defer></script>
   <script src="marketing-social.js?v=6" defer></script>
 </head>
@@ -119,9 +119,6 @@
         <div class="campaign-shortcut-filters" role="group" aria-label="Трафик по каналам">
           <button type="button" class="marketing-button" data-quick-scope="all" aria-pressed="true" aria-controls="campaign-report">Все источники</button>
           <button type="button" class="marketing-button" data-quick-scope="paid" aria-pressed="false" aria-controls="campaign-report">Рекламная кампания</button>
-          <button type="button" class="marketing-button" data-quick-scope="telegram" aria-pressed="false" aria-controls="campaign-report">Телеграм</button>
-          <button type="button" class="marketing-button" data-quick-scope="vk" aria-pressed="false" aria-controls="campaign-report">VK</button>
-          <button type="button" class="marketing-button" data-quick-scope="max" aria-pressed="false" aria-controls="campaign-report">MAX</button>
         </div>
       </div>
       <div id="campaign-traffic" class="campaign-report" hidden>
@@ -135,6 +132,7 @@
             <table class="marketing-source-table" aria-labelledby="campaign-name campaign-table-title" aria-describedby="campaign-report-range">
               <thead><tr><th scope="col" id="campaign-source-heading">Источник</th><th scope="col">Визиты</th><th scope="col">Доля визитов</th><th scope="col">Посетители</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead>
               <tbody id="campaign-source-rows"></tbody>
+              <tfoot id="campaign-total" hidden></tfoot>
             </table>
           </div>
           <p id="campaign-sampling" class="marketing-status" hidden></p>

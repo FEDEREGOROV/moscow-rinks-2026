@@ -228,11 +228,11 @@
     if (data.goalUnavailable) notes.push('Метрика не приняла ID цели. Проверьте его в настройках счётчика.');
     $('campaign-sampling').hidden = !notes.length;
     $('campaign-sampling').textContent = notes.join(' · ');
-    const rowFor = source => {
-      const [label, detail] = sourceLabel(source, {item, isPlacement, paidMode:data.paidMode});
+    const rowFor = (source, isTotal = false) => {
+      const [label, detail] = isTotal ? ['Всего', ''] : sourceLabel(source, {item, isPlacement, paidMode:data.paidMode});
       const tone = isPlacement && source.source ? 'direct' : sourceTones.get(label);
       const row = node('tr', '', tone ? 'campaign-tone-' + tone : '');
-      if (!source.source) row.classList.add('campaign-source-undefined');
+      if (!isTotal && !source.source) row.classList.add('campaign-source-undefined');
       const heading = node('th');
       heading.scope = 'row';
       const name = node('span', label, 'campaign-source-name');
@@ -252,7 +252,7 @@
         const cell = node('td', '', 'campaign-cell-' + key);
         cell.dataset.label = cellLabel;
         cell.append(node(key === 'visits' ? 'strong' : 'span', value));
-        if (key === 'share' && share !== null) {
+        if (!isTotal && key === 'share' && share !== null) {
           const track = node('span', '', 'campaign-share-track');
           const bar = node('span');
           track.setAttribute('aria-hidden', 'true');
@@ -265,7 +265,7 @@
       return row;
     };
     const activeSources = sources.filter(row => row.visits);
-    const rows = activeSources.map(rowFor);
+    const rows = activeSources.map(source => rowFor(source));
     if (!rows.length) {
       const empty = node('tr', '', 'campaign-empty-row');
       const message = node('td', data.totals.visits ? 'Разбивки за этот период нет.' : 'За этот период визитов нет.');
@@ -274,6 +274,9 @@
       rows.push(empty);
     }
     $('campaign-source-rows').replaceChildren(...rows);
+    const total = $('campaign-total');
+    total.hidden = scope !== 'all';
+    total.replaceChildren(...(total.hidden ? [] : [rowFor(data.totals, true)]));
     report.hidden = false;
   }
 
