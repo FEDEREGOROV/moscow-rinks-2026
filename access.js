@@ -2,7 +2,7 @@
 (() => {
   const storageKey = 'luzhniki-market-access-v1';
   const passwordKey = 'luzhniki-market-password-v1';
-  const needsApiPassword = /\/(feedback|(?:rinks|aquaparks)-metrica|news|news-rinks)\.html$/.test(location.pathname) && !sessionStorage.getItem(passwordKey);
+  const needsApiPassword = /\/(feedback|(?:rinks|aquaparks)-metrica|marketing|news|news-rinks)\.html$/.test(location.pathname) && !sessionStorage.getItem(passwordKey);
   if (sessionStorage.getItem(storageKey) === 'ok' && !needsApiPassword) {
     document.documentElement.classList.remove('access-locked');
     return;

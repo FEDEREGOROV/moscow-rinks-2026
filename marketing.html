@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru" class="access-locked">
+<head><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f8">
+  <meta name="description" content="Подключённые счётчики Лужников и трафик рекламных кампаний по данным Яндекс Метрики.">
+  <title>Маркетинг — мониторинг Лужников</title>
+  <script src="access.js?v=8"></script>
+  <script src="section-nav.js?v=9" defer></script>
+  <link rel="stylesheet" href="styles.css?v=78">
+  <link rel="stylesheet" href="design.css?v=2">
+  <link rel="stylesheet" href="marketing.css?v=1">
+  <script src="marketing.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#marketing">К отчёту</a>
+  <header class="topbar wrap"><span class="site-title">Маркетинг</span><nav aria-label="Разделы маркетинга"><a href="#campaigns">Кампании</a><a href="#counters">Счётчики</a></nav></header>
+  <main class="wrap" id="marketing">
+    <div class="page-heading"><div><h1>Рекламные кампании</h1><p>Источники переходов и поведение посетителей по данным Яндекс Метрики</p></div></div>
+
+    <section class="marketing-panel" id="counters" aria-labelledby="counters-title">
+      <h2 id="counters-title">Подключённые счётчики</h2>
+      <div class="marketing-counters">
+        <article class="marketing-counter"><div><h3>Аквакомплекс «Лужники»</h3><p>aqua.luzhniki.ru · № 56127103</p></div><a href="aquaparks-metrica.html">Аналитика</a></article>
+        <article class="marketing-counter"><div><h3>Каток «Лужники»</h3><p>katok.luzhniki.ru · № 114182652</p></div><a href="rinks-metrica.html">Аналитика</a></article>
+      </div>
+    </section>
+
+    <section class="marketing-panel" id="campaigns" aria-labelledby="campaign-title">
+      <div class="marketing-panel-head"><div><h2 id="campaign-title">Отчёт по кампании</h2><p>Введите значение <code>utm_campaign</code> и выберите даты</p></div><button id="campaign-preset" type="button" class="marketing-button">Чёрная пятница</button></div>
+      <form class="marketing-form" id="campaign-form">
+        <label>Объект<select id="campaign-venue"><option value="aqua">Аквакомплекс</option><option value="rink">Каток</option></select></label>
+        <label>UTM-кампания<input id="campaign-key" value="blackfriday" required></label>
+        <label>С <input id="campaign-from" type="date" value="2026-11-20" required></label>
+        <label>По <input id="campaign-to" type="date" value="2026-11-27" required></label>
+        <button type="submit" id="campaign-submit" class="marketing-button is-primary">Показать трафик</button>
+      </form>
+
+      <div class="campaign-case" id="campaign-case">
+        <div class="marketing-panel-head"><div><h3>Чёрная пятница в аквакомплексе</h3><p>Акция 23–27 ноября 2026 года · скидка до 50 %</p></div><a class="marketing-text-link" href="https://aqua.luzhniki.ru/news/news/chyornaya-pyatnica-otdyhajte-so-skidkoj-do-50/" target="_blank" rel="noopener noreferrer">Страница акции</a></div>
+        <div class="campaign-quick-periods" role="group" aria-label="Период чёрной пятницы">
+          <button type="button" class="marketing-button" data-campaign-from="2026-11-20" aria-pressed="true">20–27 ноября</button>
+          <button type="button" class="marketing-button" data-campaign-from="2026-11-23" aria-pressed="false">Дни акции 23–27 ноября</button>
+        </div>
+        <dl class="campaign-ad-ids"><div><dt>Группа</dt><dd>5829257639</dd></div><div><dt>Объявление</dt><dd>1927563627180227121</dd></div></dl>
+        <p>В присланных ссылках IG размечен как <code>tg</code>, а TG — как <code>ig</code>. В отчёте источники показаны по меткам.</p>
+        <details class="campaign-links">
+          <summary>Разметка ссылок</summary>
+          <table class="marketing-links-table"><thead><tr><th scope="col">Подпись ссылки</th><th scope="col">Метка источника</th><th scope="col"><span class="sr-only">Действие</span></th></tr></thead><tbody id="campaign-links-rows"></tbody></table>
+          <p><code>utm_medium=banner</code> · <code>utm_campaign=blackfriday</code> · <code>utm_content=link</code> · <code>utm_term=20.11</code></p>
+          <p id="campaign-copy-status" role="status" class="marketing-status"></p>
+        </details>
+      </div>
+
+      <p class="marketing-status" id="campaign-status" role="status"></p>
+      <div id="campaign-report" class="campaign-report" hidden>
+        <div class="marketing-panel-head"><h3>Трафик по источникам</h3><span class="marketing-range" id="campaign-report-range"></span></div>
+        <dl class="marketing-totals">
+          <div><dt>Визиты</dt><dd id="campaign-visits"></dd></div>
+          <div><dt>Посетители</dt><dd id="campaign-users"></dd></div>
+          <div><dt>Источники с визитами</dt><dd id="campaign-sources"></dd></div>
+        </dl>
+        <p id="campaign-sampling" class="marketing-status" hidden></p>
+        <div class="table-scroll" id="campaign-source-table" hidden>
+          <table class="marketing-source-table"><thead><tr><th scope="col">Метка источника</th><th scope="col">Визиты</th><th scope="col">Доля визитов</th><th scope="col">Посетители</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead><tbody id="campaign-source-rows"></tbody></table>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

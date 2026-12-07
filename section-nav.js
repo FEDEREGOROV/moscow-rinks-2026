@@ -5,9 +5,10 @@
     const bsa = page.startsWith('bsa');
     const tennis = page.startsWith('tennis');
     const news = page.startsWith('news');
+    const marketing = page === 'marketing.html';
     const updates = page === 'updates.html';
     const feedback = page === 'feedback.html';
-    document.documentElement.dataset.section = aqua ? 'aquaparks' : bsa ? 'bsa' : tennis ? 'tennis' : news ? 'news' : updates ? 'updates' : feedback ? 'feedback' : 'rinks';
+    document.documentElement.dataset.section = aqua ? 'aquaparks' : bsa ? 'bsa' : tennis ? 'tennis' : marketing ? 'marketing' : news ? 'news' : updates ? 'updates' : feedback ? 'feedback' : 'rinks';
     const header = document.querySelector('.topbar');
     if (!header) return;
     const primary = document.createElement('nav');
@@ -16,10 +17,11 @@
     const sections = document.createElement('div');
     sections.className = 'primary-sections';
     for (const [label, href, active] of [
-      ['Катки', 'index.html', !aqua && !bsa && !tennis && !news && !updates && !feedback],
+      ['Катки', 'index.html', !aqua && !bsa && !tennis && !marketing && !news && !updates && !feedback],
       ['Аквакомплексы', 'aquaparks.html', aqua],
       ['БСА', 'bsa.html', bsa],
       ['Дворец тенниса', 'tennis.html', tennis],
+      ['Маркетинг', 'marketing.html', marketing],
       ['Новости', 'news.html', news],
       ['Обновления', 'updates.html', updates]
     ]) {
