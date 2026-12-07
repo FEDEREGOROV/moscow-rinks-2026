@@ -5,9 +5,11 @@
   const status = $('campaign-status');
   const refresh = $('campaign-refresh');
   const list = $('campaign-list');
+  const scopes = $('campaign-scopes');
+  const periods = $('campaign-period');
+  const management = $('campaign-management');
   const editorStatus = $('campaign-form-status');
   const venueButtons = [...document.querySelectorAll('#campaigns [data-venue]')];
-  const periodButtons = [...document.querySelectorAll('#campaigns [data-period]')];
   const passwordKey = 'luzhniki-market-password-v1';
   const base = location.hostname === 'federegorov.github.io' ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site' : '';
   const counters = {aqua:'56127103', rink:'114182652'};
@@ -23,7 +25,7 @@
   let venue = 'aqua';
   let selected = 'blackfriday-2026-aqua';
   let scope = 'all';
-  let period = 'full';
+  let period = 'sale';
   let editing;
   let activeRequest;
   let checkedAt = 0;
@@ -36,11 +38,10 @@
     return element;
   }
 
-  function button(label, active = false) {
-    const control = node('button', label, 'marketing-button');
-    control.type = 'button';
-    control.setAttribute('aria-pressed', String(active));
-    return control;
+  function option(value, label) {
+    const item = node('option', label);
+    item.value = value;
+    return item;
   }
 
   function date(value) {
@@ -48,7 +49,7 @@
   }
 
   function range(from, to) {
-    return from === to ? date(from) : date(from) + ' — ' + date(to);
+    return calendar.formatRange(new Date(from + 'T09:00:00Z'), new Date(to + 'T09:00:00Z'));
   }
 
   function duration(value) {
@@ -80,13 +81,9 @@
     const items = campaigns.filter(item => item.venue === venue);
     for (const control of venueButtons) control.setAttribute('aria-pressed', String(control.dataset.venue === venue));
     if (!items.some(item => item.id === selected)) selected = items[0]?.id;
-    const focused = list.contains(document.activeElement) ? document.activeElement.dataset.campaign : null;
-    list.replaceChildren(...items.map(item => {
-      const control = button(item.title, item.id === selected);
-      control.dataset.campaign = item.id;
-      return control;
-    }));
-    if (focused) [...list.querySelectorAll('button')].find(item => item.dataset.campaign === focused)?.focus({preventScroll:true});
+    $('campaign-choice').hidden = items.length < 2;
+    list.replaceChildren(...items.map(item => option(item.id, item.title)));
+    if (selected) list.value = selected;
     $('campaign-list-status').textContent = items.length ? '' : 'Для этого объекта пока нет сохранённых акций.';
   }
 
@@ -119,15 +116,22 @@
     const item = current();
     $('campaign-case').hidden = !item;
     $('campaign-traffic').hidden = !item;
+    $('campaign-edit').hidden = !item;
+    refresh.hidden = !item;
+    $('campaign-options').hidden = !item;
+    $('campaign-links').hidden = true;
+    $('campaign-landing').hidden = true;
+    $('campaign-goal-total').hidden = true;
+    $('campaign-updated').hidden = true;
+    $('campaign-media-ids').textContent = '';
     if (!item) return;
     $('campaign-name').textContent = item.title;
-    $('campaign-dates').textContent = 'Отслеживание ' + range(item.from, item.to) +
-      (item.saleFrom ? ' · Дни акции ' + range(item.saleFrom, item.to) : '');
+    $('campaign-dates').textContent = range(item.saleFrom || item.from, item.to);
     const landing = $('campaign-landing');
     landing.hidden = !item.landing;
     if (item.landing) landing.href = item.landing;
     $('campaign-periods').hidden = !item.saleFrom;
-    for (const control of periodButtons) control.setAttribute('aria-pressed', String(control.dataset.period === period));
+    periods.value = period;
     $('campaign-media-ids').textContent = [
       item.group ? 'Группа ' + item.group : '',
       item.ad ? 'Объявление ' + item.ad : '',
@@ -152,70 +156,68 @@
     $('campaign-links').hidden = !rows.length;
     $('campaign-copy-status').textContent = '';
     $('campaign-links-rows').replaceChildren(...rows);
-    const scopes = ['all', 'smm', 'paid', ...channels];
-    if (!scopes.includes(scope)) scope = 'all';
-    const scopeBox = $('campaign-scopes');
-    const previousFocus = scopeBox.contains(document.activeElement) ? document.activeElement.dataset.scope : null;
-    scopeBox.replaceChildren(...scopes.map(key => {
-      const control = button(scopeNames[key], scope === key);
-      control.dataset.scope = key;
-      return control;
-    }));
-    if (previousFocus) scopeBox.querySelector('[data-scope="' + previousFocus + '"]')?.focus({preventScroll:true});
+    const available = ['all', 'smm', 'paid', ...channels];
+    if (!available.includes(scope)) scope = 'all';
+    scopes.replaceChildren(...available.map(key => option(key, scopeNames[key])));
+    scopes.value = scope;
   }
 
   function renderReport(data, sources) {
-    const updated = data.updatedAt ? ' · Обновлено ' + shortTime.format(new Date(data.updatedAt)) + ' МСК' : '';
-    $('campaign-report-range').textContent = range(data.from, data.to) + ' · Счётчик № ' + data.counterId + updated;
-    $('campaign-visits').textContent = format.format(data.totals.visits);
-    $('campaign-users').textContent = format.format(data.totals.users);
-    $('campaign-sources').textContent = format.format(sources.filter(row => row.source && row.visits > 0).length);
+    const item = current();
+    const actualRange = item && (data.from !== (item.saleFrom || item.from) || data.to !== item.to) ? range(data.from, data.to) : '';
+    $('campaign-report-range').textContent = [scope === 'all' ? '' : scopeNames[scope], actualRange].filter(Boolean).join(' · ');
+    const updated = $('campaign-updated');
+    updated.hidden = !data.updatedAt;
+    if (data.updatedAt) updated.textContent = 'Обновлено ' + shortTime.format(new Date(data.updatedAt)) + ' МСК';
     const goal = Number.isFinite(data.totals.goalVisits);
     $('campaign-goal-total').hidden = !goal;
-    $('campaign-goal-column').hidden = !goal;
     if (goal) {
-      $('campaign-goal-visits').textContent = format.format(data.totals.goalVisits);
-      $('campaign-goal-rate').textContent = data.totals.visits ? percentage.format(data.totals.goalVisits / data.totals.visits) + ' визитов' : '—';
+      $('campaign-goal-total').textContent = 'Целевые визиты ' + format.format(data.totals.goalVisits) +
+        (data.totals.visits ? ' · ' + percentage.format(data.totals.goalVisits / data.totals.visits) : '');
     }
     const notes = [];
     if (data.sampled) notes.push('Данные по выборке' + (data.sampleShare > 0 ? ' (' + percentage.format(data.sampleShare) + ')' : ''));
     if (data.goalUnavailable) notes.push('Метрика не приняла ID цели. Проверьте его в настройках счётчика.');
     $('campaign-sampling').hidden = !notes.length;
     $('campaign-sampling').textContent = notes.join(' · ');
-    $('campaign-source-table').hidden = !sources.length;
-    $('campaign-source-rows').replaceChildren(...sources.map(source => {
-      const row = node('tr');
-      const name = node('th', source.source || 'Метка источника не заполнена');
-      name.scope = 'row';
-      row.append(name);
-      const share = data.totals.visits > 0 ? source.visits / data.totals.visits : 0;
-      const shareView = node('span', '', 'campaign-share');
-      const track = node('span', '', 'campaign-share-bar');
-      track.setAttribute('aria-hidden', 'true');
-      const fill = node('span');
-      fill.style.width = 100 * Math.max(0, Math.min(1, share)) + '%';
-      track.append(fill);
-      shareView.append(track, node('span', percentage.format(share)));
+    const rowFor = (source, total = false) => {
+      const row = node('tr', '', total ? 'campaign-total-row' : '');
+      const visits = node('th');
+      visits.scope = 'row';
+      visits.dataset.label = 'Визиты';
+      const value = node('strong', format.format(source.visits));
+      if (total) value.id = 'campaign-visits';
+      visits.append(value, node('span', source.source || (total ? 'Всего' : 'Без метки'), 'campaign-source-label'));
+      row.append(visits);
       const cells = [
-        ['Визиты', format.format(source.visits)], ['Доля визитов', shareView], ['Посетители', format.format(source.users)],
-        ['Отказы', percentage.format(source.bounceRate / 100)], ['Время на сайте', duration(source.avgDuration)],
+        ['Доля визитов', data.totals.visits ? percentage.format(source.visits / data.totals.visits) : '—'],
+        ['Посетители', format.format(source.users)],
+        ['Отказы', source.visits ? percentage.format(source.bounceRate / 100) : '—'],
+        ['Время на сайте', source.visits ? duration(source.avgDuration) : '—'],
       ];
-      if (goal) cells.push(['Целевые визиты', format.format(source.goalVisits)]);
       for (const [label, value] of cells) {
-        const cell = node('td');
+        const cell = node('td', value);
         cell.dataset.label = label;
-        cell.append(value);
         row.append(cell);
       }
       return row;
-    }));
+    };
+    const activeSources = sources.filter(row => row.visits);
+    const onlySource = activeSources.length === 1 && activeSources[0].visits === data.totals.visits;
+    $('campaign-source-rows').replaceChildren(...(onlySource
+      ? [rowFor({...data.totals, source:activeSources[0].source || 'Без метки'}, true)]
+      : [rowFor(data.totals, true), ...activeSources.map(source => rowFor(source))]));
     report.hidden = false;
   }
 
   async function loadReport({preserve = false} = {}) {
     activeRequest?.abort();
     const item = current();
-    if (!preserve) report.hidden = true;
+    if (!preserve) {
+      report.hidden = true;
+      $('campaign-goal-total').hidden = true;
+      $('campaign-updated').hidden = true;
+    }
     refresh.disabled = false;
     checkedAt = Date.now();
     if (!item) return;
@@ -251,7 +253,7 @@
         offset = data.nextOffset;
       }
       renderReport(firstPage, [...sources.values()]);
-      status.textContent = firstPage.totals.visits ? '' : 'За этот период визитов по выбранным меткам нет.';
+      status.textContent = '';
     } catch (error) {
       if (!request.signal.aborted) status.textContent = error.name === 'TimeoutError' || error.name === 'TypeError'
         ? 'Нет связи с сервером аналитики. Попробуйте обновить отчёт.' : error.message;
@@ -267,7 +269,7 @@
     selected = id;
     venue = nextVenue;
     scope = 'all';
-    period = 'full';
+    period = 'sale';
     drawList();
     drawCase();
     void loadReport();
@@ -286,7 +288,7 @@
       const next = current();
       const changed = previous?.id !== next?.id || previous?.revision !== next?.revision;
       if (changed) {
-        if (previous?.id !== next?.id) {scope = 'all'; period = 'full'}
+        if (previous?.id !== next?.id) {scope = 'all'; period = 'sale'}
         drawCase();
       }
       if (reportOnLoad) await loadReport({preserve:preserve && !changed});
@@ -332,7 +334,8 @@
       closeEditor();
       selectCampaign(item.id, item.venue);
       $('campaign-list-status').textContent = 'Акция сохранена.';
-      $('campaign-edit').focus({preventScroll:true});
+      management.open = false;
+      management.querySelector('summary').focus({preventScroll:true});
     } catch (error) {
       editorStatus.textContent = error.message;
     } finally {
@@ -342,20 +345,13 @@
   });
 
   for (const control of venueButtons) control.addEventListener('click', () => selectCampaign(null, control.dataset.venue));
-  for (const control of periodButtons) control.addEventListener('click', () => {
-    period = control.dataset.period;
-    for (const other of periodButtons) other.setAttribute('aria-pressed', String(other === control));
+  periods.addEventListener('change', () => {
+    period = periods.value;
     void loadReport();
   });
-  list.addEventListener('click', event => {
-    const control = event.target.closest('button[data-campaign]');
-    if (control) selectCampaign(control.dataset.campaign);
-  });
-  $('campaign-scopes').addEventListener('click', event => {
-    const control = event.target.closest('button[data-scope]');
-    if (!control) return;
-    scope = control.dataset.scope;
-    for (const other of $('campaign-scopes').querySelectorAll('button')) other.setAttribute('aria-pressed', String(other === control));
+  list.addEventListener('change', () => selectCampaign(list.value));
+  scopes.addEventListener('change', () => {
+    scope = scopes.value;
     void loadReport();
   });
   $('campaign-add').addEventListener('click', () => openEditor());

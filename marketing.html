@@ -10,9 +10,9 @@
   <script src="section-nav.js?v=9" defer></script>
   <link rel="stylesheet" href="styles.css?v=78">
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="marketing.css?v=2">
+  <link rel="stylesheet" href="marketing.css?v=3">
   <link rel="stylesheet" href="marketing-social.css?v=6">
-  <script src="marketing.js?v=2" defer></script>
+  <script src="marketing.js?v=3" defer></script>
   <script src="marketing-social-chart.js?v=3" defer></script>
   <script src="marketing-social.js?v=6" defer></script>
 </head>
@@ -96,19 +96,58 @@
     </section>
 
     <section class="marketing-panel" id="campaigns" aria-labelledby="campaign-title">
-      <div class="marketing-panel-head">
-        <h2 id="campaign-title">Акции и рекламные кампании</h2>
-        <div class="campaign-actions">
-          <button id="campaign-list-retry" type="button" class="marketing-button" hidden>Повторить загрузку</button>
-          <button id="campaign-add" type="button" class="marketing-button is-primary" disabled>Добавить акцию</button>
-        </div>
-      </div>
+      <h2 id="campaign-title">Акции и рекламные кампании</h2>
       <div class="campaign-tabs" role="group" aria-label="Объект акции">
         <button type="button" class="marketing-button" data-venue="rink" aria-pressed="false">Каток</button>
         <button type="button" class="marketing-button" data-venue="aqua" aria-pressed="true">Аквакомплекс</button>
       </div>
       <p class="marketing-status" id="campaign-list-status" role="status"></p>
-      <div class="campaign-list" id="campaign-list" role="group" aria-label="Акции объекта"></div>
+      <label class="campaign-picker" id="campaign-choice" hidden>
+        Акция <select id="campaign-list"></select>
+      </label>
+
+      <div id="campaign-case" class="campaign-case" hidden>
+        <h3 id="campaign-name"></h3>
+        <p id="campaign-dates"></p>
+      </div>
+      <div id="campaign-traffic" class="campaign-report" hidden>
+        <p class="marketing-status" id="campaign-status" role="status"></p>
+        <div id="campaign-report" hidden>
+          <div class="table-scroll">
+            <table class="marketing-source-table" aria-labelledby="campaign-name">
+              <thead><tr><th scope="col">Визиты</th><th scope="col">Доля визитов</th><th scope="col">Посетители</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead>
+              <tbody id="campaign-source-rows"></tbody>
+            </table>
+          </div>
+          <p id="campaign-report-range"></p>
+          <p id="campaign-sampling" class="marketing-status" hidden></p>
+        </div>
+      </div>
+
+      <details class="campaign-management" id="campaign-management">
+        <summary>Управление акциями</summary>
+        <div class="campaign-actions">
+          <button id="campaign-add" type="button" class="marketing-button is-primary" disabled>Добавить акцию</button>
+          <button id="campaign-edit" type="button" class="marketing-button" hidden>Редактировать</button>
+          <button id="campaign-refresh" type="button" class="marketing-button" hidden>Обновить данные</button>
+          <button id="campaign-list-retry" type="button" class="marketing-button" hidden>Повторить загрузку</button>
+          <a class="marketing-text-link" id="campaign-landing" target="_blank" rel="noopener noreferrer" hidden>Страница акции</a>
+        </div>
+        <div id="campaign-options" class="campaign-fields" hidden>
+          <label>Источник<select id="campaign-scopes"></select></label>
+          <label id="campaign-periods" hidden>Период отчёта<select id="campaign-period"><option value="sale">Дни акции</option><option value="full">Весь период продвижения</option></select></label>
+        </div>
+        <p id="campaign-media-ids"></p>
+        <p id="campaign-goal-total" hidden></p>
+        <p id="campaign-updated" hidden></p>
+        <details class="campaign-links" id="campaign-links" hidden>
+          <summary>Ссылки и UTM-метки</summary>
+          <div class="table-scroll">
+            <table class="marketing-links-table"><thead><tr><th scope="col">Канал</th><th scope="col">utm_source</th><th scope="col">utm_campaign</th><th scope="col"><span class="sr-only">Действие</span></th></tr></thead><tbody id="campaign-links-rows"></tbody></table>
+          </div>
+          <p id="campaign-copy-status" role="status" class="marketing-status"></p>
+        </details>
+      </details>
 
       <form class="campaign-editor" id="campaign-form" hidden>
         <div class="marketing-panel-head">
@@ -149,50 +188,6 @@
           <p class="marketing-status" id="campaign-form-status" role="status"></p>
         </div>
       </form>
-
-      <div id="campaign-case" class="campaign-case" hidden>
-        <div class="marketing-panel-head">
-          <div><h3 id="campaign-name"></h3><p id="campaign-dates"></p></div>
-          <div class="campaign-actions">
-            <a class="marketing-text-link" id="campaign-landing" target="_blank" rel="noopener noreferrer" hidden>Страница акции</a>
-            <button type="button" class="marketing-button" id="campaign-edit">Редактировать</button>
-          </div>
-        </div>
-        <div class="campaign-quick-periods" id="campaign-periods" role="group" aria-label="Период отчёта" hidden>
-          <button type="button" class="marketing-button" data-period="full" aria-pressed="true">Весь период</button>
-          <button type="button" class="marketing-button" data-period="sale" aria-pressed="false">Дни акции</button>
-        </div>
-        <p id="campaign-media-ids"></p>
-        <details class="campaign-links" id="campaign-links">
-          <summary>Ссылки и UTM-метки</summary>
-          <div class="table-scroll">
-            <table class="marketing-links-table"><thead><tr><th scope="col">Канал</th><th scope="col">utm_source</th><th scope="col">utm_campaign</th><th scope="col"><span class="sr-only">Действие</span></th></tr></thead><tbody id="campaign-links-rows"></tbody></table>
-          </div>
-          <p id="campaign-copy-status" role="status" class="marketing-status"></p>
-        </details>
-      </div>
-
-      <div id="campaign-traffic" class="campaign-report" hidden>
-        <div class="marketing-panel-head">
-          <h3>Трафик из Яндекс Метрики</h3>
-          <button type="button" class="marketing-button" id="campaign-refresh">Обновить</button>
-        </div>
-        <div class="campaign-tabs" id="campaign-scopes" role="group" aria-label="Источники кампании"></div>
-        <p class="marketing-status" id="campaign-status" role="status"></p>
-        <div id="campaign-report" hidden>
-          <p id="campaign-report-range"></p>
-          <dl class="marketing-totals">
-            <div><dt>Визиты</dt><dd id="campaign-visits"></dd></div>
-            <div><dt>Посетители</dt><dd id="campaign-users"></dd></div>
-            <div><dt>Источники с визитами</dt><dd id="campaign-sources"></dd></div>
-            <div id="campaign-goal-total" hidden><dt>Целевые визиты</dt><dd id="campaign-goal-visits"></dd><dd id="campaign-goal-rate" class="campaign-goal-rate"></dd></div>
-          </dl>
-          <p id="campaign-sampling" class="marketing-status" hidden></p>
-          <div class="table-scroll" id="campaign-source-table" hidden>
-            <table class="marketing-source-table"><thead><tr><th scope="col">Метка источника</th><th scope="col">Визиты</th><th scope="col">Доля визитов</th><th scope="col">Посетители</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th><th scope="col" id="campaign-goal-column" hidden>Целевые визиты</th></tr></thead><tbody id="campaign-source-rows"></tbody></table>
-          </div>
-        </div>
-      </div>
     </section>
   </main>
 </body>
