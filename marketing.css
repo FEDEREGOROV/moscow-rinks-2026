@@ -43,11 +43,14 @@
 .campaign-management summary{width:fit-content;color:var(--campaign-accent);font-size:13px;font-weight:700;cursor:pointer}
 .campaign-management[open]>summary{margin-bottom:8px}
 .campaign-management .marketing-button{min-height:36px;font-size:13px}
+.campaign-management .campaign-delete{color:#a32b38}
+.campaign-management .campaign-delete:hover{border-color:#e3bac0;background:#fff2f3}
 .campaign-links{margin-top:8px}
 .marketing-links-table,.marketing-source-table{width:100%;border-collapse:collapse;font-size:13px}
 .marketing-links-table{margin-top:8px}
 .marketing-links-table th,.marketing-links-table td{padding:7px;text-align:left;border-bottom:1px solid #e6deef}
 .marketing-links-table .marketing-button{min-height:34px;font-size:12px}
+.marketing-links-table .marketing-text-link{margin-right:8px}
 .campaign-copy-field{width:100%;margin-top:5px;font:inherit}
 .marketing-status:empty{display:none}
 .campaign-report{margin-top:17px}

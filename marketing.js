@@ -4,6 +4,7 @@
   const report = $('campaign-report');
   const status = $('campaign-status');
   const refresh = $('campaign-refresh');
+  const remove = $('campaign-delete');
   const list = $('campaign-list');
   const scopes = $('campaign-scopes');
   const periods = $('campaign-period');
@@ -37,6 +38,8 @@
   let scope = 'all';
   let period = 'sale';
   let editing;
+  let deleting = false;
+  let writeGeneration = 0;
   let activeRequest;
   let checkedAt = 0;
   let initialized = false;
@@ -86,6 +89,10 @@
 
   const current = () => campaigns.find(item => item.id === selected && item.venue === venue);
   const socialPlatforms = item => Object.keys(platforms).filter(platform => item.links[platform]);
+  const socialLinks = item => [
+    ...socialPlatforms(item).map(platform => ({platform, href:item.links[platform]})),
+    ...(item.references || []),
+  ];
   function hasPaidTraffic(item) {
     if (item.paidMode === 'direct-ad') return Boolean(item.ad);
     if (item.paidMode === 'direct-group') return Boolean(item.group);
@@ -93,17 +100,25 @@
   }
 
   function drawList() {
-    const items = campaigns.filter(item => item.venue === venue);
+    const items = campaigns.filter(item => item.venue === venue).sort((a, b) => b.from.localeCompare(a.from));
     for (const control of venueButtons) control.setAttribute('aria-pressed', String(control.dataset.venue === venue));
     if (!items.some(item => item.id === selected)) selected = items[0]?.id;
     $('campaign-choice').hidden = items.length < 2;
-    list.replaceChildren(...items.map(item => option(item.id, item.title)));
+    list.replaceChildren(...items.map(item => option(item.id, item.title + ' · ' + (item.from ? date(item.from) : 'без даты'))));
     if (selected) list.value = selected;
     $('campaign-list-status').textContent = items.length ? '' : 'Для этого объекта пока нет сохранённых акций.';
   }
 
-  function copyCell(href, label) {
+  function copyCell(href, label, openLink = false) {
     const cell = node('td');
+    if (openLink) {
+      const link = node('a', 'Открыть', 'marketing-text-link');
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', 'Открыть ссылку — ' + label);
+      cell.append(link);
+    }
     const control = node('button', 'Скопировать', 'marketing-button');
     control.type = 'button';
     control.setAttribute('aria-label', 'Скопировать ссылку — ' + label);
@@ -132,6 +147,7 @@
     $('campaign-case').hidden = !item;
     $('campaign-traffic').hidden = !item;
     $('campaign-edit').hidden = !item;
+    remove.hidden = !item;
     refresh.hidden = !item;
     $('campaign-options').hidden = !item;
     $('campaign-links').hidden = true;
@@ -141,10 +157,13 @@
     $('campaign-media-ids').textContent = '';
     if (!item) return;
     $('campaign-name').textContent = item.title;
-    $('campaign-dates').textContent = range(item.saleFrom || item.from, item.to);
+    $('campaign-dates').textContent = item.from ? range(item.saleFrom || item.from, item.to) : 'Дата не указана';
     const landing = $('campaign-landing');
     landing.hidden = !item.landing;
-    if (item.landing) landing.href = item.landing;
+    if (item.landing) {
+      landing.href = item.landing;
+      $('campaign-landing-label').textContent = new URL(item.landing).pathname.startsWith('/news/') ? 'Новость' : 'Страница';
+    }
     $('campaign-periods').hidden = !item.saleFrom;
     periods.value = period;
     $('campaign-media-ids').textContent = [
@@ -152,12 +171,12 @@
       item.ad ? 'Объявление ' + item.ad : '',
       item.goal ? 'Цель Метрики ' + item.goal : '',
     ].filter(Boolean).join(' · ');
-    const channels = socialPlatforms(item);
-    const rows = channels.map(platform => {
-      const href = item.links[platform];
-      const tags = new URL(href).searchParams;
+    const channels = socialLinks(item);
+    const rows = channels.map(({platform, href, target}) => {
+      const tags = new URL(target || href).searchParams;
       const row = node('tr');
-      row.append(node('th', platforms[platform]), node('td', tags.get('utm_source')), node('td', tags.get('utm_campaign')), copyCell(href, platforms[platform]));
+      row.append(node('th', platforms[platform]), node('td', tags.getAll('utm_source').join(', ') || '—'),
+        node('td', tags.getAll('utm_campaign').join(', ') || '—'), copyCell(href, platforms[platform], true));
       return row;
     });
     if (item.paid) {
@@ -171,7 +190,7 @@
     $('campaign-links').hidden = !rows.length;
     $('campaign-copy-status').textContent = '';
     $('campaign-links-rows').replaceChildren(...rows);
-    const available = [...new Set([...shortcutButtons.map(control => control.dataset.quickScope), 'smm', ...channels])];
+    const available = [...new Set([...shortcutButtons.map(control => control.dataset.quickScope), 'smm', ...channels.map(link => link.platform)])];
     if (!available.includes(scope)) scope = 'all';
     scopes.replaceChildren(...available.map(key => option(key, scopeNames[key])));
     syncScope();
@@ -188,7 +207,7 @@
     if (isPlacement) return [tag, ''];
 
     const named = sourceNames.get(tag.toLowerCase());
-    const linked = socialPlatforms(item).filter(platform => new URL(item.links[platform]).searchParams.get('utm_source') === tag);
+    const linked = [...new Set(socialLinks(item).filter(link => new URL(link.target || link.href).searchParams.get('utm_source') === tag).map(link => link.platform))];
     if (named === 'Яндекс' && paidMode && !linked.length) return ['Реклама', 'utm_source=' + tag];
     const [channel] = linked;
     if (linked.length === 1 && channel !== 'other' && named !== platforms[channel]) {
@@ -292,13 +311,18 @@
     checkedAt = Date.now();
     if (!item) return;
     const start = period === 'sale' && item.saleFrom ? item.saleFrom : item.from;
+    if (!start) {
+      status.textContent = 'Для отчёта укажите дату в карточке акции.';
+      return;
+    }
     if (start > isoDay.format(new Date())) {
       status.textContent = 'Сбор начнётся ' + date(start) + '.';
       return;
     }
-    const hasSocial = socialPlatforms(item).length > 0;
+    const links = socialLinks(item);
+    const hasSocial = links.length > 0;
     const hasPaid = hasPaidTraffic(item);
-    const configured = scope === 'all' ? hasSocial || hasPaid : scope === 'smm' ? hasSocial : scope === 'paid' ? hasPaid : item.links[scope];
+    const configured = scope === 'all' ? hasSocial || hasPaid : scope === 'smm' ? hasSocial : scope === 'paid' ? hasPaid : links.some(link => link.platform === scope);
     if (!configured) {
       status.textContent = scope === 'paid' ? 'Укажите в карточке акции номер группы или объявления Директа либо рекламную UTM-метку.' :
         Object.hasOwn(platforms, scope) ? 'Добавьте ссылку с UTM для ' + platforms[scope] + ' в карточке акции.' :
@@ -317,6 +341,10 @@
         const query = new URLSearchParams({report:'campaign', venue:item.venue, campaignId:item.id, scope, period, offset});
         const data = await api('/api/metrica?' + query, {signal:request.signal});
         if (request.signal.aborted) return;
+        if (data.campaignId === item.id && data.state === 'unconfigured') {
+          status.textContent = 'Для этой подборки ссылок нет однозначной UTM-разметки.';
+          return;
+        }
         if (data.campaignId !== item.id || data.counterId !== counters[item.venue] ||
           !Array.isArray(data.rows) || !data.totals || (data.nextOffset !== null && (!Number.isSafeInteger(data.nextOffset) || data.nextOffset <= offset))) {
           throw Error('Метрика вернула неполный отчёт.');
@@ -349,9 +377,11 @@
   }
 
   async function loadList({preserve = false, reportOnLoad = true} = {}) {
+    const generation = writeGeneration;
     if (!preserve) $('campaign-list-status').textContent = 'Загружаем акции…';
     try {
       const data = await api('/api/campaigns');
+      if (generation !== writeGeneration) return;
       if (!Array.isArray(data.campaigns)) throw Error('Не удалось загрузить список акций.');
       const previous = current();
       campaigns = data.campaigns;
@@ -372,12 +402,13 @@
   }
 
   function openEditor(item) {
-    editing = {id:item?.id || crypto.randomUUID(), revision:item?.revision};
+    editing = {id:item?.id || crypto.randomUUID(), revision:item?.revision, references:item?.references};
     form.reset();
     form.elements.namedItem('venue').value = item?.venue || venue;
     for (const key of ['title','from','to','saleFrom','landing','paid','goal','group','ad']) {
-      form.elements.namedItem(key).value = item?.[key] || (key === 'from' || key === 'to' ? isoDay.format(new Date()) : '');
+      form.elements.namedItem(key).value = item?.[key] ?? (key === 'from' || key === 'to' ? isoDay.format(new Date()) : '');
     }
+    for (const field of ['from', 'to']) form.elements.namedItem(field).required = !editing.references?.length;
     for (const platform of Object.keys(platforms)) form.elements.namedItem(platform).value = item?.links[platform] || '';
     paidMode.value = item?.paidMode || 'utm';
     syncPaidFields();
@@ -412,12 +443,14 @@
     const data = new FormData(form);
     const values = Object.fromEntries(['venue','title','from','to','saleFrom','landing','paid','paidMode','goal','group','ad'].map(key => [key, data.get(key)]));
     values.links = Object.fromEntries(Object.keys(platforms).map(platform => [platform, data.get(platform)]));
+    if (draft.references) values.references = draft.references;
     if (draft.revision) values.revision = draft.revision;
     $('campaign-save').disabled = true;
     $('campaign-cancel').disabled = true;
     editorStatus.textContent = 'Сохраняем…';
     try {
       const {campaign:item} = await api('/api/campaigns?id=' + encodeURIComponent(draft.id), {method:draft.revision ? 'PATCH' : 'POST', body:values});
+      writeGeneration++;
       campaigns = [item, ...campaigns.filter(entry => entry.id !== item.id)].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
       closeEditor();
       selectCampaign(item.id, item.venue);
@@ -455,6 +488,30 @@
     const wasEditing = Boolean(editing?.revision);
     closeEditor();
     (wasEditing ? $('campaign-edit') : $('campaign-add')).focus({preventScroll:true});
+  });
+  remove.addEventListener('click', async () => {
+    const item = current();
+    if (!item || deleting || !window.confirm('Удалить акцию «' + item.title + '» из общего списка?')) return;
+    deleting = true;
+    remove.disabled = true;
+    try {
+      await api('/api/campaigns?id=' + encodeURIComponent(item.id), {method:'DELETE', body:{revision:item.revision}});
+      writeGeneration++;
+      campaigns = campaigns.filter(entry => entry.id !== item.id);
+      if (editing?.id === item.id) closeEditor();
+      if (selected === item.id) {
+        selectCampaign(null, item.venue);
+        management.querySelector('summary').focus({preventScroll:true});
+      } else {
+        drawList();
+      }
+      $('campaign-list-status').textContent = 'Акция удалена.';
+    } catch (error) {
+      $('campaign-list-status').textContent = error.message;
+    } finally {
+      deleting = false;
+      remove.disabled = false;
+    }
   });
   refresh.addEventListener('click', () => void loadList({preserve:true}));
 
