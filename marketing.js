@@ -23,6 +23,7 @@
     ['ig', 'Instagram'], ['instagram', 'Instagram'], ['instagram.com', 'Instagram'],
     ['yandex', 'Яндекс'], ['ya', 'Яндекс'],
   ]);
+  const sourceTones = new Map([['Яндекс','yandex'], ['Telegram','telegram'], ['VK','vk'], ['MAX','max'], ['Instagram','instagram']]);
   const paidMode = form.elements.namedItem('paidMode');
   const format = new Intl.NumberFormat('ru-RU');
   const percentage = new Intl.NumberFormat('ru-RU', {style:'percent', maximumFractionDigits:1});
@@ -181,8 +182,7 @@
     for (const control of shortcutButtons) control.setAttribute('aria-pressed', String(control.dataset.quickScope === scope));
   }
 
-  function sourceLabel(source, {item, isPlacement, total}) {
-    if (total) return ['Всего', ''];
+  function sourceLabel(source, {item, isPlacement}) {
     if (source.title) return [source.title, ''];
     const tag = source.source;
     if (!tag) return [isPlacement ? 'Площадка не указана' : 'Без UTM-метки источника', ''];
@@ -197,13 +197,26 @@
     return named && named !== tag ? [named, 'utm_source=' + tag] : [tag, ''];
   }
 
+  function sourceMetrics(source) {
+    return {
+      visits:format.format(source.visits),
+      users:Number.isFinite(source.users) ? format.format(source.users) : '—',
+      bounce:source.visits && Number.isFinite(source.bounceRate) ? percentage.format(source.bounceRate / 100) : '—',
+      duration:source.visits && Number.isFinite(source.avgDuration) ? duration(source.avgDuration) : '—',
+    };
+  }
+
   function renderReport(data, sources) {
     const item = current();
     const actualRange = item && (data.from !== (item.saleFrom || item.from) || data.to !== item.to) ? range(data.from, data.to) : '';
     const isPlacement = data.dimensionKind === 'placement';
     const directLabel = data.paidMode === 'direct-ad' ? 'Яндекс Директ · объявление № ' + item.ad : 'Яндекс Директ · группа № ' + item.group;
+    $('campaign-table-title').textContent = isPlacement ? 'Рекламные площадки' : 'Трафик по источникам';
     $('campaign-source-heading').textContent = isPlacement ? 'Площадка' : 'Источник';
     $('campaign-report-range').textContent = [isPlacement ? directLabel : scope !== 'all' ? scopeNames[scope] : '', actualRange].filter(Boolean).join(' · ');
+    for (const [metric, value] of Object.entries(sourceMetrics(data.totals))) {
+      $('campaign-' + metric).textContent = value;
+    }
     const updated = $('campaign-updated');
     updated.hidden = !data.updatedAt;
     if (data.updatedAt) updated.textContent = 'Обновлено ' + shortTime.format(new Date(data.updatedAt)) + ' МСК';
@@ -218,29 +231,32 @@
     if (data.goalUnavailable) notes.push('Метрика не приняла ID цели. Проверьте его в настройках счётчика.');
     $('campaign-sampling').hidden = !notes.length;
     $('campaign-sampling').textContent = notes.join(' · ');
-    const rowFor = (source, total = false) => {
-      const row = node('tr', '', total ? 'campaign-total-row' : '');
-      const [label, detail] = sourceLabel(source, {item, isPlacement, total});
-      const heading = node('th', label);
+    const rowFor = source => {
+      const [label, detail] = sourceLabel(source, {item, isPlacement});
+      const tone = isPlacement && source.source ? 'direct' : sourceTones.get(label);
+      const row = node('tr', '', tone ? 'campaign-tone-' + tone : '');
+      const heading = node('th');
       heading.scope = 'row';
-      if (detail) heading.append(node('span', detail, 'campaign-source-label'));
+      const dot = node('span', '', 'campaign-source-dot');
+      dot.setAttribute('aria-hidden', 'true');
+      const name = node('span', label, 'campaign-source-name');
+      if (detail) name.append(node('span', detail, 'campaign-source-label'));
+      heading.append(dot, name);
       row.append(heading);
       const share = data.totals.visits ? source.visits / data.totals.visits : null;
+      const metrics = sourceMetrics(source);
       const cells = [
-        ['Визиты', format.format(source.visits)],
-        ['Доля визитов', share === null ? '—' : percentage.format(share)],
-        ['Посетители', Number.isFinite(source.users) ? format.format(source.users) : '—'],
-        ['Отказы', source.visits && Number.isFinite(source.bounceRate) ? percentage.format(source.bounceRate / 100) : '—'],
-        ['Время на сайте', source.visits && Number.isFinite(source.avgDuration) ? duration(source.avgDuration) : '—'],
+        ['visits', 'Визиты', metrics.visits],
+        ['share', 'Доля визитов', share === null ? '—' : percentage.format(share)],
+        ['users', 'Посетители', metrics.users],
+        ['bounce', 'Отказы', metrics.bounce],
+        ['duration', 'Время на сайте', metrics.duration],
       ];
-      for (const [index, [cellLabel, value]] of cells.entries()) {
-        const cell = node('td');
+      for (const [key, cellLabel, value] of cells) {
+        const cell = node('td', '', 'campaign-cell-' + key);
         cell.dataset.label = cellLabel;
-        const metric = node(index === 0 ? 'strong' : 'span', value);
-        if (total && index === 0) metric.id = 'campaign-visits';
-        cell.append(metric);
-        if (!total && index === 1 && share !== null) {
-          cell.className = 'campaign-share';
+        cell.append(node(key === 'visits' ? 'strong' : 'span', value));
+        if (key === 'share' && share !== null) {
           const track = node('span', '', 'campaign-share-track');
           const bar = node('span');
           track.setAttribute('aria-hidden', 'true');
@@ -255,7 +271,15 @@
     const activeSources = sources.filter(row => row.visits);
     const otherVisits = data.totals.visits - activeSources.reduce((sum, source) => sum + source.visits, 0);
     if (otherVisits > 0) activeSources.push({title:isPlacement ? 'Остальные площадки' : 'Прочий трафик', visits:otherVisits});
-    $('campaign-source-rows').replaceChildren(rowFor(data.totals, true), ...activeSources.map(source => rowFor(source)));
+    const rows = activeSources.map(rowFor);
+    if (!rows.length) {
+      const empty = node('tr', '', 'campaign-empty-row');
+      const message = node('td', 'За этот период визитов нет.');
+      message.colSpan = 6;
+      empty.append(message);
+      rows.push(empty);
+    }
+    $('campaign-source-rows').replaceChildren(...rows);
     report.hidden = false;
   }
 

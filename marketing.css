@@ -18,11 +18,17 @@
 .campaign-tabs,.campaign-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 .campaign-tabs{margin-top:11px}
 .campaign-tabs .marketing-button{min-height:36px;font-size:13px}
-.campaign-case{margin:14px 0 0}
-.campaign-case h3{font-size:clamp(17px,2.1vw,21px)}
-.campaign-shortcuts,.campaign-shortcut-filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.campaign-shortcuts{margin-top:9px;gap:7px 14px}
-.campaign-shortcut-filters .marketing-button{min-height:32px;padding:4px 8px;font-size:12px}
+.campaign-case{margin-top:16px}
+.campaign-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:clamp(16px,2.4vw,27px);border-radius:11px;background:linear-gradient(112deg,#302641,#544076);color:#fff}
+.campaign-banner h3{margin-top:5px;color:inherit;font-size:clamp(20px,2.5vw,29px);letter-spacing:-.025em;overflow-wrap:anywhere}
+.campaign-banner p{margin:0;color:#e4daef;font-weight:600}
+.campaign-banner .marketing-text-link{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #ffffff59;border-radius:7px;color:inherit;font-size:13px;text-decoration:none}
+.campaign-banner .marketing-text-link:hover{background:#ffffff1a}
+.campaign-banner .marketing-text-link:focus-visible{outline-color:#fff}
+.campaign-shortcut-filters{display:flex;flex-wrap:wrap;align-items:center;gap:3px;width:fit-content;max-width:100%;margin-top:12px;padding:4px;background:#f4f3f7;border:1px solid #e8e4ee;border-radius:9px}
+.campaign-shortcut-filters .marketing-button{min-height:34px;padding:4px 11px;border-color:transparent;border-radius:6px;background:transparent;color:#4f485f;font-size:12px}
+.campaign-shortcut-filters .marketing-button:hover{background:#ebe7f2}
+.campaign-shortcut-filters .marketing-button[aria-pressed=true]{border-color:#e4ddec;background:#fff;color:#543879;box-shadow:0 1px 3px #2e20431a}
 .campaign-picker{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--marketing-muted);font-size:13px}
 .campaign-picker select{width:min(360px,100%);min-width:0;min-height:36px}
 .campaign-editor{margin-top:13px;padding:14px;border:1px solid var(--marketing-line);border-radius:9px;background:#f8fafc}
@@ -44,28 +50,53 @@
 .marketing-links-table .marketing-button{min-height:34px;font-size:12px}
 .campaign-copy-field{width:100%;margin-top:5px;font:inherit}
 .marketing-status:empty{display:none}
-.campaign-report{margin-top:12px}
-.campaign-report .table-scroll{border:1px solid var(--marketing-line);border-radius:9px}
-#campaign-report-range{margin:0 0 7px;overflow-wrap:anywhere}
-.marketing-source-table th,.marketing-source-table td{padding:9px clamp(8px,1.3vw,16px);border-bottom:1px solid var(--marketing-line);text-align:right;color:var(--marketing-text);font-variant-numeric:tabular-nums}
-.marketing-source-table thead th{color:#435c6e;font-size:12px;background:#f5f8fa}
-.marketing-source-table th:first-child{width:28%;text-align:left;overflow-wrap:anywhere}
+.campaign-report{margin-top:14px}
+.campaign-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 17px}
+.campaign-kpis>div{min-width:0;padding:10px clamp(10px,1.6vw,19px);border:1px solid #e5e9ef;border-radius:9px;background:#f8f9fc}
+.campaign-kpis>div:first-child{border-color:#e6dcf2;background:#f4eef9}
+.campaign-kpis dt{color:#4b6071;font-size:12px;font-weight:650}
+.campaign-kpis dd{margin:4px 0 0;color:var(--marketing-text);font-size:clamp(21px,2.7vw,32px);font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.035em;overflow-wrap:anywhere}
+.campaign-kpis>div:first-child dd{color:#513873}
+.campaign-table-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px}
+.campaign-table-head h4{margin:0;color:var(--marketing-text);font-size:15px}
+#campaign-report-range{margin:0;font-size:12px;overflow-wrap:anywhere}
+.campaign-report .table-scroll{border:1px solid var(--marketing-line);border-radius:10px;box-shadow:none}
+.marketing-source-table th,.marketing-source-table td{padding:9px clamp(8px,1.3vw,17px);border-bottom:1px solid #edf0f4;text-align:right;color:var(--marketing-text);font-variant-numeric:tabular-nums}
+.marketing-source-table thead th{padding-top:10px;padding-bottom:10px;border-color:var(--marketing-line);background:#f5f7fa;color:#4b6071;font-size:12px}
+.marketing-source-table th:first-child{width:31%;text-align:left;overflow-wrap:anywhere}
+.marketing-source-table tbody th{font-weight:650}
+.marketing-source-table tbody tr{--campaign-source-color:#79748a}
 .marketing-source-table tbody tr:last-child>*{border-bottom:0}
-.campaign-source-label{display:block;margin-top:2px;color:var(--marketing-muted);font-size:11px;font-weight:500}
-.campaign-total-row{background:#f4f0f9;font-weight:700}
-.campaign-share-track{display:block;width:clamp(35px,5vw,72px);height:3px;margin:4px 0 0 auto;overflow:hidden;border-radius:4px;background:#ebe6f2}
-.campaign-share-track span{display:block;height:100%;border-radius:inherit;background:#9074b5}
+.marketing-source-table tbody tr:nth-child(even){background:#fafbfc}
+.marketing-source-table tbody tr:hover{background:#f6f3fa}
+.campaign-source-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--campaign-source-color);vertical-align:.04em}
+.campaign-source-name{display:inline-block;max-width:calc(100% - 16px);vertical-align:top}
+.campaign-source-label{display:block;margin-top:2px;color:var(--marketing-muted);font-size:11px;font-weight:500;line-height:1.35}
+.marketing-source-table .campaign-tone-yandex{--campaign-source-color:#c05348}
+.marketing-source-table .campaign-tone-telegram{--campaign-source-color:#2881a8}
+.marketing-source-table .campaign-tone-vk{--campaign-source-color:#4672bb}
+.marketing-source-table .campaign-tone-max{--campaign-source-color:#37807a}
+.marketing-source-table :is(.campaign-tone-direct,.campaign-tone-instagram){--campaign-source-color:#8764b1}
+.campaign-share-track{display:block;width:clamp(48px,8vw,104px);height:4px;margin:4px 0 0 auto;overflow:hidden;border-radius:4px;background:#e9e9f1}
+.campaign-share-track span{display:block;height:100%;border-radius:inherit;background:var(--campaign-source-color)}
+.marketing-source-table .campaign-empty-row td{padding:14px;text-align:center;color:var(--marketing-muted)}
 @media(max-width:850px){.campaign-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){
+@media(max-width:680px){
   .marketing-counters{grid-template-columns:1fr}
   .campaign-fields{grid-template-columns:1fr}
   .campaign-wide{grid-column:auto}
+  .campaign-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .marketing-source-table,.marketing-source-table tbody{display:block}
   .marketing-source-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .marketing-source-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;border-bottom:1px solid var(--marketing-line)}
+  .marketing-source-table tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:8px;padding:12px;border-bottom:1px solid var(--marketing-line)}
   .marketing-source-table tbody tr:last-child{border-bottom:0}
   .marketing-source-table tbody th,.marketing-source-table td{padding:0;border:0;text-align:left}
-  .marketing-source-table tbody th[scope=row]{grid-column:1/-1;width:auto}
-  .campaign-share-track{margin-left:0}
+  .marketing-source-table tbody th[scope=row]{grid-column:span 2;width:auto}
+  .marketing-source-table .campaign-cell-visits{text-align:right}
+  .marketing-source-table .campaign-cell-share{display:flex;align-items:center;gap:6px;grid-column:1/-1}
+  .campaign-share-track{order:1;flex:1;margin:0}
+  .campaign-cell-share>span:first-child{order:2}
+  .marketing-source-table .campaign-empty-row td{grid-column:1/-1;padding:2px}
   .marketing-source-table [data-label]::before{content:attr(data-label);display:block;margin:0 0 2px;color:var(--marketing-muted);font-size:11px;font-weight:500}
+  .marketing-source-table .campaign-cell-share::before{margin:0}
 }
