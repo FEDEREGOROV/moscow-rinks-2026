@@ -20,6 +20,9 @@
 .campaign-tabs .marketing-button{min-height:36px;font-size:13px}
 .campaign-case{margin:14px 0 0}
 .campaign-case h3{font-size:clamp(17px,2.1vw,21px)}
+.campaign-shortcuts,.campaign-shortcut-filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.campaign-shortcuts{margin-top:9px;gap:7px 14px}
+.campaign-shortcut-filters .marketing-button{min-height:32px;padding:4px 8px;font-size:12px}
 .campaign-picker{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--marketing-muted);font-size:13px}
 .campaign-picker select{width:min(360px,100%);min-width:0;min-height:36px}
 .campaign-editor{margin-top:13px;padding:14px;border:1px solid var(--marketing-line);border-radius:9px;background:#f8fafc}

@@ -10,11 +10,12 @@
   const management = $('campaign-management');
   const editorStatus = $('campaign-form-status');
   const venueButtons = [...document.querySelectorAll('#campaigns [data-venue]')];
+  const shortcutButtons = [...document.querySelectorAll('#campaigns [data-quick-scope]')];
   const passwordKey = 'luzhniki-market-password-v1';
   const base = location.hostname === 'federegorov.github.io' ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site' : '';
   const counters = {aqua:'56127103', rink:'114182652'};
   const platforms = {telegram:'Telegram', max:'MAX', vk:'VK', instagram:'Instagram', other:'Другой канал'};
-  const scopeNames = {all:'Все источники', smm:'Соцсети', paid:'Платная реклама', ...platforms};
+  const scopeNames = {all:'Все источники', smm:'Соцсети', paid:'Рекламная кампания', ...platforms};
   const format = new Intl.NumberFormat('ru-RU');
   const percentage = new Intl.NumberFormat('ru-RU', {style:'percent', maximumFractionDigits:1});
   const calendar = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'Europe/Moscow'});
@@ -156,10 +157,15 @@
     $('campaign-links').hidden = !rows.length;
     $('campaign-copy-status').textContent = '';
     $('campaign-links-rows').replaceChildren(...rows);
-    const available = ['all', 'smm', 'paid', ...channels];
+    const available = [...new Set([...shortcutButtons.map(control => control.dataset.quickScope), 'smm', ...channels])];
     if (!available.includes(scope)) scope = 'all';
     scopes.replaceChildren(...available.map(key => option(key, scopeNames[key])));
+    syncScope();
+  }
+
+  function syncScope() {
     scopes.value = scope;
+    for (const control of shortcutButtons) control.setAttribute('aria-pressed', String(control.dataset.quickScope === scope));
   }
 
   function renderReport(data, sources) {
@@ -229,7 +235,9 @@
     const hasSocial = socialPlatforms(item).length > 0;
     const configured = scope === 'all' ? hasSocial || item.paid : scope === 'smm' ? hasSocial : scope === 'paid' ? item.paid : item.links[scope];
     if (!configured) {
-      status.textContent = scope === 'paid' ? 'Добавьте метку или ссылку платной рекламы в карточке акции.' : 'Добавьте ссылки с UTM в карточке акции.';
+      status.textContent = scope === 'paid' ? 'Добавьте метку или ссылку платной рекламы в карточке акции.' :
+        Object.hasOwn(platforms, scope) ? 'Добавьте ссылку с UTM для ' + platforms[scope] + ' в карточке акции.' :
+        'Добавьте ссылки с UTM в карточке акции.';
       return;
     }
     const request = new AbortController();
@@ -350,10 +358,13 @@
     void loadReport();
   });
   list.addEventListener('change', () => selectCampaign(list.value));
-  scopes.addEventListener('change', () => {
-    scope = scopes.value;
+  function selectScope(value) {
+    scope = value;
+    syncScope();
     void loadReport();
-  });
+  }
+  scopes.addEventListener('change', () => selectScope(scopes.value));
+  for (const control of shortcutButtons) control.addEventListener('click', () => selectScope(control.dataset.quickScope));
   $('campaign-add').addEventListener('click', () => openEditor());
   $('campaign-list-retry').addEventListener('click', () => void loadList({preserve:true}));
   $('campaign-edit').addEventListener('click', async () => {
