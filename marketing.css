@@ -8,21 +8,28 @@
 .marketing-counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .marketing-counter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px;border:1px solid var(--marketing-line);border-radius:8px;background:#f8fafc}
 .marketing-counter a,.marketing-text-link{color:#55417e;font-size:13px;font-weight:650;text-underline-offset:3px}
-.marketing-form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.3fr) repeat(2,minmax(120px,1fr)) max-content;gap:10px;align-items:end;margin:15px 0}
-.marketing-form label{display:flex;flex-direction:column;gap:5px;min-width:0;color:#435c6e;font-size:13px;font-weight:650}
-.marketing-form input,.marketing-form select,.marketing-button{min-height:42px;width:100%;padding:7px 10px;border:1px solid #d5dfe8;border-radius:7px;background:#fff;color:var(--marketing-text);font:inherit;font-size:14px}
-.marketing-form input,.marketing-form select{min-width:0}
+.campaign-fields label{display:flex;flex-direction:column;gap:5px;min-width:0;color:#435c6e;font-size:13px;font-weight:650}
+.campaign-fields :is(input,select),.marketing-button{min-height:42px;width:100%;padding:7px 10px;border:1px solid #d5dfe8;border-radius:7px;background:#fff;color:var(--marketing-text);font:inherit;font-size:14px}
+.campaign-fields :is(input,select){min-width:0}
 .marketing-button{width:auto;color:#55417e;font-weight:700;cursor:pointer}
 .marketing-button:hover,.marketing-button[aria-pressed=true]{border-color:#bba8da;background:#f3eef9}
 .marketing-button.is-primary{border-color:var(--marketing-accent);background:var(--marketing-accent);color:#fff}
 .marketing-button:disabled{opacity:.6;cursor:wait}
-.campaign-case{padding:14px;border:1px solid #e6deef;border-radius:9px;background:#faf8fc}
+.campaign-tabs,.campaign-list,.campaign-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.campaign-tabs,.campaign-list{margin-top:11px}
+.campaign-list:empty{display:none}
+.campaign-tabs .marketing-button,.campaign-list .marketing-button{min-height:36px;font-size:13px}
+.campaign-editor,.campaign-case{margin-top:13px;padding:14px;border:1px solid #e6deef;border-radius:9px;background:#faf8fc}
+.campaign-editor{background:#f8fafc;border-color:var(--marketing-line)}
+.campaign-editor fieldset{margin:12px 0;padding:10px 12px 12px;min-width:0;border:1px solid var(--marketing-line);border-radius:8px;background:#fff}
+.campaign-editor legend{padding:0 6px;color:var(--marketing-text);font-weight:750}
+.campaign-editor legend+p{margin:0 0 7px}
+.campaign-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:8px}
+.campaign-wide{grid-column:span 2}
 .campaign-quick-periods{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .campaign-quick-periods .marketing-button{min-height:36px;font-size:13px}
-.campaign-ad-ids{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0}
-.campaign-ad-ids>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 8px}
-.campaign-ad-ids dt{color:var(--marketing-muted);font-size:12px}
-.campaign-ad-ids dd{margin:0;color:var(--marketing-text);font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#campaigns [hidden]{display:none}
+#campaign-media-ids:empty{display:none}
 .campaign-links{margin-top:10px;border-top:1px solid #e6deef;padding-top:10px}
 .campaign-links summary{color:#55417e;font-size:13px;font-weight:700;cursor:pointer}
 .marketing-links-table,.marketing-source-table{width:100%;border-collapse:collapse;font-size:13px}
@@ -32,20 +39,23 @@
 .campaign-copy-field{width:100%;margin-top:5px;font:inherit}
 .marketing-status:empty{display:none}
 .campaign-report{margin-top:16px}
-.marketing-range{color:var(--marketing-muted);font-size:13px}
-.marketing-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.marketing-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:10px 0 12px}
 .marketing-totals>div{display:flex;flex-direction:column;justify-content:space-between;padding:11px;border:1px solid var(--marketing-line);border-radius:8px;background:#f8fafc}
 .marketing-totals dt{color:var(--marketing-muted);font-size:13px;font-weight:650}
 .marketing-totals dd{margin:4px 0 0;color:var(--marketing-text);font-size:clamp(20px,3vw,30px);font-weight:750;font-variant-numeric:tabular-nums}
+.marketing-totals .campaign-goal-rate{font-size:12px;color:var(--marketing-muted)}
 .marketing-source-table th,.marketing-source-table td{padding:10px;border-bottom:1px solid var(--marketing-line);text-align:left;color:var(--marketing-text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .marketing-source-table thead th{color:#435c6e;font-size:12px;background:#f5f8fa}
 .marketing-source-table tr:last-child td,.marketing-source-table tr:last-child th[scope=row]{border-bottom:0}
 .campaign-share{display:flex;align-items:center;gap:7px;min-width:115px;white-space:nowrap}
 .campaign-share-bar{height:6px;min-width:30px;flex:1;background:#ede8f3;border-radius:4px;overflow:hidden}
 .campaign-share-bar span{display:block;height:100%;background:#7a58aa;border-radius:4px}
-@media(max-width:850px){.marketing-form{grid-template-columns:repeat(2,minmax(0,1fr))}.marketing-form .is-primary{justify-self:start}}
+@media(max-width:850px){.campaign-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
   .marketing-counters{grid-template-columns:1fr}
+  .campaign-fields{grid-template-columns:1fr}
+  .campaign-wide{grid-column:auto}
+  .marketing-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
   .marketing-totals>div{padding:8px}.marketing-totals dt{font-size:12px}
   .marketing-source-table,.marketing-source-table tbody{display:block}
   .marketing-source-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

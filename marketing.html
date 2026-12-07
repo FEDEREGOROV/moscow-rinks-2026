@@ -10,9 +10,9 @@
   <script src="section-nav.js?v=9" defer></script>
   <link rel="stylesheet" href="styles.css?v=78">
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="marketing.css?v=1">
+  <link rel="stylesheet" href="marketing.css?v=2">
   <link rel="stylesheet" href="marketing-social.css?v=6">
-  <script src="marketing.js?v=1" defer></script>
+  <script src="marketing.js?v=2" defer></script>
   <script src="marketing-social-chart.js?v=3" defer></script>
   <script src="marketing-social.js?v=6" defer></script>
 </head>
@@ -96,42 +96,101 @@
     </section>
 
     <section class="marketing-panel" id="campaigns" aria-labelledby="campaign-title">
-      <div class="marketing-panel-head"><div><h2 id="campaign-title">Отчёт по кампании</h2><p>Введите значение <code>utm_campaign</code> и выберите даты</p></div><button id="campaign-preset" type="button" class="marketing-button">Чёрная пятница</button></div>
-      <form class="marketing-form" id="campaign-form">
-        <label>Объект<select id="campaign-venue"><option value="aqua">Аквакомплекс</option><option value="rink">Каток</option></select></label>
-        <label>UTM-кампания<input id="campaign-key" value="blackfriday" required></label>
-        <label>С <input id="campaign-from" type="date" value="2026-11-20" required></label>
-        <label>По <input id="campaign-to" type="date" value="2026-11-27" required></label>
-        <button type="submit" id="campaign-submit" class="marketing-button is-primary">Показать трафик</button>
+      <div class="marketing-panel-head">
+        <h2 id="campaign-title">Акции и рекламные кампании</h2>
+        <div class="campaign-actions">
+          <button id="campaign-list-retry" type="button" class="marketing-button" hidden>Повторить загрузку</button>
+          <button id="campaign-add" type="button" class="marketing-button is-primary" disabled>Добавить акцию</button>
+        </div>
+      </div>
+      <div class="campaign-tabs" role="group" aria-label="Объект акции">
+        <button type="button" class="marketing-button" data-venue="rink" aria-pressed="false">Каток</button>
+        <button type="button" class="marketing-button" data-venue="aqua" aria-pressed="true">Аквакомплекс</button>
+      </div>
+      <p class="marketing-status" id="campaign-list-status" role="status"></p>
+      <div class="campaign-list" id="campaign-list" role="group" aria-label="Акции объекта"></div>
+
+      <form class="campaign-editor" id="campaign-form" hidden>
+        <div class="marketing-panel-head">
+          <h3 id="campaign-editor-title">Новая акция</h3>
+          <button type="button" class="marketing-button" id="campaign-cancel">Закрыть форму</button>
+        </div>
+        <div class="campaign-fields">
+          <label>Объект<select name="venue" required><option value="rink">Каток</option><option value="aqua">Аквакомплекс</option></select></label>
+          <label class="campaign-wide">Название акции<input name="title" maxlength="140" required></label>
+          <label>Начало сбора трафика<input name="from" type="date" required></label>
+          <label>Конец сбора трафика<input name="to" type="date" required></label>
+          <label>Начало самой акции (если отличается)<input name="saleFrom" type="date"></label>
+          <label class="campaign-wide">Страница акции<input name="landing" type="url" maxlength="2000" placeholder="https://"></label>
+        </div>
+        <fieldset>
+          <legend>Для SMM</legend>
+          <p>Вставьте ссылки, которые пойдут в публикации, с метками <code>utm_source</code> и <code>utm_campaign</code>.</p>
+          <div class="campaign-fields">
+            <label>Telegram<input name="telegram" type="url" maxlength="2000" placeholder="Ссылка с UTM"></label>
+            <label>MAX<input name="max" type="url" maxlength="2000" placeholder="Ссылка с UTM"></label>
+            <label>VK<input name="vk" type="url" maxlength="2000" placeholder="Ссылка с UTM"></label>
+            <label>Instagram<input name="instagram" type="url" maxlength="2000" placeholder="Ссылка с UTM"></label>
+            <label>Другой канал<input name="other" type="url" maxlength="2000" placeholder="Ссылка с UTM"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Для маркетолога</legend>
+          <p>Вставьте рекламную ссылку с UTM или значение <code>utm_campaign</code> из отчёта «Метки UTM» в Метрике. Счётчик выбирается по объекту.</p>
+          <div class="campaign-fields">
+            <label class="campaign-wide">Ссылка или метка платной рекламы<input name="paid" maxlength="2000" placeholder="Например, blackfriday_paid"></label>
+            <label>ID цели Метрики<input name="goal" inputmode="numeric" pattern="[0-9]{1,20}" maxlength="20" placeholder="Для целевых визитов"></label>
+            <label>Номер группы<input name="group" inputmode="numeric" pattern="[0-9]{1,20}" maxlength="20" placeholder="Для сверки"></label>
+            <label>Номер объявления<input name="ad" inputmode="numeric" pattern="[0-9]{1,20}" maxlength="20" placeholder="Для сверки"></label>
+          </div>
+        </fieldset>
+        <div class="campaign-actions">
+          <button type="submit" class="marketing-button is-primary" id="campaign-save">Сохранить акцию</button>
+          <p class="marketing-status" id="campaign-form-status" role="status"></p>
+        </div>
       </form>
 
-      <div class="campaign-case" id="campaign-case">
-        <div class="marketing-panel-head"><div><h3>Чёрная пятница в аквакомплексе</h3><p>Акция 23–27 ноября 2026 года · скидка до 50 %</p></div><a class="marketing-text-link" href="https://aqua.luzhniki.ru/news/news/chyornaya-pyatnica-otdyhajte-so-skidkoj-do-50/" target="_blank" rel="noopener noreferrer">Страница акции</a></div>
-        <div class="campaign-quick-periods" role="group" aria-label="Период чёрной пятницы">
-          <button type="button" class="marketing-button" data-campaign-from="2026-11-20" aria-pressed="true">20–27 ноября</button>
-          <button type="button" class="marketing-button" data-campaign-from="2026-11-23" aria-pressed="false">Дни акции 23–27 ноября</button>
+      <div id="campaign-case" class="campaign-case" hidden>
+        <div class="marketing-panel-head">
+          <div><h3 id="campaign-name"></h3><p id="campaign-dates"></p></div>
+          <div class="campaign-actions">
+            <a class="marketing-text-link" id="campaign-landing" target="_blank" rel="noopener noreferrer" hidden>Страница акции</a>
+            <button type="button" class="marketing-button" id="campaign-edit">Редактировать</button>
+          </div>
         </div>
-        <dl class="campaign-ad-ids"><div><dt>Группа</dt><dd>5829257639</dd></div><div><dt>Объявление</dt><dd>1927563627180227121</dd></div></dl>
-        <p>В присланных ссылках IG размечен как <code>tg</code>, а TG — как <code>ig</code>. В отчёте источники показаны по меткам.</p>
-        <details class="campaign-links">
-          <summary>Разметка ссылок</summary>
-          <table class="marketing-links-table"><thead><tr><th scope="col">Подпись ссылки</th><th scope="col">Метка источника</th><th scope="col"><span class="sr-only">Действие</span></th></tr></thead><tbody id="campaign-links-rows"></tbody></table>
-          <p><code>utm_medium=banner</code> · <code>utm_campaign=blackfriday</code> · <code>utm_content=link</code> · <code>utm_term=20.11</code></p>
+        <div class="campaign-quick-periods" id="campaign-periods" role="group" aria-label="Период отчёта" hidden>
+          <button type="button" class="marketing-button" data-period="full" aria-pressed="true">Весь период</button>
+          <button type="button" class="marketing-button" data-period="sale" aria-pressed="false">Дни акции</button>
+        </div>
+        <p id="campaign-media-ids"></p>
+        <details class="campaign-links" id="campaign-links">
+          <summary>Ссылки и UTM-метки</summary>
+          <div class="table-scroll">
+            <table class="marketing-links-table"><thead><tr><th scope="col">Канал</th><th scope="col">utm_source</th><th scope="col">utm_campaign</th><th scope="col"><span class="sr-only">Действие</span></th></tr></thead><tbody id="campaign-links-rows"></tbody></table>
+          </div>
           <p id="campaign-copy-status" role="status" class="marketing-status"></p>
         </details>
       </div>
 
-      <p class="marketing-status" id="campaign-status" role="status"></p>
-      <div id="campaign-report" class="campaign-report" hidden>
-        <div class="marketing-panel-head"><h3>Трафик по источникам</h3><span class="marketing-range" id="campaign-report-range"></span></div>
-        <dl class="marketing-totals">
-          <div><dt>Визиты</dt><dd id="campaign-visits"></dd></div>
-          <div><dt>Посетители</dt><dd id="campaign-users"></dd></div>
-          <div><dt>Источники с визитами</dt><dd id="campaign-sources"></dd></div>
-        </dl>
-        <p id="campaign-sampling" class="marketing-status" hidden></p>
-        <div class="table-scroll" id="campaign-source-table" hidden>
-          <table class="marketing-source-table"><thead><tr><th scope="col">Метка источника</th><th scope="col">Визиты</th><th scope="col">Доля визитов</th><th scope="col">Посетители</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead><tbody id="campaign-source-rows"></tbody></table>
+      <div id="campaign-traffic" class="campaign-report" hidden>
+        <div class="marketing-panel-head">
+          <h3>Трафик из Яндекс Метрики</h3>
+          <button type="button" class="marketing-button" id="campaign-refresh">Обновить</button>
+        </div>
+        <div class="campaign-tabs" id="campaign-scopes" role="group" aria-label="Источники кампании"></div>
+        <p class="marketing-status" id="campaign-status" role="status"></p>
+        <div id="campaign-report" hidden>
+          <p id="campaign-report-range"></p>
+          <dl class="marketing-totals">
+            <div><dt>Визиты</dt><dd id="campaign-visits"></dd></div>
+            <div><dt>Посетители</dt><dd id="campaign-users"></dd></div>
+            <div><dt>Источники с визитами</dt><dd id="campaign-sources"></dd></div>
+            <div id="campaign-goal-total" hidden><dt>Целевые визиты</dt><dd id="campaign-goal-visits"></dd><dd id="campaign-goal-rate" class="campaign-goal-rate"></dd></div>
+          </dl>
+          <p id="campaign-sampling" class="marketing-status" hidden></p>
+          <div class="table-scroll" id="campaign-source-table" hidden>
+            <table class="marketing-source-table"><thead><tr><th scope="col">Метка источника</th><th scope="col">Визиты</th><th scope="col">Доля визитов</th><th scope="col">Посетители</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th><th scope="col" id="campaign-goal-column" hidden>Целевые визиты</th></tr></thead><tbody id="campaign-source-rows"></tbody></table>
+          </div>
         </div>
       </div>
     </section>
