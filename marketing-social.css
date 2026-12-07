@@ -10,6 +10,25 @@
 .social-controls{display:flex;flex-wrap:wrap;gap:9px 16px;justify-content:space-between;align-items:center;margin-top:16px}
 .social-brand-switcher{background:#f2f6f8;border-color:#e3eaf0}
 .social-brand-switcher button[aria-pressed=true]{border-color:#62448b;background:#674694;color:#fff;box-shadow:0 1px 2px #1c384d12}
+.social-overview{margin-top:16px}
+.social-overview-group+.social-overview-group{margin-top:15px}
+.social-overview-group h3{margin:0 0 6px;font-size:15px}
+.social-overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.social-overview-card{display:grid;gap:4px;min-width:0;padding:9px 10px 7px;border:1px solid #e1e9ee;border-radius:9px;background:#f8fafc;color:var(--marketing-text);text-align:left;font:inherit;cursor:pointer}
+.social-overview-card:hover{border-color:#bca9d6;background:#faf7fd}
+.social-overview-channel,.social-overview-stats{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;min-width:0}
+.social-overview-platform{font-size:13px;font-weight:760;color:#55417e}
+.social-overview-platform[data-platform=Telegram]{color:#196388}
+.social-overview-platform[data-platform=Instagram]{color:#89406d}
+.social-overview-platform[data-platform=VK]{color:#2c59a0}
+.social-overview-platform[data-platform=MAX]{color:#6244a0}
+.social-overview-channel span,.social-overview-stats span,.social-overview-note{color:var(--marketing-muted);font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.social-overview-count{font-size:clamp(18px,2.2vw,24px);font-weight:760;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.social-overview-plot{display:block;width:100%;height:76px;color:#13869a}
+.social-overview-plot .social-chart-label{font-size:10px}
+.social-overview-plot .social-chart-line{stroke-width:2}
+.social-overview-note.social-plus{color:#17674e}
+.social-overview-note.social-minus{color:#a03950}
 .social-platforms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
 .social-platform-card{--platform-ink:#55417e;--platform-tint:#f5f0fa;display:grid;grid-template-rows:auto 1fr auto;gap:7px;min-width:0;padding:12px;border:1px solid #e1e9ee;border-radius:9px;background:#f8fafc;color:var(--marketing-text);text-align:left;font:inherit;cursor:pointer}
 .social-platform-card[data-platform=Telegram]{--platform-ink:#196388;--platform-tint:#ecf6fb}
@@ -76,6 +95,7 @@
 .social-value{font-weight:720;white-space:nowrap}
 .social-open{color:#55417e;font-size:12px;font-weight:700;white-space:nowrap;text-underline-offset:3px}
 @media(max-width:850px){
+  .social-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .social-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}
   .social-table .social-handle{flex-basis:100%}
   .social-table th,.social-table td{padding-inline:7px}
@@ -84,6 +104,7 @@
   .social-header .social-switcher{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
   .social-header .social-switcher button{padding-inline:3px;font-size:12px}
   .social-platform-card{padding:9px}
+  .social-overview-card{padding:7px}
   .social-chart{padding:11px 8px}
   .social-chart-summary>div{padding:6px}
   .social-chart-summary dt{min-height:2.6em}

@@ -13,11 +13,14 @@
   const rows = $('social-rows');
   const content = $('social-content');
   const platforms = $('social-platforms');
+  const overview = $('social-overview');
+  const objectView = $('social-object');
+  const overviewCards = new Map();
   const picker = $('social-day-picker');
   const rawSnapshot = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/social-data.json';
   let snapshot;
   let selectedPeriod = 'week';
-  let selectedBrand = 'luzhniki';
+  let selectedBrand = 'all';
   let selectedAccount;
   let selectedDate;
   let points = [];
@@ -194,6 +197,63 @@
     return value === null ? '—' : `${approximate ? '≈ ' : ''}${signed.format(value)}`;
   }
 
+  function measuredRange(series) {
+    const first = series.findIndex(point => point.value !== null);
+    return first < 0 ? [] : series.slice(first, series.findLastIndex(point => point.value !== null) + 1);
+  }
+
+  function overviewCard(account, range) {
+    let view = overviewCards.get(account.id);
+    if (!view) {
+      const card = node('button', '', 'social-overview-card');
+      card.type = 'button';
+      card.dataset.overviewAccount = account.id;
+      const title = node('span', '', 'social-overview-channel');
+      const platform = node('strong', account.platform, 'social-overview-platform');
+      platform.dataset.platform = account.platform;
+      title.append(platform, node('span', `@${account.handle}`));
+      const stats = node('span', '', 'social-overview-stats');
+      const count = node('strong', '', 'social-overview-count');
+      const unit = account.isGroup ? 'участников' : 'подписчиков';
+      stats.append(count, node('span', unit));
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.classList.add('social-overview-plot');
+      svg.setAttribute('aria-hidden', 'true');
+      const note = node('span', '', 'social-overview-note');
+      card.append(title, stats, svg, note);
+      view = {card, count, note, unit, chart:createSocialChart(svg, {compact:true})};
+      overviewCards.set(account.id, view);
+    }
+
+    const series = measuredRange(dailyPoints(account, range));
+    const first = series[0];
+    const last = series.at(-1);
+    const change = series.length > 1 ? difference(last, first) : null;
+    view.count.textContent = audienceLabel(last);
+    view.note.textContent = !last ? 'Нет замеров' : series.length === 1 ? 'Один замер' :
+      change === null ? 'Нет сопоставимых замеров' : `${changeLabel(change, last.approximate)} с ${shortDate.format(new Date(first.date))}`;
+    colorChange(change, view.note);
+    view.chart.render(series, view.unit);
+    return view.card;
+  }
+
+  function renderOverview(range) {
+    const focused = overview.contains(document.activeElement) ? document.activeElement.dataset.overviewAccount : null;
+    const groups = [];
+    for (const [brand, label] of Object.entries(brands)) {
+      const accounts = snapshot.accounts.filter(account => account.brand === brand);
+      if (!accounts.length) continue;
+      const group = node('section', '', 'social-overview-group');
+      const title = node('h3', label);
+      const grid = node('div', '', 'social-overview-grid');
+      grid.append(...accounts.map(account => overviewCard(account, range)));
+      group.append(title, grid);
+      groups.push(group);
+    }
+    overview.replaceChildren(...groups);
+    if (focused) overviewCards.get(focused)?.card.focus({preventScroll:true});
+  }
+
   function renderChartSummary(measurements) {
     const last = measurements.at(-1);
     const first = measurements.length > 1 ? measurements[0] : null;
@@ -255,12 +315,18 @@
   function render() {
     if (!snapshot) return;
     const range = reportPeriod();
+    $('social-range').textContent = range.start === range.today ? dateLabel(range.today) : `${dateLabel(range.start)} — ${dateLabel(range.today)}`;
+    overview.hidden = selectedBrand !== 'all';
+    objectView.hidden = selectedBrand === 'all';
+    if (selectedBrand === 'all') {
+      renderOverview(range);
+      return;
+    }
     const accounts = snapshot.accounts.filter(account => account.brand === selectedBrand);
     const channel = accounts.find(account => account.id === selectedAccount) ??
       accounts.reduce((longest, account) => !longest || account.history.length > longest.history.length ? account : longest, null);
     selectedAccount = channel?.id;
     const entries = accounts.map(account => summarize(account, range));
-    $('social-range').textContent = range.start === range.today ? dateLabel(range.today) : `${dateLabel(range.start)} — ${dateLabel(range.today)}`;
     renderPlatforms(entries);
 
     points = dailyPoints(channel, range);
@@ -282,10 +348,7 @@
     picker.value = selectedDate || '';
     $('social-day-prev').disabled = selectedDate === points[0]?.date;
     $('social-day-next').disabled = !selectedDate || selectedDate === points.at(-1)?.date;
-    const firstMeasured = points.findIndex(point => point.value !== null);
-    const lastMeasured = points.findLastIndex(point => point.value !== null);
-    const visiblePoints = firstMeasured < 0 ? [] : points.slice(firstMeasured, lastMeasured + 1);
-    chart.render(visiblePoints, chartUnit, selectedDate ?? measurements.at(-1)?.date);
+    chart.render(measuredRange(points), chartUnit, selectedDate ?? measurements.at(-1)?.date);
     renderDayCaption();
 
     const tableRange = selectedDate ? {start:selectedDate, today:selectedDate, baseline:shiftDate(selectedDate, -1)} : range;
@@ -329,6 +392,20 @@
 
   wireButtons(periods, 'socialPeriod', value => {selectedPeriod = value; selectedDate = null;});
   wireButtons(filters, 'socialBrand', value => {selectedBrand = value; selectedAccount = null; selectedDate = null;});
+  overview.addEventListener('click', event => {
+    const button = event.target.closest('button[data-overview-account]');
+    if (!button) return;
+    const account = snapshot.accounts.find(item => item.id === button.dataset.overviewAccount);
+    if (!account) return;
+    selectedBrand = account.brand;
+    selectedAccount = account.id;
+    selectedDate = null;
+    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.socialBrand === selectedBrand));
+    render();
+    const title = $('social-chart-title');
+    title.tabIndex = -1;
+    title.focus();
+  });
   platforms.addEventListener('click', event => {
     const card = event.target.closest('button[data-platform-account]');
     if (!card) return;

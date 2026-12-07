@@ -1,7 +1,7 @@
-function createSocialChart(svg, {onHover, onSelect}) {
+function createSocialChart(svg, {onHover, onSelect, compact = false} = {}) {
   const namespace = 'http://www.w3.org/2000/svg';
   const format = new Intl.NumberFormat('ru-RU');
-  const height = 250;
+  const height = compact ? 76 : 250;
   let chart = {points:[], unit:'подписчиков', selected:null};
   let width = 0;
   let plot;
@@ -33,26 +33,34 @@ function createSocialChart(svg, {onHover, onSelect}) {
     const values = points.filter(point => point.value !== null).map(point => point.value);
     if (!values.length) {
       plot = null;
-      svg.append(element('text', {x:width / 2, y:height / 2, 'text-anchor':'middle', class:'social-chart-label'}, 'Нет замеров за период'));
+      if (!compact) svg.append(element('text', {x:width / 2, y:height / 2, 'text-anchor':'middle', class:'social-chart-label'}, 'Нет замеров за период'));
       return;
     }
 
     const range = scale(values);
-    const left = Math.max(47, format.format(range.stop).length * 7 + 13), right = width - 20, top = 33, bottom = 212;
+    const left = compact ? 8 : Math.max(47, format.format(range.stop).length * 7 + 13);
+    const right = width - (compact ? 8 : 20);
+    const top = compact ? 6 : 33;
+    const bottom = compact ? 54 : 212;
     plot = {left, right};
     const x = index => points.length === 1 ? (left + right) / 2 : left + index / (points.length - 1) * (right - left);
     const y = value => bottom - (value - range.start) / (range.stop - range.start) * (bottom - top);
-    svg.append(element('text', {x:left, y:15, class:'social-chart-label'}, `Количество ${unit}`));
-    for (let tick = range.start; tick <= range.stop; tick += range.step) {
-      svg.append(element('line', {x1:left, x2:right, y1:y(tick), y2:y(tick), class:'social-chart-grid'}));
-      svg.append(element('text', {x:left - 8, y:y(tick) + 4, 'text-anchor':'end', class:'social-chart-label'}, format.format(tick)));
+    if (compact) {
+      svg.append(element('line', {x1:left, x2:right, y1:bottom, y2:bottom, class:'social-chart-grid'}));
+    } else {
+      svg.append(element('text', {x:left, y:15, class:'social-chart-label'}, `Количество ${unit}`));
+      for (let tick = range.start; tick <= range.stop; tick += range.step) {
+        svg.append(element('line', {x1:left, x2:right, y1:y(tick), y2:y(tick), class:'social-chart-grid'}));
+        svg.append(element('text', {x:left - 8, y:y(tick) + 4, 'text-anchor':'end', class:'social-chart-label'}, format.format(tick)));
+      }
     }
 
-    const labelCount = Math.min(Math.max(2, Math.floor((right - left) / 46) + 1), 12, points.length);
+    const labelCount = Math.min(compact ? 2 : Math.max(2, Math.min(12, Math.floor((right - left) / 46) + 1)), points.length);
     for (let i = 0; i < labelCount; i++) {
       const index = Math.round(i * (points.length - 1) / Math.max(labelCount - 1, 1));
       const date = points[index].date;
-      svg.append(element('text', {x:x(index), y:235, 'text-anchor':'middle', class:'social-chart-label'}, `${date.slice(8)}.${date.slice(5, 7)}`));
+      const anchor = !compact || labelCount === 1 ? 'middle' : i === 0 ? 'start' : 'end';
+      svg.append(element('text', {x:x(index), y:height - (compact ? 7 : 15), 'text-anchor':anchor, class:'social-chart-label'}, `${date.slice(8)}.${date.slice(5, 7)}`));
     }
 
     let path = '';
@@ -71,13 +79,11 @@ function createSocialChart(svg, {onHover, onSelect}) {
     }
     svg.append(element('path', {d:path, class:'social-chart-line'}));
 
-    const selectedIndex = points.findIndex(point => point.date === selected);
-    const guide = element('line', {y1:top, y2:bottom, class:'social-chart-guide'});
-    const focus = element('circle', {r:5, class:'social-chart-point is-focused'});
-    const showValues = points.length <= 10 && (right - left) / Math.max(1, points.length - 1) >= 80;
+    const showValues = !compact && points.length <= 10 && (right - left) / Math.max(1, points.length - 1) >= 80;
     for (const [index, point] of points.entries()) {
-      if (point.value !== null && (points.length <= 31 || isolated.has(index))) {
-        svg.append(element('circle', {cx:x(index), cy:y(point.value), r:points.length <= 31 ? 3.5 : 2.7, class:'social-chart-point'}));
+      const marker = isolated.has(index) || (compact ? index === points.length - 1 : points.length <= 31);
+      if (point.value !== null && marker) {
+        svg.append(element('circle', {cx:x(index), cy:y(point.value), r:!compact && points.length <= 31 ? 3.5 : 2.7, class:'social-chart-point'}));
         if (showValues) {
           const anchor = points.length === 1 ? 'middle' : index === 0 ? 'start' : index === points.length - 1 ? 'end' : 'middle';
           svg.append(element('text', {x:x(index), y:y(point.value) - 10, 'text-anchor':anchor, class:'social-chart-value'},
@@ -85,6 +91,10 @@ function createSocialChart(svg, {onHover, onSelect}) {
         }
       }
     }
+    if (compact) return;
+    const selectedIndex = points.findIndex(point => point.date === selected);
+    const guide = element('line', {y1:top, y2:bottom, class:'social-chart-guide'});
+    const focus = element('circle', {r:5, class:'social-chart-point is-focused'});
     svg.append(guide, focus);
     plot.highlight = index => {
       if (index < 0) {
@@ -111,17 +121,17 @@ function createSocialChart(svg, {onHover, onSelect}) {
     return Math.max(0, Math.min(chart.points.length - 1, Math.round(portion * (chart.points.length - 1))));
   }
 
-  svg.addEventListener('pointermove', event => {
+  if (onHover) svg.addEventListener('pointermove', event => {
     if (!plot || event.pointerType === 'touch') return;
     const index = pointIndex(event);
     plot.highlight(index);
     onHover(chart.points[index]);
   });
-  svg.addEventListener('pointerleave', () => {
+  if (onHover) svg.addEventListener('pointerleave', () => {
     plot?.highlight(chart.points.findIndex(point => point.date === chart.selected));
     onHover(null);
   });
-  svg.addEventListener('click', event => {
+  if (onSelect) svg.addEventListener('click', event => {
     if (plot) onSelect(chart.points[pointIndex(event)].date);
   });
   new ResizeObserver(([entry]) => {

@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="styles.css?v=78">
   <link rel="stylesheet" href="design.css?v=2">
   <link rel="stylesheet" href="marketing.css?v=1">
-  <link rel="stylesheet" href="marketing-social.css?v=5">
+  <link rel="stylesheet" href="marketing-social.css?v=6">
   <script src="marketing.js?v=1" defer></script>
-  <script src="marketing-social-chart.js?v=2" defer></script>
-  <script src="marketing-social.js?v=5" defer></script>
+  <script src="marketing-social-chart.js?v=3" defer></script>
+  <script src="marketing-social.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#social">К сводке</a>
@@ -35,50 +35,54 @@
       <div id="social-content" hidden>
         <div class="social-controls">
           <div class="social-switcher social-brand-switcher" role="group" aria-label="Объекты Лужников">
-            <button type="button" data-social-brand="luzhniki" aria-pressed="true">Лужники</button>
+            <button type="button" data-social-brand="all" aria-pressed="true">Все</button>
+            <button type="button" data-social-brand="luzhniki" aria-pressed="false">Лужники</button>
             <button type="button" data-social-brand="aqua" aria-pressed="false">Аквапарк</button>
             <button type="button" data-social-brand="tennis" aria-pressed="false">Дворец тенниса</button>
             <button type="button" data-social-brand="padel" aria-pressed="false">Академия падела</button>
           </div>
         </div>
-        <div class="social-platforms" id="social-platforms" role="group" aria-label="Каналы объекта"></div>
-        <section class="social-chart" aria-labelledby="social-chart-title">
-          <h3 id="social-chart-title">Динамика подписчиков</h3>
-          <p id="social-chart-caption"></p>
-          <dl class="social-chart-summary">
-            <div><dt>Первый замер</dt><dd id="social-first-value"></dd><dd id="social-first-date" class="social-chart-note"></dd></div>
-            <div><dt>Последний замер</dt><dd id="social-last-value"></dd><dd id="social-last-date" class="social-chart-note"></dd></div>
-            <div><dt>Изменение между замерами</dt><dd id="social-period-change"></dd><dd id="social-period-note" class="social-chart-note"></dd></div>
-          </dl>
-          <svg id="social-plot" class="social-plot" role="img" aria-labelledby="social-chart-title social-chart-caption"></svg>
-          <div class="social-inspector">
-            <p id="social-day-status" aria-live="polite"></p>
-            <div class="social-day-controls">
-              <button type="button" id="social-day-prev" class="marketing-button" aria-label="Предыдущий день">←</button>
-              <label class="sr-only" for="social-day-picker">День графика</label>
-              <select id="social-day-picker"></select>
-              <button type="button" id="social-day-next" class="marketing-button" aria-label="Следующий день">→</button>
+        <section id="social-overview" class="social-overview" aria-label="Графики всех каналов"></section>
+        <div id="social-object" hidden>
+          <div class="social-platforms" id="social-platforms" role="group" aria-label="Каналы объекта"></div>
+          <section class="social-chart" aria-labelledby="social-chart-title">
+            <h3 id="social-chart-title">Динамика подписчиков</h3>
+            <p id="social-chart-caption"></p>
+            <dl class="social-chart-summary">
+              <div><dt>Первый замер</dt><dd id="social-first-value"></dd><dd id="social-first-date" class="social-chart-note"></dd></div>
+              <div><dt>Последний замер</dt><dd id="social-last-value"></dd><dd id="social-last-date" class="social-chart-note"></dd></div>
+              <div><dt>Изменение между замерами</dt><dd id="social-period-change"></dd><dd id="social-period-note" class="social-chart-note"></dd></div>
+            </dl>
+            <svg id="social-plot" class="social-plot" role="img" aria-labelledby="social-chart-title social-chart-caption"></svg>
+            <div class="social-inspector">
+              <p id="social-day-status" aria-live="polite"></p>
+              <div class="social-day-controls">
+                <button type="button" id="social-day-prev" class="marketing-button" aria-label="Предыдущий день">←</button>
+                <label class="sr-only" for="social-day-picker">День графика</label>
+                <select id="social-day-picker"></select>
+                <button type="button" id="social-day-next" class="marketing-button" aria-label="Следующий день">→</button>
+              </div>
             </div>
+            <details class="social-history" id="social-history" hidden>
+              <summary>Замеры по датам</summary>
+              <div class="social-history-scroll">
+                <table class="social-history-table">
+                  <thead><tr><th scope="col">Дата</th><th scope="col" id="social-history-unit">Подписчики</th><th scope="col">К предыдущему замеру</th></tr></thead>
+                  <tbody id="social-history-rows"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+          <div class="social-directory-head marketing-panel-head">
+            <div><h3>Каналы</h3><p id="social-metrics-note">Просмотры и реакции относятся к публикациям выбранных дат.</p></div>
+            <button type="button" class="marketing-button social-clear" id="social-reset-day" hidden>Весь период</button>
           </div>
-          <details class="social-history" id="social-history" hidden>
-            <summary>Замеры по датам</summary>
-            <div class="social-history-scroll">
-              <table class="social-history-table">
-                <thead><tr><th scope="col">Дата</th><th scope="col" id="social-history-unit">Подписчики</th><th scope="col">К предыдущему замеру</th></tr></thead>
-                <tbody id="social-history-rows"></tbody>
-              </table>
-            </div>
-          </details>
-        </section>
-        <div class="social-directory-head marketing-panel-head">
-          <div><h3>Каналы</h3><p id="social-metrics-note">Просмотры и реакции относятся к публикациям выбранных дат.</p></div>
-          <button type="button" class="marketing-button social-clear" id="social-reset-day" hidden>Весь период</button>
-        </div>
-        <div class="social-table-wrap">
-          <table class="social-table" aria-describedby="social-metrics-note">
-            <thead><tr><th scope="col">Канал</th><th scope="col">Аудитория</th><th scope="col">Изменение</th><th scope="col">Публикации</th><th scope="col">Просмотры</th><th scope="col">Реакции</th><th scope="col"><span class="sr-only">Ссылка на канал</span></th></tr></thead>
-            <tbody id="social-rows"></tbody>
-          </table>
+          <div class="social-table-wrap">
+            <table class="social-table" aria-describedby="social-metrics-note">
+              <thead><tr><th scope="col">Канал</th><th scope="col">Аудитория</th><th scope="col">Изменение</th><th scope="col">Публикации</th><th scope="col">Просмотры</th><th scope="col">Реакции</th><th scope="col"><span class="sr-only">Ссылка на канал</span></th></tr></thead>
+              <tbody id="social-rows"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
