@@ -183,9 +183,8 @@
   }
 
   function sourceLabel(source, {item, isPlacement}) {
-    if (source.title) return [source.title, ''];
     const tag = source.source;
-    if (!tag) return [isPlacement ? 'Площадка не указана' : 'Без UTM-метки источника', ''];
+    if (!tag) return isPlacement ? ['Площадка не указана', ''] : ['Без метки источника', 'Пустое поле utm_source в Метрике'];
     if (isPlacement) return [tag, ''];
 
     const named = sourceNames.get(tag.toLowerCase());
@@ -235,13 +234,12 @@
       const [label, detail] = sourceLabel(source, {item, isPlacement});
       const tone = isPlacement && source.source ? 'direct' : sourceTones.get(label);
       const row = node('tr', '', tone ? 'campaign-tone-' + tone : '');
+      if (!source.source) row.classList.add('campaign-source-undefined');
       const heading = node('th');
       heading.scope = 'row';
-      const dot = node('span', '', 'campaign-source-dot');
-      dot.setAttribute('aria-hidden', 'true');
       const name = node('span', label, 'campaign-source-name');
       if (detail) name.append(node('span', detail, 'campaign-source-label'));
-      heading.append(dot, name);
+      heading.append(name);
       row.append(heading);
       const share = data.totals.visits ? source.visits / data.totals.visits : null;
       const metrics = sourceMetrics(source);
@@ -269,12 +267,17 @@
       return row;
     };
     const activeSources = sources.filter(row => row.visits);
-    const otherVisits = data.totals.visits - activeSources.reduce((sum, source) => sum + source.visits, 0);
-    if (otherVisits > 0) activeSources.push({title:isPlacement ? 'Остальные площадки' : 'Прочий трафик', visits:otherVisits});
+    const listedVisits = activeSources.reduce((sum, source) => sum + source.visits, 0);
+    const unlistedVisits = data.totals.visits - listedVisits;
+    $('campaign-coverage').hidden = unlistedVisits <= 0;
+    if (unlistedVisits > 0) {
+      $('campaign-coverage-title').textContent = 'В таблице ' + format.format(listedVisits) + ' из ' + format.format(data.totals.visits) + ' визитов';
+      $('campaign-coverage-detail').textContent = 'По остальным визитам (' + format.format(unlistedVisits) + ') Метрика не вернула отдельные строки.';
+    }
     const rows = activeSources.map(rowFor);
     if (!rows.length) {
       const empty = node('tr', '', 'campaign-empty-row');
-      const message = node('td', 'За этот период визитов нет.');
+      const message = node('td', data.totals.visits ? 'Разбивки за этот период нет.' : 'За этот период визитов нет.');
       message.colSpan = 6;
       empty.append(message);
       rows.push(empty);
