@@ -14,16 +14,16 @@
   const passwordKey = 'luzhniki-market-password-v1';
   const base = location.hostname === 'federegorov.github.io' ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site' : '';
   const counters = {aqua:'56127103', rink:'114182652'};
-  const platforms = {telegram:'Telegram', max:'MAX', vk:'VK', instagram:'Instagram', other:'Другой канал'};
+  const platforms = {telegram:'Телеграм', max:'MAX', vk:'VK', instagram:'Instagram', other:'Другой канал'};
   const scopeNames = {all:'Все источники', smm:'Соцсети', paid:'Рекламная кампания', ...platforms};
   const sourceNames = new Map([
-    ['tg', 'Telegram'], ['telegram', 'Telegram'], ['t.me', 'Telegram'],
+    ['tg', 'Телеграм'], ['telegram', 'Телеграм'], ['t.me', 'Телеграм'],
     ['vk', 'VK'], ['vk.com', 'VK'], ['vk.ru', 'VK'],
     ['max', 'MAX'], ['max.ru', 'MAX'],
     ['ig', 'Instagram'], ['instagram', 'Instagram'], ['instagram.com', 'Instagram'],
     ['yandex', 'Яндекс'], ['ya', 'Яндекс'],
   ]);
-  const sourceTones = new Map([['Яндекс','yandex'], ['Telegram','telegram'], ['VK','vk'], ['MAX','max'], ['Instagram','instagram']]);
+  const sourceTones = new Map([['Реклама','yandex'], ['Яндекс','yandex'], ['Телеграм','telegram'], ['VK','vk'], ['MAX','max'], ['Instagram','instagram']]);
   const paidMode = form.elements.namedItem('paidMode');
   const format = new Intl.NumberFormat('ru-RU');
   const percentage = new Intl.NumberFormat('ru-RU', {style:'percent', maximumFractionDigits:1});
@@ -182,16 +182,17 @@
     for (const control of shortcutButtons) control.setAttribute('aria-pressed', String(control.dataset.quickScope === scope));
   }
 
-  function sourceLabel(source, {item, isPlacement}) {
+  function sourceLabel(source, {item, isPlacement, paidMode}) {
     const tag = source.source;
     if (!tag) return isPlacement ? ['Площадка не указана', ''] : ['Без метки источника', 'Пустое поле utm_source в Метрике'];
     if (isPlacement) return [tag, ''];
 
     const named = sourceNames.get(tag.toLowerCase());
     const linked = socialPlatforms(item).filter(platform => new URL(item.links[platform]).searchParams.get('utm_source') === tag);
+    if (named === 'Яндекс' && paidMode && !linked.length) return ['Реклама', 'utm_source=' + tag];
     const [channel] = linked;
     if (linked.length === 1 && channel !== 'other' && named !== platforms[channel]) {
-      return named ? [tag, 'Ссылка подписана «' + platforms[channel] + '»'] : [platforms[channel], 'utm_source=' + tag];
+      return named ? [named, 'utm_source=' + tag + ' · ссылка подписана «' + platforms[channel] + '»'] : [platforms[channel], 'utm_source=' + tag];
     }
     return named && named !== tag ? [named, 'utm_source=' + tag] : [tag, ''];
   }
@@ -213,9 +214,6 @@
     $('campaign-table-title').textContent = isPlacement ? 'Рекламные площадки' : 'Трафик по источникам';
     $('campaign-source-heading').textContent = isPlacement ? 'Площадка' : 'Источник';
     $('campaign-report-range').textContent = [isPlacement ? directLabel : scope !== 'all' ? scopeNames[scope] : '', actualRange].filter(Boolean).join(' · ');
-    for (const [metric, value] of Object.entries(sourceMetrics(data.totals))) {
-      $('campaign-' + metric).textContent = value;
-    }
     const updated = $('campaign-updated');
     updated.hidden = !data.updatedAt;
     if (data.updatedAt) updated.textContent = 'Обновлено ' + shortTime.format(new Date(data.updatedAt)) + ' МСК';
@@ -231,7 +229,7 @@
     $('campaign-sampling').hidden = !notes.length;
     $('campaign-sampling').textContent = notes.join(' · ');
     const rowFor = source => {
-      const [label, detail] = sourceLabel(source, {item, isPlacement});
+      const [label, detail] = sourceLabel(source, {item, isPlacement, paidMode:data.paidMode});
       const tone = isPlacement && source.source ? 'direct' : sourceTones.get(label);
       const row = node('tr', '', tone ? 'campaign-tone-' + tone : '');
       if (!source.source) row.classList.add('campaign-source-undefined');
@@ -267,13 +265,6 @@
       return row;
     };
     const activeSources = sources.filter(row => row.visits);
-    const listedVisits = activeSources.reduce((sum, source) => sum + source.visits, 0);
-    const unlistedVisits = data.totals.visits - listedVisits;
-    $('campaign-coverage').hidden = unlistedVisits <= 0;
-    if (unlistedVisits > 0) {
-      $('campaign-coverage-title').textContent = 'В таблице ' + format.format(listedVisits) + ' из ' + format.format(data.totals.visits) + ' визитов';
-      $('campaign-coverage-detail').textContent = 'По остальным визитам (' + format.format(unlistedVisits) + ') Метрика не вернула отдельные строки.';
-    }
     const rows = activeSources.map(rowFor);
     if (!rows.length) {
       const empty = node('tr', '', 'campaign-empty-row');
