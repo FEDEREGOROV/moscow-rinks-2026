@@ -4,20 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f8">
-  <meta name="description" content="Подключённые счётчики Лужников и трафик рекламных кампаний по данным Яндекс Метрики.">
+  <meta name="description" content="Статистика официальных каналов Лужников, подключённые счётчики и трафик рекламных кампаний.">
   <title>Маркетинг — мониторинг Лужников</title>
   <script src="access.js?v=8"></script>
   <script src="section-nav.js?v=9" defer></script>
   <link rel="stylesheet" href="styles.css?v=78">
   <link rel="stylesheet" href="design.css?v=2">
   <link rel="stylesheet" href="marketing.css?v=1">
+  <link rel="stylesheet" href="marketing-social.css?v=1">
   <script src="marketing.js?v=1" defer></script>
+  <script src="marketing-social.js?v=1" defer></script>
 </head>
 <body>
-  <a class="skip" href="#marketing">К отчёту</a>
-  <header class="topbar wrap"><span class="site-title">Маркетинг</span><nav aria-label="Разделы маркетинга"><a href="#campaigns">Кампании</a><a href="#counters">Счётчики</a></nav></header>
+  <a class="skip" href="#social">К сводке</a>
+  <header class="topbar wrap"><span class="site-title">Маркетинг</span><nav aria-label="Разделы маркетинга"><a href="#social">Каналы</a><a href="#campaigns">Кампании</a><a href="#counters">Счётчики</a></nav></header>
   <main class="wrap" id="marketing">
-    <div class="page-heading"><div><h1>Рекламные кампании</h1><p>Источники переходов и поведение посетителей по данным Яндекс Метрики</p></div></div>
+    <div class="page-heading"><h1>Маркетинг</h1></div>
+
+    <section class="marketing-panel social-panel" id="social" aria-labelledby="social-title">
+      <div class="marketing-panel-head social-header">
+        <div><h2 id="social-title">Сводка по нашим каналам</h2><p id="social-freshness" role="status">Загружаем данные…</p></div>
+        <div class="social-switcher" role="group" aria-label="Период сводки">
+          <button type="button" data-social-period="day" aria-pressed="false">День</button>
+          <button type="button" data-social-period="week" aria-pressed="true">Неделя</button>
+          <button type="button" data-social-period="month" aria-pressed="false">Месяц</button>
+          <button type="button" data-social-period="half" aria-pressed="false">Полгода</button>
+          <button type="button" data-social-period="year" aria-pressed="false">Год</button>
+        </div>
+      </div>
+      <div id="social-content" hidden>
+        <div class="social-controls">
+          <div class="social-switcher social-brand-switcher" role="group" aria-label="Объект">
+            <button type="button" data-social-brand="all" aria-pressed="true">Все</button>
+            <button type="button" data-social-brand="luzhniki" aria-pressed="false">Лужники</button>
+            <button type="button" data-social-brand="aqua" aria-pressed="false">Аквакомплекс</button>
+            <button type="button" data-social-brand="tennis" aria-pressed="false">Дворец тенниса</button>
+            <button type="button" data-social-brand="padel" aria-pressed="false">Академия падела</button>
+          </div>
+          <p id="social-range"></p>
+        </div>
+        <dl class="social-kpis" aria-live="polite">
+          <div><dt>Подписчики и участники</dt><dd id="social-audience"></dd><dd id="social-audience-note" class="social-kpi-note"></dd></div>
+          <div><dt>Изменение аудитории</dt><dd id="social-change"></dd><dd id="social-change-note" class="social-kpi-note"></dd></div>
+          <div><dt>Публикации</dt><dd id="social-posts"></dd><dd id="social-posts-note" class="social-kpi-note"></dd></div>
+          <div><dt>Просмотры публикаций</dt><dd id="social-views"></dd><dd id="social-views-note" class="social-kpi-note"></dd></div>
+        </dl>
+        <p id="social-metrics-note" class="social-metrics-note">Аудитории аккаунтов могут пересекаться. Просмотры и реакции относятся к публикациям выбранного периода и учитываются там, где их показывает площадка.</p>
+        <div class="social-table-wrap">
+          <table class="social-table" aria-describedby="social-metrics-note">
+            <thead><tr><th scope="col">Канал</th><th scope="col">Аудитория</th><th scope="col">Изменение</th><th scope="col">Публикации</th><th scope="col">Просмотры</th><th scope="col">Реакции</th><th scope="col"><span class="sr-only">Ссылка на канал</span></th></tr></thead>
+            <tbody id="social-rows"></tbody>
+          </table>
+        </div>
+        <section class="social-detail" id="social-detail" aria-labelledby="social-detail-title" hidden>
+          <div class="marketing-panel-head">
+            <div><h3 id="social-detail-title" tabindex="-1"></h3><p id="social-detail-status"></p></div>
+            <button type="button" id="social-detail-close" class="marketing-button">Закрыть</button>
+          </div>
+          <canvas id="social-trend-chart" class="social-trend-chart" width="900" height="132" aria-hidden="true" hidden></canvas>
+          <ol class="social-snapshots" id="social-snapshots" aria-label="История аудитории"></ol>
+        </section>
+      </div>
+    </section>
 
     <section class="marketing-panel" id="counters" aria-labelledby="counters-title">
       <h2 id="counters-title">Подключённые счётчики</h2>
