@@ -7,12 +7,14 @@
   const refresh = document.getElementById('metrica-refresh');
   const status = document.getElementById('metrica-status');
   const results = document.getElementById('metrica-results');
+  const details = document.getElementById('metrica-details');
   const updated = document.getElementById('metrica-updated');
   const sampling = document.getElementById('metrica-sampling');
   const rows = document.getElementById('metrica-rows');
   const metric = document.getElementById('metrica-metric');
   const chart = document.getElementById('metrica-chart');
   const utmStatus = document.getElementById('metrica-utm-status');
+  const utmSection = document.getElementById('metrica-utm');
   const utmReport = document.getElementById('metrica-utm-report');
   const utmSourceList = document.getElementById('utm-source-list');
   const format = value => new Intl.NumberFormat('ru-RU').format(Number(value) || 0);
@@ -37,6 +39,11 @@
   ]);
 
   const accessHeaders = () => legacySite ? {'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''} : {};
+
+  function showReports(visible) {
+    results.hidden = !visible;
+    details.hidden = !visible;
+  }
 
   const toBase64 = bytes => btoa(String.fromCharCode(...bytes));
   const fromBase64 = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
@@ -173,7 +180,7 @@
       sampling.hidden = !data.sampled;
       if (data.sampled) sampling.textContent = `Данные рассчитаны по выборке${data.sampleShare ? ` (${Math.round(data.sampleShare * 100)} %)` : ''}.`;
       updated.textContent = `Обновлено ${new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'}).format(new Date(data.updatedAt))}`;
-      results.hidden = false;
+      showReports(true);
       visiblePeriod = String(data.days);
   }
 
@@ -263,6 +270,7 @@
     const request = new AbortController();
     utmRequest = request;
     const days = period.value;
+    utmSection.hidden = false;
     utmReport.hidden = true;
     utmStatus.textContent = 'Загрузка меток…';
     try {
@@ -295,7 +303,10 @@
     const days = period.value;
     void loadUtm();
     refresh.disabled = true;
-    if (visiblePeriod !== days) results.hidden = true;
+    if (visiblePeriod !== days) {
+      showReports(false);
+      updated.textContent = '';
+    }
     status.hidden = false;
     status.textContent = 'Загрузка данных…';
     let cached = null;
@@ -316,7 +327,7 @@
         if (response.status === 503) throw new Error('Доступ к данным Яндекс Метрики ещё не подключён.');
         if (response.status === 401) throw new Error('Сессия истекла. Обновите страницу и войдите снова.');
         if (error.error === 'No access to Yandex Metrica counter') throw new Error('Нет доступа к счётчику Яндекс Метрики.');
-        throw new Error('Не удалось загрузить данные Яндекс Метрики.');
+        throw new Error('Не удалось загрузить общую сводку Яндекс Метрики.');
       }
       const data = await response.json();
       if (currentRequest !== requestId) return;
@@ -329,7 +340,7 @@
       if (cached || (visiblePeriod === days && !results.hidden)) {
         status.textContent = 'Нет связи с сервером аналитики. Показан последний сохранённый отчёт; дата обновления указана выше.';
       } else {
-        results.hidden = true;
+        showReports(false);
         status.textContent = error.name === 'TimeoutError' || error.name === 'TypeError' ? 'Нет связи с сервером аналитики. Для первого открытия отчёта подключитесь к VPN.' : error.message;
       }
     } finally {
