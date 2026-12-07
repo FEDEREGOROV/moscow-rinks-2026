@@ -12,6 +12,9 @@
   const rows = document.getElementById('metrica-rows');
   const metric = document.getElementById('metrica-metric');
   const chart = document.getElementById('metrica-chart');
+  const utmStatus = document.getElementById('metrica-utm-status');
+  const utmEmpty = document.getElementById('metrica-utm-empty');
+  const utmMore = document.getElementById('metrica-utm-more');
   const format = value => new Intl.NumberFormat('ru-RU').format(Number(value) || 0);
   const formatDecimal = value => new Intl.NumberFormat('ru-RU', {minimumFractionDigits:1,maximumFractionDigits:1}).format(Number(value) || 0);
   const formatPercent = value => `${formatDecimal(value)} %`;
@@ -22,6 +25,11 @@
   let dailyRows = [];
   let requestId = 0;
   let visiblePeriod = null;
+  let utmRows = [];
+  let utmNextOffset = null;
+  let utmRequestId = 0;
+
+  const accessHeaders = () => legacySite ? {'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''} : {};
 
   const toBase64 = bytes => btoa(String.fromCharCode(...bytes));
   const fromBase64 = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
@@ -162,9 +170,45 @@
       visiblePeriod = String(data.days);
   }
 
+  async function loadUtm(append = false) {
+    const request = ++utmRequestId;
+    const days = period.value;
+    const offset = append ? utmNextOffset : 1;
+    if (!append) {
+      utmRows = [];
+      utmNextOffset = null;
+      document.getElementById('metrica-utm-table').hidden = true;
+      utmEmpty.hidden = true;
+      utmMore.hidden = true;
+    }
+    utmMore.disabled = true;
+    utmStatus.textContent = 'Загрузка меток…';
+    try {
+      const response = await fetch(`${endpoint}?report=utm&days=${days}&offset=${offset}`, {
+        headers:accessHeaders(), cache:'no-store', signal:AbortSignal.timeout(22000)
+      });
+      if (!response.ok) throw Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (request !== utmRequestId) return;
+      if (data.counterId !== '114182652' || String(data.days) !== days || !Array.isArray(data.rows) || !Number.isSafeInteger(data.totalRows)) throw Error('Неполный отчёт');
+      utmRows.push(...data.rows);
+      utmNextOffset = data.nextOffset;
+      renderReport('utm', utmRows, item => [...item.tags.map(tag => tag || '—'), format(item.visits), format(item.users), formatPercent(item.bounceRate), formatDuration(item.avgDuration)]);
+      if (!utmRows.length) utmEmpty.textContent = 'За выбранный период Метрика не зафиксировала переходов по UTM-ссылкам.';
+      const sample = data.sampled ? ` · Данные по выборке${data.sampleShare > 0 ? ` (${formatPercent(100 * data.sampleShare)})` : ''}` : '';
+      utmStatus.textContent = utmRows.length ? `Показано ${format(utmRows.length)} из ${format(data.totalRows)} комбинаций · ${format(data.visits)} визитов с UTM${sample}` : '';
+      utmMore.hidden = !utmNextOffset;
+    } catch {
+      if (request === utmRequestId) utmStatus.textContent = append ? 'Не удалось загрузить следующие строки. Попробуйте ещё раз.' : 'Отчёт по UTM сейчас недоступен. Попробуйте обновить данные.';
+    } finally {
+      if (request === utmRequestId) utmMore.disabled = false;
+    }
+  }
+
   async function load() {
     const currentRequest = ++requestId;
     const days = period.value;
+    void loadUtm();
     refresh.disabled = true;
     if (visiblePeriod !== days) results.hidden = true;
     status.hidden = false;
@@ -178,9 +222,9 @@
         status.textContent = 'Показан сохранённый отчёт. Проверяем новые данные…';
       }
       const response = await fetch(`${endpoint}?days=${days}`, {
-        headers:legacySite ? {'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''} : {},
+        headers:accessHeaders(),
         cache:'no-store',
-        signal:AbortSignal.timeout(12000)
+        signal:AbortSignal.timeout(18500)
       });
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
@@ -210,6 +254,7 @@
   period.addEventListener('change', load);
   metric.addEventListener('change', renderChart);
   refresh.addEventListener('click', load);
+  utmMore.addEventListener('click', () => {if (utmNextOffset) void loadUtm(true)});
   if (sessionStorage.getItem(passwordKey)) load();
   else document.addEventListener('access-unlocked', load, {once:true});
 })();

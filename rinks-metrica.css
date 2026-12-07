@@ -31,6 +31,11 @@
 .metrica-table thead th{background:#f8fafb;color:#58717e;font-size:12px;font-weight:700;white-space:nowrap}
 .metrica-table tbody tr:last-child td{border-bottom:0}
 .metrica-table tbody tr:hover{background:#fbfdfd}
+.metrica-section>.table-scroll table.metrica-utm-table{min-width:880px}
+.metrica-utm-table :is(th,td):nth-child(-n+5){text-align:left;overflow-wrap:anywhere;max-width:210px}
+.metrica-utm-table th small{display:block;color:#546d7a;font-size:11px;font-weight:500;margin-top:3px}
+.metrica-utm-more{margin-top:12px;padding:8px 13px;border:1px solid #cbdce4;border-radius:7px;background:#fff;color:#155d78;font:inherit;font-weight:700;cursor:pointer}
+.metrica-utm-more:hover{background:#eef6f8}.metrica-utm-more:disabled{opacity:.55;cursor:wait}
 @media(max-width:850px){.metrica-detail-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.metrica-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.metrica-counter{display:none}.metrica-controls span{width:100%;margin-left:0}.metrica-chart-panel,.metrica-section{padding:16px 14px}.metrica-chart-heading label{width:100%;justify-content:space-between}.metrica-chart{width:760px;max-width:none}.metrica-section>.table-scroll{overflow-x:auto}.metrica-section>.table-scroll .metrica-table{min-width:500px}.metrica-detail-grid .metrica-table{min-width:0!important}}
 @media(max-width:350px){.metrica-totals{grid-template-columns:1fr}.metrica-totals>div{padding:15px 17px}}
