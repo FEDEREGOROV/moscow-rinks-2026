@@ -10,9 +10,9 @@
   <script src="section-nav.js?v=9" defer></script>
   <link rel="stylesheet" href="styles.css?v=78">
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="marketing.css?v=4">
+  <link rel="stylesheet" href="marketing.css?v=5">
   <link rel="stylesheet" href="marketing-social.css?v=6">
-  <script src="marketing.js?v=4" defer></script>
+  <script src="marketing.js?v=5" defer></script>
   <script src="marketing-social-chart.js?v=3" defer></script>
   <script src="marketing-social.js?v=6" defer></script>
 </head>
@@ -123,13 +123,13 @@
       <div id="campaign-traffic" class="campaign-report" hidden>
         <p class="marketing-status" id="campaign-status" role="status"></p>
         <div id="campaign-report" hidden>
+          <p id="campaign-report-range"></p>
           <div class="table-scroll">
             <table class="marketing-source-table" aria-labelledby="campaign-name">
-              <thead><tr><th scope="col">Визиты</th><th scope="col">Доля визитов</th><th scope="col">Посетители</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead>
+              <thead><tr><th scope="col" id="campaign-source-heading">Источник</th><th scope="col">Визиты</th><th scope="col">Доля визитов</th><th scope="col">Посетители</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead>
               <tbody id="campaign-source-rows"></tbody>
             </table>
           </div>
-          <p id="campaign-report-range"></p>
           <p id="campaign-sampling" class="marketing-status" hidden></p>
         </div>
       </div>
@@ -184,12 +184,13 @@
         </fieldset>
         <fieldset>
           <legend>Для маркетолога</legend>
-          <p>Вставьте рекламную ссылку с UTM или значение <code>utm_campaign</code> из отчёта «Метки UTM» в Метрике. Счётчик выбирается по объекту.</p>
+          <p>Для Директа укажите номер группы или объявления. Для другой рекламы используйте UTM.</p>
           <div class="campaign-fields">
-            <label class="campaign-wide">Ссылка или метка платной рекламы<input name="paid" maxlength="2000" placeholder="Например, blackfriday_paid"></label>
+            <label>Как найти трафик<select name="paidMode"><option value="utm">По UTM</option><option value="direct-group">Директ · по группе</option><option value="direct-ad">Директ · по объявлению</option></select></label>
+            <label class="campaign-wide">Рекламная ссылка или значение utm_campaign<input name="paid" maxlength="2000" placeholder="Например, blackfriday_paid"></label>
             <label>ID цели Метрики<input name="goal" inputmode="numeric" pattern="[0-9]{1,20}" maxlength="20" placeholder="Для целевых визитов"></label>
-            <label>Номер группы<input name="group" inputmode="numeric" pattern="[0-9]{1,20}" maxlength="20" placeholder="Для сверки"></label>
-            <label>Номер объявления<input name="ad" inputmode="numeric" pattern="[0-9]{1,20}" maxlength="20" placeholder="Для сверки"></label>
+            <label>Номер группы Директа<input name="group" inputmode="numeric" pattern="[0-9]{1,20}" maxlength="20"></label>
+            <label>Номер объявления Директа<input name="ad" inputmode="numeric" pattern="[0-9]{1,20}" maxlength="20"></label>
           </div>
         </fieldset>
         <div class="campaign-actions">

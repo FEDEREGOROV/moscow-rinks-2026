@@ -44,13 +44,17 @@
 .marketing-links-table .marketing-button{min-height:34px;font-size:12px}
 .campaign-copy-field{width:100%;margin-top:5px;font:inherit}
 .marketing-status:empty{display:none}
-.campaign-report{margin-top:10px}
-.campaign-report .table-scroll{border:1px solid var(--marketing-line);border-radius:8px}
-.marketing-source-table th,.marketing-source-table td{padding:8px 10px;border-bottom:1px solid var(--marketing-line);text-align:left;color:var(--marketing-text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.campaign-report{margin-top:12px}
+.campaign-report .table-scroll{border:1px solid var(--marketing-line);border-radius:9px}
+#campaign-report-range{margin:0 0 7px;overflow-wrap:anywhere}
+.marketing-source-table th,.marketing-source-table td{padding:9px clamp(8px,1.3vw,16px);border-bottom:1px solid var(--marketing-line);text-align:right;color:var(--marketing-text);font-variant-numeric:tabular-nums}
 .marketing-source-table thead th{color:#435c6e;font-size:12px;background:#f5f8fa}
-.marketing-source-table tr:last-child td,.marketing-source-table tr:last-child th[scope=row]{border-bottom:0}
-.campaign-source-label{display:block;color:var(--marketing-muted);font-size:11px;font-weight:500}
-.campaign-total-row{background:#f8fafc;font-weight:700}
+.marketing-source-table th:first-child{width:28%;text-align:left;overflow-wrap:anywhere}
+.marketing-source-table tbody tr:last-child>*{border-bottom:0}
+.campaign-source-label{display:block;margin-top:2px;color:var(--marketing-muted);font-size:11px;font-weight:500}
+.campaign-total-row{background:#f4f0f9;font-weight:700}
+.campaign-share-track{display:block;width:clamp(35px,5vw,72px);height:3px;margin:4px 0 0 auto;overflow:hidden;border-radius:4px;background:#ebe6f2}
+.campaign-share-track span{display:block;height:100%;border-radius:inherit;background:#9074b5}
 @media(max-width:850px){.campaign-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
   .marketing-counters{grid-template-columns:1fr}
@@ -60,7 +64,8 @@
   .marketing-source-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .marketing-source-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;border-bottom:1px solid var(--marketing-line)}
   .marketing-source-table tbody tr:last-child{border-bottom:0}
-  .marketing-source-table tbody th,.marketing-source-table td{padding:0;border:0}
-  .marketing-source-table tbody th[scope=row]{grid-column:1/-1}
+  .marketing-source-table tbody th,.marketing-source-table td{padding:0;border:0;text-align:left}
+  .marketing-source-table tbody th[scope=row]{grid-column:1/-1;width:auto}
+  .campaign-share-track{margin-left:0}
   .marketing-source-table [data-label]::before{content:attr(data-label);display:block;margin:0 0 2px;color:var(--marketing-muted);font-size:11px;font-weight:500}
 }

@@ -16,6 +16,14 @@
   const counters = {aqua:'56127103', rink:'114182652'};
   const platforms = {telegram:'Telegram', max:'MAX', vk:'VK', instagram:'Instagram', other:'Другой канал'};
   const scopeNames = {all:'Все источники', smm:'Соцсети', paid:'Рекламная кампания', ...platforms};
+  const sourceNames = new Map([
+    ['tg', 'Telegram'], ['telegram', 'Telegram'], ['t.me', 'Telegram'],
+    ['vk', 'VK'], ['vk.com', 'VK'], ['vk.ru', 'VK'],
+    ['max', 'MAX'], ['max.ru', 'MAX'],
+    ['ig', 'Instagram'], ['instagram', 'Instagram'], ['instagram.com', 'Instagram'],
+    ['yandex', 'Яндекс'], ['ya', 'Яндекс'],
+  ]);
+  const paidMode = form.elements.namedItem('paidMode');
   const format = new Intl.NumberFormat('ru-RU');
   const percentage = new Intl.NumberFormat('ru-RU', {style:'percent', maximumFractionDigits:1});
   const calendar = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'Europe/Moscow'});
@@ -77,6 +85,11 @@
 
   const current = () => campaigns.find(item => item.id === selected && item.venue === venue);
   const socialPlatforms = item => Object.keys(platforms).filter(platform => item.links[platform]);
+  function hasPaidTraffic(item) {
+    if (item.paidMode === 'direct-ad') return Boolean(item.ad);
+    if (item.paidMode === 'direct-group') return Boolean(item.group);
+    return Boolean(item.paid);
+  }
 
   function drawList() {
     const items = campaigns.filter(item => item.venue === venue);
@@ -168,10 +181,29 @@
     for (const control of shortcutButtons) control.setAttribute('aria-pressed', String(control.dataset.quickScope === scope));
   }
 
+  function sourceLabel(source, {item, isPlacement, total}) {
+    if (total) return ['Всего', ''];
+    if (source.title) return [source.title, ''];
+    const tag = source.source;
+    if (!tag) return [isPlacement ? 'Площадка не указана' : 'Без UTM-метки источника', ''];
+    if (isPlacement) return [tag, ''];
+
+    const named = sourceNames.get(tag.toLowerCase());
+    const linked = socialPlatforms(item).filter(platform => new URL(item.links[platform]).searchParams.get('utm_source') === tag);
+    const [channel] = linked;
+    if (linked.length === 1 && channel !== 'other' && named !== platforms[channel]) {
+      return named ? [tag, 'Ссылка подписана «' + platforms[channel] + '»'] : [platforms[channel], 'utm_source=' + tag];
+    }
+    return named && named !== tag ? [named, 'utm_source=' + tag] : [tag, ''];
+  }
+
   function renderReport(data, sources) {
     const item = current();
     const actualRange = item && (data.from !== (item.saleFrom || item.from) || data.to !== item.to) ? range(data.from, data.to) : '';
-    $('campaign-report-range').textContent = [scope === 'all' ? '' : scopeNames[scope], actualRange].filter(Boolean).join(' · ');
+    const isPlacement = data.dimensionKind === 'placement';
+    const directLabel = data.paidMode === 'direct-ad' ? 'Яндекс Директ · объявление № ' + item.ad : 'Яндекс Директ · группа № ' + item.group;
+    $('campaign-source-heading').textContent = isPlacement ? 'Площадка' : 'Источник';
+    $('campaign-report-range').textContent = [isPlacement ? directLabel : scope !== 'all' ? scopeNames[scope] : '', actualRange].filter(Boolean).join(' · ');
     const updated = $('campaign-updated');
     updated.hidden = !data.updatedAt;
     if (data.updatedAt) updated.textContent = 'Обновлено ' + shortTime.format(new Date(data.updatedAt)) + ' МСК';
@@ -188,31 +220,42 @@
     $('campaign-sampling').textContent = notes.join(' · ');
     const rowFor = (source, total = false) => {
       const row = node('tr', '', total ? 'campaign-total-row' : '');
-      const visits = node('th');
-      visits.scope = 'row';
-      visits.dataset.label = 'Визиты';
-      const value = node('strong', format.format(source.visits));
-      if (total) value.id = 'campaign-visits';
-      visits.append(value, node('span', source.source || (total ? 'Всего' : 'Без метки'), 'campaign-source-label'));
-      row.append(visits);
+      const [label, detail] = sourceLabel(source, {item, isPlacement, total});
+      const heading = node('th', label);
+      heading.scope = 'row';
+      if (detail) heading.append(node('span', detail, 'campaign-source-label'));
+      row.append(heading);
+      const share = data.totals.visits ? source.visits / data.totals.visits : null;
       const cells = [
-        ['Доля визитов', data.totals.visits ? percentage.format(source.visits / data.totals.visits) : '—'],
-        ['Посетители', format.format(source.users)],
-        ['Отказы', source.visits ? percentage.format(source.bounceRate / 100) : '—'],
-        ['Время на сайте', source.visits ? duration(source.avgDuration) : '—'],
+        ['Визиты', format.format(source.visits)],
+        ['Доля визитов', share === null ? '—' : percentage.format(share)],
+        ['Посетители', Number.isFinite(source.users) ? format.format(source.users) : '—'],
+        ['Отказы', source.visits && Number.isFinite(source.bounceRate) ? percentage.format(source.bounceRate / 100) : '—'],
+        ['Время на сайте', source.visits && Number.isFinite(source.avgDuration) ? duration(source.avgDuration) : '—'],
       ];
-      for (const [label, value] of cells) {
-        const cell = node('td', value);
-        cell.dataset.label = label;
+      for (const [index, [cellLabel, value]] of cells.entries()) {
+        const cell = node('td');
+        cell.dataset.label = cellLabel;
+        const metric = node(index === 0 ? 'strong' : 'span', value);
+        if (total && index === 0) metric.id = 'campaign-visits';
+        cell.append(metric);
+        if (!total && index === 1 && share !== null) {
+          cell.className = 'campaign-share';
+          const track = node('span', '', 'campaign-share-track');
+          const bar = node('span');
+          track.setAttribute('aria-hidden', 'true');
+          bar.style.width = Math.min(1, share) * 100 + '%';
+          track.append(bar);
+          cell.append(track);
+        }
         row.append(cell);
       }
       return row;
     };
     const activeSources = sources.filter(row => row.visits);
-    const onlySource = activeSources.length === 1 && activeSources[0].visits === data.totals.visits;
-    $('campaign-source-rows').replaceChildren(...(onlySource
-      ? [rowFor({...data.totals, source:activeSources[0].source || 'Без метки'}, true)]
-      : [rowFor(data.totals, true), ...activeSources.map(source => rowFor(source))]));
+    const otherVisits = data.totals.visits - activeSources.reduce((sum, source) => sum + source.visits, 0);
+    if (otherVisits > 0) activeSources.push({title:isPlacement ? 'Остальные площадки' : 'Прочий трафик', visits:otherVisits});
+    $('campaign-source-rows').replaceChildren(rowFor(data.totals, true), ...activeSources.map(source => rowFor(source)));
     report.hidden = false;
   }
 
@@ -233,9 +276,10 @@
       return;
     }
     const hasSocial = socialPlatforms(item).length > 0;
-    const configured = scope === 'all' ? hasSocial || item.paid : scope === 'smm' ? hasSocial : scope === 'paid' ? item.paid : item.links[scope];
+    const hasPaid = hasPaidTraffic(item);
+    const configured = scope === 'all' ? hasSocial || hasPaid : scope === 'smm' ? hasSocial : scope === 'paid' ? hasPaid : item.links[scope];
     if (!configured) {
-      status.textContent = scope === 'paid' ? 'Добавьте метку или ссылку платной рекламы в карточке акции.' :
+      status.textContent = scope === 'paid' ? 'Укажите в карточке акции номер группы или объявления Директа либо рекламную UTM-метку.' :
         Object.hasOwn(platforms, scope) ? 'Добавьте ссылку с UTM для ' + platforms[scope] + ' в карточке акции.' :
         'Добавьте ссылки с UTM в карточке акции.';
       return;
@@ -314,6 +358,8 @@
       form.elements.namedItem(key).value = item?.[key] || (key === 'from' || key === 'to' ? isoDay.format(new Date()) : '');
     }
     for (const platform of Object.keys(platforms)) form.elements.namedItem(platform).value = item?.links[platform] || '';
+    paidMode.value = item?.paidMode || 'utm';
+    syncPaidFields();
     $('campaign-editor-title').textContent = item ? 'Редактирование акции' : 'Новая акция';
     editorStatus.textContent = '';
     form.hidden = false;
@@ -325,12 +371,25 @@
     editing = null;
   }
 
+  function syncPaidFields() {
+    const mode = paidMode.value;
+    const paid = form.elements.namedItem('paid');
+    const group = form.elements.namedItem('group');
+    const ad = form.elements.namedItem('ad');
+    paid.closest('label').hidden = mode !== 'utm';
+    group.closest('label').hidden = mode === 'utm';
+    ad.closest('label').hidden = mode !== 'direct-ad';
+    group.required = mode === 'direct-group';
+    ad.required = mode === 'direct-ad';
+  }
+
+  paidMode.addEventListener('change', syncPaidFields);
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!editing) return;
     const draft = editing;
     const data = new FormData(form);
-    const values = Object.fromEntries(['venue','title','from','to','saleFrom','landing','paid','goal','group','ad'].map(key => [key, data.get(key)]));
+    const values = Object.fromEntries(['venue','title','from','to','saleFrom','landing','paid','paidMode','goal','group','ad'].map(key => [key, data.get(key)]));
     values.links = Object.fromEntries(Object.keys(platforms).map(platform => [platform, data.get(platform)]));
     if (draft.revision) values.revision = draft.revision;
     $('campaign-save').disabled = true;
