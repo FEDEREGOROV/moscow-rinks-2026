@@ -1,21 +1,39 @@
-.social-panel{padding:clamp(16px,2.4vw,27px);scroll-margin-top:16px}
+.social-panel{margin-top:16px;padding:clamp(16px,2.4vw,27px);scroll-margin-top:16px}
 .social-header{align-items:flex-start}
-.social-header h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.025em}
+.social-header h1{margin:0;color:var(--marketing-text);font-size:clamp(22px,3vw,30px);line-height:1.28;letter-spacing:-.025em}
+#social-range:empty{display:none}
+#social-freshness{font-size:12px}
 .social-switcher{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid #e6deef;border-radius:10px;background:#f8f5fb}
 .social-switcher button{padding:8px 11px;min-height:36px;border:1px solid transparent;border-radius:7px;background:transparent;color:#574669;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
 .social-switcher button:hover{border-color:#d4c6e4}
 .social-switcher button[aria-pressed=true]{background:#674694;color:#fff}
-.social-controls{display:flex;flex-wrap:wrap;gap:9px 16px;justify-content:space-between;align-items:center;margin-top:19px}
-.social-controls p{margin:0;font-variant-numeric:tabular-nums}
+.social-controls{display:flex;flex-wrap:wrap;gap:9px 16px;justify-content:space-between;align-items:center;margin-top:16px}
 .social-brand-switcher{border:0;background:#f2f6f8}
 .social-brand-switcher button[aria-pressed=true]{border-color:#dbe5ed;background:#fff;color:#28445a;box-shadow:0 1px 2px #1c384d12}
-.social-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
-.social-kpis>div{min-width:0;padding:13px;border:1px solid #eee6f4;border-radius:10px;background:#fbf8fd}
-.social-kpis dt{color:#594a68;font-size:13px;font-weight:650}
-.social-kpis dd{margin:0}
-.social-kpis dd:not(.social-kpi-note){min-height:31px;color:#332448;font-size:clamp(21px,2.5vw,32px);font-weight:760;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
-.social-kpis .social-kpi-note{color:var(--marketing-muted);font-size:12px;line-height:1.35}
-.social-metrics-note{margin-bottom:10px!important}
+.social-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0 15px}
+.social-kpi{display:grid;gap:4px;align-content:start;min-width:0;padding:12px 13px;border:1px solid #e1e9ee;border-radius:9px;background:#f6f9fb;text-align:left;font:inherit;cursor:pointer}
+.social-kpi:hover,.social-kpi[aria-pressed=true]{border-color:#bca9d6;background:#f5f0fa}
+.social-kpi[aria-pressed=true]{box-shadow:inset 0 0 0 1px #bca9d6}
+.social-kpi span{color:#415a6a;font-size:13px;font-weight:650}
+.social-kpi strong{color:#18384c;font-size:clamp(21px,2.6vw,32px);font-weight:760;letter-spacing:-.025em;line-height:1.22;font-variant-numeric:tabular-nums}
+.social-kpi small{color:var(--marketing-muted);font-size:12px;line-height:1.32}
+.social-chart{padding:15px 15px 11px;border:1px solid var(--marketing-line);border-radius:11px}
+.social-chart h3{font-size:17px}
+.social-plot{display:block;width:100%;height:225px;margin-top:8px;cursor:crosshair}
+.social-chart-grid{stroke:#e5edf1;stroke-width:1}
+.social-chart-grid.is-zero{stroke:#cddce3}
+.social-chart-label{fill:#4d6576;font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.social-chart-line{fill:none;stroke:#13869a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.social-chart-point{fill:#13869a;stroke:#fff;stroke-width:1.4}
+.social-chart-point.is-focused{fill:#126878;stroke-width:2;pointer-events:none}
+.social-chart-guide{stroke:#82a8b1;stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+.social-inspector{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;padding:7px 9px;border-radius:7px;background:#edf4f7}
+.social-inspector p{margin:0;font-size:13px;color:#274b5d}
+.social-day-controls{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.social-day-controls .marketing-button,.social-day-controls select,.social-clear{min-height:33px;padding:4px 8px;font-size:12px}
+.social-day-controls select{max-width:100%;border:1px solid #d5dfe8;border-radius:7px;background:#fff;color:var(--marketing-text);font-family:inherit}
+.social-day-controls button:disabled{opacity:.42;cursor:default}
+.social-directory-head{margin:19px 0 8px}
 .social-table-wrap{overflow-x:auto;border:1px solid var(--marketing-line);border-radius:10px}
 .social-table{width:100%;border-collapse:collapse;font-size:13px}
 .social-table th,.social-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--marketing-line);font-variant-numeric:tabular-nums}
@@ -24,7 +42,7 @@
 .social-table tbody tr:not(.social-group):hover,.social-table tr.is-selected{background:#faf7fd}
 .social-table .social-group th{padding:7px 10px;background:#f8fafc;color:#354b5e;font-weight:760}
 .social-account-button{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:2px 0;border:0;background:none;color:var(--marketing-text);text-align:left;font:inherit;font-weight:750;cursor:pointer}
-.social-account-button:hover .social-handle,.social-account-button[aria-expanded=true] .social-handle{text-decoration:underline;text-underline-offset:3px}
+.social-account-button:hover .social-handle,.social-account-button[aria-pressed=true] .social-handle{text-decoration:underline;text-underline-offset:3px}
 .social-handle,.social-cell-note{color:var(--marketing-muted);font-size:11px;font-weight:500;overflow-wrap:anywhere}
 .social-cell-note{display:block;line-height:1.35}
 .social-chip{padding:2px 6px;border-radius:5px;color:#fff;font-size:10px;letter-spacing:.015em}
@@ -32,23 +50,20 @@
 .social-chip[data-platform=VK]{background:#2c59a0}
 .social-chip[data-platform=Instagram]{background:#89406d}
 .social-chip[data-platform=MAX]{background:#6244a0}
-.social-table .social-plus,.social-kpis dd.social-plus{color:#17674e}
-.social-table .social-minus,.social-kpis dd.social-minus{color:#a03950}
+.social-table .social-plus,.social-kpi .social-plus{color:#17674e}
+.social-table .social-minus,.social-kpi .social-minus{color:#a03950}
 .social-value{font-weight:720;white-space:nowrap}
 .social-open{color:#55417e;font-size:12px;font-weight:700;white-space:nowrap;text-underline-offset:3px}
-.social-detail{margin-top:13px;padding:13px;border:1px solid #e6deef;border-radius:9px;background:#faf8fc}
-.social-detail .marketing-button{min-height:35px;font-size:12px}
-.social-trend-chart{width:100%;height:132px;margin:9px 0 0;border:1px solid #e9e0f0;border-radius:7px;background:#fff}
-.social-snapshots{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:6px;max-height:180px;overflow:auto;margin:8px 0 0;padding:0;list-style:none}
-.social-snapshots:empty{display:none}
-.social-snapshots li{display:flex;flex-direction:column;padding:6px 8px;border:1px solid #e9e0f0;border-radius:6px;background:#fff;font-size:12px;font-variant-numeric:tabular-nums}
-.social-snapshots time{color:var(--marketing-muted)}
 @media(max-width:850px){
   .social-table .social-handle{flex-basis:100%}
   .social-table th,.social-table td{padding-inline:7px}
 }
 @media(max-width:640px){
+  .social-header .social-switcher{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
+  .social-header .social-switcher button{padding-inline:3px;font-size:12px}
   .social-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .social-kpi{padding:9px}
+  .social-chart{padding:11px 8px}
   .social-table,.social-table tbody{display:block;width:100%}
   .social-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .social-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:7px 9px;border-bottom:1px solid var(--marketing-line)}

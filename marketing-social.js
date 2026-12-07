@@ -9,13 +9,19 @@
   const dateAndTime = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', timeZone:moscow});
   const periods = [...document.querySelectorAll('[data-social-period]')];
   const filters = [...document.querySelectorAll('[data-social-brand]')];
+  const metrics = [...document.querySelectorAll('[data-social-metric]')];
   const rows = $('social-rows');
-  const detail = $('social-detail');
+  const picker = $('social-day-picker');
+  const chartNames = {audience:'Подписчики и участники', change:'Изменение аудитории', posts:'Публикации', views:'Просмотры публикаций'};
   const rawSnapshot = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/social-data.json';
   let snapshot;
   let selectedPeriod = 'week';
   let selectedBrand = 'all';
+  let selectedMetric = 'change';
   let selectedAccount;
+  let selectedDate;
+  let points = [];
+  const chart = createSocialChart($('social-plot'), {onHover:renderDayCaption, onSelect:selectDate});
 
   function node(tag, value = '', className = '') {
     const element = document.createElement(tag);
@@ -51,17 +57,19 @@
     return {start:shiftDate(baseline, 1), today, baseline};
   }
 
-  function summarize(account, range) {
-    const current = account.history.at(-1);
+  function difference(current, baseline) {
+    if (!current || !baseline || current.approximate !== baseline.approximate) return null;
+    const amount = current.value - baseline.value;
+    return amount || !current.approximate ? amount : null;
+  }
+
+  function summarize(account, range, historical = false) {
+    const current = historical ? account.history.findLast(row => day(row.at) <= range.today) : account.history.at(-1);
     const baseline = account.history.find(row => day(row.at) === range.baseline);
-    let change = null;
-    if (current && day(current.at) === range.today && baseline && current.approximate === baseline.approximate) {
-      const difference = current.value - baseline.value;
-      if (difference || !current.approximate) change = difference;
-    }
+    const change = current && day(current.at) === range.today ? difference(current, baseline) : null;
 
     const active = account.postsCheckedAt && day(account.postsCheckedAt) >= range.start;
-    const coverageComplete = active && day(account.postCoverageSince) < range.start && day(account.postsCheckedAt) === range.today;
+    const coverageComplete = active && day(account.postCoverageSince) < range.start && day(account.postsCheckedAt) >= range.today;
     const posts = account.posts.filter(post => {
       const date = day(post.at);
       return date >= range.start && date <= range.today;
@@ -98,9 +106,9 @@
     const isApproximate = audience.some(entry => entry.current.approximate);
     const changeTotal = total(change, entry => entry.change);
     const postTotal = total(posts, entry => entry.count);
-    kpi('social-audience', audience.length ? audienceLabel({value:audienceTotal, approximate:isApproximate}) : '—', `${audience.length} из ${entries.length} аккаунтов с данными`);
+    kpi('social-audience', audience.length ? audienceLabel({value:audienceTotal, approximate:isApproximate}) : '—', `Последний замер · ${audience.length} из ${entries.length} каналов`);
     const prefix = change.some(entry => entry.current.approximate) ? '≈ ' : '';
-    kpi('social-change', change.length ? prefix + signed.format(changeTotal) : '—', change.length ? `По ${change.length} из ${entries.length} аккаунтов` : 'Нет снимков для сравнения');
+    kpi('social-change', change.length ? prefix + signed.format(changeTotal) : '—', change.length ? `По ${change.length} из ${entries.length} аккаунтов` : 'Нет пары замеров на границах периода');
     colorChange(change.length ? changeTotal : 0, $('social-change'));
     const complete = posts.length && posts.every(entry => entry.coverageComplete) && posts.length === entries.length;
     kpi('social-posts', posts.length ? (complete ? '' : '≥ ') + format.format(postTotal) : '—', posts.length ? `По ${posts.length} из ${entries.length} аккаунтов` : 'Нет данных за период');
@@ -124,8 +132,9 @@
     const button = node('button', '', 'social-account-button');
     button.type = 'button';
     button.dataset.account = account.id;
-    button.setAttribute('aria-controls', 'social-detail');
-    button.setAttribute('aria-expanded', String(selected));
+    button.setAttribute('aria-controls', 'social-plot');
+    button.setAttribute('aria-pressed', String(selected));
+    button.title = 'Показать динамику канала';
     const chip = node('span', account.platform, 'social-chip');
     chip.dataset.platform = account.platform;
     button.append(chip, node('span', `@${account.handle}`, 'social-handle'));
@@ -133,7 +142,7 @@
     const audienceNotes = [];
     if (account.isGroup) audienceNotes.push('участники');
     if (!current) audienceNotes.push('недоступно');
-    else if (account.status !== 'ok') audienceNotes.push(`снимок ${dateLabel(day(current.at))}`);
+    else if (account.status !== 'ok' || (selectedDate && day(current.at) !== selectedDate)) audienceNotes.push(`снимок ${dateLabel(day(current.at))}`);
     const difference = cell('Изменение', change === null ? '—' : `${current.approximate ? '≈ ' : ''}${signed.format(change)}`);
     if (change !== null) difference.title = `Сравнение с ${dateLabel(day(baseline.at))}`;
     colorChange(change, difference);
@@ -153,72 +162,78 @@
     return row;
   }
 
-  function renderHistory(entry, range) {
-    detail.hidden = !entry;
-    if (!entry) return;
-    const {account, current} = entry;
-    const relevant = account.history.filter(row => day(row.at) >= range.baseline && day(row.at) <= range.today).reverse();
-    $('social-detail-title').textContent = `${brands[account.brand]} · ${account.platform}`;
-    const last = current ? `Последний снимок ${dateAndTime.format(new Date(current.at))} МСК.` : 'Счётчик сейчас недоступен.';
-    $('social-detail-status').textContent = relevant.length > 1 ? last : `${last} Для динамики нужны снимки на разные даты.`;
-    renderTrend(relevant.slice().reverse());
-    $('social-snapshots').replaceChildren(...relevant.map(row => {
-      const li = node('li');
-      const time = node('time', dateLabel(day(row.at)));
-      time.dateTime = row.at;
-      li.append(time, node('strong', audienceLabel(row)));
-      return li;
-    }));
+  function accountSeries(account) {
+    const history = new Map(account.history.map(row => [day(row.at), row]));
+    const posts = new Map();
+    for (const post of account.posts) {
+      const date = day(post.at);
+      if (!posts.has(date)) posts.set(date, {count:0, views:null});
+      const metrics = posts.get(date);
+      metrics.count++;
+      if (Number.isFinite(post.views)) metrics.views = (metrics.views ?? 0) + post.views;
+    }
+    return {
+      id:account.id, history, posts,
+      since:account.postCoverageSince ? day(account.postCoverageSince) : null,
+      through:account.postsCheckedAt ? day(account.postsCheckedAt) : null,
+    };
   }
 
-  function renderTrend(samples) {
-    const canvas = $('social-trend-chart');
-    canvas.hidden = samples.length < 2;
-    if (canvas.hidden) return;
-    const width = Math.max(240, canvas.clientWidth);
-    const height = 132;
-    const ratio = window.devicePixelRatio || 1;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.scale(ratio, ratio);
-    const values = samples.map(point => point.value);
-    const low = Math.min(...values);
-    const high = Math.max(...values);
-    const span = Math.max(1, high - low);
-    const first = Date.parse(day(samples[0].at));
-    const elapsed = Date.parse(day(samples.at(-1).at)) - first;
-    const points = samples.map(point => [
-      13 + (Date.parse(day(point.at)) - first) / elapsed * (width - 26),
-      high === low ? height / 2 : 17 + (high - point.value) / span * (height - 34),
-    ]);
-    ctx.strokeStyle = '#ede7f3';
-    for (const y of [17, height / 2, height - 17]) {
-      ctx.beginPath();
-      ctx.moveTo(13, y);
-      ctx.lineTo(width - 13, y);
-      ctx.stroke();
+  function dailyValue(series, date, previousDate) {
+    const current = series.history.get(date);
+    if (selectedMetric === 'audience') return current ? {value:current.value, approximate:current.approximate} : null;
+    if (selectedMetric === 'change') {
+      const value = difference(current, series.history.get(previousDate));
+      return value === null ? null : {value, approximate:current.approximate};
     }
-    ctx.beginPath();
-    points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-    ctx.strokeStyle = '#7451a3';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.fillStyle = '#674694';
-    for (const [x, y] of points) {
-      ctx.beginPath();
-      ctx.arc(x, y, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    const live = series.posts.get(date);
+    if (selectedMetric === 'views') return live?.views == null ? null : {value:live.views};
+    const complete = series.since && series.since < date && series.through >= date;
+    return live || complete ? {value:live?.count ?? 0, partial:!complete} : null;
   }
 
-  function render() {
-    const range = reportPeriod();
-    const entries = snapshot.accounts.filter(account => selectedBrand === 'all' || account.brand === selectedBrand)
-      .map(account => summarize(account, range));
-    $('social-range').textContent = range.start === range.today ? dateLabel(range.today) : `${dateLabel(range.start)} — ${dateLabel(range.today)}`;
-    renderTotals(entries);
+  function dailyPoints(accounts, range) {
+    const series = accounts.map(accountSeries);
+    const first = range.start;
+    const repeated = selectedMetric === 'audience' ? series.filter(item =>
+      [...item.history.keys()].filter(date => date >= first && date <= range.today).length >= 2
+    ) : [];
+    const consistent = repeated.length > 0;
+    const pool = consistent ? repeated : series;
+    const result = [];
+    for (let date = first; date <= range.today; date = shiftDate(date, 1)) {
+      const previous = shiftDate(date, -1);
+      const values = pool.map(item => ({id:item.id, ...dailyValue(item, date, previous)})).filter(item => item.value !== undefined);
+      const comparable = !consistent || values.length === pool.length;
+      result.push({
+        date, count:values.length, accounts:accounts.length,
+        value:values.length && comparable ? values.reduce((sum, item) => sum + item.value, 0) : null,
+        approximate:values.some(item => item.approximate),
+        partial:values.some(item => item.partial),
+        cohort:values.map(item => `${item.id}:${item.approximate ? 'approx' : 'exact'}`).join(','),
+      });
+    }
+    return result;
+  }
+
+  function renderDayCaption(hovered) {
+    const point = hovered ?? points.find(item => item.date === selectedDate) ?? points.findLast(item => item.value !== null) ?? points.at(-1);
+    if (!point) return;
+    const date = dateLabel(point.date);
+    const mark = point.approximate ? '≈ ' : point.partial ? '≥ ' : '';
+    const value = selectedMetric === 'change' ? signed.format(point.value) : format.format(point.value);
+    const text = point.value === null ? `${date} · нет данных для графика` :
+      `${date} · ${mark}${value} · данные по ${point.count} из ${point.accounts} каналов`;
+    const status = $('social-day-status');
+    if (status.textContent !== text) status.textContent = text;
+  }
+
+  function selectDate(date) {
+    selectedDate = date || null;
+    render();
+  }
+
+  function renderTable(entries) {
     const fragment = document.createDocumentFragment();
     for (const [brand, label] of Object.entries(brands)) {
       const group = entries.filter(entry => entry.account.brand === brand);
@@ -230,7 +245,45 @@
       fragment.append(header, ...group.map(entry => renderRow(entry, entry.account.id === selectedAccount)));
     }
     rows.replaceChildren(fragment);
-    renderHistory(entries.find(entry => entry.account.id === selectedAccount), range);
+  }
+
+  function render() {
+    if (!snapshot) return;
+    const range = reportPeriod();
+    const accounts = snapshot.accounts.filter(account => selectedBrand === 'all' || account.brand === selectedBrand);
+    const channel = accounts.find(account => account.id === selectedAccount);
+    $('social-range').textContent = range.start === range.today ? dateLabel(range.today) : `${dateLabel(range.start)} — ${dateLabel(range.today)}`;
+    renderTotals(accounts.map(account => summarize(account, range)));
+
+    points = dailyPoints(channel ? [channel] : accounts, range);
+    const captions = {
+      audience:'По замерам аудитории с сопоставимым составом каналов',
+      change:'Разница с предыдущим днём по сопоставимым замерам',
+      posts:'По дате публикации',
+      views:'Текущие счётчики просмотров по дате публикации',
+    };
+    const scope = channel ? `${brands[channel.brand]} · ${channel.platform} @${channel.handle}` : selectedBrand === 'all' ? 'Все каналы' : brands[selectedBrand];
+    $('social-chart-title').textContent = `${chartNames[selectedMetric]} по дням`;
+    $('social-chart-caption').textContent = `${scope} · ${captions[selectedMetric]}`;
+    $('social-detail-close').hidden = !channel;
+    $('social-reset-day').hidden = !selectedDate;
+    const option = (value, label) => {
+      const item = node('option', label);
+      item.value = value;
+      return item;
+    };
+    picker.replaceChildren(option('', 'Весь период'), ...points.map(point => option(point.date, dateLabel(point.date))));
+    picker.value = selectedDate || '';
+    $('social-day-prev').disabled = selectedDate === points[0]?.date;
+    $('social-day-next').disabled = !selectedDate || selectedDate === points.at(-1)?.date;
+    chart.render(points, selectedMetric, selectedDate);
+    renderDayCaption();
+
+    const tableRange = selectedDate ? {start:selectedDate, today:selectedDate, baseline:shiftDate(selectedDate, -1)} : range;
+    $('social-metrics-note').textContent = selectedDate
+      ? `${dateLabel(selectedDate)} · публикации и их показатели за день`
+      : 'Публикации и их показатели за выбранный период';
+    renderTable(accounts.map(account => summarize(account, tableRange, Boolean(selectedDate))));
   }
 
   function wireButtons(buttons, key, setValue) {
@@ -265,18 +318,28 @@
     if (!snapshot) $('social-freshness').textContent = 'Данные каналов сейчас недоступны.';
   }
 
-  wireButtons(periods, 'socialPeriod', value => {selectedPeriod = value;});
+  wireButtons(periods, 'socialPeriod', value => {selectedPeriod = value; selectedDate = null;});
   wireButtons(filters, 'socialBrand', value => {selectedBrand = value; selectedAccount = null;});
+  wireButtons(metrics, 'socialMetric', value => {selectedMetric = value;});
+  picker.addEventListener('change', () => selectDate(picker.value));
+  $('social-reset-day').addEventListener('click', () => {
+    selectDate(null);
+    picker.focus();
+  });
+  $('social-day-prev').addEventListener('click', () => selectDate(selectedDate ? shiftDate(selectedDate, -1) : points.at(-1)?.date));
+  $('social-day-next').addEventListener('click', () => {
+    if (selectedDate) selectDate(shiftDate(selectedDate, 1));
+  });
   rows.addEventListener('click', event => {
     const button = event.target.closest('button[data-account]');
     if (!button) return;
     selectedAccount = selectedAccount === button.dataset.account ? null : button.dataset.account;
     render();
-    if (selectedAccount) $('social-detail-title').focus();
+    if (selectedAccount) {
+      $('social-chart-title').tabIndex = -1;
+      $('social-chart-title').focus();
+    }
     else rows.querySelector(`button[data-account="${button.dataset.account}"]`)?.focus();
-  });
-  window.addEventListener('resize', () => {
-    if (selectedAccount) renderHistory(snapshot.accounts.find(account => account.id === selectedAccount), reportPeriod());
   });
   $('social-detail-close').addEventListener('click', () => {
     const account = selectedAccount;
