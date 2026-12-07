@@ -13,8 +13,8 @@
   const metric = document.getElementById('metrica-metric');
   const chart = document.getElementById('metrica-chart');
   const utmStatus = document.getElementById('metrica-utm-status');
-  const utmEmpty = document.getElementById('metrica-utm-empty');
-  const utmMore = document.getElementById('metrica-utm-more');
+  const utmReport = document.getElementById('metrica-utm-report');
+  const utmSourceList = document.getElementById('utm-source-list');
   const format = value => new Intl.NumberFormat('ru-RU').format(Number(value) || 0);
   const formatDecimal = value => new Intl.NumberFormat('ru-RU', {minimumFractionDigits:1,maximumFractionDigits:1}).format(Number(value) || 0);
   const formatPercent = value => `${formatDecimal(value)} %`;
@@ -25,9 +25,16 @@
   let dailyRows = [];
   let requestId = 0;
   let visiblePeriod = null;
-  let utmRows = [];
-  let utmNextOffset = null;
-  let utmRequestId = 0;
+  let utmRequest;
+
+  const utmSourceLabels = new Map([
+    ['telegram', 'Telegram'], ['tg', 'Telegram'], ['vk', 'ВКонтакте'], ['vkontakte', 'ВКонтакте'],
+    ['yandex', 'Яндекс'], ['google', 'Google'], ['email', 'Email'], ['2gis', '2ГИС']
+  ]);
+  const utmChannelLabels = new Map([
+    ['cpc', 'Реклама за клик'], ['social', 'Соцсети'], ['referral', 'Переход с сайта'],
+    ['email', 'Рассылка'], ['organic', 'Поиск'], ['qr', 'QR-код'], ['banner', 'Баннер']
+  ]);
 
   const accessHeaders = () => legacySite ? {'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''} : {};
 
@@ -170,38 +177,116 @@
       visiblePeriod = String(data.days);
   }
 
-  async function loadUtm(append = false) {
-    const request = ++utmRequestId;
-    const days = period.value;
-    const offset = append ? utmNextOffset : 1;
-    if (!append) {
-      utmRows = [];
-      utmNextOffset = null;
-      document.getElementById('metrica-utm-table').hidden = true;
-      utmEmpty.hidden = true;
-      utmMore.hidden = true;
+  function utmElement(tag, className = '', value = '') {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value) node.textContent = value;
+    return node;
+  }
+
+  function utmChevron() {
+    const icon = utmElement('span', 'utm-chevron', '›');
+    icon.setAttribute('aria-hidden', 'true');
+    return icon;
+  }
+
+  function renderUtmCampaign(campaign) {
+    const details = utmElement('details', 'utm-campaign');
+    const summary = utmElement('summary');
+    const identity = utmElement('span', 'utm-campaign-name');
+    const channelLabel = utmChannelLabels.get(campaign.medium.toLowerCase());
+    const channel = channelLabel ? `${channelLabel} · ${campaign.medium}` : campaign.medium || 'Канал не указан';
+    identity.append(utmElement('span', 'utm-channel', channel), utmElement('strong', '', campaign.name || 'Кампания не указана'));
+    summary.append(identity, utmElement('span', 'utm-campaign-visits', `${format(campaign.visits)} виз.`), utmChevron());
+    details.append(summary);
+    for (const row of campaign.rows) {
+      const combination = utmElement('dl', 'utm-combination');
+      const metrics = [
+        ['Объявление', row.tags[3] || '—'], ['Ключевое слово', row.tags[4] || '—'],
+        ['Визиты', format(row.visits)], ['Посетители', format(row.users)],
+        ['Отказы', formatPercent(row.bounceRate)], ['Время на сайте', formatDuration(row.avgDuration)]
+      ];
+      for (const [label, value] of metrics) {
+        const field = utmElement('div');
+        field.append(utmElement('dt', '', label), utmElement('dd', '', value));
+        combination.append(field);
+      }
+      details.append(combination);
     }
-    utmMore.disabled = true;
+    return details;
+  }
+
+  function renderUtm(data, rows) {
+    const sources = new Map();
+    for (const row of rows) {
+      const [source, medium, name] = row.tags;
+      if (!sources.has(source)) sources.set(source, {source, visits:0, campaigns:new Map()});
+      const group = sources.get(source);
+      group.visits += row.visits;
+      const key = JSON.stringify([medium, name]);
+      if (!group.campaigns.has(key)) group.campaigns.set(key, {medium, name, visits:0, rows:[]});
+      const campaign = group.campaigns.get(key);
+      campaign.visits += row.visits;
+      campaign.rows.push(row);
+    }
+
+    document.getElementById('utm-total-visits').textContent = format(data.visits);
+    document.getElementById('utm-total-sources').textContent = format(sources.size - Number(sources.has('')));
+    document.getElementById('utm-total-tags').textContent = format(rows.length);
+    const byVisits = (a, b) => b.visits - a.visits;
+    utmSourceList.replaceChildren(...[...sources.values()].sort(byVisits).map(group => {
+      const details = utmElement('details', 'utm-source');
+      const summary = utmElement('summary');
+      const identity = utmElement('span', 'utm-source-identity');
+      const name = utmSourceLabels.get(group.source.toLowerCase()) || group.source || 'Источник не указан';
+      identity.append(utmElement('strong', '', name));
+      if (group.source && name !== group.source) identity.append(utmElement('small', '', group.source));
+      const share = data.visits > 0 ? 100 * group.visits / data.visits : 0;
+      const bar = utmElement('span', 'utm-source-bar');
+      bar.setAttribute('aria-hidden', 'true');
+      const fill = utmElement('span');
+      fill.style.width = `${Math.max(0, Math.min(100, share))}%`;
+      bar.append(fill);
+      const value = utmElement('span', 'utm-source-value');
+      value.append(utmElement('strong', '', format(group.visits)), utmElement('small', '', `${formatPercent(share)} визитов`));
+      summary.append(identity, bar, value, utmChevron());
+      const campaigns = utmElement('div', 'utm-campaigns');
+      campaigns.append(...[...group.campaigns.values()].sort(byVisits).map(renderUtmCampaign));
+      details.append(summary, campaigns);
+      return details;
+    }));
+    utmReport.hidden = rows.length === 0;
+  }
+
+  async function loadUtm() {
+    utmRequest?.abort();
+    const request = new AbortController();
+    utmRequest = request;
+    const days = period.value;
+    utmReport.hidden = true;
     utmStatus.textContent = 'Загрузка меток…';
     try {
-      const response = await fetch(`${endpoint}?report=utm&days=${days}&offset=${offset}`, {
-        headers:accessHeaders(), cache:'no-store', signal:AbortSignal.timeout(22000)
-      });
-      if (!response.ok) throw Error(`HTTP ${response.status}`);
-      const data = await response.json();
-      if (request !== utmRequestId) return;
-      if (data.counterId !== '114182652' || String(data.days) !== days || !Array.isArray(data.rows) || !Number.isSafeInteger(data.totalRows)) throw Error('Неполный отчёт');
-      utmRows.push(...data.rows);
-      utmNextOffset = data.nextOffset;
-      renderReport('utm', utmRows, item => [...item.tags.map(tag => tag || '—'), format(item.visits), format(item.users), formatPercent(item.bounceRate), formatDuration(item.avgDuration)]);
-      if (!utmRows.length) utmEmpty.textContent = 'За выбранный период Метрика не зафиксировала переходов по UTM-ссылкам.';
-      const sample = data.sampled ? ` · Данные по выборке${data.sampleShare > 0 ? ` (${formatPercent(100 * data.sampleShare)})` : ''}` : '';
-      utmStatus.textContent = utmRows.length ? `Показано ${format(utmRows.length)} из ${format(data.totalRows)} комбинаций · ${format(data.visits)} визитов с UTM${sample}` : '';
-      utmMore.hidden = !utmNextOffset;
+      let offset = 1;
+      let firstPage;
+      const combinations = new Map();
+      while (offset) {
+        const response = await fetch(`${endpoint}?report=utm&days=${days}&offset=${offset}`, {
+          headers:accessHeaders(), cache:'no-store', signal:AbortSignal.any([request.signal, AbortSignal.timeout(22000)])
+        });
+        if (!response.ok) throw Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        if (request.signal.aborted) return;
+        if (data.counterId !== '114182652' || String(data.days) !== days || !Array.isArray(data.rows) || !Number.isSafeInteger(data.totalRows)
+          || (data.nextOffset !== null && (!Number.isSafeInteger(data.nextOffset) || data.nextOffset <= offset))) throw Error('Неполный отчёт');
+        firstPage ??= data;
+        for (const row of data.rows) combinations.set(JSON.stringify(row.tags), row);
+        offset = data.nextOffset;
+      }
+      renderUtm(firstPage, [...combinations.values()]);
+      utmStatus.textContent = !combinations.size ? 'За выбранный период Метрика не зафиксировала переходов по UTM-ссылкам.'
+        : firstPage.sampled ? `Данные по выборке${firstPage.sampleShare > 0 ? ` (${formatPercent(100 * firstPage.sampleShare)})` : ''}` : '';
     } catch {
-      if (request === utmRequestId) utmStatus.textContent = append ? 'Не удалось загрузить следующие строки. Попробуйте ещё раз.' : 'Отчёт по UTM сейчас недоступен. Попробуйте обновить данные.';
-    } finally {
-      if (request === utmRequestId) utmMore.disabled = false;
+      if (!request.signal.aborted) utmStatus.textContent = 'Отчёт по UTM сейчас недоступен. Попробуйте обновить данные.';
     }
   }
 
@@ -254,7 +339,6 @@
   period.addEventListener('change', load);
   metric.addEventListener('change', renderChart);
   refresh.addEventListener('click', load);
-  utmMore.addEventListener('click', () => {if (utmNextOffset) void loadUtm(true)});
   if (sessionStorage.getItem(passwordKey)) load();
   else document.addEventListener('access-unlocked', load, {once:true});
 })();
