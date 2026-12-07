@@ -24,16 +24,18 @@
 .social-platform-audience strong{font-size:clamp(20px,2.4vw,27px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .social-platform-note.social-plus{color:#17674e}
 .social-platform-note.social-minus{color:#a03950}
-.social-metrics{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 8px}
-.social-metrics button{min-height:36px;padding:7px 10px;border:1px solid #e1e9ee;border-radius:7px;background:#f6f9fb;color:#415a6a;text-align:left;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
-.social-metrics button:hover,.social-metrics button[aria-pressed=true]{border-color:#bca9d6;background:#f5f0fa}
-.social-metrics button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #bca9d6}
-.social-chart{padding:15px 15px 11px;border:1px solid var(--marketing-line);border-radius:11px}
+.social-chart{margin-top:13px;padding:15px 15px 11px;border:1px solid var(--marketing-line);border-radius:11px}
 .social-chart h3{font-size:17px}
-.social-plot{display:block;width:100%;height:225px;margin-top:8px;cursor:crosshair}
+.social-chart-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 8px}
+.social-chart-summary>div{padding:9px 10px;border:1px solid #e3ebf0;border-radius:8px;background:#f6f9fb}
+.social-chart-summary dt{font-size:12px;font-weight:650;color:#465f6d}
+.social-chart-summary dd{margin:2px 0 0;font-size:clamp(18px,2.4vw,25px);line-height:1.2;font-weight:750;color:#18384c;font-variant-numeric:tabular-nums}
+.social-chart-summary .social-chart-note{font-size:11px;font-weight:500;line-height:1.35;color:var(--marketing-muted)}
+.social-chart-note:empty{display:none}
+.social-plot{display:block;width:100%;height:250px;margin-top:10px;cursor:crosshair}
 .social-chart-grid{stroke:#e5edf1;stroke-width:1}
-.social-chart-grid.is-zero{stroke:#cddce3}
 .social-chart-label{fill:#4d6576;font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.social-chart-value{fill:#205564;font:650 12px system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
 .social-chart-line{fill:none;stroke:#13869a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .social-chart-point{fill:#13869a;stroke:#fff;stroke-width:1.4}
 .social-chart-point.is-focused{fill:#126878;stroke-width:2;pointer-events:none}
@@ -44,6 +46,14 @@
 .social-day-controls .marketing-button,.social-day-controls select,.social-clear{min-height:33px;padding:4px 8px;font-size:12px}
 .social-day-controls select{max-width:100%;border:1px solid #d5dfe8;border-radius:7px;background:#fff;color:var(--marketing-text);font-family:inherit}
 .social-day-controls button:disabled{opacity:.42;cursor:default}
+.social-history{margin-top:8px}
+.social-history summary{width:fit-content;padding:6px 0;color:#55417e;font-size:13px;font-weight:650;cursor:pointer}
+.social-history-scroll{overflow:auto;max-height:300px;border:1px solid #e3ebf0;border-radius:7px}
+.social-history-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.social-history-table :is(th,td){padding:6px 9px;border-bottom:1px solid #e3ebf0;text-align:left}
+.social-history-table thead th{position:sticky;top:0;background:#f6f9fb;color:#465f6d;font-size:12px}
+.social-history-table button{padding:2px 0;border:0;background:none;color:#55417e;text-align:left;font:inherit;cursor:pointer}
+.social-history-table button:is(:hover,[aria-pressed=true]){text-decoration:underline;text-underline-offset:2px}
 .social-directory-head{margin:19px 0 8px}
 .social-table-wrap{overflow-x:auto;border:1px solid var(--marketing-line);border-radius:10px}
 .social-table{width:100%;border-collapse:collapse;font-size:13px}
@@ -61,8 +71,8 @@
 .social-chip[data-platform=VK]{background:#2c59a0}
 .social-chip[data-platform=Instagram]{background:#89406d}
 .social-chip[data-platform=MAX]{background:#6244a0}
-.social-table .social-plus{color:#17674e}
-.social-table .social-minus{color:#a03950}
+:is(.social-table,.social-chart-summary,.social-history-table) .social-plus{color:#17674e}
+:is(.social-table,.social-chart-summary,.social-history-table) .social-minus{color:#a03950}
 .social-value{font-weight:720;white-space:nowrap}
 .social-open{color:#55417e;font-size:12px;font-weight:700;white-space:nowrap;text-underline-offset:3px}
 @media(max-width:850px){
@@ -75,6 +85,9 @@
   .social-header .social-switcher button{padding-inline:3px;font-size:12px}
   .social-platform-card{padding:9px}
   .social-chart{padding:11px 8px}
+  .social-chart-summary>div{padding:6px}
+  .social-chart-summary dt{min-height:2.6em}
+  .social-history-table :is(th,td){padding:5px 6px}
   .social-table,.social-table tbody{display:block;width:100%}
   .social-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .social-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:7px 9px;border-bottom:1px solid var(--marketing-line)}
