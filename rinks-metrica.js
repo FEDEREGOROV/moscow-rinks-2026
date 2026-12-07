@@ -1,8 +1,10 @@
 (() => {
   const legacySite = location.hostname === 'federegorov.github.io';
   const endpoint = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/metrica' : '/api/metrica';
+  const analytics = document.getElementById('metrica');
+  const {venue = 'rink', counterId = '114182652'} = analytics.dataset;
   const passwordKey = 'luzhniki-market-password-v1';
-  const cachePrefix = 'luzhniki-metrica-cache-v1-';
+  const cachePrefix = `luzhniki-metrica-cache-v1-${venue === 'rink' ? '' : `${venue}-`}`;
   const period = document.getElementById('metrica-period');
   const refresh = document.getElementById('metrica-refresh');
   const status = document.getElementById('metrica-status');
@@ -39,6 +41,11 @@
   ]);
 
   const accessHeaders = () => legacySite ? {'X-Luzhniki-Password':sessionStorage.getItem(passwordKey) || ''} : {};
+  const reportUrl = (days, options = {}) => {
+    const params = new URLSearchParams({days, ...options});
+    if (venue !== 'rink') params.set('venue', venue);
+    return `${endpoint}?${params}`;
+  };
 
   function showReports(visible) {
     results.hidden = !visible;
@@ -75,7 +82,7 @@
       const key = await cacheKey(password, fromBase64(cache.salt));
       const plaintext = await crypto.subtle.decrypt({name:'AES-GCM',iv}, key, fromBase64(cache.data));
       const data = JSON.parse(new TextDecoder().decode(plaintext));
-      return data.counterId === '114182652' && Number(data.days) === Number(days) && Array.isArray(data.rows) && data.totals ? data : null;
+      return data.counterId === counterId && Number(data.days) === Number(days) && Array.isArray(data.rows) && data.totals ? data : null;
     } catch { return null; }
   }
 
@@ -278,13 +285,13 @@
       let firstPage;
       const combinations = new Map();
       while (offset) {
-        const response = await fetch(`${endpoint}?report=utm&days=${days}&offset=${offset}`, {
+        const response = await fetch(reportUrl(days, {report:'utm', offset}), {
           headers:accessHeaders(), cache:'no-store', signal:AbortSignal.any([request.signal, AbortSignal.timeout(22000)])
         });
         if (!response.ok) throw Error(`HTTP ${response.status}`);
         const data = await response.json();
         if (request.signal.aborted) return;
-        if (data.counterId !== '114182652' || String(data.days) !== days || !Array.isArray(data.rows) || !Number.isSafeInteger(data.totalRows)
+        if (data.counterId !== counterId || String(data.days) !== days || !Array.isArray(data.rows) || !Number.isSafeInteger(data.totalRows)
           || (data.nextOffset !== null && (!Number.isSafeInteger(data.nextOffset) || data.nextOffset <= offset))) throw Error('Неполный отчёт');
         firstPage ??= data;
         for (const row of data.rows) combinations.set(JSON.stringify(row.tags), row);
@@ -317,7 +324,7 @@
         renderData(cached);
         status.textContent = 'Показан сохранённый отчёт. Проверяем новые данные…';
       }
-      const response = await fetch(`${endpoint}?days=${days}`, {
+      const response = await fetch(reportUrl(days), {
         headers:accessHeaders(),
         cache:'no-store',
         signal:AbortSignal.timeout(18500)
@@ -331,7 +338,7 @@
       }
       const data = await response.json();
       if (currentRequest !== requestId) return;
-      if (data.counterId !== '114182652' || Number(data.days) !== Number(days) || !Array.isArray(data.rows) || !data.totals) throw new Error('Сервер вернул неполный отчёт.');
+      if (data.counterId !== counterId || Number(data.days) !== Number(days) || !Array.isArray(data.rows) || !data.totals) throw new Error('Сервер вернул неполный отчёт.');
       renderData(data);
       status.hidden = true;
       await saveCache(days, data);
