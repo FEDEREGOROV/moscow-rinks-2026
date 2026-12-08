@@ -292,7 +292,7 @@
     $('campaign-source-heading').textContent = isPlacement ? 'Площадка' : 'Источник';
     $('campaign-report-range').textContent = [isPlacement ? directLabel : scope !== 'all' ? scopeNames[scope] : '', actualRange].filter(Boolean).join(' · ');
     const conversion = data.purchaseConversion;
-    const showConversion = scope === 'paid' && conversion?.visits > 0;
+    const showConversion = conversion?.visits > 0;
     $('campaign-conversion').hidden = !showConversion;
     if (showConversion) {
       $('campaign-conversion-rate').textContent = percentage.format(conversion.purchaseVisits / conversion.visits);
