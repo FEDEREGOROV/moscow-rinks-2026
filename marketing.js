@@ -292,12 +292,22 @@
     $('campaign-source-heading').textContent = isPlacement ? 'Площадка' : 'Источник';
     $('campaign-report-range').textContent = [isPlacement ? directLabel : scope !== 'all' ? scopeNames[scope] : '', actualRange].filter(Boolean).join(' · ');
     const conversion = data.purchaseConversion;
-    const showConversion = conversion?.visits > 0;
+    const showConversion = hasPaidTraffic(item) && conversion?.visits > 0;
     $('campaign-conversion').hidden = !showConversion;
     if (showConversion) {
       $('campaign-conversion-rate').textContent = percentage.format(conversion.purchaseVisits / conversion.visits);
       $('campaign-conversion-count').textContent = 'Покупка в ' + format.format(conversion.purchaseVisits) + ' из ' +
         format.format(conversion.visits) + ' визитов';
+    }
+    const purchaseSources = data.purchaseSources;
+    const showSources = showConversion && scope === 'all' && purchaseSources?.paid && purchaseSources?.utm;
+    $('campaign-conversion-sources').hidden = !showSources;
+    if (showSources) {
+      for (const source of ['paid','utm']) {
+        const {visits, purchaseVisits} = purchaseSources[source];
+        const rate = visits ? ' · ' + percentage.format(purchaseVisits / visits) : '';
+        $('campaign-conversion-' + source).textContent = format.format(purchaseVisits) + ' из ' + format.format(visits) + rate;
+      }
     }
     const updated = $('campaign-updated');
     updated.hidden = !data.updatedAt;
@@ -310,7 +320,9 @@
     }
     const notes = [];
     if (data.sampled) notes.push('Данные по выборке' + (data.sampleShare > 0 ? ' (' + percentage.format(data.sampleShare) + ')' : ''));
-    if (showConversion && conversion.sampled && !data.sampled) notes.push('Конверсия в покупку рассчитана по выборке.');
+    if (showConversion && !data.sampled && (conversion.sampled || (showSources && (purchaseSources.paid.sampled || purchaseSources.utm.sampled)))) {
+      notes.push('Конверсия в покупку рассчитана по выборке.');
+    }
     if (data.goalUnavailable) notes.push('Метрика не приняла ID цели. Проверьте его в настройках счётчика.');
     $('campaign-sampling').hidden = !notes.length;
     $('campaign-sampling').textContent = notes.join(' · ');
