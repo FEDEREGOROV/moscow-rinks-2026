@@ -573,22 +573,76 @@
     }
   }
 
+  function fillSavedLinks(item) {
+    form.querySelectorAll('.campaign-social-extra,.campaign-imported-source').forEach(element => element.remove());
+    const savedReferences = (item?.references || []).map(reference => ({reference}));
+    for (const [platform, label] of Object.entries(platforms)) {
+      const field = form.elements.namedItem(platform);
+      field.value = item?.links?.[platform] || '';
+      field.oninput = null;
+      form.elements.namedItem(platform + '-publication').value = item?.publicationLinks?.[platform] || '';
+      let row = field.closest('.campaign-social-field');
+      const imported = savedReferences.filter(({reference}) => reference.platform === platform);
+      imported.forEach((saved, index) => {
+        if (index === 0 && !field.value) {
+          saved.field = field;
+        } else {
+          const extra = node('div', '', 'campaign-social-field campaign-social-extra');
+          const inputLabel = node('label', '', 'campaign-social-input');
+          const input = node('input');
+          input.type = 'url';
+          input.maxLength = 2000;
+          input.setAttribute('aria-label', label + ' — дополнительная сохранённая ссылка ' + (index + 1));
+          const hint = node('span', 'Сохранённая ссылка');
+          hint.setAttribute('aria-hidden', 'true');
+          inputLabel.append(hint, input);
+          extra.append(node('span', label + ' · ещё ссылка', 'campaign-social-channel'), inputLabel);
+          row.after(extra);
+          row = extra;
+          saved.field = input;
+        }
+        const {href, target} = saved.reference;
+        saved.original = target || href;
+        saved.field.value = saved.original;
+        if (target && href !== target) {
+          const source = node('small', 'Исходная ссылка ', 'campaign-imported-source');
+          const link = node('a', href, 'marketing-text-link');
+          link.href = href;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          source.append(link);
+          saved.field.after(source);
+          saved.field.oninput = () => { source.hidden = saved.field.value.trim() !== saved.original; };
+        }
+      });
+    }
+    return savedReferences;
+  }
+
+  function drawLinkedEditor(item) {
+    const block = $('campaign-linked-editor');
+    const attached = item ? linkedAds(item) : [];
+    block.hidden = !attached.length;
+    block.replaceChildren(...(attached.length ? [node('strong', 'Привязанная реклама'), ...attached.map(ad => node('p', [
+      ad.title, ad.paidMode === 'utm' && ad.paid ? 'UTM ' + ad.paid : '',
+      ad.group ? 'Группа ' + ad.group : '', ad.ad ? 'Объявление ' + ad.ad : '',
+      ad.goal ? 'Цель Метрики ' + ad.goal : '',
+    ].filter(Boolean).join(' · ')))] : []));
+  }
+
   function openEditor(item) {
     const isNews = !item || item.kind === 'news';
-    editing = {id:item?.id || crypto.randomUUID(), revision:item?.revision, kind:isNews ? 'news' : '', references:item?.references, relatedId:item?.relatedId};
     form.reset();
+    editing = {id:item?.id || crypto.randomUUID(), revision:item?.revision, kind:isNews ? 'news' : '', references:fillSavedLinks(item), relatedId:item?.relatedId};
     form.elements.namedItem('venue').value = item?.venue || venue;
     for (const key of ['title','from','to','saleFrom','landing','paid','goal','group','ad']) {
       form.elements.namedItem(key).value = item?.[key] ?? '';
     }
-    for (const platform of Object.keys(platforms)) {
-      form.elements.namedItem(platform).value = item?.links[platform] || '';
-      form.elements.namedItem(platform + '-publication').value = item?.publicationLinks?.[platform] || '';
-    }
     paidMode.value = item?.paidMode || 'utm';
     syncPaidFields();
+    drawLinkedEditor(item);
     form.elements.namedItem('landing').required = isNews;
-    form.querySelector('.campaign-form-dates').open = false;
+    form.querySelector('.campaign-form-dates').open = Boolean(item?.from || item?.to || item?.saleFrom);
     $('campaign-editor-title').textContent = !item ? 'Добавление новости' : isNews ? 'Редактирование новости' : 'Редактирование акции';
     $('campaign-title-label').textContent = isNews ? 'Название новости' : 'Название акции';
     $('campaign-landing-field-label').textContent = isNews ? 'Ссылка на новость' : 'Ссылка на страницу акции';
@@ -622,10 +676,17 @@
     const draft = editing;
     const data = new FormData(form);
     const values = Object.fromEntries(['venue','title','from','to','saleFrom','landing','paid','paidMode','goal','group','ad'].map(key => [key, data.get(key)]));
-    values.links = Object.fromEntries(Object.keys(platforms).map(platform => [platform, data.get(platform)]));
+    const importedFields = new Set(draft.references.map(saved => saved.field));
+    values.links = Object.fromEntries(Object.keys(platforms)
+      .filter(platform => !importedFields.has(form.elements.namedItem(platform)))
+      .map(platform => [platform, data.get(platform)]));
     values.publicationLinks = Object.fromEntries(Object.keys(platforms).map(platform => [platform, data.get(platform + '-publication')]));
     if (draft.kind) values.kind = draft.kind;
-    if (draft.references) values.references = draft.references;
+    if (draft.references.length) values.references = draft.references.flatMap(({reference, field, original}) => {
+      const edited = field.value.trim();
+      if (!edited) return [];
+      return [edited === original ? reference : {platform:reference.platform, href:edited, target:''}];
+    });
     if (draft.relatedId) values.relatedId = draft.relatedId;
     if (draft.revision) values.revision = draft.revision;
     $('campaign-save').disabled = true;

@@ -77,6 +77,10 @@
 .campaign-social-channel{font-size:13px;font-weight:700}
 .campaign-social-input{min-width:0}
 .campaign-social-input>span{display:none}
+.campaign-imported-source{display:block;margin:4px 0 0;color:var(--marketing-muted);font-size:11px;overflow-wrap:anywhere}
+.campaign-social-extra .campaign-social-channel{font-weight:500}
+.campaign-linked-editor{display:grid;gap:6px;margin:6px 0 10px;padding:8px 10px;border:1px solid var(--campaign-line);border-radius:7px;background:#f1f7f7;font-size:13px}
+.campaign-linked-editor p{margin:0;overflow-wrap:anywhere}
 .campaign-form-dates{margin-top:12px;font-size:13px;color:var(--campaign-accent)}
 .campaign-form-dates summary{width:fit-content;cursor:pointer}
 .campaign-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:8px}
@@ -131,6 +135,7 @@
   .campaign-social-columns{display:none}
   .campaign-social-field{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
   .campaign-social-channel{grid-column:1/-1}
+  .campaign-social-extra .campaign-social-input{grid-column:1/-1}
   .campaign-social-input>span{display:block;margin:0 0 4px;color:var(--marketing-muted);font-size:11px}
   .campaign-social-field input{font-size:13px}
   .marketing-source-table,.marketing-source-table tbody,.marketing-source-table tfoot{display:block}
