@@ -12,6 +12,7 @@
   const management = $('campaign-management');
   const editorStatus = $('campaign-form-status');
   const venueButtons = [...document.querySelectorAll('#campaigns [data-venue]')];
+  const catalogButtons = [...document.querySelectorAll('#campaigns [data-catalog-view]')];
   const shortcutButtons = [...document.querySelectorAll('#campaigns [data-quick-scope]')];
   const passwordKey = 'luzhniki-market-password-v1';
   const base = location.hostname === 'federegorov.github.io' ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site' : '';
@@ -35,6 +36,7 @@
   const refreshAfter = 5 * 60 * 1000;
   let campaigns = [];
   let venue = 'aqua';
+  let catalogView = 'all';
   let selected = null;
   let scope = 'all';
   let period = 'sale';
@@ -100,9 +102,15 @@
     return Boolean(item.paid);
   }
 
+  function initialScope(item) {
+    return item && hasPaidTraffic(item) && (catalogView === 'paid' || !socialLinks(item).length) ? 'paid' : 'all';
+  }
+
   function drawList() {
-    const items = campaigns.filter(item => item.venue === venue).sort((a, b) => b.from.localeCompare(a.from));
+    const items = campaigns.filter(item => item.venue === venue && (catalogView === 'all' || hasPaidTraffic(item)))
+      .sort((a, b) => b.from.localeCompare(a.from));
     for (const control of venueButtons) control.setAttribute('aria-pressed', String(control.dataset.venue === venue));
+    for (const control of catalogButtons) control.setAttribute('aria-pressed', String(control.dataset.catalogView === catalogView));
     if (!items.some(item => item.id === selected)) selected = null;
     const focused = document.activeElement;
     const focusedId = focused?.dataset.campaignId;
@@ -123,7 +131,9 @@
     placeDetail();
     if (detail.contains(focused)) focused.focus({preventScroll:true});
     restoredFocus?.focus({preventScroll:true});
-    $('campaign-list-status').textContent = items.length ? '' : 'Для этого объекта пока нет сохранённых акций.';
+    $('campaign-list-status').textContent = items.length ? '' : catalogView === 'paid'
+      ? 'Для этого объекта пока нет карточек с настроенной рекламой.'
+      : 'Для этого объекта пока нет сохранённых акций.';
   }
 
   function placeDetail() {
@@ -189,7 +199,11 @@
     $('campaign-media-ids').textContent = '';
     if (!item) return;
     $('campaign-name').textContent = item.title;
-    $('campaign-dates').textContent = item.from ? range(item.saleFrom || item.from, item.to) : 'Дата не указана';
+    const start = item.saleFrom || item.from;
+    $('campaign-dates').textContent = start ? (item.to ? range(start, item.to) : 'Данные с ' + date(start)) : 'Дата не указана';
+    const related = campaigns.find(entry => entry.id === item.relatedId && entry.venue === item.venue && entry.id !== item.id);
+    $('campaign-related').hidden = !related;
+    $('campaign-related-open').textContent = related?.title || '';
     const landing = $('campaign-landing');
     landing.hidden = !item.landing;
     if (item.landing) {
@@ -326,7 +340,7 @@
     }
     $('campaign-source-rows').replaceChildren(...rows);
     const total = $('campaign-total');
-    total.hidden = scope !== 'all';
+    total.hidden = scope !== 'all' && !(scope === 'paid' && initialScope(item) === 'paid');
     total.replaceChildren(...(total.hidden ? [] : [rowFor(data.totals, true)]));
     report.hidden = false;
   }
@@ -400,7 +414,6 @@
 
   function selectCampaign(id, nextVenue = venue) {
     selected = id;
-    scope = 'all';
     period = 'sale';
     if (venue !== nextVenue) {
       venue = nextVenue;
@@ -408,6 +421,7 @@
     } else {
       placeDetail();
     }
+    scope = initialScope(current());
     management.open = false;
     $('campaign-links').open = false;
     drawCase();
@@ -429,7 +443,7 @@
       const next = current();
       const changed = previous?.id !== next?.id || previous?.revision !== next?.revision;
       if (changed) {
-        if (previous?.id !== next?.id) {scope = 'all'; period = 'sale'}
+        if (previous?.id !== next?.id) {scope = initialScope(next); period = 'sale'}
         drawCase();
       }
       if (reportOnLoad) await loadReport({preserve:preserve && !changed});
@@ -440,13 +454,13 @@
   }
 
   function openEditor(item) {
-    editing = {id:item?.id || crypto.randomUUID(), revision:item?.revision, references:item?.references};
+    editing = {id:item?.id || crypto.randomUUID(), revision:item?.revision, references:item?.references, relatedId:item?.relatedId};
     form.reset();
     form.elements.namedItem('venue').value = item?.venue || venue;
     for (const key of ['title','from','to','saleFrom','landing','paid','goal','group','ad']) {
       form.elements.namedItem(key).value = item?.[key] ?? (key === 'from' || key === 'to' ? isoDay.format(new Date()) : '');
     }
-    for (const field of ['from', 'to']) form.elements.namedItem(field).required = !editing.references?.length;
+    form.elements.namedItem('from').required = !editing.references?.length;
     for (const platform of Object.keys(platforms)) form.elements.namedItem(platform).value = item?.links[platform] || '';
     paidMode.value = item?.paidMode || 'utm';
     syncPaidFields();
@@ -482,6 +496,7 @@
     const values = Object.fromEntries(['venue','title','from','to','saleFrom','landing','paid','paidMode','goal','group','ad'].map(key => [key, data.get(key)]));
     values.links = Object.fromEntries(Object.keys(platforms).map(platform => [platform, data.get(platform)]));
     if (draft.references) values.references = draft.references;
+    if (draft.relatedId) values.relatedId = draft.relatedId;
     if (draft.revision) values.revision = draft.revision;
     $('campaign-save').disabled = true;
     $('campaign-cancel').disabled = true;
@@ -491,6 +506,7 @@
       writeGeneration++;
       campaigns = [item, ...campaigns.filter(entry => entry.id !== item.id)].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
       closeEditor();
+      if (!hasPaidTraffic(item)) catalogView = 'all';
       if (item.venue === venue) drawList();
       selectCampaign(item.id, item.venue);
       $('campaign-list-status').textContent = 'Акция сохранена.';
@@ -505,6 +521,23 @@
   });
 
   for (const control of venueButtons) control.addEventListener('click', () => selectCampaign(null, control.dataset.venue));
+  for (const control of catalogButtons) control.addEventListener('click', () => {
+    if (catalogView === control.dataset.catalogView) return;
+    catalogView = control.dataset.catalogView;
+    drawList();
+    selectCampaign(selected);
+  });
+  $('campaign-related-open').addEventListener('click', () => {
+    const id = current()?.relatedId;
+    if (!id) return;
+    catalogView = 'all';
+    drawList();
+    const control = [...list.querySelectorAll('[data-campaign-id]')].find(button => button.dataset.campaignId === id);
+    if (!control) return;
+    selectCampaign(id);
+    control.focus({preventScroll:true});
+    control.scrollIntoView({block:'nearest'});
+  });
   periods.addEventListener('change', () => {
     period = periods.value;
     void loadReport();

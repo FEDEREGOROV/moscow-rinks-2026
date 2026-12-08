@@ -10,15 +10,15 @@
   <script src="section-nav.js?v=9" defer></script>
   <link rel="stylesheet" href="styles.css?v=78">
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="marketing.css?v=12">
+  <link rel="stylesheet" href="marketing.css?v=13">
   <link rel="stylesheet" href="marketing-social.css?v=6">
-  <script src="marketing.js?v=11" defer></script>
+  <script src="marketing.js?v=12" defer></script>
   <script src="marketing-social-chart.js?v=3" defer></script>
   <script src="marketing-social.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#social">К сводке</a>
-  <header class="topbar wrap"><span class="site-title">Маркетинг</span><nav aria-label="Разделы маркетинга"><a href="#social">Каналы</a><a href="#campaigns">Кампании</a><a href="#counters">Счётчики</a></nav></header>
+  <header class="topbar wrap"><span class="site-title">Маркетинг</span><nav aria-label="Разделы маркетинга"><a href="#social">Каналы</a><a href="#campaigns">Каталог</a><a href="#counters">Счётчики</a></nav></header>
   <main class="wrap" id="marketing">
     <section class="marketing-panel social-panel" id="social" aria-labelledby="social-title">
       <div class="marketing-panel-head social-header">
@@ -97,11 +97,15 @@
 
     <section class="marketing-panel" id="campaigns" aria-labelledby="campaign-title">
       <div class="campaign-index">
-        <h2 id="campaign-title">Акции и рекламные кампании</h2>
+        <h2 id="campaign-title">Каталог</h2>
         <div class="campaign-tabs" role="group" aria-label="Объект акции">
           <button type="button" class="marketing-button" data-venue="rink" aria-pressed="false">Каток</button>
           <button type="button" class="marketing-button" data-venue="aqua" aria-pressed="true">Аквакомплекс</button>
         </div>
+      </div>
+      <div class="campaign-catalog-tabs" role="group" aria-label="Вкладки каталога">
+        <button type="button" class="marketing-button" data-catalog-view="all" aria-pressed="true" aria-controls="campaign-list">Все</button>
+        <button type="button" class="marketing-button" data-catalog-view="paid" aria-pressed="false" aria-controls="campaign-list">Акции и рекламные кампании</button>
       </div>
       <p class="marketing-status" id="campaign-list-status" role="status"></p>
       <div id="campaign-detail">
@@ -113,6 +117,7 @@
           </div>
           <a class="marketing-text-link" id="campaign-landing" target="_blank" rel="noopener noreferrer" hidden><span id="campaign-landing-label">Новость</span> <span aria-hidden="true">↗</span></a>
         </div>
+        <p id="campaign-related" class="campaign-related" hidden>Похожая запись в каталоге <button type="button" class="marketing-text-link" id="campaign-related-open"></button></p>
         <div class="campaign-shortcut-filters" role="group" aria-label="Трафик по каналам">
           <button type="button" class="marketing-button" data-quick-scope="all" aria-pressed="true" aria-controls="campaign-report">Все источники</button>
           <button type="button" class="marketing-button" data-quick-scope="paid" aria-pressed="false" aria-controls="campaign-report">Рекламная кампания</button>
@@ -170,7 +175,7 @@
           <label>Объект<select name="venue" required><option value="rink">Каток</option><option value="aqua">Аквакомплекс</option></select></label>
           <label class="campaign-wide">Название акции<input name="title" maxlength="140" required></label>
           <label>Начало сбора трафика<input name="from" type="date" required></label>
-          <label>Конец сбора трафика<input name="to" type="date" required></label>
+          <label>Конец сбора трафика (если известен)<input name="to" type="date"></label>
           <label>Начало самой акции (если отличается)<input name="saleFrom" type="date"></label>
           <label class="campaign-wide">Ссылка на новость об акции<input name="landing" type="url" maxlength="2000" placeholder="https://"></label>
         </div>
