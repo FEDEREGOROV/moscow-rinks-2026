@@ -280,20 +280,6 @@
     };
   }
 
-  function conversionRow(label, {visits, purchaseVisits}, isBreakdown = false) {
-    const row = node('tr', '', isBreakdown ? 'campaign-conversion-row campaign-conversion-source' : 'campaign-conversion-row');
-    const heading = node('th', label);
-    heading.scope = 'row';
-    const details = node('td');
-    details.colSpan = 5;
-    details.append(
-      node('strong', visits ? percentage.format(purchaseVisits / visits) : '—'),
-      node('small', 'Покупка в ' + format.format(purchaseVisits) + ' из ' + format.format(visits) + ' визитов'),
-    );
-    row.append(heading, details);
-    return row;
-  }
-
   function renderReport(data, sources) {
     const item = current();
     const actualRange = item && (data.from !== (item.saleFrom || item.from) || data.to !== item.to) ? range(data.from, data.to) : '';
@@ -305,10 +291,9 @@
     $('campaign-table-title').textContent = isPlacement ? 'Рекламные площадки' : 'Трафик по источникам';
     $('campaign-source-heading').textContent = isPlacement ? 'Площадка' : 'Источник';
     $('campaign-report-range').textContent = [isPlacement ? directLabel : scope !== 'all' ? scopeNames[scope] : '', actualRange].filter(Boolean).join(' · ');
-    const conversion = data.purchaseConversion;
-    const showConversion = hasPaidTraffic(item) && conversion?.visits > 0;
-    const purchaseSources = data.purchaseSources;
-    const showSources = showConversion && scope === 'all' && purchaseSources?.paid && purchaseSources?.utm;
+    const showConversion = Object.hasOwn(data.totals, 'purchaseVisits');
+    const conversionHeading = $('campaign-conversion-heading');
+    conversionHeading.hidden = !showConversion;
     const updated = $('campaign-updated');
     updated.hidden = !data.updatedAt;
     if (data.updatedAt) updated.textContent = 'Обновлено ' + shortTime.format(new Date(data.updatedAt)) + ' МСК';
@@ -320,9 +305,6 @@
     }
     const notes = [];
     if (data.sampled) notes.push('Данные по выборке' + (data.sampleShare > 0 ? ' (' + percentage.format(data.sampleShare) + ')' : ''));
-    if (showConversion && !data.sampled && (conversion.sampled || (showSources && (purchaseSources.paid.sampled || purchaseSources.utm.sampled)))) {
-      notes.push('Конверсия в покупку рассчитана по выборке.');
-    }
     if (data.goalUnavailable) notes.push('Метрика не приняла ID цели. Проверьте его в настройках счётчика.');
     $('campaign-sampling').hidden = !notes.length;
     $('campaign-sampling').textContent = notes.join(' · ');
@@ -346,6 +328,11 @@
         ['bounce', 'Отказы', metrics.bounce],
         ['duration', 'Время на сайте', metrics.duration],
       ];
+      if (showConversion) {
+        const rate = source.visits > 0 && Number.isFinite(source.purchaseVisits)
+          ? percentage.format(source.purchaseVisits / source.visits) : '—';
+        cells.push(['conversion', conversionHeading.textContent, rate]);
+      }
       for (const [key, cellLabel, value] of cells) {
         const cell = node('td', '', 'campaign-cell-' + key);
         cell.dataset.label = cellLabel;
@@ -367,23 +354,14 @@
     if (!rows.length) {
       const empty = node('tr', '', 'campaign-empty-row');
       const message = node('td', data.totals.visits ? 'Разбивки за этот период нет.' : 'За этот период визитов нет.');
-      message.colSpan = 6;
+      message.colSpan = showConversion ? 7 : 6;
       empty.append(message);
       rows.push(empty);
     }
     $('campaign-source-rows').replaceChildren(...rows);
-    const footer = [];
-    if (scope === 'all' || (scope === 'paid' && (catalogView === 'paid' || !socialLinks(item).length))) {
-      footer.push(rowFor(data.totals, true));
-    }
-    if (showConversion) footer.push(conversionRow('Конверсия в покупку', conversion));
-    if (showSources) {
-      footer.push(conversionRow('Из рекламы', purchaseSources.paid, true));
-      footer.push(conversionRow('По UTM-ссылкам соцсетей', purchaseSources.utm, true));
-    }
     const total = $('campaign-total');
-    total.hidden = !footer.length;
-    total.replaceChildren(...footer);
+    total.hidden = scope !== 'all' && !showConversion && !(scope === 'paid' && (catalogView === 'paid' || !socialLinks(item).length));
+    total.replaceChildren(...(total.hidden ? [] : [rowFor(data.totals, true)]));
     report.hidden = false;
   }
 
