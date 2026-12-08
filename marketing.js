@@ -280,6 +280,20 @@
     };
   }
 
+  function conversionRow(label, {visits, purchaseVisits}, isBreakdown = false) {
+    const row = node('tr', '', isBreakdown ? 'campaign-conversion-row campaign-conversion-source' : 'campaign-conversion-row');
+    const heading = node('th', label);
+    heading.scope = 'row';
+    const details = node('td');
+    details.colSpan = 5;
+    details.append(
+      node('strong', visits ? percentage.format(purchaseVisits / visits) : '—'),
+      node('small', 'Покупка в ' + format.format(purchaseVisits) + ' из ' + format.format(visits) + ' визитов'),
+    );
+    row.append(heading, details);
+    return row;
+  }
+
   function renderReport(data, sources) {
     const item = current();
     const actualRange = item && (data.from !== (item.saleFrom || item.from) || data.to !== item.to) ? range(data.from, data.to) : '';
@@ -293,22 +307,8 @@
     $('campaign-report-range').textContent = [isPlacement ? directLabel : scope !== 'all' ? scopeNames[scope] : '', actualRange].filter(Boolean).join(' · ');
     const conversion = data.purchaseConversion;
     const showConversion = hasPaidTraffic(item) && conversion?.visits > 0;
-    $('campaign-conversion').hidden = !showConversion;
-    if (showConversion) {
-      $('campaign-conversion-rate').textContent = percentage.format(conversion.purchaseVisits / conversion.visits);
-      $('campaign-conversion-count').textContent = 'Покупка в ' + format.format(conversion.purchaseVisits) + ' из ' +
-        format.format(conversion.visits) + ' визитов';
-    }
     const purchaseSources = data.purchaseSources;
     const showSources = showConversion && scope === 'all' && purchaseSources?.paid && purchaseSources?.utm;
-    $('campaign-conversion-sources').hidden = !showSources;
-    if (showSources) {
-      for (const source of ['paid','utm']) {
-        const {visits, purchaseVisits} = purchaseSources[source];
-        const rate = visits ? ' · ' + percentage.format(purchaseVisits / visits) : '';
-        $('campaign-conversion-' + source).textContent = format.format(purchaseVisits) + ' из ' + format.format(visits) + rate;
-      }
-    }
     const updated = $('campaign-updated');
     updated.hidden = !data.updatedAt;
     if (data.updatedAt) updated.textContent = 'Обновлено ' + shortTime.format(new Date(data.updatedAt)) + ' МСК';
@@ -372,9 +372,18 @@
       rows.push(empty);
     }
     $('campaign-source-rows').replaceChildren(...rows);
+    const footer = [];
+    if (scope === 'all' || (scope === 'paid' && (catalogView === 'paid' || !socialLinks(item).length))) {
+      footer.push(rowFor(data.totals, true));
+    }
+    if (showConversion) footer.push(conversionRow('Конверсия в покупку', conversion));
+    if (showSources) {
+      footer.push(conversionRow('Из рекламы', purchaseSources.paid, true));
+      footer.push(conversionRow('По UTM-ссылкам соцсетей', purchaseSources.utm, true));
+    }
     const total = $('campaign-total');
-    total.hidden = scope !== 'all' && !(scope === 'paid' && (catalogView === 'paid' || !socialLinks(item).length));
-    total.replaceChildren(...(total.hidden ? [] : [rowFor(data.totals, true)]));
+    total.hidden = !footer.length;
+    total.replaceChildren(...footer);
     report.hidden = false;
   }
 

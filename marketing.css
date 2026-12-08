@@ -76,18 +76,17 @@
 .campaign-report h4{margin:0;color:var(--campaign-ink);font-size:15px}
 .campaign-table-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin-bottom:7px}
 #campaign-report-range{margin:0;font-size:12px;overflow-wrap:anywhere}
-.campaign-conversion{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;width:fit-content;margin:0 0 10px;padding:7px 10px;border:1px solid #cfe2df;border-radius:7px;background:#f2f9f7;color:var(--campaign-ink);font-size:13px}
-.campaign-conversion strong{color:var(--campaign-accent);font-size:16px;font-variant-numeric:tabular-nums}
-.campaign-conversion small{color:var(--marketing-muted);font-size:12px}
-.campaign-conversion-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;flex-basis:100%;margin:4px 0 0;padding-top:6px;border-top:1px solid #d5e7e2;font-size:12px}
-.campaign-conversion-sources dt{font-weight:700}
-.campaign-conversion-sources dd{margin:0;color:var(--marketing-muted);font-variant-numeric:tabular-nums}
 .campaign-report .table-scroll{border:0;border-radius:0;box-shadow:none}
 .marketing-source-table th,.marketing-source-table td{padding:10px clamp(7px,1vw,12px);border-bottom:1px solid var(--campaign-line);text-align:right;color:var(--campaign-ink);font-variant-numeric:tabular-nums}
 .marketing-source-table thead th{background:#f3f7f8;color:#49616d;font-size:12px}
 .marketing-source-table th:first-child{width:29%;text-align:left;overflow-wrap:anywhere}
 .marketing-source-table tbody th{font-weight:700}
 .marketing-source-table tfoot{background:#edf6f5;font-weight:700}
+.marketing-source-table .campaign-conversion-row{background:#f4faf8}
+.marketing-source-table .campaign-conversion-row td{text-align:left}
+.campaign-conversion-row strong{color:var(--campaign-accent)}
+.campaign-conversion-row small{margin-left:8px;color:var(--marketing-muted);font-size:12px;font-weight:500}
+.marketing-source-table .campaign-conversion-source th{font-weight:600}
 .marketing-source-table tbody tr{--campaign-source-color:#64818a}
 .marketing-source-table tbody tr:hover{background:#f3f8f8}
 .marketing-source-table .campaign-source-undefined{background:#f8fafb}
@@ -112,6 +111,8 @@
   .marketing-source-table tbody tr:last-child{border-bottom:0}
   .marketing-source-table :is(tbody,tfoot) th,.marketing-source-table td{padding:0;border:0;text-align:left}
   .marketing-source-table :is(tbody,tfoot) th[scope=row]{grid-column:span 2;width:auto}
+  .marketing-source-table tfoot .campaign-conversion-row :is(th,td){grid-column:1/-1}
+  .marketing-source-table tfoot .campaign-conversion-row{gap:3px}
   .marketing-source-table .campaign-cell-visits{text-align:right}
   .marketing-source-table .campaign-cell-share{display:flex;align-items:center;gap:6px;grid-column:1/-1}
   .campaign-share-track{order:1;flex:1;width:auto;margin:0}
