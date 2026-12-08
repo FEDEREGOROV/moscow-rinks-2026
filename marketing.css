@@ -31,13 +31,20 @@
 .campaign-shortcut-filters .marketing-button[aria-pressed=true]{border-bottom-color:var(--campaign-accent);color:var(--campaign-accent)}
 .campaign-list{margin:12px 0 0;padding:0;list-style:none}
 .campaign-list>li{border-bottom:1px solid var(--campaign-line)}
+.campaign-list>li:has(>#campaign-detail){margin:8px 0 12px;border:1px solid #c5d9de;border-radius:12px;background:#eef5f7;box-shadow:0 3px 10px #1839450d}
 .campaign-list-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:5px;background:#fff;color:var(--campaign-ink);font:inherit;font-size:14px;font-weight:650;text-align:left;overflow-wrap:anywhere}
 .campaign-list-toggle::after{content:"";flex:none;width:7px;height:7px;margin:0 3px 4px 0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
-.campaign-list-toggle:is(:hover,[aria-expanded=true]){background:#edf6f5;color:var(--campaign-accent)}
+.campaign-list-toggle:hover{background:#edf6f5;color:var(--campaign-accent)}
+.campaign-list-toggle:focus-visible{outline:2px solid var(--campaign-accent);outline-offset:-3px}
+.campaign-list-toggle[aria-expanded=true]{min-height:48px;border-radius:11px 11px 0 0;background:#163f4e;color:#fff}
+.campaign-list-toggle[aria-expanded=true]:focus-visible{outline-color:#a6e4e6}
 .campaign-list-toggle[aria-expanded=true]::after{margin-bottom:0;transform:rotate(225deg)}
-.campaign-list #campaign-detail{padding:0 10px 12px}
-.campaign-list .campaign-case{margin-top:10px}
-.campaign-list .campaign-heading{margin-bottom:5px}
+.campaign-list #campaign-detail{padding:0 clamp(10px,1.4vw,18px) 14px}
+.campaign-list .campaign-case{margin-top:12px}
+.campaign-list .campaign-heading{margin-bottom:8px}
+.campaign-list .campaign-report .table-scroll{border:1px solid #cddfe3;border-radius:8px}
+.campaign-list .campaign-report .marketing-source-table thead th{background:#e2eef2}
+.campaign-list .campaign-report .marketing-source-table tfoot{background:#e5f2ef}
 .campaign-editor{margin-top:13px;padding:14px;border:1px solid var(--marketing-line);border-radius:9px;background:#f8fafc}
 .campaign-editor fieldset{margin:12px 0;padding:10px 12px 12px;min-width:0;border:1px solid var(--marketing-line);border-radius:8px;background:#fff}
 .campaign-editor legend{padding:0 6px;color:var(--marketing-text);font-weight:750}

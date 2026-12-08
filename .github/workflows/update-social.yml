@@ -8,7 +8,8 @@ on:
       - scripts/collect_social.py
       - tests/test_collect_social.py
   schedule:
-    - cron: '37 6 * * *'
+    - cron: '0 9 * * *'
+      timezone: Europe/Moscow
   workflow_dispatch:
 
 permissions:
