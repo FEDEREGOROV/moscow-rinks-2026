@@ -25,7 +25,9 @@ def get_token():
 
 def sync_step(token):
     request = urllib.request.Request(
-        SYNC_URL, method="POST", headers={"Authorization": "Bearer " + token},
+        SYNC_URL,
+        method="POST",
+        headers={"Authorization": "Bearer " + token, "User-Agent": "Luzhniki-Campaign-Reports/1.0", "Accept": "application/json"},
     )
     with urllib.request.urlopen(request, timeout=90) as response:
         return json.load(response)
@@ -44,7 +46,9 @@ def main():
             progress = sync_step(token)
         except urllib.error.HTTPError as error:
             if error.code == 401 or error.code < 500 or failures >= 4:
-                raise RuntimeError(f"Server rejected the update (HTTP {error.code}).") from None
+                challenge = error.headers.get("cf-mitigated", "")
+                content_type = error.headers.get_content_type()
+                raise RuntimeError(f"Server rejected the update (HTTP {error.code}, {content_type}, {challenge or 'no challenge header'}).") from None
             failures += 1
             time.sleep(5 * failures)
             continue
