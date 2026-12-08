@@ -5,6 +5,11 @@ on:
     - cron: '0 9 * * *'
       timezone: Europe/Moscow
   workflow_dispatch:
+    inputs:
+      refresh_id:
+        description: Manual refresh request created by the marketing site
+        type: string
+        required: false
   push:
     branches: [main]
     paths:
@@ -28,4 +33,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Save daily campaign reports
+        env:
+          CAMPAIGN_REFRESH_ID: ${{ inputs.refresh_id }}
         run: python3 scripts/update_campaign_metrics.py

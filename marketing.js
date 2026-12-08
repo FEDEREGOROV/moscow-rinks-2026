@@ -9,6 +9,7 @@
   const detail = $('campaign-detail');
   const scopes = $('campaign-scopes');
   const logs = $('campaign-logs');
+  const update = $('campaign-update');
   const management = $('campaign-management');
   const editorStatus = $('campaign-form-status');
   const venueButtons = [...document.querySelectorAll('#campaigns [data-venue]')];
@@ -431,27 +432,38 @@
     }
   }
 
-  $('campaign-logs-open').addEventListener('click', async () => {
-    if (!logs.open) logs.showModal();
+  let logPoll;
+  let logGeneration = 0;
+  let trackingUpdate = false;
+  let sendingUpdate = false;
+  const runIsActive = run => !run.finishedAt && Date.now() - Date.parse(run.lastReportAt || run.startedAt) < 20 * 60 * 1000;
+
+  async function loadLogs() {
+    clearTimeout(logPoll);
+    const generation = ++logGeneration;
     const state = $('campaign-logs-status');
     const runList = $('campaign-log-runs');
     const issues = $('campaign-log-issues');
-    state.textContent = 'Загружаем журнал…';
-    runList.replaceChildren();
-    issues.hidden = true;
     try {
-      const {runs, issues:errors} = await api('/api/campaign-metrics-logs');
+      const {runs, issues:errors, pending} = await api('/api/campaign-metrics-logs');
+      if (generation !== logGeneration) return;
       const [today, hour] = moscowCalendar.format(new Date()).split(' ');
       const latest = runs[0];
-      state.textContent = !latest ? 'Сбор ещё не запускался.' :
-        latest.day !== today && Number(hour) >= 9 ? 'Сегодняшний сбор ещё не зарегистрирован.' : '';
+      const queued = Boolean(pending && !pending.error);
+      const active = runs.some(runIsActive);
+      const scheduledToday = runs.some(run => run.day === today);
+      update.disabled = sendingUpdate || queued || active;
+      state.textContent = queued ? 'Обновление поставлено в очередь.' :
+        active ? 'Каталог обновляется. Прогресс виден в журнале.' :
+        pending?.error || (!latest ? 'Сбор ещё не запускался.' :
+          !scheduledToday && Number(hour) >= 9 ? 'Сегодняшний автоматический сбор ещё не зарегистрирован.' : '');
       runList.replaceChildren(...runs.map(run => {
         const row = node('li');
-        const date = node('time', shortTime.format(new Date(run.startedAt)) + ' МСК');
+        const source = run.day.includes('#') ? 'Вручную' : 'Автоматически';
+        const date = node('time', shortTime.format(new Date(run.startedAt)) + ' МСК · ' + source);
         date.dateTime = run.startedAt;
-        const recentlyActive = Date.now() - Date.parse(run.lastReportAt || run.startedAt) < 20 * 60 * 1000;
         const name = run.finishedAt ? (run.failed ? 'Завершено с ошибками' : 'Завершено') :
-          recentlyActive ? 'Идёт сбор' : 'Сбор прерван';
+          runIsActive(run) ? 'Идёт сбор' : 'Сбор прерван';
         const count = 'Готово ' + format.format(run.saved) + ' из ' + format.format(run.total) +
           (run.failed ? ' · ошибок ' + format.format(run.failed) : '');
         row.append(date, node('strong', name), node('span', count));
@@ -460,7 +472,42 @@
       issues.hidden = !errors.length;
       $('campaign-log-errors').replaceChildren(...errors.map(entry =>
         node('li', [entry.title, scopeNames[entry.scope], entry.error].filter(Boolean).join(' · '))));
+      if (queued || active) {
+        trackingUpdate = true;
+        logPoll = setTimeout(loadLogs, 12000);
+      } else if (trackingUpdate && !sendingUpdate) {
+        trackingUpdate = false;
+        if (latest?.finishedAt) void loadList({preserve:true});
+      }
     } catch (error) {
+      if (generation !== logGeneration) return;
+      state.textContent = error.message + (trackingUpdate ? ' Повторим проверку журнала.' : '');
+      if (trackingUpdate) logPoll = setTimeout(loadLogs, 12000);
+    }
+  }
+
+  $('campaign-logs-open').addEventListener('click', () => {
+    if (!logs.open) logs.showModal();
+    $('campaign-logs-status').textContent = 'Загружаем журнал…';
+    void loadLogs();
+  });
+
+  update.addEventListener('click', async () => {
+    clearTimeout(logPoll);
+    logGeneration++;
+    sendingUpdate = true;
+    update.disabled = true;
+    if (!logs.open) logs.showModal();
+    const state = $('campaign-logs-status');
+    state.textContent = 'Запускаем обновление каталога…';
+    try {
+      await api('/api/campaign-metrics-logs', {method:'POST'});
+      sendingUpdate = false;
+      trackingUpdate = true;
+      await loadLogs();
+    } catch (error) {
+      sendingUpdate = false;
+      update.disabled = false;
       state.textContent = error.message;
     }
   });

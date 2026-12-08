@@ -24,8 +24,10 @@ def get_token():
 
 
 def sync_step(token):
+    refresh_id = os.environ.get("CAMPAIGN_REFRESH_ID")
+    url = SYNC_URL + "?" + urllib.parse.urlencode({"refresh": refresh_id}) if refresh_id else SYNC_URL
     request = urllib.request.Request(
-        SYNC_URL,
+        url,
         method="POST",
         headers={"Authorization": "Bearer " + token, "User-Agent": "Luzhniki-Campaign-Reports/1.0", "Accept": "application/json"},
     )

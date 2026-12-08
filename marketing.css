@@ -30,6 +30,8 @@
 #campaign-log-errors li{margin:6px 0;overflow-wrap:anywhere}
 .campaign-tabs .marketing-button{min-height:34px;font-size:13px;color:var(--campaign-ink)}
 .campaign-tabs .marketing-button:is(:hover,[aria-pressed=true]){border-color:#b9d9d7;background:#eff8f7;color:var(--campaign-accent)}
+.campaign-update-actions .marketing-button.is-primary{border-color:var(--campaign-accent);background:var(--campaign-accent);color:#fff}
+.campaign-update-actions .marketing-button.is-primary:hover{background:#07595d}
 .campaign-catalog-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .campaign-catalog-tabs .marketing-button{min-height:36px;color:var(--campaign-ink);font-size:13px}
 .campaign-catalog-tabs .marketing-button:hover{background:#edf6f5;border-color:#a9ccce}
