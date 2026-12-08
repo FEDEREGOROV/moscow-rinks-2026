@@ -19,6 +19,15 @@
 #campaigns{--campaign-ink:#192f3b;--campaign-accent:#086a6e;--campaign-line:#dce7e7}
 .campaign-index,.campaign-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px}
 .campaign-index{padding-bottom:12px;border-bottom:1px solid var(--campaign-line)}
+#campaign-updated::before{content:' · '}
+#campaign-logs{width:min(640px,calc(100% - 24px));max-height:85vh;padding:18px;border:1px solid var(--campaign-line);border-radius:12px;background:#fff;color:var(--campaign-ink);box-shadow:0 12px 40px #173a4a33}
+#campaign-logs::backdrop{background:#102a4090}
+#campaign-log-runs{margin:12px 0;padding:0;list-style:none}
+#campaign-log-runs li{padding:9px 0;border-top:1px solid var(--campaign-line);font-size:13px}
+#campaign-log-runs time,#campaign-log-runs strong{display:block}
+#campaign-log-issues{font-size:13px}
+#campaign-log-errors{padding-left:20px}
+#campaign-log-errors li{margin:6px 0;overflow-wrap:anywhere}
 .campaign-tabs .marketing-button{min-height:34px;font-size:13px;color:var(--campaign-ink)}
 .campaign-tabs .marketing-button:is(:hover,[aria-pressed=true]){border-color:#b9d9d7;background:#eff8f7;color:var(--campaign-accent)}
 .campaign-catalog-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}

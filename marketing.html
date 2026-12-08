@@ -10,9 +10,9 @@
   <script src="section-nav.js?v=9" defer></script>
   <link rel="stylesheet" href="styles.css?v=78">
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="marketing.css?v=18">
+  <link rel="stylesheet" href="marketing.css?v=19">
   <link rel="stylesheet" href="marketing-social.css?v=6">
-  <script src="marketing.js?v=19" defer></script>
+  <script src="marketing.js?v=20" defer></script>
   <script src="marketing-social-chart.js?v=3" defer></script>
   <script src="marketing-social.js?v=6" defer></script>
 </head>
@@ -101,8 +101,22 @@
         <div class="campaign-tabs" role="group" aria-label="Объект акции">
           <button type="button" class="marketing-button" data-venue="rink" aria-pressed="false">Каток</button>
           <button type="button" class="marketing-button" data-venue="aqua" aria-pressed="true">Аквакомплекс</button>
+          <button type="button" class="marketing-button" id="campaign-logs-open" aria-haspopup="dialog" aria-controls="campaign-logs">Логи</button>
         </div>
       </div>
+      <dialog id="campaign-logs" aria-labelledby="campaign-logs-title">
+        <header class="marketing-panel-head">
+          <h3 id="campaign-logs-title">Логи обновления отчётов</h3>
+          <form method="dialog"><button class="marketing-button" autofocus>Закрыть</button></form>
+        </header>
+        <p>Плановый сбор ежедневно в 09:00 МСК.</p>
+        <p id="campaign-logs-status" role="status"></p>
+        <ol id="campaign-log-runs"></ol>
+        <details id="campaign-log-issues" hidden>
+          <summary>Ошибки последнего запуска</summary>
+          <ul id="campaign-log-errors"></ul>
+        </details>
+      </dialog>
       <div class="campaign-catalog-tabs" role="group" aria-label="Вкладки каталога">
         <button type="button" class="marketing-button" data-catalog-view="all" aria-pressed="true" aria-controls="campaign-list">Все</button>
         <button type="button" class="marketing-button" data-catalog-view="paid" aria-pressed="false" aria-controls="campaign-list">Акции и рекламные кампании</button>
@@ -113,7 +127,7 @@
         <div class="campaign-heading">
           <div>
             <h3 id="campaign-name" class="sr-only"></h3>
-            <p id="campaign-dates"></p>
+            <p>За всё время <span id="campaign-updated" hidden></span></p>
           </div>
           <a class="marketing-text-link" id="campaign-landing" target="_blank" rel="noopener noreferrer" hidden><span id="campaign-landing-label">Новость</span> <span aria-hidden="true">↗</span></a>
         </div>
@@ -146,16 +160,14 @@
           <button id="campaign-add" type="button" class="marketing-button is-primary" disabled>Добавить акцию</button>
           <button id="campaign-edit" type="button" class="marketing-button" hidden>Редактировать</button>
           <button id="campaign-delete" type="button" class="marketing-button campaign-delete" hidden>Удалить акцию</button>
-          <button id="campaign-refresh" type="button" class="marketing-button" hidden>Обновить данные</button>
+          <button id="campaign-refresh" type="button" class="marketing-button" hidden>Проверить отчёт</button>
           <button id="campaign-list-retry" type="button" class="marketing-button" hidden>Повторить загрузку</button>
         </div>
         <div id="campaign-options" class="campaign-fields" hidden>
           <label>Источник<select id="campaign-scopes"></select></label>
-          <label id="campaign-periods" hidden>Период отчёта<select id="campaign-period"><option value="sale">Дни акции</option><option value="full">Весь период продвижения</option></select></label>
         </div>
         <p id="campaign-media-ids"></p>
         <p id="campaign-goal-total" hidden></p>
-        <p id="campaign-updated" hidden></p>
         <details class="campaign-links" id="campaign-links" hidden>
           <summary>Ссылки и UTM-метки</summary>
           <div class="table-scroll">
@@ -173,8 +185,8 @@
         <div class="campaign-fields">
           <label>Объект<select name="venue" required><option value="rink">Каток</option><option value="aqua">Аквакомплекс</option></select></label>
           <label class="campaign-wide">Название акции<input name="title" maxlength="140" required></label>
-          <label>Начало сбора трафика<input name="from" type="date" required></label>
-          <label>Конец сбора трафика (если известен)<input name="to" type="date"></label>
+          <label>Начало продвижения (если известно)<input name="from" type="date"></label>
+          <label>Окончание продвижения (если известно)<input name="to" type="date"></label>
           <label>Начало самой акции (если отличается)<input name="saleFrom" type="date"></label>
           <label class="campaign-wide">Ссылка на новость об акции<input name="landing" type="url" maxlength="2000" placeholder="https://"></label>
         </div>

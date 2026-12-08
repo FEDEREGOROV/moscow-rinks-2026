@@ -8,7 +8,7 @@
   const list = $('campaign-list');
   const detail = $('campaign-detail');
   const scopes = $('campaign-scopes');
-  const periods = $('campaign-period');
+  const logs = $('campaign-logs');
   const management = $('campaign-management');
   const editorStatus = $('campaign-form-status');
   const venueButtons = [...document.querySelectorAll('#campaigns [data-venue]')];
@@ -30,16 +30,14 @@
   const paidMode = form.elements.namedItem('paidMode');
   const format = new Intl.NumberFormat('ru-RU');
   const percentage = new Intl.NumberFormat('ru-RU', {style:'percent', maximumFractionDigits:1});
-  const calendar = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'Europe/Moscow'});
   const shortTime = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', timeZone:'Europe/Moscow'});
-  const isoDay = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow'});
+  const moscowCalendar = new Intl.DateTimeFormat('sv-SE', {year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',timeZone:'Europe/Moscow',hourCycle:'h23'});
   const refreshAfter = 5 * 60 * 1000;
   let campaigns = [];
   let venue = 'aqua';
   let catalogView = 'all';
   let selected = null;
   let scope = 'all';
-  let period = 'sale';
   let editing;
   let deleting = false;
   let writeGeneration = 0;
@@ -58,14 +56,6 @@
     const item = node('option', label);
     item.value = value;
     return item;
-  }
-
-  function date(value) {
-    return calendar.format(new Date(value + 'T09:00:00Z'));
-  }
-
-  function range(from, to) {
-    return calendar.formatRange(new Date(from + 'T09:00:00Z'), new Date(to + 'T09:00:00Z'));
   }
 
   function duration(value) {
@@ -96,6 +86,18 @@
     ...socialPlatforms(item).map(platform => ({platform, href:item.links[platform]})),
     ...(item.references || []),
   ];
+
+  function hasReusedSocialLink(item) {
+    if (scope === 'paid') return false;
+    const tagKey = ({href, target}) => {
+      const url = new URL(target || href);
+      return JSON.stringify([url.origin, url.pathname, ...['source', 'medium', 'campaign', 'content', 'term']
+        .map(tag => url.searchParams.get('utm_' + tag) || '')]);
+    };
+    const activeKeys = new Set(socialLinks(item).filter(link => scope === 'all' || scope === 'smm' || link.platform === scope).map(tagKey));
+    return activeKeys.size > 0 && campaigns.some(other => other.id !== item.id && other.venue === item.venue &&
+      socialLinks(other).some(link => activeKeys.has(tagKey(link))));
+  }
   function hasOwnPaidTraffic(item) {
     if (item.paidMode === 'direct-ad') return Boolean(item.ad);
     if (item.paidMode === 'direct-group') return Boolean(item.group);
@@ -130,7 +132,6 @@
       control.dataset.campaignId = item.id;
       control.setAttribute('aria-expanded', 'false');
       control.setAttribute('aria-controls', detail.id);
-      control.setAttribute('aria-description', item.from ? date(item.from) : 'Дата не указана');
       if (item.id === focusedId) restoredFocus = control;
       row.append(control);
       return row;
@@ -207,16 +208,12 @@
     $('campaign-media-ids').textContent = '';
     if (!item) return;
     $('campaign-name').textContent = item.title;
-    const start = item.saleFrom || item.from;
-    $('campaign-dates').textContent = start ? (item.to ? range(start, item.to) : 'Данные с ' + date(start)) : 'Дата не указана';
     const landing = $('campaign-landing');
     landing.hidden = !item.landing;
     if (item.landing) {
       landing.href = item.landing;
       $('campaign-landing-label').textContent = new URL(item.landing).pathname.startsWith('/news/') ? 'Новость' : 'Страница';
     }
-    $('campaign-periods').hidden = !item.saleFrom;
-    periods.value = period;
     const mediaIds = [
       item.group ? 'Группа ' + item.group : '',
       item.ad ? 'Объявление ' + item.ad : '',
@@ -282,7 +279,6 @@
 
   function renderReport(data, sources) {
     const item = current();
-    const actualRange = item && (data.from !== (item.saleFrom || item.from) || data.to !== item.to) ? range(data.from, data.to) : '';
     const isPlacement = data.dimensionKind === 'placement';
     const ids = [item, ...linkedAds(item)].map(entry => entry.paidMode === 'direct-ad' ? entry.ad : entry.group).filter(Boolean);
     const directLabel = ids.length === 1
@@ -290,7 +286,7 @@
       : 'Яндекс Директ';
     $('campaign-table-title').textContent = isPlacement ? 'Рекламные площадки' : 'Трафик по источникам';
     $('campaign-source-heading').textContent = isPlacement ? 'Площадка' : 'Источник';
-    $('campaign-report-range').textContent = [isPlacement ? directLabel : scope !== 'all' ? scopeNames[scope] : '', actualRange].filter(Boolean).join(' · ');
+    $('campaign-report-range').textContent = isPlacement ? directLabel : scope !== 'all' ? scopeNames[scope] : '';
     const showConversion = Object.hasOwn(data.totals, 'purchaseVisits');
     const conversionHeading = $('campaign-conversion-heading');
     conversionHeading.hidden = !showConversion;
@@ -306,6 +302,7 @@
     const notes = [];
     if (data.sampled) notes.push('Данные по выборке' + (data.sampleShare > 0 ? ' (' + percentage.format(data.sampleShare) + ')' : ''));
     if (data.goalUnavailable) notes.push('Метрика не приняла ID цели. Проверьте его в настройках счётчика.');
+    if (hasReusedSocialLink(item)) notes.push('Эта UTM-ссылка есть и в другой карточке. Метрика учитывает переходы по ней вместе.');
     $('campaign-sampling').hidden = !notes.length;
     $('campaign-sampling').textContent = notes.join(' · ');
     const rowFor = (source, isTotal = false) => {
@@ -376,16 +373,6 @@
     refresh.disabled = false;
     checkedAt = Date.now();
     if (!item) return;
-    const start = period === 'sale' && item.saleFrom ? item.saleFrom : item.from;
-    const hasLinkedAds = (scope === 'all' || scope === 'paid') && linkedAds(item).some(ad => ad.from && ad.from <= isoDay.format(new Date()));
-    if (!start && !hasLinkedAds) {
-      status.textContent = 'Для отчёта укажите дату в карточке акции.';
-      return;
-    }
-    if (start > isoDay.format(new Date()) && !hasLinkedAds) {
-      status.textContent = 'Сбор начнётся ' + date(start) + '.';
-      return;
-    }
     const links = socialLinks(item);
     const hasSocial = links.length > 0;
     const hasPaid = hasPaidTraffic(item);
@@ -399,17 +386,28 @@
     const request = new AbortController();
     activeRequest = request;
     refresh.disabled = true;
-    status.textContent = 'Загрузка данных Метрики…';
+    status.textContent = 'Открываем сохранённый отчёт…';
     try {
       let offset = 1;
       let firstPage;
       const sources = new Map();
       while (offset) {
-        const query = new URLSearchParams({report:'campaign', venue:item.venue, campaignId:item.id, scope, period, offset});
+        const query = new URLSearchParams({report:'campaign', venue:item.venue, campaignId:item.id, scope, period:'lifetime', offset});
         const data = await api('/api/metrica?' + query, {signal:request.signal});
         if (request.signal.aborted) return;
         if (data.campaignId === item.id && data.state === 'unconfigured') {
           status.textContent = 'Для этой подборки ссылок нет однозначной UTM-разметки.';
+          return;
+        }
+        if (data.campaignId === item.id && data.state === 'upcoming') {
+          status.textContent = 'Продвижение ещё не началось.';
+          return;
+        }
+        if (data.campaignId === item.id && ['waiting', 'failed'].includes(data.state)) {
+          report.hidden = true;
+          status.textContent = data.state === 'failed'
+            ? 'Отчёт ещё не сохранён. Причина в логах обновления.'
+            : 'Отчёт появится после планового обновления.';
           return;
         }
         if (data.campaignId !== item.id || data.counterId !== counters[item.venue] ||
@@ -424,7 +422,7 @@
       status.textContent = '';
     } catch (error) {
       if (!request.signal.aborted) status.textContent = error.name === 'TimeoutError' || error.name === 'TypeError'
-        ? 'Нет связи с сервером аналитики. Попробуйте обновить отчёт.' : error.message;
+        ? 'Нет связи с хранилищем отчётов. Попробуйте ещё раз.' : error.message;
     } finally {
       if (activeRequest === request) {
         activeRequest = null;
@@ -433,9 +431,41 @@
     }
   }
 
+  $('campaign-logs-open').addEventListener('click', async () => {
+    if (!logs.open) logs.showModal();
+    const state = $('campaign-logs-status');
+    const runList = $('campaign-log-runs');
+    const issues = $('campaign-log-issues');
+    state.textContent = 'Загружаем журнал…';
+    runList.replaceChildren();
+    issues.hidden = true;
+    try {
+      const {runs, issues:errors} = await api('/api/campaign-metrics-logs');
+      const [today, hour] = moscowCalendar.format(new Date()).split(' ');
+      const latest = runs[0];
+      state.textContent = !latest ? 'Сбор ещё не запускался.' :
+        latest.day !== today && Number(hour) >= 9 ? 'Сегодняшний сбор ещё не зарегистрирован.' : '';
+      runList.replaceChildren(...runs.map(run => {
+        const row = node('li');
+        const date = node('time', shortTime.format(new Date(run.startedAt)) + ' МСК');
+        date.dateTime = run.startedAt;
+        const name = run.finishedAt ? (run.failed ? 'Завершено с ошибками' : 'Завершено') :
+          run.day === today ? 'Идёт сбор' : 'Сбор прерван';
+        const count = 'Готово ' + format.format(run.saved) + ' из ' + format.format(run.total) +
+          (run.failed ? ' · ошибок ' + format.format(run.failed) : '');
+        row.append(date, node('strong', name), node('span', count));
+        return row;
+      }));
+      issues.hidden = !errors.length;
+      $('campaign-log-errors').replaceChildren(...errors.map(entry =>
+        node('li', [entry.title, scopeNames[entry.scope], entry.error].filter(Boolean).join(' · '))));
+    } catch (error) {
+      state.textContent = error.message;
+    }
+  });
+
   function selectCampaign(id, nextVenue = venue) {
     selected = id;
-    period = 'sale';
     if (venue !== nextVenue) {
       venue = nextVenue;
       drawList();
@@ -464,7 +494,7 @@
       const next = current();
       const changed = previous?.id !== next?.id || previous?.revision !== next?.revision;
       if (changed) {
-        if (previous?.id !== next?.id) {scope = 'all'; period = 'sale'}
+        if (previous?.id !== next?.id) scope = 'all';
         drawCase();
       }
       if (reportOnLoad) await loadReport({preserve:preserve && !changed});
@@ -479,9 +509,8 @@
     form.reset();
     form.elements.namedItem('venue').value = item?.venue || venue;
     for (const key of ['title','from','to','saleFrom','landing','paid','goal','group','ad']) {
-      form.elements.namedItem(key).value = item?.[key] ?? (key === 'from' || key === 'to' ? isoDay.format(new Date()) : '');
+      form.elements.namedItem(key).value = item?.[key] ?? '';
     }
-    form.elements.namedItem('from').required = !editing.references?.length;
     for (const platform of Object.keys(platforms)) form.elements.namedItem(platform).value = item?.links[platform] || '';
     paidMode.value = item?.paidMode || 'utm';
     syncPaidFields();
@@ -547,10 +576,6 @@
     catalogView = control.dataset.catalogView;
     drawList();
     selectCampaign(selected);
-  });
-  periods.addEventListener('change', () => {
-    period = periods.value;
-    void loadReport();
   });
   list.addEventListener('click', event => {
     const control = event.target.closest('button[data-campaign-id]');
