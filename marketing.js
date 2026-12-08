@@ -449,8 +449,9 @@
         const row = node('li');
         const date = node('time', shortTime.format(new Date(run.startedAt)) + ' МСК');
         date.dateTime = run.startedAt;
+        const recentlyActive = Date.now() - Date.parse(run.lastReportAt || run.startedAt) < 20 * 60 * 1000;
         const name = run.finishedAt ? (run.failed ? 'Завершено с ошибками' : 'Завершено') :
-          run.day === today ? 'Идёт сбор' : 'Сбор прерван';
+          recentlyActive ? 'Идёт сбор' : 'Сбор прерван';
         const count = 'Готово ' + format.format(run.saved) + ' из ' + format.format(run.total) +
           (run.failed ? ' · ошибок ' + format.format(run.failed) : '');
         row.append(date, node('strong', name), node('span', count));
