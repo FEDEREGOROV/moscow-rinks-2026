@@ -18,7 +18,7 @@
   const passwordKey = 'luzhniki-market-password-v1';
   const base = location.hostname === 'federegorov.github.io' ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site' : '';
   const counters = {aqua:'56127103', rink:'114182652'};
-  const platforms = {telegram:'Телеграм', max:'MAX', vk:'VK', instagram:'Instagram', other:'Другой канал'};
+  const platforms = {telegram:'Телеграм', vk:'VK', max:'MAX', instagram:'Instagram', other:'Другой источник'};
   const scopeNames = {all:'Все источники', smm:'Соцсети', paid:'Рекламная кампания', ...platforms};
   const sourceNames = new Map([
     ['tg', 'Телеграм'], ['telegram', 'Телеграм'], ['t.me', 'Телеграм'],
@@ -119,7 +119,10 @@
     const rootIds = new Set(campaigns.filter(item => item.venue === venue && !item.relatedId).map(item => item.id));
     const items = campaigns.filter(item => item.venue === venue &&
       !(hasOwnPaidTraffic(item) && rootIds.has(item.relatedId)) && (catalogView === 'all' || hasPaidTraffic(item)))
-      .sort((a, b) => b.from.localeCompare(a.from));
+      .sort((a, b) => {
+        const catalogDate = item => item.from || (item.kind === 'news' ? item.createdAt?.slice(0, 10) : '') || '';
+        return catalogDate(b).localeCompare(catalogDate(a)) || (b.createdAt || '').localeCompare(a.createdAt || '');
+      });
     for (const control of venueButtons) control.setAttribute('aria-pressed', String(control.dataset.venue === venue));
     for (const control of catalogButtons) control.setAttribute('aria-pressed', String(control.dataset.catalogView === catalogView));
     if (!items.some(item => item.id === selected)) selected = null;
@@ -143,7 +146,7 @@
     restoredFocus?.focus({preventScroll:true});
     $('campaign-list-status').textContent = items.length ? '' : catalogView === 'paid'
       ? 'Для этого объекта пока нет карточек с настроенной рекламой.'
-      : 'Для этого объекта пока нет сохранённых акций.';
+      : 'Для этого объекта пока нет записей.';
   }
 
   function placeDetail() {
@@ -196,6 +199,7 @@
 
   function drawCase() {
     const item = current();
+    management.hidden = !item;
     $('campaign-case').hidden = !item;
     $('campaign-traffic').hidden = !item;
     $('campaign-edit').hidden = !item;
@@ -204,6 +208,7 @@
     $('campaign-options').hidden = !item;
     $('campaign-links').hidden = true;
     $('campaign-landing').hidden = true;
+    $('campaign-publications').hidden = true;
     $('campaign-goal-total').hidden = true;
     $('campaign-updated').hidden = true;
     $('campaign-media-ids').textContent = '';
@@ -213,8 +218,19 @@
     landing.hidden = !item.landing;
     if (item.landing) {
       landing.href = item.landing;
-      $('campaign-landing-label').textContent = new URL(item.landing).pathname.startsWith('/news/') ? 'Новость' : 'Страница';
+      $('campaign-landing-label').textContent = item.kind === 'news' || new URL(item.landing).pathname.startsWith('/news/') ? 'Новость' : 'Страница';
     }
+    const publications = Object.entries(platforms).filter(([platform]) => item.publicationLinks?.[platform]).map(([platform, label]) => {
+      const link = node('a', label, 'marketing-text-link');
+      link.href = item.publicationLinks[platform];
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', 'Открыть публикацию в канале «' + label + '»');
+      return link;
+    });
+    const publicationLinks = $('campaign-publications');
+    if (publications.length) publicationLinks.replaceChildren(node('span', 'Публикации'), ...publications);
+    publicationLinks.hidden = !publications.length;
     const mediaIds = [
       item.group ? 'Группа ' + item.group : '',
       item.ad ? 'Объявление ' + item.ad : '',
@@ -243,7 +259,12 @@
     $('campaign-links').hidden = !rows.length;
     $('campaign-copy-status').textContent = '';
     $('campaign-links-rows').replaceChildren(...rows);
-    const available = [...new Set([...shortcutButtons.map(control => control.dataset.quickScope), 'smm', ...channels.map(link => link.platform)])];
+    const paid = hasPaidTraffic(item);
+    for (const control of shortcutButtons) control.hidden = control.dataset.quickScope === 'paid' && !paid;
+    const available = [...new Set([
+      ...shortcutButtons.filter(control => !control.hidden).map(control => control.dataset.quickScope),
+      ...(channels.length ? ['smm', ...channels.map(link => link.platform)] : []),
+    ])];
     if (!available.includes(scope)) scope = 'all';
     scopes.replaceChildren(...available.map(key => option(key, scopeNames[key])));
     syncScope();
@@ -379,9 +400,9 @@
     const hasPaid = hasPaidTraffic(item);
     const configured = scope === 'all' ? hasSocial || hasPaid : scope === 'smm' ? hasSocial : scope === 'paid' ? hasPaid : links.some(link => link.platform === scope);
     if (!configured) {
-      status.textContent = scope === 'paid' ? 'Укажите в карточке акции номер группы или объявления Директа либо рекламную UTM-метку.' :
-        Object.hasOwn(platforms, scope) ? 'Добавьте ссылку с UTM для ' + platforms[scope] + ' в карточке акции.' :
-        'Добавьте ссылки с UTM в карточке акции.';
+      status.textContent = scope === 'paid' ? 'Укажите в карточке номер группы или объявления Директа либо рекламную UTM-метку.' :
+        Object.hasOwn(platforms, scope) ? 'Добавьте ссылку с UTM для ' + platforms[scope] + ' в карточку.' :
+        'Для отчёта добавьте UTM-ссылку или настройте рекламу в карточке.';
       return;
     }
     const request = new AbortController();
@@ -529,11 +550,11 @@
 
   async function loadList({preserve = false, reportOnLoad = true} = {}) {
     const generation = writeGeneration;
-    if (!preserve) $('campaign-list-status').textContent = 'Загружаем акции…';
+    if (!preserve) $('campaign-list-status').textContent = 'Загружаем каталог…';
     try {
       const data = await api('/api/campaigns');
       if (generation !== writeGeneration) return;
-      if (!Array.isArray(data.campaigns)) throw Error('Не удалось загрузить список акций.');
+      if (!Array.isArray(data.campaigns)) throw Error('Не удалось загрузить каталог.');
       const previous = current();
       campaigns = data.campaigns;
       $('campaign-list-retry').hidden = true;
@@ -553,16 +574,25 @@
   }
 
   function openEditor(item) {
-    editing = {id:item?.id || crypto.randomUUID(), revision:item?.revision, references:item?.references, relatedId:item?.relatedId};
+    const isNews = !item || item.kind === 'news';
+    editing = {id:item?.id || crypto.randomUUID(), revision:item?.revision, kind:isNews ? 'news' : '', references:item?.references, relatedId:item?.relatedId};
     form.reset();
     form.elements.namedItem('venue').value = item?.venue || venue;
     for (const key of ['title','from','to','saleFrom','landing','paid','goal','group','ad']) {
       form.elements.namedItem(key).value = item?.[key] ?? '';
     }
-    for (const platform of Object.keys(platforms)) form.elements.namedItem(platform).value = item?.links[platform] || '';
+    for (const platform of Object.keys(platforms)) {
+      form.elements.namedItem(platform).value = item?.links[platform] || '';
+      form.elements.namedItem(platform + '-publication').value = item?.publicationLinks?.[platform] || '';
+    }
     paidMode.value = item?.paidMode || 'utm';
     syncPaidFields();
-    $('campaign-editor-title').textContent = item ? 'Редактирование акции' : 'Новая акция';
+    form.elements.namedItem('landing').required = isNews;
+    form.querySelector('.campaign-form-dates').open = false;
+    $('campaign-editor-title').textContent = !item ? 'Добавление новости' : isNews ? 'Редактирование новости' : 'Редактирование акции';
+    $('campaign-title-label').textContent = isNews ? 'Название новости' : 'Название акции';
+    $('campaign-landing-field-label').textContent = isNews ? 'Ссылка на новость' : 'Ссылка на страницу акции';
+    $('campaign-save').textContent = isNews ? 'Сохранить новость' : 'Сохранить акцию';
     editorStatus.textContent = '';
     form.hidden = false;
     form.elements.namedItem('title').focus();
@@ -593,6 +623,8 @@
     const data = new FormData(form);
     const values = Object.fromEntries(['venue','title','from','to','saleFrom','landing','paid','paidMode','goal','group','ad'].map(key => [key, data.get(key)]));
     values.links = Object.fromEntries(Object.keys(platforms).map(platform => [platform, data.get(platform)]));
+    values.publicationLinks = Object.fromEntries(Object.keys(platforms).map(platform => [platform, data.get(platform + '-publication')]));
+    if (draft.kind) values.kind = draft.kind;
     if (draft.references) values.references = draft.references;
     if (draft.relatedId) values.relatedId = draft.relatedId;
     if (draft.revision) values.revision = draft.revision;
@@ -604,12 +636,12 @@
       writeGeneration++;
       campaigns = [item, ...campaigns.filter(entry => entry.id !== item.id)].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
       closeEditor();
-      if (!hasPaidTraffic(item)) catalogView = 'all';
+      if (!draft.revision || !hasPaidTraffic(item)) catalogView = 'all';
       if (item.venue === venue) drawList();
       selectCampaign(item.id, item.venue);
-      $('campaign-list-status').textContent = 'Акция сохранена.';
+      $('campaign-list-status').textContent = draft.kind === 'news' ? 'Новость сохранена.' : 'Акция сохранена.';
       management.open = false;
-      management.querySelector('summary').focus({preventScroll:true});
+      list.querySelector('[data-campaign-id="' + CSS.escape(item.id) + '"]')?.focus();
     } catch (error) {
       editorStatus.textContent = error.message;
     } finally {
@@ -639,7 +671,14 @@
   }
   scopes.addEventListener('change', () => selectScope(scopes.value));
   for (const control of shortcutButtons) control.addEventListener('click', () => selectScope(control.dataset.quickScope));
-  $('campaign-add').addEventListener('click', () => openEditor());
+  $('campaign-add').addEventListener('click', () => {
+    if (!form.hidden && !editing?.revision) {
+      form.elements.namedItem('title').focus();
+      return;
+    }
+    selectCampaign(null);
+    openEditor();
+  });
   $('campaign-list-retry').addEventListener('click', () => void loadList({preserve:true}));
   $('campaign-edit').addEventListener('click', async () => {
     await loadList({preserve:true, reportOnLoad:false});
@@ -652,7 +691,7 @@
   });
   remove.addEventListener('click', async () => {
     const item = current();
-    if (!item || deleting || !window.confirm('Удалить акцию «' + item.title + '» из общего списка?')) return;
+    if (!item || deleting || !window.confirm('Удалить карточку «' + item.title + '» из общего списка?')) return;
     deleting = true;
     remove.disabled = true;
     try {
@@ -662,10 +701,10 @@
       if (editing?.id === item.id) closeEditor();
       if (selected === item.id) {
         selectCampaign(null, item.venue);
-        management.querySelector('summary').focus({preventScroll:true});
+        $('campaign-add').focus({preventScroll:true});
       }
       drawList();
-      $('campaign-list-status').textContent = 'Акция удалена.';
+      $('campaign-list-status').textContent = item.kind === 'news' ? 'Новость удалена.' : 'Акция удалена.';
     } catch (error) {
       $('campaign-list-status').textContent = error.message;
     } finally {

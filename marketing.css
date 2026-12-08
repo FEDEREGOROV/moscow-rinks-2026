@@ -9,8 +9,8 @@
 .marketing-counter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px;border:1px solid var(--marketing-line);border-radius:8px;background:#f8fafc}
 .marketing-counter a,.marketing-text-link{color:#55417e;font-size:13px;font-weight:650;text-underline-offset:3px}
 .campaign-fields label{display:flex;flex-direction:column;gap:5px;min-width:0;color:#435c6e;font-size:13px;font-weight:650}
-.campaign-fields :is(input,select),.marketing-button{min-height:42px;width:100%;padding:7px 10px;border:1px solid #d5dfe8;border-radius:7px;background:#fff;color:var(--marketing-text);font:inherit;font-size:14px}
-.campaign-fields :is(input,select){min-width:0}
+.campaign-fields :is(input,select),.campaign-social-field input,.marketing-button{min-height:42px;width:100%;padding:7px 10px;border:1px solid #d5dfe8;border-radius:7px;background:#fff;color:var(--marketing-text);font:inherit;font-size:14px}
+.campaign-fields :is(input,select),.campaign-social-field input{min-width:0}
 .marketing-button{width:auto;color:#55417e;font-weight:700;cursor:pointer}
 .marketing-button:hover,.marketing-button[aria-pressed=true]{border-color:#bba8da;background:#f3eef9}
 .marketing-button.is-primary{border-color:var(--marketing-accent);background:var(--marketing-accent);color:#fff}
@@ -19,6 +19,8 @@
 #campaigns{--campaign-ink:#192f3b;--campaign-accent:#086a6e;--campaign-line:#dce7e7}
 .campaign-index,.campaign-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px}
 .campaign-index{padding-bottom:12px;border-bottom:1px solid var(--campaign-line)}
+.campaign-venue-tabs{width:fit-content;margin-bottom:14px;padding:3px;gap:3px;border:1px solid var(--campaign-line);background:#f1f6f7;border-radius:9px}
+.campaign-venue-tabs .marketing-button{border-color:transparent;background:transparent}
 #campaign-updated::before{content:' · '}
 #campaign-logs{width:min(640px,calc(100% - 24px));max-height:85vh;padding:18px;border:1px solid var(--campaign-line);border-radius:12px;background:#fff;color:var(--campaign-ink);box-shadow:0 12px 40px #173a4a33}
 #campaign-logs::backdrop{background:#102a4090}
@@ -40,6 +42,8 @@
 .campaign-heading{margin-bottom:13px}
 .campaign-heading h3{color:var(--campaign-ink);font-size:clamp(22px,2.8vw,33px);letter-spacing:-.03em;overflow-wrap:anywhere}
 .campaign-heading .marketing-text-link{display:inline-flex;align-items:center;gap:6px;padding:6px 0;color:var(--campaign-accent);font-size:13px}
+.campaign-publications{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;margin:0 0 8px;color:var(--marketing-muted);font-size:12px}
+.campaign-publications a{color:var(--campaign-accent)}
 .campaign-shortcut-filters{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;border-bottom:1px solid var(--campaign-line)}
 .campaign-shortcut-filters .marketing-button{min-height:38px;padding:6px 10px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#475f6d;font-size:13px}
 .campaign-shortcut-filters .marketing-button:hover{background:#f1f8f7}
@@ -64,6 +68,17 @@
 .campaign-editor fieldset{margin:12px 0;padding:10px 12px 12px;min-width:0;border:1px solid var(--marketing-line);border-radius:8px;background:#fff}
 .campaign-editor legend{padding:0 6px;color:var(--marketing-text);font-weight:750}
 .campaign-editor legend+p{margin:0 0 7px}
+.campaign-fields.campaign-news-fields{grid-template-columns:minmax(0,175px) minmax(0,1fr)}
+.campaign-news-landing{grid-column:1/-1}
+.campaign-news-fields label:has(input:required)>span::after{content:' *';color:var(--campaign-accent)}
+.campaign-social-fields{display:grid;gap:7px}
+.campaign-social-columns,.campaign-social-field{display:grid;grid-template-columns:minmax(130px,.55fr) repeat(2,minmax(0,1fr));align-items:center;gap:9px}
+.campaign-social-columns{color:var(--marketing-muted);font-size:12px;font-weight:650}
+.campaign-social-channel{font-size:13px;font-weight:700}
+.campaign-social-input{min-width:0}
+.campaign-social-input>span{display:none}
+.campaign-form-dates{margin-top:12px;font-size:13px;color:var(--campaign-accent)}
+.campaign-form-dates summary{width:fit-content;cursor:pointer}
 .campaign-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:8px}
 .campaign-wide{grid-column:span 2}
 #campaigns [hidden]{display:none}
@@ -111,7 +126,13 @@
 @media(max-width:680px){
   .marketing-counters{grid-template-columns:1fr}
   .campaign-fields{grid-template-columns:1fr}
+  .campaign-fields.campaign-news-fields{grid-template-columns:1fr}
   .campaign-wide{grid-column:auto}
+  .campaign-social-columns{display:none}
+  .campaign-social-field{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+  .campaign-social-channel{grid-column:1/-1}
+  .campaign-social-input>span{display:block;margin:0 0 4px;color:var(--marketing-muted);font-size:11px}
+  .campaign-social-field input{font-size:13px}
   .marketing-source-table,.marketing-source-table tbody,.marketing-source-table tfoot{display:block}
   .marketing-source-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .marketing-source-table :is(tbody,tfoot) tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:8px;padding:12px;border-bottom:1px solid var(--marketing-line)}
