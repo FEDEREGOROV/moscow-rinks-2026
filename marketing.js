@@ -102,10 +102,6 @@
     return Boolean(item.paid);
   }
 
-  function initialScope(item) {
-    return item && hasPaidTraffic(item) && (catalogView === 'paid' || !socialLinks(item).length) ? 'paid' : 'all';
-  }
-
   function drawList() {
     const items = campaigns.filter(item => item.venue === venue && (catalogView === 'all' || hasPaidTraffic(item)))
       .sort((a, b) => b.from.localeCompare(a.from));
@@ -340,7 +336,7 @@
     }
     $('campaign-source-rows').replaceChildren(...rows);
     const total = $('campaign-total');
-    total.hidden = scope !== 'all' && !(scope === 'paid' && initialScope(item) === 'paid');
+    total.hidden = scope !== 'all' && !(scope === 'paid' && (catalogView === 'paid' || !socialLinks(item).length));
     total.replaceChildren(...(total.hidden ? [] : [rowFor(data.totals, true)]));
     report.hidden = false;
   }
@@ -421,7 +417,7 @@
     } else {
       placeDetail();
     }
-    scope = initialScope(current());
+    scope = 'all';
     management.open = false;
     $('campaign-links').open = false;
     drawCase();
@@ -443,7 +439,7 @@
       const next = current();
       const changed = previous?.id !== next?.id || previous?.revision !== next?.revision;
       if (changed) {
-        if (previous?.id !== next?.id) {scope = initialScope(next); period = 'sale'}
+        if (previous?.id !== next?.id) {scope = 'all'; period = 'sale'}
         drawCase();
       }
       if (reportOnLoad) await loadReport({preserve:preserve && !changed});
