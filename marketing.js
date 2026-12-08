@@ -96,14 +96,26 @@
     ...socialPlatforms(item).map(platform => ({platform, href:item.links[platform]})),
     ...(item.references || []),
   ];
-  function hasPaidTraffic(item) {
+  function hasOwnPaidTraffic(item) {
     if (item.paidMode === 'direct-ad') return Boolean(item.ad);
     if (item.paidMode === 'direct-group') return Boolean(item.group);
     return Boolean(item.paid);
   }
 
+  function linkedAds(item) {
+    if (item.relatedId) return [];
+    return campaigns.filter(entry => entry.relatedId === item.id && entry.id !== item.id &&
+      entry.venue === item.venue && hasOwnPaidTraffic(entry));
+  }
+
+  function hasPaidTraffic(item) {
+    return hasOwnPaidTraffic(item) || linkedAds(item).length > 0;
+  }
+
   function drawList() {
-    const items = campaigns.filter(item => item.venue === venue && (catalogView === 'all' || hasPaidTraffic(item)))
+    const rootIds = new Set(campaigns.filter(item => item.venue === venue && !item.relatedId).map(item => item.id));
+    const items = campaigns.filter(item => item.venue === venue &&
+      !(hasOwnPaidTraffic(item) && rootIds.has(item.relatedId)) && (catalogView === 'all' || hasPaidTraffic(item)))
       .sort((a, b) => b.from.localeCompare(a.from));
     for (const control of venueButtons) control.setAttribute('aria-pressed', String(control.dataset.venue === venue));
     for (const control of catalogButtons) control.setAttribute('aria-pressed', String(control.dataset.catalogView === catalogView));
@@ -197,9 +209,6 @@
     $('campaign-name').textContent = item.title;
     const start = item.saleFrom || item.from;
     $('campaign-dates').textContent = start ? (item.to ? range(start, item.to) : 'Данные с ' + date(start)) : 'Дата не указана';
-    const related = campaigns.find(entry => entry.id === item.relatedId && entry.venue === item.venue && entry.id !== item.id);
-    $('campaign-related').hidden = !related;
-    $('campaign-related-open').textContent = related?.title || '';
     const landing = $('campaign-landing');
     landing.hidden = !item.landing;
     if (item.landing) {
@@ -208,11 +217,15 @@
     }
     $('campaign-periods').hidden = !item.saleFrom;
     periods.value = period;
-    $('campaign-media-ids').textContent = [
+    const mediaIds = [
       item.group ? 'Группа ' + item.group : '',
       item.ad ? 'Объявление ' + item.ad : '',
       item.goal ? 'Цель Метрики ' + item.goal : '',
     ].filter(Boolean).join(' · ');
+    $('campaign-media-ids').textContent = [
+      mediaIds,
+      ...linkedAds(item).map(ad => [ad.title, ad.group ? 'группа ' + ad.group : '', ad.ad ? 'объявление ' + ad.ad : ''].filter(Boolean).join(' · ')),
+    ].filter(Boolean).join('\n');
     const channels = socialLinks(item);
     const rows = channels.map(({platform, href, target}) => {
       const tags = new URL(target || href).searchParams;
@@ -271,7 +284,10 @@
     const item = current();
     const actualRange = item && (data.from !== (item.saleFrom || item.from) || data.to !== item.to) ? range(data.from, data.to) : '';
     const isPlacement = data.dimensionKind === 'placement';
-    const directLabel = data.paidMode === 'direct-ad' ? 'Яндекс Директ · объявление № ' + item.ad : 'Яндекс Директ · группа № ' + item.group;
+    const ids = [item, ...linkedAds(item)].map(entry => entry.paidMode === 'direct-ad' ? entry.ad : entry.group).filter(Boolean);
+    const directLabel = ids.length === 1
+      ? 'Яндекс Директ · ' + (data.paidMode === 'direct-ad' ? 'объявление' : 'группа') + ' № ' + ids[0]
+      : 'Яндекс Директ';
     $('campaign-table-title').textContent = isPlacement ? 'Рекламные площадки' : 'Трафик по источникам';
     $('campaign-source-heading').textContent = isPlacement ? 'Площадка' : 'Источник';
     $('campaign-report-range').textContent = [isPlacement ? directLabel : scope !== 'all' ? scopeNames[scope] : '', actualRange].filter(Boolean).join(' · ');
@@ -353,11 +369,12 @@
     checkedAt = Date.now();
     if (!item) return;
     const start = period === 'sale' && item.saleFrom ? item.saleFrom : item.from;
-    if (!start) {
+    const hasLinkedAds = (scope === 'all' || scope === 'paid') && linkedAds(item).some(ad => ad.from && ad.from <= isoDay.format(new Date()));
+    if (!start && !hasLinkedAds) {
       status.textContent = 'Для отчёта укажите дату в карточке акции.';
       return;
     }
-    if (start > isoDay.format(new Date())) {
+    if (start > isoDay.format(new Date()) && !hasLinkedAds) {
       status.textContent = 'Сбор начнётся ' + date(start) + '.';
       return;
     }
@@ -522,17 +539,6 @@
     catalogView = control.dataset.catalogView;
     drawList();
     selectCampaign(selected);
-  });
-  $('campaign-related-open').addEventListener('click', () => {
-    const id = current()?.relatedId;
-    if (!id) return;
-    catalogView = 'all';
-    drawList();
-    const control = [...list.querySelectorAll('[data-campaign-id]')].find(button => button.dataset.campaignId === id);
-    if (!control) return;
-    selectCampaign(id);
-    control.focus({preventScroll:true});
-    control.scrollIntoView({block:'nearest'});
   });
   periods.addEventListener('change', () => {
     period = periods.value;
