@@ -1,8 +1,10 @@
 import json
 import sqlite3
 import unittest
+from http.client import IncompleteRead
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from scripts import news_store
 from scripts import update_news as news
@@ -11,7 +13,7 @@ from scripts import update_news as news
 class NewsFeedTest(unittest.TestCase):
     def test_curated_source_lists_have_unique_addresses(self):
         for channels in (news.TELEGRAM_CHANNELS, news.VK_COMMUNITIES, news.INSTAGRAM_PROFILES):
-            self.assertEqual(len(channels), 1000)
+            self.assertEqual(len(channels), 2000)
             self.assertEqual(len({handle.casefold() for _, handle in channels}), len(channels))
 
     def test_new_publisher_feeds_use_distinct_domains(self):
@@ -24,7 +26,15 @@ class NewsFeedTest(unittest.TestCase):
         hosts = {hostname(site) for _, site, _, _ in news.ADDITIONAL_PUBLISHERS}
         self.assertEqual(len(hosts), len(news.ADDITIONAL_PUBLISHERS))
         self.assertFalse(hosts & existing)
-        self.assertEqual(len(hosts | existing), 1000)
+        self.assertEqual(len(hosts | existing), 2000)
+
+    def test_incomplete_publisher_response_is_logged_as_unavailable(self):
+        source = ("Издание", "https://example.com/", "https://example.com/rss", "rss")
+        with patch.object(news, "fetch", side_effect=IncompleteRead(b"partial")):
+            articles, status = news.read_publisher(source)
+        self.assertEqual(articles, [])
+        self.assertFalse(status["ok"])
+        self.assertEqual(status["url"], source[2])
 
     def test_instagram_embed_preserves_post_identity_and_available_counters(self):
         text = "Новый каток в Лужниках. " + "Подробности в публикации. " * 12

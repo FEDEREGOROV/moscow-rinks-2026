@@ -311,7 +311,7 @@ def read_publisher(row: tuple[str, str, str, str]) -> tuple[list[dict], dict]:
         if not articles:
             raise ValueError("Нет записей с заголовком, ссылкой и датой")
         source.update(ok=True, count=len(articles), lastPublishedAt=max(a["publishedAt"] for a in articles))
-    except (OSError, ET.ParseError, ValueError) as error:
+    except (OSError, HTTPException, ET.ParseError, ValueError) as error:
         print(f"Не удалось получить ленту {label}: {error}", file=sys.stderr)
         source.update(ok=False, count=0, error=str(error))
         articles = []
@@ -402,7 +402,7 @@ def collect_telegram_channel(label: str, channel: str, recent_cutoff: datetime) 
         url = f"https://t.me/s/{channel}" + (f"?before={before}" if before else "")
         try:
             soup = BeautifulSoup(fetch(url), "html.parser")
-        except OSError:
+        except (OSError, HTTPException):
             if not articles:
                 raise
             break
@@ -792,7 +792,7 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
         try:
             found, profile = collect_telegram_channel(label, channel, now - timedelta(days=2))
             return social_result(label, url, found, profile, "В открытой ленте нет доступных постов")
-        except (OSError, ValueError) as error:
+        except (OSError, HTTPException, ValueError) as error:
             print(f"Не удалось получить Telegram {channel}: {error}", file=sys.stderr)
             return social_result(label, url, [], {}, str(error))
 
@@ -805,7 +805,7 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
             profile = vk_audience(cache, community)
             found = vk_posts(cache, label, community)
             return social_result(label, url, found, profile, "В открытой ленте нет текстовых постов")
-        except (OSError, ValueError) as error:
+        except (OSError, HTTPException, ValueError) as error:
             print(f"Не удалось получить VK {community}: {error}", file=sys.stderr)
             return social_result(label, url, [], profile, str(error))
 
