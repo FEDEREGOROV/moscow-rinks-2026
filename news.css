@@ -172,6 +172,7 @@ body[data-news-feed] .news-list {
 }
 .news-platform[data-platform="Telegram"] { background: #e5f4fa; color: #145875; }
 .news-platform[data-platform="VK"] { background: #e9efff; color: #274c89; }
+.news-platform[data-platform="Instagram"] { background: #faeaf3; color: #863760; }
 .news-tone-label.is-negative { background: #fbecea; color: #943b31; }
 .news-tone-label.is-positive { background: #e8f4ed; color: #276047; }
 .news-stats {

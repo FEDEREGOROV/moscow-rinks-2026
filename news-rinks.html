@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=9" defer></script>
   <link rel="stylesheet" href="styles.css?v=78">
-  <script src="news.js?v=46" defer></script>
+  <script src="news.js?v=47" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=32">
+  <link rel="stylesheet" href="news.css?v=33">
 </head>
 <body data-news-feed="rinks">
   <a class="skip" href="#news-content">К новостям</a>
@@ -134,7 +134,7 @@
               <option value="7">За 7 дней</option><option value="30">За 30 дней</option><option value="custom">Выбрать даты</option>
             </select></label>
             <label>Площадка<select id="news-platform">
-              <option value="all">Все площадки</option><option value="Telegram">Telegram</option><option value="VK">VK</option><option value="sites">Сайты и СМИ</option>
+              <option value="all">Все площадки</option><option value="Telegram">Telegram</option><option value="VK">VK</option><option value="Instagram">Instagram</option><option value="sites">Сайты и СМИ</option>
             </select></label>
             <label>Источник<select id="news-source"><option value="all">Все источники</option></select></label>
             <label>Сортировка<select id="news-sort">
@@ -170,6 +170,7 @@
         <a href="#sources-rating" data-news-source-view="rating">Рейтинг</a>
         <a id="news-telegram-link" href="#sources-telegram" data-news-source-view="telegram">Telegram</a>
         <a id="news-vk-link" href="#sources-vk" data-news-source-view="vk">VK</a>
+        <a id="news-instagram-link" href="#sources-instagram" data-news-source-view="instagram">Instagram</a>
         <a id="news-media-link" href="#sources-media" data-news-source-view="media">СМИ</a>
         <a id="news-check-link" href="#sources-check" data-news-source-view="check">Проверка источников</a>
       </nav>
@@ -185,6 +186,7 @@
               <button type="button" value="all" aria-pressed="true">Все</button>
               <button type="button" value="Telegram" aria-pressed="false">Telegram</button>
               <button type="button" value="VK" aria-pressed="false">VK</button>
+              <button type="button" value="Instagram" aria-pressed="false">Instagram</button>
               <button type="button" value="sites" aria-pressed="false">СМИ и сайты</button>
             </div>
             <div id="source-mentions-period" class="news-stats-period-buttons source-period-buttons" role="group" aria-label="Период рейтинга">
@@ -312,7 +314,7 @@
           <div class="news-filters news-filters-compact">
             <label class="news-search">Поиск<input id="health-search" type="search" placeholder="Найти источник"></label>
             <label>Площадка<select id="health-platform">
-              <option value="all">Все площадки</option><option>Telegram</option><option>VK</option><option value="СМИ / RSS">Сайты СМИ</option>
+              <option value="all">Все площадки</option><option>Telegram</option><option>VK</option><option>Instagram</option><option value="СМИ / RSS">Сайты СМИ</option>
               <option>Официальный сайт</option><option>Google News</option>
             </select></label>
             <label>Доступность<select id="health-status"><option value="all">Все статусы</option><option value="ok">Доступны</option><option value="failed">Недоступны</option></select></label>

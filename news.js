@@ -45,9 +45,9 @@
   };
   const panels = [...document.querySelectorAll('[data-news-view]')];
   const sourceLinks = [...document.querySelectorAll('[data-news-source-view]')];
-  const sourcePlatforms = {telegram: 'Telegram', vk: 'VK', media: 'sites'};
+  const sourcePlatforms = {telegram: 'Telegram', vk: 'VK', instagram: 'Instagram', media: 'sites'};
   const sourceSections = {
-    telegram: byId('news-rank-panel'), vk: byId('news-rank-panel'),
+    telegram: byId('news-rank-panel'), vk: byId('news-rank-panel'), instagram: byId('news-rank-panel'),
     media: byId('news-media-panel'), check: byId('news-health-panel')
   };
   const toneTabs = [...document.querySelectorAll('[data-news-tone]')];
@@ -90,7 +90,8 @@
   const metricNames = {views: 'просм.', reactions: 'реакций', forwards: 'репостов', comments: 'комментариев'};
   const statsMetrics = {views: 'Просмотры', forwards: 'Репосты', reactions: 'Реакции', comments: 'Комментарии'};
   const luzhnikiChannels = new Set([
-    'Telegram:luzhniki_life', 'Telegram:aqualuzhniki_live', 'Telegram:tennis_luzhniki', 'VK:luzhniki', 'VK:aqualuzhniki'
+    'Telegram:luzhniki_life', 'Telegram:aqualuzhniki_live', 'Telegram:tennis_luzhniki', 'VK:luzhniki', 'VK:aqualuzhniki',
+    'Instagram:luzhniki_official', 'Instagram:aqua.luzhniki', 'Instagram:tennis_luzhniki'
   ]);
   const sourceMentionsPageSize = 12;
   const sourceRatingPageSize = 6;
@@ -111,7 +112,7 @@
     const stored = JSON.parse(sessionStorage.getItem(logHistoryKey) || '[]');
     if (Array.isArray(stored)) logHistory = stored.slice(0, 8);
   } catch { /* The journal can also be kept in this page's memory. */ }
-  const pageSize = {feed: 30, telegram: 40, vk: 40, media: 40, check: 40};
+  const pageSize = {feed: 30, telegram: 40, vk: 40, instagram: 40, media: 40, check: 40};
   const limits = {...pageSize};
 
   function element(tag, className = '', content = '') {
@@ -169,7 +170,7 @@
   }
 
   const normalize = value => String(value ?? '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
-  const socialPlatform = value => value === 'Telegram' || value === 'VK';
+  const socialPlatform = value => ['Telegram', 'VK', 'Instagram'].includes(value);
   const platformLabel = value => value === 'sites' ? 'СМИ / сайт' : value;
   const score = value => Number.isFinite(value) ? value : -1;
   const recent = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : -1;
@@ -187,6 +188,7 @@
     const host = new URL(url).hostname;
     if (host === 't.me') return 'Telegram';
     if (host === 'vk.ru' || host === 'vk.com') return 'VK';
+    if (host === 'instagram.com' || host === 'www.instagram.com') return 'Instagram';
     if (host === 'news.google.com') return 'Google News';
     return 'СМИ / RSS';
   }
@@ -199,7 +201,7 @@
   }
 
   function publisherName(source) {
-    return source.name.replace(/\s+·\s+(?:Telegram|VK)(?:\s+@[^\s]+)?$/, '');
+    return source.name.replace(/\s+·\s+(?:Telegram|VK|Instagram)(?:\s+@[^\s]+)?$/, '');
   }
 
   function mediaHost(value) {
@@ -592,9 +594,12 @@
       return tr;
     }));
     const measured = rowsByPlatform.filter(row => Number.isFinite(row.audience.subscribers)).length;
-    const label = platform === 'Telegram' ? 'Каналов' : 'Сообществ';
-    byId('publishers-caption').textContent = platform === 'Telegram' ? 'Каналы Telegram' : 'Сообщества VK';
-    ranking.count.textContent = `${label}: ${number.format(rows.length)} из ${number.format(rowsByPlatform.length)} · С данными об аудитории: ${number.format(measured)}`;
+    const labels = {Telegram: ['Каналов', 'Каналы Telegram'], VK: ['Сообществ', 'Сообщества VK'],
+      Instagram: ['Аккаунтов', 'Аккаунты Instagram']};
+    const [label, caption] = labels[platform];
+    byId('publishers-caption').textContent = caption;
+    const checked = platform === 'Instagram' ? ` · Доступно: ${number.format(rowsByPlatform.filter(row => row.ok).length)}` : '';
+    ranking.count.textContent = `${label}: ${number.format(rows.length)} из ${number.format(rowsByPlatform.length)}${checked} · С данными об аудитории: ${number.format(measured)}`;
     byId('publishers-table-shell').hidden = !rows.length;
     byId('publishers-empty').hidden = rows.length > 0;
     ranking.more.hidden = rows.length <= limits[sourceView];
@@ -646,8 +651,8 @@
 
   function renderHealth() {
     const query = normalize(health.search.value);
-    const rows = sources.filter(source => {
-      if (health.platform.value !== 'all' && health.platform.value !== source.type) return false;
+    const platformSources = health.platform.value === 'all' ? sources : sources.filter(source => health.platform.value === source.type);
+    const rows = platformSources.filter(source => {
       if (health.status.value === 'ok' && !source.ok) return false;
       if (health.status.value === 'failed' && source.ok) return false;
       return !query || normalize(`${source.name} ${source.url}`).includes(query);
@@ -667,8 +672,8 @@
       row.append(name, result, checked);
       return row;
     }));
-    const available = sources.filter(source => source.ok).length;
-    health.count.textContent = `Доступно ${number.format(available)} из ${number.format(sources.length)} · Ошибок: ${number.format(sources.length - available)} · По фильтру: ${number.format(rows.length)}`;
+    const available = platformSources.filter(source => source.ok).length;
+    health.count.textContent = `Доступно ${number.format(available)} из ${number.format(platformSources.length)} · Ошибок: ${number.format(platformSources.length - available)} · По фильтру: ${number.format(rows.length)}`;
     byId('news-health-run').textContent = `Журнал последней выгрузки · ${formatDate(lastSnapshotAt)}`;
     byId('health-empty').hidden = rows.length > 0;
     health.more.hidden = rows.length <= limits.check;
@@ -844,7 +849,7 @@
       renderStats(items.filter(item => item.platform === sourcePlatforms[sourceView]));
       renderSourceMentions();
       if (sourceView === 'media') renderMedia();
-      else renderRanking(sourceView === 'vk' ? 'VK' : 'Telegram');
+      else renderRanking(sourcePlatforms[sourceView]);
     }
   }
 
@@ -877,7 +882,9 @@
       else link.removeAttribute('aria-current');
     }
     for (const panel of new Set(Object.values(sourceSections))) panel.hidden = panel !== sourceSections[sourceView];
-    byId('news-rank-panel').setAttribute('aria-labelledby', sourceView === 'vk' ? 'news-vk-link' : 'news-telegram-link');
+    if (sourceSections[sourceView] === byId('news-rank-panel')) {
+      byId('news-rank-panel').setAttribute('aria-labelledby', currentLink.id);
+    }
     const sectionHash = next === 'feed' ? '' : currentLink.hash;
     for (const link of topicLinks) link.hash = sectionHash;
     if (updateUrl) {
@@ -1123,6 +1130,7 @@
     control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
       limits.telegram = pageSize.telegram;
       limits.vk = pageSize.vk;
+      limits.instagram = pageSize.instagram;
       render();
     });
   }

@@ -10,7 +10,7 @@ from scripts import update_news as news
 
 class NewsFeedTest(unittest.TestCase):
     def test_curated_source_lists_have_unique_addresses(self):
-        for channels in (news.TELEGRAM_CHANNELS, news.VK_COMMUNITIES):
+        for channels in (news.TELEGRAM_CHANNELS, news.VK_COMMUNITIES, news.INSTAGRAM_PROFILES):
             self.assertEqual(len(channels), 1000)
             self.assertEqual(len({handle.casefold() for _, handle in channels}), len(channels))
 
@@ -25,6 +25,38 @@ class NewsFeedTest(unittest.TestCase):
         self.assertEqual(len(hosts), len(news.ADDITIONAL_PUBLISHERS))
         self.assertFalse(hosts & existing)
         self.assertEqual(len(hosts | existing), 1000)
+
+    def test_instagram_embed_preserves_post_identity_and_available_counters(self):
+        text = "Новый каток в Лужниках. " + "Подробности в публикации. " * 12
+        post = {
+            "shortcode": "AbC_123",
+            "taken_at_timestamp": 1796760000,
+            "edge_media_to_caption": {"edges": [{"node": {"text": text}}]},
+            "edge_liked_by": {"count": 20},
+            "edge_media_to_comment": {"count": 0},
+        }
+        context = {
+            "username": "rink_news",
+            "owner_id": "12345",
+            "followers_count": 900,
+            "graphql_media": [{"shortcode_media": post}, {"shortcode_media": {"shortcode": "NoDate"}}],
+        }
+        page = json.dumps({"contextJSON": json.dumps({"context": context})}).encode()
+        articles, audience = news.instagram_posts(page, "Катки", "rink_news")
+        self.assertEqual(audience, {"subscribers": 900, "profileId": "12345"})
+        self.assertEqual(len(articles), 1)
+        article = articles[0]
+        self.assertEqual(article["via"], "Instagram")
+        self.assertEqual(article["sourceUrl"], "https://www.instagram.com/rink_news/")
+        self.assertEqual(article["url"], "https://www.instagram.com/p/AbC_123/")
+        self.assertTrue(article["title"].endswith("…"))
+        self.assertEqual(article["matchText"], text.strip())
+        self.assertEqual(article["engagement"], {"reactions": 20, "comments": 0})
+
+    def test_instagram_embed_does_not_count_an_unrelated_profile_as_available(self):
+        page = json.dumps({"contextJSON": json.dumps({"context": {"username": "other", "graphql_media": []}})}).encode()
+        with self.assertRaisesRegex(ValueError, "не отдал публичный профиль"):
+            news.instagram_posts(page, "Катки", "rink_news")
 
     def test_indexed_publisher_keeps_only_the_configured_domain(self):
         xml = """<rss><channel>

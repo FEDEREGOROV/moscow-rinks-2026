@@ -19,11 +19,13 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from http.client import HTTPException
 from html.parser import HTMLParser
 from itertools import chain
 from pathlib import Path
 from statistics import median
 from functools import lru_cache
+from threading import Event
 from bs4 import BeautifulSoup
 
 if __package__:
@@ -144,6 +146,13 @@ VK_COMMUNITIES += tuple(
     (f'{row["name"]} · VK @{row["handle"]}', row["handle"])
     for row in json.loads((OUTPUT.parent / "news-vk-sources.json").read_text())
 )
+INSTAGRAM_PROFILES = tuple(
+    (row["name"], row["handle"])
+    for row in json.loads((OUTPUT.parent / "news-instagram-sources.json").read_text())
+)
+INSTAGRAM_BASE = "https://www.instagram.com"
+INSTAGRAM_CONTEXT = re.compile(r'"contextJSON"\s*:\s*')
+INSTAGRAM_SHORTCODE = re.compile(r"[A-Za-z0-9_-]+\Z")
 GLOBAL_SIGN_INTERMEDIATE = "https://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt"
 GLOBAL_SIGN_SHA256 = "d160e2de4e56cb10b66c1cb0adcb79cf93c78dcd9db30c2018220262c04063f9"
 
@@ -503,6 +512,88 @@ def vk_posts(cache: list[dict], label: str, community: str) -> list[dict]:
     return result
 
 
+def instagram_posts(page: bytes, label: str, handle: str) -> tuple[list[dict], dict]:
+    html_text = page.decode("utf-8", "replace")
+    context = None
+    for match in INSTAGRAM_CONTEXT.finditer(html_text):
+        try:
+            serialized, _ = json.JSONDecoder().raw_decode(html_text, match.end())
+            payload = json.loads(serialized) if isinstance(serialized, str) else serialized
+        except ValueError:
+            continue
+        candidate = payload.get("context") if isinstance(payload, dict) else None
+        if isinstance(candidate, dict) and str(candidate.get("username", "")).casefold() == handle.casefold():
+            context = candidate
+            break
+    if context is None:
+        raise ValueError("Instagram не отдал публичный профиль")
+    if not isinstance(context.get("graphql_media"), list):
+        raise ValueError("Instagram не отдал список публикаций")
+
+    profile = {}
+    if type(context.get("followers_count")) is int and context["followers_count"] >= 0:
+        profile["subscribers"] = context["followers_count"]
+    if str(context.get("owner_id", "")).isdigit():
+        profile["profileId"] = str(context["owner_id"])
+    result = []
+    for entry in context["graphql_media"]:
+        post = entry.get("shortcode_media") if isinstance(entry, dict) else None
+        if not isinstance(post, dict):
+            continue
+        shortcode = post.get("shortcode")
+        timestamp = post.get("taken_at_timestamp")
+        if not isinstance(shortcode, str) or not INSTAGRAM_SHORTCODE.fullmatch(shortcode) or type(timestamp) is not int:
+            continue
+        try:
+            published = datetime.fromtimestamp(timestamp, timezone.utc)
+        except (ValueError, OverflowError, OSError):
+            continue
+        caption = post.get("edge_media_to_caption")
+        edges = caption.get("edges", []) if isinstance(caption, dict) else []
+        if not isinstance(edges, list):
+            continue
+        texts = []
+        for edge in edges:
+            node = edge.get("node") if isinstance(edge, dict) else None
+            if isinstance(node, dict) and isinstance(node.get("text"), str):
+                texts.append(node["text"])
+        content = re.sub(r"\s+", " ", " ".join(texts)).strip()
+        if not content:
+            continue
+        engagement = {}
+        for output, field in (("reactions", "edge_liked_by"), ("comments", "edge_media_to_comment")):
+            counts = post.get(field)
+            if isinstance(counts, dict) and type(counts.get("count")) is int and counts["count"] >= 0:
+                engagement[output] = counts["count"]
+        views = post.get("video_view_count")
+        if type(views) is int and views >= 0:
+            engagement["views"] = views
+        url = f"{INSTAGRAM_BASE}/p/{shortcode}/"
+        result.append({
+            "id": hashlib.sha256(url.encode()).hexdigest()[:20],
+            "title": content[:220] + ("…" if len(content) > 220 else ""),
+            "url": url,
+            "source": label,
+            "sourceUrl": f"{INSTAGRAM_BASE}/{handle}/",
+            "publishedAt": published.isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "via": "Instagram",
+            "engagement": engagement,
+            "matchText": content,
+        })
+    return result, profile
+
+
+def fetch_instagram_embed(handle: str) -> bytes:
+    if not re.fullmatch(r"[a-z0-9._]{1,30}", handle):
+        raise ValueError("Некорректное имя Instagram")
+    request = urllib.request.Request(
+        f"{INSTAGRAM_BASE}/{handle}/embed/",
+        headers={"User-Agent": "Mozilla/5.0", "Accept": "text/html"},
+    )
+    with urllib.request.urlopen(request, timeout=9) as response:
+        return response.read(2_000_000)
+
+
 def parse_sitemap(xml_data: bytes, site: str, cutoff_date: str) -> list[tuple[str, str]]:
     root = ET.fromstring(xml_data)
     host = urllib.parse.urlparse(site).netloc
@@ -660,15 +751,19 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
     direct = [row for row in publishers if row[3] != "google"]
     indexed = [row for row in publishers if row[3] == "google"]
     previous_sources = {source.get("url"): source for source in existing.get("sources", []) if isinstance(source, dict)}
+    instagram_limited = Event()
+    instagram_deadline = time.monotonic() + 10 * 60
 
-    def social_result(label: str, url: str, found: list[dict], profile: dict, error: str = "") -> tuple[list[dict], dict]:
+    def social_result(label: str, url: str, found: list[dict], profile: dict, error: str = "", *, available: bool | None = None) -> tuple[list[dict], dict]:
         checked = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-        source = {"name": label, "url": url, "ok": bool(found), "count": len(found), "checkedAt": checked}
+        ok = bool(found) if available is None else available
+        source = {"name": label, "url": url, "ok": ok, "count": len(found), "checkedAt": checked}
         previous = previous_sources.get(url, {})
         if found:
             source["lastPublishedAt"] = max(article["publishedAt"] for article in found)
         else:
-            source["error"] = error
+            if not ok:
+                source["error"] = error
             if previous.get("lastPublishedAt"):
                 source["lastPublishedAt"] = previous["lastPublishedAt"]
         audience = audience_metrics(profile, found, checked)
@@ -701,15 +796,48 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
             print(f"Не удалось получить VK {community}: {error}", file=sys.stderr)
             return social_result(label, url, [], profile, str(error))
 
+    def read_instagram(row: tuple[str, str]) -> tuple[list[dict], dict]:
+        label, handle = row
+        url = f"{INSTAGRAM_BASE}/{handle}/"
+        if instagram_limited.is_set():
+            return social_result(label, url, [], {}, "Проверка отложена: Instagram ограничил запросы")
+        if time.monotonic() >= instagram_deadline:
+            return social_result(label, url, [], {}, "Проверка отложена: истекло время сбора Instagram")
+        try:
+            found, profile = instagram_posts(fetch_instagram_embed(handle), label, handle)
+            return social_result(label, url, found, profile, available=True)
+        except urllib.error.HTTPError as error:
+            if error.code == 429:
+                instagram_limited.set()
+            return social_result(label, url, [], {}, f"Instagram: HTTP {error.code}")
+        except (OSError, HTTPException, ValueError) as error:
+            return social_result(label, url, [], {}, str(error))
+
+    def add_social_results(results) -> None:
+        for found, source in results:
+            sources.append(source)
+            for article in found:
+                if article["publishedAt"] < cutoff:
+                    continue
+                content = article.pop("matchText")
+                article["sentiment"] = classify_sentiment(content)
+                if LUZHNIKI_WORD.search(content):
+                    feeds["luzhniki"].append(article)
+                if RINK_WORD.search(content):
+                    feeds["rinks"].append(article)
+                append_object_articles(feeds, article, content)
+
     with (
         ThreadPoolExecutor(max_workers=10) as direct_pool,
         ThreadPoolExecutor(max_workers=4) as indexed_pool,
         ThreadPoolExecutor(max_workers=6) as telegram_pool,
         ThreadPoolExecutor(max_workers=5) as vk_pool,
+        ThreadPoolExecutor(max_workers=5) as instagram_pool,
     ):
         direct_results = direct_pool.map(read_publisher, direct)
         indexed_results = indexed_pool.map(read_publisher, indexed)
         telegram_results = telegram_pool.map(read_telegram, TELEGRAM_CHANNELS)
+        instagram_results = instagram_pool.map(read_instagram, INSTAGRAM_PROFILES)
         vk_results = list(vk_pool.map(read_vk, VK_COMMUNITIES))
 
         for articles, source in chain(direct_results, indexed_results):
@@ -723,18 +851,8 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
                     feeds["rinks"].append(article)
                 append_object_articles(feeds, article, article["title"])
 
-        for found, source in telegram_results:
-            for article in found:
-                if article["publishedAt"] < cutoff:
-                    continue
-                content = article.pop("matchText")
-                article["sentiment"] = classify_sentiment(content)
-                if LUZHNIKI_WORD.search(content):
-                    feeds["luzhniki"].append(article)
-                if RINK_WORD.search(content):
-                    feeds["rinks"].append(article)
-                append_object_articles(feeds, article, content)
-            sources.append(source)
+        add_social_results(telegram_results)
+        add_social_results(instagram_results)
     retry_indices = [i for i, (_, source) in enumerate(vk_results) if not source["ok"]]
     if retry_indices:
         with ThreadPoolExecutor(max_workers=2) as pool:
@@ -742,22 +860,14 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
             for i, result in zip(retry_indices, retries):
                 vk_results[i] = result
 
-    for found, source in vk_results:
-        for article in found:
-            if article["publishedAt"] < cutoff:
-                continue
-            content = article.pop("matchText")
-            article["sentiment"] = classify_sentiment(content)
-            if LUZHNIKI_WORD.search(content):
-                feeds["luzhniki"].append(article)
-            if RINK_WORD.search(content):
-                feeds["rinks"].append(article)
-            append_object_articles(feeds, article, content)
-        sources.append(source)
+    add_social_results(vk_results)
     for source in sources:
         if "type" in source:
             continue
         host = urllib.parse.urlparse(source["url"]).hostname or ""
+        if host == "www.instagram.com":
+            source["type"] = "Instagram"
+            continue
         source["type"] = "Telegram" if host == "t.me" else "VK" if host == "vk.ru" else "Google News" if host == "news.google.com" else "Официальный сайт" if source["url"].endswith("sitemap.xml") else "СМИ / RSS"
     return feeds, sources
 
@@ -781,7 +891,7 @@ def canonical_url(value: str) -> str:
 
 def publisher_story(article: dict) -> tuple[str, str, str] | None:
     publisher = (urllib.parse.urlsplit(article.get("sourceUrl") or "").hostname or "").removeprefix("www.")
-    if not publisher or publisher == "news.google.com" or article.get("via") in {"Telegram", "VK"}:
+    if not publisher or publisher == "news.google.com" or article.get("via") in {"Telegram", "VK", "Instagram"}:
         return None
     title = re.sub(r"\W+", " ", article["title"].casefold()).strip()
     return (publisher, title, article["publishedAt"][:10]) if title else None

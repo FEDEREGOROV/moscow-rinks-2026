@@ -9,6 +9,7 @@ on:
       - scripts/news_store.py
       - news-telegram-sources.json
       - news-vk-sources.json
+      - news-instagram-sources.json
       - news-publisher-sources.json
       - tests/test_update_news.py
   schedule:
