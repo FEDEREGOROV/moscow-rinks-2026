@@ -40,12 +40,16 @@ class NewsFeedTest(unittest.TestCase):
             "username": "rink_news",
             "owner_id": "12345",
             "followers_count": 900,
-            "graphql_media": [{"shortcode_media": post}, {"shortcode_media": {"shortcode": "NoDate"}}],
+            "graphql_media": [
+                {"shortcode_media": post},
+                {"shortcode_media": {**post, "shortcode": "Photo", "is_video": False}},
+                {"shortcode_media": {"shortcode": "NoDate"}},
+            ],
         }
         page = json.dumps({"contextJSON": json.dumps({"context": context})}).encode()
         articles, audience = news.instagram_posts(page, "Катки", "rink_news")
         self.assertEqual(audience, {"subscribers": 900, "profileId": "12345"})
-        self.assertEqual(len(articles), 1)
+        self.assertEqual(len(articles), 2)
         article = articles[0]
         self.assertEqual(article["via"], "Instagram")
         self.assertEqual(article["sourceUrl"], "https://www.instagram.com/rink_news/")
@@ -53,27 +57,36 @@ class NewsFeedTest(unittest.TestCase):
         self.assertTrue(article["title"].endswith("…"))
         self.assertEqual(article["matchText"], text.strip())
         self.assertEqual(article["description"], text.strip())
-        self.assertEqual(article["mediaType"], "video")
+        self.assertEqual(articles[1]["description"], text.strip())
+        self.assertEqual(articles[1]["url"], "https://www.instagram.com/p/Photo/")
         self.assertEqual(article["engagement"], {"reactions": 20, "comments": 0})
 
-    def test_instagram_video_archive_preserves_captions_and_expires_old_videos(self):
+    def test_instagram_saves_only_topic_matches_and_migrates_existing_captions(self):
         source = {"url": "https://www.instagram.com/rink_news/", "name": "Катки", "type": "Instagram",
                   "checkedAt": "2026-12-09T08:00:00Z", "ok": True, "count": 2}
-        video = {"id": "video", "url": "https://www.instagram.com/p/LiveReel/",
-                 "title": "Подробности", "source": "Катки", "sourceUrl": source["url"],
-                 "publishedAt": "2026-12-09T07:57:00Z", "via": "Instagram",
-                 "mediaType": "video", "description": "Полное описание\nКонцерт в Москве"}
-        older = {**video, "id": "older", "url": "https://www.instagram.com/p/OldReel/",
-                 "publishedAt": "2026-11-02T09:00:00Z"}
-        feeds = news.merge_feeds({news.INSTAGRAM_VIDEO_FEED: [older], "luzhniki": [older]},
-                                 {news.INSTAGRAM_VIDEO_FEED: [video], "luzhniki": [video]},
-                                 "2026-09-01", "2026-11-09")
-        self.assertEqual(len(feeds[news.INSTAGRAM_VIDEO_FEED]), 1)
-        self.assertEqual(len(feeds["luzhniki"]), 2)
+        description = "Подробности. " * 22 + "\nНовый каток в Лужниках."
+        post = {"id": "matched", "url": "https://www.instagram.com/p/CaptionMatch/",
+                "title": "Подробности", "source": "Паблик", "sourceUrl": source["url"],
+                "publishedAt": "2026-12-09T07:57:00Z", "via": "Instagram",
+                "description": description, "matchText": description}
+        unrelated = {**post, "id": "unrelated", "url": "https://www.instagram.com/p/NoMatch/",
+                     "source": "Новости Лужников",
+                     "description": "Праздничные огни.", "matchText": "Праздничные огни."}
+        feeds = {name: [] for name in news.FEED_NAMES}
+        news.append_social_article(feeds, post)
+        news.append_social_article(feeds, unrelated)
+        self.assertEqual({name for name, articles in feeds.items() if articles}, {"luzhniki", "rinks"})
+        self.assertEqual(feeds["luzhniki"], [post])
+        self.assertNotIn("instagramVideos", news.backfill_object_feeds({**feeds, "instagramVideos": [unrelated]}))
         snapshot = {"schemaVersion": 1, "updatedAt": source["checkedAt"], "sources": [source], "feeds": feeds}
         with TemporaryDirectory() as work:
             db, export = Path(work) / "news.sqlite3", Path(work) / "news-data.json"
             news_store.save_snapshot(db, export, snapshot, source["checkedAt"])
+            connection = sqlite3.connect(db)
+            with connection:
+                connection.execute("ALTER TABLE instagram_caption RENAME TO instagram_video")
+                connection.execute("PRAGMA user_version = 2")
+            connection.close()
             self.assertEqual(news_store.load_snapshot(db, export), snapshot)
             news_store.save_snapshot(db, export, snapshot, source["checkedAt"])
             self.assertEqual(news_store.load_snapshot(db, export), snapshot)

@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS collection_run (
     started_at TEXT PRIMARY KEY,
@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS publication (
     engagement TEXT,
     source_modified_at TEXT
 );
-CREATE TABLE IF NOT EXISTS instagram_video (
+CREATE TABLE IF NOT EXISTS instagram_caption (
     publication_id TEXT PRIMARY KEY REFERENCES publication(id) ON DELETE CASCADE,
     description TEXT NOT NULL CHECK (length(description) > 0)
 );
@@ -60,7 +60,7 @@ SOURCE_CORE = {"url", "name", "type", "checkedAt", "ok", "count"}
 
 def open_readonly(path: Path) -> sqlite3.Connection:
     connection = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
-    if connection.execute("PRAGMA user_version").fetchone()[0] not in (1, SCHEMA_VERSION):
+    if connection.execute("PRAGMA user_version").fetchone()[0] not in (1, 2, SCHEMA_VERSION):
         connection.close()
         raise ValueError("Неизвестная версия базы новостей")
     return connection
@@ -81,9 +81,11 @@ def read_snapshot(connection: sqlite3.Connection) -> dict:
         if modified is not None:
             article["sourceModifiedAt"] = modified
         publications[article_id] = article
-    if connection.execute("PRAGMA user_version").fetchone()[0] >= 2:
-        for article_id, description in connection.execute("SELECT publication_id, description FROM instagram_video"):
-            publications[article_id].update(mediaType="video", description=description)
+    version = connection.execute("PRAGMA user_version").fetchone()[0]
+    if version >= 2:
+        table = "instagram_video" if version == 2 else "instagram_caption"
+        for article_id, description in connection.execute(f"SELECT publication_id, description FROM {table}"):
+            publications[article_id]["description"] = description
     for topic, article_id in connection.execute("""
         SELECT pt.topic, pt.publication_id FROM publication_topic pt
         JOIN publication p ON p.id = pt.publication_id
@@ -136,9 +138,9 @@ def replace_snapshot(connection: sqlite3.Connection, snapshot: dict, finished_at
     connection.executemany("INSERT INTO publication_topic VALUES (?, ?)", (
         (topic, article["id"]) for topic, articles in feeds.items() for article in articles
     ))
-    connection.executemany("INSERT INTO instagram_video VALUES (?, ?)", (
+    connection.executemany("INSERT INTO instagram_caption VALUES (?, ?)", (
         (article["id"], article["description"]) for article in publications.values()
-        if article["via"] == "Instagram" and article.get("mediaType") == "video"
+        if article["via"] == "Instagram" and article.get("description")
     ))
     connection.executemany("INSERT INTO source VALUES (?, ?, ?, ?, ?, ?, ?, ?)", (
         (source["url"], index, source["name"], source["type"], source["checkedAt"], source["ok"], source["count"],
@@ -164,6 +166,8 @@ def save_snapshot(database: Path, export: Path, snapshot: dict, finished_at: str
             if database.exists():
                 with closing(open_readonly(database)) as previous:
                     previous.backup(connection)
+            if connection.execute("PRAGMA user_version").fetchone()[0] == 2:
+                connection.execute("ALTER TABLE instagram_video RENAME TO instagram_caption")
             connection.executescript(SCHEMA)
             connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
             with connection:

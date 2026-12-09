@@ -104,8 +104,6 @@
   const sourceRatingPageSize = 6;
 
   let items = [];
-  let instagramVideos = [];
-  let instagramVideoReady = false;
   let instagramTone = '';
   let sources = [];
   let publishers = [];
@@ -251,7 +249,8 @@
       if (!old || (Number.isFinite(audience.subscribers) && !Number.isFinite(old.audience.subscribers))) groups.set(key, row);
     }
 
-    const isArticle = item => item && typeof item.title === 'string' && typeof item.source === 'string' && publicUrl(item.url);
+    const isArticle = item => item && typeof item.title === 'string' && typeof item.source === 'string' && publicUrl(item.url)
+      && (item.via !== 'Instagram' || isInstagramPublication(item.url));
     const articles = snapshot.feeds[feed].filter(isArticle);
     const mediaHosts = new Map();
     for (const article of articles) {
@@ -278,9 +277,6 @@
       const row = groups.get(item.publisher);
       if (row) row.mentions += 1;
     }
-    instagramVideoReady = Array.isArray(snapshot.feeds.instagramVideos);
-    instagramVideos = (instagramVideoReady ? snapshot.feeds.instagramVideos : [])
-      .filter(isArticle).filter(isInstagramVideo).map(toNewsItem);
     publishers = [...groups.values()];
 
     const selected = filter.source.value;
@@ -297,13 +293,15 @@
 
   function createArticle(item, grouped, sort) {
     const row = element('li');
+    const instagram = item.platform === 'Instagram';
+    const author = socialPlatform(item.platform) ? publisherName({name: item.source}) : item.source;
     const meta = element('div', 'news-article-top');
     meta.append(
       platformBadge(platformLabel(item.platform)),
-      externalLink(item.sourceUrl, socialPlatform(item.platform) ? publisherName({name: item.source}) : item.source),
+      instagram ? element('span', '', author) : externalLink(item.sourceUrl, author),
       dateNode(item.publishedAt, grouped)
     );
-    const link = externalLink(item.url, item.title, 'news-title');
+    const link = externalLink(item.url, instagram ? 'Открыть публикацию ↗' : item.title, 'news-title');
     const details = element('div', 'news-meta');
     details.append(element('span', `news-tone-label is-${item.sentiment}`, toneLabels[item.sentiment]));
     for (const [metric, label] of Object.entries(metricNames)) {
@@ -312,39 +310,18 @@
       const active = sort === metric ? ' is-sort-key' : '';
       details.append(element('span', 'news-engagement' + active, `${number.format(value)} ${label}`));
     }
-    row.append(meta, link, details);
+    row.append(meta);
+    if (instagram) row.append(element('p', 'instagram-description', item.description || item.title));
+    row.append(link, details);
     return row;
   }
 
-  function isInstagramVideo(item) {
-    if (item.via !== 'Instagram' || item.mediaType !== 'video' || typeof item.description !== 'string' || !item.description.trim()) return false;
-    const url = publicUrl(item.url);
+  function isInstagramPublication(value) {
+    const url = publicUrl(value);
     if (!url) return false;
     const parsed = new URL(url);
     return ['https://www.instagram.com', 'https://instagram.com'].includes(parsed.origin)
       && /^\/(?:p|reel)\/[\w-]+\/?$/.test(parsed.pathname);
-  }
-
-  function createInstagramVideo(item, grouped) {
-    const row = element('li');
-    const meta = element('div', 'news-article-top');
-    meta.append(platformBadge('Instagram'), element('span', '', item.source), dateNode(item.publishedAt, grouped));
-    const description = element('p', 'instagram-video-description', item.description);
-    const player = element('details', 'instagram-video-player');
-    player.append(element('summary', '', 'Смотреть видео'));
-    player.addEventListener('toggle', () => {
-      if (!player.open || player.querySelector('iframe')) return;
-      const frame = element('iframe');
-      const postPath = new URL(item.url).pathname.replace(/\/$/, '');
-      frame.src = `https://www.instagram.com${postPath}/embed/`;
-      frame.title = `Видео Instagram · ${item.source}`;
-      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'no-referrer';
-      player.append(frame);
-    });
-    row.append(meta, player, description, externalLink(item.url, 'Открыть в Instagram ↗', 'news-link-button'));
-    return row;
   }
 
   function renderFeed() {
@@ -367,7 +344,8 @@
       if (upper && (!item.day || item.day > upper)) return false;
       if (filter.platform.value !== 'all' && item.platform !== filter.platform.value) return false;
       if (filter.source.value !== 'all' && item.publisher !== filter.source.value) return false;
-      return !term || normalize(`${item.description || item.title} ${item.source}`).includes(term);
+      const text = item.platform === 'Instagram' ? item.description || item.title : `${item.title} ${item.source}`;
+      return !term || normalize(text).replace(/\s+/g, ' ').includes(term);
     });
     const found = matching.filter(item => tone === 'all' || item.sentiment === tone);
     found.sort((a, b) => {
@@ -394,7 +372,7 @@
     more.hidden = found.length <= limits.feed;
   }
 
-  function renderArticles(container, found, limit, sort, today, createRow = createArticle) {
+  function renderArticles(container, found, limit, sort, today) {
     const visible = found.slice(0, limit);
     const fragment = document.createDocumentFragment();
     if (sort === 'new' || sort === 'old') {
@@ -414,11 +392,11 @@
           groups.set(item.day, rows);
           fragment.append(group);
         }
-        groups.get(item.day).append(createRow(item, true, sort));
+        groups.get(item.day).append(createArticle(item, true, sort));
       }
     } else if (visible.length) {
       const rows = element('ul', 'news-list');
-      rows.append(...visible.map(item => createRow(item, false, sort)));
+      rows.append(...visible.map(item => createArticle(item, false, sort)));
       fragment.append(rows);
     }
     container.replaceChildren(fragment);
@@ -427,9 +405,8 @@
 
   function renderInstagramPosts() {
     const keyword = normalize(instagramPosts.search.value).replace(/\s+/g, ' ');
-    const articles = keyword
-      ? instagramVideos.filter(item => normalize(item.description).replace(/\s+/g, ' ').includes(keyword))
-      : items.filter(isInstagramVideo);
+    const articles = items.filter(item => item.platform === 'Instagram' &&
+      (!keyword || normalize(item.description || item.title).replace(/\s+/g, ' ').includes(keyword)));
     renderStats(articles);
     const {day, period} = statsSelections.instagram;
     const {first, last} = getStatsPeriod(period);
@@ -437,12 +414,10 @@
       && (!instagramTone || (item.day >= first && item.day <= last))
       && (!instagramTone || instagramTone === 'total' || item.sentiment === instagramTone))
       .sort((a, b) => b.timestamp - a.timestamp);
-    const displayed = renderArticles(instagramPosts.list, found, limits.instagramPosts, 'new', dayKey(new Date()), createInstagramVideo);
+    const displayed = renderArticles(instagramPosts.list, found, limits.instagramPosts, 'new', dayKey(new Date()));
     const date = day ? ` · ${dayFormat.format(new Date(day))}` : '';
-    instagramPosts.count.textContent = `Показано ${number.format(displayed)} из ${number.format(found.length)} видео${date}`;
+    instagramPosts.count.textContent = `Показано ${number.format(displayed)} из ${number.format(found.length)} публикаций${date}`;
     instagramPosts.empty.hidden = found.length > 0;
-    instagramPosts.empty.textContent = instagramVideoReady
-      ? 'Видео по заданным условиям нет.' : 'Видео появятся после ближайшего полного сбора.';
     instagramPosts.more.hidden = found.length <= displayed;
     instagramPosts.resetDay.hidden = !day && !instagramTone;
     for (const tile of statsToneTiles) tile.setAttribute('aria-pressed', String(tile.dataset.statsTone === instagramTone));
