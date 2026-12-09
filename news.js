@@ -25,6 +25,11 @@
     tier: byId('publishers-tier'), sort: byId('publishers-sort'), list: byId('publishers-list'),
     count: byId('publishers-count'), more: byId('publishers-more')
   };
+  const instagramPosts = {
+    panel: byId('news-instagram-posts'), list: byId('news-instagram-list'),
+    count: byId('news-instagram-count'), empty: byId('news-instagram-empty'),
+    more: byId('news-instagram-more'), resetDay: byId('news-instagram-reset-day')
+  };
   const media = {
     search: byId('media-search'), format: byId('media-format'), sort: byId('media-sort'),
     list: byId('media-list'), count: byId('media-count'), more: byId('media-more')
@@ -82,7 +87,8 @@
   const statsPeriodButtons = [...byId('news-stats-period').querySelectorAll('button')];
   const statsSelections = {
     feed: {period: '7', day: '', storageKey: 'luzhniki-news-stats-period'},
-    sources: {period: '30', day: '', storageKey: 'luzhniki-news-source-stats-period'}
+    sources: {period: '30', day: '', storageKey: 'luzhniki-news-source-stats-period'},
+    instagram: {period: '30', day: '', storageKey: 'luzhniki-news-instagram-stats-period'}
   };
   const statsChart = byId('news-stats-chart');
   const statsDayLabel = byId('news-stats-day');
@@ -112,7 +118,7 @@
     const stored = JSON.parse(sessionStorage.getItem(logHistoryKey) || '[]');
     if (Array.isArray(stored)) logHistory = stored.slice(0, 8);
   } catch { /* The journal can also be kept in this page's memory. */ }
-  const pageSize = {feed: 30, telegram: 40, vk: 40, instagram: 40, media: 40, check: 40};
+  const pageSize = {feed: 30, telegram: 40, vk: 40, instagram: 40, instagramPosts: 30, media: 40, check: 40};
   const limits = {...pageSize};
 
   function element(tag, className = '', content = '') {
@@ -279,7 +285,7 @@
     if (logDialog.open) renderLogSnapshot();
   }
 
-  function createArticle(item, grouped) {
+  function createArticle(item, grouped, sort) {
     const row = element('li');
     const meta = element('div', 'news-article-top');
     meta.append(
@@ -293,7 +299,7 @@
     for (const [metric, label] of Object.entries(metricNames)) {
       const value = item.engagement?.[metric];
       if (!Number.isFinite(value)) continue;
-      const active = filter.sort.value === metric ? ' is-sort-key' : '';
+      const active = sort === metric ? ' is-sort-key' : '';
       details.append(element('span', 'news-engagement' + active, `${number.format(value)} ${label}`));
     }
     row.append(meta, link, details);
@@ -339,9 +345,18 @@
       tile.setAttribute('aria-pressed', String(followStatsPeriod && tile.dataset.statsTone === (tone === 'all' ? 'total' : tone)));
     }
 
-    const visible = found.slice(0, limits.feed);
+    const displayed = renderArticles(list, found, limits.feed, sort, today);
+    count.textContent = `Показано ${number.format(displayed)} из ${number.format(found.length)} публикаций`;
+    byId('news-list-hint').textContent = invalidRange ? 'Проверьте начало и конец периода'
+      : byDate ? 'Даты и время по Москве' : 'Сортировка за выбранный период';
+    byId('news-empty').hidden = found.length > 0;
+    more.hidden = found.length <= limits.feed;
+  }
+
+  function renderArticles(container, found, limit, sort, today = dayKey(new Date())) {
+    const visible = found.slice(0, limit);
     const fragment = document.createDocumentFragment();
-    if (byDate) {
+    if (sort === 'new' || sort === 'old') {
       const dayTotals = new Map();
       for (const item of found) dayTotals.set(item.day, (dayTotals.get(item.day) || 0) + 1);
       const groups = new Map();
@@ -358,19 +373,26 @@
           groups.set(item.day, rows);
           fragment.append(group);
         }
-        groups.get(item.day).append(createArticle(item, true));
+        groups.get(item.day).append(createArticle(item, true, sort));
       }
     } else if (visible.length) {
       const rows = element('ul', 'news-list');
-      rows.append(...visible.map(item => createArticle(item, false)));
+      rows.append(...visible.map(item => createArticle(item, false, sort)));
       fragment.append(rows);
     }
-    list.replaceChildren(fragment);
-    count.textContent = `Показано ${number.format(visible.length)} из ${number.format(found.length)} публикаций`;
-    byId('news-list-hint').textContent = invalidRange ? 'Проверьте начало и конец периода'
-      : byDate ? 'Даты и время по Москве' : 'Сортировка за выбранный период';
-    byId('news-empty').hidden = found.length > 0;
-    more.hidden = found.length <= limits.feed;
+    container.replaceChildren(fragment);
+    return visible.length;
+  }
+
+  function renderInstagramPosts(articles) {
+    const day = statsSelections.instagram.day;
+    const found = articles.filter(item => !day || item.day === day).sort((a, b) => b.timestamp - a.timestamp);
+    const displayed = renderArticles(instagramPosts.list, found, limits.instagramPosts, 'new');
+    const date = day ? ` · ${dayFormat.format(new Date(day))}` : '';
+    instagramPosts.count.textContent = `Показано ${number.format(displayed)} из ${number.format(found.length)} постов${date}`;
+    instagramPosts.empty.hidden = found.length > 0;
+    instagramPosts.more.hidden = found.length <= displayed;
+    instagramPosts.resetDay.hidden = !day;
   }
 
   function valueCell(label, ...nodes) {
@@ -683,8 +705,19 @@
     return `${dayFormat.format(new Date(day))} · Всего ${number.format(counts.total)} · Негативных ${number.format(counts.negative)} · Нейтральных ${number.format(counts.neutral)} · Позитивных ${number.format(counts.positive)}`;
   }
 
+  function currentStatsSelection() {
+    return statsSelections[view === 'sources' && sourceView === 'instagram' ? 'instagram' : view];
+  }
+
   function openStatsDay(day) {
-    statsSelections[view].day = day;
+    const selection = currentStatsSelection();
+    selection.day = day;
+    if (selection === statsSelections.instagram) {
+      limits.instagramPosts = pageSize.instagramPosts;
+      render();
+      instagramPosts.panel.scrollIntoView({block: 'start'});
+      return;
+    }
     if (view === 'feed') followStatsPeriod = true;
     else sourceMentionsLimit = sourceMentionsPageSize;
     render();
@@ -708,7 +741,7 @@
   }
 
   function openStatsTone(group) {
-    const {period, day} = statsSelections[view];
+    const {period, day} = currentStatsSelection();
     const {first, last} = getStatsPeriod(period);
     if (!last) return;
     const platform = view === 'sources' ? sourcePlatforms[sourceView] : '';
@@ -747,7 +780,7 @@
   }
 
   function renderStats(articles) {
-    const selection = statsSelections[view];
+    const selection = currentStatsSelection();
     const {period} = selection;
     const {days, first, last} = getStatsPeriod(period);
     if (!last) return;
@@ -804,7 +837,8 @@
       button.dataset.day = day;
       button.title = statsDescription(day, counts);
       button.setAttribute('aria-label', button.title);
-      button.setAttribute('aria-controls', view === 'feed' ? list.id : sourceMentions.panel.id);
+      button.setAttribute('aria-controls', selection === statsSelections.instagram
+        ? instagramPosts.list.id : view === 'feed' ? list.id : sourceMentions.panel.id);
       button.setAttribute('aria-pressed', String(day === selectedDay));
       button.addEventListener('click', () => openStatsDay(day));
       if (day === activeDay) activeButton = button;
@@ -845,6 +879,12 @@
       renderFeed();
     } else if (sourceView === 'check') renderHealth();
     else if (sourceView === 'rating') renderSourceMentions();
+    else if (sourceView === 'instagram') {
+      const articles = items.filter(item => item.platform === 'Instagram');
+      renderStats(articles);
+      renderInstagramPosts(articles);
+      renderRanking('Instagram');
+    }
     else {
       renderStats(items.filter(item => item.platform === sourcePlatforms[sourceView]));
       renderSourceMentions();
@@ -855,19 +895,21 @@
 
   function selectView(next, updateUrl, section = sourceView) {
     view = next;
+    const instagram = section === 'instagram';
     if (section !== sourceView) resetSourceLimits();
     sourceView = section;
-    sourceMentions.panel.hidden = section === 'check';
+    instagramPosts.panel.hidden = !instagram;
+    sourceMentions.panel.hidden = section === 'check' || instagram;
     sourceMentions.platform.hidden = section !== 'rating';
     sourceMentions.sort.closest('label').hidden = section === 'rating';
     const statsHome = next === 'feed' ? statsFeedHome : sourceMentions.panel.parentElement;
-    if (statsCard.parentElement !== statsHome) {
-      if (next === 'feed') statsHome.prepend(statsCard);
-      else sourceMentions.panel.before(statsCard);
+    const statsAnchor = next === 'feed' ? statsHome.firstElementChild : instagram ? null : sourceMentions.panel;
+    if (statsCard !== statsAnchor && (statsCard.parentElement !== statsHome || statsCard.nextElementSibling !== statsAnchor)) {
+      statsHome.insertBefore(statsCard, statsAnchor);
       delete statsChart.dataset.period;
     }
     statsCard.hidden = !lastSnapshotAt || (next === 'sources' && ['check', 'rating'].includes(section));
-    setPressedButtonValue(statsPeriodButtons, statsSelections[next].period);
+    setPressedButtonValue(statsPeriodButtons, currentStatsSelection().period);
     if (next === 'sources') for (const tile of statsToneTiles) tile.setAttribute('aria-pressed', 'false');
     for (const tab of panels) {
       const selected = tab.dataset.newsView === next;
@@ -1169,25 +1211,34 @@
   setPressedButtonValue(sourcePeriodButtons, statsSelections.sources.period);
   for (const button of statsPeriodButtons) {
     button.addEventListener('click', () => {
-      const selection = statsSelections[view];
+      const selection = currentStatsSelection();
       if (button.value === selection.period) return;
       selection.period = button.value;
       selection.day = '';
       setPressedButtonValue(statsPeriodButtons, selection.period);
       sessionStorage.setItem(selection.storageKey, selection.period);
       if (view === 'sources') {
-        setPressedButtonValue(sourcePeriodButtons, selection.period);
+        if (selection !== statsSelections.instagram) setPressedButtonValue(sourcePeriodButtons, selection.period);
         sourceMentionsLimit = sourceMentionsPageSize;
       }
       render();
     });
   }
-  statsResetDay.addEventListener('click', () => {
-    const selection = statsSelections[view];
+  function resetStatsDay() {
+    const selection = currentStatsSelection();
     selection.day = '';
-    statsPeriodButtons.find(button => button.value === selection.period)?.focus({preventScroll: true});
-    if (view === 'sources') sourceMentionsLimit = sourceMentionsPageSize;
+    if (selection === statsSelections.instagram) limits.instagramPosts = pageSize.instagramPosts;
+    else if (view === 'sources') sourceMentionsLimit = sourceMentionsPageSize;
     render();
+  }
+  statsResetDay.addEventListener('click', () => {
+    statsPeriodButtons.find(button => button.value === currentStatsSelection().period)?.focus({preventScroll: true});
+    resetStatsDay();
+  });
+  instagramPosts.resetDay.addEventListener('click', resetStatsDay);
+  instagramPosts.more.addEventListener('click', () => {
+    limits.instagramPosts += pageSize.instagramPosts;
+    renderInstagramPosts(items.filter(item => item.platform === 'Instagram'));
   });
   for (const tile of statsToneTiles) tile.addEventListener('click', () => openStatsTone(tile.dataset.statsTone));
   for (const tab of toneTabs) tab.addEventListener('click', () => {
