@@ -30,6 +30,7 @@ class NewsFeedTest(unittest.TestCase):
         text = "Новый каток в Лужниках. " + "Подробности в публикации. " * 12
         post = {
             "shortcode": "AbC_123",
+            "is_video": True,
             "taken_at_timestamp": 1796760000,
             "edge_media_to_caption": {"edges": [{"node": {"text": text}}]},
             "edge_liked_by": {"count": 20},
@@ -51,7 +52,31 @@ class NewsFeedTest(unittest.TestCase):
         self.assertEqual(article["url"], "https://www.instagram.com/p/AbC_123/")
         self.assertTrue(article["title"].endswith("…"))
         self.assertEqual(article["matchText"], text.strip())
+        self.assertEqual(article["description"], text.strip())
+        self.assertEqual(article["mediaType"], "video")
         self.assertEqual(article["engagement"], {"reactions": 20, "comments": 0})
+
+    def test_instagram_video_archive_preserves_captions_and_expires_old_videos(self):
+        source = {"url": "https://www.instagram.com/rink_news/", "name": "Катки", "type": "Instagram",
+                  "checkedAt": "2026-12-09T08:00:00Z", "ok": True, "count": 2}
+        video = {"id": "video", "url": "https://www.instagram.com/p/LiveReel/",
+                 "title": "Подробности", "source": "Катки", "sourceUrl": source["url"],
+                 "publishedAt": "2026-12-09T07:57:00Z", "via": "Instagram",
+                 "mediaType": "video", "description": "Полное описание\nКонцерт в Москве"}
+        older = {**video, "id": "older", "url": "https://www.instagram.com/p/OldReel/",
+                 "publishedAt": "2026-11-02T09:00:00Z"}
+        feeds = news.merge_feeds({news.INSTAGRAM_VIDEO_FEED: [older], "luzhniki": [older]},
+                                 {news.INSTAGRAM_VIDEO_FEED: [video], "luzhniki": [video]},
+                                 "2026-09-01", "2026-11-09")
+        self.assertEqual(len(feeds[news.INSTAGRAM_VIDEO_FEED]), 1)
+        self.assertEqual(len(feeds["luzhniki"]), 2)
+        snapshot = {"schemaVersion": 1, "updatedAt": source["checkedAt"], "sources": [source], "feeds": feeds}
+        with TemporaryDirectory() as work:
+            db, export = Path(work) / "news.sqlite3", Path(work) / "news-data.json"
+            news_store.save_snapshot(db, export, snapshot, source["checkedAt"])
+            self.assertEqual(news_store.load_snapshot(db, export), snapshot)
+            news_store.save_snapshot(db, export, snapshot, source["checkedAt"])
+            self.assertEqual(news_store.load_snapshot(db, export), snapshot)
 
     def test_instagram_embed_does_not_count_an_unrelated_profile_as_available(self):
         page = json.dumps({"contextJSON": json.dumps({"context": {"username": "other", "graphql_media": []}})}).encode()

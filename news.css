@@ -158,6 +158,11 @@ body[data-news-feed] .news-list {
 .news-title { display: block; width: fit-content; margin: 5px 0 7px; color: #17364b; font-size: 16px; line-height: 1.45; font-weight: 680; text-decoration: none; overflow-wrap: anywhere; }
 .news-title:hover, .news-article-top a:hover, .publisher-name:hover { text-decoration: underline; }
 .news-meta { margin: 0; }
+.news-filter-panel .instagram-video-search { grid-template-columns: minmax(0, 1fr); }
+.instagram-video-description { margin: 8px 0 12px; color: #17364b; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.instagram-video-player { margin: 8px 0 4px; }
+.instagram-video-player summary { width: fit-content; color: #185b7c; font-weight: 650; cursor: pointer; }
+.instagram-video-player iframe { display: block; width: min(100%, 440px); height: min(78vh, 680px); min-height: 360px; margin-top: 10px; border: 1px solid #dce5eb; border-radius: 8px; }
 .news-platform, .news-tone-label, .publisher-tier {
   display: inline-flex;
   align-items: center;

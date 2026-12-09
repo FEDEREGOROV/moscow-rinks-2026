@@ -50,9 +50,11 @@ OBJECT_WORDS = {
     "excursions": re.compile(r"\bэкскурс(?:и\w*|овод\w*)\b", re.I),
 }
 TABLE_TENNIS = re.compile(r"\bнастольн\w+\s+теннис\w*\b", re.I)
+INSTAGRAM_VIDEO_FEED = "instagramVideos"
 FEED_NAMES = {
     "luzhniki": "Лужники", "rinks": "катки", "aquaparks": "аквапарки",
     "bsa": "арены и стадионы", "tennis": "теннис", "excursions": "экскурсии",
+    INSTAGRAM_VIDEO_FEED: "видео Instagram",
 }
 NEGATIVE_WORDS = re.compile(r"\b(?:закрыт\w*|закрыл\w*|не работает|не будут? работать|отмен\w*|подорож\w*|травм\w*|пострад\w*|пожар\w*|авари\w*|штраф\w*|жалоб\w*|очеред\w*|срыв\w*|задерж\w*|опасн\w*|мошенн\w*|нарушен\w*|обруш\w*|дефицит\w*|убыт\w*)\b", re.I)
 POSITIVE_WORDS = re.compile(r"\b(?:бесплатн\w*|скидк\w*|подар\w*|розыгрыш\w*|побед\w*|рекорд\w*|праздник\w*|фестиваль\w*|улучш\w*|награ\w*)\b", re.I)
@@ -569,7 +571,7 @@ def instagram_posts(page: bytes, label: str, handle: str) -> tuple[list[dict], d
         if type(views) is int and views >= 0:
             engagement["views"] = views
         url = f"{INSTAGRAM_BASE}/p/{shortcode}/"
-        result.append({
+        article = {
             "id": hashlib.sha256(url.encode()).hexdigest()[:20],
             "title": content[:220] + ("…" if len(content) > 220 else ""),
             "url": url,
@@ -579,7 +581,10 @@ def instagram_posts(page: bytes, label: str, handle: str) -> tuple[list[dict], d
             "via": "Instagram",
             "engagement": engagement,
             "matchText": content,
-        })
+        }
+        if post.get("is_video") is True or post.get("__typename") == "GraphVideo":
+            article.update(mediaType="video", description="\n".join(text.strip() for text in texts).strip())
+        result.append(article)
     return result, profile
 
 
@@ -717,7 +722,7 @@ def backfill_object_feeds(feeds: dict[str, list[dict]]) -> dict[str, list[dict]]
     if OBJECT_WORDS.keys() <= feeds.keys():
         return feeds
     archive = {name: [] for name in OBJECT_WORDS}
-    for article in chain.from_iterable(feeds.values()):
+    for article in chain.from_iterable(articles for name, articles in feeds.items() if name != INSTAGRAM_VIDEO_FEED):
         append_object_articles(archive, article, article["title"])
     return {**feeds, **{name: articles for name, articles in archive.items() if name not in feeds}}
 
@@ -821,6 +826,8 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
                     continue
                 content = article.pop("matchText")
                 article["sentiment"] = classify_sentiment(content)
+                if article.get("mediaType") == "video":
+                    feeds[INSTAGRAM_VIDEO_FEED].append(article)
                 if LUZHNIKI_WORD.search(content):
                     feeds["luzhniki"].append(article)
                 if RINK_WORD.search(content):
@@ -964,7 +971,10 @@ def merge_feeds(old: dict, new: dict, cutoff: str, keep_from: str | None = None)
     for topic, articles in result.items():
         # Keep every collected post in the visible 30-day statistics window.
         recent_count = sum(article["publishedAt"][:10] >= keep_from for article in articles) if keep_from else 0
-        result[topic] = articles[:max(1500, recent_count)]
+        if topic == INSTAGRAM_VIDEO_FEED and keep_from:
+            result[topic] = [article for article in articles if article["publishedAt"][:10] >= keep_from]
+        else:
+            result[topic] = articles[:max(1500, recent_count)]
     return result
 
 
