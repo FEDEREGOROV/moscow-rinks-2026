@@ -155,10 +155,12 @@ VK_COMMUNITIES += tuple(
     for row in VK_CATALOG
 )
 VK_GROUP_IDS = {row["handle"].casefold(): row["groupId"] for row in VK_CATALOG if "groupId" in row}
+INSTAGRAM_CATALOG = json.loads((OUTPUT.parent / "news-instagram-sources.json").read_text())
 INSTAGRAM_PROFILES = tuple(
     (row["name"], row["handle"])
-    for row in json.loads((OUTPUT.parent / "news-instagram-sources.json").read_text())
+    for row in INSTAGRAM_CATALOG
 )
+INSTAGRAM_PAGE_IDS = {row["handle"].casefold(): row["profileId"] for row in INSTAGRAM_CATALOG if "profileId" in row}
 INSTAGRAM_BASE = "https://www.instagram.com"
 INSTAGRAM_CONTEXT = re.compile(r'"contextJSON"\s*:\s*')
 INSTAGRAM_SHORTCODE = re.compile(r"[A-Za-z0-9_-]+\Z")
@@ -631,9 +633,8 @@ def vk_posts(cache: list[dict], label: str, community: str, group_id: int | None
     return result
 
 
-def instagram_posts(page: bytes, label: str, handle: str) -> tuple[list[dict], dict]:
+def instagram_context(page: bytes, handle: str) -> dict:
     html_text = page.decode("utf-8", "replace")
-    context = None
     for match in INSTAGRAM_CONTEXT.finditer(html_text):
         try:
             serialized, _ = json.JSONDecoder().raw_decode(html_text, match.end())
@@ -642,10 +643,12 @@ def instagram_posts(page: bytes, label: str, handle: str) -> tuple[list[dict], d
             continue
         candidate = payload.get("context") if isinstance(payload, dict) else None
         if isinstance(candidate, dict) and str(candidate.get("username", "")).casefold() == handle.casefold():
-            context = candidate
-            break
-    if context is None:
-        raise ValueError("Instagram не отдал публичный профиль")
+            return candidate
+    raise ValueError("Instagram не отдал публичный профиль")
+
+
+def instagram_posts(page: bytes, label: str, handle: str) -> tuple[list[dict], dict]:
+    context = instagram_context(page, handle)
     if not isinstance(context.get("graphql_media"), list):
         raise ValueError("Instagram не отдал список публикаций")
 
@@ -708,9 +711,12 @@ def fetch_instagram_embed(handle: str) -> bytes:
         raise ValueError("Некорректное имя Instagram")
     request = urllib.request.Request(
         f"{INSTAGRAM_BASE}/{handle}/embed/",
-        headers={"User-Agent": "Mozilla/5.0", "Accept": "text/html"},
+        headers={"User-Agent": "Mozilla/5.0", "Accept": "text/html", "Accept-Encoding": "gzip"},
     )
     with urllib.request.urlopen(request, timeout=9) as response:
+        if response.headers.get("Content-Encoding") == "gzip":
+            with gzip.GzipFile(fileobj=response) as body:
+                return body.read(2_000_000)
         return response.read(2_000_000)
 
 
@@ -916,7 +922,7 @@ def collect(
     dzen_deadline = time.monotonic() + 30 * 60 if dzen else None
     google_limited = Event()
     instagram_limited = Event()
-    instagram_deadline = time.monotonic() + 15 * 60
+    instagram_deadline = time.monotonic() + 30 * 60 if selected["instagram"] else None
 
     def social_result(
         label: str, url: str, found: list[dict], profile: dict, error: str = "", *,
@@ -1003,16 +1009,20 @@ def collect(
         url = f"{INSTAGRAM_BASE}/{handle}/"
         if instagram_limited.is_set():
             return social_result(label, url, [], {}, "Проверка отложена: Instagram ограничил запросы", deferred=True)
-        if time.monotonic() >= instagram_deadline:
+        if instagram_deadline is not None and time.monotonic() >= instagram_deadline:
             return social_result(label, url, [], {}, "Проверка отложена: истекло время сбора Instagram", deferred=True)
         try:
             found, profile = instagram_posts(fetch_instagram_embed(handle), label, handle)
+            expected_id = INSTAGRAM_PAGE_IDS.get(handle.casefold())
+            if expected_id and profile.get("profileId") != expected_id:
+                return social_result(label, url, [], {}, "Instagram не подтвердил ID страницы")
             return social_result(label, url, found, profile, available=True)
         except urllib.error.HTTPError as error:
             if error.code == 429:
                 instagram_limited.set()
+                return social_result(label, url, [], {}, "Проверка отложена: Instagram ограничил запросы", deferred=True)
             return social_result(label, url, [], {}, f"Instagram: HTTP {error.code}")
-        except (OSError, HTTPException, ValueError) as error:
+        except (OSError, EOFError, HTTPException, ValueError) as error:
             return social_result(label, url, [], {}, str(error))
 
     def add_social_results(results) -> None:
@@ -1044,6 +1054,7 @@ def collect(
 
     telegram_channels = sorted(selected["telegram"], key=lambda row: social_priority(f"https://t.me/s/{row[1]}"))
     vk_communities = sorted(selected["vk"], key=lambda row: social_priority(f"https://vk.ru/{row[1]}"))
+    instagram_pages = sorted(selected["instagram"], key=lambda row: social_priority(f"{INSTAGRAM_BASE}/{row[1]}/"))
     dzen_channels = sorted(dzen, key=lambda row: social_priority(row[2]))
     indexed_publishers = sorted(indexed, key=lambda row: social_priority(row[2]))
     with (
@@ -1058,7 +1069,7 @@ def collect(
         indexed_results = indexed_pool.map(lambda row: read_shared_feed(row, google_limited, "Google News"), indexed_publishers)
         dzen_results = dzen_pool.map(lambda row: read_shared_feed(row, dzen_limited, "Дзен", dzen_deadline), dzen_channels)
         telegram_results = telegram_pool.map(read_telegram, telegram_channels)
-        instagram_results = instagram_pool.map(read_instagram, selected["instagram"])
+        instagram_results = instagram_pool.map(read_instagram, instagram_pages)
         vk_results = list(vk_pool.map(read_vk, vk_communities))
 
         for articles, source in chain(direct_results, indexed_results, dzen_results):
@@ -1227,6 +1238,14 @@ def main() -> None:
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     keep_from = (now - timedelta(days=31)).date().isoformat()
     previous_feeds = backfill_object_feeds(existing.get("feeds", {}))
+    instagram_urls = {f"{INSTAGRAM_BASE}/{handle}/" for _, handle in INSTAGRAM_PROFILES}
+    previous_feeds = {
+        topic: [
+            article for article in articles
+            if article.get("via") != "Instagram" or article.get("sourceUrl") in instagram_urls
+        ]
+        for topic, articles in previous_feeds.items()
+    }
     feeds = merge_feeds(previous_feeds, new, cutoff, keep_from)
     updated = now.isoformat(timespec="seconds").replace("+00:00", "Z")
     data = {
@@ -1238,7 +1257,10 @@ def main() -> None:
         "sourceRefreshes": existing.get("sourceRefreshes", []),
     }
     if args.platform:
-        combined = {source["url"]: source for source in existing.get("sources", [])}
+        combined = {
+            source["url"]: source for source in existing.get("sources", [])
+            if source.get("type") != "Instagram" or source["url"] in instagram_urls
+        }
         combined.update((source["url"], source) for source in sources)
         data["sources"] = list(combined.values())
         data["fullUpdatedAt"] = existing.get("fullUpdatedAt", existing.get("updatedAt"))

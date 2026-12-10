@@ -97,13 +97,16 @@ class NewsFeedTest(unittest.TestCase):
         requested = {"url": "https://t.me/s/first", "name": "Первый", "type": "Telegram",
                      "ok": True, "count": 1, "checkedAt": full}
         other = {**requested, "url": "https://vk.ru/other", "name": "Другой", "type": "VK", "ok": False}
+        removed = {**requested, "url": "https://www.instagram.com/former/", "name": "Архив", "type": "Instagram"}
         request_id = "12345678-0000-0000-0000-123456789abc"
         article = {"id": "keep", "title": "Каток в Лужниках", "source": "Другой", "sourceUrl": other["url"],
                    "url": "https://vk.ru/wall-123_43", "publishedAt": now.isoformat(), "via": "VK", "sentiment": "neutral"}
+        instagram_post = {**article, "id": "removed", "source": "Архив", "sourceUrl": removed["url"],
+                          "url": "https://www.instagram.com/p/Archive/", "via": "Instagram"}
         with TemporaryDirectory() as work:
             db, export = Path(work) / "news.sqlite3", Path(work) / "news-data.json"
-            news_store.save_snapshot(db, export, {"updatedAt": full, "sources": [requested, other],
-                                                   "feeds": {"luzhniki": [article]}}, full)
+            news_store.save_snapshot(db, export, {"updatedAt": full, "sources": [requested, other, removed],
+                                                   "feeds": {"luzhniki": [article, instagram_post]}}, full)
             with (
                 patch.multiple(news, DATABASE=db, OUTPUT=export, TELEGRAM_CHANNELS=(("Первый", "first"),)),
                 patch.object(news, "collect_telegram_channel", return_value=([], {})),
@@ -113,7 +116,7 @@ class NewsFeedTest(unittest.TestCase):
                 news.main()
             snapshot = news_store.load_snapshot(db, export)
             self.assertFalse(snapshot["sources"][0]["ok"])
-            self.assertEqual(snapshot["sources"][1], other)
+            self.assertEqual(snapshot["sources"][1:], [other])
             self.assertEqual(snapshot["feeds"]["luzhniki"], [article])
             self.assertGreater(snapshot["updatedAt"], full)
             self.assertEqual(snapshot["fullUpdatedAt"], full)
@@ -122,7 +125,7 @@ class NewsFeedTest(unittest.TestCase):
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM collection_run").fetchone()[0], 1)
 
     def test_curated_source_lists_have_unique_addresses(self):
-        catalogs = ((news.TELEGRAM_CHANNELS, 10000), (news.VK_COMMUNITIES, 10000), (news.INSTAGRAM_PROFILES, 3000))
+        catalogs = ((news.TELEGRAM_CHANNELS, 10000), (news.VK_COMMUNITIES, 10000))
         for channels, expected in catalogs:
             self.assertEqual(len(channels), expected)
             self.assertEqual(len({handle.casefold() for _, handle in channels}), len(channels))
@@ -131,6 +134,15 @@ class NewsFeedTest(unittest.TestCase):
         self.assertTrue(all(row["channelId"] > 0 and row["verifiedAt"] for row in telegram))
         self.assertEqual(len(set(news.VK_GROUP_IDS.values())), len(news.VK_CATALOG))
         self.assertTrue(all(row["groupId"] > 0 and row["verifiedAt"] for row in news.VK_CATALOG))
+        instagram = news.INSTAGRAM_CATALOG
+        self.assertEqual(len(instagram), 10000)
+        self.assertEqual(len(news.INSTAGRAM_PAGE_IDS), len(instagram))
+        self.assertEqual(len(set(news.INSTAGRAM_PAGE_IDS.values())), len(instagram))
+        self.assertTrue(all(
+            row["profileId"].isdigit() and row["verifiedAt"] and row["listedAt"].startswith("https://")
+            and row["evidence"] in {"officialWebsite", "organizationRecord", "organizationPage", "editorialTitle"}
+            for row in instagram
+        ))
 
     def test_new_publisher_feeds_use_distinct_domains(self):
         from urllib.parse import urlparse
@@ -193,7 +205,7 @@ class NewsFeedTest(unittest.TestCase):
             patch.object(news, "time") as clock,
             patch.object(news, "fetch_instagram_embed") as fetch,
         ):
-            clock.monotonic.side_effect = [0, 901]
+            clock.monotonic.side_effect = [0, 1801]
             _, statuses = news.collect(now, {})
         fetch.assert_not_called()
         self.assertEqual(len(statuses), 1)
@@ -270,6 +282,18 @@ class NewsFeedTest(unittest.TestCase):
         page = json.dumps({"contextJSON": json.dumps({"context": {"username": "other", "graphql_media": []}})}).encode()
         with self.assertRaisesRegex(ValueError, "не отдал публичный профиль"):
             news.instagram_posts(page, "Катки", "rink_news")
+
+    def test_instagram_rejects_reassigned_page_address(self):
+        context = {"username": "rink_news", "owner_id": "5678", "graphql_media": []}
+        page = json.dumps({"contextJSON": json.dumps({"context": context})}).encode()
+        with (
+            patch.multiple(news, INSTAGRAM_PROFILES=(("Катки", "rink_news"),), INSTAGRAM_PAGE_IDS={"rink_news": "1234"}),
+            patch.object(news, "fetch_instagram_embed", return_value=page),
+        ):
+            feeds, [status] = news.collect(datetime(2026, 12, 10, tzinfo=timezone.utc), {}, platform="instagram")
+        self.assertFalse(any(feeds.values()))
+        self.assertFalse(status["ok"])
+        self.assertIn("не подтвердил ID", status["error"])
 
     def test_indexed_publisher_keeps_only_the_configured_domain(self):
         xml = """<rss><channel>

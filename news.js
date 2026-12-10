@@ -664,7 +664,7 @@
     }));
     const measured = rowsByPlatform.filter(row => Number.isFinite(row.audience.subscribers)).length;
     const labels = {Telegram: ['Каналов', 'Каналы Telegram'], VK: ['Сообществ', 'Сообщества VK'],
-      Instagram: ['Аккаунтов', 'Аккаунты Instagram']};
+      Instagram: ['Страниц', 'Публичные страницы Instagram']};
     const [label, caption] = labels[platform];
     byId('publishers-caption').textContent = caption;
     const checked = platform === 'Instagram' ? ` · Доступно: ${number.format(rowsByPlatform.filter(row => row.ok).length)}` : '';
