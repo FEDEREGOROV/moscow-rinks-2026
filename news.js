@@ -48,7 +48,8 @@
   const health = {
     search: byId('health-search'), platform: byId('health-platform'), status: byId('health-status'),
     list: byId('news-health-list'), count: byId('news-health-summary'), more: byId('health-more'),
-    overview: byId('health-overview'), problems: byId('health-problems'), reasons: byId('health-reasons')
+    overview: byId('health-overview'), problems: byId('health-problems'), reasons: byId('health-reasons'),
+    refreshStatus: byId('health-refresh-status')
   };
   const panels = [...document.querySelectorAll('[data-news-view]')];
   const sourceLinks = [...document.querySelectorAll('[data-news-source-view]')];
@@ -65,6 +66,11 @@
   const logDialog = byId('news-logs');
   const logHistoryKey = 'luzhniki-news-refresh-history';
   const fullSyncWaitMinutes = 45;
+  const refreshPlatforms = new Map([
+    ['Telegram', 'telegram'], ['VK', 'vk'], ['Instagram', 'instagram'],
+    ['СМИ / RSS', 'media'], ['Официальный сайт', 'official'], ['Google News', 'google']
+  ]);
+  const pendingSourceRefreshes = new Set();
   const workflowRuns = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/actions/workflows/update-news.yml/runs?per_page=6';
   const legacySite = location.hostname === 'federegorov.github.io';
   const remote = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/news-data.json';
@@ -112,6 +118,7 @@
   let healthOverviewSources;
   let publishers = [];
   let lastSnapshotAt = null;
+  let lastFullSnapshotAt = null;
   let loading = false;
   let tone = 'all';
   let view = 'feed';
@@ -233,6 +240,7 @@
   function setData(snapshot) {
     if (!Array.isArray(snapshot?.feeds?.[feed])) throw Error('Неверный формат ленты');
     lastSnapshotAt = snapshot.updatedAt;
+    lastFullSnapshotAt = fullSnapshotAt(snapshot);
     sources = (Array.isArray(snapshot.sources) ? snapshot.sources : [])
       .filter(source => source && typeof source.name === 'string')
       .map(source => ({...source, type: sourceType(source)}));
@@ -708,6 +716,22 @@
     return source.deferred || String(source.error ?? '').startsWith('Проверка отложена') ? 'deferred' : 'failed';
   }
 
+  function healthRefreshButton(platform, label, url = '') {
+    const key = url || platform;
+    const button = element('button', 'news-button news-health-refresh', 'Обновить');
+    button.type = 'button';
+    button.setAttribute('aria-label', `Обновить ${label}`);
+    button.dataset.refreshKey = key;
+    button.addEventListener('click', () => refreshSource(platform, label, url));
+    setHealthRefreshState(button);
+    return button;
+  }
+
+  function setHealthRefreshState(button) {
+    button.disabled = pendingSourceRefreshes.has(button.dataset.refreshKey);
+    button.textContent = button.disabled ? 'В работе…' : 'Обновить';
+  }
+
   function renderHealthOverview() {
     if (healthOverviewSources === sources) return;
     const newCounts = () => ({total: 0, ok: 0, failed: 0, deferred: 0});
@@ -740,12 +764,16 @@
       button.setAttribute('aria-controls', health.list.id);
       name.append(button);
       const available = element('td', 'news-health-available', number.format(ok));
+      const action = element('td');
+      if (total && refreshPlatforms.has(option.value)) {
+        action.append(healthRefreshButton(option.value, option.textContent));
+      }
       const share = element('small', 'publisher-detail', total ? percent.format(ok / total) : '—');
       share.title = 'Доля доступных';
       available.append(share);
       tr.append(name, element('td', '', number.format(total)), available,
         element('td', failed ? 'news-health-unavailable' : '', number.format(failed)),
-        element('td', deferred ? 'news-health-deferred' : '', number.format(deferred)));
+        element('td', deferred ? 'news-health-deferred' : '', number.format(deferred)), action);
       return tr;
     }));
     healthOverviewSources = sources;
@@ -768,7 +796,7 @@
 
   function renderHealth() {
     renderHealthOverview();
-    for (const button of health.overview.querySelectorAll('button')) {
+    for (const button of health.overview.querySelectorAll('.news-health-platform')) {
       button.setAttribute('aria-pressed', String(button.value === health.platform.value));
     }
     const query = normalize(health.search.value);
@@ -803,6 +831,9 @@
       const checked = element('div');
       checked.append(element('span', 'publisher-detail', source.status === 'deferred' ? 'Отложено' : 'Проверено'), dateNode(source.checkedAt));
       row.append(name, result, checked);
+      if (refreshPlatforms.has(source.type) && source.url) {
+        row.append(healthRefreshButton(source.type, source.name, source.url));
+      }
       return row;
     }));
     health.problems.hidden = !reasons.size;
@@ -1107,14 +1138,14 @@
   }
 
   function dispatchFailure(snapshot) {
-    if (snapshot.fullSync === 'not_configured') return 'Полный сбор не запущен. На сервере отсутствует ключ GitHub Actions.';
+    if (snapshot.fullSync === 'not_configured') return 'Сбор не запущен. На сервере отсутствует ключ GitHub Actions.';
     const status = snapshot.fullSyncHttpStatus;
     const reason = {401: 'GitHub отклонил ключ', 403: 'GitHub ограничил доступ к запуску', 404: 'GitHub не нашёл сборщик или ограничил к нему доступ',
       422: 'GitHub отклонил параметры запуска', 429: 'GitHub ограничил частоту запросов'}[status];
     if (Number.isInteger(status)) return `GitHub не запустил сбор (HTTP ${status}).${reason ? ` ${reason}.` : ''}`;
     if (snapshot.fullSyncError === 'timeout') return 'Запрос на запуск сбора не дождался ответа GitHub.';
     if (snapshot.fullSyncError === 'connection') return 'Сервер не смог подключиться к GitHub для запуска сбора.';
-    return 'Сервер сообщил об ошибке запуска полного сбора.';
+    return 'Сервер сообщил об ошибке запуска сбора.';
   }
 
   async function showNewsLogs() {
@@ -1199,21 +1230,79 @@
     throw results.find(result => result.status === 'rejected')?.reason || new Error('Выгрузка новостей недоступна');
   }
 
-  async function waitForFullSync(since, attemptId) {
+  function fullSnapshotAt(snapshot) {
+    return Object.hasOwn(snapshot, 'fullUpdatedAt') ? snapshot.fullUpdatedAt : snapshot.updatedAt;
+  }
+
+  async function waitForPublishedNews(isReady) {
     const deadline = Date.now() + fullSyncWaitMinutes * 60_000;
     while (Date.now() < deadline) {
       await new Promise(resolve => setTimeout(resolve, 20000));
       try {
         const snapshot = await getPublished();
-        if (recent(snapshot.updatedAt) <= recent(since)) continue;
-        setData(snapshot);
-        updated.textContent = `Полный сбор опубликован ${formatDate(snapshot.updatedAt)}.`;
-        recordNewsLog(attemptId, 'Новая выгрузка получена.');
-        return;
+        if (isReady(snapshot)) return snapshot;
       } catch { /* Повторяем проверку публикации файла. */ }
+    }
+    return null;
+  }
+
+  async function waitForFullSync(since, attemptId) {
+    const snapshot = await waitForPublishedNews(data => recent(fullSnapshotAt(data)) > recent(since));
+    if (snapshot) {
+      if (recent(snapshot.updatedAt) >= recent(lastSnapshotAt)) setData(snapshot);
+      updated.textContent = `Полный сбор опубликован ${formatDate(fullSnapshotAt(snapshot))}.`;
+      recordNewsLog(attemptId, 'Новая выгрузка получена.');
+      return;
     }
     updated.textContent = `Новая выгрузка пока не получена. Последний сбор ${formatDate(lastSnapshotAt)}.`;
     recordNewsLog(attemptId, `Новая выгрузка не появилась за ${fullSyncWaitMinutes} минут. Проверьте запуск в GitHub.`, true);
+  }
+
+  async function refreshSource(platform, label, source) {
+    const key = source || platform;
+    if (pendingSourceRefreshes.has(key)) return;
+    const requestId = crypto.randomUUID();
+    const report = (message, isError = false, log = message) => {
+      health.refreshStatus.hidden = false;
+      health.refreshStatus.textContent = `${label} — ${message}`;
+      health.refreshStatus.classList.toggle('is-error', isError);
+      recordNewsLog(requestId, `${label} — ${log}`, isError);
+    };
+    const updateButtons = () => {
+      for (const button of sourceSections.check.querySelectorAll('.news-health-refresh')) {
+        if (button.dataset.refreshKey === key) setHealthRefreshState(button);
+      }
+    };
+    pendingSourceRefreshes.add(key);
+    updateButtons();
+    report('Отправляю запрос на обновление…');
+    try {
+      const params = new URLSearchParams({platform: refreshPlatforms.get(platform), requestId});
+      if (source) params.set('source', source);
+      const response = await getLive('POST', `?${params}`);
+      if (response?.fullSync !== 'started' || response.requestId !== requestId) {
+        report('Не удалось запустить обновление.', true, dispatchFailure(response || {}));
+        return;
+      }
+      report('Запрос принят. Ожидаю завершения проверки.');
+      const snapshot = await waitForPublishedNews(data => data.sourceRefreshes?.some(row => row.id === requestId));
+      if (!snapshot) {
+        report(`Результат ещё не опубликован. Последний запуск можно посмотреть в логах.`, true);
+        return;
+      }
+      if (recent(snapshot.updatedAt) >= recent(lastSnapshotAt)) setData(snapshot);
+      const {available, deferred, total} = snapshot.sourceRefreshes.find(row => row.id === requestId);
+      const failed = total - available - deferred;
+      const summary = source
+        ? (available ? 'Источник доступен.' : deferred ? 'Проверка отложена источником.' : 'Источник недоступен.')
+        : `Проверка завершена. Доступны ${number.format(available)} из ${number.format(total)}, недоступны ${number.format(failed)}, отложены ${number.format(deferred)}.`;
+      report(summary, available === 0);
+    } catch (error) {
+      report(`Не удалось обновить (${requestFailure(error)}).`, true);
+    } finally {
+      pendingSourceRefreshes.delete(key);
+      updateButtons();
+    }
   }
 
   async function load(manual = false) {
@@ -1221,7 +1310,7 @@
     loading = true;
     const attemptId = manual ? crypto.randomUUID() : null;
     const previousIds = new Set(items.map(item => item.id));
-    const previousSnapshotAt = lastSnapshotAt;
+    const previousFullSnapshotAt = lastFullSnapshotAt;
     refresh.disabled = true;
     if (manual) {
       refresh.textContent = 'Проверка…';
@@ -1250,7 +1339,7 @@
       if (['started', 'pending'].includes(snapshot?.fullSync)) {
         updated.textContent = `Полный сбор запущен. Показаны данные от ${formatDate(lastSnapshotAt)}.`;
         recordNewsLog(attemptId, snapshot.fullSync === 'started' ? 'GitHub принял запрос на полный сбор.' : 'Полный сбор уже запрошен. Ожидаю выгрузку.');
-        void waitForFullSync(published?.updatedAt || previousSnapshotAt || snapshot.updatedAt, attemptId);
+        void waitForFullSync(published ? fullSnapshotAt(published) : previousFullSnapshotAt, attemptId);
       } else if (['not_configured', 'failed'].includes(snapshot?.fullSync)) {
         updated.textContent = `Не удалось запустить полный сбор с сайта. Показана выгрузка от ${formatDate(lastSnapshotAt)}.`;
         recordNewsLog(attemptId, dispatchFailure(snapshot), true);
@@ -1304,7 +1393,7 @@
   watchFilters([media.search, media.format, media.sort], 'media');
   watchFilters([health.search, health.platform, health.status], 'check');
   health.overview.addEventListener('click', event => {
-    const button = event.target.closest('button');
+    const button = event.target.closest('.news-health-platform');
     if (!button || health.platform.value === button.value) return;
     health.platform.value = button.value;
     limits.check = pageSize.check;

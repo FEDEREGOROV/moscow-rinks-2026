@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=9" defer></script>
   <link rel="stylesheet" href="styles.css?v=78">
-  <script src="news.js?v=52" defer></script>
+  <script src="news.js?v=53" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=36">
+  <link rel="stylesheet" href="news.css?v=37">
 </head>
 <body data-news-feed="rinks">
   <a class="skip" href="#news-content">К новостям</a>
@@ -337,11 +337,12 @@
           <table class="news-health-table" aria-labelledby="health-overview-title" aria-describedby="news-health-run">
             <thead><tr>
               <th scope="col">Площадка</th><th scope="col">Всего</th><th scope="col">Доступны</th>
-              <th scope="col">Недоступны</th><th scope="col">Отложены</th>
+              <th scope="col">Недоступны</th><th scope="col">Отложены</th><th scope="col">Сбор</th>
             </tr></thead>
             <tbody id="health-overview"></tbody>
           </table>
         </div>
+        <p id="health-refresh-status" class="news-health-refresh-status" role="status" hidden></p>
         <div class="news-filter-panel">
           <div class="news-filters news-filters-compact">
             <label class="news-search">Поиск<input id="health-search" type="search" placeholder="Найти источник"></label>

@@ -15,13 +15,25 @@ on:
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to check (empty for full collection)
+        type: string
+      source:
+        description: Source address from the catalog (optional)
+        type: string
+      request_id:
+        description: Manual request identifier
+        type: string
+
+run-name: ${{ inputs.platform && format('News source refresh · {0} · {1}', inputs.platform, inputs.request_id) || 'Update news' }}
 
 permissions:
   contents: write
 
 concurrency:
   group: update-news
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   refresh:
@@ -37,7 +49,11 @@ jobs:
       - name: Test news collectors
         run: python3 -m unittest discover -s tests -p 'test_update_news.py'
       - name: Fetch news from public sources
-        run: python3 scripts/update_news.py
+        env:
+          NEWS_PLATFORM: ${{ inputs.platform }}
+          NEWS_SOURCE: ${{ inputs.source }}
+          NEWS_REQUEST_ID: ${{ inputs.request_id }}
+        run: python3 scripts/update_news.py --platform "$NEWS_PLATFORM" --source "$NEWS_SOURCE" --request-id "$NEWS_REQUEST_ID"
       - name: Save news snapshot
         run: |
           git add .news-store/news.sqlite3 news-data.json

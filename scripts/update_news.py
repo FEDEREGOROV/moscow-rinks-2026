@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import html
 import json
@@ -667,7 +668,7 @@ def parse_official_article(html_data: bytes, url: str, label: str, site: str, mo
     }
 
 
-def collect_official(existing: dict, cutoff_date: str) -> tuple[list[dict], list[dict]]:
+def collect_official(existing: dict, cutoff_date: str, sitemaps) -> tuple[list[dict], list[dict]]:
     cached = {
         item.get("url"): item
         for item in existing.get("feeds", {}).get("luzhniki", [])
@@ -675,7 +676,7 @@ def collect_official(existing: dict, cutoff_date: str) -> tuple[list[dict], list
     }
     articles = []
     sources = []
-    for label, site, sitemap in OFFICIAL_SITEMAPS:
+    for label, site, sitemap in sitemaps:
         try:
             rows = parse_sitemap(fetch(sitemap), site, cutoff_date)
             sources.append({"name": label, "url": sitemap, "ok": True, "count": len(rows), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
@@ -735,15 +736,39 @@ def append_social_article(feeds: dict[str, list[dict]], article: dict) -> None:
     append_object_articles(feeds, article, content)
 
 
-def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[dict]]:
+def select_sources(platform: str, source_url: str) -> dict[str, tuple]:
+    publishers = tuple((label, site, url, "rss") for label, site, url in PUBLISHER_FEEDS) + ADDITIONAL_PUBLISHERS
+    catalogs = {
+        "official": (OFFICIAL_SITEMAPS, lambda row: row[2]),
+        "google": (GOOGLE_QUERIES, lambda row: google_url(row[0])),
+        "media": (publishers, lambda row: row[2]),
+        "telegram": (TELEGRAM_CHANNELS, lambda row: f"https://t.me/s/{row[1]}"),
+        "vk": (VK_COMMUNITIES, lambda row: f"https://vk.ru/{row[1]}"),
+        "instagram": (INSTAGRAM_PROFILES, lambda row: f"{INSTAGRAM_BASE}/{row[1]}/"),
+    }
+    if (platform and platform not in catalogs) or (source_url and not platform):
+        raise ValueError("Неизвестная площадка")
+    selected = dict.fromkeys(catalogs, ())
+    for name in (platform,) if platform else catalogs:
+        rows, address = catalogs[name]
+        selected[name] = tuple(row for row in rows if address(row) == source_url) if source_url else tuple(rows)
+    if platform and not selected[platform]:
+        raise ValueError("Источник отсутствует в каталоге выбранной площадки")
+    return selected
+
+
+def collect(
+    now: datetime, existing: dict, platform: str = "", source_url: str = "",
+) -> tuple[dict[str, list[dict]], list[dict]]:
+    selected = select_sources(platform, source_url)
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     feeds: dict[str, list[dict]] = {name: [] for name in FEED_NAMES}
-    official, sources = collect_official(existing, cutoff[:10])
+    official, sources = collect_official(existing, cutoff[:10], selected["official"]) if selected["official"] else ([], [])
     feeds["luzhniki"].extend(official)
     feeds["rinks"].extend(article for article in official if RINK_WORD.search(article["title"]))
     for article in official:
         append_object_articles(feeds, article, article["title"])
-    for query, category in GOOGLE_QUERIES:
+    for query, category in selected["google"]:
         url = google_url(query)
         try:
             found = parse_feed(fetch(url), via="Google News RSS")
@@ -760,7 +785,7 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
             sources.append({"name": f"Google News: {query}", "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
             print(f"Не удалось получить Google News RSS {query}: {error}", file=sys.stderr)
         time.sleep(1)
-    publishers = tuple((label, site, url, "rss") for label, site, url in PUBLISHER_FEEDS) + ADDITIONAL_PUBLISHERS
+    publishers = selected["media"]
     direct = [row for row in publishers if row[3] != "google"]
     indexed = [row for row in publishers if row[3] == "google"]
     previous_sources = {source.get("url"): source for source in existing.get("sources", []) if isinstance(source, dict)}
@@ -848,9 +873,9 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
     ):
         direct_results = direct_pool.map(read_publisher, direct)
         indexed_results = indexed_pool.map(read_publisher, indexed)
-        telegram_results = telegram_pool.map(read_telegram, TELEGRAM_CHANNELS)
-        instagram_results = instagram_pool.map(read_instagram, INSTAGRAM_PROFILES)
-        vk_results = list(vk_pool.map(read_vk, VK_COMMUNITIES))
+        telegram_results = telegram_pool.map(read_telegram, selected["telegram"])
+        instagram_results = instagram_pool.map(read_instagram, selected["instagram"])
+        vk_results = list(vk_pool.map(read_vk, selected["vk"]))
 
         for articles, source in chain(direct_results, indexed_results):
             sources.append(source)
@@ -868,7 +893,7 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
     retry_indices = [i for i, (_, source) in enumerate(vk_results) if not source["ok"]]
     if retry_indices:
         with ThreadPoolExecutor(max_workers=2) as pool:
-            retries = pool.map(read_vk, (VK_COMMUNITIES[i] for i in retry_indices))
+            retries = pool.map(read_vk, (selected["vk"][i] for i in retry_indices))
             for i, result in zip(retry_indices, retries):
                 vk_results[i] = result
 
@@ -985,9 +1010,19 @@ def merge(old: list[dict], new: list[dict], cutoff: str, keep_from: str | None =
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--migrate-existing", action="store_true")
+    parser.add_argument("--platform", default="")
+    parser.add_argument("--source", default="")
+    parser.add_argument("--request-id", default="")
+    args = parser.parse_args()
+    if args.request_id and (not args.platform or not re.fullmatch(r"[a-f0-9-]{36}", args.request_id)):
+        parser.error("Неверный идентификатор выборочного сбора")
     now = datetime.now(timezone.utc)
     existing = load_snapshot(DATABASE, OUTPUT)
-    if sys.argv[1:] == ["--migrate-existing"]:
+    if args.migrate_existing:
+        if args.platform or args.source:
+            parser.error("Миграция выполняется отдельно от сбора")
         updated = existing["updatedAt"]
         collected = datetime.fromisoformat(updated.replace("Z", "+00:00"))
         cutoff_date = (collected - timedelta(days=120)).date().isoformat()
@@ -996,20 +1031,36 @@ def main() -> None:
         save_snapshot(DATABASE, OUTPUT, existing, updated)
         print("Снимок перенесён в SQLite без изменения времени сбора")
         return
-    new, sources = collect(now, existing)
+    try:
+        new, sources = collect(now, existing, args.platform, args.source)
+    except ValueError as error:
+        parser.error(str(error))
     success = sum(source["ok"] for source in sources)
-    if success == 0:
+    if success == 0 and not args.platform:
         raise SystemExit("Все источники недоступны; текущий снимок сохранён")
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     keep_from = (now - timedelta(days=31)).date().isoformat()
     previous_feeds = backfill_object_feeds(existing.get("feeds", {}))
     feeds = merge_feeds(previous_feeds, new, cutoff, keep_from)
+    updated = now.isoformat(timespec="seconds").replace("+00:00", "Z")
     data = {
         "schemaVersion": 1,
-        "updatedAt": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "updatedAt": updated,
+        "fullUpdatedAt": updated,
         "sources": sources,
         "feeds": feeds,
+        "sourceRefreshes": existing.get("sourceRefreshes", []),
     }
+    if args.platform:
+        combined = {source["url"]: source for source in existing.get("sources", [])}
+        combined.update((source["url"], source) for source in sources)
+        data["sources"] = list(combined.values())
+        data["fullUpdatedAt"] = existing.get("fullUpdatedAt", existing.get("updatedAt"))
+        if args.request_id:
+            receipt = {"id": args.request_id, "total": len(sources), "available": success,
+                       "deferred": sum(bool(source.get("deferred")) for source in sources)}
+            history = [row for row in data["sourceRefreshes"] if row["id"] != args.request_id]
+            data["sourceRefreshes"] = [receipt, *history[:39]]
     finished_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     save_snapshot(DATABASE, OUTPUT, data, finished_at)
     counts = "; ".join(f"{FEED_NAMES[name]}: {len(articles)}" for name, articles in feeds.items())

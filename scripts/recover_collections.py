@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 
 
 COLLECTIONS = (
-    ('update-news.yml', 'news-data.json', 'updatedAt', 55),
+    ('update-news.yml', 'news-data.json', 'fullUpdatedAt', 55),
     ('update-promotions.yml', 'promotions-live.json', 'checkedAt', 175),
     ('monitor-sites.yml', 'updates-data.json', 'generatedAt', 175),
 )
@@ -16,6 +16,8 @@ COLLECTIONS = (
 def fresh_snapshot(path, key, now, max_age):
     try:
         payload = json.loads(path.read_text(encoding='utf-8'))
+        if key == 'fullUpdatedAt' and key not in payload:
+            key = 'updatedAt'
         timestamp = datetime.fromisoformat(payload[key])
         return timedelta(0) <= now - timestamp < max_age
     except (OSError, ValueError, TypeError, KeyError):

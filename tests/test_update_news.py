@@ -1,7 +1,8 @@
 import json
 import sqlite3
+import sys
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from http.client import IncompleteRead
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,6 +13,57 @@ from scripts import update_news as news
 
 
 class NewsFeedTest(unittest.TestCase):
+    def test_selective_collection_only_calls_the_requested_catalog_entries(self):
+        now = datetime.now(timezone.utc)
+        channels = (("Первый", "first"), ("Второй", "second"))
+        with (
+            patch.object(news, "TELEGRAM_CHANNELS", channels),
+            patch.object(news, "collect_telegram_channel", return_value=([], {})) as telegram,
+            patch.object(news, "fetch") as fetch,
+        ):
+            _, statuses = news.collect(now, {}, "telegram", "https://t.me/s/second")
+            self.assertEqual([source["name"] for source in statuses], ["Второй"])
+            telegram.assert_called_once()
+            telegram.reset_mock()
+            _, statuses = news.collect(now, {}, "telegram")
+            self.assertEqual([source["name"] for source in statuses], ["Первый", "Второй"])
+            self.assertEqual(telegram.call_count, 2)
+            telegram.reset_mock()
+            with self.assertRaisesRegex(ValueError, "отсутствует в каталоге"):
+                news.collect(now, {}, "telegram", "https://example.com/")
+            telegram.assert_not_called()
+            fetch.assert_not_called()
+
+    def test_selective_failure_is_published_without_losing_other_sources_or_full_timestamp(self):
+        now = datetime.now(timezone.utc)
+        full = (now - timedelta(days=1)).isoformat(timespec="seconds").replace("+00:00", "Z")
+        requested = {"url": "https://t.me/s/first", "name": "Первый", "type": "Telegram",
+                     "ok": True, "count": 1, "checkedAt": full}
+        other = {**requested, "url": "https://vk.ru/other", "name": "Другой", "type": "VK", "ok": False}
+        request_id = "12345678-0000-0000-0000-123456789abc"
+        article = {"id": "keep", "title": "Каток в Лужниках", "source": "Другой", "sourceUrl": other["url"],
+                   "url": "https://vk.ru/wall-123_43", "publishedAt": now.isoformat(), "via": "VK", "sentiment": "neutral"}
+        with TemporaryDirectory() as work:
+            db, export = Path(work) / "news.sqlite3", Path(work) / "news-data.json"
+            news_store.save_snapshot(db, export, {"updatedAt": full, "sources": [requested, other],
+                                                   "feeds": {"luzhniki": [article]}}, full)
+            with (
+                patch.multiple(news, DATABASE=db, OUTPUT=export, TELEGRAM_CHANNELS=(("Первый", "first"),)),
+                patch.object(news, "collect_telegram_channel", return_value=([], {})),
+                patch.object(sys, "argv", ["update_news.py", "--platform", "telegram", "--source", requested["url"],
+                                            "--request-id", request_id]),
+            ):
+                news.main()
+            snapshot = news_store.load_snapshot(db, export)
+            self.assertFalse(snapshot["sources"][0]["ok"])
+            self.assertEqual(snapshot["sources"][1], other)
+            self.assertEqual(snapshot["feeds"]["luzhniki"], [article])
+            self.assertGreater(snapshot["updatedAt"], full)
+            self.assertEqual(snapshot["fullUpdatedAt"], full)
+            self.assertEqual(snapshot["sourceRefreshes"], [{"id": request_id, "available": 0, "total": 1, "deferred": 0}])
+            with news_store.open_readonly(db) as connection:
+                self.assertEqual(connection.execute("SELECT COUNT(*) FROM collection_run").fetchone()[0], 1)
+
     def test_curated_source_lists_have_unique_addresses(self):
         for channels in (news.TELEGRAM_CHANNELS, news.VK_COMMUNITIES, news.INSTAGRAM_PROFILES):
             self.assertEqual(len(channels), 3000)

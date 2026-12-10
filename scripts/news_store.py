@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS collection_run (
     started_at TEXT PRIMARY KEY,
@@ -18,6 +18,12 @@ CREATE TABLE IF NOT EXISTS collection_run (
     source_count INTEGER NOT NULL CHECK (source_count > 0),
     available_sources INTEGER NOT NULL CHECK (available_sources BETWEEN 1 AND source_count),
     publication_count INTEGER NOT NULL CHECK (publication_count >= 0)
+);
+CREATE TABLE IF NOT EXISTS snapshot_metadata (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    updated_at TEXT NOT NULL,
+    full_updated_at TEXT,
+    source_refreshes TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS publication (
     id TEXT PRIMARY KEY,
@@ -60,14 +66,18 @@ SOURCE_CORE = {"url", "name", "type", "checkedAt", "ok", "count"}
 
 def open_readonly(path: Path) -> sqlite3.Connection:
     connection = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
-    if connection.execute("PRAGMA user_version").fetchone()[0] not in (1, 2, SCHEMA_VERSION):
+    if connection.execute("PRAGMA user_version").fetchone()[0] not in (1, 2, 3, SCHEMA_VERSION):
         connection.close()
         raise ValueError("Неизвестная версия базы новостей")
     return connection
 
 
 def read_snapshot(connection: sqlite3.Connection) -> dict:
+    version = connection.execute("PRAGMA user_version").fetchone()[0]
     updated = connection.execute("SELECT MAX(started_at) FROM collection_run").fetchone()[0]
+    metadata = connection.execute("SELECT updated_at, full_updated_at, source_refreshes FROM snapshot_metadata").fetchone() if version >= 4 else None
+    if metadata:
+        updated, full_updated, refreshes = metadata
     if not updated:
         raise ValueError("В базе нет завершённых сборов")
     feeds = {name: [] for (name,) in connection.execute("SELECT name FROM topic ORDER BY position")}
@@ -81,7 +91,6 @@ def read_snapshot(connection: sqlite3.Connection) -> dict:
         if modified is not None:
             article["sourceModifiedAt"] = modified
         publications[article_id] = article
-    version = connection.execute("PRAGMA user_version").fetchone()[0]
     if version >= 2:
         table = "instagram_video" if version == 2 else "instagram_caption"
         for article_id, description in connection.execute(f"SELECT publication_id, description FROM {table}"):
@@ -100,7 +109,10 @@ def read_snapshot(connection: sqlite3.Connection) -> dict:
         url, name, platform, checked, available, count, details = row
         sources.append({"url": url, "name": name, "type": platform, "checkedAt": checked,
                         "ok": bool(available), "count": count, **json.loads(details)})
-    return {"schemaVersion": 1, "updatedAt": updated, "sources": sources, "feeds": feeds}
+    snapshot = {"schemaVersion": 1, "updatedAt": updated, "sources": sources, "feeds": feeds}
+    if metadata:
+        snapshot.update(fullUpdatedAt=full_updated, sourceRefreshes=json.loads(refreshes))
+    return snapshot
 
 
 def load_snapshot(database: Path, export: Path) -> dict:
@@ -121,7 +133,9 @@ def replace_snapshot(connection: sqlite3.Connection, snapshot: dict, finished_at
             if publications.setdefault(article_id, article) != article:
                 raise ValueError(f"Несогласованные данные публикации {article_id}")
     started_at = snapshot["updatedAt"]
-    previous = connection.execute("SELECT MAX(started_at) FROM collection_run").fetchone()[0]
+    full_updated = snapshot.get("fullUpdatedAt", started_at)
+    previous_metadata = connection.execute("SELECT updated_at FROM snapshot_metadata").fetchone()
+    previous = previous_metadata[0] if previous_metadata else connection.execute("SELECT MAX(started_at) FROM collection_run").fetchone()[0]
     if previous and started_at < previous:
         raise ValueError("Нельзя заменить данные более ранней выгрузкой")
     for table in ("publication_topic", "topic", "publication", "source"):
@@ -147,6 +161,16 @@ def replace_snapshot(connection: sqlite3.Connection, snapshot: dict, finished_at
          json.dumps({key: value for key, value in source.items() if key not in SOURCE_CORE}, ensure_ascii=False))
         for index, source in enumerate(sources)
     ))
+    if "fullUpdatedAt" in snapshot or "sourceRefreshes" in snapshot:
+        connection.execute("""
+            INSERT INTO snapshot_metadata VALUES (1, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET updated_at = excluded.updated_at,
+              full_updated_at = excluded.full_updated_at, source_refreshes = excluded.source_refreshes
+        """, (started_at, full_updated, json.dumps(snapshot.get("sourceRefreshes", []))))
+    elif previous_metadata:
+        connection.execute("DELETE FROM snapshot_metadata WHERE id = 1")
+    if full_updated != started_at:
+        return
     connection.execute("""
         INSERT INTO collection_run VALUES (?, ?, ?, ?, ?)
         ON CONFLICT(started_at) DO UPDATE SET source_count = excluded.source_count,
