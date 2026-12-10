@@ -149,6 +149,7 @@ class NewsFeedTest(unittest.TestCase):
             audiences = [row["subscribers"] for row in catalog]
             self.assertTrue(all(type(count) is int and count >= 1000 for count in audiences))
             self.assertEqual(audiences, sorted(audiences, reverse=True))
+            self.assertTrue(all(row["countryEvidence"] for row in catalog))
 
     def test_new_publisher_feeds_use_distinct_domains(self):
         from urllib.parse import urlparse
