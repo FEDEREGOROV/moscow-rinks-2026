@@ -88,6 +88,8 @@ ADDITIONAL_PUBLISHERS = tuple(
     for row in json.loads((OUTPUT.parent / "news-publisher-sources.json").read_text())
 )
 NEWS_SITEMAP_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "n": "http://www.google.com/schemas/sitemap-news/0.9"}
+ATOM_NS = "{http://www.w3.org/2005/Atom}"
+DZEN_PUBLICATION_PATH = re.compile(r"/(?:a|b|shorts|video/watch)/[a-zA-Z0-9_-]+/?\Z")
 GOOGLE_QUERIES = (
     ("Лужники when:30d", "luzhniki"),
     ("каток when:30d", "rinks"),
@@ -195,7 +197,7 @@ def https_url(value: str | None) -> str | None:
 def fetch(url: str) -> bytes:
     hostname = urllib.parse.urlparse(url).hostname or ""
     headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/rss+xml, application/xml, text/xml, */*"}
-    social_host = hostname in {"t.me", "vk.ru"}
+    social_host = hostname in {"t.me", "vk.ru", "dzen.ru"}
     if social_host:
         headers["Accept-Encoding"] = "gzip"
     request = urllib.request.Request(url, headers=headers)
@@ -204,8 +206,8 @@ def fetch(url: str) -> bytes:
             with urllib.request.urlopen(request, timeout=20) as response:
                 if social_host and response.headers.get("Content-Encoding") == "gzip":
                     with gzip.GzipFile(fileobj=response) as body:
-                        return body.read(2_000_000)
-                return response.read(2_000_000)
+                        return body.read(4_000_000 if hostname == "dzen.ru" else 2_000_000)
+                return response.read(4_000_000 if hostname == "dzen.ru" else 2_000_000)
         except urllib.error.HTTPError as error:
             transient = error.code in (408, 429, 500, 502, 503, 504)
             if not transient or attempt == 2 or (social_host and error.code == 429):
@@ -223,8 +225,33 @@ def fetch(url: str) -> bytes:
     raise RuntimeError("RSS-запрос не выполнен")
 
 
+def parse_atom_feed(root: ET.Element, label: str, site: str, via: str) -> list[dict]:
+    articles = []
+    for entry in root.findall(f"{ATOM_NS}entry"):
+        title = clean_text(entry.findtext(f"{ATOM_NS}title"))
+        link = next((node.get("href") for node in entry.findall(f"{ATOM_NS}link")
+                     if node.get("rel", "alternate") == "alternate" and node.get("href")), None)
+        url = https_url(urllib.parse.urljoin(site, link)) if link else None
+        date = entry.findtext(f"{ATOM_NS}published") or entry.findtext(f"{ATOM_NS}updated") or ""
+        try:
+            published = datetime.fromisoformat(date.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if not title or not url or published.tzinfo is None:
+            continue
+        articles.append({
+            "id": hashlib.sha256(url.encode()).hexdigest()[:20],
+            "title": title, "url": url, "source": label, "sourceUrl": site,
+            "publishedAt": published.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "via": via,
+        })
+    return articles
+
+
 def parse_feed(xml_data: bytes, label: str | None = None, site: str | None = None, via: str = "RSS") -> list[dict]:
     root = ET.fromstring(xml_data)
+    if root.tag == f"{ATOM_NS}feed" and label and site:
+        return parse_atom_feed(root, label, site, via)
     result = []
     for node in root.findall(".//item"):
         title = clean_text(node.findtext("title"))
@@ -312,21 +339,78 @@ def parse_indexed_publisher(xml_data: bytes, label: str, site: str) -> list[dict
     ]
 
 
+def parse_dzen_feed(payload: dict, site: str) -> tuple[str, list[dict]]:
+    # The public channel response includes the author ID on publication cards.
+    if not isinstance(payload, dict):
+        raise ValueError("Неизвестный формат ленты Дзена")
+    channel_id = urllib.parse.urlsplit(site).path.rstrip("/").rsplit("/", 1)[-1]
+    channel = payload.get("channel")
+    source = channel.get("source") if isinstance(channel, dict) else None
+    title = source.get("title") if isinstance(source, dict) else None
+    label = clean_text(title) if isinstance(title, str) else ""
+    if not label or source.get("publisher_id") != channel_id or source.get("is_self_delete"):
+        raise ValueError("Дзен не подтвердил канал")
+    raw_items = payload.get("items")
+    items = [item for item in raw_items if isinstance(item, dict)] if isinstance(raw_items, list) else []
+    children = (item["items"] for item in items if isinstance(item.get("items"), list))
+    cards = chain(items, chain.from_iterable(children))
+    articles = {}
+    latest = datetime.now(timezone.utc) + timedelta(days=1)
+    for card in cards:
+        if not isinstance(card, dict) or card.get("publisher_id") != channel_id:
+            continue
+        raw_title = card.get("title")
+        raw_link = card.get("share_link") or card.get("link")
+        title = clean_text(raw_title) if isinstance(raw_title, str) else ""
+        link = https_url(raw_link) if isinstance(raw_link, str) else None
+        if not title or not link:
+            continue
+        path = urllib.parse.urlsplit(link)
+        if path.hostname != "dzen.ru" or not DZEN_PUBLICATION_PATH.fullmatch(path.path):
+            continue
+        try:
+            published = datetime.fromtimestamp(int(card.get("publication_date")), timezone.utc)
+        except (TypeError, ValueError, OSError, OverflowError):
+            continue
+        if published.year < 2015 or published > latest:
+            continue
+        url = f"https://dzen.ru{path.path.rstrip('/')}"
+        articles[url] = {
+            "id": hashlib.sha256(url.encode()).hexdigest()[:20],
+            "title": title, "url": url, "source": label, "sourceUrl": site,
+            "publishedAt": published.isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "via": "Дзен", "matchText": title + " " + clean_text(card.get("text") if isinstance(card.get("text"), str) else ""),
+        }
+    return label, list(articles.values())
+
+
 def read_publisher(row: tuple[str, str, str, str]) -> tuple[list[dict], dict]:
     label, site, url, kind = row
     source = {"name": label, "url": url, "type": "СМИ / RSS", "format": kind}
+    if kind in {"dzen", "forum", "blog"}:
+        source["site"] = site
     try:
         payload = fetch(url)
-        if kind == "sitemap":
+        if kind == "dzen":
+            _, articles = parse_dzen_feed(json.loads(payload), site)
+        elif kind == "sitemap":
             articles = parse_publisher_sitemap(payload, label, site, url)
         elif kind == "google":
             articles = parse_indexed_publisher(payload, label, site)
         else:
-            articles = parse_feed(payload, label=label, site=site, via=label + " RSS")
+            via = {"forum": "Форум", "blog": "Блог"}.get(kind, label + " RSS")
+            articles = parse_feed(payload, label=label, site=site, via=via)
         if not articles:
             raise ValueError("Нет записей с заголовком, ссылкой и датой")
         source.update(ok=True, count=len(articles), lastPublishedAt=max(a["publishedAt"] for a in articles))
-    except (OSError, HTTPException, ET.ParseError, ValueError) as error:
+    except urllib.error.HTTPError as error:
+        source.update(ok=False, count=0, error=str(error))
+        if kind in {"dzen", "google"} and error.code == 429:
+            source.update(deferred=True, error="Проверка отложена: источник ограничил запросы")
+        else:
+            print(f"Не удалось получить ленту {label}: {error}", file=sys.stderr)
+        articles = []
+    except (OSError, EOFError, HTTPException, ET.ParseError, ValueError) as error:
         print(f"Не удалось получить ленту {label}: {error}", file=sys.stderr)
         source.update(ok=False, count=0, error=str(error))
         articles = []
@@ -820,13 +904,17 @@ def collect(
             print(f"Не удалось получить Google News RSS {query}: {error}", file=sys.stderr)
         time.sleep(1)
     publishers = selected["media"]
-    direct = [row for row in publishers if row[3] != "google"]
+    direct = [row for row in publishers if row[3] not in {"google", "dzen"}]
     indexed = [row for row in publishers if row[3] == "google"]
+    dzen = [row for row in publishers if row[3] == "dzen"]
     previous_sources = {source.get("url"): source for source in existing.get("sources", []) if isinstance(source, dict)}
     telegram_limited = Event()
     telegram_deadline = time.monotonic() + 30 * 60 if selected["telegram"] else None
     vk_limited = Event()
     vk_deadline = time.monotonic() + 30 * 60 if selected["vk"] else None
+    dzen_limited = Event()
+    dzen_deadline = time.monotonic() + 30 * 60 if dzen else None
+    google_limited = Event()
     instagram_limited = Event()
     instagram_deadline = time.monotonic() + 15 * 60
 
@@ -935,35 +1023,55 @@ def collect(
                     continue
                 append_social_article(feeds, article)
 
+    def read_shared_feed(
+        row: tuple[str, str, str, str], limited: Event, provider: str, deadline: float | None = None,
+    ) -> tuple[list[dict], dict]:
+        if limited.is_set() or (deadline is not None and time.monotonic() >= deadline):
+            name, site, url, kind = row
+            checked = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+            return [], {"name": name, "site": site, "url": url, "type": "СМИ / RSS", "format": kind,
+                        "ok": False, "deferred": True, "count": 0, "checkedAt": checked,
+                        "error": f"Проверка отложена: {provider} ограничил запросы" if limited.is_set()
+                        else "Проверка отложена: истекло время сбора"}
+        articles, status = read_publisher(row)
+        if status.get("deferred"):
+            limited.set()
+        return articles, status
+
     def social_priority(url: str) -> tuple[bool, str]:
         previous = previous_sources.get(url, {})
         return not previous.get("deferred", False), previous.get("checkedAt", "")
 
     telegram_channels = sorted(selected["telegram"], key=lambda row: social_priority(f"https://t.me/s/{row[1]}"))
     vk_communities = sorted(selected["vk"], key=lambda row: social_priority(f"https://vk.ru/{row[1]}"))
+    dzen_channels = sorted(dzen, key=lambda row: social_priority(row[2]))
+    indexed_publishers = sorted(indexed, key=lambda row: social_priority(row[2]))
     with (
         ThreadPoolExecutor(max_workers=10) as direct_pool,
         ThreadPoolExecutor(max_workers=4) as indexed_pool,
+        ThreadPoolExecutor(max_workers=4) as dzen_pool,
         ThreadPoolExecutor(max_workers=6) as telegram_pool,
         ThreadPoolExecutor(max_workers=5) as vk_pool,
         ThreadPoolExecutor(max_workers=5) as instagram_pool,
     ):
         direct_results = direct_pool.map(read_publisher, direct)
-        indexed_results = indexed_pool.map(read_publisher, indexed)
+        indexed_results = indexed_pool.map(lambda row: read_shared_feed(row, google_limited, "Google News"), indexed_publishers)
+        dzen_results = dzen_pool.map(lambda row: read_shared_feed(row, dzen_limited, "Дзен", dzen_deadline), dzen_channels)
         telegram_results = telegram_pool.map(read_telegram, telegram_channels)
         instagram_results = instagram_pool.map(read_instagram, selected["instagram"])
         vk_results = list(vk_pool.map(read_vk, vk_communities))
 
-        for articles, source in chain(direct_results, indexed_results):
+        for articles, source in chain(direct_results, indexed_results, dzen_results):
             sources.append(source)
             for article in articles:
                 if article["publishedAt"][:10] < cutoff[:10]:
                     continue
-                if LUZHNIKI_WORD.search(article["title"]):
+                content = article.pop("matchText", article["title"])
+                if LUZHNIKI_WORD.search(content):
                     feeds["luzhniki"].append(article)
-                if RINK_WORD.search(article["title"]):
+                if RINK_WORD.search(content):
                     feeds["rinks"].append(article)
-                append_object_articles(feeds, article, article["title"])
+                append_object_articles(feeds, article, content)
 
         add_social_results(telegram_results)
         add_social_results(instagram_results)
@@ -1006,7 +1114,7 @@ def canonical_url(value: str) -> str:
 
 def publisher_story(article: dict) -> tuple[str, str, str] | None:
     publisher = (urllib.parse.urlsplit(article.get("sourceUrl") or "").hostname or "").removeprefix("www.")
-    if not publisher or publisher == "news.google.com" or article.get("via") in {"Telegram", "VK", "Instagram"}:
+    if not publisher or publisher == "news.google.com" or article.get("via") in {"Telegram", "VK", "Instagram", "Дзен", "Форум", "Блог"}:
         return None
     title = re.sub(r"\W+", " ", article["title"].casefold()).strip()
     return (publisher, title, article["publishedAt"][:10]) if title else None

@@ -139,10 +139,42 @@ class NewsFeedTest(unittest.TestCase):
 
         builtin = news.PUBLISHER_FEEDS + news.OFFICIAL_SITEMAPS
         existing = {hostname(site) for _, site, _ in builtin}
-        hosts = {hostname(site) for _, site, _, _ in news.ADDITIONAL_PUBLISHERS}
-        self.assertEqual(len(hosts), len(news.ADDITIONAL_PUBLISHERS))
+        sites = [row for row in news.ADDITIONAL_PUBLISHERS if row[3] in {"rss", "sitemap", "google"}]
+        hosts = {hostname(site) for _, site, _, _ in sites}
+        self.assertEqual(len(hosts), len(sites))
         self.assertFalse(hosts & existing)
-        self.assertEqual(len(hosts | existing), 3000)
+        directory = [url for _, _, url in news.PUBLISHER_FEEDS]
+        directory.extend(url for _, _, url, _ in news.ADDITIONAL_PUBLISHERS)
+        self.assertEqual(len(set(directory)), 10000)
+        self.assertEqual(len(directory), 10000)
+        self.assertTrue({"dzen", "forum", "blog"} <= {row[3] for row in news.ADDITIONAL_PUBLISHERS})
+
+    def test_atom_forum_preserves_publication_date(self):
+        atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry>
+          <title>New topic</title><link rel="alternate" href="/topic/10"/>
+          <published>2025-11-06T09:00:00+03:00</published>
+          <updated>2025-11-07T09:00:00+03:00</updated></entry></feed>"""
+        [article] = news.parse_feed(atom, "Форум", "https://example.org/", via="Форум")
+        self.assertEqual(article["url"], "https://example.org/topic/10")
+        self.assertEqual(article["publishedAt"], "2025-11-06T06:00:00Z")
+        self.assertEqual(article["via"], "Форум")
+
+    def test_dzen_keeps_only_dated_publications_from_the_requested_author(self):
+        channel = "0" * 24
+        site = f"https://dzen.ru/id/{channel}"
+        post = {"publisher_id": channel, "title": "Расписание", "text": "Каток в Лужниках",
+                "publication_date": 1762412400, "share_link": "https://dzen.ru/a/story?utm_source=feed"}
+        payload = {"channel": {"source": {"publisher_id": channel, "title": "Автор"}}, "items": [
+            {"items": [post]}, post,
+            {**post, "publisher_id": "1" * 24, "share_link": "https://dzen.ru/a/another"},
+            {**post, "publication_date": None, "share_link": "https://dzen.ru/a/no-date"},
+            {**post, "share_link": "https://dzen.ru/?q=story"},
+        ]}
+        label, [article] = news.parse_dzen_feed(payload, site)
+        self.assertEqual(label, "Автор")
+        self.assertEqual(article["url"], "https://dzen.ru/a/story")
+        self.assertEqual(article["sourceUrl"], site)
+        self.assertIn("Каток в Лужниках", article["matchText"])
 
     def test_incomplete_publisher_response_is_logged_as_unavailable(self):
         source = ("Издание", "https://example.com/", "https://example.com/rss", "rss")

@@ -191,6 +191,11 @@
   const normalize = value => String(value ?? '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
   const socialPlatform = value => ['Telegram', 'VK', 'Instagram'].includes(value);
   const platformLabel = value => value === 'sites' ? 'СМИ / сайт' : value;
+  const mediaFormatLabels = {
+    rss: 'RSS', sitemap: 'Карта новостей', google: 'Через Google News', official: 'Официальный сайт',
+    dzen: 'Дзен', forum: 'Форум', blog: 'Блог'
+  };
+  const separateMediaSources = new Set(['Дзен', 'Форум', 'Блог']);
   const score = value => Number.isFinite(value) ? value : -1;
   const recent = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : -1;
 
@@ -279,7 +284,8 @@
       const name = normalize(item.source);
       const host = platform === 'sites' ? mediaHost(item.sourceUrl) || mediaHosts.get(name) || '' : '';
       const alias = platform === 'sites' ? '' : networkKey(item.sourceUrl, platform);
-      const publisher = platform === 'sites' ? `sites:${host || name}` : (aliases.get(alias) || alias || `${platform}:${item.source}`);
+      const mediaAddress = separateMediaSources.has(item.via) ? publicUrl(item.sourceUrl) : '';
+      const publisher = platform === 'sites' ? `sites:${mediaAddress || host || name}` : (aliases.get(alias) || alias || `${platform}:${item.source}`);
       const official = /(^|\.)luzhniki\.ru$/.test(host) || officialPublishers.has(publisher) || luzhnikiChannels.has(alias);
       return {...item, platform, publisher, host, official, day: dayKey(item.publishedAt), timestamp: recent(item.publishedAt),
         sentiment: Object.hasOwn(toneLabels, item.sentiment) ? item.sentiment : 'neutral'};
@@ -309,7 +315,7 @@
     const author = socialPlatform(item.platform) ? publisherName({name: item.source}) : item.source;
     const meta = element('div', 'news-article-top');
     meta.append(
-      platformBadge(platformLabel(item.platform)),
+      platformBadge(separateMediaSources.has(item.via) ? item.via : platformLabel(item.platform)),
       instagram ? element('span', '', author) : externalLink(item.sourceUrl, author),
       dateNode(item.publishedAt, grouped)
     );
@@ -526,7 +532,8 @@
       let row = groups.get(item.publisher);
       if (!row) {
         const profile = profiles.get(item.publisher);
-        const sourceUrl = item.platform === 'sites' ? (item.host ? `https://${item.host}/` : null) : item.sourceUrl;
+        const sourceUrl = item.platform === 'sites' && !separateMediaSources.has(item.via)
+          ? (item.host ? `https://${item.host}/` : null) : item.sourceUrl;
         row = {
           key: item.publisher, label: profile?.label || publisherName({name: item.source}),
           url: profile?.url || sourceUrl,
@@ -671,12 +678,11 @@
     const url = publicUrl(source.url);
     const format = source.type === 'Официальный сайт' ? 'official' : source.format || 'rss';
     const feedUrl = url ? new URL(url) : null;
-    const nameByFormat = {rss: 'RSS', sitemap: 'Карта новостей', google: 'Через Google News', official: 'Официальный сайт'};
     const indexedDomain = format === 'google'
       ? feedUrl?.searchParams.get('q')?.match(/\bsite:([a-z0-9.-]+)(?=\s|$)/i)?.[1]
       : null;
-    const website = indexedDomain ? publicUrl(`https://${indexedDomain}/`) : feedUrl?.origin;
-    return {format, label: nameByFormat[format] || source.type, website, hostname: website ? new URL(website).hostname : ''};
+    const website = publicUrl(source.site) || (indexedDomain ? publicUrl(`https://${indexedDomain}/`) : feedUrl?.origin);
+    return {format, label: mediaFormatLabels[format] || source.type, website, hostname: website ? new URL(website).hostname : ''};
   }
 
   function renderMedia() {
@@ -700,12 +706,12 @@
       name.scope = 'row';
       name.append(externalLink(row.website || row.url, row.name, 'publisher-name'));
       if (row.hostname) name.append(element('span', 'publisher-detail', row.hostname));
-      const read = row.ok ? number.format(row.count ?? 0) : 'Ошибка проверки';
-      tr.append(name, valueCell('Подключение', externalLink(row.url, row.label)),
+      const read = row.ok ? number.format(row.count ?? 0) : healthStatus(row) === 'deferred' ? 'Отложено' : 'Ошибка проверки';
+      tr.append(name, valueCell('Подключение', externalLink(row.format === 'dzen' ? row.website || row.url : row.url, row.label)),
         valueCell('Прочитано записей', read), valueCell('Последняя публикация', dateNode(row.lastPublishedAt)));
       return tr;
     }));
-    media.count.textContent = `Изданий и сайтов: ${number.format(rows.length)} из ${number.format(directory.length)}`;
+    media.count.textContent = `Источников: ${number.format(rows.length)} из ${number.format(directory.length)}`;
     byId('media-table-shell').hidden = !rows.length;
     byId('media-empty').hidden = rows.length > 0;
     media.more.hidden = rows.length <= limits.media;
@@ -823,8 +829,8 @@
     health.list.replaceChildren(...displayed.map(source => {
       const row = element('li', `news-health-row is-${source.status}`);
       const name = element('div');
-      const detail = {rss: 'RSS', sitemap: 'Карта новостей', google: 'Через Google News'}[source.format];
-      name.append(externalLink(source.url, source.name), element('span', 'publisher-detail', detail || source.type));
+      const detail = mediaFormatLabels[source.format];
+      name.append(externalLink(source.site || source.url, source.name), element('span', 'publisher-detail', detail || source.type));
       const description = source.ok ? `Доступен · прочитано записей ${number.format(source.count ?? 0)}`
         : source.status === 'deferred' ? (source.error || 'Проверка отложена') : `Недоступен · ${source.error || 'нет данных'}`;
       const result = element('span', '', description);
