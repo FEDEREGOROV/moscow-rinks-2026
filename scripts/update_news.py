@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import gzip
 import hashlib
 import html
 import json
@@ -126,10 +128,12 @@ TELEGRAM_CHANNELS = (
     ("MoscowMap · Telegram", "MoscowMap"),
     ("Москвач · Telegram", "moskwatch"),
 )
+TELEGRAM_CATALOG = json.loads((OUTPUT.parent / "news-telegram-sources.json").read_text())
 TELEGRAM_CHANNELS += tuple(
     (f'{row["name"]} · Telegram @{row["handle"]}', row["handle"])
-    for row in json.loads((OUTPUT.parent / "news-telegram-sources.json").read_text())
+    for row in TELEGRAM_CATALOG
 )
+TELEGRAM_CHANNEL_IDS = {row["handle"].casefold(): row["channelId"] for row in TELEGRAM_CATALOG if "channelId" in row}
 VK_COMMUNITIES = (
     ("ВДНХ · VK", "vdnh"),
     ("Парк «Сокольники» · VK", "sokolpark"),
@@ -187,14 +191,21 @@ def https_url(value: str | None) -> str | None:
 
 
 def fetch(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/rss+xml, application/xml, text/xml, */*"})
     hostname = urllib.parse.urlparse(url).hostname or ""
+    headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/rss+xml, application/xml, text/xml, */*"}
+    if hostname == "t.me":
+        headers["Accept-Encoding"] = "gzip"
+    request = urllib.request.Request(url, headers=headers)
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
+                if hostname == "t.me" and response.headers.get("Content-Encoding") == "gzip":
+                    with gzip.GzipFile(fileobj=response) as body:
+                        return body.read(2_000_000)
                 return response.read(2_000_000)
         except urllib.error.HTTPError as error:
-            if error.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+            transient = error.code in (408, 429, 500, 502, 503, 504)
+            if not transient or attempt == 2 or (hostname == "t.me" and error.code == 429):
                 raise
         except urllib.error.URLError as error:
             if isinstance(error.reason, ssl.SSLCertVerificationError) and (hostname == "luzhniki.ru" or hostname.endswith(".luzhniki.ru")):
@@ -354,6 +365,17 @@ def telegram_audience(soup: BeautifulSoup) -> dict:
     return {}
 
 
+def telegram_channel_id(post_key: str) -> int | None:
+    # Telegram's public post metadata includes the numeric channel ID.
+    try:
+        content = base64.urlsafe_b64decode(post_key + "=" * (-len(post_key) % 4))
+        value = json.loads(content)
+    except ValueError:
+        return None
+    channel_id = value.get("c") if isinstance(value, dict) else None
+    return -channel_id if type(channel_id) is int and channel_id < 0 else None
+
+
 def telegram_posts(soup: BeautifulSoup, label: str, channel: str) -> list[dict]:
     result = []
     for post in soup.select(".tgme_widget_message[data-post]"):
@@ -403,12 +425,18 @@ def collect_telegram_channel(label: str, channel: str, recent_cutoff: datetime) 
         url = f"https://t.me/s/{channel}" + (f"?before={before}" if before else "")
         try:
             soup = BeautifulSoup(fetch(url), "html.parser")
-        except (OSError, HTTPException):
+        except (OSError, EOFError, HTTPException):
             if not articles:
                 raise
             break
         if before is None:
             profile = telegram_audience(soup)
+            for post in soup.select(".tgme_widget_message[data-post][data-view]"):
+                if post["data-post"].split("/")[0].casefold() == channel.casefold():
+                    channel_id = telegram_channel_id(post["data-view"])
+                    if channel_id is not None:
+                        profile["profileId"] = channel_id
+                        break
         page = telegram_posts(soup, label, channel)
         if not page:
             break
@@ -789,6 +817,8 @@ def collect(
     direct = [row for row in publishers if row[3] != "google"]
     indexed = [row for row in publishers if row[3] == "google"]
     previous_sources = {source.get("url"): source for source in existing.get("sources", []) if isinstance(source, dict)}
+    telegram_limited = Event()
+    telegram_deadline = time.monotonic() + 30 * 60 if selected["telegram"] else None
     instagram_limited = Event()
     instagram_deadline = time.monotonic() + 15 * 60
 
@@ -819,10 +849,26 @@ def collect(
     def read_telegram(row: tuple[str, str]) -> tuple[list[dict], dict]:
         label, channel = row
         url = f"https://t.me/s/{channel}"
+        if telegram_limited.is_set():
+            return social_result(label, url, [], {}, "Проверка отложена: Telegram ограничил запросы", deferred=True)
+        if telegram_deadline is not None and time.monotonic() >= telegram_deadline:
+            return social_result(label, url, [], {}, "Проверка отложена: истекло время сбора Telegram", deferred=True)
         try:
             found, profile = collect_telegram_channel(label, channel, now - timedelta(days=2))
-            return social_result(label, url, found, profile, "В открытой ленте нет доступных постов")
-        except (OSError, HTTPException, ValueError) as error:
+            previous_audience = previous_sources.get(url, {}).get("audience", {})
+            expected_id = TELEGRAM_CHANNEL_IDS.get(channel.casefold()) or previous_audience.get("profileId")
+            observed_id = profile.get("profileId")
+            if expected_id and observed_id and observed_id != expected_id:
+                return social_result(label, url, [], {}, "Адрес Telegram теперь принадлежит другому каналу")
+            return social_result(label, url, found, profile, "В открытой ленте нет доступных постов",
+                                 available=bool(found or observed_id))
+        except urllib.error.HTTPError as error:
+            if error.code == 429:
+                telegram_limited.set()
+                return social_result(label, url, [], {}, "Проверка отложена: Telegram ограничил запросы", deferred=True)
+            print(f"Не удалось получить Telegram {channel}: {error}", file=sys.stderr)
+            return social_result(label, url, [], {}, str(error))
+        except (OSError, EOFError, HTTPException, ValueError) as error:
             print(f"Не удалось получить Telegram {channel}: {error}", file=sys.stderr)
             return social_result(label, url, [], {}, str(error))
 
@@ -864,6 +910,10 @@ def collect(
                     continue
                 append_social_article(feeds, article)
 
+    def telegram_priority(row: tuple[str, str]) -> tuple[bool, str]:
+        previous = previous_sources.get(f"https://t.me/s/{row[1]}", {})
+        return not previous.get("deferred", False), previous.get("checkedAt", "")
+
     with (
         ThreadPoolExecutor(max_workers=10) as direct_pool,
         ThreadPoolExecutor(max_workers=4) as indexed_pool,
@@ -873,7 +923,7 @@ def collect(
     ):
         direct_results = direct_pool.map(read_publisher, direct)
         indexed_results = indexed_pool.map(read_publisher, indexed)
-        telegram_results = telegram_pool.map(read_telegram, selected["telegram"])
+        telegram_results = telegram_pool.map(read_telegram, sorted(selected["telegram"], key=telegram_priority))
         instagram_results = instagram_pool.map(read_instagram, selected["instagram"])
         vk_results = list(vk_pool.map(read_vk, selected["vk"]))
 

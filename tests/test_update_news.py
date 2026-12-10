@@ -1,3 +1,4 @@
+import base64
 import json
 import sqlite3
 import sys
@@ -7,12 +8,47 @@ from http.client import IncompleteRead
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from scripts import news_store
 from scripts import update_news as news
 
 
 class NewsFeedTest(unittest.TestCase):
+    def test_public_telegram_channel_identifier(self):
+        key = base64.urlsafe_b64encode(b'{"c":-12345,"p":"123"}').decode().rstrip("=")
+        self.assertEqual(news.telegram_channel_id(key), 12345)
+        self.assertIsNone(news.telegram_channel_id("invalid"))
+        self.assertIsNone(news.telegram_channel_id("bnVsbA"))
+
+    def test_telegram_rate_limit_defers_unchecked_channels(self):
+        now = datetime.now(timezone.utc)
+        first = {"name": "Первый", "url": "https://t.me/s/first", "checkedAt": "2026-12-01T10:00:00Z"}
+        second = {"name": "Второй", "url": "https://t.me/s/second", "checkedAt": "2026-12-01T11:00:00Z", "deferred": True}
+        channels = (("Первый", "first"), ("Второй", "second"))
+        limited = HTTPError(second["url"], 429, "Too Many Requests", {}, None)
+        with (
+            patch.object(news, "TELEGRAM_CHANNELS", channels),
+            patch.object(news, "collect_telegram_channel", side_effect=limited) as telegram,
+        ):
+            _, statuses = news.collect(now, {"sources": [first, second]}, "telegram")
+        self.assertEqual([source["name"] for source in statuses], ["Второй", "Первый"])
+        self.assertGreaterEqual(telegram.call_count, 1)
+        self.assertTrue(all(source["deferred"] and not source["ok"] for source in statuses))
+
+    def test_telegram_reused_address_does_not_import_another_channel(self):
+        source = {"type": "Telegram", "name": "Канал", "url": "https://t.me/s/channel",
+                  "audience": {"profileId": 12345}}
+        with (
+            patch.object(news, "TELEGRAM_CHANNELS", (("Канал", "channel"),)),
+            patch.object(news, "collect_telegram_channel", return_value=([{"url": "https://t.me/channel/42"}],
+                                                                       {"profileId": 6789})),
+        ):
+            feeds, statuses = news.collect(datetime.now(timezone.utc), {"sources": [source]}, "telegram")
+        self.assertFalse(any(feeds.values()))
+        self.assertFalse(statuses[0]["ok"])
+        self.assertEqual(statuses[0]["audience"]["profileId"], 12345)
+
     def test_selective_collection_only_calls_the_requested_catalog_entries(self):
         now = datetime.now(timezone.utc)
         channels = (("Первый", "first"), ("Второй", "second"))
@@ -65,9 +101,13 @@ class NewsFeedTest(unittest.TestCase):
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM collection_run").fetchone()[0], 1)
 
     def test_curated_source_lists_have_unique_addresses(self):
-        for channels in (news.TELEGRAM_CHANNELS, news.VK_COMMUNITIES, news.INSTAGRAM_PROFILES):
-            self.assertEqual(len(channels), 3000)
+        catalogs = ((news.TELEGRAM_CHANNELS, 10000), (news.VK_COMMUNITIES, 3000), (news.INSTAGRAM_PROFILES, 3000))
+        for channels, expected in catalogs:
+            self.assertEqual(len(channels), expected)
             self.assertEqual(len({handle.casefold() for _, handle in channels}), len(channels))
+        telegram = news.TELEGRAM_CATALOG
+        self.assertEqual(len({row["channelId"] for row in telegram}), len(telegram))
+        self.assertTrue(all(row["channelId"] > 0 and row["verifiedAt"] for row in telegram))
 
     def test_new_publisher_feeds_use_distinct_domains(self):
         from urllib.parse import urlparse
