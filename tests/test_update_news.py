@@ -108,7 +108,8 @@ class NewsFeedTest(unittest.TestCase):
             news_store.save_snapshot(db, export, {"updatedAt": full, "sources": [requested, other, removed],
                                                    "feeds": {"luzhniki": [article, instagram_post]}}, full)
             with (
-                patch.multiple(news, DATABASE=db, OUTPUT=export, TELEGRAM_CHANNELS=(("Первый", "first"),)),
+                patch.multiple(news, DATABASE=db, OUTPUT=export, TELEGRAM_CHANNELS=(("Первый", "first"),),
+                               VK_COMMUNITIES=(("Другой", "other"),)),
                 patch.object(news, "collect_telegram_channel", return_value=([], {})),
                 patch.object(sys, "argv", ["update_news.py", "--platform", "telegram", "--source", requested["url"],
                                             "--request-id", request_id]),
@@ -125,9 +126,9 @@ class NewsFeedTest(unittest.TestCase):
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM collection_run").fetchone()[0], 1)
 
     def test_curated_source_lists_have_unique_addresses(self):
-        catalogs = ((news.TELEGRAM_CHANNELS, 10000), (news.VK_COMMUNITIES, 10000))
-        for channels, expected in catalogs:
-            self.assertEqual(len(channels), expected)
+        catalogs = (news.TELEGRAM_CHANNELS, news.VK_COMMUNITIES)
+        for channels in catalogs:
+            self.assertTrue(channels)
             self.assertEqual(len({handle.casefold() for _, handle in channels}), len(channels))
         telegram = news.TELEGRAM_CATALOG
         self.assertEqual(len({row["channelId"] for row in telegram}), len(telegram))
@@ -135,7 +136,7 @@ class NewsFeedTest(unittest.TestCase):
         self.assertEqual(len(set(news.VK_GROUP_IDS.values())), len(news.VK_CATALOG))
         self.assertTrue(all(row["groupId"] > 0 and row["verifiedAt"] for row in news.VK_CATALOG))
         instagram = news.INSTAGRAM_CATALOG
-        self.assertEqual(len(instagram), 10000)
+        self.assertTrue(instagram)
         self.assertEqual(len(news.INSTAGRAM_PAGE_IDS), len(instagram))
         self.assertEqual(len(set(news.INSTAGRAM_PAGE_IDS.values())), len(instagram))
         self.assertTrue(all(
@@ -143,6 +144,7 @@ class NewsFeedTest(unittest.TestCase):
             and row["evidence"] in {"officialWebsite", "organizationRecord", "organizationPage", "editorialTitle"}
             for row in instagram
         ))
+        self.assertTrue(all(row["country"] == "RU" for row in [*telegram, *news.VK_CATALOG, *instagram]))
 
     def test_new_publisher_feeds_use_distinct_domains(self):
         from urllib.parse import urlparse
@@ -157,9 +159,32 @@ class NewsFeedTest(unittest.TestCase):
         self.assertFalse(hosts & existing)
         directory = [url for _, _, url in news.PUBLISHER_FEEDS]
         directory.extend(url for _, _, url, _ in news.ADDITIONAL_PUBLISHERS)
-        self.assertEqual(len(set(directory)), 10000)
-        self.assertEqual(len(directory), 10000)
-        self.assertTrue({"dzen", "forum", "blog"} <= {row[3] for row in news.ADDITIONAL_PUBLISHERS})
+        self.assertTrue(directory)
+        self.assertEqual(len(set(directory)), len(directory))
+        self.assertTrue({"dzen", "forum"} <= {row[3] for row in news.ADDITIONAL_PUBLISHERS})
+
+    def test_removed_publishers_do_not_return_from_archive_or_search(self):
+        accepted = {"sourceUrl": "https://www.example.ru/", "title": "Каток открыт"}
+        removed = {"sourceUrl": "https://removed.example/", "title": "Каток открыт"}
+        approved = ("Издание", "https://example.ru/", "https://example.ru/rss")
+        query = ("каток when:30d", "rinks")
+        with patch.multiple(news, PUBLISHER_FEEDS=(approved,), ADDITIONAL_PUBLISHERS=(), GOOGLE_QUERIES=(query,)):
+            filtered = news.filter_snapshot_sources({"feeds": {"rinks": [accepted, removed]}})
+            now = datetime.now(timezone.utc)
+            articles = [{**item, "publishedAt": now.isoformat()} for item in (accepted, removed)]
+            with patch.object(news, "parse_feed", return_value=articles), patch.object(news, "fetch"), patch.object(news.time, "sleep"):
+                feeds, [source] = news.collect(now, {}, platform="google")
+        self.assertEqual(filtered["feeds"]["rinks"], [accepted])
+        self.assertEqual(feeds["rinks"], articles[:1])
+        self.assertEqual(source["count"], 1)
+
+    def test_removed_dzen_channels_are_filtered_even_with_a_shared_domain(self):
+        chosen = ("Парк", "https://dzen.ru/id/park", "https://dzen.ru/feed/park", "dzen")
+        allowed = {"sourceUrl": "https://dzen.ru/id/park/", "via": "Дзен"}
+        removed = {"sourceUrl": "https://dzen.ru/id/other/", "via": "Дзен"}
+        with patch.object(news, "ADDITIONAL_PUBLISHERS", (chosen,)):
+            filtered = news.filter_snapshot_sources({"feeds": {"rinks": [allowed, removed]}})
+        self.assertEqual(filtered["feeds"]["rinks"], [allowed])
 
     def test_atom_forum_preserves_publication_date(self):
         atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry>

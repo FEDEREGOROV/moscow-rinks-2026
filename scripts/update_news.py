@@ -61,22 +61,10 @@ NEGATIVE_WORDS = re.compile(r"\b(?:закрыт\w*|закрыл\w*|не рабо
 POSITIVE_WORDS = re.compile(r"\b(?:бесплатн\w*|скидк\w*|подар\w*|розыгрыш\w*|побед\w*|рекорд\w*|праздник\w*|фестиваль\w*|улучш\w*|награ\w*)\b", re.I)
 PUBLISHER_FEEDS = (
     ("Москва 24", "https://www.m24.ru/", "https://www.m24.ru/rss.xml"),
-    ("РИА Новости", "https://ria.ru/", "https://ria.ru/export/rss2/index.xml"),
-    ("Российская газета", "https://rg.ru/", "https://rg.ru/xml/index.xml"),
-    ("Агентство «Москва»", "https://www.mskagency.ru/", "https://www.mskagency.ru/rss/index.rss"),
     ("Агентство «Москва»: общество", "https://www.mskagency.ru/", "https://www.mskagency.ru/rss/society.rss"),
     ("Агентство «Москва»: культура", "https://www.mskagency.ru/", "https://www.mskagency.ru/rss/culture.rss"),
-    ("Ведомости", "https://www.vedomosti.ru/", "https://www.vedomosti.ru/rss/news"),
-    ("Коммерсантъ", "https://www.kommersant.ru/", "https://www.kommersant.ru/rss/news.xml"),
-    ("РБК", "https://www.rbc.ru/", "https://rssexport.rbc.ru/rbcnews/news/30/full.rss"),
     ("Вечерняя Москва", "https://vm.ru/", "https://vm.ru/rss"),
     ("РИАМО", "https://riamo.ru/", "https://riamo.ru/rss/"),
-    ("Московский комсомолец", "https://www.mk.ru/", "https://www.mk.ru/rss/index.xml"),
-    ("360.ru", "https://360.ru/", "https://360.ru/rss/"),
-    ("Известия", "https://iz.ru/", "https://iz.ru/xml/rss/all.xml"),
-    ("ТАСС", "https://tass.ru/", "https://tass.ru/rss/v2.xml"),
-    ("Интерфакс", "https://www.interfax.ru/", "https://www.interfax.ru/rss.asp"),
-    ("Лента.ру", "https://lenta.ru/", "https://lenta.ru/rss"),
     ("Москвич Mag", "https://moskvichmag.ru/", "https://moskvichmag.ru/feed/"),
     ("Московская правда", "https://mospravda.ru/", "https://mospravda.ru/feed/"),
     ("Московские новости", "https://msknovosti.ru/", "https://msknovosti.ru/feed/"),
@@ -116,19 +104,13 @@ TELEGRAM_CHANNELS = (
     ("Лужники · Telegram", "luzhniki_life"),
     ("ВДНХ · Telegram", "vdnh_moscow"),
     ("Парк Горького · Telegram", "gorkyparkmsk"),
-    ("Москва 24 · Telegram", "infomoscow24"),
-    ("Агентство «Москва» · Telegram", "moscownewsagency"),
     ("Парк «Сокольники» · Telegram", "parksokolniki"),
-    ("Дептранс Москвы · Telegram", "DtRoad"),
-    ("Осторожно, Москва · Telegram", "ostorozhno_moskva"),
     ("Бесплатная Москва · Telegram", "moscowafishi"),
     ("Московские гуляки · Telegram", "Mosgul"),
     ("Привет, не хочешь сходить? · Telegram", "privetpoidem"),
     ("Мой спортивный район · Telegram", "moysportrayon"),
     ("Зима в Москве · Telegram", "moscowfests"),
     ("Московские сезоны · Telegram", "mskseasons"),
-    ("MoscowMap · Telegram", "MoscowMap"),
-    ("Москвач · Telegram", "moskwatch"),
 )
 TELEGRAM_CATALOG = json.loads((OUTPUT.parent / "news-telegram-sources.json").read_text())
 TELEGRAM_CHANNELS += tuple(
@@ -139,15 +121,10 @@ TELEGRAM_CHANNEL_IDS = {row["handle"].casefold(): row["channelId"] for row in TE
 VK_COMMUNITIES = (
     ("ВДНХ · VK", "vdnh"),
     ("Парк «Сокольники» · VK", "sokolpark"),
-    ("Москва 24 · VK", "m24"),
     ("Лужники · VK", "luzhniki"),
     ("Парк Горького · VK", "gorkypark"),
-    ("Агентство «Москва» · VK", "mskagency"),
     ("Московские сезоны · VK", "moscowseasons"),
-    ("Дептранс Москвы · VK", "dtroad"),
-    ("Город Москва · VK", "mos"),
     ("Мой спортивный район · VK", "moysportrayon"),
-    ("Московское метро · VK", "mosmetro"),
 )
 VK_CATALOG = json.loads((OUTPUT.parent / "news-vk-sources.json").read_text())
 VK_COMMUNITIES += tuple(
@@ -860,9 +837,9 @@ def append_social_article(feeds: dict[str, list[dict]], article: dict) -> None:
     append_object_articles(feeds, article, content)
 
 
-def select_sources(platform: str, source_url: str) -> dict[str, tuple]:
+def configured_catalogs() -> dict:
     publishers = tuple((label, site, url, "rss") for label, site, url in PUBLISHER_FEEDS) + ADDITIONAL_PUBLISHERS
-    catalogs = {
+    return {
         "official": (OFFICIAL_SITEMAPS, lambda row: row[2]),
         "google": (GOOGLE_QUERIES, lambda row: google_url(row[0])),
         "media": (publishers, lambda row: row[2]),
@@ -870,6 +847,10 @@ def select_sources(platform: str, source_url: str) -> dict[str, tuple]:
         "vk": (VK_COMMUNITIES, lambda row: f"https://vk.ru/{row[1]}"),
         "instagram": (INSTAGRAM_PROFILES, lambda row: f"{INSTAGRAM_BASE}/{row[1]}/"),
     }
+
+
+def select_sources(platform: str, source_url: str) -> dict[str, tuple]:
+    catalogs = configured_catalogs()
     if (platform and platform not in catalogs) or (source_url and not platform):
         raise ValueError("Неизвестная площадка")
     selected = dict.fromkeys(catalogs, ())
@@ -879,6 +860,49 @@ def select_sources(platform: str, source_url: str) -> dict[str, tuple]:
     if platform and not selected[platform]:
         raise ValueError("Источник отсутствует в каталоге выбранной площадки")
     return selected
+
+
+def publication_source_key(url: str) -> tuple[str, str]:
+    parsed = urllib.parse.urlsplit(url)
+    host = (parsed.hostname or "").removeprefix("www.")
+    path = parsed.path.rstrip("/")
+    if host in {"t.me", "telegram.me"}:
+        return "t.me", path.removeprefix("/s/").strip("/").casefold()
+    if host in {"vk.ru", "vk.com"}:
+        return "vk.ru", path.casefold()
+    if host == "instagram.com":
+        path = path.casefold()
+    return host, path
+
+
+def catalog_publication_keys(catalogs) -> set[tuple[str, str]]:
+    sites = {
+        publication_source_key(row[1])
+        for platform in ("media", "official") for row in catalogs[platform][0]
+    }
+    return sites | {
+        publication_source_key(address(row))
+        for platform, (rows, address) in catalogs.items()
+        if platform in {"telegram", "vk", "instagram"}
+        for row in rows
+    }
+
+
+def filter_snapshot_sources(snapshot: dict) -> dict:
+    catalogs = configured_catalogs()
+    source_urls = {address(row) for rows, address in catalogs.values() for row in rows}
+    publication_keys = catalog_publication_keys(catalogs)
+    return {
+        **snapshot,
+        "sources": [source for source in snapshot.get("sources", []) if source["url"] in source_urls],
+        "feeds": {
+            topic: [
+                article for article in articles
+                if publication_source_key(article.get("sourceUrl") or "") in publication_keys
+            ]
+            for topic, articles in snapshot.get("feeds", {}).items()
+        },
+    }
 
 
 def collect(
@@ -892,10 +916,14 @@ def collect(
     feeds["rinks"].extend(article for article in official if RINK_WORD.search(article["title"]))
     for article in official:
         append_object_articles(feeds, article, article["title"])
+    media_sites = catalog_publication_keys(configured_catalogs()) if selected["google"] else set()
     for query, category in selected["google"]:
         url = google_url(query)
         try:
-            found = parse_feed(fetch(url), via="Google News RSS")
+            found = [
+                article for article in parse_feed(fetch(url), via="Google News RSS")
+                if publication_source_key(article.get("sourceUrl") or "") in media_sites
+            ]
             keyword = {"luzhniki": LUZHNIKI_WORD, "rinks": RINK_WORD}.get(category)
             for article in found:
                 if article["publishedAt"] < cutoff:
@@ -1216,7 +1244,7 @@ def main() -> None:
     if args.request_id and (not args.platform or not re.fullmatch(r"[a-f0-9-]{36}", args.request_id)):
         parser.error("Неверный идентификатор выборочного сбора")
     now = datetime.now(timezone.utc)
-    existing = load_snapshot(DATABASE, OUTPUT)
+    existing = filter_snapshot_sources(load_snapshot(DATABASE, OUTPUT))
     if args.migrate_existing:
         if args.platform or args.source:
             parser.error("Миграция выполняется отдельно от сбора")
@@ -1238,14 +1266,6 @@ def main() -> None:
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     keep_from = (now - timedelta(days=31)).date().isoformat()
     previous_feeds = backfill_object_feeds(existing.get("feeds", {}))
-    instagram_urls = {f"{INSTAGRAM_BASE}/{handle}/" for _, handle in INSTAGRAM_PROFILES}
-    previous_feeds = {
-        topic: [
-            article for article in articles
-            if article.get("via") != "Instagram" or article.get("sourceUrl") in instagram_urls
-        ]
-        for topic, articles in previous_feeds.items()
-    }
     feeds = merge_feeds(previous_feeds, new, cutoff, keep_from)
     updated = now.isoformat(timespec="seconds").replace("+00:00", "Z")
     data = {
@@ -1257,10 +1277,7 @@ def main() -> None:
         "sourceRefreshes": existing.get("sourceRefreshes", []),
     }
     if args.platform:
-        combined = {
-            source["url"]: source for source in existing.get("sources", [])
-            if source.get("type") != "Instagram" or source["url"] in instagram_urls
-        }
+        combined = {source["url"]: source for source in existing.get("sources", [])}
         combined.update((source["url"], source) for source in sources)
         data["sources"] = list(combined.values())
         data["fullUpdatedAt"] = existing.get("fullUpdatedAt", existing.get("updatedAt"))
