@@ -40960,5 +40960,101 @@
     "kind": "rss",
     "country": "RU",
     "listedAt": "https://prhits.ru/catalog/country/ru?page=174"
+  },
+  {
+    "name": "Ачинская газета",
+    "site": "https://achmag.ru/",
+    "url": "https://achmag.ru/?feed=rss2",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:08:43Z"
+  },
+  {
+    "name": "Бийский рабочий",
+    "site": "https://biwork.ru/",
+    "url": "https://biwork.ru/rss.xml",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:07:17Z"
+  },
+  {
+    "name": "Год литературы",
+    "site": "https://godliteratury.ru/",
+    "url": "https://godliteratury.ru/rss",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:07:17Z"
+  },
+  {
+    "name": "Городские вести Первоуральска",
+    "site": "https://www.gorodskievesti.ru/",
+    "url": "https://www.gorodskievesti.ru/feed/",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:07:17Z"
+  },
+  {
+    "name": "Наш Красноярский край",
+    "site": "https://gnkk.ru/",
+    "url": "https://gnkk.ru/news/feed/",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:08:43Z"
+  },
+  {
+    "name": "Новосибирские новости",
+    "site": "https://nsknews.info/",
+    "url": "https://nsknews.info/feed/",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:07:17Z"
+  },
+  {
+    "name": "Орловская правда",
+    "site": "https://regionorel.ru/",
+    "url": "https://regionorel.ru/news/rss/",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:08:43Z"
+  },
+  {
+    "name": "ПензаИнформ",
+    "site": "https://www.penzainform.ru/",
+    "url": "https://rss.penzainform.ru",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:07:17Z"
+  },
+  {
+    "name": "Ревда-инфо",
+    "site": "https://www.revda-info.ru/",
+    "url": "https://www.revda-info.ru/feed/",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:08:43Z"
+  },
+  {
+    "name": "Российский союз туриндустрии",
+    "site": "https://rst.ru/",
+    "url": "https://rst.ru/rss.xml",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:07:17Z"
+  },
+  {
+    "name": "Федерация гимнастики России",
+    "site": "https://sportgymrus.ru/",
+    "url": "https://sportgymrus.ru/feed/",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:07:17Z"
+  },
+  {
+    "name": "Футбол на Куличках",
+    "site": "https://football.kulichki.net/",
+    "url": "https://football.kulichki.net/news.rss",
+    "kind": "rss",
+    "country": "RU",
+    "verifiedAt": "2026-12-10T20:07:17Z"
   }
 ]

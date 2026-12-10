@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T18:53:50Z",
+  "updatedAt": "2026-12-10T20:10:03Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
@@ -875207,6 +875207,392 @@
         "viewsSample": 7,
         "measuredAt": "2026-12-10T17:54:28Z"
       }
+    },
+    {
+      "url": "https://football.kulichki.net/news.rss",
+      "name": "Футбол на Куличках",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 150,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-10T19:57:04Z"
+    },
+    {
+      "url": "https://sportgymrus.ru/feed/",
+      "name": "Федерация гимнастики России",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 50,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-10T07:11:08Z"
+    },
+    {
+      "url": "https://rst.ru/rss.xml",
+      "name": "Российский союз туриндустрии",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 50,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-10T16:29:54Z"
+    },
+    {
+      "url": "https://godliteratury.ru/rss",
+      "name": "Год литературы",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 20,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-10T14:27:00Z"
+    },
+    {
+      "url": "https://nsknews.info/feed/",
+      "name": "Новосибирские новости",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 60,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-10T13:55:24Z"
+    },
+    {
+      "url": "https://biwork.ru/rss.xml",
+      "name": "Бийский рабочий",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 200,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-10T16:13:26Z"
+    },
+    {
+      "url": "https://rss.penzainform.ru",
+      "name": "ПензаИнформ",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 120,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-10T19:00:00Z"
+    },
+    {
+      "url": "https://www.gorodskievesti.ru/feed/",
+      "name": "Городские вести Первоуральска",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 11,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-08T10:53:59Z"
+    },
+    {
+      "url": "https://regionorel.ru/news/rss/",
+      "name": "Орловская правда",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:08:43Z",
+      "ok": true,
+      "count": 30,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-10T15:52:12Z"
+    },
+    {
+      "url": "https://gnkk.ru/news/feed/",
+      "name": "Наш Красноярский край",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:08:43Z",
+      "ok": true,
+      "count": 50,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-10T11:59:44Z"
+    },
+    {
+      "url": "https://achmag.ru/?feed=rss2",
+      "name": "Ачинская газета",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:08:43Z",
+      "ok": true,
+      "count": 15,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-10T11:25:51Z"
+    },
+    {
+      "url": "https://www.revda-info.ru/feed/",
+      "name": "Ревда-инфо",
+      "type": "СМИ / RSS",
+      "checkedAt": "2026-12-10T20:08:43Z",
+      "ok": true,
+      "count": 10,
+      "format": "rss",
+      "lastPublishedAt": "2026-12-10T12:08:11Z"
+    },
+    {
+      "url": "https://www.instagram.com/moscowmarathon/",
+      "name": "Московский марафон",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-09T14:00:03Z",
+      "audience": {
+        "subscribers": 39275,
+        "profileId": "305671966",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/russiarunning/",
+      "name": "Russia Running",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T17:05:29Z",
+      "audience": {
+        "subscribers": 73797,
+        "profileId": "1910974944",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/sportmarafon/",
+      "name": "Спорт-Марафон",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T17:25:58Z",
+      "audience": {
+        "subscribers": 158357,
+        "profileId": "460702294",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/kudago/",
+      "name": "KudaGo",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T11:03:02Z",
+      "audience": {
+        "subscribers": 550913,
+        "profileId": "243174371",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/moscowwalks/",
+      "name": "MoscowWalks",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T14:36:35Z",
+      "audience": {
+        "subscribers": 54953,
+        "profileId": "239760311",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/moskvichmag/",
+      "name": "Москвич Mag",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T17:33:22Z",
+      "audience": {
+        "subscribers": 117612,
+        "profileId": "8037753548",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/termo.land/",
+      "name": "Термолэнд",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-08T13:51:53Z",
+      "audience": {
+        "subscribers": 44141,
+        "profileId": "18264699455",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/park.tatar/",
+      "name": "Парки Казани",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T14:46:53Z",
+      "audience": {
+        "subscribers": 30252,
+        "profileId": "2157753884",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/sevcableport/",
+      "name": "Севкабель Порт",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T12:09:03Z",
+      "audience": {
+        "subscribers": 185461,
+        "profileId": "5542576191",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/newhollandisland/",
+      "name": "Новая Голландия",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T15:03:37Z",
+      "audience": {
+        "subscribers": 120611,
+        "profileId": "184767506",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/yandex.afisha/",
+      "name": "Яндекс Афиша",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-09T16:28:27Z",
+      "audience": {
+        "subscribers": 12363,
+        "profileId": "8191676861",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/theartnewspaperrussia/",
+      "name": "The Art Newspaper Russia",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:07:17Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-08T16:01:30Z",
+      "audience": {
+        "subscribers": 35499,
+        "profileId": "1443623395",
+        "measuredAt": "2026-12-10T20:07:17Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/mariinsky/",
+      "name": "Мариинский театр",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:08:43Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T18:16:32Z",
+      "audience": {
+        "subscribers": 219460,
+        "profileId": "331438836",
+        "measuredAt": "2026-12-10T20:08:43Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/garagemca/",
+      "name": "Музей современного искусства Гараж",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:08:43Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-09T16:48:43Z",
+      "audience": {
+        "subscribers": 213899,
+        "profileId": "178917785",
+        "measuredAt": "2026-12-10T20:08:43Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/winzavod/",
+      "name": "Центр современного искусства Винзавод",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:08:43Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T13:18:42Z",
+      "audience": {
+        "subscribers": 94201,
+        "profileId": "244238895",
+        "measuredAt": "2026-12-10T20:08:43Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/flacon.ru/",
+      "name": "Дизайн-завод Флакон",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:08:43Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T12:31:57Z",
+      "audience": {
+        "subscribers": 968,
+        "profileId": "51846974896",
+        "measuredAt": "2026-12-10T20:08:43Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/hlebozavod9/",
+      "name": "Хлебозавод №9",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:08:43Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-12-10T13:37:05Z",
+      "audience": {
+        "subscribers": 40053,
+        "profileId": "3695553384",
+        "measuredAt": "2026-12-10T20:08:43Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/visitnizhny/",
+      "name": "Visit Nizhny",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:08:43Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-11-25T19:45:53Z",
+      "audience": {
+        "subscribers": 43,
+        "profileId": "70173311880",
+        "measuredAt": "2026-12-10T20:08:43Z"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/sportvokrug/",
+      "name": "Спорт вокруг",
+      "type": "Instagram",
+      "checkedAt": "2026-12-10T20:08:43Z",
+      "ok": true,
+      "count": 6,
+      "lastPublishedAt": "2026-11-24T13:26:25Z",
+      "audience": {
+        "subscribers": 1135,
+        "profileId": "306026671",
+        "measuredAt": "2026-12-10T20:08:43Z"
+      }
     }
   ],
   "feeds": {
@@ -899575,6 +899961,21 @@
         }
       },
       {
+        "id": "285ad78b939714868ca0",
+        "title": "Сходили на сказочный каток в Парке Горького. Показываем! ⛸️",
+        "url": "https://www.instagram.com/p/Dgw4NhKoBnb/",
+        "source": "KudaGo",
+        "sourceUrl": "https://www.instagram.com/kudago/",
+        "publishedAt": "2026-12-10T09:55:04Z",
+        "via": "Instagram",
+        "sentiment": "neutral",
+        "engagement": {
+          "reactions": 107,
+          "comments": 1
+        },
+        "description": "Сходили на сказочный каток в Парке Горького. Показываем! ⛸️"
+      },
+      {
         "id": "85fb6ab14253dd0e8de1",
         "title": "Ледовый балет «Щелкунчик» на Елагином острове ❄️ В эти выходные на Большом катке ЦПКиО им. С. М. Кирова на Елагином острове снова пройдут бесплатные показы ледового шоу. Артисты Государственного балета на льду Санкт-Пете…",
         "url": "https://t.me/spbmemoirs/7808",
@@ -899925,6 +900326,21 @@
           "views": 162,
           "reactions": 0
         }
+      },
+      {
+        "id": "b78db41b749d58993cbc",
+        "title": "Идем на Каток у моря и в @rest_karella 🎄",
+        "url": "https://www.instagram.com/p/Dgw1Mo2oGvb/",
+        "source": "Севкабель Порт",
+        "sourceUrl": "https://www.instagram.com/sevcableport/",
+        "publishedAt": "2026-12-10T09:29:21Z",
+        "via": "Instagram",
+        "sentiment": "neutral",
+        "engagement": {
+          "reactions": 86,
+          "comments": 1
+        },
+        "description": "Идем на Каток у моря и в @rest_karella 🎄"
       },
       {
         "id": "d489d7580e8af970580b",
@@ -903233,6 +903649,16 @@
           "comments": 0
         },
         "description": "❄️ В Омске пройдёт пушистое открытие катка на Зелёном острове\n\nВ субботу, 19 декабря, на Зелёном острове пройдёт большое открытие катка. Для омичей подготовили несколько площадок с развлечениями. Начало — в 18:00, вход на мероприятие свободный.\n\nЧто в программе:\n\n🎅🏻 Площадь у главной сцены: DJ-Дед Мороз, конкурсы, иммерсивное шоу, хоккей в валенках, фотопроменад «Нашествие Дедов Морозов», интерактивное представление и песни под гитару у очага. Здесь же зажгут главную ёлку.\n\n⛸️ Каток: гостей встретят волшебные пушистики «Фьёки», с которыми можно будет поиграть и сделать фото.\n\n🎤 Медиарубка: с 19:30 до 20:30 в специальной студии на катке выступит кавер-группа.\n\n🦙 Пушистые фотозоны: на площади у главной сцены будут работать фотолокации с оленями, собачками, козочками, кроликами и альпаками.\n\n📸 Фото: парк «Вокруг света»."
+      },
+      {
+        "id": "e1949fa0640e4de54c34",
+        "title": "Скользкая дорожка к звездам: бийчане просят обезопасить подъем к планетарию",
+        "url": "https://biwork.ru/gorod/98672-skolzkaa-dorozka-k-zvezdam-bijcane-prosat-obezopasit-podem-k-planetariu",
+        "source": "Бийский рабочий",
+        "sourceUrl": "https://biwork.ru/",
+        "publishedAt": "2026-12-10T06:39:28Z",
+        "via": "Бийский рабочий RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "9d98af1e4032b4d9aa1c",
@@ -917138,6 +917564,16 @@
         }
       },
       {
+        "id": "546c6b644f0a692f781c",
+        "title": "Открываются катки в Нарымском сквере и на «Чкаловце» в Новосибирске",
+        "url": "https://nsknews.info/news/otkryvaiutsia-katki-v-narymskom-skvere-i-na-ckalovce-v-novosibirske",
+        "source": "Новосибирские новости",
+        "sourceUrl": "https://nsknews.info/",
+        "publishedAt": "2026-12-09T10:26:03Z",
+        "via": "Новосибирские новости RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "b7414394608011de4e21",
         "title": "Зарядки, эстафеты и танцы на льду. Каток на Северном речном вокзале стал еще интереснее! Теперь со вторника по воскресенье будем проводить: 📌 Днем — зарядки и эстафеты на льду. В 11:00 и 13:00 вместе с вами поиграем в иг…",
         "url": "https://vk.ru/wall-96196967_293675",
@@ -926286,6 +926722,21 @@
         "sentiment": "neutral"
       },
       {
+        "id": "47d00fd57f416d9bdee0",
+        "title": "Куда сходить в Москве зимой, если хочется делать снежных ангелов, гулять по тропам среди деревьев, катить по лыжне или тропить в сугробах на снегоступах, мчать на ватрушке с горки или строить иглу, а не сидеть дома, в ка…",
+        "url": "https://www.instagram.com/p/Dgsa6smCDSq/",
+        "source": "Спорт-Марафон",
+        "sourceUrl": "https://www.instagram.com/sportmarafon/",
+        "publishedAt": "2026-12-08T16:21:06Z",
+        "via": "Instagram",
+        "sentiment": "neutral",
+        "engagement": {
+          "reactions": 89,
+          "comments": 1
+        },
+        "description": "Куда сходить в Москве зимой, если хочется делать снежных ангелов, гулять по тропам среди деревьев, катить по лыжне или тропить в сугробах на снегоступах, мчать на ватрушке с горки или строить иглу, а не сидеть дома, в кафе или торговом центре? \n\nВ статье в нашем блоге собрали лучшие парки в столице — «дикие» и благоустроенные, с большими катками, лыжнёй и прорубью для моржевания"
+      },
+      {
         "id": "d58204c17f530a904262",
         "title": "Открыли ли каток в сигаево Анон",
         "url": "https://t.me/insarapul/29878",
@@ -928478,6 +928929,16 @@
         "publishedAt": "2026-12-08T13:55:00Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
+      },
+      {
+        "id": "fea51ab16d248a322243",
+        "title": "В Пензе закрыли вопрос с катком вокруг главного фонтана",
+        "url": "https://www.penzainform.ru/news/social/2026/12/08/v_penze_zakrili_vopros_s_katkom_vokrug_glavnogo_fontana.html",
+        "source": "ПензаИнформ",
+        "sourceUrl": "https://www.penzainform.ru/",
+        "publishedAt": "2026-12-08T13:53:00Z",
+        "via": "ПензаИнформ RSS",
+        "sentiment": "negative"
       },
       {
         "id": "f5dd90ba5f883398eed2",
@@ -930769,6 +931230,16 @@
         "sourceUrl": "https://ostorozhno-astrakhan.ru/",
         "publishedAt": "2026-12-08T11:36:12Z",
         "via": "Осторожно Астрахань RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "b259215426f9c7ea55f2",
+        "title": "В Бийске начали работать первые катки с прокатом коньков",
+        "url": "https://biwork.ru/blagoustrojstvo/98613-v-bijske-nacali-rabotat-pervye-katki-s-prokatom-konkov",
+        "source": "Бийский рабочий",
+        "sourceUrl": "https://biwork.ru/",
+        "publishedAt": "2026-12-08T11:35:54Z",
+        "via": "Бийский рабочий RSS",
         "sentiment": "neutral"
       },
       {
@@ -942281,6 +942752,21 @@
         }
       },
       {
+        "id": "1068086cce74d603dfce",
+        "title": "Варежки не забудьте, идём на каток Листайте карточки и отправляйте пост тому, с кем этой зимой срочно надо покататься. Можно начать с одного круга. Даже если весь круг вдоль бортика, тоже считается. А ещё больше варианто…",
+        "url": "https://www.instagram.com/p/DgpRUWrEdrY/",
+        "source": "Яндекс Афиша",
+        "sourceUrl": "https://www.instagram.com/yandex.afisha/",
+        "publishedAt": "2026-12-07T10:59:30Z",
+        "via": "Instagram",
+        "sentiment": "neutral",
+        "engagement": {
+          "reactions": 26,
+          "comments": 8
+        },
+        "description": "Варежки не забудьте, идём на каток\n\nЛистайте карточки и отправляйте пост тому, с кем этой зимой срочно надо покататься. Можно начать с одного круга. Даже если весь круг вдоль бортика, тоже считается.\n\nА ещё больше вариантов с кешбэком до 15% баллами Плюса ищите на Яндекс Афише."
+      },
+      {
         "id": "a9388517d58ff2aa8a5b",
         "title": "Если вы искали, куда пойти покататься на коньках, но не в соседнее «Коломенское», то вот вам ответ — в Парк Горького ✨ Площадка превратилась в театральную сцену. Прямо на льду, а также в самом парке и на Пушкинской будут…",
         "url": "https://t.me/moskvorech/21766",
@@ -944757,6 +945243,16 @@
           "forwards": 1,
           "comments": 0
         }
+      },
+      {
+        "id": "d5f44455d6e3c13a5b9c",
+        "title": "В Бийске этой зимой будут работать 11 катков",
+        "url": "https://biwork.ru/obsestvo/98576-v-bijske-etoj-zimoj-budut-rabotat-11-katkov",
+        "source": "Бийский рабочий",
+        "sourceUrl": "https://biwork.ru/",
+        "publishedAt": "2026-12-07T07:35:53Z",
+        "via": "Бийский рабочий RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "b23984d5faf5e6f98e62",
@@ -999988,6 +1000484,16 @@
     ],
     "bsa": [
       {
+        "id": "6493874e3004c6910145",
+        "title": "Лига конференций. \"Брайтон\" - \"Монако\". Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889538-Liga-konferencii-Braiton-Monako-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-10T19:55:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "4cc4cf59f1c0264e9246",
         "title": "«Крылья Советов» откроют сезон матчем с «Локомотивом» 27 февраля",
         "url": "https://football-media.ru/2026/12/10/krylja-sovetov-otkrojut-sezon-matchem-s-lokomotivom-27-fevralja/",
@@ -1002008,6 +1002514,16 @@
           "views": 47,
           "reactions": 2
         }
+      },
+      {
+        "id": "f6ab13d6d071d387bc03",
+        "title": "Лига конференций. \"Кайрат\" - \"Университатя Крайова\". Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889521-Liga-konferencii-Kairat-Universitatja-Krajova-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-10T15:25:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "ce6cc39759f224b6d483",
@@ -1013097,6 +1013613,36 @@
         }
       },
       {
+        "id": "33e3b1108915ab24b6e6",
+        "title": "Лига чемпионов. Быстрый гол принес \"Лиллю\" победу в Штутгарте.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889502-Liga-chempionov-Bystryi-gol-prines-Lillu-pobedu-v-Shtutgarte",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-09T21:52:34Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "positive"
+      },
+      {
+        "id": "b9ff29dbd547dcb42ff4",
+        "title": "Лига чемпионов. \"Ланс\" не оставил шансов \"Буде-Глимт\".",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889501-Liga-chempionov-Lans-ne-ostavil-shansov-Bude-Glimt",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-09T21:51:36Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "19e7f100c030fac19805",
+        "title": "Лига чемпионов. \"Фенербахче\" не сумел победить в Австрии.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889500-Liga-chempionov-Fenerbahche-ne-sumel-pobedit-v-Avstrii",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-09T21:51:20Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "positive"
+      },
+      {
         "id": "00d3097676c899e9cb20",
         "title": "Вирус Йезо может добраться до Сахалина и Курил с клещами на перелётных птицах ⠀ Переносить его способны около 10 видов иксодовых клещей, особенно опасен распространённый в России таёжный клещ, сообщила инфекционист Дарби…",
         "url": "https://t.me/sakhalin_smi/23572",
@@ -1013325,6 +1013871,46 @@
         "sentiment": "neutral"
       },
       {
+        "id": "123f381dc005340754c7",
+        "title": "Лига чемпионов. \"Боруссия Д\" - \"Интер\". Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889464-Liga-chempionov-Borussija-D-Inter-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-09T19:55:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "343c6ce4693286e00974",
+        "title": "Лига чемпионов. \"Ливерпуль\" - \"Порту\". Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889463-Liga-chempionov-Liverpul-Portu-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-09T19:55:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "8af865ab372ee80c3761",
+        "title": "Лига чемпионов. ПСВ - \"Атлетико\". Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889465-Liga-chempionov-PSV-Atletiko-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-09T19:55:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "beb1c69a0c4b6bf68240",
+        "title": "Лига чемпионов. \"Арсенал\" - \"Реал Мадрид\". Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889462-Liga-chempionov-Arsenal-Real-Madrid-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-09T19:55:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "db538766e8a270797e08",
         "title": "В прошедшие выходные принял участие в тест-драйве клюшек Такт Pro, который бренд ЗаряД организовывал в Москве на ледовой арене \"Морозово\". Ранее я уже выпустил материал с итогами теста новой флагманской клюшки, но было о…",
         "url": "https://vk.ru/wall-39169074_506460",
@@ -1013397,6 +1013983,16 @@
           "forwards": 2,
           "comments": 0
         }
+      },
+      {
+        "id": "dded1a95ea1c8962d38d",
+        "title": "Лига чемпионов. \"Слован\" потерпел шестое поражение подряд.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889486-Liga-chempionov-Slovan-poterpel-shestoe-porazhenie-podrjad",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-09T19:34:30Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "ad7b0e5143d3bf9624f7",
@@ -1013882,6 +1014478,16 @@
           "forwards": 67,
           "comments": 13
         }
+      },
+      {
+        "id": "f8e56c510b5269dea123",
+        "title": "Лига чемпионов. \"Бетис\" - \"Комо\". Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889461-Liga-chempionov-Betis-Komo-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-09T17:40:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "ce28698072a446ccb8f6",
@@ -1017199,6 +1017805,16 @@
         }
       },
       {
+        "id": "546c6b644f0a692f781c",
+        "title": "Открываются катки в Нарымском сквере и на «Чкаловце» в Новосибирске",
+        "url": "https://nsknews.info/news/otkryvaiutsia-katki-v-narymskom-skvere-i-na-ckalovce-v-novosibirske",
+        "source": "Новосибирские новости",
+        "sourceUrl": "https://nsknews.info/",
+        "publishedAt": "2026-12-09T10:26:03Z",
+        "via": "Новосибирские новости RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "4651999a48e7a7625d75",
         "title": "Нижегородцам напомнили о долгах по налогам на медиафасаде Ледовой арены",
         "url": "https://nnov-news.ru/society/2026/12/09/87649.html",
@@ -1020112,6 +1020728,26 @@
         "sentiment": "neutral"
       },
       {
+        "id": "fc648865a9f25ad10443",
+        "title": "Лига чемпионов. \"Наполи\" оказался сильнее \"Брюгге\".",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889431-Liga-chempionov-Napoli-okazalsja-silnee-Brugge",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-08T21:53:38Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "20f214e006ac7fd88997",
+        "title": "Лига чемпионов. Сенсация на \"Альянц Арене\".",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889429-Liga-chempionov-Sensacija-na-Aljanc-Arene",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-08T21:52:19Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "68d52fe8e873afb86b3e",
         "title": "Станислав Агкацев – «Джентльмен года – 2026»! 🇷🇺 Вратарь сборной России и «Краснодара» Станислав Агкацев получил престижную награду «Джентльмен года-2026». Выбор победителя прокомментировал Станислав Черчесов: «Почему Аг…",
         "url": "https://t.me/irystonprav/5402",
@@ -1020342,6 +1020978,56 @@
         }
       },
       {
+        "id": "2af0c396cabbc3f41289",
+        "title": "Лига чемпионов. \"Астон Вилла\" - ПСЖ. Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889392-Liga-chempionov-Aston-Villa-PSZh-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-08T19:55:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "579ee2cea6dee9bae7a9",
+        "title": "Лига чемпионов. \"Барселона\" - \"Манчестер Сити\". Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889391-Liga-chempionov-Barselona-Manchester-Siti-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-08T19:55:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "9dda487c4be43af0528c",
+        "title": "Лига чемпионов. \"Манчестер Юнайтед\" - \"Лейпциг\". Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889393-Liga-chempionov-Manchester-Unaited-Leipcig-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-08T19:55:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "f0990a7f1e9cdfaac455",
+        "title": "Лига чемпионов. АЕК - \"Галатасарай\". Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889394-Liga-chempionov-AEK-Galatasarai-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-08T19:55:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "f91c7d75372577944f30",
+        "title": "Лига чемпионов. \"Рома\" - \"Спортинг\". Онлайн трансляция.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889395-Liga-chempionov-Roma-Sporting-Onlain-transljacija",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-08T19:55:00Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "91444c411607c95cff08",
         "title": "#Ravshan проводит IRL-стрим с матча ЛЧ «Бавария» — «Славия» на стадионе в Мюнхене 🇩🇪 Равшан является фанатом «Баварии» и всю жизнь мечтал попасть на их домашний матч. 👉 Смотреть ❤️ — рад за Равшана 💘 — тоже хочу на такое…",
         "url": "https://t.me/zavozzy/12869",
@@ -1020400,6 +1021086,16 @@
           "views": 15200,
           "reactions": 203
         }
+      },
+      {
+        "id": "c43ed38962f0aca88a65",
+        "title": "Лига чемпионов. \"Фейеноорд\" уступил в Норвегии.",
+        "url": "https://football.kulichki.net/worldnews/news.htm?889411-Liga-chempionov-Feienoord-ustupil-v-Norvegii",
+        "source": "Футбол на Куличках",
+        "sourceUrl": "https://football.kulichki.net/",
+        "publishedAt": "2026-12-08T19:39:36Z",
+        "via": "Футбол на Куличках RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "73737331127d98fee32d",
@@ -1046007,6 +1046703,16 @@
         }
       },
       {
+        "id": "6e98d792ccd846292851",
+        "title": "В Бийске разыграли Кубок Алтайского края по теннису среди незрячих",
+        "url": "https://biwork.ru/sport/98662-v-bijske-razygrali-kubok-altajskogo-kraa-po-tennisu-sredi-nezracih",
+        "source": "Бийский рабочий",
+        "sourceUrl": "https://biwork.ru/",
+        "publishedAt": "2026-12-10T00:34:08Z",
+        "via": "Бийский рабочий RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "d17b8eeb5ff294d6acdf",
         "title": "🏓 В Ярцевской школе-интернате прошёл турнир по настольному теннису Спортивные соревнования посвятили Дню Героев Отечества. Участниками турнира стали учащиеся с 1-го по 11-й класс, выступавшие в трёх возрастных категориях…",
         "url": "https://t.me/podslushka_yar/23486",
@@ -1066363,6 +1067069,16 @@
           "views": 201,
           "reactions": 1
         }
+      },
+      {
+        "id": "dc8cf051f91e064c4382",
+        "title": "Новый зал механотерапии опробовали участники СВО в Новосибирске",
+        "url": "https://nsknews.info/news/novyi-zal-mexanoterapii-oprobovali-ucastniki-svo-v-novosibirske",
+        "source": "Новосибирские новости",
+        "sourceUrl": "https://nsknews.info/",
+        "publishedAt": "2026-12-10T12:30:47Z",
+        "via": "Новосибирские новости RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "6a57cfe7f88862e134fa",
@@ -1092814,6 +1093530,16 @@
         "sourceUrl": "https://rg.ru/",
         "publishedAt": "2026-12-09T07:25:10Z",
         "via": "Российская газета RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "3e1e49bf6460b8237025",
+        "title": "На Мальдивах ужесточили правила безопасности морских экскурсий",
+        "url": "https://rst.ru/novosti/novosti-turizm/na-maldivah-uzhestochili-pravila-bezopasnosti-morskih-ekskursij/",
+        "source": "Российский союз туриндустрии",
+        "sourceUrl": "https://rst.ru/",
+        "publishedAt": "2026-12-09T07:23:52Z",
+        "via": "Российский союз туриндустрии RSS",
         "sentiment": "neutral"
       },
       {
@@ -1131694,6 +1132420,21 @@
         }
       },
       {
+        "id": "0bf76282fe4e0e86918c",
+        "title": "🚶🏼‍♀️Если вы ждали момента, чтобы погулять по Москве на наших экскурсиях небольшой группой, то в эти выходные прекрасная возможность погулять по городу, послушать экскурсию, насладиться зимним городом и украшенными улица…",
+        "url": "https://www.instagram.com/p/DghTD1cNwxi/",
+        "source": "MoscowWalks",
+        "sourceUrl": "https://www.instagram.com/moscowwalks/",
+        "publishedAt": "2026-12-04T08:41:45Z",
+        "via": "Instagram",
+        "sentiment": "neutral",
+        "engagement": {
+          "reactions": 109,
+          "comments": 1
+        },
+        "description": "🚶🏼‍♀️Если вы ждали момента, чтобы погулять по Москве на наших экскурсиях небольшой группой, то в эти выходные прекрасная возможность погулять по городу, послушать экскурсию, насладиться зимним городом и украшенными улицами.❄️\n\nНапомним, что в выходные идем гулять в Замоскворечье, у нас будет премьера новой экскурсии по Красному Октябрю, и в воскресенье экскурсия по Булгаковской Москве, а это самая первая экскурсия в нашем проекте, которую мы проводим уже 20 лет🔥\n\nБилеты и описание каждой экскурсии - на сайте https://moscoww.ru/ (активная ссылка в профиле в вечных сторис «Экскурсии»)"
+      },
+      {
         "id": "1afa20484be10a47e1da",
         "title": "Экскурсия «‎Альпаки, кнопки и рычаги»",
         "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE4wN1pzbG5LNnNvZ2d0eXJjRzVTS3cwZ1A3b0xFMVZKSmRNOGc3LXFUWWVVX0JhbllWMzVxRXhuR3YwNEdFajEzN3pwdE10RjJXX0tjczFCWXpVVHAtYnIwOUU4bnhzbzFMcFYtY1BGd0J3SUs3?oc=5",
@@ -1142976,6 +1143717,21 @@
           "forwards": 4,
           "comments": 0
         }
+      },
+      {
+        "id": "635178aef95c497bcf07",
+        "title": "Экспериментальный дом — мастерская архитектора Константина Мельникова в Кривоарбатском переулке отреставрирован, обставлен и готов принимать гостей 😍 Прежде попасть сюда на экскурсию было не так-то просто: пускали всего …",
+        "url": "https://www.instagram.com/p/DgaVmiKiAnm/",
+        "source": "The Art Newspaper Russia",
+        "sourceUrl": "https://www.instagram.com/theartnewspaperrussia/",
+        "publishedAt": "2026-12-01T15:48:19Z",
+        "via": "Instagram",
+        "sentiment": "neutral",
+        "engagement": {
+          "reactions": 240,
+          "comments": 1
+        },
+        "description": "Экспериментальный дом — мастерская архитектора Константина Мельникова в Кривоарбатском переулке отреставрирован, обставлен и готов принимать гостей 😍\n\nПрежде попасть сюда на экскурсию было не так-то просто: пускали всего одну группу из пяти человек в день. Теперь число ежедневных показов планируют увеличить до трех-четырех. Но, думается, ажиотаж тоже возрастет: самый поэтичный и уютный памятник советского авангарда готов не только предстать во всей красе, но и поделиться секретами, раскрытыми в ходе реставрационных работ 🔥\n \nЧитайте на сайте - ссылка в сторис🔺 #theartnewspaperrussia #TANR #музеимосквы #доммельникова\n\n📷  Дом Мельникова. Фото: Музей архитектуры им. А.В.Щусева"
       },
       {
         "id": "05e999e96b6240a7df0f",
