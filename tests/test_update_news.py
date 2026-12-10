@@ -15,6 +15,27 @@ from scripts import update_news as news
 
 
 class NewsFeedTest(unittest.TestCase):
+    def test_vk_posts_belong_to_verified_community(self):
+        publication = {"text": "Каток открыт", "id": 8, "date": 1796851200}
+        cache = [{"method": "wall.get", "response": {"items": [
+            {**publication, "owner_id": -12345},
+            {**publication, "owner_id": 12345},
+            {**publication, "owner_id": -67890},
+        ]}}]
+        articles = news.vk_posts(cache, "Сообщество", "testcommunity", group_id=12345)
+        self.assertEqual([article["url"] for article in articles], ["https://vk.ru/wall-12345_8"])
+
+    def test_vk_rate_limit_defers_unchecked_communities(self):
+        communities = (("Первое", "firstvk"), ("Второе", "secondvk"))
+        limited = HTTPError("https://vk.ru/firstvk", 429, "Too Many Requests", {}, None)
+        with (
+            patch.object(news, "VK_COMMUNITIES", communities),
+            patch.object(news, "fetch", side_effect=limited) as fetch,
+        ):
+            _, statuses = news.collect(datetime.now(timezone.utc), {}, "vk")
+        self.assertGreaterEqual(fetch.call_count, 1)
+        self.assertTrue(all(source["deferred"] and not source["ok"] for source in statuses))
+
     def test_public_telegram_channel_identifier(self):
         key = base64.urlsafe_b64encode(b'{"c":-12345,"p":"123"}').decode().rstrip("=")
         self.assertEqual(news.telegram_channel_id(key), 12345)
@@ -101,13 +122,15 @@ class NewsFeedTest(unittest.TestCase):
                 self.assertEqual(connection.execute("SELECT COUNT(*) FROM collection_run").fetchone()[0], 1)
 
     def test_curated_source_lists_have_unique_addresses(self):
-        catalogs = ((news.TELEGRAM_CHANNELS, 10000), (news.VK_COMMUNITIES, 3000), (news.INSTAGRAM_PROFILES, 3000))
+        catalogs = ((news.TELEGRAM_CHANNELS, 10000), (news.VK_COMMUNITIES, 10000), (news.INSTAGRAM_PROFILES, 3000))
         for channels, expected in catalogs:
             self.assertEqual(len(channels), expected)
             self.assertEqual(len({handle.casefold() for _, handle in channels}), len(channels))
         telegram = news.TELEGRAM_CATALOG
         self.assertEqual(len({row["channelId"] for row in telegram}), len(telegram))
         self.assertTrue(all(row["channelId"] > 0 and row["verifiedAt"] for row in telegram))
+        self.assertEqual(len(set(news.VK_GROUP_IDS.values())), len(news.VK_CATALOG))
+        self.assertTrue(all(row["groupId"] > 0 and row["verifiedAt"] for row in news.VK_CATALOG))
 
     def test_new_publisher_feeds_use_distinct_domains(self):
         from urllib.parse import urlparse

@@ -147,10 +147,12 @@ VK_COMMUNITIES = (
     ("Мой спортивный район · VK", "moysportrayon"),
     ("Московское метро · VK", "mosmetro"),
 )
+VK_CATALOG = json.loads((OUTPUT.parent / "news-vk-sources.json").read_text())
 VK_COMMUNITIES += tuple(
     (f'{row["name"]} · VK @{row["handle"]}', row["handle"])
-    for row in json.loads((OUTPUT.parent / "news-vk-sources.json").read_text())
+    for row in VK_CATALOG
 )
+VK_GROUP_IDS = {row["handle"].casefold(): row["groupId"] for row in VK_CATALOG if "groupId" in row}
 INSTAGRAM_PROFILES = tuple(
     (row["name"], row["handle"])
     for row in json.loads((OUTPUT.parent / "news-instagram-sources.json").read_text())
@@ -193,19 +195,20 @@ def https_url(value: str | None) -> str | None:
 def fetch(url: str) -> bytes:
     hostname = urllib.parse.urlparse(url).hostname or ""
     headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/rss+xml, application/xml, text/xml, */*"}
-    if hostname == "t.me":
+    social_host = hostname in {"t.me", "vk.ru"}
+    if social_host:
         headers["Accept-Encoding"] = "gzip"
     request = urllib.request.Request(url, headers=headers)
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
-                if hostname == "t.me" and response.headers.get("Content-Encoding") == "gzip":
+                if social_host and response.headers.get("Content-Encoding") == "gzip":
                     with gzip.GzipFile(fileobj=response) as body:
                         return body.read(2_000_000)
                 return response.read(2_000_000)
         except urllib.error.HTTPError as error:
             transient = error.code in (408, 429, 500, 502, 503, 504)
-            if not transient or attempt == 2 or (hostname == "t.me" and error.code == 429):
+            if not transient or attempt == 2 or (social_host and error.code == 429):
                 raise
         except urllib.error.URLError as error:
             if isinstance(error.reason, ssl.SSLCertVerificationError) and (hostname == "luzhniki.ru" or hostname.endswith(".luzhniki.ru")):
@@ -507,20 +510,23 @@ def parse_vk_page(html_data: bytes, label: str, community: str) -> list[dict]:
     return vk_posts(vk_prefetch(html_data), label, community)
 
 
-def vk_posts(cache: list[dict], label: str, community: str) -> list[dict]:
+def vk_posts(cache: list[dict], label: str, community: str, group_id: int | None = None) -> list[dict]:
     wall = next((entry.get("response") for entry in cache if entry.get("method") == "wall.get"), None)
     if not isinstance(wall, dict) or not isinstance(wall.get("items"), list):
         raise ValueError("VK не отдал записи сообщества")
     result = []
     for post in wall["items"]:
         content = clean_text(post.get("text"))
-        if not content or not isinstance(post.get("owner_id"), int) or not isinstance(post.get("id"), int):
+        owner = post.get("owner_id")
+        if not content or type(owner) is not int or owner >= 0 or not isinstance(post.get("id"), int):
+            continue
+        if group_id is not None and owner != -group_id:
             continue
         try:
             published = datetime.fromtimestamp(post["date"], timezone.utc)
         except (KeyError, ValueError, TypeError, OverflowError):
             continue
-        url = f'https://vk.ru/wall{post["owner_id"]}_{post["id"]}'
+        url = f'https://vk.ru/wall{owner}_{post["id"]}'
         engagement = {
             "views": post.get("views", {}).get("count"),
             "reactions": post.get("reactions", {}).get("count", post.get("likes", {}).get("count")),
@@ -819,6 +825,8 @@ def collect(
     previous_sources = {source.get("url"): source for source in existing.get("sources", []) if isinstance(source, dict)}
     telegram_limited = Event()
     telegram_deadline = time.monotonic() + 30 * 60 if selected["telegram"] else None
+    vk_limited = Event()
+    vk_deadline = time.monotonic() + 30 * 60 if selected["vk"] else None
     instagram_limited = Event()
     instagram_deadline = time.monotonic() + 15 * 60
 
@@ -875,13 +883,30 @@ def collect(
     def read_vk(row: tuple[str, str]) -> tuple[list[dict], dict]:
         label, community = row
         url = f"https://vk.ru/{community}"
+        if vk_limited.is_set():
+            return social_result(label, url, [], {}, "Проверка отложена: VK ограничил запросы", deferred=True)
+        if vk_deadline is not None and time.monotonic() >= vk_deadline:
+            return social_result(label, url, [], {}, "Проверка отложена: истекло время сбора VK", deferred=True)
         profile = {}
         try:
             cache = vk_prefetch(fetch(url))
             profile = vk_audience(cache, community)
-            found = vk_posts(cache, label, community)
+            previous_audience = previous_sources.get(url, {}).get("audience", {})
+            expected_id = VK_GROUP_IDS.get(community.casefold()) or previous_audience.get("profileId")
+            observed_id = profile.get("profileId")
+            if expected_id and observed_id and observed_id != expected_id:
+                return social_result(label, url, [], {}, "Адрес VK теперь принадлежит другому сообществу")
+            found = vk_posts(cache, label, community, expected_id or observed_id)
+            if found and expected_id:
+                profile["profileId"] = expected_id
             return social_result(label, url, found, profile, "В открытой ленте нет текстовых постов")
-        except (OSError, HTTPException, ValueError) as error:
+        except urllib.error.HTTPError as error:
+            if error.code == 429:
+                vk_limited.set()
+                return social_result(label, url, [], {}, "Проверка отложена: VK ограничил запросы", deferred=True)
+            print(f"Не удалось получить VK {community}: {error}", file=sys.stderr)
+            return social_result(label, url, [], profile, str(error))
+        except (OSError, EOFError, HTTPException, ValueError) as error:
             print(f"Не удалось получить VK {community}: {error}", file=sys.stderr)
             return social_result(label, url, [], profile, str(error))
 
@@ -910,10 +935,12 @@ def collect(
                     continue
                 append_social_article(feeds, article)
 
-    def telegram_priority(row: tuple[str, str]) -> tuple[bool, str]:
-        previous = previous_sources.get(f"https://t.me/s/{row[1]}", {})
+    def social_priority(url: str) -> tuple[bool, str]:
+        previous = previous_sources.get(url, {})
         return not previous.get("deferred", False), previous.get("checkedAt", "")
 
+    telegram_channels = sorted(selected["telegram"], key=lambda row: social_priority(f"https://t.me/s/{row[1]}"))
+    vk_communities = sorted(selected["vk"], key=lambda row: social_priority(f"https://vk.ru/{row[1]}"))
     with (
         ThreadPoolExecutor(max_workers=10) as direct_pool,
         ThreadPoolExecutor(max_workers=4) as indexed_pool,
@@ -923,9 +950,9 @@ def collect(
     ):
         direct_results = direct_pool.map(read_publisher, direct)
         indexed_results = indexed_pool.map(read_publisher, indexed)
-        telegram_results = telegram_pool.map(read_telegram, sorted(selected["telegram"], key=telegram_priority))
+        telegram_results = telegram_pool.map(read_telegram, telegram_channels)
         instagram_results = instagram_pool.map(read_instagram, selected["instagram"])
-        vk_results = list(vk_pool.map(read_vk, selected["vk"]))
+        vk_results = list(vk_pool.map(read_vk, vk_communities))
 
         for articles, source in chain(direct_results, indexed_results):
             sources.append(source)
@@ -940,12 +967,13 @@ def collect(
 
         add_social_results(telegram_results)
         add_social_results(instagram_results)
-    retry_indices = [i for i, (_, source) in enumerate(vk_results) if not source["ok"]]
-    if retry_indices:
+    retry_indices = [i for i, (_, source) in enumerate(vk_results) if not source["ok"] and not source.get("deferred")]
+    if retry_indices and not vk_limited.is_set() and vk_deadline is not None and time.monotonic() < vk_deadline:
         with ThreadPoolExecutor(max_workers=2) as pool:
-            retries = pool.map(read_vk, (selected["vk"][i] for i in retry_indices))
+            retries = pool.map(read_vk, (vk_communities[i] for i in retry_indices))
             for i, result in zip(retry_indices, retries):
-                vk_results[i] = result
+                if not result[1].get("deferred"):
+                    vk_results[i] = result
 
     add_social_results(vk_results)
     for source in sources:
