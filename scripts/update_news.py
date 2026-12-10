@@ -32,33 +32,50 @@ from threading import Event
 from bs4 import BeautifulSoup
 
 if __package__:
+    from .news_sentiment import classify_sentiment
     from .news_store import load_snapshot, save_snapshot
 else:
+    from news_sentiment import classify_sentiment
     from news_store import load_snapshot, save_snapshot
 
 
 OUTPUT = Path(__file__).resolve().parents[1] / "news-data.json"
 DATABASE = OUTPUT.parent / ".news-store" / "news.sqlite3"
 GOOGLE_RSS = "https://news.google.com/rss/search"
-RINK_WORD = re.compile(r"(?<!\w)кат(?:ок|ка|ку|ке|ки|ков|кам|ками|ках|ком)(?!\w)", re.I)
+RINK_WORD = re.compile(
+    r"\b(?:кат(?:ок|ка|ку|ке|ки|ков|кам|ками|ках|ком)|"
+    r"л[её]дов\w+\s+площадк\w*|(?:массов\w+|л[её]дов\w+)\s+катани\w*|"
+    r"(?:поката(?:ться|емся)|ката(?:ться|ни\w*))\s+на\s+коньк\w*|"
+    r"катани\w*\s+на\s+льду|залив\w*\s+(?:искусственн\w*\s+)?л[её]д)\b",
+    re.I,
+)
 LUZHNIKI_WORD = re.compile(r"(?<!\w)лужник\w*", re.I)
 OBJECT_WORDS = {
-    "aquaparks": re.compile(r"\b(?:аква[\s-]?(?:парк|комплекс)\w*|мореон\w*|кариби[яиюе]|ква[\s‑–—-]+ква\s+парк\w*)\b", re.I),
+    "aquaparks": re.compile(
+        r"\b(?:аква[\s-]?(?:парк|комплекс)\w*|водн\w+\s+парк\w*|"
+        r"парк\w*\s+водных\s+развлечени\w*|мореон\w*|кариби[яиюе]|ква[\s‑–—-]+ква|"
+        r"аква[\s‑–—-]+лужник\w*|бассейн\w*(?:\s+\w+){0,3}\s+(?:в\s+)?лужник\w*)\b",
+        re.I,
+    ),
     "bsa": re.compile(
         r"\b(?:(?:спортивн\w+|футбольн\w+|ледов\w+)\s+арен\w*|бса[\s«\"]+лужник\w*|"
         r"стадион\w*|(?:лукойл|вэб|ржд|втб|открытие)[\s‑–—-]+арен\w*|арен\w+\s+цска)\b",
         re.I,
     ),
-    "tennis": re.compile(r"\b(?:теннис\w*|спортвсегда[\s«\"]+янтар[ьяею]|нтц[^.!?\n]{0,30}самаранч\w*)\b", re.I),
-    "excursions": re.compile(r"\bэкскурс(?:и\w*|овод\w*)\b", re.I),
+    "tennis": re.compile(
+        r"\b(?:теннис\w*|(?:открыт\w*|крыт\w*|грунтов\w*)\s+корт\w*|"
+        r"спортвсегда[\s«\"]+янтар[ьяею]|нтц[^.!?\n]{0,30}самаранч\w*)\b", re.I,
+    ),
+    "excursions": re.compile(
+        r"\b(?:экскурс(?:и\w*|овод\w*)|(?:прогулк\w*|тур\w*)\s+с\s+гид\w*|"
+        r"(?:тур\w*|прогулк\w*)\s+по\s+(?:стадион\w*|арен\w*|закулись\w*))\b", re.I,
+    ),
 }
 TABLE_TENNIS = re.compile(r"\bнастольн\w+\s+теннис\w*\b", re.I)
 FEED_NAMES = {
     "luzhniki": "Лужники", "rinks": "катки", "aquaparks": "аквапарки",
     "bsa": "арены и стадионы", "tennis": "теннис", "excursions": "экскурсии",
 }
-NEGATIVE_WORDS = re.compile(r"\b(?:закрыт\w*|закрыл\w*|не работает|не будут? работать|отмен\w*|подорож\w*|травм\w*|пострад\w*|пожар\w*|авари\w*|штраф\w*|жалоб\w*|очеред\w*|срыв\w*|задерж\w*|опасн\w*|мошенн\w*|нарушен\w*|обруш\w*|дефицит\w*|убыт\w*)\b", re.I)
-POSITIVE_WORDS = re.compile(r"\b(?:бесплатн\w*|скидк\w*|подар\w*|розыгрыш\w*|побед\w*|рекорд\w*|праздник\w*|фестиваль\w*|улучш\w*|награ\w*)\b", re.I)
 PUBLISHER_FEEDS = (
     ("Москва 24", "https://www.m24.ru/", "https://www.m24.ru/rss.xml"),
     ("РИА Новости", "https://ria.ru/", "https://ria.ru/export/rss2/index.xml"),
@@ -153,10 +170,12 @@ def clean_text(value: str | None) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", "", value or ""))).strip()
 
 
-def classify_sentiment(value: str) -> str:
-    negative = len(NEGATIVE_WORDS.findall(value))
-    positive = len(POSITIVE_WORDS.findall(value))
-    return "negative" if negative > positive else "positive" if positive > negative else "neutral"
+def article_text(title: str, summary: str) -> str:
+    if not summary:
+        return title
+    if summary.casefold().startswith(title.casefold()):
+        return summary
+    return f"{title}. {summary}"
 
 
 def https_url(value: str | None) -> str | None:
@@ -211,11 +230,13 @@ def parse_atom_feed(root: ET.Element, label: str, site: str, via: str) -> list[d
             continue
         if not title or not url or published.tzinfo is None:
             continue
+        summary = clean_text(entry.findtext(f"{ATOM_NS}summary") or entry.findtext(f"{ATOM_NS}content"))
         articles.append({
             "id": hashlib.sha256(url.encode()).hexdigest()[:20],
             "title": title, "url": url, "source": label, "sourceUrl": site,
             "publishedAt": published.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
             "via": via,
+            "matchText": article_text(title, summary),
         })
     return articles
 
@@ -229,8 +250,8 @@ def parse_feed(xml_data: bytes, label: str | None = None, site: str | None = Non
         title = clean_text(node.findtext("title"))
         link = https_url(node.findtext("link"))
         source = node.find("source")
-        source_name = clean_text(source.text) if source is not None else label
-        source_url = https_url(source.get("url")) if source is not None else site
+        source_name = label or (clean_text(source.text) if source is not None else None)
+        source_url = site or (https_url(source.get("url")) if source is not None else None)
         if not title or not link or not source_name:
             continue
         if source_name.startswith("https://"):
@@ -249,6 +270,7 @@ def parse_feed(xml_data: bytes, label: str | None = None, site: str | None = Non
         if publisher in NON_NEWS_HOSTS:
             continue
         identity = publisher + "\n" + title.casefold()
+        summary = clean_text(node.findtext("description")) if via != "Google News RSS" else ""
         result.append({
             "id": hashlib.sha256(identity.encode()).hexdigest()[:20],
             "title": title,
@@ -257,6 +279,7 @@ def parse_feed(xml_data: bytes, label: str | None = None, site: str | None = Non
             "sourceUrl": source_url or f"https://{publisher}/",
             "publishedAt": published_at,
             "via": via,
+            "matchText": article_text(title, summary),
         })
     return result
 
@@ -713,6 +736,7 @@ class OfficialArticleParser(HTMLParser):
         self.fallback_parts: list[str] = []
         self.in_heading = False
         self.in_title = False
+        self.summary = ""
         self.published: str | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -721,6 +745,10 @@ class OfficialArticleParser(HTMLParser):
             self.in_heading = True
         elif tag == "title":
             self.in_title = True
+        elif tag == "meta" and (
+            attributes.get("property") == "og:description" or attributes.get("name") == "description"
+        ) and not self.summary:
+            self.summary = attributes.get("content") or ""
         elif tag == "time" and not self.published:
             candidate = (attributes.get("datetime") or "")[:10]
             try:
@@ -759,6 +787,7 @@ def parse_official_article(html_data: bytes, url: str, label: str, site: str, mo
         "publishedAt": parser.published,
         "sourceModifiedAt": modified,
         "via": label + " sitemap",
+        "matchText": article_text(title, clean_text(parser.summary)),
     }
 
 
@@ -807,13 +836,18 @@ def collect_official(existing: dict, cutoff_date: str, sitemaps, deadline: float
     return [article for article in articles if article["publishedAt"][:10] >= cutoff_date], sources
 
 
-def append_object_articles(feeds: dict[str, list[dict]], article: dict, text: str) -> None:
+def matching_objects(article: dict, text: str):
     aqua_site = urllib.parse.urlparse(article.get("sourceUrl") or "").hostname == "aqua.luzhniki.ru"
     arena_context = re.search(r"\bБСА\b", text) and re.search(r"лужник|стадион|арен", text, re.I)
     for name, pattern in OBJECT_WORDS.items():
         topic_text = TABLE_TENNIS.sub("", text) if name == "tennis" else text
         if pattern.search(topic_text) or (name == "aquaparks" and aqua_site) or (name == "bsa" and arena_context):
-            feeds[name].append(article)
+            yield name
+
+
+def append_object_articles(feeds: dict[str, list[dict]], article: dict, text: str) -> None:
+    for name in matching_objects(article, text):
+        feeds[name].append(article)
 
 
 def backfill_object_feeds(feeds: dict[str, list[dict]]) -> dict[str, list[dict]]:
@@ -827,14 +861,37 @@ def backfill_object_feeds(feeds: dict[str, list[dict]]) -> dict[str, list[dict]]
     return {**feeds, **{name: articles for name, articles in archive.items() if name not in feeds}}
 
 
-def append_social_article(feeds: dict[str, list[dict]], article: dict) -> None:
-    content = article.pop("matchText")
-    article["sentiment"] = classify_sentiment(content)
-    if LUZHNIKI_WORD.search(content):
-        feeds["luzhniki"].append(article)
+def append_article(feeds: dict[str, list[dict]], article: dict, *, official: bool = False) -> None:
+    content = article.pop("matchText", article.get("description") or article["title"])
+    topics = list(matching_objects(article, content))
+    if official or LUZHNIKI_WORD.search(content):
+        topics.append("luzhniki")
     if RINK_WORD.search(content):
-        feeds["rinks"].append(article)
-    append_object_articles(feeds, article, content)
+        topics.append("rinks")
+    if topics and "sentiment" not in article:
+        article["sentiment"] = classify_sentiment(content)
+    for name in topics:
+        feeds[name].append(article)
+
+
+def reclassify_archive(feeds: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    # Keep memberships identified from full texts that are no longer in the archive.
+    archive = backfill_object_feeds(feeds)
+    classified = {}
+    additional = {name: [] for name in FEED_NAMES}
+    for article in chain.from_iterable(archive.values()):
+        if article["url"] in classified:
+            continue
+        content = article.get("description") or article["title"]
+        updated = {**article, "sentiment": classify_sentiment(content)}
+        classified[article["url"]] = updated
+        append_article(additional, updated)
+    result = {}
+    for name in FEED_NAMES:
+        rows = {article["url"]: classified[article["url"]] for article in archive.get(name, [])}
+        rows.update((article["url"], article) for article in additional[name])
+        result[name] = sorted(rows.values(), key=lambda article: article["publishedAt"], reverse=True)
+    return result
 
 
 def configured_catalogs() -> dict:
@@ -892,16 +949,26 @@ def filter_snapshot_sources(snapshot: dict) -> dict:
     catalogs = configured_catalogs()
     source_urls = {address(row) for rows, address in catalogs.values() for row in rows}
     publication_keys = catalog_publication_keys(catalogs)
+    rss_sites = {
+        (label + " RSS", publication_source_key(site)[0]): site
+        for label, site, _, kind in catalogs["media"][0] if kind == "rss"
+    }
+
+    def published_articles(articles: list[dict]) -> list[dict]:
+        allowed = []
+        for article in articles:
+            identity = publication_source_key(article.get("sourceUrl") or "")
+            if identity in publication_keys:
+                allowed.append(article)
+            elif site := rss_sites.get((article.get("via"), identity[0])):
+                # Older feed entries could use a same-site RSS or article URL as their source.
+                allowed.append({**article, "sourceUrl": site})
+        return allowed
+
     return {
         **snapshot,
         "sources": [source for source in snapshot.get("sources", []) if source["url"] in source_urls],
-        "feeds": {
-            topic: [
-                article for article in articles
-                if publication_source_key(article.get("sourceUrl") or "") in publication_keys
-            ]
-            for topic, articles in snapshot.get("feeds", {}).items()
-        },
+        "feeds": {topic: published_articles(articles) for topic, articles in snapshot.get("feeds", {}).items()},
     }
 
 
@@ -913,12 +980,10 @@ def collect(
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     feeds: dict[str, list[dict]] = {name: [] for name in FEED_NAMES}
     official, sources = collect_official(existing, cutoff[:10], selected["official"], deadline) if selected["official"] else ([], [])
-    feeds["luzhniki"].extend(official)
-    feeds["rinks"].extend(article for article in official if RINK_WORD.search(article["title"]))
     for article in official:
-        append_object_articles(feeds, article, article["title"])
+        append_article(feeds, article, official=True)
     media_sites = catalog_publication_keys(configured_catalogs()) if selected["google"] else set()
-    for query, category in selected["google"]:
+    for query, _ in selected["google"]:
         url = google_url(query)
         if time.monotonic() >= deadline:
             sources.append({"name": f"Google News: {query}", "url": url, "ok": False, "count": 0, "deferred": True,
@@ -930,13 +995,10 @@ def collect(
                 article for article in parse_feed(fetch(url), via="Google News RSS")
                 if publication_source_key(article.get("sourceUrl") or "") in media_sites
             ]
-            keyword = {"luzhniki": LUZHNIKI_WORD, "rinks": RINK_WORD}.get(category)
             for article in found:
                 if article["publishedAt"] < cutoff:
                     continue
-                if keyword and keyword.search(article["title"]):
-                    feeds[category].append(article)
-                append_object_articles(feeds, article, article["title"])
+                append_article(feeds, article)
             sources.append({"name": f"Google News: {query}", "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
             print(f"Google News RSS {query}: {len(found)}", file=sys.stderr)
         except (OSError, ET.ParseError, ValueError) as error:
@@ -1061,7 +1123,7 @@ def collect(
             for article in found:
                 if article["publishedAt"] < cutoff:
                     continue
-                append_social_article(feeds, article)
+                append_article(feeds, article)
 
     def read_shared_feed(
         row: tuple[str, str, str, str], limited: Event | None = None, provider: str = "",
@@ -1109,12 +1171,7 @@ def collect(
             for article in articles:
                 if article["publishedAt"][:10] < cutoff[:10]:
                     continue
-                content = article.pop("matchText", article["title"])
-                if LUZHNIKI_WORD.search(content):
-                    feeds["luzhniki"].append(article)
-                if RINK_WORD.search(content):
-                    feeds["rinks"].append(article)
-                append_object_articles(feeds, article, content)
+                append_article(feeds, article)
 
         add_social_results(telegram_results)
         add_social_results(instagram_results)
@@ -1253,12 +1310,9 @@ def main() -> None:
         if args.platform or args.source:
             parser.error("Миграция выполняется отдельно от сбора")
         updated = existing["updatedAt"]
-        collected = datetime.fromisoformat(updated.replace("Z", "+00:00"))
-        cutoff_date = (collected - timedelta(days=120)).date().isoformat()
-        keep_from = (collected - timedelta(days=31)).date().isoformat()
-        existing["feeds"] = merge_feeds(backfill_object_feeds(existing["feeds"]), {}, cutoff_date, keep_from)
+        existing["feeds"] = reclassify_archive(existing["feeds"])
         save_snapshot(DATABASE, OUTPUT, existing, updated)
-        print("Снимок перенесён в SQLite без изменения времени сбора")
+        print("Темы и тональность архива обновлены без изменения времени сбора")
         return
     try:
         new, sources = collect(now, existing, args.platform, args.source)

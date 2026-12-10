@@ -309,8 +309,8 @@ class NewsFeedTest(unittest.TestCase):
                      "source": "Новости Лужников",
                      "description": "Праздничные огни.", "matchText": "Праздничные огни."}
         feeds = {name: [] for name in news.FEED_NAMES}
-        news.append_social_article(feeds, post)
-        news.append_social_article(feeds, unrelated)
+        news.append_article(feeds, post)
+        news.append_article(feeds, unrelated)
         self.assertEqual({name for name, articles in feeds.items() if articles}, {"luzhniki", "rinks"})
         self.assertEqual(feeds["luzhniki"], [post])
         self.assertNotIn("instagramVideos", news.backfill_object_feeds({**feeds, "instagramVideos": [unrelated]}))
@@ -397,11 +397,14 @@ class NewsFeedTest(unittest.TestCase):
     def test_keyword_forms(self):
         self.assertIsNotNone(news.LUZHNIKI_WORD.search("В Лужниках откроется каток"))
         self.assertIsNotNone(news.RINK_WORD.search("Пять катков открылись"))
-        self.assertIsNone(news.RINK_WORD.search("Кататься на коньках"))
+        self.assertIsNotNone(news.RINK_WORD.search("Кататься на коньках"))
+        self.assertIsNotNone(news.RINK_WORD.search("Открылась ледовая площадка"))
+        self.assertIsNone(news.RINK_WORD.search("Кататься на велосипеде"))
 
     def test_object_filters_match_venue_names_and_inflected_phrases(self):
         cases = (
             ("В аквакомплексе открыли детскую зону", {"aquaparks"}),
+            ("В городе открылся парк водных развлечений", {"aquaparks"}),
             ("Обновили тарифы в Мореоне", {"aquaparks"}),
             ("Концерт на Большой спортивной арене", {"bsa"}),
             ("В области строят новый стадион", {"bsa"}),
@@ -413,6 +416,7 @@ class NewsFeedTest(unittest.TestCase):
             ("По стадиону проведут экскурсию", {"bsa", "excursions"}),
             ("Обновили экскурсионные маршруты по городу", {"excursions"}),
             ("Лучшие экскурсоводы столицы получили награды", {"excursions"}),
+            ("В субботу состоится прогулка с гидом", {"excursions"}),
             ("Экскурс в историю российского спорта", set()),
             ("Турнир по настольному теннису", set()),
             ("БСА опубликовала финансовый прогноз", set()),
@@ -541,6 +545,51 @@ class NewsFeedTest(unittest.TestCase):
         self.assertEqual(news.classify_sentiment("Открыли новый каток"), "neutral")
         self.assertEqual(news.classify_sentiment("Опубликовано расписание катка"), "neutral")
         self.assertEqual(news.classify_sentiment("Открыли каток, но его закрыли"), "negative")
+
+    def test_sentiment_handles_negation_named_venues_and_mixed_reports(self):
+        examples = (
+            ("В парке Победы прошла очередная экскурсия", "neutral"),
+            ("На катке всё прошло без травм. Все правила соблюдены.", "neutral"),
+            ("Пожар на катке не подтвердился", "neutral"),
+            ("«Пожар на стадионе» оказался фейком", "neutral"),
+            ("Для тренировок открыли закрытый корт", "neutral"),
+            ("Выходные на катке: расписание фестиваля", "neutral"),
+            ("Площадка закрыта из-за оттепели. Остальные катки бесплатные.", "negative"),
+            ("Такая красивая афиша, но на катке посетитель получил травму", "negative"),
+            ("Лёд плохой, посетителям катание не понравилось", "negative"),
+            ("Сняли ограничения и возобновили катание", "positive"),
+            ("Посетителям очень понравилось катание на коньках", "positive"),
+        )
+        for content, expected in examples:
+            with self.subTest(content=content):
+                self.assertEqual(news.classify_sentiment(content), expected)
+
+    def test_archive_reclassifies_tone_and_expands_membership_without_losing_old_topics(self):
+        article = {"id": "article", "title": "В парке Победы пройдут массовые катания", "sentiment": "positive",
+                   "url": "https://example.org/article", "publishedAt": "2026-12-01"}
+        migrated = news.reclassify_archive({"luzhniki": [article]})
+        self.assertEqual(migrated["luzhniki"], migrated["rinks"])
+        self.assertEqual(migrated["rinks"][0]["id"], "article")
+        self.assertEqual(migrated["rinks"][0]["sentiment"], "neutral")
+
+    def test_rss_summary_can_supply_topic_and_sentiment(self):
+        xml = """<rss><channel><item><title>Новость дня</title>
+            <link>https://example.org/article</link><pubDate>Tue, 01 Dec 2026 10:00:00 GMT</pubDate>
+            <source url="https://example.org/rss">Название из ленты</source>
+            <description>Крытый каток не работает из-за неисправности.</description>
+            </item></channel></rss>""".encode()
+        [article] = news.parse_feed(xml, "Издание", "https://example.org/")
+        feeds = {name: [] for name in news.FEED_NAMES}
+        news.append_article(feeds, article)
+        self.assertEqual(feeds["rinks"], [article])
+        self.assertEqual(article["sourceUrl"], "https://example.org/")
+        self.assertEqual(article["sentiment"], "negative")
+        self.assertNotIn("matchText", article)
+        legacy = {**article, "sourceUrl": "https://example.org/article", "via": "Издание RSS"}
+        publisher = ("Издание", "https://example.org/", "https://example.org/rss")
+        with patch.multiple(news, PUBLISHER_FEEDS=(publisher,), ADDITIONAL_PUBLISHERS=()):
+            [retained] = news.filter_snapshot_sources({"feeds": {"rinks": [legacy]}})["feeds"]["rinks"]
+        self.assertEqual(retained["sourceUrl"], "https://example.org/")
 
     def test_audience_counts_keep_the_correct_platform_profile(self):
         telegram = news.BeautifulSoup("""

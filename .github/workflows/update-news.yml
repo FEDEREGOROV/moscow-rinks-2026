@@ -7,6 +7,7 @@ on:
       - .github/workflows/update-news.yml
       - scripts/update_news.py
       - scripts/news_store.py
+      - scripts/news_sentiment.py
       - news-telegram-sources.json
       - news-vk-sources.json
       - news-instagram-sources.json
@@ -65,7 +66,7 @@ jobs:
           fi
           if [ -z "$NEWS_PLATFORM" ]; then
             git fetch origin main
-            if ! git diff --quiet HEAD FETCH_HEAD -- .news-store/news.sqlite3 news-data.json 'news-*-sources.json' scripts/update_news.py scripts/news_store.py; then
+            if ! git diff --quiet HEAD FETCH_HEAD -- .news-store/news.sqlite3 news-data.json 'news-*-sources.json' scripts/update_news.py scripts/news_store.py scripts/news_sentiment.py; then
               echo 'A newer news snapshot or catalogue was published during collection'
               exit 0
             fi

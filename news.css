@@ -46,7 +46,7 @@
 .news-log-list time, .news-log-list span { display: block; color: #526977; font-size: 12px; }
 .news-log-list li.is-error strong, .news-log-list li.is-error a, .news-log-section p.is-error { color: #943b31; }
 .news-panel { padding-bottom: 32px; }
-.news-panel[hidden], .news-range[hidden], .news-button[hidden], .news-link-button[hidden], .publisher-table-shell[hidden] { display: none; }
+.topbar .news-topic-nav[hidden], .news-panel[hidden], .news-range[hidden], .news-button[hidden], .news-link-button[hidden], .publisher-table-shell[hidden] { display: none; }
 .news-button {
   min-height: 40px;
   padding: 9px 16px;
@@ -91,6 +91,28 @@
 }
 .news-filter-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
 #news-filters-active { padding: 2px 6px; border-radius: 5px; background: #e5f0f5; font-size: 11px; }
+.news-object-filters {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  padding: 8px 12px 10px;
+  border-top: 1px solid #e8eef2;
+}
+.news-object-label { color: #3d5665; font-size: 13px; font-weight: 650; }
+.news-object-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.news-object-options button {
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid #dce5eb;
+  border-radius: 7px;
+  background: #f7fafb;
+  color: #284858;
+  font-size: 13px;
+  font-weight: 600;
+}
+.news-object-options button:hover { border-color: #9dc2d2; background: #eaf4f8; }
+.news-object-options button[aria-pressed="true"] { border-color: #175c78; background: #175c78; color: #fff; }
 .news-feed-filter-fields { padding: 12px 14px; border-top: 1px solid #e8eef2; }
 .news-filters {
   display: grid;
@@ -176,6 +198,7 @@ body[data-news-feed] .news-list {
 .news-platform[data-platform="VK"] { background: #e9efff; color: #274c89; }
 .news-platform[data-platform="Instagram"] { background: #faeaf3; color: #863760; }
 .news-tone-label.is-negative { background: #fbecea; color: #943b31; }
+.news-tone-label.is-neutral { background: #edf2f5; color: #3c5667; }
 .news-tone-label.is-positive { background: #e8f4ed; color: #276047; }
 .news-stats {
   --plot-height: 152px;
