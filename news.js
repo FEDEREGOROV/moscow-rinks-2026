@@ -1,6 +1,5 @@
 (() => {
-  const topicLabels = {all: 'по всем объектам', luzhniki: 'о Лужниках', rinks: 'о катках', aquaparks: 'об аквапарках', bsa: 'об аренах и стадионах', tennis: 'о теннисе', excursions: 'об экскурсиях'};
-  const objectTopics = Object.keys(topicLabels).filter(topic => topic !== 'all');
+  const topicLabels = {luzhniki: 'о Лужниках', rinks: 'о катках', aquaparks: 'об аквапарках', bsa: 'об аренах и стадионах', tennis: 'о теннисе', excursions: 'об экскурсиях'};
   const topicQueries = {
     rinks: /^(?:кат(?:ок|ка|ку|ке|ки|ков|кам|ками|ках|ком)|ледов[а-я]* площадк[а-я]*|массов[а-я]* катани[а-я]*|(?:покататься|ката(?:ться|ни[а-я]*)) на коньк[а-я]*|катани[а-я]* на льду)$/u,
     aquaparks: /^(?:аква[ -]?(?:парк|комплекс)[а-я]*|водн[а-я]* парк[а-я]*)$/u,
@@ -8,14 +7,17 @@
     tennis: /^теннис[а-я]*(?: корт[а-я]*)?$/u,
     excursions: /^(?:экскурс(?:и|овод)[а-я]*|(?:прогулк[а-я]*|тур[а-я]*) с гид[а-я]*)$/u,
   };
-  const defaultFeed = document.body.dataset.newsFeed === 'rinks' ? 'rinks' : 'all';
-  const requestedTopic = new URLSearchParams(location.search).get('object');
-  let feed = Object.hasOwn(topicLabels, requestedTopic) ? requestedTopic : defaultFeed;
+  const defaultFeed = document.body.dataset.newsFeed;
+  const params = new URLSearchParams(location.search);
+  const requestedTopic = params.get('object');
+  const feed = defaultFeed === 'luzhniki' && Object.hasOwn(topicLabels, requestedTopic) ? requestedTopic : defaultFeed;
+  const requestedObject = params.get('subtopic');
+  let objectFilter = feed === 'luzhniki' && Object.hasOwn(topicQueries, requestedObject) ? requestedObject : 'all';
   const byId = id => document.getElementById(id);
   const list = byId('news-list');
   if (!list) return;
-  const topicNav = byId('news-topic-nav');
-  const topicLinks = [...topicNav.querySelectorAll('[data-news-topic]')];
+  const topicLinks = [...document.querySelectorAll('[data-news-topic]')];
+  const objectFilters = byId('news-object-filters');
   const topicButtons = [...document.querySelectorAll('[data-news-object]')];
 
   const filter = {
@@ -117,8 +119,6 @@
   const sourceRatingPageSize = 6;
 
   let items = [];
-  let archive = [];
-  let publisherGroups = new Map();
   let publisherMentions = new Map();
   let instagramTone = '';
   let sources = [];
@@ -275,19 +275,17 @@
 
     const isArticle = item => item && typeof item.title === 'string' && typeof item.source === 'string' && publicUrl(item.url)
       && (item.via !== 'Instagram' || isInstagramPublication(item.url));
-    const articlesByUrl = new Map();
-    for (const topic of objectTopics) {
+    const articles = snapshot.feeds[feed].filter(isArticle);
+    const articleKey = item => item.id || item.url;
+    const memberships = new Map(articles.map(item => [articleKey(item), new Set([feed])]));
+    for (const topic of Object.keys(topicQueries)) {
+      if (topic === feed) continue;
       const posts = snapshot.feeds[topic];
       if (!Array.isArray(posts)) continue;
-      for (const article of posts) {
-        if (!isArticle(article)) continue;
-        const url = publicUrl(article.url);
-        const existing = articlesByUrl.get(url);
-        if (existing) existing.topics.add(topic);
-        else articlesByUrl.set(url, {...article, topics: new Set([topic])});
+      for (const post of posts) {
+        if (post) memberships.get(articleKey(post))?.add(topic);
       }
     }
-    const articles = [...articlesByUrl.values()];
     const mediaHosts = new Map();
     for (const article of articles) {
       if (socialPlatform(article.via)) continue;
@@ -307,42 +305,19 @@
       const publisher = platform === 'sites' ? `sites:${mediaAddress || host || name}` : (aliases.get(alias) || alias || `${platform}:${item.source}`);
       const official = /(^|\.)luzhniki\.ru$/.test(host) || officialPublishers.has(publisher) || luzhnikiChannels.has(alias);
       const text = platform === 'Instagram' ? item.description || item.title : `${item.title} ${item.source}`;
-      return {...item, platform, publisher, host, official, searchText: normalize(text).replace(/\s+/g, ' '),
+      return {...item, platform, publisher, host, official, topics: memberships.get(articleKey(item)),
+        searchText: normalize(text).replace(/\s+/g, ' '),
         day: dayKey(item.publishedAt), timestamp: recent(item.publishedAt),
         sentiment: Object.hasOwn(toneLabels, item.sentiment) ? item.sentiment : 'neutral'};
     };
-    archive = articles.map(toNewsItem);
-    publisherGroups = groups;
+    items = articles.map(toNewsItem);
     publishers = [...groups.values()];
-    applyTopic();
-    render();
-    if (logDialog.open) renderLogSnapshot();
-  }
-
-  function isNewsSnapshot(snapshot) {
-    return objectTopics.some(topic => Array.isArray(snapshot?.feeds?.[topic]));
-  }
-
-  function updateTopicNavigation() {
-    for (const link of topicLinks) {
-      if (link.dataset.newsTopic === feed) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
-    for (const button of topicButtons) {
-      button.setAttribute('aria-pressed', String(button.dataset.newsObject === feed));
-    }
-    document.title = `Новости ${topicLabels[feed]}`;
-    list.setAttribute('aria-label', `Публикации ${topicLabels[feed]}`);
-  }
-
-  function applyTopic() {
-    items = feed === 'all' ? archive : archive.filter(item => item.topics.has(feed));
     publisherMentions = new Map();
     const selected = filter.source.value;
     const names = new Map();
     for (const item of items) {
       const publisher = item.publisher;
-      names.set(publisher, publisherGroups.get(publisher)?.label || item.source);
+      names.set(publisher, groups.get(publisher)?.label || item.source);
       publisherMentions.set(publisher, (publisherMentions.get(publisher) || 0) + 1);
     }
     const options = [...names.entries()].sort((a, b) => collator.compare(a[1], b[1]));
@@ -351,19 +326,43 @@
       return new Option(socialPlatform(platform) ? `${name} · ${platform}` : name, key);
     }));
     if (names.has(selected)) filter.source.value = selected;
+    render();
+    if (logDialog.open) renderLogSnapshot();
   }
 
-  function selectObject(topic) {
-    if (topic === feed) return;
-    feed = topic;
+  function isNewsSnapshot(snapshot) {
+    return Array.isArray(snapshot?.feeds?.[feed]);
+  }
+
+  function updateTopicNavigation() {
+    for (const link of topicLinks) {
+      if (link.dataset.newsTopic === feed) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    if (objectFilters) objectFilters.hidden = feed !== 'luzhniki';
+    document.title = `Новости ${topicLabels[feed]}`;
+    list.setAttribute('aria-label', `Публикации ${topicLabels[feed]}`);
+  }
+
+  function updateObjectButtons() {
+    for (const button of topicButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.newsObject === objectFilter));
+    }
+  }
+
+  function setObjectFilter(topic) {
+    if (topic === objectFilter) return;
+    objectFilter = topic;
     const url = new URL(location.href);
-    if (feed === defaultFeed) url.searchParams.delete('object');
-    else url.searchParams.set('object', feed);
+    if (topic === 'all') url.searchParams.delete('subtopic');
+    else url.searchParams.set('subtopic', topic);
     history.replaceState(null, '', url);
     limits.feed = pageSize.feed;
-    applyTopic();
-    updateTopicNavigation();
-    render();
+    updateObjectButtons();
+  }
+
+  function articlesForObject() {
+    return objectFilter === 'all' ? items : items.filter(item => item.topics.has(objectFilter));
   }
 
   function createArticle(item, grouped, sort) {
@@ -410,12 +409,12 @@
     const upper = period === 'custom' ? filter.to.value : period === 'all' ? '' : today;
     const invalidRange = Boolean(lower && upper && lower > upper);
     byId('news-range').hidden = period !== 'custom';
-    const filtersActive = period !== 'all' || filter.platform.value !== 'all'
+    const filtersActive = objectFilter !== 'all' || period !== 'all' || filter.platform.value !== 'all'
       || filter.source.value !== 'all' || sort !== 'new' || tone !== 'all';
     byId('news-reset').hidden = !filtersActive && !term;
     byId('news-filters-active').hidden = !filtersActive;
 
-    const matching = invalidRange ? [] : items.filter(item => {
+    const matching = invalidRange ? [] : articlesForObject().filter(item => {
       if (lower && (!item.day || item.day < lower)) return false;
       if (upper && (!item.day || item.day > upper)) return false;
       if (filter.platform.value !== 'all' && item.platform !== filter.platform.value) return false;
@@ -966,7 +965,7 @@
     if (!last) return;
     const platform = view === 'sources' ? sourcePlatforms[sourceView] : '';
     const sort = filter.sort.value;
-    resetFeed();
+    resetFeed(view === 'feed');
     filter.sort.value = sort;
     tone = group === 'total' ? 'all' : group;
     followStatsPeriod = !platform;
@@ -1095,9 +1094,9 @@
   function render() {
     if (!lastSnapshotAt) return;
     if (view === 'feed') {
-      const selectedObject = topicButtons.find(button => button.dataset.newsObject === feed);
-      statsTitle.textContent = feed === 'all' ? 'Публикации по дням' : `Публикации по дням · ${selectedObject.textContent}`;
-      renderStats(items);
+      const selectedObject = objectFilter === 'all' ? null : topicButtons.find(button => button.dataset.newsObject === objectFilter);
+      statsTitle.textContent = selectedObject ? `Публикации по дням · ${selectedObject.textContent}` : 'Публикации по дням';
+      renderStats(articlesForObject());
       renderFeed();
     } else if (sourceView === 'check') renderHealth();
     else if (sourceView === 'rating') renderSourceMentions();
@@ -1115,7 +1114,6 @@
 
   function selectView(next, updateUrl, section = sourceView) {
     view = next;
-    topicNav.hidden = next !== 'sources';
     const instagram = section === 'instagram';
     if (section !== sourceView) resetSourceLimits();
     sourceView = section;
@@ -1161,7 +1159,8 @@
     render();
   }
 
-  function resetFeed() {
+  function resetFeed(keepObject = false) {
+    if (!keepObject) setObjectFilter('all');
     followStatsPeriod = false;
     filter.search.value = filter.from.value = filter.to.value = '';
     filter.period.value = filter.platform.value = filter.source.value = 'all';
@@ -1452,7 +1451,10 @@
 
   watchFilters(Object.values(filter), 'feed');
   for (const button of topicButtons) {
-    button.addEventListener('click', () => selectObject(button.dataset.newsObject));
+    button.addEventListener('click', () => {
+      setObjectFilter(button.dataset.newsObject);
+      render();
+    });
   }
   for (const control of [ranking.search, ranking.tier, ranking.sort]) {
     control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
@@ -1548,7 +1550,7 @@
     limits.feed = pageSize.feed;
     renderFeed();
   });
-  byId('news-reset').addEventListener('click', () => { resetFeed(); renderFeed(); filter.search.focus(); });
+  byId('news-reset').addEventListener('click', () => { resetFeed(); render(); filter.search.focus(); });
   filterToggle.addEventListener('click', () => setFeedFiltersOpen(filterFields.hidden));
   for (const button of [more, ranking.more, media.more, health.more]) {
     button.addEventListener('click', () => {
@@ -1574,6 +1576,8 @@
   byId('news-log-open').addEventListener('click', showNewsLogs);
   byId('news-log-check').addEventListener('click', () => logDialog.close());
   updateTopicNavigation();
+  updateObjectButtons();
+  if (objectFilter !== 'all') setFeedFiltersOpen(true);
   syncViewFromUrl();
   load();
   setInterval(() => load(), 5 * 60 * 1000);
