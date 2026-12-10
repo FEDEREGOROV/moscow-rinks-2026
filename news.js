@@ -762,18 +762,19 @@
       button.type = 'button';
       button.value = option.value;
       button.setAttribute('aria-controls', health.list.id);
-      name.append(button);
-      const available = element('td', 'news-health-available', number.format(ok));
-      const action = element('td');
+      const controls = element('div', 'news-health-platform-controls');
+      controls.append(button);
       if (total && refreshPlatforms.has(option.value)) {
-        action.append(healthRefreshButton(option.value, option.textContent));
+        controls.append(healthRefreshButton(option.value, option.textContent));
       }
+      name.append(controls);
+      const available = element('td', 'news-health-available', number.format(ok));
       const share = element('small', 'publisher-detail', total ? percent.format(ok / total) : '—');
       share.title = 'Доля доступных';
       available.append(share);
       tr.append(name, element('td', '', number.format(total)), available,
         element('td', failed ? 'news-health-unavailable' : '', number.format(failed)),
-        element('td', deferred ? 'news-health-deferred' : '', number.format(deferred)), action);
+        element('td', deferred ? 'news-health-deferred' : '', number.format(deferred)));
       return tr;
     }));
     healthOverviewSources = sources;
