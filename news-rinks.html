@@ -9,9 +9,9 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=9" defer></script>
   <link rel="stylesheet" href="styles.css?v=78">
-  <script src="news.js?v=51" defer></script>
+  <script src="news.js?v=52" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
-  <link rel="stylesheet" href="news.css?v=35">
+  <link rel="stylesheet" href="news.css?v=36">
 </head>
 <body data-news-feed="rinks">
   <a class="skip" href="#news-content">К новостям</a>
@@ -329,20 +329,38 @@
       </section>
 
       <section id="news-health-panel" aria-labelledby="news-check-link" hidden>
+        <header class="source-mentions-heading">
+          <h2 id="health-overview-title">Проверка по площадкам</h2>
+          <p id="news-health-run"></p>
+        </header>
+        <div class="news-health-overview">
+          <table class="news-health-table" aria-labelledby="health-overview-title" aria-describedby="news-health-run">
+            <thead><tr>
+              <th scope="col">Площадка</th><th scope="col">Всего</th><th scope="col">Доступны</th>
+              <th scope="col">Недоступны</th><th scope="col">Отложены</th>
+            </tr></thead>
+            <tbody id="health-overview"></tbody>
+          </table>
+        </div>
         <div class="news-filter-panel">
           <div class="news-filters news-filters-compact">
             <label class="news-search">Поиск<input id="health-search" type="search" placeholder="Найти источник"></label>
             <label>Площадка<select id="health-platform">
-              <option value="all">Все площадки</option><option>Telegram</option><option>VK</option><option>Instagram</option><option value="СМИ / RSS">Сайты СМИ</option>
-              <option>Официальный сайт</option><option>Google News</option>
+              <option value="all">Все площадки</option><option>Telegram</option><option>VK</option><option>Instagram</option><option value="СМИ / RSS">СМИ и сайты</option>
+              <option value="Официальный сайт">Официальные сайты</option><option value="Google News">Запросы Google News</option>
             </select></label>
-            <label>Доступность<select id="health-status"><option value="all">Все статусы</option><option value="ok">Доступны</option><option value="failed">Недоступны</option></select></label>
+            <label>Доступность<select id="health-status">
+              <option value="all">Все статусы</option><option value="ok">Доступны</option><option value="failed">Недоступны</option><option value="deferred">Проверка отложена</option>
+            </select></label>
           </div>
         </div>
         <div class="news-results-bar">
           <p id="news-health-summary" aria-live="polite"></p>
-          <p id="news-health-run"></p>
         </div>
+        <details id="health-problems" class="news-health-problems" hidden>
+          <summary>Причины ошибок и задержек</summary>
+          <ul id="health-reasons"></ul>
+        </details>
         <ul id="news-health-list" class="news-health" aria-label="Результаты проверки источников"></ul>
         <p id="health-empty" class="news-empty" hidden>Нет записей по заданным условиям.</p>
         <button id="health-more" class="news-button news-more" type="button" hidden>Показать ещё</button>

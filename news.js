@@ -47,7 +47,8 @@
   const sourcePeriodButtons = [...sourceMentions.period.querySelectorAll('button')];
   const health = {
     search: byId('health-search'), platform: byId('health-platform'), status: byId('health-status'),
-    list: byId('news-health-list'), count: byId('news-health-summary'), more: byId('health-more')
+    list: byId('news-health-list'), count: byId('news-health-summary'), more: byId('health-more'),
+    overview: byId('health-overview'), problems: byId('health-problems'), reasons: byId('health-reasons')
   };
   const panels = [...document.querySelectorAll('[data-news-view]')];
   const sourceLinks = [...document.querySelectorAll('[data-news-source-view]')];
@@ -63,6 +64,7 @@
   const updated = byId('news-updated');
   const logDialog = byId('news-logs');
   const logHistoryKey = 'luzhniki-news-refresh-history';
+  const fullSyncWaitMinutes = 45;
   const workflowRuns = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/actions/workflows/update-news.yml/runs?per_page=6';
   const legacySite = location.hostname === 'federegorov.github.io';
   const remote = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/news-data.json';
@@ -77,6 +79,7 @@
   const timeFormat = new Intl.DateTimeFormat('ru-RU', {timeZone: moscow, hour: '2-digit', minute: '2-digit'});
   const shortDayFormat = new Intl.DateTimeFormat('ru-RU', {timeZone: 'UTC', day: '2-digit', month: '2-digit'});
   const number = new Intl.NumberFormat('ru-RU');
+  const percent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1});
   const collator = new Intl.Collator('ru');
   const isoDay = /^\d{4}-\d{2}-\d{2}$/;
   const toneLabels = {negative: 'Негативная', neutral: 'Нейтральная', positive: 'Позитивная'};
@@ -106,6 +109,7 @@
   let items = [];
   let instagramTone = '';
   let sources = [];
+  let healthOverviewSources;
   let publishers = [];
   let lastSnapshotAt = null;
   let loading = false;
@@ -699,34 +703,118 @@
     media.more.hidden = rows.length <= limits.media;
   }
 
+  function healthStatus(source) {
+    if (source.ok) return 'ok';
+    return source.deferred || String(source.error ?? '').startsWith('Проверка отложена') ? 'deferred' : 'failed';
+  }
+
+  function renderHealthOverview() {
+    if (healthOverviewSources === sources) return;
+    const newCounts = () => ({total: 0, ok: 0, failed: 0, deferred: 0});
+    const counts = new Map([...health.platform.options].map(option => [option.value, newCounts()]));
+    const overall = counts.get('all');
+    for (const source of sources) {
+      if (!counts.has(source.type)) {
+        health.platform.add(new Option(source.type, source.type));
+        counts.set(source.type, newCounts());
+      }
+      const status = healthStatus(source);
+      const platformCounts = counts.get(source.type);
+      overall.total += 1;
+      overall[status] += 1;
+      if (platformCounts === overall) continue;
+      platformCounts.total += 1;
+      platformCounts[status] += 1;
+    }
+    const options = [...health.platform.options];
+    options.push(options.shift());
+    health.overview.replaceChildren(...options.map(option => {
+      const {total, ok, failed, deferred} = counts.get(option.value);
+      const tr = element('tr');
+      if (option.value === 'all') tr.className = 'news-health-total';
+      const name = element('th');
+      name.scope = 'row';
+      const button = element('button', 'news-health-platform', option.value === 'all' ? 'Всего проверок' : option.textContent);
+      button.type = 'button';
+      button.value = option.value;
+      button.setAttribute('aria-controls', health.list.id);
+      name.append(button);
+      const available = element('td', 'news-health-available', number.format(ok));
+      const share = element('small', 'publisher-detail', total ? percent.format(ok / total) : '—');
+      share.title = 'Доля доступных';
+      available.append(share);
+      tr.append(name, element('td', '', number.format(total)), available,
+        element('td', failed ? 'news-health-unavailable' : '', number.format(failed)),
+        element('td', deferred ? 'news-health-deferred' : '', number.format(deferred)));
+      return tr;
+    }));
+    healthOverviewSources = sources;
+  }
+
+  function healthFailureReason(source, status) {
+    const error = source.error || '';
+    if (status === 'deferred') return /истекло время/i.test(error) ? 'Истекло время сбора' : 'Достигнут лимит запросов';
+    if (/\b429\b/.test(error)) return 'Источник ограничил запросы';
+    if (/\b(?:401|403)\b/.test(error)) return 'Доступ закрыт';
+    if (/\b(?:404|410)\b/.test(error)) return 'Страница не найдена';
+    if (/timed?\s*out|timeout|\b408\b/i.test(error)) return 'Источник долго не отвечал';
+    if (/\b50[0-9]\b/.test(error)) return 'Ошибка сервера источника';
+    if (/no element found|invalid token|not well-formed|syntax error|mismatched tag/i.test(error)) return 'Неверный формат ленты';
+    if (/не отдал|не найдена в открытой|нет (?:доступных |текстовых )?(?:записей|постов)/i.test(error)) return 'Публичные записи не получены';
+    if (/certificate|ssl/i.test(error)) return 'Ошибка защищённого соединения';
+    if (/urlopen error|connection|network|name resolution|nodename|incomplete/i.test(error)) return 'Ошибка подключения';
+    return 'Другие причины';
+  }
+
   function renderHealth() {
+    renderHealthOverview();
+    for (const button of health.overview.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.value === health.platform.value));
+    }
     const query = normalize(health.search.value);
-    const platformSources = health.platform.value === 'all' ? sources : sources.filter(source => health.platform.value === source.type);
-    const rows = platformSources.filter(source => {
-      if (health.status.value === 'ok' && !source.ok) return false;
-      if (health.status.value === 'failed' && source.ok) return false;
-      return !query || normalize(`${source.name} ${source.url}`).includes(query);
-    });
-    rows.sort((a, b) => Number(a.ok) - Number(b.ok)
+    const platform = health.platform.value;
+    const selectedStatus = health.status.value;
+    const rows = [];
+    const reasons = new Map();
+    for (const source of sources) {
+      if (platform !== 'all' && platform !== source.type) continue;
+      const status = healthStatus(source);
+      if (selectedStatus !== 'all' && selectedStatus !== status) continue;
+      if (query && !normalize(`${source.name} ${source.url}`).includes(query)) continue;
+      if (status !== 'ok') {
+        const label = healthFailureReason(source, status);
+        reasons.set(label, 1 + (reasons.get(label) || 0));
+      }
+      rows.push({...source, status});
+    }
+    const order = {failed: 0, deferred: 1, ok: 2};
+    rows.sort((a, b) => order[a.status] - order[b.status]
       || recent(b.checkedAt) - recent(a.checkedAt) || collator.compare(a.name, b.name));
-    health.list.replaceChildren(...rows.slice(0, limits.check).map(source => {
-      const row = element('li', `news-health-row${source.ok ? '' : ' is-failed'}`);
+    const displayed = rows.slice(0, limits.check);
+    health.list.replaceChildren(...displayed.map(source => {
+      const row = element('li', `news-health-row is-${source.status}`);
       const name = element('div');
       const detail = {rss: 'RSS', sitemap: 'Карта новостей', google: 'Через Google News'}[source.format];
       name.append(externalLink(source.url, source.name), element('span', 'publisher-detail', detail || source.type));
-      const description = source.ok ? `Доступен · ${number.format(source.count ?? 0)} записей` : `Недоступен · ${source.error || 'нет данных'}`;
+      const description = source.ok ? `Доступен · прочитано записей ${number.format(source.count ?? 0)}`
+        : source.status === 'deferred' ? (source.error || 'Проверка отложена') : `Недоступен · ${source.error || 'нет данных'}`;
       const result = element('span', '', description);
-      if (source.ok && source.lastPublishedAt) result.append(element('span', 'publisher-detail', `Последняя публикация ${formatDate(source.lastPublishedAt)}`));
+      if (source.lastPublishedAt) result.append(element('span', 'publisher-detail', `Последняя публикация ${formatDate(source.lastPublishedAt)}`));
       const checked = element('div');
-      checked.append(element('span', 'publisher-detail', 'Проверено'), dateNode(source.checkedAt));
+      checked.append(element('span', 'publisher-detail', source.status === 'deferred' ? 'Отложено' : 'Проверено'), dateNode(source.checkedAt));
       row.append(name, result, checked);
       return row;
     }));
-    const available = platformSources.filter(source => source.ok).length;
-    health.count.textContent = `Доступно ${number.format(available)} из ${number.format(platformSources.length)} · Ошибок: ${number.format(platformSources.length - available)} · По фильтру: ${number.format(rows.length)}`;
-    byId('news-health-run').textContent = `Журнал последней выгрузки · ${formatDate(lastSnapshotAt)}`;
+    health.problems.hidden = !reasons.size;
+    health.reasons.replaceChildren(...[...reasons].sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0])).map(([label, amount]) => {
+      const li = element('li');
+      li.append(element('span', '', label), element('strong', '', number.format(amount)));
+      return li;
+    }));
+    health.count.textContent = `Показано ${number.format(displayed.length)} из ${number.format(rows.length)}`;
+    byId('news-health-run').textContent = `Выгрузка от ${formatDate(lastSnapshotAt)}`;
     byId('health-empty').hidden = rows.length > 0;
-    health.more.hidden = rows.length <= limits.check;
+    health.more.hidden = rows.length <= displayed.length;
   }
 
   function statsDescription(day, counts) {
@@ -1112,8 +1200,9 @@
   }
 
   async function waitForFullSync(since, attemptId) {
-    for (let attempt = 0; attempt < 60; attempt++) {
-      await new Promise(resolve => setTimeout(resolve, 15000));
+    const deadline = Date.now() + fullSyncWaitMinutes * 60_000;
+    while (Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 20000));
       try {
         const snapshot = await getPublished();
         if (recent(snapshot.updatedAt) <= recent(since)) continue;
@@ -1124,7 +1213,7 @@
       } catch { /* Повторяем проверку публикации файла. */ }
     }
     updated.textContent = `Новая выгрузка пока не получена. Последний сбор ${formatDate(lastSnapshotAt)}.`;
-    recordNewsLog(attemptId, 'Новая выгрузка не появилась за 15 минут. Проверьте запуск в GitHub.', true);
+    recordNewsLog(attemptId, `Новая выгрузка не появилась за ${fullSyncWaitMinutes} минут. Проверьте запуск в GitHub.`, true);
   }
 
   async function load(manual = false) {
@@ -1214,6 +1303,13 @@
   }
   watchFilters([media.search, media.format, media.sort], 'media');
   watchFilters([health.search, health.platform, health.status], 'check');
+  health.overview.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || health.platform.value === button.value) return;
+    health.platform.value = button.value;
+    limits.check = pageSize.check;
+    renderHealth();
+  });
   for (const control of [sourceMentions.search, sourceMentions.sort]) {
     control.addEventListener(control.type === 'search' ? 'input' : 'change', () => {
       resetSourceLimits();
