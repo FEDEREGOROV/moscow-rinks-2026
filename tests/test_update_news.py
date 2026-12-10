@@ -36,6 +36,25 @@ class NewsFeedTest(unittest.TestCase):
         self.assertGreaterEqual(fetch.call_count, 1)
         self.assertTrue(all(source["deferred"] and not source["ok"] for source in statuses))
 
+    def test_collection_deadline_defers_sources_across_platforms(self):
+        portal = ("Портал", "https://example.ru/", "https://example.ru/sitemap.xml")
+        feed = ("СМИ", "https://news.example.ru/", "https://news.example.ru/feed", "rss")
+        with (
+            patch.multiple(news, COLLECTION_WINDOW_SECONDS=0, OFFICIAL_SITEMAPS=(portal,),
+                           GOOGLE_QUERIES=(("каток", "rinks"),), PUBLISHER_FEEDS=(),
+                           ADDITIONAL_PUBLISHERS=(feed,), TELEGRAM_CHANNELS=(("Канал", "channel"),),
+                           VK_COMMUNITIES=(("Паблик", "community"),), INSTAGRAM_PROFILES=(("Страница", "profile"),)),
+            patch.object(news, "fetch") as fetch,
+            patch.object(news, "fetch_instagram_embed") as fetch_instagram,
+        ):
+            feeds, statuses = news.collect(datetime.now(timezone.utc), {})
+
+        self.assertEqual(len(statuses), 6)
+        self.assertTrue(all(source["deferred"] and not source["ok"] for source in statuses))
+        self.assertFalse(any(feeds.values()))
+        fetch.assert_not_called()
+        fetch_instagram.assert_not_called()
+
     def test_public_telegram_channel_identifier(self):
         key = base64.urlsafe_b64encode(b'{"c":-12345,"p":"123"}').decode().rstrip("=")
         self.assertEqual(news.telegram_channel_id(key), 12345)

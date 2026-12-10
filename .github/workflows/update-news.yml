@@ -55,11 +55,20 @@ jobs:
           NEWS_REQUEST_ID: ${{ inputs.request_id }}
         run: python3 scripts/update_news.py --platform "$NEWS_PLATFORM" --source "$NEWS_SOURCE" --request-id "$NEWS_REQUEST_ID"
       - name: Save news snapshot
+        env:
+          NEWS_PLATFORM: ${{ inputs.platform }}
         run: |
           git add .news-store/news.sqlite3 news-data.json
           if git diff --cached --quiet -- .news-store/news.sqlite3 news-data.json; then
             echo 'No data changes'
             exit 0
+          fi
+          if [ -z "$NEWS_PLATFORM" ]; then
+            git fetch origin main
+            if ! git diff --quiet HEAD FETCH_HEAD -- .news-store/news.sqlite3 news-data.json 'news-*-sources.json' scripts/update_news.py scripts/news_store.py; then
+              echo 'A newer news snapshot or catalogue was published during collection'
+              exit 0
+            fi
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

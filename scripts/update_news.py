@@ -108,6 +108,7 @@ GOOGLE_QUERIES = (
     ("экскурсии Лужники when:30d", "excursions"),
 )
 NON_NEWS_HOSTS = {"kudamoscow.ru"}
+COLLECTION_WINDOW_SECONDS = 25 * 60
 OFFICIAL_SITEMAPS = (
     ("Лужники", "https://www.luzhniki.ru/", "https://www.luzhniki.ru/sitemap.xml"),
     ("Аквакомплекс «Лужники»", "https://aqua.luzhniki.ru/", "https://aqua.luzhniki.ru/sitemap.xml"),
@@ -761,7 +762,7 @@ def parse_official_article(html_data: bytes, url: str, label: str, site: str, mo
     }
 
 
-def collect_official(existing: dict, cutoff_date: str, sitemaps) -> tuple[list[dict], list[dict]]:
+def collect_official(existing: dict, cutoff_date: str, sitemaps, deadline: float | None = None) -> tuple[list[dict], list[dict]]:
     cached = {
         item.get("url"): item
         for item in existing.get("feeds", {}).get("luzhniki", [])
@@ -770,6 +771,11 @@ def collect_official(existing: dict, cutoff_date: str, sitemaps) -> tuple[list[d
     articles = []
     sources = []
     for label, site, sitemap in sitemaps:
+        if deadline is not None and time.monotonic() >= deadline:
+            sources.append({"name": label, "url": sitemap, "ok": False, "count": 0, "deferred": True,
+                            "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+                            "error": "Проверка отложена: истекло время сбора"})
+            continue
         try:
             rows = parse_sitemap(fetch(sitemap), site, cutoff_date)
             sources.append({"name": label, "url": sitemap, "ok": True, "count": len(rows), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
@@ -787,6 +793,8 @@ def collect_official(existing: dict, cutoff_date: str, sitemaps) -> tuple[list[d
 
         def read_article(row: tuple[str, str]) -> dict | None:
             url, modified = row
+            if deadline is not None and time.monotonic() >= deadline:
+                return None
             try:
                 return parse_official_article(fetch(url), url, label, site, modified)
             except (OSError, ValueError) as error:
@@ -901,9 +909,10 @@ def collect(
     now: datetime, existing: dict, platform: str = "", source_url: str = "",
 ) -> tuple[dict[str, list[dict]], list[dict]]:
     selected = select_sources(platform, source_url)
+    deadline = time.monotonic() + COLLECTION_WINDOW_SECONDS
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     feeds: dict[str, list[dict]] = {name: [] for name in FEED_NAMES}
-    official, sources = collect_official(existing, cutoff[:10], selected["official"]) if selected["official"] else ([], [])
+    official, sources = collect_official(existing, cutoff[:10], selected["official"], deadline) if selected["official"] else ([], [])
     feeds["luzhniki"].extend(official)
     feeds["rinks"].extend(article for article in official if RINK_WORD.search(article["title"]))
     for article in official:
@@ -911,6 +920,11 @@ def collect(
     media_sites = catalog_publication_keys(configured_catalogs()) if selected["google"] else set()
     for query, category in selected["google"]:
         url = google_url(query)
+        if time.monotonic() >= deadline:
+            sources.append({"name": f"Google News: {query}", "url": url, "ok": False, "count": 0, "deferred": True,
+                            "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+                            "error": "Проверка отложена: истекло время сбора Google News"})
+            continue
         try:
             found = [
                 article for article in parse_feed(fetch(url), via="Google News RSS")
@@ -935,14 +949,10 @@ def collect(
     dzen = [row for row in publishers if row[3] == "dzen"]
     previous_sources = {source.get("url"): source for source in existing.get("sources", []) if isinstance(source, dict)}
     telegram_limited = Event()
-    telegram_deadline = time.monotonic() + 30 * 60 if selected["telegram"] else None
     vk_limited = Event()
-    vk_deadline = time.monotonic() + 30 * 60 if selected["vk"] else None
     dzen_limited = Event()
-    dzen_deadline = time.monotonic() + 30 * 60 if dzen else None
     google_limited = Event()
     instagram_limited = Event()
-    instagram_deadline = time.monotonic() + 30 * 60 if selected["instagram"] else None
 
     def social_result(
         label: str, url: str, found: list[dict], profile: dict, error: str = "", *,
@@ -973,7 +983,7 @@ def collect(
         url = f"https://t.me/s/{channel}"
         if telegram_limited.is_set():
             return social_result(label, url, [], {}, "Проверка отложена: Telegram ограничил запросы", deferred=True)
-        if telegram_deadline is not None and time.monotonic() >= telegram_deadline:
+        if time.monotonic() >= deadline:
             return social_result(label, url, [], {}, "Проверка отложена: истекло время сбора Telegram", deferred=True)
         try:
             found, profile = collect_telegram_channel(label, channel, now - timedelta(days=2))
@@ -999,7 +1009,7 @@ def collect(
         url = f"https://vk.ru/{community}"
         if vk_limited.is_set():
             return social_result(label, url, [], {}, "Проверка отложена: VK ограничил запросы", deferred=True)
-        if vk_deadline is not None and time.monotonic() >= vk_deadline:
+        if time.monotonic() >= deadline:
             return social_result(label, url, [], {}, "Проверка отложена: истекло время сбора VK", deferred=True)
         profile = {}
         try:
@@ -1029,7 +1039,7 @@ def collect(
         url = f"{INSTAGRAM_BASE}/{handle}/"
         if instagram_limited.is_set():
             return social_result(label, url, [], {}, "Проверка отложена: Instagram ограничил запросы", deferred=True)
-        if instagram_deadline is not None and time.monotonic() >= instagram_deadline:
+        if time.monotonic() >= deadline:
             return social_result(label, url, [], {}, "Проверка отложена: истекло время сбора Instagram", deferred=True)
         try:
             found, profile = instagram_posts(fetch_instagram_embed(handle), label, handle)
@@ -1054,17 +1064,18 @@ def collect(
                 append_social_article(feeds, article)
 
     def read_shared_feed(
-        row: tuple[str, str, str, str], limited: Event, provider: str, deadline: float | None = None,
+        row: tuple[str, str, str, str], limited: Event | None = None, provider: str = "",
     ) -> tuple[list[dict], dict]:
-        if limited.is_set() or (deadline is not None and time.monotonic() >= deadline):
+        rate_limited = limited is not None and limited.is_set()
+        if rate_limited or time.monotonic() >= deadline:
             name, site, url, kind = row
             checked = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
             return [], {"name": name, "site": site, "url": url, "type": "СМИ / RSS", "format": kind,
                         "ok": False, "deferred": True, "count": 0, "checkedAt": checked,
-                        "error": f"Проверка отложена: {provider} ограничил запросы" if limited.is_set()
+                        "error": f"Проверка отложена: {provider} ограничил запросы" if rate_limited
                         else "Проверка отложена: истекло время сбора"}
         articles, status = read_publisher(row)
-        if status.get("deferred"):
+        if limited is not None and status.get("deferred"):
             limited.set()
         return articles, status
 
@@ -1075,6 +1086,7 @@ def collect(
     telegram_channels = sorted(selected["telegram"], key=lambda row: social_priority(f"https://t.me/s/{row[1]}"))
     vk_communities = sorted(selected["vk"], key=lambda row: social_priority(f"https://vk.ru/{row[1]}"))
     instagram_pages = sorted(selected["instagram"], key=lambda row: social_priority(f"{INSTAGRAM_BASE}/{row[1]}/"))
+    direct_publishers = sorted(direct, key=lambda row: social_priority(row[2]))
     dzen_channels = sorted(dzen, key=lambda row: social_priority(row[2]))
     indexed_publishers = sorted(indexed, key=lambda row: social_priority(row[2]))
     with (
@@ -1085,9 +1097,9 @@ def collect(
         ThreadPoolExecutor(max_workers=5) as vk_pool,
         ThreadPoolExecutor(max_workers=5) as instagram_pool,
     ):
-        direct_results = direct_pool.map(read_publisher, direct)
+        direct_results = direct_pool.map(read_shared_feed, direct_publishers)
         indexed_results = indexed_pool.map(lambda row: read_shared_feed(row, google_limited, "Google News"), indexed_publishers)
-        dzen_results = dzen_pool.map(lambda row: read_shared_feed(row, dzen_limited, "Дзен", dzen_deadline), dzen_channels)
+        dzen_results = dzen_pool.map(lambda row: read_shared_feed(row, dzen_limited, "Дзен"), dzen_channels)
         telegram_results = telegram_pool.map(read_telegram, telegram_channels)
         instagram_results = instagram_pool.map(read_instagram, instagram_pages)
         vk_results = list(vk_pool.map(read_vk, vk_communities))
@@ -1107,7 +1119,7 @@ def collect(
         add_social_results(telegram_results)
         add_social_results(instagram_results)
     retry_indices = [i for i, (_, source) in enumerate(vk_results) if not source["ok"] and not source.get("deferred")]
-    if retry_indices and not vk_limited.is_set() and vk_deadline is not None and time.monotonic() < vk_deadline:
+    if retry_indices and not vk_limited.is_set() and time.monotonic() < deadline:
         with ThreadPoolExecutor(max_workers=2) as pool:
             retries = pool.map(read_vk, (vk_communities[i] for i in retry_indices))
             for i, result in zip(retry_indices, retries):
