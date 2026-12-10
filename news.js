@@ -742,8 +742,7 @@
     selection.day = day;
     if (selection === statsSelections.instagram) {
       limits.instagramPosts = pageSize.instagramPosts;
-      render();
-      instagramPosts.panel.scrollIntoView({block: 'start'});
+      renderInstagramPosts();
       return;
     }
     if (view === 'feed') followStatsPeriod = true;
@@ -937,14 +936,17 @@
     sourceMentions.platform.hidden = section !== 'rating';
     sourceMentions.sort.closest('label').hidden = section === 'rating';
     const statsHome = next === 'feed' ? statsFeedHome : sourceMentions.panel.parentElement;
-    const statsAnchor = next === 'feed' ? statsHome.firstElementChild : instagram ? null : sourceMentions.panel;
+    const statsAnchor = next === 'feed' ? statsHome.firstElementChild : sourceMentions.panel;
     if (statsCard !== statsAnchor && (statsCard.parentElement !== statsHome || statsCard.nextElementSibling !== statsAnchor)) {
       statsHome.insertBefore(statsCard, statsAnchor);
       delete statsChart.dataset.period;
     }
     statsCard.hidden = !lastSnapshotAt || (next === 'sources' && ['check', 'rating'].includes(section));
     setPressedButtonValue(statsPeriodButtons, currentStatsSelection().period);
-    if (next === 'sources') for (const tile of statsToneTiles) tile.setAttribute('aria-pressed', 'false');
+    for (const tile of statsToneTiles) {
+      tile.setAttribute('aria-controls', next === 'sources' && instagram ? instagramPosts.list.id : list.id);
+      if (next === 'sources') tile.setAttribute('aria-pressed', 'false');
+    }
     for (const tab of panels) {
       const selected = tab.dataset.newsView === next;
       tab.setAttribute('aria-selected', String(selected));
