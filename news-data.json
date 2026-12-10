@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T09:03:27Z",
+  "updatedAt": "2026-12-10T09:31:48Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
@@ -30142,7 +30142,7 @@
       "url": "https://t.me/s/luzhniki_life",
       "name": "Лужники · Telegram",
       "type": "Telegram",
-      "checkedAt": "2026-12-10T09:04:05Z",
+      "checkedAt": "2026-12-10T09:31:49Z",
       "ok": true,
       "count": 11,
       "lastPublishedAt": "2026-12-09T13:41:41Z",
@@ -30151,7 +30151,7 @@
         "approximate": true,
         "medianViews": 2880,
         "viewsSample": 10,
-        "measuredAt": "2026-12-10T09:04:05Z"
+        "measuredAt": "2026-12-10T09:31:49Z"
       }
     },
     {
@@ -171424,7 +171424,7 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 2010,
+          "views": 2030,
           "reactions": 47
         }
       },
@@ -172441,8 +172441,8 @@
         "via": "Telegram",
         "sentiment": "positive",
         "engagement": {
-          "views": 4400,
-          "reactions": 921
+          "views": 4420,
+          "reactions": 926
         }
       },
       {
@@ -173040,8 +173040,8 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 6290,
-          "reactions": 722
+          "views": 6310,
+          "reactions": 726
         }
       },
       {
@@ -174553,8 +174553,8 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 3690,
-          "reactions": 653
+          "views": 3700,
+          "reactions": 657
         }
       },
       {
@@ -176475,7 +176475,7 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 2450,
+          "views": 2460,
           "reactions": 26
         }
       },
@@ -176691,7 +176691,7 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 2370,
+          "views": 2380,
           "reactions": 13
         }
       },
@@ -184333,7 +184333,7 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 2010,
+          "views": 2030,
           "reactions": 47
         }
       },
@@ -193219,8 +193219,8 @@
         "via": "Telegram",
         "sentiment": "positive",
         "engagement": {
-          "views": 4400,
-          "reactions": 921
+          "views": 4420,
+          "reactions": 926
         }
       },
       {
@@ -199260,8 +199260,8 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 6290,
-          "reactions": 722
+          "views": 6310,
+          "reactions": 726
         }
       },
       {
@@ -211513,8 +211513,8 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 3690,
-          "reactions": 653
+          "views": 3700,
+          "reactions": 657
         }
       },
       {
@@ -222900,7 +222900,7 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 3150,
+          "views": 3160,
           "reactions": 103
         }
       },
@@ -231101,7 +231101,7 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 2450,
+          "views": 2460,
           "reactions": 26
         }
       },
@@ -233519,7 +233519,7 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 2370,
+          "views": 2380,
           "reactions": 13
         }
       },
@@ -243286,8 +243286,8 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 3690,
-          "reactions": 653
+          "views": 3700,
+          "reactions": 657
         }
       },
       {
@@ -248091,7 +248091,7 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 2010,
+          "views": 2030,
           "reactions": 47
         }
       },
@@ -252851,8 +252851,8 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 6290,
-          "reactions": 722
+          "views": 6310,
+          "reactions": 726
         }
       },
       {
@@ -255967,8 +255967,8 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 3690,
-          "reactions": 653
+          "views": 3700,
+          "reactions": 657
         }
       },
       {
@@ -267873,8 +267873,8 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 3690,
-          "reactions": 653
+          "views": 3700,
+          "reactions": 657
         }
       },
       {
@@ -293078,8 +293078,8 @@
         "via": "Telegram",
         "sentiment": "neutral",
         "engagement": {
-          "views": 3690,
-          "reactions": 653
+          "views": 3700,
+          "reactions": 657
         }
       },
       {
@@ -308896,5 +308896,12 @@
     ]
   },
   "fullUpdatedAt": "2026-12-10T09:03:27Z",
-  "sourceRefreshes": []
+  "sourceRefreshes": [
+    {
+      "id": "0b41203c-6cfe-4c67-9de2-c5d581acd38e",
+      "total": 1,
+      "available": 1,
+      "deferred": 0
+    }
+  ]
 }
