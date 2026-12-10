@@ -765,12 +765,17 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
     indexed = [row for row in publishers if row[3] == "google"]
     previous_sources = {source.get("url"): source for source in existing.get("sources", []) if isinstance(source, dict)}
     instagram_limited = Event()
-    instagram_deadline = time.monotonic() + 10 * 60
+    instagram_deadline = time.monotonic() + 15 * 60
 
-    def social_result(label: str, url: str, found: list[dict], profile: dict, error: str = "", *, available: bool | None = None) -> tuple[list[dict], dict]:
+    def social_result(
+        label: str, url: str, found: list[dict], profile: dict, error: str = "", *,
+        available: bool | None = None, deferred: bool = False,
+    ) -> tuple[list[dict], dict]:
         checked = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         ok = bool(found) if available is None else available
         source = {"name": label, "url": url, "ok": ok, "count": len(found), "checkedAt": checked}
+        if deferred:
+            source["deferred"] = True
         previous = previous_sources.get(url, {})
         if found:
             source["lastPublishedAt"] = max(article["publishedAt"] for article in found)
@@ -813,9 +818,9 @@ def collect(now: datetime, existing: dict) -> tuple[dict[str, list[dict]], list[
         label, handle = row
         url = f"{INSTAGRAM_BASE}/{handle}/"
         if instagram_limited.is_set():
-            return social_result(label, url, [], {}, "Проверка отложена: Instagram ограничил запросы")
+            return social_result(label, url, [], {}, "Проверка отложена: Instagram ограничил запросы", deferred=True)
         if time.monotonic() >= instagram_deadline:
-            return social_result(label, url, [], {}, "Проверка отложена: истекло время сбора Instagram")
+            return social_result(label, url, [], {}, "Проверка отложена: истекло время сбора Instagram", deferred=True)
         try:
             found, profile = instagram_posts(fetch_instagram_embed(handle), label, handle)
             return social_result(label, url, found, profile, available=True)

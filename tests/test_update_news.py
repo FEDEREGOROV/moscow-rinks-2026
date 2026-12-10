@@ -1,6 +1,7 @@
 import json
 import sqlite3
 import unittest
+from datetime import datetime, timezone
 from http.client import IncompleteRead
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -13,7 +14,7 @@ from scripts import update_news as news
 class NewsFeedTest(unittest.TestCase):
     def test_curated_source_lists_have_unique_addresses(self):
         for channels in (news.TELEGRAM_CHANNELS, news.VK_COMMUNITIES, news.INSTAGRAM_PROFILES):
-            self.assertEqual(len(channels), 2000)
+            self.assertEqual(len(channels), 3000)
             self.assertEqual(len({handle.casefold() for _, handle in channels}), len(channels))
 
     def test_new_publisher_feeds_use_distinct_domains(self):
@@ -26,7 +27,7 @@ class NewsFeedTest(unittest.TestCase):
         hosts = {hostname(site) for _, site, _, _ in news.ADDITIONAL_PUBLISHERS}
         self.assertEqual(len(hosts), len(news.ADDITIONAL_PUBLISHERS))
         self.assertFalse(hosts & existing)
-        self.assertEqual(len(hosts | existing), 2000)
+        self.assertEqual(len(hosts | existing), 3000)
 
     def test_incomplete_publisher_response_is_logged_as_unavailable(self):
         source = ("Издание", "https://example.com/", "https://example.com/rss", "rss")
@@ -35,6 +36,23 @@ class NewsFeedTest(unittest.TestCase):
         self.assertEqual(articles, [])
         self.assertFalse(status["ok"])
         self.assertEqual(status["url"], source[2])
+
+    def test_instagram_timeout_marks_unattempted_sources_as_deferred(self):
+        now = datetime(2026, 12, 10, tzinfo=timezone.utc)
+        with (
+            patch.multiple(news, PUBLISHER_FEEDS=(), ADDITIONAL_PUBLISHERS=(), GOOGLE_QUERIES=(),
+                           TELEGRAM_CHANNELS=(), VK_COMMUNITIES=(), INSTAGRAM_PROFILES=(("Аккаунт", "account"),)),
+            patch.object(news, "collect_official", return_value=([], [])),
+            patch.object(news, "time") as clock,
+            patch.object(news, "fetch_instagram_embed") as fetch,
+        ):
+            clock.monotonic.side_effect = [0, 901]
+            _, statuses = news.collect(now, {})
+        fetch.assert_not_called()
+        self.assertEqual(len(statuses), 1)
+        self.assertFalse(statuses[0]["ok"])
+        self.assertTrue(statuses[0]["deferred"])
+        self.assertEqual(statuses[0]["type"], "Instagram")
 
     def test_instagram_embed_preserves_post_identity_and_available_counters(self):
         text = "Новый каток в Лужниках. " + "Подробности в публикации. " * 12
