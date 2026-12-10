@@ -61,10 +61,22 @@ NEGATIVE_WORDS = re.compile(r"\b(?:закрыт\w*|закрыл\w*|не рабо
 POSITIVE_WORDS = re.compile(r"\b(?:бесплатн\w*|скидк\w*|подар\w*|розыгрыш\w*|побед\w*|рекорд\w*|праздник\w*|фестиваль\w*|улучш\w*|награ\w*)\b", re.I)
 PUBLISHER_FEEDS = (
     ("Москва 24", "https://www.m24.ru/", "https://www.m24.ru/rss.xml"),
+    ("РИА Новости", "https://ria.ru/", "https://ria.ru/export/rss2/index.xml"),
+    ("Российская газета", "https://rg.ru/", "https://rg.ru/xml/index.xml"),
+    ("Агентство «Москва»", "https://www.mskagency.ru/", "https://www.mskagency.ru/rss/index.rss"),
     ("Агентство «Москва»: общество", "https://www.mskagency.ru/", "https://www.mskagency.ru/rss/society.rss"),
     ("Агентство «Москва»: культура", "https://www.mskagency.ru/", "https://www.mskagency.ru/rss/culture.rss"),
+    ("Ведомости", "https://www.vedomosti.ru/", "https://www.vedomosti.ru/rss/news"),
+    ("Коммерсантъ", "https://www.kommersant.ru/", "https://www.kommersant.ru/rss/news.xml"),
+    ("РБК", "https://www.rbc.ru/", "https://rssexport.rbc.ru/rbcnews/news/30/full.rss"),
     ("Вечерняя Москва", "https://vm.ru/", "https://vm.ru/rss"),
     ("РИАМО", "https://riamo.ru/", "https://riamo.ru/rss/"),
+    ("Московский комсомолец", "https://www.mk.ru/", "https://www.mk.ru/rss/index.xml"),
+    ("360.ru", "https://360.ru/", "https://360.ru/rss/"),
+    ("Известия", "https://iz.ru/", "https://iz.ru/xml/rss/all.xml"),
+    ("ТАСС", "https://tass.ru/", "https://tass.ru/rss/v2.xml"),
+    ("Интерфакс", "https://www.interfax.ru/", "https://www.interfax.ru/rss.asp"),
+    ("Лента.ру", "https://lenta.ru/", "https://lenta.ru/rss"),
     ("Москвич Mag", "https://moskvichmag.ru/", "https://moskvichmag.ru/feed/"),
     ("Московская правда", "https://mospravda.ru/", "https://mospravda.ru/feed/"),
     ("Московские новости", "https://msknovosti.ru/", "https://msknovosti.ru/feed/"),
@@ -100,34 +112,14 @@ OFFICIAL_SITEMAPS = (
     ("Лужники", "https://www.luzhniki.ru/", "https://www.luzhniki.ru/sitemap.xml"),
     ("Аквакомплекс «Лужники»", "https://aqua.luzhniki.ru/", "https://aqua.luzhniki.ru/sitemap.xml"),
 )
-TELEGRAM_CHANNELS = (
-    ("Лужники · Telegram", "luzhniki_life"),
-    ("ВДНХ · Telegram", "vdnh_moscow"),
-    ("Парк Горького · Telegram", "gorkyparkmsk"),
-    ("Парк «Сокольники» · Telegram", "parksokolniki"),
-    ("Бесплатная Москва · Telegram", "moscowafishi"),
-    ("Московские гуляки · Telegram", "Mosgul"),
-    ("Привет, не хочешь сходить? · Telegram", "privetpoidem"),
-    ("Мой спортивный район · Telegram", "moysportrayon"),
-    ("Зима в Москве · Telegram", "moscowfests"),
-    ("Московские сезоны · Telegram", "mskseasons"),
-)
 TELEGRAM_CATALOG = json.loads((OUTPUT.parent / "news-telegram-sources.json").read_text())
-TELEGRAM_CHANNELS += tuple(
+TELEGRAM_CHANNELS = tuple(
     (f'{row["name"]} · Telegram @{row["handle"]}', row["handle"])
     for row in TELEGRAM_CATALOG
 )
 TELEGRAM_CHANNEL_IDS = {row["handle"].casefold(): row["channelId"] for row in TELEGRAM_CATALOG if "channelId" in row}
-VK_COMMUNITIES = (
-    ("ВДНХ · VK", "vdnh"),
-    ("Парк «Сокольники» · VK", "sokolpark"),
-    ("Лужники · VK", "luzhniki"),
-    ("Парк Горького · VK", "gorkypark"),
-    ("Московские сезоны · VK", "moscowseasons"),
-    ("Мой спортивный район · VK", "moysportrayon"),
-)
 VK_CATALOG = json.loads((OUTPUT.parent / "news-vk-sources.json").read_text())
-VK_COMMUNITIES += tuple(
+VK_COMMUNITIES = tuple(
     (f'{row["name"]} · VK @{row["handle"]}', row["handle"])
     for row in VK_CATALOG
 )

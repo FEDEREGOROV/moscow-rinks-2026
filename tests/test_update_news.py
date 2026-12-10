@@ -145,6 +145,10 @@ class NewsFeedTest(unittest.TestCase):
             for row in instagram
         ))
         self.assertTrue(all(row["country"] == "RU" for row in [*telegram, *news.VK_CATALOG, *instagram]))
+        for catalog in (telegram, news.VK_CATALOG):
+            audiences = [row["subscribers"] for row in catalog]
+            self.assertTrue(all(type(count) is int and count >= 1000 for count in audiences))
+            self.assertEqual(audiences, sorted(audiences, reverse=True))
 
     def test_new_publisher_feeds_use_distinct_domains(self):
         from urllib.parse import urlparse

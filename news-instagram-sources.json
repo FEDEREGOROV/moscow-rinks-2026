@@ -27,6 +27,24 @@
     "country": "RU"
   },
   {
+    "handle": "omsk__55",
+    "name": "Новости Омска и Омской области",
+    "listedAt": "https://www.wikidata.org/entity/Q130331373",
+    "evidence": "organizationRecord",
+    "profileId": "3051826605",
+    "verifiedAt": "2026-12-10T10:59:06Z",
+    "country": "RU"
+  },
+  {
+    "handle": "fcnizhnynovgorod",
+    "name": "ФК «Нижний Новгород»",
+    "listedAt": "https://www.instagram.com/fcnizhnynovgorod/",
+    "evidence": "editorialTitle",
+    "profileId": "1985005336",
+    "verifiedAt": "2026-12-10T10:59:49Z",
+    "country": "RU"
+  },
+  {
     "handle": "unona.kaliningrad",
     "name": "Туристическая фирма Юнона",
     "listedAt": "https://kldtur.ru/",
@@ -45,6 +63,78 @@
     "country": "RU"
   },
   {
+    "handle": "infomoscow24",
+    "name": "Москва 24",
+    "listedAt": "https://www.wikidata.org/entity/Q1572348",
+    "evidence": "organizationRecord",
+    "profileId": "230885520",
+    "verifiedAt": "2026-12-10T10:56:46Z",
+    "country": "RU"
+  },
+  {
+    "handle": "groznytv",
+    "name": "Грозный (телеканал)",
+    "listedAt": "https://www.wikidata.org/entity/Q4150108",
+    "evidence": "organizationRecord",
+    "profileId": "335107964",
+    "verifiedAt": "2026-12-10T10:56:58Z",
+    "country": "RU"
+  },
+  {
+    "handle": "russian_sumo_federation",
+    "name": "Федерация сумо России",
+    "listedAt": "https://www.wikidata.org/entity/Q113408034",
+    "evidence": "organizationRecord",
+    "profileId": "11666482419",
+    "verifiedAt": "2026-12-10T10:57:20Z",
+    "country": "RU"
+  },
+  {
+    "handle": "dynamo_ru",
+    "name": "ХК «Динамо» Москва",
+    "listedAt": "https://www.instagram.com/dynamo_ru/",
+    "evidence": "editorialTitle",
+    "profileId": "351178939",
+    "verifiedAt": "2026-12-10T10:59:36Z",
+    "country": "RU"
+  },
+  {
+    "handle": "themoscowtimes",
+    "name": "The Moscow Times",
+    "listedAt": "https://themoscowtimes.com/",
+    "evidence": "officialWebsite",
+    "profileId": "1008042254",
+    "verifiedAt": "2026-12-10T11:07:22Z",
+    "country": "RU"
+  },
+  {
+    "handle": "rockyroadteam",
+    "name": "Рокки Роад Москва",
+    "listedAt": "https://www.wikidata.org/entity/Q140768359",
+    "evidence": "organizationRecord",
+    "profileId": "609897200",
+    "verifiedAt": "2026-12-10T10:56:50Z",
+    "country": "RU"
+  },
+  {
+    "handle": "siberiansnipers",
+    "name": "ХК «Сибирские Снайперы»",
+    "listedAt": "https://www.instagram.com/siberiansnipers/",
+    "evidence": "editorialTitle",
+    "profileId": "5995680770",
+    "verifiedAt": "2026-12-10T10:59:54Z",
+    "country": "RU"
+  },
+  {
+    "handle": "uralsk_week",
+    "name": "«Уральская неделя» - новости",
+    "listedAt": "https://uralskweek.kz/",
+    "evidence": "officialWebsite",
+    "profileId": "2218662120",
+    "verifiedAt": "2026-12-10T11:07:25Z",
+    "country": "RU"
+  },
+  {
     "handle": "russiancurlingfederation",
     "name": "Федерация кёрлинга России",
     "listedAt": "https://www.wikidata.org/entity/Q4481873",
@@ -54,12 +144,57 @@
     "country": "RU"
   },
   {
+    "handle": "russiaculture",
+    "name": "Телеканал Россия-Культура",
+    "listedAt": "https://www.instagram.com/russiaculture/",
+    "evidence": "editorialTitle",
+    "profileId": "1795784220",
+    "verifiedAt": "2026-12-10T10:59:43Z",
+    "country": "RU"
+  },
+  {
+    "handle": "voshimik",
+    "name": "ХК «Химик» (Воскресенск)",
+    "listedAt": "https://www.instagram.com/voshimik/",
+    "evidence": "editorialTitle",
+    "profileId": "55861944812",
+    "verifiedAt": "2026-12-10T11:00:03Z",
+    "country": "RU"
+  },
+  {
+    "handle": "piterbooks",
+    "name": "Издательство «Питер»",
+    "listedAt": "https://www.instagram.com/piterbooks/",
+    "evidence": "editorialTitle",
+    "profileId": "1530034218",
+    "verifiedAt": "2026-12-10T10:59:50Z",
+    "country": "RU"
+  },
+  {
     "handle": "russian_kickboxing_federation",
     "name": "Федерация кикбоксинга России",
     "listedAt": "https://www.wikidata.org/entity/Q113407963",
     "evidence": "organizationRecord",
     "profileId": "1713324434",
     "verifiedAt": "2026-12-10T10:57:20Z",
+    "country": "RU"
+  },
+  {
+    "handle": "hcsalavat",
+    "name": "ХК «Салават Юлаев»",
+    "listedAt": "https://www.instagram.com/hcsalavat/",
+    "evidence": "editorialTitle",
+    "profileId": "349465840",
+    "verifiedAt": "2026-12-10T10:59:53Z",
+    "country": "RU"
+  },
+  {
+    "handle": "fcorenburg",
+    "name": "ФК «Оренбург»",
+    "listedAt": "https://www.instagram.com/fcorenburg/",
+    "evidence": "editorialTitle",
+    "profileId": "1036179094",
+    "verifiedAt": "2026-12-10T10:59:49Z",
     "country": "RU"
   },
   {
@@ -81,12 +216,39 @@
     "country": "RU"
   },
   {
+    "handle": "bataiskoe_vremya",
+    "name": "Новостной портал battime.ru",
+    "listedAt": "https://battime.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "7225405507",
+    "verifiedAt": "2026-12-10T11:07:22Z",
+    "country": "RU"
+  },
+  {
     "handle": "fcrodinamoscow",
     "name": "Родина (футбольный клуб, Москва)",
     "listedAt": "https://www.wikidata.org/entity/Q66210522",
     "evidence": "organizationRecord",
     "profileId": "29230188920",
     "verifiedAt": "2026-12-10T10:56:50Z",
+    "country": "RU"
+  },
+  {
+    "handle": "bcavtodor",
+    "name": "БК «АВТОДОР» САРАТОВ",
+    "listedAt": "https://www.wikidata.org/entity/Q2556518",
+    "evidence": "organizationRecord",
+    "profileId": "973107084",
+    "verifiedAt": "2026-12-10T10:59:27Z",
+    "country": "RU"
+  },
+  {
+    "handle": "metallurgnk",
+    "name": "ХК \"Металлург\" (Новокузнецк)",
+    "listedAt": "https://www.instagram.com/metallurgnk/",
+    "evidence": "editorialTitle",
+    "profileId": "1621881141",
+    "verifiedAt": "2026-12-10T10:59:46Z",
     "country": "RU"
   },
   {
@@ -108,12 +270,39 @@
     "country": "RU"
   },
   {
+    "handle": "bc_novosibirsk",
+    "name": "БК \"НОВОСИБИРСК\"",
+    "listedAt": "https://www.wikidata.org/entity/Q4325424",
+    "evidence": "organizationRecord",
+    "profileId": "726826512",
+    "verifiedAt": "2026-12-10T10:59:48Z",
+    "country": "RU"
+  },
+  {
+    "handle": "kmvlive",
+    "name": "КМВ Новости | Свежие новости России и Мира",
+    "listedAt": "https://news-kmv.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "393851946",
+    "verifiedAt": "2026-12-10T11:07:24Z",
+    "country": "RU"
+  },
+  {
     "handle": "teamrussia",
     "name": "Сборная России по футболу",
     "listedAt": "https://www.instagram.com/teamrussia/",
     "evidence": "editorialTitle",
     "profileId": "1478521681",
     "verifiedAt": "2026-12-10T10:57:16Z",
+    "country": "RU"
+  },
+  {
+    "handle": "safari_zanzibari",
+    "name": "Сафари-Занзибари",
+    "listedAt": "https://safarizanzibari.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "3157821673",
+    "verifiedAt": "2026-12-10T11:07:27Z",
     "country": "RU"
   },
   {
@@ -126,12 +315,30 @@
     "country": "RU"
   },
   {
+    "handle": "pravilamag",
+    "name": "Правила жизни",
+    "listedAt": "https://www.pravilamag.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "8491741927",
+    "verifiedAt": "2026-12-10T11:07:21Z",
+    "country": "RU"
+  },
+  {
     "handle": "yflrussia",
     "name": "Юношеская футбольная лига",
     "listedAt": "https://www.wikidata.org/entity/Q66091295",
     "evidence": "organizationRecord",
     "profileId": "17289206751",
     "verifiedAt": "2026-12-10T10:57:22Z",
+    "country": "RU"
+  },
+  {
+    "handle": "newsnn.ru",
+    "name": "НОВОСТИ НИЖНИЙ НОВГОРОД",
+    "listedAt": "https://www.wikidata.org/entity/Q130331420",
+    "evidence": "organizationRecord",
+    "profileId": "9074173811",
+    "verifiedAt": "2026-12-10T10:59:19Z",
     "country": "RU"
   },
   {
@@ -144,12 +351,75 @@
     "country": "RU"
   },
   {
+    "handle": "hello__ru",
+    "name": "Hello! Russia",
+    "listedAt": "https://www.wikidata.org/entity/Q112748686",
+    "evidence": "organizationRecord",
+    "profileId": "976649949",
+    "verifiedAt": "2026-12-10T10:59:13Z",
+    "country": "RU"
+  },
+  {
+    "handle": "adygiru",
+    "name": "Адыги (Черкесы) - История, традиции, культура, искусство",
+    "listedAt": "https://adygi.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "4063349402",
+    "verifiedAt": "2026-12-10T11:07:23Z",
+    "country": "RU"
+  },
+  {
+    "handle": "torpedolife",
+    "name": "ФК «Торпедо Москва»",
+    "listedAt": "https://www.instagram.com/torpedolife/",
+    "evidence": "editorialTitle",
+    "profileId": "517114555",
+    "verifiedAt": "2026-12-10T11:00:00Z",
+    "country": "RU"
+  },
+  {
+    "handle": "bcsamara_official",
+    "name": "БК \"Самара\"",
+    "listedAt": "https://www.wikidata.org/entity/Q136440",
+    "evidence": "organizationRecord",
+    "profileId": "5948594169",
+    "verifiedAt": "2026-12-10T10:57:15Z",
+    "country": "RU"
+  },
+  {
     "handle": "sambo.federation",
     "name": "Всероссийская федерация самбо",
     "listedAt": "https://www.wikidata.org/entity/Q4127469",
     "evidence": "organizationRecord",
     "profileId": "2962561544",
     "verifiedAt": "2026-12-10T10:56:56Z",
+    "country": "RU"
+  },
+  {
+    "handle": "fcnsk",
+    "name": "ФК «Сибирь»",
+    "listedAt": "https://www.instagram.com/fcnsk/",
+    "evidence": "editorialTitle",
+    "profileId": "14342814638",
+    "verifiedAt": "2026-12-10T11:00:02Z",
+    "country": "RU"
+  },
+  {
+    "handle": "krossobzor",
+    "name": "KrossObzor | Кроссовки & Кеды",
+    "listedAt": "https://krossobzor.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "7941633097",
+    "verifiedAt": "2026-12-10T11:07:27Z",
+    "country": "RU"
+  },
+  {
+    "handle": "elit_antik",
+    "name": "Галерея «Элит Антик» | Антиквариат, Искусство, Москва",
+    "listedAt": "https://www.instagram.com/elit_antik/",
+    "evidence": "editorialTitle",
+    "profileId": "812304281",
+    "verifiedAt": "2026-12-10T11:07:10Z",
     "country": "RU"
   },
   {
@@ -171,6 +441,15 @@
     "country": "RU"
   },
   {
+    "handle": "pfcfakel",
+    "name": "ФК «Факел» Воронеж",
+    "listedAt": "https://www.instagram.com/pfcfakel/",
+    "evidence": "editorialTitle",
+    "profileId": "15065279163",
+    "verifiedAt": "2026-12-10T11:00:01Z",
+    "country": "RU"
+  },
+  {
     "handle": "oneteamsakhalin",
     "name": "Сахалин (Профессиональный спортивный клуб)",
     "listedAt": "https://www.wikidata.org/entity/Q108832721",
@@ -189,6 +468,15 @@
     "country": "RU"
   },
   {
+    "handle": "rodchenko_artschool",
+    "name": "Московская школа фотографии и мультимедиа имени Родченко",
+    "listedAt": "https://www.wikidata.org/entity/Q16678032",
+    "evidence": "organizationRecord",
+    "profileId": "320283585",
+    "verifiedAt": "2026-12-10T10:56:46Z",
+    "country": "RU"
+  },
+  {
     "handle": "russiaclimbing",
     "name": "ФЕДЕРАЦИЯ СКАЛОЛАЗАНИЯ РОССИИ",
     "listedAt": "https://www.wikidata.org/entity/Q4481892",
@@ -198,12 +486,66 @@
     "country": "RU"
   },
   {
+    "handle": "mosnichi",
+    "name": "Японская школа (Москва)",
+    "listedAt": "https://www.wikidata.org/entity/Q16987943",
+    "evidence": "organizationRecord",
+    "profileId": "52505718847",
+    "verifiedAt": "2026-12-10T10:56:53Z",
+    "country": "RU"
+  },
+  {
     "handle": "rushandball",
     "name": "Федерация гандбола России",
     "listedAt": "https://www.instagram.com/rushandball/",
     "evidence": "editorialTitle",
     "profileId": "2075429649",
     "verifiedAt": "2026-12-10T10:57:20Z",
+    "country": "RU"
+  },
+  {
+    "handle": "artmuza_spb",
+    "name": "Артмуза",
+    "listedAt": "https://artmuza.spb.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "561750495",
+    "verifiedAt": "2026-12-10T11:07:26Z",
+    "country": "RU"
+  },
+  {
+    "handle": "sakha_opera_ballet",
+    "name": "Государственный театр оперы и балета Республики Саха (Якутия) имени Д.К. Сивцева – Суоруна Омоллоона",
+    "listedAt": "https://www.wikidata.org/entity/Q12100482",
+    "evidence": "organizationRecord",
+    "profileId": "1691353255",
+    "verifiedAt": "2026-12-10T10:56:58Z",
+    "country": "RU"
+  },
+  {
+    "handle": "teatr_dramy_rzn",
+    "name": "Рязанский государственный областной театр драмы",
+    "listedAt": "https://www.wikidata.org/entity/Q4402646",
+    "evidence": "organizationRecord",
+    "profileId": "648598190",
+    "verifiedAt": "2026-12-10T10:57:15Z",
+    "country": "RU"
+  },
+  {
+    "handle": "saturnfootballclub",
+    "name": "ФК «Сатурн» Раменское",
+    "listedAt": "https://www.instagram.com/saturnfootballclub/",
+    "evidence": "editorialTitle",
+    "profileId": "1544587902",
+    "verifiedAt": "2026-12-10T10:59:44Z",
+    "country": "RU"
+  },
+  {
+    "handle": "amurlim.ru",
+    "name": "Новости технологий",
+    "listedAt": "https://amurlim.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "51278154990",
+    "verifiedAt": "2026-12-10T11:07:25Z",
     "country": "RU"
   },
   {
@@ -225,12 +567,39 @@
     "country": "RU"
   },
   {
+    "handle": "znuiru",
+    "name": "Заочный народный университет искусств (Москва)",
+    "listedAt": "https://www.wikidata.org/entity/Q4186375",
+    "evidence": "organizationRecord",
+    "profileId": "3627262876",
+    "verifiedAt": "2026-12-10T10:56:45Z",
+    "country": "RU"
+  },
+  {
     "handle": "ponedelnik_af",
     "name": "Академия футбола имени В. Понедельника",
     "listedAt": "https://www.wikidata.org/entity/Q36136032",
     "evidence": "organizationRecord",
     "profileId": "5195992560",
     "verifiedAt": "2026-12-10T10:56:54Z",
+    "country": "RU"
+  },
+  {
+    "handle": "svezhayagazeta",
+    "name": "svezhayagazeta.ru",
+    "listedAt": "https://svezhayagazeta.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "3060229768",
+    "verifiedAt": "2026-12-10T11:07:27Z",
+    "country": "RU"
+  },
+  {
+    "handle": "rusluge",
+    "name": "Федерация санного спорта РФ🇷🇺",
+    "listedAt": "https://www.wikidata.org/entity/Q113318874",
+    "evidence": "organizationRecord",
+    "profileId": "3315216377",
+    "verifiedAt": "2026-12-10T10:57:20Z",
     "country": "RU"
   },
   {
@@ -243,12 +612,75 @@
     "country": "RU"
   },
   {
+    "handle": "auditgov",
+    "name": "Счётная палата Российской Федерации",
+    "listedAt": "https://www.wikidata.org/entity/Q1968051",
+    "evidence": "organizationRecord",
+    "profileId": "3246591687",
+    "verifiedAt": "2026-12-10T10:57:17Z",
+    "country": "RU"
+  },
+  {
+    "handle": "beerbottle.ru",
+    "name": "Пивные новости - Beer News",
+    "listedAt": "https://beernews.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "3168501800",
+    "verifiedAt": "2026-12-10T11:07:23Z",
+    "country": "RU"
+  },
+  {
+    "handle": "rockweekru",
+    "name": "ROCKWEEK | НЕДЕЛЯ РОКА журнал о рок музыке",
+    "listedAt": "https://rockweek.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "3302069178",
+    "verifiedAt": "2026-12-10T11:07:27Z",
+    "country": "RU"
+  },
+  {
+    "handle": "mstrokru",
+    "name": "Агентство новостей «Между строк»",
+    "listedAt": "https://mstrok.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "1506959514",
+    "verifiedAt": "2026-12-10T11:07:22Z",
+    "country": "RU"
+  },
+  {
+    "handle": "satiretheatre",
+    "name": "Театр сатиры (Москва)",
+    "listedAt": "https://www.wikidata.org/entity/Q4304032",
+    "evidence": "organizationRecord",
+    "profileId": "50914655288",
+    "verifiedAt": "2026-12-10T10:56:53Z",
+    "country": "RU"
+  },
+  {
+    "handle": "rc_centre",
+    "name": "Центр Русско-Китайского гуманитарного сотрудничества и развития",
+    "listedAt": "https://rc-centre.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "6969780601",
+    "verifiedAt": "2026-12-10T11:07:27Z",
+    "country": "RU"
+  },
+  {
     "handle": "fc_nefis",
     "name": "Нефис (футбольный клуб)",
     "listedAt": "https://www.wikidata.org/entity/Q109852211",
     "evidence": "organizationRecord",
     "profileId": "46692026251",
     "verifiedAt": "2026-12-10T10:57:09Z",
+    "country": "RU"
+  },
+  {
+    "handle": "102vysota",
+    "name": "Информационное агентство \"Высота 102\"",
+    "listedAt": "https://v102.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "11339586121",
+    "verifiedAt": "2026-12-10T11:07:22Z",
     "country": "RU"
   },
   {
@@ -261,6 +693,51 @@
     "country": "RU"
   },
   {
+    "handle": "rukinsergei2",
+    "name": "Информационный культурный портал",
+    "listedAt": "https://uhoplan.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "3954888272",
+    "verifiedAt": "2026-12-10T11:07:24Z",
+    "country": "RU"
+  },
+  {
+    "handle": "lifedv",
+    "name": "Информационный портал",
+    "listedAt": "https://otvprim.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "396402830",
+    "verifiedAt": "2026-12-10T11:07:23Z",
+    "country": "RU"
+  },
+  {
+    "handle": "mosbrew",
+    "name": "Московская Пивоваренная Компания",
+    "listedAt": "https://www.wikidata.org/entity/Q4303855",
+    "evidence": "organizationRecord",
+    "profileId": "186419662",
+    "verifiedAt": "2026-12-10T10:56:46Z",
+    "country": "RU"
+  },
+  {
+    "handle": "sochistream",
+    "name": "SOCHISTREAM.RU - Новостной портал Сочи",
+    "listedAt": "https://sochistream.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "11141234873",
+    "verifiedAt": "2026-12-10T11:07:21Z",
+    "country": "RU"
+  },
+  {
+    "handle": "bloha_ru",
+    "name": "Подкованная Bloha.ru",
+    "listedAt": "https://bloha.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "1534010364",
+    "verifiedAt": "2026-12-10T11:07:23Z",
+    "country": "RU"
+  },
+  {
     "handle": "boxland.ru",
     "name": "Школа единоборств \"Белый лотос\"",
     "listedAt": "https://boxland.ru/",
@@ -270,12 +747,57 @@
     "country": "RU"
   },
   {
+    "handle": "fc.metallurg_vidnoe",
+    "name": "🔴⚫️ ФК «Металлург-Видное»",
+    "listedAt": "https://www.instagram.com/fc.metallurg_vidnoe/",
+    "evidence": "editorialTitle",
+    "profileId": "31727985843",
+    "verifiedAt": "2026-12-10T11:08:30Z",
+    "country": "RU"
+  },
+  {
+    "handle": "volgar_fc",
+    "name": "ФК «Волгарь» Астрахань",
+    "listedAt": "https://www.instagram.com/volgar_fc/",
+    "evidence": "editorialTitle",
+    "profileId": "48875949376",
+    "verifiedAt": "2026-12-10T11:08:12Z",
+    "country": "RU"
+  },
+  {
+    "handle": "kamtheatre",
+    "name": "Камчатский театр драмы и комедии",
+    "listedAt": "https://www.wikidata.org/entity/Q4211801",
+    "evidence": "organizationRecord",
+    "profileId": "923119862",
+    "verifiedAt": "2026-12-10T10:57:01Z",
+    "country": "RU"
+  },
+  {
+    "handle": "ig_ras",
+    "name": "Институт географии РАН, Москва",
+    "listedAt": "https://www.instagram.com/ig_ras/",
+    "evidence": "editorialTitle",
+    "profileId": "4921358350",
+    "verifiedAt": "2026-12-10T11:08:21Z",
+    "country": "RU"
+  },
+  {
     "handle": "radio_movement",
     "name": "Спортивное радио «Движение»",
     "listedAt": "https://radiomovement.ru/",
     "evidence": "officialWebsite",
     "profileId": "8380616442",
     "verifiedAt": "2026-12-10T11:07:23Z",
+    "country": "RU"
+  },
+  {
+    "handle": "etolentaru",
+    "name": "Лента.ру",
+    "listedAt": "https://lenta.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "6938784013",
+    "verifiedAt": "2026-12-10T11:07:59Z",
     "country": "RU"
   },
   {
@@ -297,12 +819,75 @@
     "country": "RU"
   },
   {
+    "handle": "arch.sochi",
+    "name": "Архитектура Сочи",
+    "listedAt": "https://arch-sochi.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "2204387836",
+    "verifiedAt": "2026-12-10T11:07:24Z",
+    "country": "RU"
+  },
+  {
+    "handle": "fctomtomsk",
+    "name": "ФК «Томь» Томск",
+    "listedAt": "https://www.instagram.com/fctomtomsk/",
+    "evidence": "editorialTitle",
+    "profileId": "310211473",
+    "verifiedAt": "2026-12-10T11:07:54Z",
+    "country": "RU"
+  },
+  {
+    "handle": "susanin.news",
+    "name": "Сусанин / Новости Ижевска, Удмуртской Республики (Удмуртии) и Приволжья",
+    "listedAt": "https://susanin.news/",
+    "evidence": "officialWebsite",
+    "profileId": "324728122",
+    "verifiedAt": "2026-12-10T11:07:22Z",
+    "country": "RU"
+  },
+  {
     "handle": "essentukifc",
     "name": "Ессентуки (футбольный клуб)",
     "listedAt": "https://www.wikidata.org/entity/Q98079036",
     "evidence": "organizationRecord",
     "profileId": "40263857700",
     "verifiedAt": "2026-12-10T10:57:00Z",
+    "country": "RU"
+  },
+  {
+    "handle": "teatr.kukol.rk",
+    "name": "Театр кукол Республики Карелия",
+    "listedAt": "https://www.instagram.com/teatr.kukol.rk/",
+    "evidence": "editorialTitle",
+    "profileId": "8792321168",
+    "verifiedAt": "2026-12-10T10:57:02Z",
+    "country": "RU"
+  },
+  {
+    "handle": "kuzbassbandy",
+    "name": "ХК «Кузбасс» Кемерово",
+    "listedAt": "https://www.instagram.com/kuzbassbandy/",
+    "evidence": "editorialTitle",
+    "profileId": "39530444828",
+    "verifiedAt": "2026-12-10T11:08:25Z",
+    "country": "RU"
+  },
+  {
+    "handle": "musicaltheatre_karelia",
+    "name": "Музыкальный театр Республики Карелия",
+    "listedAt": "https://www.wikidata.org/entity/Q97270413",
+    "evidence": "organizationRecord",
+    "profileId": "4154523772",
+    "verifiedAt": "2026-12-10T10:57:08Z",
+    "country": "RU"
+  },
+  {
+    "handle": "russianathletesunion",
+    "name": "Российский союз спортсменов",
+    "listedAt": "https://www.wikidata.org/entity/Q135215374",
+    "evidence": "organizationRecord",
+    "profileId": "50818765870",
+    "verifiedAt": "2026-12-10T10:57:14Z",
     "country": "RU"
   },
   {
@@ -315,6 +900,114 @@
     "country": "RU"
   },
   {
+    "handle": "f.c.aurora",
+    "name": "ФК «Аврора» Санкт-Петербург",
+    "listedAt": "https://www.instagram.com/f.c.aurora/",
+    "evidence": "editorialTitle",
+    "profileId": "4624485634",
+    "verifiedAt": "2026-12-10T10:56:54Z",
+    "country": "RU"
+  },
+  {
+    "handle": "kudagid.ru",
+    "name": "KudaGiD - портал об отдыхе и развлечениях в Москве",
+    "listedAt": "https://kudagid.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "5703358513",
+    "verifiedAt": "2026-12-10T11:07:21Z",
+    "country": "RU"
+  },
+  {
+    "handle": "gitis.official",
+    "name": "Российский институт театрального искусства — ГИТИС",
+    "listedAt": "https://www.wikidata.org/entity/Q2177054",
+    "evidence": "organizationRecord",
+    "profileId": "4936193057",
+    "verifiedAt": "2026-12-10T10:57:14Z",
+    "country": "RU"
+  },
+  {
+    "handle": "history_and_art_museum",
+    "name": "Павлово-Посадский историко-художественный музей",
+    "listedAt": "https://www.wikidata.org/entity/Q62559874",
+    "evidence": "organizationRecord",
+    "profileId": "8208601346",
+    "verifiedAt": "2026-12-10T10:57:10Z",
+    "country": "RU"
+  },
+  {
+    "handle": "1arctic_tv",
+    "name": "Ямал-Медиа",
+    "listedAt": "https://yamal-media.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "2219965966",
+    "verifiedAt": "2026-12-10T11:07:22Z",
+    "country": "RU"
+  },
+  {
+    "handle": "gazeta_vlzpravda",
+    "name": "Общественно-политическая газета \"Волжская правда\"",
+    "listedAt": "https://gazeta-vp.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "4753999354",
+    "verifiedAt": "2026-12-10T11:07:23Z",
+    "country": "RU"
+  },
+  {
+    "handle": "fc_kubanochka_official",
+    "name": "ФК \"Кубаночка\"",
+    "listedAt": "https://www.instagram.com/fc_kubanochka_official/",
+    "evidence": "editorialTitle",
+    "profileId": "1812918683",
+    "verifiedAt": "2026-12-10T11:08:25Z",
+    "country": "RU"
+  },
+  {
+    "handle": "philharmoniaspb",
+    "name": "Санкт-Петербургская государственная филармония им. Д. Д. Шостаковича",
+    "listedAt": "https://www.wikidata.org/entity/Q1852398",
+    "evidence": "organizationRecord",
+    "profileId": "2225210154",
+    "verifiedAt": "2026-12-10T10:57:15Z",
+    "country": "RU"
+  },
+  {
+    "handle": "olimp.dp",
+    "name": "ФК «Олимп-Долгопрудный»",
+    "listedAt": "https://www.instagram.com/olimp.dp/",
+    "evidence": "editorialTitle",
+    "profileId": "48409172963",
+    "verifiedAt": "2026-12-10T11:08:17Z",
+    "country": "RU"
+  },
+  {
+    "handle": "flnka_official",
+    "name": "Федеральная Лезгинская Национально-Культурная Автономия",
+    "listedAt": "https://flnka.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "2005163271",
+    "verifiedAt": "2026-12-10T11:07:25Z",
+    "country": "RU"
+  },
+  {
+    "handle": "misp_spb",
+    "name": "Музей искусства Санкт-Петербурга XX–XXI века",
+    "listedAt": "https://www.wikidata.org/entity/Q106713133",
+    "evidence": "organizationRecord",
+    "profileId": "1826590911",
+    "verifiedAt": "2026-12-10T10:57:07Z",
+    "country": "RU"
+  },
+  {
+    "handle": "gazeta_zt",
+    "name": "газета Егорьевского района Московской области",
+    "listedAt": "https://www.wikidata.org/entity/Q108398026",
+    "evidence": "organizationRecord",
+    "profileId": "2896533156",
+    "verifiedAt": "2026-12-10T10:56:45Z",
+    "country": "RU"
+  },
+  {
     "handle": "rustennis",
     "name": "Федерация Тенниса России",
     "listedAt": "https://www.wikidata.org/entity/Q661526",
@@ -324,12 +1017,273 @@
     "country": "RU"
   },
   {
+    "handle": "mos_yarmarki",
+    "name": "Московские ярмарки",
+    "listedAt": "https://www.wikidata.org/entity/Q108555478",
+    "evidence": "organizationRecord",
+    "profileId": "6140003725",
+    "verifiedAt": "2026-12-10T10:56:46Z",
+    "country": "RU"
+  },
+  {
+    "handle": "vm.ru",
+    "name": "Вечерняя Москва",
+    "listedAt": "https://www.wikidata.org/entity/Q2614109",
+    "evidence": "organizationRecord",
+    "profileId": "1361220402",
+    "verifiedAt": "2026-12-10T10:56:45Z",
+    "country": "RU"
+  },
+  {
+    "handle": "cdkis",
+    "name": "Ставропольский дворец культуры и спорта в городе Ставрополе",
+    "listedAt": "https://xn--d1aif0ad.xn--p1ai/",
+    "evidence": "officialWebsite",
+    "profileId": "1448348542",
+    "verifiedAt": "2026-12-10T11:07:24Z",
+    "country": "RU"
+  },
+  {
+    "handle": "fculvolga",
+    "name": "ФК «Волга» Ульяновск",
+    "listedAt": "https://www.instagram.com/fculvolga/",
+    "evidence": "editorialTitle",
+    "profileId": "9124437529",
+    "verifiedAt": "2026-12-10T11:08:12Z",
+    "country": "RU"
+  },
+  {
+    "handle": "gtrknn",
+    "name": "Нижний Новгород (телерадиокомпания)",
+    "listedAt": "https://www.wikidata.org/entity/Q4319174",
+    "evidence": "organizationRecord",
+    "profileId": "574166482",
+    "verifiedAt": "2026-12-10T10:57:09Z",
+    "country": "RU"
+  },
+  {
+    "handle": "rgubru",
+    "name": "Российская государственная библиотека для молодёжи",
+    "listedAt": "https://www.wikidata.org/entity/Q16692627",
+    "evidence": "organizationRecord",
+    "profileId": "399974379",
+    "verifiedAt": "2026-12-10T10:57:14Z",
+    "country": "RU"
+  },
+  {
+    "handle": "kremlinmuseums",
+    "name": "Музеи Московского Кремля",
+    "listedAt": "https://www.wikidata.org/entity/Q4304009",
+    "evidence": "organizationRecord",
+    "profileId": "347309640",
+    "verifiedAt": "2026-12-10T10:56:50Z",
+    "country": "RU"
+  },
+  {
+    "handle": "kmto_premiera_official",
+    "name": "Краснодарский муниципальный молодёжный театр",
+    "listedAt": "https://www.wikidata.org/entity/Q4238536",
+    "evidence": "organizationRecord",
+    "profileId": "1249244122",
+    "verifiedAt": "2026-12-10T10:57:04Z",
+    "country": "RU"
+  },
+  {
+    "handle": "drampush",
+    "name": "Театр драмы. Псков 🎭",
+    "listedAt": "https://www.instagram.com/drampush/",
+    "evidence": "editorialTitle",
+    "profileId": "1237987568",
+    "verifiedAt": "2026-12-10T10:57:13Z",
+    "country": "RU"
+  },
+  {
+    "handle": "nalog.gov.ru",
+    "name": "Федеральная налоговая служба Российской Федерации",
+    "listedAt": "https://www.wikidata.org/entity/Q4481672",
+    "evidence": "organizationRecord",
+    "profileId": "50257930753",
+    "verifiedAt": "2026-12-10T10:57:19Z",
+    "country": "RU"
+  },
+  {
     "handle": "ngiamz.ru",
     "name": "Нижегородский государственный историко-архитектурный музей-заповедник",
     "listedAt": "https://www.wikidata.org/entity/Q120868814",
     "evidence": "organizationRecord",
     "profileId": "7526824570",
     "verifiedAt": "2026-12-10T10:57:09Z",
+    "country": "RU"
+  },
+  {
+    "handle": "gmom_museum",
+    "name": "Музей обороны Москвы",
+    "listedAt": "https://www.wikidata.org/entity/Q19910179",
+    "evidence": "organizationRecord",
+    "profileId": "2080895852",
+    "verifiedAt": "2026-12-10T10:57:07Z",
+    "country": "RU"
+  },
+  {
+    "handle": "krdru",
+    "name": "Администрация Краснодара",
+    "listedAt": "https://www.instagram.com/krdru/",
+    "evidence": "editorialTitle",
+    "profileId": "2133643248",
+    "verifiedAt": "2026-12-10T11:08:24Z",
+    "country": "RU"
+  },
+  {
+    "handle": "tsaritsynomuseum",
+    "name": "Царицыно (дворцово-парковый ансамбль)",
+    "listedAt": "https://www.wikidata.org/entity/Q147994",
+    "evidence": "organizationRecord",
+    "profileId": "530095704",
+    "verifiedAt": "2026-12-10T10:57:21Z",
+    "country": "RU"
+  },
+  {
+    "handle": "molchanovka",
+    "name": "Иркутская областная государственная универсальная научная библиотека имени И.И. Молчанова-Сибирского",
+    "listedAt": "https://www.wikidata.org/entity/Q24934930",
+    "evidence": "organizationRecord",
+    "profileId": "2028001364",
+    "verifiedAt": "2026-12-10T10:57:01Z",
+    "country": "RU"
+  },
+  {
+    "handle": "cbrf_official",
+    "name": "Центральный банк Российской Федерации",
+    "listedAt": "https://www.wikidata.org/entity/Q806651",
+    "evidence": "organizationRecord",
+    "profileId": "34392169950",
+    "verifiedAt": "2026-12-10T10:57:21Z",
+    "country": "RU"
+  },
+  {
+    "handle": "leninka_official",
+    "name": "Российская государственная библиотека",
+    "listedAt": "https://www.wikidata.org/entity/Q1048694",
+    "evidence": "organizationRecord",
+    "profileId": "2101751912",
+    "verifiedAt": "2026-12-10T10:57:14Z",
+    "country": "RU"
+  },
+  {
+    "handle": "crimeagov",
+    "name": "Правительство Республики Крым",
+    "listedAt": "https://www.instagram.com/crimeagov/",
+    "evidence": "editorialTitle",
+    "profileId": "45763619772",
+    "verifiedAt": "2026-12-10T11:08:42Z",
+    "country": "RU"
+  },
+  {
+    "handle": "rut_miit",
+    "name": "Российский университет транспорта",
+    "listedAt": "https://www.wikidata.org/entity/Q1477512",
+    "evidence": "organizationRecord",
+    "profileId": "5974626747",
+    "verifiedAt": "2026-12-10T10:57:14Z",
+    "country": "RU"
+  },
+  {
+    "handle": "online_rg",
+    "name": "Российская газета",
+    "listedAt": "https://www.wikidata.org/entity/Q1853433",
+    "evidence": "organizationRecord",
+    "profileId": "181691426",
+    "verifiedAt": "2026-12-10T10:57:14Z",
+    "country": "RU"
+  },
+  {
+    "handle": "usadbavorontsovo",
+    "name": "Усадьба Воронцово",
+    "listedAt": "https://usadba-vorontsovo.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "1392305193",
+    "verifiedAt": "2026-12-10T11:07:21Z",
+    "country": "RU"
+  },
+  {
+    "handle": "teatrkukolrybinsk",
+    "name": "Рыбинский театр кукол | Муниципальное учреждение культуры",
+    "listedAt": "https://teatrkukly.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "4518425775",
+    "verifiedAt": "2026-12-10T11:07:24Z",
+    "country": "RU"
+  },
+  {
+    "handle": "rgdb.ru",
+    "name": "Российская государственная детская библиотека",
+    "listedAt": "https://www.wikidata.org/entity/Q19910970",
+    "evidence": "organizationRecord",
+    "profileId": "1192622120",
+    "verifiedAt": "2026-12-10T10:57:14Z",
+    "country": "RU"
+  },
+  {
+    "handle": "oprf_official",
+    "name": "Общественная палата Российской Федерации",
+    "listedAt": "https://www.wikidata.org/entity/Q1518687",
+    "evidence": "organizationRecord",
+    "profileId": "1139562187",
+    "verifiedAt": "2026-12-10T10:57:10Z",
+    "country": "RU"
+  },
+  {
+    "handle": "gtrk_kursk",
+    "name": "ГТРК \"Курск\"",
+    "listedAt": "https://gtrkkursk.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "8545597539",
+    "verifiedAt": "2026-12-10T11:07:23Z",
+    "country": "RU"
+  },
+  {
+    "handle": "vodnik_nn",
+    "name": "Волжский государственный университет водного транспорта",
+    "listedAt": "https://www.wikidata.org/entity/Q4123106",
+    "evidence": "organizationRecord",
+    "profileId": "4255809291",
+    "verifiedAt": "2026-12-10T10:56:56Z",
+    "country": "RU"
+  },
+  {
+    "handle": "nationalmuseum_karelia",
+    "name": "Национальный музей Республики Карелия",
+    "listedAt": "https://www.wikidata.org/entity/Q4315028",
+    "evidence": "organizationRecord",
+    "profileId": "5752812613",
+    "verifiedAt": "2026-12-10T10:57:09Z",
+    "country": "RU"
+  },
+  {
+    "handle": "n_teatr",
+    "name": "Национальный театр Республики Карелия",
+    "listedAt": "https://www.wikidata.org/entity/Q2046303",
+    "evidence": "organizationRecord",
+    "profileId": "1965958453",
+    "verifiedAt": "2026-12-10T10:57:09Z",
+    "country": "RU"
+  },
+  {
+    "handle": "sibgufk_inside",
+    "name": "Сибирский государственный университет физической культуры и спорта",
+    "listedAt": "https://www.wikidata.org/entity/Q4418290",
+    "evidence": "organizationRecord",
+    "profileId": "5931941808",
+    "verifiedAt": "2026-12-10T10:57:16Z",
+    "country": "RU"
+  },
+  {
+    "handle": "vidnovskie_vesti",
+    "name": "Видновские вести",
+    "listedAt": "https://vesti-vidnoe.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "33923756755",
+    "verifiedAt": "2026-12-10T11:07:22Z",
     "country": "RU"
   },
   {
@@ -351,6 +1305,69 @@
     "country": "RU"
   },
   {
+    "handle": "flagmannews",
+    "name": "«Флагман-ньюс» — новости морского, речного флота России",
+    "listedAt": "https://flagman-news.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "21381200363",
+    "verifiedAt": "2026-12-10T11:07:25Z",
+    "country": "RU"
+  },
+  {
+    "handle": "ural_museum",
+    "name": "Музей истории и археологии Урала",
+    "listedAt": "https://www.wikidata.org/entity/Q105486673",
+    "evidence": "organizationRecord",
+    "profileId": "1835089334",
+    "verifiedAt": "2026-12-10T10:57:07Z",
+    "country": "RU"
+  },
+  {
+    "handle": "whatisgood.ru",
+    "name": "Научи хорошемму",
+    "listedAt": "https://whatisgood.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "2209650849",
+    "verifiedAt": "2026-12-10T11:07:26Z",
+    "country": "RU"
+  },
+  {
+    "handle": "lit_red.ru",
+    "name": "Новости Липецка на Lit-Red.Ru",
+    "listedAt": "https://lit-red.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "4426501434",
+    "verifiedAt": "2026-12-10T11:07:23Z",
+    "country": "RU"
+  },
+  {
+    "handle": "v_goroden",
+    "name": "Информационное агентство «В городе N»",
+    "listedAt": "https://vgoroden.ru/",
+    "evidence": "officialWebsite",
+    "profileId": "16899010786",
+    "verifiedAt": "2026-12-10T11:07:26Z",
+    "country": "RU"
+  },
+  {
+    "handle": "govoritmoskva",
+    "name": "Радиостанция \"Говорит Москва\"",
+    "listedAt": "https://www.wikidata.org/entity/Q4140884",
+    "evidence": "organizationRecord",
+    "profileId": "1064751830",
+    "verifiedAt": "2026-12-10T10:56:45Z",
+    "country": "RU"
+  },
+  {
+    "handle": "mgtaofficial",
+    "name": "Московская гуманитарно-техническая академия",
+    "listedAt": "https://www.wikidata.org/entity/Q4303896",
+    "evidence": "organizationRecord",
+    "profileId": "1315291837",
+    "verifiedAt": "2026-12-10T10:56:46Z",
+    "country": "RU"
+  },
+  {
     "handle": "fcvolna.club",
     "name": "Волна (футбольный клуб, Нижегородская область)",
     "listedAt": "https://www.wikidata.org/entity/Q97577579",
@@ -369,12 +1386,48 @@
     "country": "RU"
   },
   {
+    "handle": "fc_inter09",
+    "name": "ФК \"Интер\" ⚽ Черкесск",
+    "listedAt": "https://www.instagram.com/fc_inter09/",
+    "evidence": "editorialTitle",
+    "profileId": "15295551566",
+    "verifiedAt": "2026-12-10T10:57:01Z",
+    "country": "RU"
+  },
+  {
     "handle": "madievskiigeorgii",
     "name": "Sport News - главные спортивные новости России и мира",
     "listedAt": "https://79s.ru/",
     "evidence": "officialWebsite",
     "profileId": "7575464926",
     "verifiedAt": "2026-12-10T11:07:24Z",
+    "country": "RU"
+  },
+  {
+    "handle": "nationalcentrerussia",
+    "name": "Национальный центр «Россия»",
+    "listedAt": "https://www.wikidata.org/entity/Q139714275",
+    "evidence": "organizationRecord",
+    "profileId": "74418619127",
+    "verifiedAt": "2026-12-10T10:59:47Z",
+    "country": "RU"
+  },
+  {
+    "handle": "euronews_russian",
+    "name": "euronews_russian",
+    "listedAt": "https://www.wikidata.org/entity/Q106823021",
+    "evidence": "organizationRecord",
+    "profileId": "3244005898",
+    "verifiedAt": "2026-12-10T11:12:56Z",
+    "country": "RU"
+  },
+  {
+    "handle": "kavkaz_uzel.eu",
+    "name": "Кавказский Узел",
+    "listedAt": "https://www.wikidata.org/entity/Q16829008",
+    "evidence": "organizationRecord",
+    "profileId": "239948618",
+    "verifiedAt": "2026-12-10T10:59:39Z",
     "country": "RU"
   },
   {
@@ -387,12 +1440,84 @@
     "country": "RU"
   },
   {
+    "handle": "lokobasket",
+    "name": "Локомотив-Кубань",
+    "listedAt": "https://www.wikidata.org/entity/Q1458596",
+    "evidence": "organizationRecord",
+    "profileId": "544043037",
+    "verifiedAt": "2026-12-10T10:59:44Z",
+    "country": "RU"
+  },
+  {
+    "handle": "museum_of_russian_art",
+    "name": "Museum of Russian Art 🇦🇲",
+    "listedAt": "https://www.wikidata.org/entity/Q16398523",
+    "evidence": "organizationRecord",
+    "profileId": "4530942866",
+    "verifiedAt": "2026-12-10T11:19:58Z",
+    "country": "RU"
+  },
+  {
+    "handle": "radio_grozny",
+    "name": "Грозный",
+    "listedAt": "https://www.wikidata.org/entity/Q97660128",
+    "evidence": "organizationRecord",
+    "profileId": "2332835215",
+    "verifiedAt": "2026-12-10T10:59:35Z",
+    "country": "RU"
+  },
+  {
+    "handle": "afirkoutsk",
+    "name": "Французский Альянс Иркутск",
+    "listedAt": "https://www.wikidata.org/entity/Q88270854",
+    "evidence": "organizationRecord",
+    "profileId": "2233135015",
+    "verifiedAt": "2026-12-10T11:00:02Z",
+    "country": "RU"
+  },
+  {
+    "handle": "gaiterosdelzuliaca",
+    "name": "Gaiteros del Zulia | Campeones SPB 25",
+    "listedAt": "https://www.wikidata.org/entity/Q3094405",
+    "evidence": "organizationRecord",
+    "profileId": "44273541636",
+    "verifiedAt": "2026-12-10T11:16:23Z",
+    "country": "RU"
+  },
+  {
+    "handle": "gorkyfest",
+    "name": "Горький fest",
+    "listedAt": "https://www.wikidata.org/entity/Q141506841",
+    "evidence": "organizationRecord",
+    "profileId": "5732423904",
+    "verifiedAt": "2026-12-10T11:08:15Z",
+    "country": "RU"
+  },
+  {
+    "handle": "rusbob_official",
+    "name": "Федерация бобслея России",
+    "listedAt": "https://www.wikidata.org/entity/Q113308170",
+    "evidence": "organizationRecord",
+    "profileId": "1169630439",
+    "verifiedAt": "2026-12-10T10:57:20Z",
+    "country": "RU"
+  },
+  {
     "handle": "rgymrussia",
     "name": "Всероссийская федерация художественной гимнастики",
     "listedAt": "https://www.wikidata.org/entity/Q18121232",
     "evidence": "organizationRecord",
     "profileId": "2254831705",
     "verifiedAt": "2026-12-10T10:56:56Z",
+    "country": "RU"
+  },
+  {
+    "handle": "mfr_ru",
+    "name": "Федерация мотоциклетного спорта России",
+    "listedAt": "https://www.wikidata.org/entity/Q123860989",
+    "evidence": "organizationRecord",
+    "profileId": "7570269069",
+    "verifiedAt": "2026-12-10T10:57:20Z",
     "country": "RU"
   },
   {
