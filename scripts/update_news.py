@@ -125,7 +125,7 @@ GOOGLE_QUERIES = (
     ("экскурсии Лужники when:30d", "excursions"),
 )
 NON_NEWS_HOSTS = {"kudamoscow.ru"}
-COLLECTION_WINDOW_SECONDS = 100 * 60
+COLLECTION_WINDOW_SECONDS = 150 * 60
 OFFICIAL_SITEMAPS = (
     ("Лужники", "https://www.luzhniki.ru/", "https://www.luzhniki.ru/sitemap.xml"),
     ("Аквакомплекс «Лужники»", "https://aqua.luzhniki.ru/", "https://aqua.luzhniki.ru/sitemap.xml"),

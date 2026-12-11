@@ -71,7 +71,7 @@
   const updated = byId('news-updated');
   const logDialog = byId('news-logs');
   const logHistoryKey = 'luzhniki-news-refresh-history';
-  const fullSyncWaitMinutes = 130;
+  const fullSyncWaitMinutes = 180;
   const refreshBusyMessage = 'Уже идёт обновление новостей. Дождитесь его завершения.';
   const refreshPlatforms = new Map([
     ['Telegram', 'telegram'], ['VK', 'vk'], ['Instagram', 'instagram'],
