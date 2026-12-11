@@ -11,7 +11,7 @@ on:
       - news-telegram-sources.json
       - news-vk-sources.json
       - news-instagram-sources.json
-      - news-max-sources.json
+      - max-channel-catalogue.json
       - news-publisher-sources.json
       - tests/test_update_news.py
       - tests/test_max_news.py

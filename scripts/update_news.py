@@ -153,7 +153,7 @@ INSTAGRAM_PROFILES = tuple(
     for row in INSTAGRAM_CATALOG
 )
 INSTAGRAM_PAGE_IDS = {row["handle"].casefold(): row["profileId"] for row in INSTAGRAM_CATALOG if "profileId" in row}
-MAX_CATALOG_PATH = OUTPUT.parent / "news-max-sources.json"
+MAX_CATALOG_PATH = OUTPUT.parent / "max-channel-catalogue.json"
 MAX_CATALOG = json.loads(MAX_CATALOG_PATH.read_text()) if MAX_CATALOG_PATH.exists() else []
 MAX_CHANNELS = tuple((row["name"], row["handle"]) for row in MAX_CATALOG)
 MAX_CHANNEL_IDS = {row["handle"].casefold(): row["channelId"] for row in MAX_CATALOG if "channelId" in row}

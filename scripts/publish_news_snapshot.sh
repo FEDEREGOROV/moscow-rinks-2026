@@ -18,7 +18,7 @@ git commit -m "$message"
 
 for attempt in 1 2 3; do
   git fetch origin main
-  if ! git diff --quiet HEAD^ FETCH_HEAD -- .news-store/news.sqlite3 news-data.json news-version.json 'news-*-sources.json'; then
+  if ! git diff --quiet HEAD^ FETCH_HEAD -- .news-store/news.sqlite3 news-data.json news-version.json max-channel-catalogue.json 'news-*-sources.json'; then
     echo 'News data or the source catalogue changed after the scan started.'
     exit 1
   fi
