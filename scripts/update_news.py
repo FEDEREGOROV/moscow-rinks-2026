@@ -29,13 +29,15 @@ from itertools import chain
 from pathlib import Path
 from statistics import median
 from functools import lru_cache
-from threading import Event
+from threading import Event, Lock
 from bs4 import BeautifulSoup
 
 if __package__:
+    from . import max_news
     from .news_sentiment import classify_sentiment
     from .news_store import load_snapshot, save_snapshot
 else:
+    import max_news
     from news_sentiment import classify_sentiment
     from news_store import load_snapshot, save_snapshot
 
@@ -151,6 +153,10 @@ INSTAGRAM_PROFILES = tuple(
     for row in INSTAGRAM_CATALOG
 )
 INSTAGRAM_PAGE_IDS = {row["handle"].casefold(): row["profileId"] for row in INSTAGRAM_CATALOG if "profileId" in row}
+MAX_CATALOG_PATH = OUTPUT.parent / "news-max-sources.json"
+MAX_CATALOG = json.loads(MAX_CATALOG_PATH.read_text()) if MAX_CATALOG_PATH.exists() else []
+MAX_CHANNELS = tuple((row["name"], row["handle"]) for row in MAX_CATALOG)
+MAX_CHANNEL_IDS = {row["handle"].casefold(): row["channelId"] for row in MAX_CATALOG if "channelId" in row}
 INSTAGRAM_BASE = "https://www.instagram.com"
 INSTAGRAM_CONTEXT = re.compile(r'"contextJSON"\s*:\s*')
 INSTAGRAM_SHORTCODE = re.compile(r"[A-Za-z0-9_-]+\Z")
@@ -925,6 +931,7 @@ def configured_catalogs() -> dict:
         "telegram": (TELEGRAM_CHANNELS, lambda row: f"https://t.me/s/{row[1]}"),
         "vk": (VK_COMMUNITIES, lambda row: f"https://vk.ru/{row[1]}"),
         "instagram": (INSTAGRAM_PROFILES, lambda row: f"{INSTAGRAM_BASE}/{row[1]}/"),
+        "max": (MAX_CHANNELS, lambda row: f"{max_news.BASE}/{row[1]}/"),
     }
 
 
@@ -962,7 +969,7 @@ def catalog_publication_keys(catalogs) -> set[tuple[str, str]]:
     return sites | {
         publication_source_key(address(row))
         for platform, (rows, address) in catalogs.items()
-        if platform in {"telegram", "vk", "instagram"}
+        if platform in {"telegram", "vk", "instagram", "max"}
         for row in rows
     }
 
@@ -999,7 +1006,9 @@ def collect(
     *, incremental: bool = False, on_batch=None,
 ) -> tuple[dict[str, list[dict]], list[dict]]:
     selected = select_sources(platform, source_url)
-    deadline = time.monotonic() + (INCREMENTAL_WINDOW_SECONDS if incremental else COLLECTION_WINDOW_SECONDS)
+    started = time.monotonic()
+    deadline = started + (INCREMENTAL_WINDOW_SECONDS if incremental else COLLECTION_WINDOW_SECONDS)
+    max_deadline = min(deadline, started + (20 if incremental else 70) * 60) if not platform else deadline
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     feeds: dict[str, list[dict]] = {name: [] for name in FEED_NAMES}
     known_urls = {
@@ -1054,6 +1063,9 @@ def collect(
     dzen_limited = Event()
     google_limited = Event()
     instagram_limited = Event()
+    max_limited = Event()
+    max_request_lock = Lock()
+    max_next_request = 0.0
 
     def social_result(
         label: str, url: str, found: list[dict], profile: dict, error: str = "", *,
@@ -1166,6 +1178,35 @@ def collect(
         except (OSError, EOFError, HTTPException, ValueError) as error:
             return social_result(label, url, [], {}, str(error))
 
+    def read_max(row: tuple[str, str]) -> tuple[list[dict], dict]:
+        nonlocal max_next_request
+        label, handle = row
+        url = f"{max_news.BASE}/{handle}/"
+        with max_request_lock:
+            scheduled = max(time.monotonic(), max_next_request)
+            if scheduled < max_deadline and not max_limited.is_set():
+                max_next_request = scheduled + 2.5
+        if scheduled < max_deadline and not max_limited.is_set():
+            time.sleep(max(0, scheduled - time.monotonic()))
+        if max_limited.is_set():
+            return social_result(label, url, [], {}, "Проверка отложена: MAX ограничил запросы", deferred=True)
+        if scheduled >= max_deadline or time.monotonic() >= max_deadline:
+            return social_result(label, url, [], {}, "Проверка отложена: истекло время сбора MAX", deferred=True)
+        try:
+            found, profile = max_news.channel_posts(max_news.fetch_channel(handle), handle)
+            expected_id = MAX_CHANNEL_IDS.get(handle.casefold()) or previous_sources.get(url, {}).get("audience", {}).get("profileId")
+            if expected_id and profile["profileId"] != expected_id:
+                return social_result(label, url, [], {}, "MAX не подтвердил ID канала")
+            profile.pop("name")
+            return social_result(label, url, found, profile, available=True)
+        except urllib.error.HTTPError as error:
+            if error.code == 429:
+                max_limited.set()
+                return social_result(label, url, [], {}, "Проверка отложена: MAX ограничил запросы", deferred=True)
+            return social_result(label, url, [], {}, f"MAX: HTTP {error.code}")
+        except (OSError, EOFError, HTTPException, ValueError) as error:
+            return social_result(label, url, [], {}, str(error))
+
     def read_shared_feed(
         row: tuple[str, str, str, str], limited: Event | None = None, provider: str = "",
     ) -> tuple[list[dict], dict]:
@@ -1190,6 +1231,11 @@ def collect(
     telegram_channels = sorted(selected["telegram"], key=lambda row: social_priority(f"https://t.me/s/{row[1]}"))
     vk_communities = sorted(selected["vk"], key=lambda row: social_priority(f"https://vk.ru/{row[1]}"))
     instagram_pages = sorted(selected["instagram"], key=lambda row: social_priority(f"{INSTAGRAM_BASE}/{row[1]}/"))
+    max_channels = sorted(
+        selected["max"],
+        key=lambda row: (row[1] not in {"luzhniki_life", "aqualuzhniki_live"},
+                         previous_sources.get(f"{max_news.BASE}/{row[1]}/", {}).get("lastAttemptedAt", "")),
+    )
     direct_publishers = sorted(direct, key=lambda row: social_priority(row[2]))
     dzen_channels = sorted(dzen, key=lambda row: social_priority(row[2]))
     indexed_publishers = sorted(indexed, key=lambda row: social_priority(row[2]))
@@ -1212,7 +1258,8 @@ def collect(
         ThreadPoolExecutor(max_workers=6) as telegram_pool,
         ThreadPoolExecutor(max_workers=5) as vk_pool,
         ThreadPoolExecutor(max_workers=5) as instagram_pool,
-        ThreadPoolExecutor(max_workers=4) as batches,
+        ThreadPoolExecutor(max_workers=4) as max_pool,
+        ThreadPoolExecutor(max_workers=5) as batches,
     ):
         direct_results = direct_pool.map(read_shared_feed, direct_publishers)
         indexed_results = indexed_pool.map(lambda row: read_shared_feed(row, google_limited, "Google News"), indexed_publishers)
@@ -1225,6 +1272,7 @@ def collect(
             batches.submit(list, telegram_results): "Telegram",
             batches.submit(list, instagram_results): "Instagram",
             batches.submit(finish_vk, vk_results): "VK",
+            batches.submit(list, max_pool.map(read_max, max_channels)): "MAX",
         }
         for future in as_completed(pending):
             batch_feeds = {name: [] for name in FEED_NAMES}
@@ -1234,6 +1282,11 @@ def collect(
                 previous = previous_sources.get(source["url"], {})
                 if incremental and source.get("deferred") and previous:
                     continue
+                if source["type"] == "MAX":
+                    if not source.get("deferred"):
+                        source["lastAttemptedAt"] = source["checkedAt"]
+                    elif previous.get("lastAttemptedAt"):
+                        source["lastAttemptedAt"] = previous["lastAttemptedAt"]
                 last_published = previous.get("lastPublishedAt")
                 if last_published and last_published > source.get("lastPublishedAt", ""):
                     source["lastPublishedAt"] = last_published
@@ -1267,7 +1320,7 @@ def canonical_url(value: str) -> str:
 
 def publisher_story(article: dict) -> tuple[str, str, str] | None:
     publisher = (urllib.parse.urlsplit(article.get("sourceUrl") or "").hostname or "").removeprefix("www.")
-    if not publisher or publisher == "news.google.com" or article.get("via") in {"Telegram", "VK", "Instagram", "Дзен", "Форум", "Блог"}:
+    if not publisher or publisher == "news.google.com" or article.get("via") in {"Telegram", "VK", "Instagram", "MAX", "Дзен", "Форум", "Блог"}:
         return None
     title = re.sub(r"\W+", " ", article["title"].casefold()).strip()
     return (publisher, title, article["publishedAt"][:10]) if title else None
@@ -1408,6 +1461,13 @@ def main() -> None:
         combined.update((source["url"], source) for source in sources)
         if any(feeds.values()):
             publish(checkpoints, list(combined.values()), f"News: {label}")
+
+    if not args.platform and args.publish_with:
+        missing_max = [source for entry in MAX_CATALOG if (source := max_news.initial_status(entry))["url"] not in combined]
+        if missing_max:
+            combined.update((source["url"], source) for source in missing_max)
+            publish(checkpoints, list(combined.values()), "Register the MAX channel catalogue")
+            existing["sources"] = list(combined.values())
 
     try:
         new, sources = collect(

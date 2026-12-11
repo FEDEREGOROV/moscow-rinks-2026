@@ -70,7 +70,7 @@ class NewsFeedTest(unittest.TestCase):
 
         with (
             patch.multiple(news, PUBLISHER_FEEDS=(), ADDITIONAL_PUBLISHERS=(), GOOGLE_QUERIES=(),
-                           OFFICIAL_SITEMAPS=(), INSTAGRAM_PROFILES=(),
+                           OFFICIAL_SITEMAPS=(), INSTAGRAM_PROFILES=(), MAX_CHANNELS=(),
                            TELEGRAM_CHANNELS=(("Канал", "channel"),), VK_COMMUNITIES=(("VK", "test"),)),
             patch.object(news, "collect_telegram_channel", return_value=([article], {})),
             patch.object(news, "fetch", side_effect=read_vk),
@@ -104,7 +104,7 @@ class NewsFeedTest(unittest.TestCase):
                 return batch, [telegram, vk]
 
             with (
-                patch.multiple(news, DATABASE=db, OUTPUT=export, TELEGRAM_CHANNELS=(("Канал", "first"),),
+                patch.multiple(news, DATABASE=db, OUTPUT=export, MAX_CATALOG=[], TELEGRAM_CHANNELS=(("Канал", "first"),),
                                VK_COMMUNITIES=(("VK", "other"),)),
                 patch.object(news, "collect", side_effect=collect),
                 patch.object(news.subprocess, "run") as publish,
@@ -159,7 +159,8 @@ class NewsFeedTest(unittest.TestCase):
             patch.multiple(news, COLLECTION_WINDOW_SECONDS=0, OFFICIAL_SITEMAPS=(portal,),
                            GOOGLE_QUERIES=(("каток", "rinks"),), PUBLISHER_FEEDS=(),
                            ADDITIONAL_PUBLISHERS=(feed,), TELEGRAM_CHANNELS=(("Канал", "channel"),),
-                           VK_COMMUNITIES=(("Паблик", "community"),), INSTAGRAM_PROFILES=(("Страница", "profile"),)),
+                           VK_COMMUNITIES=(("Паблик", "community"),), INSTAGRAM_PROFILES=(("Страница", "profile"),),
+                           MAX_CHANNELS=()),
             patch.object(news, "fetch") as fetch,
             patch.object(news, "fetch_instagram_embed") as fetch_instagram,
         ):
@@ -365,7 +366,8 @@ class NewsFeedTest(unittest.TestCase):
         now = datetime(2026, 12, 10, tzinfo=timezone.utc)
         with (
             patch.multiple(news, PUBLISHER_FEEDS=(), ADDITIONAL_PUBLISHERS=(), GOOGLE_QUERIES=(),
-                           TELEGRAM_CHANNELS=(), VK_COMMUNITIES=(), INSTAGRAM_PROFILES=(("Аккаунт", "account"),)),
+                           TELEGRAM_CHANNELS=(), VK_COMMUNITIES=(), INSTAGRAM_PROFILES=(("Аккаунт", "account"),),
+                           MAX_CHANNELS=()),
             patch.object(news, "collect_official", return_value=([], [])),
             patch.object(news, "time") as clock,
             patch.object(news, "fetch_instagram_embed") as fetch,
