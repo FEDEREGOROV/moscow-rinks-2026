@@ -12,13 +12,14 @@ import json
 import re
 import socket
 import ssl
+import subprocess
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -126,6 +127,8 @@ GOOGLE_QUERIES = (
 )
 NON_NEWS_HOSTS = {"kudamoscow.ru"}
 COLLECTION_WINDOW_SECONDS = 150 * 60
+INCREMENTAL_WINDOW_SECONDS = 35 * 60
+TELEGRAM_OVERLAP = timedelta(hours=6)
 OFFICIAL_SITEMAPS = (
     ("Лужники", "https://www.luzhniki.ru/", "https://www.luzhniki.ru/sitemap.xml"),
     ("Аквакомплекс «Лужники»", "https://aqua.luzhniki.ru/", "https://aqua.luzhniki.ru/sitemap.xml"),
@@ -185,16 +188,25 @@ def https_url(value: str | None) -> str | None:
     return value.strip() if parsed.scheme == "https" and parsed.netloc else None
 
 
-def fetch(url: str) -> bytes:
+def fetch(url: str, *, validators=None, response_validators=None) -> bytes:
     hostname = urllib.parse.urlparse(url).hostname or ""
     headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/rss+xml, application/xml, text/xml, */*"}
     social_host = hostname in {"t.me", "vk.ru", "dzen.ru"}
     if social_host:
         headers["Accept-Encoding"] = "gzip"
+    if validators:
+        headers.update({"If-" + ("None-Match" if name == "ETag" else "Modified-Since"): value
+                        for name, value in validators.items() if name in {"ETag", "Last-Modified"}})
     request = urllib.request.Request(url, headers=headers)
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
+                if response_validators is not None:
+                    response_validators.clear()
+                    response_validators.update(
+                        (name, value) for name in ("ETag", "Last-Modified")
+                        if (value := response.headers.get(name)) and len(value) <= 256 and "\r" not in value and "\n" not in value
+                    )
                 if social_host and response.headers.get("Content-Encoding") == "gzip":
                     with gzip.GzipFile(fileobj=response) as body:
                         return body.read(4_000_000 if hostname == "dzen.ru" else 2_000_000)
@@ -379,13 +391,18 @@ def parse_dzen_feed(payload: dict, site: str) -> tuple[str, list[dict]]:
     return label, list(articles.values())
 
 
-def read_publisher(row: tuple[str, str, str, str]) -> tuple[list[dict], dict]:
+def read_publisher(
+    row: tuple[str, str, str, str], *, previous: dict | None = None,
+) -> tuple[list[dict], dict]:
     label, site, url, kind = row
     source = {"name": label, "url": url, "type": "СМИ / RSS", "format": kind}
     if kind in {"dzen", "forum", "blog"}:
         source["site"] = site
+    conditional = kind in {"rss", "sitemap", "forum", "blog"}
+    validators = previous.get("feedValidators", {}) if previous and previous.get("ok") and conditional else {}
+    response_validators = {}
     try:
-        payload = fetch(url)
+        payload = fetch(url, validators=validators, response_validators=response_validators) if conditional else fetch(url)
         if kind == "dzen":
             _, articles = parse_dzen_feed(json.loads(payload), site)
         elif kind == "sitemap":
@@ -398,13 +415,18 @@ def read_publisher(row: tuple[str, str, str, str]) -> tuple[list[dict], dict]:
         if not articles:
             raise ValueError("Нет записей с заголовком, ссылкой и датой")
         source.update(ok=True, count=len(articles), lastPublishedAt=max(a["publishedAt"] for a in articles))
+        if response_validators:
+            source["feedValidators"] = response_validators
     except urllib.error.HTTPError as error:
-        source.update(ok=False, count=0, error=str(error))
-        if kind in {"dzen", "google"} and error.code == 429:
-            source.update(deferred=True, error="Проверка отложена: источник ограничил запросы")
-        else:
-            print(f"Не удалось получить ленту {label}: {error}", file=sys.stderr)
         articles = []
+        if error.code == 304 and validators:
+            source.update(previous)
+        else:
+            source.update(ok=False, count=0, error=str(error))
+            if kind in {"dzen", "google"} and error.code == 429:
+                source.update(deferred=True, error="Проверка отложена: источник ограничил запросы")
+            else:
+                print(f"Не удалось получить ленту {label}: {error}", file=sys.stderr)
     except (OSError, EOFError, HTTPException, ET.ParseError, ValueError) as error:
         print(f"Не удалось получить ленту {label}: {error}", file=sys.stderr)
         source.update(ok=False, count=0, error=str(error))
@@ -974,14 +996,29 @@ def filter_snapshot_sources(snapshot: dict) -> dict:
 
 def collect(
     now: datetime, existing: dict, platform: str = "", source_url: str = "",
+    *, incremental: bool = False, on_batch=None,
 ) -> tuple[dict[str, list[dict]], list[dict]]:
     selected = select_sources(platform, source_url)
-    deadline = time.monotonic() + COLLECTION_WINDOW_SECONDS
+    deadline = time.monotonic() + (INCREMENTAL_WINDOW_SECONDS if incremental else COLLECTION_WINDOW_SECONDS)
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     feeds: dict[str, list[dict]] = {name: [] for name in FEED_NAMES}
+    known_urls = {
+        canonical_url(article["url"]): article.get("sourceModifiedAt")
+        for articles in existing.get("feeds", {}).values() for article in articles
+    } if incremental else {}
+
+    def add_article(batch, article, *, official=False):
+        if article["publishedAt"][:10] < cutoff[:10]:
+            return
+        if incremental:
+            url = canonical_url(article["url"])
+            if url in known_urls and (not official or known_urls[url] == article.get("sourceModifiedAt")):
+                return
+        append_article(batch, article, official=official)
+
     official, sources = collect_official(existing, cutoff[:10], selected["official"], deadline) if selected["official"] else ([], [])
     for article in official:
-        append_article(feeds, article, official=True)
+        add_article(feeds, article, official=True)
     media_sites = catalog_publication_keys(configured_catalogs()) if selected["google"] else set()
     for query, _ in selected["google"]:
         url = google_url(query)
@@ -996,15 +1033,17 @@ def collect(
                 if publication_source_key(article.get("sourceUrl") or "") in media_sites
             ]
             for article in found:
-                if article["publishedAt"] < cutoff:
-                    continue
-                append_article(feeds, article)
+                add_article(feeds, article)
             sources.append({"name": f"Google News: {query}", "url": url, "ok": True, "count": len(found), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
             print(f"Google News RSS {query}: {len(found)}", file=sys.stderr)
         except (OSError, ET.ParseError, ValueError) as error:
             sources.append({"name": f"Google News: {query}", "url": url, "ok": False, "count": 0, "error": str(error), "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
             print(f"Не удалось получить Google News RSS {query}: {error}", file=sys.stderr)
         time.sleep(1)
+    if on_batch and sources:
+        for source in sources:
+            source["type"] = "Google News" if source["url"].startswith(GOOGLE_RSS) else "Официальный сайт"
+        on_batch("Официальные сайты и Google News", feeds, sources)
     publishers = selected["media"]
     direct = [row for row in publishers if row[3] not in {"google", "dzen"}]
     indexed = [row for row in publishers if row[3] == "google"]
@@ -1034,7 +1073,7 @@ def collect(
             if previous.get("lastPublishedAt"):
                 source["lastPublishedAt"] = previous["lastPublishedAt"]
         audience = audience_metrics(profile, found, checked)
-        if not found and not profile:
+        if (incremental and previous.get("audience")) or (not found and not profile):
             audience = previous.get("audience", {})
         if audience:
             source["audience"] = audience
@@ -1048,7 +1087,17 @@ def collect(
         if time.monotonic() >= deadline:
             return social_result(label, url, [], {}, "Проверка отложена: истекло время сбора Telegram", deferred=True)
         try:
-            found, profile = collect_telegram_channel(label, channel, now - timedelta(days=2))
+            recent_cutoff = now - timedelta(days=2)
+            if incremental:
+                last_published = previous_sources.get(url, {}).get("lastPublishedAt")
+                if last_published:
+                    try:
+                        last_seen = datetime.fromisoformat(last_published.replace("Z", "+00:00"))
+                        if last_seen.utcoffset() is not None and last_seen <= now:
+                            recent_cutoff = max(now - timedelta(days=120), last_seen - TELEGRAM_OVERLAP)
+                    except ValueError:
+                        pass
+            found, profile = collect_telegram_channel(label, channel, recent_cutoff)
             previous_audience = previous_sources.get(url, {}).get("audience", {})
             expected_id = TELEGRAM_CHANNEL_IDS.get(channel.casefold()) or previous_audience.get("profileId")
             observed_id = profile.get("profileId")
@@ -1117,14 +1166,6 @@ def collect(
         except (OSError, EOFError, HTTPException, ValueError) as error:
             return social_result(label, url, [], {}, str(error))
 
-    def add_social_results(results) -> None:
-        for found, source in results:
-            sources.append(source)
-            for article in found:
-                if article["publishedAt"] < cutoff:
-                    continue
-                append_article(feeds, article)
-
     def read_shared_feed(
         row: tuple[str, str, str, str], limited: Event | None = None, provider: str = "",
     ) -> tuple[list[dict], dict]:
@@ -1136,14 +1177,15 @@ def collect(
                         "ok": False, "deferred": True, "count": 0, "checkedAt": checked,
                         "error": f"Проверка отложена: {provider} ограничил запросы" if rate_limited
                         else "Проверка отложена: истекло время сбора"}
-        articles, status = read_publisher(row)
+        articles, status = read_publisher(row, previous=previous_sources.get(row[2]) if incremental else None)
         if limited is not None and status.get("deferred"):
             limited.set()
         return articles, status
 
     def social_priority(url: str) -> tuple[bool, str]:
         previous = previous_sources.get(url, {})
-        return not previous.get("deferred", False), previous.get("checkedAt", "")
+        retry_first = not incremental and not previous.get("deferred", False)
+        return retry_first, previous.get("checkedAt", "")
 
     telegram_channels = sorted(selected["telegram"], key=lambda row: social_priority(f"https://t.me/s/{row[1]}"))
     vk_communities = sorted(selected["vk"], key=lambda row: social_priority(f"https://vk.ru/{row[1]}"))
@@ -1151,6 +1193,18 @@ def collect(
     direct_publishers = sorted(direct, key=lambda row: social_priority(row[2]))
     dzen_channels = sorted(dzen, key=lambda row: social_priority(row[2]))
     indexed_publishers = sorted(indexed, key=lambda row: social_priority(row[2]))
+    def finish_vk(results):
+        results = list(results)
+        retry_indices = [i for i, (_, source) in enumerate(results) if not source["ok"] and not source.get("deferred")]
+        if not retry_indices or incremental or vk_limited.is_set() or time.monotonic() >= deadline:
+            return results
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            retries = pool.map(read_vk, (vk_communities[i] for i in retry_indices))
+            for i, result in zip(retry_indices, retries):
+                if not result[1].get("deferred"):
+                    results[i] = result
+        return results
+
     with (
         ThreadPoolExecutor(max_workers=10) as direct_pool,
         ThreadPoolExecutor(max_workers=4) as indexed_pool,
@@ -1158,40 +1212,39 @@ def collect(
         ThreadPoolExecutor(max_workers=6) as telegram_pool,
         ThreadPoolExecutor(max_workers=5) as vk_pool,
         ThreadPoolExecutor(max_workers=5) as instagram_pool,
+        ThreadPoolExecutor(max_workers=4) as batches,
     ):
         direct_results = direct_pool.map(read_shared_feed, direct_publishers)
         indexed_results = indexed_pool.map(lambda row: read_shared_feed(row, google_limited, "Google News"), indexed_publishers)
         dzen_results = dzen_pool.map(lambda row: read_shared_feed(row, dzen_limited, "Дзен"), dzen_channels)
         telegram_results = telegram_pool.map(read_telegram, telegram_channels)
         instagram_results = instagram_pool.map(read_instagram, instagram_pages)
-        vk_results = list(vk_pool.map(read_vk, vk_communities))
-
-        for articles, source in chain(direct_results, indexed_results, dzen_results):
-            sources.append(source)
-            for article in articles:
-                if article["publishedAt"][:10] < cutoff[:10]:
+        vk_results = vk_pool.map(read_vk, vk_communities)
+        pending = {
+            batches.submit(list, chain(direct_results, indexed_results, dzen_results)): "СМИ / RSS",
+            batches.submit(list, telegram_results): "Telegram",
+            batches.submit(list, instagram_results): "Instagram",
+            batches.submit(finish_vk, vk_results): "VK",
+        }
+        for future in as_completed(pending):
+            batch_feeds = {name: [] for name in FEED_NAMES}
+            batch_sources = []
+            for articles, source in future.result():
+                source.setdefault("type", pending[future])
+                previous = previous_sources.get(source["url"], {})
+                if incremental and source.get("deferred") and previous:
                     continue
-                append_article(feeds, article)
-
-        add_social_results(telegram_results)
-        add_social_results(instagram_results)
-    retry_indices = [i for i, (_, source) in enumerate(vk_results) if not source["ok"] and not source.get("deferred")]
-    if retry_indices and not vk_limited.is_set() and time.monotonic() < deadline:
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            retries = pool.map(read_vk, (vk_communities[i] for i in retry_indices))
-            for i, result in zip(retry_indices, retries):
-                if not result[1].get("deferred"):
-                    vk_results[i] = result
-
-    add_social_results(vk_results)
-    for source in sources:
-        if "type" in source:
-            continue
-        host = urllib.parse.urlparse(source["url"]).hostname or ""
-        if host == "www.instagram.com":
-            source["type"] = "Instagram"
-            continue
-        source["type"] = "Telegram" if host == "t.me" else "VK" if host == "vk.ru" else "Google News" if host == "news.google.com" else "Официальный сайт" if source["url"].endswith("sitemap.xml") else "СМИ / RSS"
+                last_published = previous.get("lastPublishedAt")
+                if last_published and last_published > source.get("lastPublishedAt", ""):
+                    source["lastPublishedAt"] = last_published
+                batch_sources.append(source)
+                for article in articles:
+                    add_article(batch_feeds, article)
+            for topic, articles in batch_feeds.items():
+                feeds[topic].extend(articles)
+            sources.extend(batch_sources)
+            if on_batch and batch_sources:
+                on_batch(pending[future], batch_feeds, batch_sources)
     return feeds, sources
 
 
@@ -1301,9 +1354,13 @@ def main() -> None:
     parser.add_argument("--platform", default="")
     parser.add_argument("--source", default="")
     parser.add_argument("--request-id", default="")
+    parser.add_argument("--incremental", action="store_true")
+    parser.add_argument("--publish-with", type=Path)
     args = parser.parse_args()
     if args.request_id and (not args.platform or not re.fullmatch(r"[a-f0-9-]{36}", args.request_id)):
         parser.error("Неверный идентификатор выборочного сбора")
+    if args.incremental and (args.platform or args.migrate_existing):
+        parser.error("Быстрый сбор запускается отдельно от проверки одной площадки и миграции")
     now = datetime.now(timezone.utc)
     existing = filter_snapshot_sources(load_snapshot(DATABASE, OUTPUT))
     if args.migrate_existing:
@@ -1314,38 +1371,63 @@ def main() -> None:
         save_snapshot(DATABASE, OUTPUT, existing, updated)
         print("Темы и тональность архива обновлены без изменения времени сбора")
         return
+    cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
+    keep_from = (now - timedelta(days=31)).date().isoformat()
+    previous_feeds = backfill_object_feeds(existing.get("feeds", {}))
+    combined = {source["url"]: source for source in existing.get("sources", [])}
+    previous_full = existing.get("fullUpdatedAt", existing.get("updatedAt"))
+    last_written = datetime.fromisoformat(existing["updatedAt"].replace("Z", "+00:00")) if existing.get("updatedAt") else None
+    checkpoints = {name: [] for name in FEED_NAMES}
+
+    def publish(batches, catalog, label, *, full=False, receipt=None):
+        nonlocal last_written
+        finished = datetime.now(timezone.utc).replace(microsecond=0)
+        if last_written is not None:
+            finished = max(finished, last_written + timedelta(seconds=1))
+        updated = finished.isoformat(timespec="seconds").replace("+00:00", "Z")
+        feeds = merge_feeds(previous_feeds, batches, cutoff, keep_from)
+        receipts = existing.get("sourceRefreshes", [])
+        if receipt:
+            receipts = [receipt, *[row for row in receipts if row["id"] != receipt["id"]][:39]]
+        save_snapshot(DATABASE, OUTPUT, {
+            "schemaVersion": 1,
+            "updatedAt": updated,
+            "fullUpdatedAt": updated if full else previous_full,
+            "sources": catalog,
+            "feeds": feeds,
+            "sourceRefreshes": receipts,
+        }, updated)
+        last_written = finished
+        if args.publish_with:
+            subprocess.run(["bash", str(args.publish_with), label], check=True)
+        return feeds
+
+    def publish_batch(label, feeds, sources):
+        for topic, articles in feeds.items():
+            checkpoints[topic].extend(articles)
+        combined.update((source["url"], source) for source in sources)
+        if any(feeds.values()):
+            publish(checkpoints, list(combined.values()), f"News: {label}")
+
     try:
-        new, sources = collect(now, existing, args.platform, args.source)
+        new, sources = collect(
+            now, existing, args.platform, args.source, incremental=args.incremental,
+            on_batch=publish_batch if args.publish_with and not args.platform else None,
+        )
     except ValueError as error:
         parser.error(str(error))
     success = sum(source["ok"] for source in sources)
     if success == 0 and not args.platform:
         raise SystemExit("Все источники недоступны; текущий снимок сохранён")
-    cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
-    keep_from = (now - timedelta(days=31)).date().isoformat()
-    previous_feeds = backfill_object_feeds(existing.get("feeds", {}))
-    feeds = merge_feeds(previous_feeds, new, cutoff, keep_from)
-    updated = now.isoformat(timespec="seconds").replace("+00:00", "Z")
-    data = {
-        "schemaVersion": 1,
-        "updatedAt": updated,
-        "fullUpdatedAt": updated,
-        "sources": sources,
-        "feeds": feeds,
-        "sourceRefreshes": existing.get("sourceRefreshes", []),
-    }
-    if args.platform:
-        combined = {source["url"]: source for source in existing.get("sources", [])}
-        combined.update((source["url"], source) for source in sources)
-        data["sources"] = list(combined.values())
-        data["fullUpdatedAt"] = existing.get("fullUpdatedAt", existing.get("updatedAt"))
-        if args.request_id:
-            receipt = {"id": args.request_id, "total": len(sources), "available": success,
-                       "deferred": sum(bool(source.get("deferred")) for source in sources)}
-            history = [row for row in data["sourceRefreshes"] if row["id"] != args.request_id]
-            data["sourceRefreshes"] = [receipt, *history[:39]]
-    finished_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    save_snapshot(DATABASE, OUTPUT, data, finished_at)
+    full = not (args.platform or args.incremental)
+    combined.update((source["url"], source) for source in sources)
+    catalog = [combined[source["url"]] for source in sources] if full else list(combined.values())
+    receipt = None
+    if args.request_id:
+        receipt = {"id": args.request_id, "total": len(sources), "available": success,
+                   "deferred": sum(bool(source.get("deferred")) for source in sources)}
+    label = "Full news scan" if full else "News source refresh" if args.platform else "Incremental news scan"
+    feeds = publish(new, catalog, label, full=full, receipt=receipt)
     counts = "; ".join(f"{FEED_NAMES[name]}: {len(articles)}" for name, articles in feeds.items())
     print(f"{counts}; доступных источников: {success}")
 

@@ -7,14 +7,130 @@ from datetime import datetime, timedelta, timezone
 from http.client import IncompleteRead
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Event
 from unittest.mock import patch
 from urllib.error import HTTPError
 
 from scripts import news_store
+from scripts import recover_collections
 from scripts import update_news as news
 
 
 class NewsFeedTest(unittest.TestCase):
+    def test_quick_scan_reuses_old_post_and_keeps_a_telegram_overlap(self):
+        now = datetime(2026, 12, 11, 12, tzinfo=timezone.utc)
+        previous = {"url": "https://t.me/s/channel", "lastPublishedAt": "2026-12-11T09:00:00Z",
+                    "audience": {"medianViews": 25}}
+        known = {"url": "https://t.me/channel/7", "publishedAt": "2026-12-11T09:00:00Z",
+                 "title": "Каток открыт", "engagement": {"views": 10}}
+        live = [{**known, "engagement": {"views": 99}}, {**known, "url": "https://t.me/channel/8"}]
+        with (
+            patch.object(news, "TELEGRAM_CHANNELS", (("Канал", "channel"),)),
+            patch.object(news, "collect_telegram_channel", return_value=(live, {})) as telegram,
+        ):
+            feeds, statuses = news.collect(now, {"sources": [previous], "feeds": {"rinks": [known]}},
+                                          "telegram", incremental=True)
+        telegram.assert_called_once_with("Канал", "channel", now.replace(hour=3))
+        self.assertEqual([article["url"] for article in feeds["rinks"]], ["https://t.me/channel/8"])
+        self.assertEqual(statuses[0]["audience"], previous["audience"])
+
+    def test_rss_not_modified_keeps_source_available_and_skips_parsing(self):
+        row = ("Газета", "https://example.ru/", "https://example.ru/feed", "rss")
+        previous = {"ok": True, "count": 12, "lastPublishedAt": "2026-12-11T09:00:00Z",
+                    "feedValidators": {"ETag": '"unchanged"'}}
+        unchanged = HTTPError(row[2], 304, "Not Modified", {}, None)
+        with (
+            patch.object(news.urllib.request, "urlopen", side_effect=unchanged) as fetch,
+            patch.object(news, "parse_feed") as parse,
+        ):
+            articles, source = news.read_publisher(row, previous=previous)
+        self.assertEqual(fetch.call_args.args[0].get_header("If-none-match"), '"unchanged"')
+        self.assertEqual(articles, [])
+        self.assertTrue(source["ok"])
+        self.assertEqual(source["lastPublishedAt"], previous["lastPublishedAt"])
+        self.assertEqual(source["count"], 12)
+        parse.assert_not_called()
+
+    def test_ready_telegram_batch_is_delivered_before_blocked_vk(self):
+        released = Event()
+        observed = []
+        article = {"id": "test", "title": "Каток открыт", "url": "https://t.me/channel/1",
+                   "publishedAt": "2026-12-11T09:00:00Z"}
+
+        def checkpoint(label, feeds, sources):
+            observed.append(label)
+            if label == "Telegram":
+                self.assertEqual(feeds["rinks"], [article])
+                self.assertEqual(sources[0]["type"], "Telegram")
+                released.set()
+
+        def read_vk(_):
+            self.assertTrue(released.wait(timeout=3), "Telegram должен опубликоваться до завершения VK")
+            return b""
+
+        with (
+            patch.multiple(news, PUBLISHER_FEEDS=(), ADDITIONAL_PUBLISHERS=(), GOOGLE_QUERIES=(),
+                           OFFICIAL_SITEMAPS=(), INSTAGRAM_PROFILES=(),
+                           TELEGRAM_CHANNELS=(("Канал", "channel"),), VK_COMMUNITIES=(("VK", "test"),)),
+            patch.object(news, "collect_telegram_channel", return_value=([article], {})),
+            patch.object(news, "fetch", side_effect=read_vk),
+            patch.object(news, "vk_prefetch", return_value=[]),
+        ):
+            _, statuses = news.collect(datetime(2026, 12, 11, 12, tzinfo=timezone.utc), {},
+                                       incremental=True, on_batch=checkpoint)
+        self.assertEqual(observed, ["Telegram", "VK"])
+        self.assertEqual(len(statuses), 2)
+
+    def test_checkpoint_publishes_to_sqlite_before_full_scan_is_marked_complete(self):
+        previous = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat(timespec="seconds").replace("+00:00", "Z")
+        article = {"id": "telegram", "title": "Каток открыт", "url": "https://t.me/first/1",
+                   "source": "Канал", "sourceUrl": "https://t.me/first", "publishedAt": previous,
+                   "via": "Telegram", "sentiment": "neutral"}
+        telegram = {"name": "Канал", "url": "https://t.me/s/first", "type": "Telegram",
+                    "checkedAt": previous, "ok": True, "count": 1}
+        vk = {**telegram, "type": "VK", "url": "https://vk.ru/other"}
+        batch = {"rinks": [article]}
+        with TemporaryDirectory() as work:
+            db, export = Path(work) / "news.sqlite3", Path(work) / "news-data.json"
+            news_store.save_snapshot(db, export, {"updatedAt": previous, "sources": [telegram, vk],
+                                                   "feeds": {"rinks": []}}, previous)
+
+            def collect(now, existing, platform, source, *, incremental, on_batch):
+                on_batch("Telegram", batch, [telegram])
+                checkpoint = news_store.load_snapshot(db, export)
+                self.assertEqual(checkpoint["fullUpdatedAt"], previous)
+                self.assertEqual(checkpoint["feeds"]["rinks"], [article])
+                self.assertIn(vk, checkpoint["sources"])
+                return batch, [telegram, vk]
+
+            with (
+                patch.multiple(news, DATABASE=db, OUTPUT=export, TELEGRAM_CHANNELS=(("Канал", "first"),),
+                               VK_COMMUNITIES=(("VK", "other"),)),
+                patch.object(news, "collect", side_effect=collect),
+                patch.object(news.subprocess, "run") as publish,
+                patch.object(sys, "argv", ["update_news.py", "--publish-with", "publish.sh"]),
+            ):
+                news.main()
+            self.assertEqual(publish.call_count, 2)
+            snapshot = news_store.load_snapshot(db, export)
+            self.assertGreater(snapshot["fullUpdatedAt"], previous)
+            self.assertEqual(snapshot["feeds"]["rinks"], [article])
+
+    def test_recovery_reserves_slots_and_distinguishes_full_and_quick_scans(self):
+        def local(hour, minute):
+            return datetime(2026, 12, 11, hour, minute, tzinfo=recover_collections.MOSCOW)
+
+        with TemporaryDirectory() as work:
+            snapshot = Path(work) / "news-data.json"
+            snapshot.write_text(json.dumps({"updatedAt": local(10, 0).isoformat(),
+                                            "fullUpdatedAt": local(7, 0).isoformat()}))
+            mode = recover_collections.news_recovery_mode
+            self.assertIsNone(mode(local(5, 23), snapshot))
+            self.assertIsNone(mode(local(10, 23), snapshot))
+            self.assertEqual(mode(local(11, 23), snapshot), "incremental")
+            self.assertIsNone(mode(local(18, 23), snapshot))
+            self.assertEqual(mode(local(19, 23), snapshot), "full")
+
     def test_vk_posts_belong_to_verified_community(self):
         publication = {"text": "Каток открыт", "id": 8, "date": 1796851200}
         cache = [{"method": "wall.get", "response": {"items": [
