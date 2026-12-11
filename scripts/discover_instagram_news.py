@@ -29,9 +29,33 @@ RECEIPT = news.DATABASE.with_name("instagram-discovery.json")
 API = "https://api.apify.com/v2"
 ACTOR = "themineworks~instagram-keyword-posts-scraper"
 MAX_CREDIT = 0.10
-KEYWORDS = tuple(dict.fromkeys(
-    query.removesuffix(" when:30d") for query, _ in news.GOOGLE_QUERIES
-))
+QUERY_VARIANTS = {
+    "luzhniki": "Лужники",
+    "лужникиарена": "спортивная арена Лужники",
+    "олимпийскийкомплекслужники": "Лужники",
+    "катоклужники": "каток Лужники",
+    "катоквмоскве": "каток в Москве",
+    "гумкаток": "ГУМ-каток",
+    "вднхкаток": "каток ВДНХ",
+    "аквалужники": "аквакомплекс Лужники",
+    "aqualuzhniki": "аквакомплекс Лужники",
+    "аквапаркмосква": "аквапарк Москва",
+    "мореон": "аквапарк Мореон",
+    "бсалужники": "стадион Лужники",
+    "стадионлужники": "стадион Лужники",
+    "лукойларена": "Лукойл Арена",
+    "вэбарена": "ВЭБ Арена",
+    "теннислужники": "теннис Лужники",
+    "tennisluzhniki": "теннис Лужники",
+    "теннисныекорты": "теннисные корты",
+    "экскурсиивлужниках": "экскурсии в Лужниках",
+    "экскурсиимосква": "экскурсии в Москве",
+}
+KEYWORDS = tuple(dict.fromkeys((
+    *(query.removesuffix(" when:30d") for query, _ in news.GOOGLE_QUERIES),
+    *QUERY_VARIANTS,
+)))
+VARIANT_PATTERN = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, QUERY_VARIANTS)) + r")(?!\w)", re.I)
 INSTAGRAM_HOSTS = {"instagram.com", "www.instagram.com"}
 POST_PATH = re.compile(r"/(?:p|reels?|tv)/([a-zA-Z0-9_-]+)/?")
 HANDLE = re.compile(r"[a-z0-9._]{1,30}")
@@ -65,7 +89,8 @@ def search_today(token):
         "timeout": 180,
         "maxTotalChargeUsd": MAX_CREDIT,
         "forcePermissionLevel": "LIMITED_PERMISSIONS",
-        "fields": "_type,keywords_requested,keywords_with_own_page,stopped_early,shortfall_reason,"
+        "fields": "_type,keywords_requested,keywords_with_own_page,keywords_via_google,keywords_no_results,"
+                  "posts_seen,posts_delivered,filtered_by_date,stopped_early,shortfall_reason,"
                   "shortCode,url,caption,likesCount,commentsCount,videoPlayCount,"
                   "timestamp,timestampIsExact,ownerUsername,ownerId",
     })
@@ -122,7 +147,8 @@ def parse_result(row, now):
     caption = raw_caption.strip()
     display_text = " ".join(caption.split())
     # Read a caption's CamelCase hashtags like ordinary words when checking the topic.
-    match_text = re.sub(r"#[\w]+", lambda tag: re.sub(r"(?<=[а-яёa-z])(?=[А-ЯЁA-Z])", " ", tag[0]), display_text)
+    match_text = VARIANT_PATTERN.sub(lambda term: QUERY_VARIANTS.get(term[0].casefold(), term[0]), display_text)
+    match_text = re.sub(r"#[\w]+", lambda tag: re.sub(r"(?<=[а-яёa-z])(?=[А-ЯЁA-Z])", " ", tag[0]), match_text)
     return handle.lower(), profile_id, address[0], {
         "id": hashlib.sha256(address[1].encode()).hexdigest()[:20],
         "title": display_text[:220] + ("…" if len(display_text) > 220 else ""),
@@ -270,10 +296,21 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def should_search(day, receipt):
+    if not receipt or receipt.get("date") != day:
+        return True
+    return (
+        receipt.get("matchedNewPosts") == 0
+        and not receipt.get("retriedWithNewKeywords")
+        and receipt.get("keywordSet") != list(KEYWORDS)
+    )
+
+
 def main():
     now = datetime.now(timezone.utc)
     day = now.astimezone(MOSCOW).date().isoformat()
-    if RECEIPT.exists() and json.loads(RECEIPT.read_text(encoding="utf-8")).get("date") == day:
+    previous = json.loads(RECEIPT.read_text(encoding="utf-8")) if RECEIPT.exists() else {}
+    if not should_search(day, previous):
         print(f"Поиск Instagram за {day} уже выполнен")
         return
     token = os.environ.get("APIFY_TOKEN")
@@ -293,10 +330,24 @@ def main():
         if new_sources:
             write_json(CATALOG, catalog)
     summary = next(row for row in rows if isinstance(row, dict) and row.get("_type") == "summary")
-    receipt = {"date": now.astimezone(MOSCOW).date().isoformat(), "checkedAt": utc_stamp(now),
-               "keywords": len(KEYWORDS), "keywordsWithSearchPages": summary.get("keywords_with_own_page"),
-               "searchStoppedEarly": summary.get("stopped_early"),
-               "matchedNewPosts": candidates, "addedPosts": added, "addedSources": new_sources}
+    receipt = {
+        "date": now.astimezone(MOSCOW).date().isoformat(),
+        "checkedAt": utc_stamp(now),
+        "keywords": len(KEYWORDS),
+        "keywordSet": list(KEYWORDS),
+        "retriedWithNewKeywords": previous.get("date") == day,
+        "keywordsWithSearchPages": summary.get("keywords_with_own_page"),
+        "keywordsViaGoogle": summary.get("keywords_via_google"),
+        "keywordsWithoutResults": summary.get("keywords_no_results"),
+        "postsSeen": summary.get("posts_seen"),
+        "postsReturned": sum(isinstance(row, dict) and not row.get("_type") for row in rows),
+        "filteredByProviderDate": summary.get("filtered_by_date"),
+        "searchStoppedEarly": summary.get("stopped_early"),
+        "providerShortfall": summary.get("shortfall_reason"),
+        "matchedNewPosts": candidates,
+        "addedPosts": added,
+        "addedSources": new_sources,
+    }
     write_json(RECEIPT, receipt)
     print(json.dumps(receipt, ensure_ascii=False))
 

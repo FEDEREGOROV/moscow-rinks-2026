@@ -48,9 +48,39 @@ class InstagramDiscoveryTests(unittest.TestCase):
             discovery.search_today("test")
         args, kwargs = api.call_args
         self.assertIn("maxTotalChargeUsd=0.1", args[1])
-        self.assertEqual(set(kwargs["payload"]["keywords"]), {
+        keywords = kwargs["payload"]["keywords"]
+        self.assertEqual(len(keywords), len(set(keywords)))
+        self.assertTrue({
             phrase.removesuffix(" when:30d") for phrase, _ in discovery.news.GOOGLE_QUERIES
-        })
+        }.issubset(keywords))
+        self.assertTrue({"luzhniki", "катоклужники", "аквалужники", "бсалужники",
+                         "теннислужники", "экскурсиивлужниках"}.issubset(keywords))
+
+    def test_compact_hashtags_and_transliteration_keep_original_caption(self):
+        for caption, expected in (
+            ("Сегодня открылись #катоклужники", {"luzhniki", "rinks"}),
+            ("Семейный отдых #AquaLuzhniki", {"luzhniki", "aquaparks"}),
+            ("Новый сезон на #БСАЛужники", {"luzhniki", "bsa"}),
+            ("Турнир #TennisLuzhniki", {"luzhniki", "tennis"}),
+            ("Регистрация на #экскурсиивлужниках", {"luzhniki", "excursions"}),
+            ("Ремонт по адресу myluzhniki", set()),
+        ):
+            with self.subTest(caption=caption):
+                article = discovery.parse_result(result(caption=caption), NOW)[-1]
+                feeds = {topic: [] for topic in discovery.news.FEED_NAMES}
+                discovery.news.append_article(feeds, article)
+                self.assertEqual({name for name, posts in feeds.items() if posts}, expected)
+                self.assertEqual(article["description"], caption)
+
+    def test_zero_result_can_be_retried_once_with_changed_keywords(self):
+        previous = {"date": "2026-12-11", "keywords": 15, "matchedNewPosts": 0}
+        self.assertTrue(discovery.should_search("2026-12-11", previous))
+        self.assertFalse(discovery.should_search("2026-12-11", {
+            **previous, "keywordSet": list(discovery.KEYWORDS),
+        }))
+        self.assertFalse(discovery.should_search("2026-12-11", {**previous, "retriedWithNewKeywords": True}))
+        self.assertFalse(discovery.should_search("2026-12-11", {**previous, "matchedNewPosts": 1}))
+        self.assertTrue(discovery.should_search("2026-12-12", previous))
 
     def test_does_not_run_on_paid_plan_or_insufficient_credit(self):
         for price, used, calls in ((30, 0, 1), (0, 4.99, 2)):
