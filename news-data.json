@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T21:41:49Z",
+  "updatedAt": "2026-12-11T22:57:29Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-11T21:02:03Z",
+      "checkedAt": "2026-12-11T22:56:57Z",
       "ok": true,
       "count": 29
     },
@@ -14,7 +14,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-11T21:02:15Z",
+      "checkedAt": "2026-12-11T22:57:05Z",
       "ok": true,
       "count": 38
     },
@@ -22,23 +22,23 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:18Z",
+      "checkedAt": "2026-12-11T22:57:07Z",
       "ok": true,
-      "count": 66
+      "count": 68
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:19Z",
+      "checkedAt": "2026-12-11T22:57:09Z",
       "ok": true,
-      "count": 65
+      "count": 62
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:21Z",
+      "checkedAt": "2026-12-11T22:57:10Z",
       "ok": true,
       "count": 71
     },
@@ -46,23 +46,23 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:22Z",
+      "checkedAt": "2026-12-11T22:57:12Z",
       "ok": true,
-      "count": 70
+      "count": 71
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:24Z",
+      "checkedAt": "2026-12-11T22:57:13Z",
       "ok": true,
-      "count": 75
+      "count": 74
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:25Z",
+      "checkedAt": "2026-12-11T22:57:15Z",
       "ok": true,
       "count": 46
     },
@@ -70,39 +70,39 @@
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:27Z",
+      "checkedAt": "2026-12-11T22:57:16Z",
       "ok": true,
-      "count": 22
+      "count": 20
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:28Z",
+      "checkedAt": "2026-12-11T22:57:18Z",
       "ok": true,
-      "count": 37
+      "count": 38
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:30Z",
+      "checkedAt": "2026-12-11T22:57:19Z",
       "ok": true,
-      "count": 4
+      "count": 5
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:31Z",
+      "checkedAt": "2026-12-11T22:57:20Z",
       "ok": true,
-      "count": 50
+      "count": 52
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:40Z",
+      "checkedAt": "2026-12-11T22:57:22Z",
       "ok": true,
       "count": 30
     },
@@ -110,15 +110,15 @@
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:41Z",
+      "checkedAt": "2026-12-11T22:57:23Z",
       "ok": true,
-      "count": 43
+      "count": 44
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:43Z",
+      "checkedAt": "2026-12-11T22:57:25Z",
       "ok": true,
       "count": 8
     },
@@ -126,15 +126,15 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:44Z",
+      "checkedAt": "2026-12-11T22:57:26Z",
       "ok": true,
-      "count": 51
+      "count": 48
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-11T21:02:46Z",
+      "checkedAt": "2026-12-11T22:57:28Z",
       "ok": true,
       "count": 11
     },
@@ -1090191,6 +1090191,16 @@
         }
       },
       {
+        "id": "556dbb2df0b0fd327518",
+        "title": "На красноярском стадионе «Локомотив» начали заливать лёд",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9Jb3AyeUxWMXd0QnRJVEhOOGhjYWp3ci02aUp5bkpSUVB6YXFDNEE5ZHlVM3Via3g1YlM4eFp3STR6TGdYQjllNHhWVVMyaEwzYV93cU5oekVzdFF4?oc=5",
+        "source": "Redyarsk.Ru",
+        "sourceUrl": "https://www.redyarsk.ru",
+        "publishedAt": "2026-11-12T13:56:35Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "ccf8f4f5e15255ca7de1",
         "title": "Когда откроются катки в Москве в сезоне 2026/2027",
         "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE11WVNENnl3Wk5xd0tfZHBnS3F1RFVleHpPcDhSZkhwTTRFbkFtcFVTUWExaHNTYnZkY1NWSHBCcEtqOHgtRzA4X0xpS21pYzZMM3ZZNzg0a0NBck1ldTZuS3Aya3pNYXlk?oc=5",
@@ -1097652,6 +1097662,16 @@
           "forwards": 0,
           "comments": 0
         }
+      },
+      {
+        "id": "db7135ff62ac2780c783",
+        "title": "Аренда участка под аквапарк закончится в 2030",
+        "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9rWV9YUXFQdU50M2lsYnhuWlNxSTRxM3NSRTdrLV9xSUtXOGxoTklYRmxRNjVESEZQcEowVVZzNk1Bd9IBQEFVX3lxTE9KNE9MRzVCRURzdlJlX1NOejVLYThGM1M4WGV5aFFKaXJDbmRFUTdHRGlXdnoxQWhZRDlPNUxhcUM?oc=5",
+        "source": "Dela.ru",
+        "sourceUrl": "https://dela.ru",
+        "publishedAt": "2026-11-26T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "67d0c08c8bbb6b159ea1",
@@ -1161790,6 +1161810,16 @@
         }
       },
       {
+        "id": "556dbb2df0b0fd327518",
+        "title": "На красноярском стадионе «Локомотив» начали заливать лёд",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9Jb3AyeUxWMXd0QnRJVEhOOGhjYWp3ci02aUp5bkpSUVB6YXFDNEE5ZHlVM3Via3g1YlM4eFp3STR6TGdYQjllNHhWVVMyaEwzYV93cU5oekVzdFF4?oc=5",
+        "source": "Redyarsk.Ru",
+        "sourceUrl": "https://www.redyarsk.ru",
+        "publishedAt": "2026-11-12T13:56:35Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "fe3cacff7a24a2280d12",
         "title": "⚽ Главное событие российского футбола сегодня! 12 ноября сборная России проведёт товарищеский матч против сборной Узбекистана. Встреча состоится в Ташкенте на стадионе «Пахтакор», начало — в 18:00 по московскому времени.…",
         "url": "https://t.me/Interesi_Sporta/1785",
@@ -1179541,6 +1179571,16 @@
         "id": "23fa8e5695415702fa4a",
         "title": "Потапова отреагировала на новость о критике со стороны главы Федерации тенниса Австрии: «Поднимаю охваты, дорого»",
         "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWmo3YkliYlBHU2pfbjVqMWhPQTVSMDNxT2FiS3FOUGR6NTJiSGh1WXY0cHFwWnR6MFB6U1dyeERkR3NOa3ZwQzBhR0tKTTkzYTNoNFJ0cjdVamY3VmRYX2xPbUZ6SzBwV2xhb1VnUjBKYW54LWJQTGhNb2U4WEtWZlVqTnhNQ29FTlBMcHNjWHVXNzZyX2R0YTEzdWktOGdkWk9ETHZ5bkRPeVo2bWVjd1FUamMwTXQ0dnJVZmNzLTZtaUxhaWY5RnJsSTd4QmY1NG5CYk5QUEpFNV9GU3JZYkRIWdIB6AFBVV95cUxPN2ZoR0FmMTQxdjZMVGhVNUwtd0xpYjdrbFM5UzN1TXk0Ry1oZXlSN0RraEJnYXhKVXUyYnlXRHVQS29nYkt3dzE3ZXNRZWZFcmRZUVhoZ3J4MkxtOWhfWnJQbUVNN21DTTV3eHhTQnI1elpJQTUxOGRLMWxxRzJVVlk0RmtJUi1jckxZazhEU05ZQnJva25zLVNSQ0EtOUVyLVRGcFB5Z1R2T3R3aVJtZTI3Z2wzaUJWTTktMzhlamlndVk5MGQ0aXpSeGtrUWN1MkoyY3lWNnl3cE9sQ19hS1plR1k3Rlo4?oc=5",
+        "source": "Sport24.ru",
+        "sourceUrl": "https://sport24.ru",
+        "publishedAt": "2026-12-01T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "5cbd3f38822cbeebfd4f",
+        "title": "Потапова отреагировала на новость о критике со стороны главы Федерации тенниса Австрии: «Поднимаю охваты, дорого",
+        "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWmo3YkliYlBHU2pfbjVqMWhPQTVSMDNxT2FiS3FOUGR6NTJiSGh1WXY0cHFwWnR6MFB6U1dyeERkR3NOa3ZwQzBhR0tKTTkzYTNoNFJ0cjdVamY3VmRYX2xPbUZ6SzBwV2xhb1VnUjBKYW54LWJQTGhNb2U4WEtWZlVqTnhNQ29FTlBMcHNjWHVXNzZyX2R0YTEzdWktOGdkWk9ETHZ5bkRPeVo2bWVjd1FUamMwTXQ0dnJVZmNzLTZtaUxhaWY5RnJsSTd4QmY1NG5CYk5QUEpFNV9GU3JZYkRIWQ?oc=5",
         "source": "Sport24.ru",
         "sourceUrl": "https://sport24.ru",
         "publishedAt": "2026-12-01T08:00:00Z",
