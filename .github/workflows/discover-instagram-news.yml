@@ -1,0 +1,47 @@
+name: Discover Instagram news
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/discover-instagram-news.yml
+      - scripts/discover_instagram_news.py
+  schedule:
+    - cron: '30 20 * * *'
+      timezone: Europe/Moscow
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-news
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install HTML parser
+        run: python3 -m pip install beautifulsoup4
+      - name: Test date and publication filters
+        run: python3 -m unittest discover -s tests -p 'test_discover_instagram_news.py'
+      - name: Search today's Instagram publications
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: python3 scripts/discover_instagram_news.py
+      - name: Publish new posts and verified sources
+        run: |
+          git add .news-store/instagram-discovery.json .news-store/news.sqlite3 news-data.json news-instagram-sources.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Save daily Instagram search results'
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }

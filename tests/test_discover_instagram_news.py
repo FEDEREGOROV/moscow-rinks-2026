@@ -1,0 +1,107 @@
+import unittest
+from datetime import datetime, timezone
+from unittest.mock import patch
+
+from scripts import discover_instagram_news as discovery
+
+
+NOW = datetime(2026, 12, 11, 17, tzinfo=timezone.utc)
+
+
+def result(code="post123", caption="Открылись катки Москвы", **kwargs):
+    return {
+        "shortCode": code,
+        "url": f"https://instagram.com/reel/{code}/?igsh=tracking",
+        "caption": caption,
+        "timestamp": "2026-12-10T21:00:00Z",
+        "timestampIsExact": True,
+        "ownerUsername": "known",
+        "ownerId": "123",
+        "likesCount": 2,
+        **kwargs,
+    }
+
+
+class InstagramDiscoveryTests(unittest.TestCase):
+    def test_exact_moscow_date_and_direct_link(self):
+        article = discovery.parse_result(result(), NOW)[-1]
+        self.assertEqual(article["description"], "Открылись катки Москвы")
+        self.assertEqual(article["url"], "https://www.instagram.com/reel/post123/")
+        for fields in (
+            {"timestamp": "2026-12-10T20:59:59Z"},
+            {"timestamp": "2026-12-11T21:00:00Z"},
+            {"timestamp": "2026-12-11T16:00:00"},
+            {"timestamp": "2026-12-11T17:01:00Z"},
+            {"timestampIsExact": False},
+            {"url": "https://instagram.com/known/"},
+            {"url": "https://example.com/reel/post123/"},
+        ):
+            with self.subTest(fields=fields):
+                self.assertIsNone(discovery.parse_result(result(**fields), NOW))
+
+    def test_search_submits_all_configured_terms_with_free_credit_cap(self):
+        with patch.object(discovery, "apify_json", side_effect=[
+            {"data": {"plan": {"monthlyBasePriceUsd": 0, "monthlyUsageCreditsUsd": 5}}},
+            {"data": {"totalUsageCreditsUsdAfterVolumeDiscount": 2}},
+            [{"_type": "summary"}],
+        ]) as api:
+            discovery.search_today("test")
+        args, kwargs = api.call_args
+        self.assertIn("maxTotalChargeUsd=0.1", args[1])
+        self.assertEqual(set(kwargs["payload"]["keywords"]), {
+            phrase.removesuffix(" when:30d") for phrase, _ in discovery.news.GOOGLE_QUERIES
+        })
+
+    def test_does_not_run_on_paid_plan_or_insufficient_credit(self):
+        for price, used, calls in ((30, 0, 1), (0, 4.99, 2)):
+            with self.subTest(price=price, used=used), patch.object(discovery, "apify_json", side_effect=[
+                {"data": {"plan": {"monthlyBasePriceUsd": price, "monthlyUsageCreditsUsd": 5}}},
+                {"data": {"totalUsageCreditsUsdAfterVolumeDiscount": used}},
+            ]) as api:
+                with self.assertRaises(ValueError):
+                    discovery.search_today("test")
+                self.assertEqual(api.call_count, calls)
+
+    def test_publisher_requires_public_posts_and_exact_official_website_link(self):
+        site = "https://publisher.ru/"
+        sites = {"publisher": {site: "Московское издание"}}
+        with (
+            patch.object(discovery.news, "fetch_instagram_embed", return_value=b"profile"),
+            patch.object(discovery.news, "instagram_context", return_value={"owner_id": "123"}),
+            patch.object(discovery.news, "instagram_posts", return_value=(
+                [{"publishedAt": "2026-12-11T10:00:00Z"}], {"profileId": "123"}
+            )),
+            patch.object(discovery, "instagram_links", side_effect=[{"private"}, {"publisher"}]),
+        ):
+            self.assertIsNone(discovery.verify_publisher("publisher", "123", sites, "now"))
+            entry, status = discovery.verify_publisher("publisher", "123", sites, "now")
+        self.assertEqual(entry["listedAt"], site)
+        self.assertEqual(entry["country"], "RU")
+        self.assertTrue(status["ok"])
+
+    def test_adds_verified_publishers_and_uses_caption_topics_without_duplicates(self):
+        known = {"handle": "known", "profileId": "123", "country": "RU", "name": "Афиша"}
+        new = {"handle": "new", "profileId": "456", "country": "RU", "name": "Редакция"}
+        source = {"url": "https://www.instagram.com/new/", "ok": True}
+        archived = {"id": "existing", "via": "Instagram", "publishedAt": "2026-12-10T12:00:00Z",
+                    "url": "https://www.instagram.com/p/archived/"}
+        snapshot = {"feeds": {"rinks": [archived]}, "sources": []}
+        rows = [
+            result(), result(url="https://instagram.com/p/post123/"), result("archived"),
+            result("tennis", "Дворец тенниса", ownerUsername="new", ownerId="456"),
+            result("tennis2", "#ТеннисныеКорты", ownerUsername="new", ownerId="456"),
+            result("private", "Каток открыт", ownerUsername="person", ownerId="789"),
+            result("wrong-id", "Каток открыт", ownerId="999"),
+            result("off-topic", "Ремонт автомобиля"),
+        ]
+        with patch.object(discovery, "verify_publisher", side_effect=lambda handle, *_:
+                          (new, source) if handle == "new" else None) as verify:
+            catalog, added, added_sources, candidates = discovery.add_results(rows, snapshot, [known], NOW)
+        self.assertEqual(verify.call_count, 2)
+        self.assertEqual((added, added_sources, candidates), (3, 1, 5))
+        self.assertEqual(catalog, [known, new])
+        self.assertEqual(snapshot["sources"], [source])
+        self.assertEqual(set(snapshot["feeds"]), {"rinks", "tennis"})
+        self.assertEqual(snapshot["feeds"]["rinks"][-1], archived)
+        self.assertEqual(len(snapshot["feeds"]["tennis"]), 2)
+        self.assertTrue(all(article["source"] == "Редакция" for article in snapshot["feeds"]["tennis"]))
