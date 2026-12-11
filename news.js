@@ -80,6 +80,7 @@
   const workflowRuns = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/actions/workflows/update-news.yml/runs?branch=main&per_page=10';
   const legacySite = location.hostname === 'federegorov.github.io';
   const remote = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/news-data.json';
+  const remoteVersion = new URL('news-version.json', remote);
   const liveApi = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/news' : '/api/news';
   const passwordKey = 'luzhniki-market-password-v1';
   const moscow = 'Europe/Moscow';
@@ -125,6 +126,7 @@
   let healthOverviewSources;
   let publishers = [];
   let lastSnapshotAt = null;
+  let lastSnapshot = null;
   let lastFullSnapshotAt = null;
   let loading = false;
   let newsRefreshKey = '';
@@ -252,6 +254,7 @@
 
   function setData(snapshot) {
     if (!isNewsSnapshot(snapshot)) throw Error('Неверный формат ленты');
+    lastSnapshot = snapshot;
     lastSnapshotAt = snapshot.updatedAt;
     lastFullSnapshotAt = fullSnapshotAt(snapshot);
     sources = (Array.isArray(snapshot.sources) ? snapshot.sources : [])
@@ -1199,7 +1202,7 @@
     coverageLine.textContent = `Доступны ${number.format(coverage.ok)} из ${number.format(sources.length)} · Недоступны ${number.format(coverage.failed)} · Отложены ${number.format(coverage.deferred)}`;
     const fullLine = byId('news-log-full');
     fullLine.hidden = !lastFullSnapshotAt || lastFullSnapshotAt === lastSnapshotAt;
-    fullLine.textContent = fullLine.hidden ? '' : `Последний общий сбор начат ${formatDate(lastFullSnapshotAt)}.`;
+    fullLine.textContent = fullLine.hidden ? '' : `Последний полный сбор от ${formatDate(lastFullSnapshotAt)}.`;
     byId('news-log-check').hidden = !coverage.failed && !coverage.deferred;
   }
 
@@ -1267,12 +1270,13 @@
       getNewsRuns().then(workflowHistory => {
         runsStatus.hidden = workflowHistory.length > 0;
         runsStatus.textContent = 'В GitHub пока нет запусков.';
-        const lastSuccessfulFull = workflowHistory.find(run =>
-          run.status === 'completed' && run.conclusion === 'success' && run.display_title === 'Update news');
+        const lastSuccessfulFull = workflowHistory.find(run => run.status === 'completed' &&
+          run.conclusion === 'success' && ['Update news', 'Full news scan'].includes(run.display_title));
         runs.replaceChildren(...workflowHistory.slice(0, 6).map(run => {
           const outcomes = {success:'Завершён', failure:'Ошибка', cancelled:'Отменён', timed_out:'Истекло время', skipped:'Пропущен', action_required:'Требуется действие'};
           const inProgress = {queued:'В очереди', waiting:'Ожидает', pending:'Ожидает', requested:'Запрошен', in_progress:'Выполняется'};
-          const trigger = {schedule:'По расписанию', workflow_dispatch:'Вручную', push:'При изменении кода'}[run.event] || 'Запуск';
+          const mode = {'Full news scan':'Полный сбор', 'Incremental news scan':'Быстрый сбор'}[run.display_title];
+          const trigger = mode || {schedule:'По расписанию', workflow_dispatch:'Вручную', push:'При изменении кода'}[run.event] || 'Запуск';
           const status = run.status === 'completed' ? outcomes[run.conclusion] || 'Завершён' : inProgress[run.status] || 'Ожидает';
           const row = element('li', ['failure', 'timed_out'].includes(run.conclusion) ? 'is-error' : '');
           const title = element('strong');
@@ -1304,10 +1308,19 @@
   }
 
   async function getPublished() {
-    const version = Date.now();
+    const now = Date.now();
+    const versionUrl = new URL(remoteVersion);
+    versionUrl.searchParams.set('t', Math.floor(now / 60000));
+    const manifest = await getJson(versionUrl, {}, 2000).catch(() => null);
+    const versionTime = Date.parse(manifest?.updatedAt);
+    if (Number.isFinite(versionTime) && lastSnapshot && versionTime <= Date.parse(lastSnapshotAt)) return lastSnapshot;
+    const version = Number.isFinite(versionTime) ? versionTime : now;
     const local = `news-data.json?t=${version}`;
-    if (!legacySite) return getJson(local);
 
+    if (Number.isFinite(versionTime)) {
+      const snapshot = await getJson(`${remote}?t=${version}`, {}, 10000).catch(() => null);
+      if (isNewsSnapshot(snapshot) && Date.parse(snapshot.updatedAt) >= versionTime) return snapshot;
+    }
     const results = await Promise.allSettled([
       getJson(local, {}, 10000),
       getJson(`${remote}?t=${version}`, {}, 10000)
@@ -1341,18 +1354,18 @@
       const runs = await getNewsRuns().catch(() => null);
       if (runs) {
         checksWithoutStatus = 0;
-        const finished = runs.filter(run => run.status === 'completed' && recent(run.updated_at) >= requestedAt);
-        if (!finished.some(run => run.conclusion === 'success')) {
-          if (finished.length && runs.every(run => run.status === 'completed')) return null;
-          continue;
-        }
       } else if (++checksWithoutStatus % 4 !== 0) {
         continue;
       }
       try {
         const snapshot = await getPublished();
+        if (recent(snapshot.updatedAt) > recent(lastSnapshotAt)) setData(snapshot);
         if (isReady(snapshot)) return snapshot;
       } catch { /* Повторяем проверку публикации файла. */ }
+      if (runs?.every(run => run.status === 'completed')) {
+        const finished = runs.filter(run => recent(run.updated_at) >= requestedAt);
+        if (finished.length && !finished.some(run => run.conclusion === 'success')) return null;
+      }
     }
     return null;
   }

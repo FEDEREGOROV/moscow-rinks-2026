@@ -4,13 +4,15 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 
 COLLECTIONS = (
-    ('update-news.yml', 'news-data.json', 'fullUpdatedAt', 55),
+    ('update-news.yml', 'news-data.json', 'updatedAt', 55),
     ('update-promotions.yml', 'promotions-live.json', 'checkedAt', 175),
     ('monitor-sites.yml', 'updates-data.json', 'generatedAt', 175),
 )
+MOSCOW = ZoneInfo('Europe/Moscow')
 
 
 def fresh_snapshot(path, key, now, max_age):
@@ -24,10 +26,35 @@ def fresh_snapshot(path, key, now, max_age):
         return False
 
 
+def full_news_due(now, snapshot):
+    local = now.astimezone(MOSCOW)
+    hour = 19 if local.hour >= 19 or local.hour < 6 else 6
+    slot = local.replace(hour=hour, minute=0, second=0, microsecond=0)
+    if local.hour < 6:
+        slot -= timedelta(days=1)
+    return not fresh_snapshot(snapshot, 'fullUpdatedAt', now, now - slot + timedelta(seconds=1))
+
+
+def news_recovery_mode(now, snapshot):
+    if now.astimezone(MOSCOW).hour in (5, 18):
+        return None
+    if full_news_due(now, snapshot):
+        return 'full'
+    if not fresh_snapshot(snapshot, 'updatedAt', now, timedelta(minutes=55)):
+        return 'incremental'
+    return None
+
+
 def recover(api, root, now, collections=COLLECTIONS):
     failures = []
     for workflow, filename, key, minutes in collections:
-        if fresh_snapshot(root / filename, key, now, timedelta(minutes=minutes)):
+        snapshot = root / filename
+        if workflow == 'update-news.yml':
+            mode = news_recovery_mode(now, snapshot)
+            if not mode:
+                print(f'{workflow}: no additional scan due')
+                continue
+        elif fresh_snapshot(snapshot, key, now, timedelta(minutes=minutes)):
             print(f'{workflow}: fresh snapshot')
             continue
         endpoint = f'/actions/workflows/{workflow}'
@@ -36,7 +63,10 @@ def recover(api, root, now, collections=COLLECTIONS):
             if any(run['status'] != 'completed' for run in runs):
                 print(f'{workflow}: already running or queued')
                 continue
-            api(endpoint + '/dispatches', {'ref': 'main'})
+            dispatch = {'ref': 'main'}
+            if workflow == 'update-news.yml':
+                dispatch['inputs'] = {'mode': mode}
+            api(endpoint + '/dispatches', dispatch)
             print(f'{workflow}: recovery requested')
         except (URLError, TimeoutError, ValueError, KeyError, TypeError) as error:
             print(f'{workflow}: recovery failed ({error})')

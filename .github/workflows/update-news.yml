@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - .github/workflows/update-news.yml
       - scripts/update_news.py
       - scripts/news_store.py
       - scripts/news_sentiment.py
@@ -13,8 +12,16 @@ on:
       - news-instagram-sources.json
       - news-publisher-sources.json
       - tests/test_update_news.py
+  schedule:
+    - cron: '0 6,19 * * *'
+      timezone: Europe/Moscow
   workflow_dispatch:
     inputs:
+      mode:
+        description: Collection mode (platform refreshes always run a full check for the selection)
+        type: choice
+        options: [full, incremental]
+        default: full
       platform:
         description: Platform to check (empty for full collection)
         type: string
@@ -25,7 +32,7 @@ on:
         description: Manual request identifier
         type: string
 
-run-name: ${{ inputs.platform && format('News source refresh · {0} · {1}', inputs.platform, inputs.request_id) || 'Update news' }}
+run-name: ${{ inputs.platform && format('News source refresh · {0} · {1}', inputs.platform, inputs.request_id) || ((inputs.mode == 'incremental' || github.event_name == 'push') && 'Incremental news scan' || 'Full news scan') }}
 
 permissions:
   contents: write
@@ -53,24 +60,20 @@ jobs:
           NEWS_PLATFORM: ${{ inputs.platform }}
           NEWS_SOURCE: ${{ inputs.source }}
           NEWS_REQUEST_ID: ${{ inputs.request_id }}
-        run: python3 scripts/update_news.py --platform "$NEWS_PLATFORM" --source "$NEWS_SOURCE" --request-id "$NEWS_REQUEST_ID"
-      - name: Save news snapshot
-        env:
-          NEWS_PLATFORM: ${{ inputs.platform }}
+          NEWS_MODE: ${{ inputs.mode }}
+          NEWS_EVENT: ${{ github.event_name }}
         run: |
-          git add .news-store/news.sqlite3 news-data.json
-          if git diff --cached --quiet -- .news-store/news.sqlite3 news-data.json; then
-            echo 'No data changes'
+          if [[ "$NEWS_EVENT" == 'schedule' ]] && python3 -c '
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from scripts.recover_collections import full_news_due
+          raise SystemExit(full_news_due(datetime.now(timezone.utc), Path("news-data.json")))
+          '; then
+            echo 'A full scan already covered this scheduled slot.'
             exit 0
           fi
-          if [ -z "$NEWS_PLATFORM" ]; then
-            git fetch origin main
-            if ! git diff --quiet HEAD FETCH_HEAD -- .news-store/news.sqlite3 news-data.json 'news-*-sources.json' scripts/update_news.py scripts/news_store.py scripts/news_sentiment.py; then
-              echo 'A newer news snapshot or catalogue was published during collection'
-              exit 0
-            fi
+          args=(--platform "$NEWS_PLATFORM" --source "$NEWS_SOURCE" --request-id "$NEWS_REQUEST_ID")
+          if [[ -z "$NEWS_PLATFORM" && ( "$NEWS_MODE" == 'incremental' || "$NEWS_EVENT" == 'push' ) ]]; then
+            args+=(--incremental)
           fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh news feeds'
-          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+          python3 scripts/update_news.py "${args[@]}" --publish-with scripts/publish_news_snapshot.sh

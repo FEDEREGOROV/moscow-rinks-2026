@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+message=$1
+shift
+git add .news-store/news.sqlite3 news-data.json "$@"
+if ! git diff --cached --quiet -- news-data.json; then
+  python3 -c 'import json; print(json.dumps({"updatedAt": json.load(open("news-data.json", encoding="utf-8"))["updatedAt"]}))' > news-version.json
+  git add news-version.json
+fi
+if git diff --cached --quiet; then
+  exit 0
+fi
+
+git config user.name 'github-actions[bot]'
+git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+git commit -m "$message"
+
+for attempt in 1 2 3; do
+  git fetch origin main
+  if ! git diff --quiet HEAD^ FETCH_HEAD -- .news-store/news.sqlite3 news-data.json news-version.json 'news-*-sources.json'; then
+    echo 'News data or the source catalogue changed after the scan started.'
+    exit 1
+  fi
+  git rebase FETCH_HEAD
+  if git push origin HEAD:main; then
+    exit 0
+  fi
+done
+exit 1

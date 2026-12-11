@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - .github/workflows/discover-instagram-news.yml
       - scripts/discover_instagram_news.py
   schedule:
     - cron: '30 20 * * *'
@@ -36,12 +35,4 @@ jobs:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: python3 scripts/discover_instagram_news.py
       - name: Publish new posts and verified sources
-        run: |
-          git add .news-store/instagram-discovery.json .news-store/news.sqlite3 news-data.json news-instagram-sources.json
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Save daily Instagram search results'
-          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+        run: bash scripts/publish_news_snapshot.sh 'Save daily Instagram search results' .news-store/instagram-discovery.json news-instagram-sources.json
