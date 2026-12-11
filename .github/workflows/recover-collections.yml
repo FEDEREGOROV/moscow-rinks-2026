@@ -1,6 +1,8 @@
 name: Recover stale collections
 
 on:
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
   workflow_run:
     workflows: ['Update news', 'Update official promotions', 'Monitor official sites']
@@ -17,7 +19,7 @@ concurrency:
 
 jobs:
   check:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success')
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -28,4 +30,5 @@ jobs:
       - name: Start missing collections
         env:
           GH_TOKEN: ${{ github.token }}
+          NEWS_ONLY: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: python3 scripts/recover_collections.py

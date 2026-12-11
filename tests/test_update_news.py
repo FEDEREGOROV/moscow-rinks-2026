@@ -254,7 +254,7 @@ class NewsFeedTest(unittest.TestCase):
             patch.object(news, "time") as clock,
             patch.object(news, "fetch_instagram_embed") as fetch,
         ):
-            clock.monotonic.side_effect = [0, 1801]
+            clock.monotonic.side_effect = [0, news.COLLECTION_WINDOW_SECONDS + 1]
             _, statuses = news.collect(now, {})
         fetch.assert_not_called()
         self.assertEqual(len(statuses), 1)

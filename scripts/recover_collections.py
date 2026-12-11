@@ -24,9 +24,9 @@ def fresh_snapshot(path, key, now, max_age):
         return False
 
 
-def recover(api, root, now):
+def recover(api, root, now, collections=COLLECTIONS):
     failures = []
-    for workflow, filename, key, minutes in COLLECTIONS:
+    for workflow, filename, key, minutes in collections:
         if fresh_snapshot(root / filename, key, now, timedelta(minutes=minutes)):
             print(f'{workflow}: fresh snapshot')
             continue
@@ -63,7 +63,8 @@ def main():
             body = result.read()
             return json.loads(body) if body else None
 
-    return bool(recover(api, Path.cwd(), datetime.now(timezone.utc)))
+    collections = COLLECTIONS[:1] if os.environ.get('NEWS_ONLY') == '1' else COLLECTIONS
+    return bool(recover(api, Path.cwd(), datetime.now(timezone.utc), collections))
 
 
 if __name__ == '__main__':

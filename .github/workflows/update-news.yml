@@ -13,8 +13,6 @@ on:
       - news-instagram-sources.json
       - news-publisher-sources.json
       - tests/test_update_news.py
-  schedule:
-    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       platform:
@@ -35,11 +33,12 @@ permissions:
 concurrency:
   group: update-news
   queue: max
+  cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:

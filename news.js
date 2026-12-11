@@ -71,13 +71,13 @@
   const updated = byId('news-updated');
   const logDialog = byId('news-logs');
   const logHistoryKey = 'luzhniki-news-refresh-history';
-  const fullSyncWaitMinutes = 45;
+  const fullSyncWaitMinutes = 130;
+  const refreshBusyMessage = 'Уже идёт обновление новостей. Дождитесь его завершения.';
   const refreshPlatforms = new Map([
     ['Telegram', 'telegram'], ['VK', 'vk'], ['Instagram', 'instagram'],
     ['СМИ / RSS', 'media'], ['Официальный сайт', 'official'], ['Google News', 'google']
   ]);
-  const pendingSourceRefreshes = new Set();
-  const workflowRuns = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/actions/workflows/update-news.yml/runs?per_page=6';
+  const workflowRuns = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/actions/workflows/update-news.yml/runs?branch=main&per_page=10';
   const legacySite = location.hostname === 'federegorov.github.io';
   const remote = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/news-data.json';
   const liveApi = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/news' : '/api/news';
@@ -127,6 +127,7 @@
   let lastSnapshotAt = null;
   let lastFullSnapshotAt = null;
   let loading = false;
+  let newsRefreshKey = '';
   let tone = 'all';
   let view = 'feed';
   let sourceView = 'rating';
@@ -792,8 +793,16 @@
   }
 
   function setHealthRefreshState(button) {
-    button.disabled = pendingSourceRefreshes.has(button.dataset.refreshKey);
-    button.textContent = button.disabled ? 'В работе…' : 'Обновить';
+    button.disabled = Boolean(newsRefreshKey);
+    button.textContent = newsRefreshKey === button.dataset.refreshKey ? 'В работе…' : 'Обновить';
+  }
+
+  function setNewsRefreshKey(key) {
+    newsRefreshKey = key;
+    refresh.disabled = loading || Boolean(key);
+    for (const button of sourceSections.check.querySelectorAll('.news-health-refresh')) {
+      setHealthRefreshState(button);
+    }
   }
 
   function renderHealthOverview() {
@@ -1243,11 +1252,10 @@
         connection.classList.add('is-error');
         connection.textContent = `Не удалось проверить сервер (${requestFailure(error)}).`;
       }),
-      getJson(workflowRuns).then(data => {
-        if (!Array.isArray(data?.workflow_runs)) throw Error('Invalid workflow response');
-        runsStatus.hidden = data.workflow_runs.length > 0;
+      getNewsRuns().then(workflowHistory => {
+        runsStatus.hidden = workflowHistory.length > 0;
         runsStatus.textContent = 'В GitHub пока нет запусков.';
-        runs.replaceChildren(...data.workflow_runs.map(run => {
+        runs.replaceChildren(...workflowHistory.slice(0, 6).map(run => {
           const outcomes = {success:'Успешно', failure:'Ошибка', cancelled:'Отменён', timed_out:'Истекло время', skipped:'Пропущен', action_required:'Требуется действие'};
           const inProgress = {queued:'В очереди', waiting:'Ожидает', pending:'Ожидает', requested:'Запрошен', in_progress:'Выполняется'};
           const trigger = {schedule:'По расписанию', workflow_dispatch:'Вручную', push:'При изменении кода'}[run.event] || 'Запуск';
@@ -1302,10 +1310,28 @@
     return Object.hasOwn(snapshot, 'fullUpdatedAt') ? snapshot.fullUpdatedAt : snapshot.updatedAt;
   }
 
-  async function waitForPublishedNews(isReady) {
-    const deadline = Date.now() + fullSyncWaitMinutes * 60_000;
+  async function getNewsRuns() {
+    const data = await getJson(workflowRuns);
+    if (!Array.isArray(data?.workflow_runs)) throw Error('Invalid workflow response');
+    return data.workflow_runs;
+  }
+
+  async function waitForPublishedNews(isReady, requestedAt) {
+    const deadline = requestedAt + fullSyncWaitMinutes * 60_000;
+    let checksWithoutStatus = 0;
     while (Date.now() < deadline) {
-      await new Promise(resolve => setTimeout(resolve, 20000));
+      await new Promise(resolve => setTimeout(resolve, 90000));
+      const runs = await getNewsRuns().catch(() => null);
+      if (runs) {
+        checksWithoutStatus = 0;
+        const finished = runs.filter(run => run.status === 'completed' && recent(run.updated_at) >= requestedAt);
+        if (!finished.some(run => run.conclusion === 'success')) {
+          if (finished.length && runs.every(run => run.status === 'completed')) return null;
+          continue;
+        }
+      } else if (++checksWithoutStatus % 4 !== 0) {
+        continue;
+      }
       try {
         const snapshot = await getPublished();
         if (isReady(snapshot)) return snapshot;
@@ -1314,8 +1340,8 @@
     return null;
   }
 
-  async function waitForFullSync(since, attemptId) {
-    const snapshot = await waitForPublishedNews(data => recent(fullSnapshotAt(data)) > recent(since));
+  async function waitForFullSync(since, attemptId, requestedAt) {
+    const snapshot = await waitForPublishedNews(data => recent(fullSnapshotAt(data)) > (since ? recent(since) : 0), requestedAt);
     if (snapshot) {
       if (recent(snapshot.updatedAt) >= recent(lastSnapshotAt)) setData(snapshot);
       updated.textContent = `Полный сбор опубликован ${formatDate(fullSnapshotAt(snapshot))}.`;
@@ -1323,12 +1349,12 @@
       return;
     }
     updated.textContent = `Новая выгрузка пока не получена. Последний сбор ${formatDate(lastSnapshotAt)}.`;
-    recordNewsLog(attemptId, `Новая выгрузка не появилась за ${fullSyncWaitMinutes} минут. Проверьте запуск в GitHub.`, true);
+    recordNewsLog(attemptId, 'Новая выгрузка не получена. Статус запуска доступен в журнале.', true);
   }
 
   async function refreshSource(platform, label, source) {
     const key = source || platform;
-    if (pendingSourceRefreshes.has(key)) return;
+    if (newsRefreshKey) return;
     const requestId = crypto.randomUUID();
     const report = (message, isError = false, log = message) => {
       health.refreshStatus.hidden = false;
@@ -1336,24 +1362,27 @@
       health.refreshStatus.classList.toggle('is-error', isError);
       recordNewsLog(requestId, `${label} — ${log}`, isError);
     };
-    const updateButtons = () => {
-      for (const button of sourceSections.check.querySelectorAll('.news-health-refresh')) {
-        if (button.dataset.refreshKey === key) setHealthRefreshState(button);
-      }
-    };
-    pendingSourceRefreshes.add(key);
-    updateButtons();
-    report('Отправляю запрос на обновление…');
+    setNewsRefreshKey(key);
+    report('Проверяю состояние текущего сбора…');
     try {
+      if ((await getNewsRuns()).some(run => run.status !== 'completed')) {
+        report(refreshBusyMessage);
+        return;
+      }
+      const requestedAt = Math.floor(Date.now() / 1000) * 1000;
       const params = new URLSearchParams({platform: refreshPlatforms.get(platform), requestId});
       if (source) params.set('source', source);
       const response = await getLive('POST', `?${params}`);
+      if (response?.fullSync === 'pending') {
+        report(refreshBusyMessage);
+        return;
+      }
       if (response?.fullSync !== 'started' || response.requestId !== requestId) {
         report('Не удалось запустить обновление.', true, dispatchFailure(response || {}));
         return;
       }
       report('Запрос принят. Ожидаю завершения проверки.');
-      const snapshot = await waitForPublishedNews(data => data.sourceRefreshes?.some(row => row.id === requestId));
+      const snapshot = await waitForPublishedNews(data => data.sourceRefreshes?.some(row => row.id === requestId), requestedAt);
       if (!snapshot) {
         report(`Результат ещё не опубликован. Последний запуск можно посмотреть в логах.`, true);
         return;
@@ -1368,13 +1397,12 @@
     } catch (error) {
       report(`Не удалось обновить (${requestFailure(error)}).`, true);
     } finally {
-      pendingSourceRefreshes.delete(key);
-      updateButtons();
+      setNewsRefreshKey('');
     }
   }
 
   async function load(manual = false) {
-    if (loading) return;
+    if (loading || (manual && newsRefreshKey)) return;
     loading = true;
     const attemptId = manual ? crypto.randomUUID() : null;
     const previousIds = new Set(items.map(item => item.id));
@@ -1382,8 +1410,8 @@
     refresh.disabled = true;
     if (manual) {
       refresh.textContent = 'Проверка…';
-      updated.textContent = 'Проверяю источники…';
-      recordNewsLog(attemptId, 'Отправлен запрос на обновление с сайта.');
+      updated.textContent = 'Проверяю состояние текущего сбора…';
+      setNewsRefreshKey('full');
     }
     try {
       if (!manual) {
@@ -1394,6 +1422,12 @@
         }
         return;
       }
+      if ((await getNewsRuns()).some(run => run.status !== 'completed')) {
+        updated.textContent = refreshBusyMessage;
+        recordNewsLog(attemptId, refreshBusyMessage);
+        return;
+      }
+      const requestedAt = Math.floor(Date.now() / 1000) * 1000;
       const snapshot = await getLive('POST');
       const published = await getPublished().catch(() => null);
       const publishedSources = published?.sources ?? [];
@@ -1407,7 +1441,7 @@
       if (['started', 'pending'].includes(snapshot?.fullSync)) {
         updated.textContent = `Полный сбор запущен. Показаны данные от ${formatDate(lastSnapshotAt)}.`;
         recordNewsLog(attemptId, snapshot.fullSync === 'started' ? 'GitHub принял запрос на полный сбор.' : 'Полный сбор уже запрошен. Ожидаю выгрузку.');
-        void waitForFullSync(published ? fullSnapshotAt(published) : previousFullSnapshotAt, attemptId);
+        await waitForFullSync(previousFullSnapshotAt || (published && fullSnapshotAt(published)), attemptId, requestedAt);
       } else if (['not_configured', 'failed'].includes(snapshot?.fullSync)) {
         updated.textContent = `Не удалось запустить полный сбор с сайта. Показана выгрузка от ${formatDate(lastSnapshotAt)}.`;
         recordNewsLog(attemptId, dispatchFailure(snapshot), true);
@@ -1423,9 +1457,10 @@
         recordNewsLog(attemptId, `Запрос на обновление не завершился (${requestFailure(error)}).`, true);
       }
     } finally {
-      refresh.disabled = false;
       refresh.textContent = 'Обновить';
       loading = false;
+      if (manual) setNewsRefreshKey('');
+      else refresh.disabled = Boolean(newsRefreshKey);
     }
   }
 
