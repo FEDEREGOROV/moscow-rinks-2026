@@ -7,11 +7,14 @@ on:
       - scripts/update_news.py
       - scripts/news_store.py
       - scripts/news_sentiment.py
+      - scripts/max_news.py
       - news-telegram-sources.json
       - news-vk-sources.json
       - news-instagram-sources.json
+      - news-max-sources.json
       - news-publisher-sources.json
       - tests/test_update_news.py
+      - tests/test_max_news.py
   schedule:
     - cron: '0 6,19 * * *'
       timezone: Europe/Moscow
@@ -54,7 +57,7 @@ jobs:
       - name: Install HTML parser
         run: python3 -m pip install beautifulsoup4
       - name: Test news collectors
-        run: python3 -m unittest discover -s tests -p 'test_update_news.py'
+        run: python3 -m unittest discover -s tests -p 'test_*news.py'
       - name: Fetch news from public sources
         env:
           NEWS_PLATFORM: ${{ inputs.platform }}

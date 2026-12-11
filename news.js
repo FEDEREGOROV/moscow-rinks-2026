@@ -59,9 +59,9 @@
   };
   const panels = [...document.querySelectorAll('[data-news-view]')];
   const sourceLinks = [...document.querySelectorAll('[data-news-source-view]')];
-  const sourcePlatforms = {telegram: 'Telegram', vk: 'VK', instagram: 'Instagram', media: 'sites'};
+  const sourcePlatforms = {telegram: 'Telegram', vk: 'VK', instagram: 'Instagram', max: 'MAX', media: 'sites'};
   const sourceSections = {
-    telegram: byId('news-rank-panel'), vk: byId('news-rank-panel'), instagram: byId('news-rank-panel'),
+    telegram: byId('news-rank-panel'), vk: byId('news-rank-panel'), instagram: byId('news-rank-panel'), max: byId('news-rank-panel'),
     media: byId('news-media-panel'), check: byId('news-health-panel')
   };
   const toneTabs = [...document.querySelectorAll('[data-news-tone]')];
@@ -114,7 +114,8 @@
   const statsMetrics = {views: 'Просмотры', forwards: 'Репосты', reactions: 'Реакции', comments: 'Комментарии'};
   const luzhnikiChannels = new Set([
     'Telegram:luzhniki_life', 'Telegram:aqualuzhniki_live', 'Telegram:tennis_luzhniki', 'VK:luzhniki', 'VK:aqualuzhniki',
-    'Instagram:luzhniki_official', 'Instagram:aqua.luzhniki', 'Instagram:tennis_luzhniki'
+    'Instagram:luzhniki_official', 'Instagram:aqua.luzhniki', 'Instagram:tennis_luzhniki',
+    'MAX:luzhniki_life', 'MAX:aqualuzhniki_live'
   ]);
   const sourceMentionsPageSize = 12;
   const sourceRatingPageSize = 6;
@@ -141,7 +142,7 @@
     const stored = JSON.parse(sessionStorage.getItem(logHistoryKey) || '[]');
     if (Array.isArray(stored)) logHistory = stored.slice(0, 8);
   } catch { /* The journal can also be kept in this page's memory. */ }
-  const pageSize = {feed: 30, telegram: 40, vk: 40, instagram: 40, instagramPosts: 30, media: 40, check: 40};
+  const pageSize = {feed: 30, telegram: 40, vk: 40, instagram: 40, instagramPosts: 30, max: 40, media: 40, check: 40};
   const limits = {...pageSize};
 
   function element(tag, className = '', content = '') {
@@ -199,7 +200,7 @@
   }
 
   const normalize = value => String(value ?? '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
-  const socialPlatform = value => ['Telegram', 'VK', 'Instagram'].includes(value);
+  const socialPlatform = value => ['Telegram', 'VK', 'Instagram', 'MAX'].includes(value);
   const platformLabel = value => value === 'sites' ? 'СМИ / сайт' : value;
   const mediaFormatLabels = {
     rss: 'RSS', sitemap: 'Карта новостей', google: 'Через Google News', official: 'Официальный сайт',
@@ -223,6 +224,7 @@
     if (host === 't.me') return 'Telegram';
     if (host === 'vk.ru' || host === 'vk.com') return 'VK';
     if (host === 'instagram.com' || host === 'www.instagram.com') return 'Instagram';
+    if (host === 'max.ru') return 'MAX';
     if (host === 'news.google.com') return 'Google News';
     return 'СМИ / RSS';
   }
@@ -235,7 +237,7 @@
   }
 
   function publisherName(source) {
-    return source.name.replace(/\s+·\s+(?:Telegram|VK|Instagram)(?:\s+@[^\s]+)?$/, '');
+    return source.name.replace(/\s+·\s+(?:Telegram|VK|Instagram|MAX)(?:\s+@[^\s]+)?$/, '');
   }
 
   function mediaHost(value) {
@@ -726,10 +728,11 @@
     }));
     const measured = rowsByPlatform.filter(row => Number.isFinite(row.audience.subscribers)).length;
     const labels = {Telegram: ['Каналов', 'Каналы Telegram'], VK: ['Сообществ', 'Сообщества VK'],
-      Instagram: ['Страниц', 'Публичные страницы Instagram']};
+      Instagram: ['Страниц', 'Публичные страницы Instagram'], MAX: ['Каналов', 'Публичные каналы MAX']};
     const [label, caption] = labels[platform];
     byId('publishers-caption').textContent = caption;
-    const checked = platform === 'Instagram' ? ` · Доступно: ${number.format(rowsByPlatform.filter(row => row.ok).length)}` : '';
+    byId('max-catalogue-credit').hidden = platform !== 'MAX';
+    const checked = ['Instagram', 'MAX'].includes(platform) ? ` · Доступно: ${number.format(rowsByPlatform.filter(row => row.ok).length)}` : '';
     ranking.count.textContent = `${label}: ${number.format(rows.length)} из ${number.format(rowsByPlatform.length)}${checked} · С данными об аудитории: ${number.format(measured)}`;
     byId('publishers-table-shell').hidden = !rows.length;
     byId('publishers-empty').hidden = rows.length > 0;
@@ -1528,6 +1531,7 @@
       limits.telegram = pageSize.telegram;
       limits.vk = pageSize.vk;
       limits.instagram = pageSize.instagram;
+    limits.max = pageSize.max;
       render();
     });
   }
