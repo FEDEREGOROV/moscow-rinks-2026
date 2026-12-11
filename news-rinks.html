@@ -9,7 +9,7 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=9" defer></script>
   <link rel="stylesheet" href="styles.css?v=78">
-  <script src="news.js?v=59" defer></script>
+  <script src="news.js?v=60" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
   <link rel="stylesheet" href="news.css?v=40">
 </head>
@@ -52,7 +52,9 @@
       <section class="news-log-section">
         <h3>Последняя выгрузка</h3>
         <p id="news-log-snapshot">Выгрузка ещё не загружена.</p>
-        <a id="news-log-check" href="#sources-check" hidden>Ошибки отдельных источников</a>
+        <p id="news-log-coverage" hidden></p>
+        <p id="news-log-full" hidden></p>
+        <a id="news-log-check" href="#sources-check" hidden>Причины ошибок и задержек</a>
       </section>
       <section class="news-log-section">
         <h3>Текущее подключение</h3>
@@ -63,6 +65,7 @@
           <h3>Последние запуски GitHub</h3>
           <a href="https://github.com/FEDEREGOROV/moscow-rinks-2026/actions/workflows/update-news.yml" target="_blank" rel="noopener noreferrer">Все запуски</a>
         </div>
+        <p>Здесь показан статус запуска. Результаты проверки источников указаны в выгрузке выше.</p>
         <p id="news-log-runs-status" role="status">Загрузка журнала…</p>
         <ul id="news-log-runs" class="news-log-list"></ul>
       </section>

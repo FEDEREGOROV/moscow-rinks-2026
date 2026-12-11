@@ -917,7 +917,9 @@
       return li;
     }));
     health.count.textContent = `Показано ${number.format(displayed.length)} из ${number.format(rows.length)}`;
-    byId('news-health-run').textContent = `Выгрузка от ${formatDate(lastSnapshotAt)}`;
+    byId('news-health-run').textContent = lastFullSnapshotAt && lastFullSnapshotAt !== lastSnapshotAt
+      ? `Общий сбор от ${formatDate(lastFullSnapshotAt)} · Выгрузка от ${formatDate(lastSnapshotAt)}`
+      : `Выгрузка от ${formatDate(lastSnapshotAt)}`;
     byId('health-empty').hidden = rows.length > 0;
     health.more.hidden = rows.length <= displayed.length;
   }
@@ -1183,12 +1185,22 @@
     filterFields.hidden = !open;
   }
 
+  function sourceCoverage(rows) {
+    const counts = {ok: 0, failed: 0, deferred: 0};
+    for (const row of rows) counts[healthStatus(row)]++;
+    return counts;
+  }
+
   function renderLogSnapshot() {
-    const unavailable = sources.filter(source => !source.ok).length;
-    byId('news-log-snapshot').textContent = lastSnapshotAt
-      ? `${formatDate(lastSnapshotAt)} · Доступно ${number.format(sources.length - unavailable)} из ${number.format(sources.length)} источников`
-      : 'Выгрузка ещё не загружена.';
-    byId('news-log-check').hidden = !unavailable;
+    const coverage = sourceCoverage(sources);
+    byId('news-log-snapshot').textContent = lastSnapshotAt ? formatDate(lastSnapshotAt) : 'Выгрузка ещё не загружена.';
+    const coverageLine = byId('news-log-coverage');
+    coverageLine.hidden = !lastSnapshotAt;
+    coverageLine.textContent = `Доступны ${number.format(coverage.ok)} из ${number.format(sources.length)} · Недоступны ${number.format(coverage.failed)} · Отложены ${number.format(coverage.deferred)}`;
+    const fullLine = byId('news-log-full');
+    fullLine.hidden = !lastFullSnapshotAt || lastFullSnapshotAt === lastSnapshotAt;
+    fullLine.textContent = fullLine.hidden ? '' : `Последний общий сбор начат ${formatDate(lastFullSnapshotAt)}.`;
+    byId('news-log-check').hidden = !coverage.failed && !coverage.deferred;
   }
 
   function renderLogHistory() {
@@ -1255,8 +1267,10 @@
       getNewsRuns().then(workflowHistory => {
         runsStatus.hidden = workflowHistory.length > 0;
         runsStatus.textContent = 'В GitHub пока нет запусков.';
+        const lastSuccessfulFull = workflowHistory.find(run =>
+          run.status === 'completed' && run.conclusion === 'success' && run.display_title === 'Update news');
         runs.replaceChildren(...workflowHistory.slice(0, 6).map(run => {
-          const outcomes = {success:'Успешно', failure:'Ошибка', cancelled:'Отменён', timed_out:'Истекло время', skipped:'Пропущен', action_required:'Требуется действие'};
+          const outcomes = {success:'Завершён', failure:'Ошибка', cancelled:'Отменён', timed_out:'Истекло время', skipped:'Пропущен', action_required:'Требуется действие'};
           const inProgress = {queued:'В очереди', waiting:'Ожидает', pending:'Ожидает', requested:'Запрошен', in_progress:'Выполняется'};
           const trigger = {schedule:'По расписанию', workflow_dispatch:'Вручную', push:'При изменении кода'}[run.event] || 'Запуск';
           const status = run.status === 'completed' ? outcomes[run.conclusion] || 'Завершён' : inProgress[run.status] || 'Ожидает';
@@ -1264,6 +1278,9 @@
           const title = element('strong');
           title.append(externalLink(run.html_url, `${trigger} · ${status}`));
           row.append(title, dateNode(run.run_started_at || run.created_at));
+          if (run === lastSuccessfulFull && lastFullSnapshotAt && recent(lastFullSnapshotAt) < recent(run.created_at)) {
+            row.append(element('span', '', 'Общая выгрузка по этому запуску пока не обновилась.'));
+          }
           return row;
         }));
       }).catch(error => { runsStatus.textContent = `Не удалось получить журнал GitHub (${requestFailure(error)}).`; })
@@ -1344,8 +1361,10 @@
     const snapshot = await waitForPublishedNews(data => recent(fullSnapshotAt(data)) > (since ? recent(since) : 0), requestedAt);
     if (snapshot) {
       if (recent(snapshot.updatedAt) >= recent(lastSnapshotAt)) setData(snapshot);
-      updated.textContent = `Полный сбор опубликован ${formatDate(fullSnapshotAt(snapshot))}.`;
-      recordNewsLog(attemptId, 'Новая выгрузка получена.');
+      const {deferred} = sourceCoverage(snapshot.sources);
+      const detail = deferred ? ` Отложены: ${number.format(deferred)}.` : '';
+      updated.textContent = `Выгрузка общего сбора от ${formatDate(fullSnapshotAt(snapshot))}.${detail}`;
+      recordNewsLog(attemptId, `Новая выгрузка получена.${detail}`);
       return;
     }
     updated.textContent = `Новая выгрузка пока не получена. Последний сбор ${formatDate(lastSnapshotAt)}.`;
@@ -1391,7 +1410,7 @@
       const {available, deferred, total} = snapshot.sourceRefreshes.find(row => row.id === requestId);
       const failed = total - available - deferred;
       const summary = source
-        ? (available ? 'Источник доступен.' : deferred ? 'Проверка отложена источником.' : 'Источник недоступен.')
+        ? (available ? 'Источник доступен.' : deferred ? 'Проверка отложена.' : 'Источник недоступен.')
         : `Проверка завершена. Доступны ${number.format(available)} из ${number.format(total)}, недоступны ${number.format(failed)}, отложены ${number.format(deferred)}.`;
       report(summary, available === 0);
     } catch (error) {
