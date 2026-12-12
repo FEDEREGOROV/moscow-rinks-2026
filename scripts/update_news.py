@@ -1008,7 +1008,7 @@ def collect(
     selected = select_sources(platform, source_url)
     started = time.monotonic()
     deadline = started + (INCREMENTAL_WINDOW_SECONDS if incremental else COLLECTION_WINDOW_SECONDS)
-    max_deadline = min(deadline, started + (20 if incremental else 70) * 60) if not platform else deadline
+    max_deadline = min(deadline, started + (30 if incremental else 120) * 60) if not platform else deadline
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     feeds: dict[str, list[dict]] = {name: [] for name in FEED_NAMES}
     known_urls = {
