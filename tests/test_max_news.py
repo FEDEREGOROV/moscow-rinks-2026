@@ -50,6 +50,33 @@ class MaxNewsTests(unittest.TestCase):
         self.assertTrue(status["deferred"])
         self.assertNotIn("audience", status)
 
+    def test_deferral_keeps_the_last_confirmed_check(self):
+        now = datetime(2026, 12, 12, 12, tzinfo=timezone.utc)
+        checked = {
+            "name": "Афиша", "type": "MAX", "url": "https://max.ru/public_channel/",
+            "checkedAt": "2026-12-11T10:05:00Z", "lastAttemptedAt": "2026-12-11T10:05:00Z",
+            "ok": False, "count": 0, "error": "MAX не подтвердил публичный канал",
+        }
+        with (
+            patch.multiple(update_news, MAX_CHANNELS=(("Афиша", "public_channel"), ("Другой", "unknown")),
+                           COLLECTION_WINDOW_SECONDS=0),
+            patch.object(max_news, "fetch_channel") as fetch,
+        ):
+            _, statuses = update_news.collect(now, {"sources": [checked]}, platform="max")
+        fetch.assert_not_called()
+        by_url = {status["url"]: status for status in statuses}
+        self.assertEqual(by_url[checked["url"]], checked)
+        self.assertTrue(by_url["https://max.ru/unknown/"]["deferred"])
+
+    def test_recovery_requires_matching_attempt_and_deferral(self):
+        url = "https://max.ru/public_channel/"
+        at = "2026-12-11T10:05:00Z"
+        result = {"type": "MAX", "url": url, "lastAttemptedAt": at, "ok": True}
+        deferred = {**result, "ok": False, "deferred": True}
+        self.assertEqual(max_news.recover_statuses({url: deferred}, [result]), {url: result})
+        self.assertEqual(max_news.recover_statuses({url: result}, [result]), {})
+        self.assertEqual(max_news.recover_statuses({url: {**deferred, "lastAttemptedAt": "later"}}, [result]), {})
+
     def test_collect_classifies_max_by_full_post_and_preserves_channel_identity(self):
         now = datetime(2026, 12, 11, 12, tzinfo=timezone.utc)
         with (

@@ -1280,8 +1280,12 @@ def collect(
             for articles, source in future.result():
                 source.setdefault("type", pending[future])
                 previous = previous_sources.get(source["url"], {})
-                if incremental and source.get("deferred") and previous:
-                    continue
+                if source.get("deferred") and previous:
+                    if incremental:
+                        continue
+                    if source["type"] == "MAX" and not previous.get("deferred"):
+                        batch_sources.append(previous)
+                        continue
                 if source["type"] == "MAX":
                     if not source.get("deferred"):
                         source["lastAttemptedAt"] = source["checkedAt"]
@@ -1432,7 +1436,7 @@ def main() -> None:
     last_written = datetime.fromisoformat(existing["updatedAt"].replace("Z", "+00:00")) if existing.get("updatedAt") else None
     checkpoints = {name: [] for name in FEED_NAMES}
 
-    def publish(batches, catalog, label, *, full=False, receipt=None):
+    def publish(batches, catalog, label, *, full=False, receipt=None, staged_files=()):
         nonlocal last_written
         finished = datetime.now(timezone.utc).replace(microsecond=0)
         if last_written is not None:
@@ -1452,7 +1456,7 @@ def main() -> None:
         }, updated)
         last_written = finished
         if args.publish_with:
-            subprocess.run(["bash", str(args.publish_with), label], check=True)
+            subprocess.run(["bash", str(args.publish_with), label, *map(str, staged_files)], check=True)
         return feeds
 
     def publish_batch(label, feeds, sources):
@@ -1464,9 +1468,19 @@ def main() -> None:
 
     if not args.platform and args.publish_with:
         missing_max = [source for entry in MAX_CATALOG if (source := max_news.initial_status(entry))["url"] not in combined]
+        recovery_file = DATABASE.with_name("max-status-recovery.json")
+        pending_files = ()
+        if recovery_file.exists():
+            records = json.loads(recovery_file.read_text(encoding="utf-8"))
+            recovered = max_news.recover_statuses(combined, records)
+            combined.update(recovered)
+            recovery_file.unlink()
+            pending_files = (recovery_file,)
         if missing_max:
             combined.update((source["url"], source) for source in missing_max)
-            publish(checkpoints, list(combined.values()), "Register the MAX channel catalogue")
+        if missing_max or pending_files:
+            label = "Restore last MAX checks" if pending_files else "Register the MAX channel catalogue"
+            publish(checkpoints, list(combined.values()), label, staged_files=pending_files)
             existing["sources"] = list(combined.values())
 
     try:

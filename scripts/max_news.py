@@ -45,6 +45,17 @@ def initial_status(entry):
     return status
 
 
+def recover_statuses(current, records):
+    recovered = {}
+    for record in records:
+        previous = current.get(record["url"], {})
+        if (previous.get("type") == record.get("type") == "MAX" and previous.get("deferred")
+                and not record.get("deferred") and record.get("lastAttemptedAt")
+                and record["lastAttemptedAt"] == previous.get("lastAttemptedAt")):
+            recovered[record["url"]] = record
+    return recovered
+
+
 def channel_posts(raw, handle):
     payload = json.loads(raw)
     if not isinstance(payload, dict) or not isinstance(payload.get("nodes"), list):
