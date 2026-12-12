@@ -54,7 +54,9 @@ class InstagramDiscoveryTests(unittest.TestCase):
         keyword_call = calls[discovery.ACTOR]
         self.assertEqual(keyword_call.kwargs["seconds"], 720)
         self.assertFalse(keyword_call.args[2]["includeRelatedKeywords"])
-        self.assertIn("лужники", calls[discovery.HASHTAG_ACTOR].args[2]["hashtags"])
+        hashtag_input = calls[discovery.HASHTAG_ACTOR].args[2]
+        self.assertIn("лужники", hashtag_input["hashtags"])
+        self.assertEqual(hashtag_input["resultsType"], "recent")
         keywords = keyword_call.args[2]["keywords"]
         self.assertEqual(len(keywords), len(set(keywords)))
         self.assertTrue({
@@ -79,18 +81,19 @@ class InstagramDiscoveryTests(unittest.TestCase):
 
     def test_exact_hashtag_accepts_documented_post_timestamp_and_disregards_older_posts(self):
         def hashtag_result(code, caption, timestamp):
-            entry = result(code, caption, timestamp=timestamp)
-            del entry["timestampIsExact"]
-            return entry
+            return {"shortCode": code, "postUrl": f"https://www.instagram.com/reel/{code}/",
+                    "caption": caption, "takenAt": timestamp, "ownerUsername": "known", "ownerId": "123"}
 
-        rows = list(discovery.hashtag_rows([
-            hashtag_result("good", "Прогулка #Лужники", "2026-12-11T12:00:00Z"),
-            hashtag_result("old", "Гуляли #лужники", "2026-12-10T12:00:00Z"),
-            hashtag_result("unrelated", "Это #лужники_магазин", "2026-12-11T12:00:00Z"),
-        ]))
-        self.assertEqual([row["shortCode"] for row in rows], ["good", "old"])
+        with patch.object(discovery, "fetch_post_caption", return_value="Прогулка #Лужники") as caption:
+            rows = discovery.hashtag_rows([
+                hashtag_result("good", "Прогулка #Лужники", "2026-12-11T12:00:00Z"),
+                hashtag_result("old", "Гуляли #лужники", "2026-12-10T12:00:00Z"),
+                hashtag_result("unrelated", "Это #лужники_магазин", "2026-12-11T12:00:00Z"),
+                hashtag_result("preview", "Про", "2026-12-11T12:00:00Z"),
+            ], NOW)
+            caption.assert_called_once_with("https://www.instagram.com/reel/preview/", "known")
+        self.assertEqual([row["shortCode"] for row in rows], ["good", "preview"])
         self.assertIsNotNone(discovery.parse_result(rows[0], NOW))
-        self.assertIsNone(discovery.parse_result(rows[1], NOW))
 
     def test_compact_hashtags_and_transliteration_keep_original_caption(self):
         for caption, expected in (

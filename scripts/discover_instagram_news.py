@@ -14,6 +14,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from functools import lru_cache
+from http.client import HTTPException
 from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
@@ -29,7 +30,7 @@ CATALOG = news.OUTPUT.parent / "news-instagram-sources.json"
 RECEIPT = news.DATABASE.with_name("instagram-discovery.json")
 API = "https://api.apify.com/v2"
 ACTOR = "themineworks~instagram-keyword-posts-scraper"
-HASHTAG_ACTOR = "deepmine~instagram-hashtag-scraper"
+HASHTAG_ACTOR = "memo23~instagram-hashtag-scraper"
 MAX_CREDIT = 0.10
 HASHTAG_CREDIT = 0.03
 SEARCH_TIMEOUT_SECONDS = 12 * 60
@@ -69,6 +70,7 @@ HANDLE = re.compile(r"[a-z0-9._]{1,30}")
 POST_FIELDS = "shortCode,url,caption,likesCount,commentsCount,videoPlayCount,timestamp,timestampIsExact,ownerUsername,ownerId"
 SUMMARY_FIELDS = ("_type,keywords_requested,keywords_with_own_page,keywords_via_google,keywords_no_results,"
                   "posts_seen,posts_delivered,filtered_by_date,stopped_early,shortfall_reason")
+HASHTAG_FIELDS = "shortCode,postUrl,caption,takenAt,ownerUsername,ownerId,likeCount,commentCount,playCount,error"
 
 
 def apify_json(token, path, *, payload=None, timeout=15):
@@ -97,17 +99,18 @@ def run_actor(token, actor, payload, *, seconds, credit, fields):
         if time.monotonic() >= deadline:
             raise ValueError("Истекло время ожидания результатов")
         run = apify_json(token, f"/actor-runs/{run_id}?waitForFinish=15", timeout=25)["data"]
-    if run["status"] not in {"SUCCEEDED", "TIMED-OUT"}:
+    if run["status"] == "ABORTED" or not run.get("defaultDatasetId"):
         raise ValueError(f"Сервис остановил поиск со статусом {run['status']}")
     dataset = urllib.parse.quote(run["defaultDatasetId"], safe="")
     query = urllib.parse.urlencode({"fields": fields, "limit": 200})
     rows = apify_json(token, f"/datasets/{dataset}/items?{query}")
     if not isinstance(rows, list):
         raise ValueError("Сервис не вернул список публикаций")
-    return rows, run["status"], None
+    error = "Сервис завершил поиск с ошибкой. Сохранены доступные результаты." if run["status"] == "FAILED" else None
+    return rows, run["status"], error
 
 
-def search_today(token):
+def search_today(token, *, hashtags_only=False):
     account = apify_json(token, "/users/me")["data"]
     plan = account.get("plan") or {}
     if plan.get("monthlyBasePriceUsd") != 0:
@@ -115,9 +118,29 @@ def search_today(token):
     credits = plan.get("monthlyUsageCreditsUsd")
     monthly = apify_json(token, "/users/me/usage/monthly")["data"]
     used = monthly.get("totalUsageCreditsUsdAfterVolumeDiscount")
+    required_credit = HASHTAG_CREDIT if hashtags_only else MAX_CREDIT
     if not all(type(value) in (int, float) and math.isfinite(value) and value >= 0
-               for value in (credits, used)) or credits - used < MAX_CREDIT:
+               for value in (credits, used)) or credits - used < required_credit:
         raise ValueError("Недостаточно доступных бесплатных кредитов для поиска Instagram")
+
+    def search_hashtags():
+        midnight = datetime.now(MOSCOW).replace(hour=0, minute=0, second=0, microsecond=0)
+        return run_actor(token, HASHTAG_ACTOR, {
+            "hashtags": HASHTAGS,
+            "resultsType": "recent",
+            "maxPostsPerHashtag": 9,
+            "postedAfter": utc_stamp(midnight),
+        }, seconds=HASHTAG_TIMEOUT_SECONDS, credit=HASHTAG_CREDIT, fields=HASHTAG_FIELDS)
+
+    def safe_result(get_result):
+        try:
+            return get_result()
+        except (KeyError, OSError, ValueError) as error:
+            return [], "ERROR", str(error)
+
+    if hashtags_only:
+        return ([], "SKIPPED", None), safe_result(search_hashtags)
+
     with ThreadPoolExecutor(max_workers=2) as pool:
         by_keyword = pool.submit(run_actor, token, ACTOR, {
             "keywords": KEYWORDS,
@@ -127,30 +150,53 @@ def search_today(token):
             "googleFallback": True,
         }, seconds=SEARCH_TIMEOUT_SECONDS, credit=round(MAX_CREDIT - HASHTAG_CREDIT, 2),
             fields=f"{SUMMARY_FIELDS},{POST_FIELDS}")
-        by_tag = pool.submit(run_actor, token, HASHTAG_ACTOR, {
-            "hashtags": HASHTAGS,
-            "resultsType": "all",
-            "resultsLimit": 9,
-            "onlyPostsNewerThan": "1 day",
-        }, seconds=HASHTAG_TIMEOUT_SECONDS, credit=HASHTAG_CREDIT, fields=POST_FIELDS)
-
-        results = []
-        for future in (by_keyword, by_tag):
-            try:
-                results.append(future.result())
-            except (KeyError, OSError, ValueError) as error:
-                results.append(([], "ERROR", str(error)))
-        return results
+        by_tag = pool.submit(search_hashtags)
+        return safe_result(by_keyword.result), safe_result(by_tag.result)
 
 
-def hashtag_rows(rows):
-    for row in rows:
-        caption = row.get("caption") if isinstance(row, dict) else None
-        if not isinstance(caption, str) or row.get("timestampIsExact") is False:
-            continue
+def fetch_post_caption(url, handle):
+    request = urllib.request.Request(url + "embed/captioned/", headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=7) as reply:
+            soup = BeautifulSoup(reply.read(1_000_000), "html.parser")
+    except (OSError, ValueError, HTTPException):
+        return ""
+    caption = soup.select_one(".Caption")
+    owner = caption.select_one(".CaptionUsername") if caption else None
+    if owner is None or owner.get_text(strip=True).casefold() != handle.casefold():
+        return ""
+    owner.decompose()
+    return caption.get_text("\n", strip=True)
+
+
+def hashtag_rows(rows, now):
+    def prepare(row):
+        if not isinstance(row, dict) or row.get("error"):
+            return None
+        article = {
+            "shortCode": row.get("shortCode"),
+            "url": row.get("postUrl"),
+            "timestamp": row.get("takenAt"),
+            "timestampIsExact": True,
+            "ownerUsername": row.get("ownerUsername"),
+            "ownerId": row.get("ownerId"),
+            "likesCount": row.get("likeCount"),
+            "commentsCount": row.get("commentCount"),
+            "videoPlayCount": row.get("playCount"),
+        }
+        # Check the owner, post URL and local date before requesting its public preview.
+        if not (parsed := parse_result({**article, "caption": "…"}, now)):
+            return None
+        caption = row.get("caption")
+        if not isinstance(caption, str) or len(caption.strip()) <= 3:
+            caption = fetch_post_caption(parsed[-1]["url"], parsed[0])
         tags = {tag.casefold() for tag in re.findall(r"#([\w]+)", caption)}
         if tags.intersection(HASHTAGS):
-            yield {"timestampIsExact": True, **row}
+            return {**article, "caption": caption}
+        return None
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return [post for post in pool.map(prepare, rows) if post is not None]
 
 
 def post_address(url):
@@ -356,19 +402,23 @@ def main():
     now = datetime.now(timezone.utc)
     day = now.astimezone(MOSCOW).date().isoformat()
     previous = json.loads(RECEIPT.read_text(encoding="utf-8")) if RECEIPT.exists() else {}
-    if not should_search(day, previous):
+    hashtags_only = (previous.get("date") == day and previous.get("hashtagRunStatus") == "SUCCEEDED"
+                     and previous.get("hashtagPostsReturned") == 0 and previous.get("hashtagActor") != HASHTAG_ACTOR)
+    if not hashtags_only and not should_search(day, previous):
         print(f"Поиск Instagram за {day} уже выполнен")
         return
     token = os.environ.get("APIFY_TOKEN")
     if not token:
         raise SystemExit("Для поиска Instagram требуется APIFY_TOKEN")
     try:
-        (rows, keyword_status, keyword_error), (tag_rows, tag_status, tag_error) = search_today(token)
+        (rows, keyword_status, keyword_error), (tag_rows, tag_status, tag_error) = search_today(
+            token, hashtags_only=hashtags_only,
+        )
     except (KeyError, OSError, ValueError) as error:
         raise SystemExit(f"Поиск Instagram остановлен. {error}") from None
     now = datetime.now(timezone.utc)
     snapshot = news.load_snapshot(news.DATABASE, news.OUTPUT)
-    tagged = list(hashtag_rows(tag_rows))
+    tagged = hashtag_rows(tag_rows, now)
     catalog, added, new_sources, candidates = add_results([*tagged, *rows], snapshot, news.INSTAGRAM_CATALOG, now)
     if added or new_sources:
         snapshot.setdefault("fullUpdatedAt", snapshot["updatedAt"])
@@ -378,9 +428,7 @@ def main():
             write_json(CATALOG, catalog)
     summary = next((row for row in rows if isinstance(row, dict) and row.get("_type") == "summary"), {})
     retry = previous.get("date") == day
-    receipt = {
-        "date": now.astimezone(MOSCOW).date().isoformat(),
-        "checkedAt": utc_stamp(now),
+    keyword_receipt = {
         "keywords": len(KEYWORDS),
         "keywordSet": list(KEYWORDS),
         "retriedWithNewKeywords": retry and previous.get("keywordSet") != list(KEYWORDS),
@@ -389,11 +437,6 @@ def main():
         "providerTimeoutSeconds": SEARCH_TIMEOUT_SECONDS,
         "keywordRunStatus": keyword_status,
         "keywordError": keyword_error,
-        "hashtags": list(HASHTAGS),
-        "hashtagRunStatus": tag_status,
-        "hashtagError": tag_error,
-        "hashtagPostsReturned": len(tag_rows),
-        "hashtagPostsToday": sum(parse_result(row, now) is not None for row in tagged),
         "keywordsWithSearchPages": summary.get("keywords_with_own_page"),
         "keywordsViaGoogle": summary.get("keywords_via_google"),
         "keywordsWithoutResults": summary.get("keywords_no_results"),
@@ -402,6 +445,19 @@ def main():
         "filteredByProviderDate": summary.get("filtered_by_date"),
         "searchStoppedEarly": summary.get("stopped_early"),
         "providerShortfall": summary.get("shortfall_reason"),
+    }
+    receipt = {
+        **(previous if hashtags_only else keyword_receipt),
+        "date": now.astimezone(MOSCOW).date().isoformat(),
+        "checkedAt": utc_stamp(now),
+        "hashtagActor": HASHTAG_ACTOR,
+        "hashtags": list(HASHTAGS),
+        "hashtagRunStatus": tag_status,
+        "hashtagError": tag_error,
+        "hashtagPostsReturned": sum(isinstance(row, dict) and bool(row.get("postUrl")) for row in tag_rows),
+        "hashtagPostsToday": len(tagged),
+        "hashtagErrors": sorted({row["error"] for row in tag_rows
+                                  if isinstance(row, dict) and isinstance(row.get("error"), str)}),
         "matchedNewPosts": candidates,
         "addedPosts": added,
         "addedSources": new_sources,
