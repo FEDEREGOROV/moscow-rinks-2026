@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T15:23:20Z",
+  "updatedAt": "2026-12-12T16:01:41Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-12T14:47:14Z",
+      "checkedAt": "2026-12-12T16:00:53Z",
       "ok": true,
       "count": 29
     },
@@ -14,7 +14,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-12T14:47:23Z",
+      "checkedAt": "2026-12-12T16:01:02Z",
       "ok": true,
       "count": 38
     },
@@ -22,47 +22,47 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:26Z",
+      "checkedAt": "2026-12-12T16:01:07Z",
       "ok": true,
-      "count": 65
+      "count": 68
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:28Z",
+      "checkedAt": "2026-12-12T16:01:09Z",
       "ok": true,
-      "count": 65
+      "count": 66
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:30Z",
+      "checkedAt": "2026-12-12T16:01:13Z",
       "ok": true,
-      "count": 73
+      "count": 72
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:31Z",
+      "checkedAt": "2026-12-12T16:01:15Z",
       "ok": true,
-      "count": 71
+      "count": 69
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:33Z",
+      "checkedAt": "2026-12-12T16:01:19Z",
       "ok": true,
-      "count": 74
+      "count": 73
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:34Z",
+      "checkedAt": "2026-12-12T16:01:20Z",
       "ok": true,
       "count": 43
     },
@@ -70,15 +70,15 @@
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:35Z",
+      "checkedAt": "2026-12-12T16:01:24Z",
       "ok": true,
-      "count": 22
+      "count": 23
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:37Z",
+      "checkedAt": "2026-12-12T16:01:25Z",
       "ok": true,
       "count": 33
     },
@@ -86,15 +86,15 @@
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:38Z",
+      "checkedAt": "2026-12-12T16:01:27Z",
       "ok": true,
-      "count": 6
+      "count": 5
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:40Z",
+      "checkedAt": "2026-12-12T16:01:31Z",
       "ok": true,
       "count": 55
     },
@@ -102,7 +102,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:41Z",
+      "checkedAt": "2026-12-12T16:01:32Z",
       "ok": true,
       "count": 28
     },
@@ -110,33 +110,33 @@
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:45Z",
+      "checkedAt": "2026-12-12T16:01:34Z",
       "ok": true,
-      "count": 39
+      "count": 38
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:46Z",
+      "checkedAt": "2026-12-12T16:01:35Z",
       "ok": true,
-      "count": 8
+      "count": 7
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:48Z",
+      "checkedAt": "2026-12-12T16:01:39Z",
       "ok": true,
-      "count": 47
+      "count": 48
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-12T14:47:49Z",
+      "checkedAt": "2026-12-12T16:01:40Z",
       "ok": true,
-      "count": 12
+      "count": 13
     },
     {
       "url": "https://www.instagram.com/omsk__55/",
@@ -974315,7 +974315,7 @@
         "id": "02c334bac1ae80fb18d1",
         "title": "Macan позвал Путина на концерт в Лужники",
         "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBxczBMNkN3ZGRDMnkxR21lRll1Rjc4SHlzTHB4SE1mOThaSUFmcGNaSkFtNjM1eE00dlZPSGFvWUJqNG1MYzlYVHkxMHMwYzFxWHJNOFVqaw?oc=5",
-        "source": "Виаком",
+        "source": "weacom.ru",
         "sourceUrl": "https://weacom.ru",
         "publishedAt": "2026-12-11T04:44:00Z",
         "via": "Google News RSS",
@@ -988835,7 +988835,7 @@
         "id": "e1ae4488a08a93a8c722",
         "title": "Каток в «Лужниках» откроется 27 ноября | Город | Time Out",
         "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeGZ2RFJmNkZPMzNKTXJTZWNPemVuci1pbm54b3JDOW5MOFJpNVgtRU9aVTVjczB5eWhfWUtnemNOLWFsd0FxMmhHTmdZdjY3eWlkc3V2QW84MERKM2l2UDVFQ3hUQUxwckRSNUgzX19yclUyMjBJeU5BYkV2Uk14QQ?oc=5",
-        "source": "TIMEOUT.RU",
+        "source": "TimeOut Москва",
         "sourceUrl": "https://www.timeout.ru",
         "publishedAt": "2026-11-25T08:00:00Z",
         "via": "Google News RSS",
@@ -989046,7 +989046,7 @@
         "id": "c8f7495e03b37192f9c1",
         "title": "В «Лужниках» 5 декабря пройдет семейный мультфестиваль",
         "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPeEhXR3ZZbTI5alpvTTdBeko0YTBZNW9HVTlnV1hMNGg2ZHNfM2puT0dUSW1VTG1pdFhxVUdTT1NkbGM3OGFUOEhlZUVsQWdnRmt5XzRoYUxlTm43TWZZanpDT2NodmMxdEoxcG14LU1oUDByQnp5RW9mMTB3RkxCSVlINW9aVFNKNGlQeWpqMWM5N0NNTS10Tg?oc=5",
-        "source": "MoscowMap",
+        "source": "MoscowMap.ru",
         "sourceUrl": "https://www.moscowmap.ru",
         "publishedAt": "2026-11-23T08:00:00Z",
         "via": "Google News RSS",
@@ -1005402,16 +1005402,6 @@
         }
       },
       {
-        "id": "18564d585bef63801475",
-        "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
-        "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
-        "source": "ВДНХ",
-        "sourceUrl": "https://vdnh.ru",
-        "publishedAt": "2026-12-11T19:28:01Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
         "id": "5721fa60628991427f75",
         "title": "Сосед сфоткал инфотабло у катка в Измайловском парке. Берите на вооружение, если планируете на выходных туда сходить с коньками.",
         "url": "https://vk.ru/wall-45322374_295974",
@@ -1014767,6 +1014757,16 @@
         }
       },
       {
+        "id": "18564d585bef63801475",
+        "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
+        "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
+        "source": "Официальный сайт ВДНХ",
+        "sourceUrl": "https://vdnh.ru",
+        "publishedAt": "2026-12-11T13:27:52Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "04d7dea90445455e9513",
         "title": "В МКР ТОПОЛЕК И ШКОЛЬНЫЙ ЗАМЕСТИТЕЛЬ ГЛАВЫ АЛЕКСАНДРА ШКУРЕНКО ПРОВЕЛА ПЛАНОВЫЙ ОБХОД ТЕРРИТОРИИ Территория катка ограждена специальной сеткой, предотвращающей вылет шайб за борта, а для тренировок выделены пять сеансов …",
         "url": "https://max.ru/id5032211780_gos/AaJlSWWwVRA",
@@ -1023438,16 +1023438,6 @@
         "sentiment": "neutral"
       },
       {
-        "id": "9be51fb9475a89564322",
-        "title": "В Челябинске открылся обновленный каток в парке Гагарина",
-        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNMWpmaGdtTzlqR0JJMzNkUWdnY3FXS3Ruc0JHUTFSNmFWWDdmQkZDY1ZFWXBOVjZybFcxUC1hTUNmOF9vVTZSZlRsT1ZUTDBDS3JJaTBLMUNtLUIwcHppc01MaDFtbFQ5UHF2aWZDY2FRdGpWT0c5SXJSakc4M3FYbXlURzdVSkI2Q2NibWExdWdxbGZld0VSUGFTazkwMWdU?oc=5",
-        "source": "1obl.ru",
-        "sourceUrl": "https://www.1obl.ru",
-        "publishedAt": "2026-12-11T09:32:33Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
         "id": "2c03ea7c92ebe073083d",
         "title": "На катке ВДНХ 12 и 13 декабря пройдет фестиваль «Всемирный день катания на коньках",
         "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQWpEWDlvUzU4THVCcnVJdUhFUnhYZVpGVVJSdGx1QzE5M1lYcUlKQ3c3SUNXSC1SSlplSnFWS09MdGlGWldUSmI1eXkwaDIzNHdNUDlDaGszQUN5c19PQlNGeW1US1EwUGhuN0lNbXJReFVfblhlc092OGtkYWQ2dmJVWnVZMVpibFpCb3d5QnMxeHlxc2FBYkJKdjRheHJrdlpYenlDQm5Pdkh1b2tZVWFFZGVicl9TVUVmNmgzemU?oc=5",
@@ -1025847,7 +1025837,7 @@
         "id": "bea57efd2375cc347995",
         "title": "Шуян ждет «Труд»: на стадионе открылся каток",
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWkgyQXlEMXZUMUR3MUVTTGVteUhrWVRzUHJlelhFSHFCem4zMTVwQU1QQW4yNXNRZURpVFJmTVNLM1VVS09VVmxmNmE4TTVVVm5RdnNOLVdabVhWSVRFZ09qUjhTcWlHNmdWNWxPNXduRkk5UGZHMkYwWkpKZWYwUl9jbVRDRFlp?oc=5",
-        "source": "Izvestno.ru",
+        "source": "Известно.ру",
         "sourceUrl": "https://i3vestno.ru",
         "publishedAt": "2026-12-11T08:32:21Z",
         "via": "Google News RSS",
@@ -1030636,7 +1030626,7 @@
         "id": "497095d8ed31d15c928a",
         "title": "Каток на Театральной площади в Твери временно закрыт",
         "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQREN3NWIwZ05yUERQNGR6Umg1RXVpelZNY1RfX1QxSUJYY0g5YVgwV1d0TTd0cXJ4cUFJYWhVSzBGTHBWMC1udVM5RlhDUEYxX0RyVU8wQk1KVFFJaG5LTlIzX1p1a0p2WURpYm5IMFh0VkpxN0QxM21hdzN5VnpaT19oS2F5dU9FNGVHT3lWMldWWU03c2NGUWRIY2ItM0ZFcDRfblltUHhjQ2NXc1VF?oc=5",
-        "source": "TVERIGRAD.RU",
+        "source": "Твериград",
         "sourceUrl": "https://tverigrad.ru",
         "publishedAt": "2026-12-11T06:01:43Z",
         "via": "Google News RSS",
@@ -1039173,7 +1039163,7 @@
         "id": "e915f9d7448dcef5b9c5",
         "title": "Катки с искусственным льдом открылись во всех административных округах Москвы",
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOU3lxS0pHZE9ZRDJpVGwzTGhXblRvb2xPNUMtVFN3NG9vZjMyZkx2YzE2N0NfMU5KMWtGUVNINkw1WHB0NWh0U2lZRWxmVnZwRm11YXQwNTh4a0ZmU3JjcDdXUzIyamlqZEtsRVFxeVNuSGZXNWk5OWlXQWZQQzdTeW5iejRLZkJweHM4WDhyRU1zcTV0ZTg5VlZMVUFOZlpQSmc?oc=5",
-        "source": "MoscowMap",
+        "source": "MoscowMap.ru",
         "sourceUrl": "https://www.moscowmap.ru",
         "publishedAt": "2026-12-10T14:55:34Z",
         "via": "Google News RSS",
@@ -1045656,7 +1045646,7 @@
         "id": "e54c5d4a561c986ddb9a",
         "title": "Московская музейная неделя: «Скольжение вверх» к 95-летию катка в Парке Горького",
         "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTXVrTTk3elFsMFF1VlozenZmcnFFRXlQUEwxQ2VfN3JqVEgtN2lGVWs4NmlFNGc0TXlsb3RMRy1FTkNRTktvVGFIb2tEYkF1bHp3c1ZidUhyMTl5Q3A2YTAxS2dZNWVQZEszNHJWdjBtRUZnWUpZTGp2ZnJoQy02OVY1cnVBNDJpejR0QlBlbnZSY3paeWRUay0zWFRFanhhUndSV2IwOG95YXNtX2Uza2lfZ185ODQ?oc=5",
-        "source": "Узнай Москву",
+        "source": "mos.ru",
         "sourceUrl": "https://um.mos.ru",
         "publishedAt": "2026-12-10T09:31:40Z",
         "via": "Google News RSS",
@@ -1052991,7 +1052981,7 @@
         "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9TMTM0NDZKZ2xHR3pWRFdjYWdEN2poTjBNSGRVOWRLUmYyTDV4TTB0NnRMaW9tcEoxTEFoT0t4R2ljaHcwRG5kd3JCQkM0U09fdDRmYw?oc=5",
         "source": "Новый компаньон",
         "sourceUrl": "https://www.newsko.ru",
-        "publishedAt": "2026-12-09T21:22:30Z",
+        "publishedAt": "2026-12-09T21:29:56Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
       },
@@ -1061414,7 +1061404,7 @@
         "id": "9e92cfbb06cffe5c824b",
         "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
         "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
-        "source": "ВДНХ",
+        "source": "Официальный сайт ВДНХ",
         "sourceUrl": "https://vdnh.ru",
         "publishedAt": "2026-12-09T12:36:46Z",
         "via": "Google News RSS",
@@ -1070291,7 +1070281,7 @@
         "id": "8050471b3fb88e9cbe60",
         "title": "Городские катки в Омске откроют в ближайшие выходные",
         "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE55QzZaV1pzck83SEZwV0s0OWFFOE1XNEdFZXlPem43QU9BdTRCNDR4eDl3ZG9DUk50NXA4U05KNVBfeHppRkRlbzNFeDE?oc=5",
-        "source": "БК55",
+        "source": "Bk55.ru",
         "sourceUrl": "https://bk55.ru",
         "publishedAt": "2026-12-09T05:33:00Z",
         "via": "Google News RSS",
@@ -1075596,16 +1075586,6 @@
           "views": 2680,
           "reactions": 25
         }
-      },
-      {
-        "id": "e47a92488d4e7f5a8e90",
-        "title": "Главная ледовая арена и каток в форме сердца: где покататься на коньках в Волгограде",
-        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNamhLUDg0VUNCam9BZDNhakktLVptQ1pldHAzUVpPTzFkbURUc0daWGlDUWxQeXRxZ2wtU1RWNlhCNC1zS29aT2dsbDdiV0RFLTh5d3QzMXRLYzdEdmY2b3ByY2NUcDNRWFg0bjRKakZCNDhrT18zam52czVzOGtnRFJOSUEzb0VBZXlGaXFGTVQwSng1eHJj?oc=5",
-        "source": "Блокнот Волгоград",
-        "sourceUrl": "https://bloknot-volgograd.ru",
-        "publishedAt": "2026-12-08T14:53:13Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
       },
       {
         "id": "6de3c339ae4a67e7e0b8",
@@ -1085871,6 +1085851,16 @@
           "views": 49,
           "reactions": 0
         }
+      },
+      {
+        "id": "e47a92488d4e7f5a8e90",
+        "title": "Главная ледовая арена и каток в форме сердца: где покататься на коньках в Волгограде",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNamhLUDg0VUNCam9BZDNhakktLVptQ1pldHAzUVpPTzFkbURUc0daWGlDUWxQeXRxZ2wtU1RWNlhCNC1zS29aT2dsbDdiV0RFLTh5d3QzMXRLYzdEdmY2b3ByY2NUcDNRWFg0bjRKakZCNDhrT18zam52czVzOGtnRFJOSUEzb0VBZXlGaXFGTVQwSng1eHJj?oc=5",
+        "source": "Блокнот Волгоград",
+        "sourceUrl": "https://bloknot-volgograd.ru",
+        "publishedAt": "2026-12-08T02:49:26Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "b00d462f83171f26a159",
@@ -1104888,7 +1104878,7 @@
         "id": "2f7bd9b8374a4bd6f8b4",
         "title": "Эксперты проекта «Перезвони сам» рекомендуют покупать билеты на катки через «Мосбилет»",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA1dV9jc1VIV2pfdFRZcnZSTWdIeEcwZGY3QjlwSVNMc29SWmZzeUlXTGVxVS10VWlXdUswY2Y2OUstaV9OTVZGNHBlODdpSGd6?oc=5",
-        "source": "Портал Мэра Москвы",
+        "source": "mos.ru",
         "sourceUrl": "https://www.mos.ru",
         "publishedAt": "2026-12-05T09:00:12Z",
         "via": "Google News RSS",
@@ -1108803,16 +1108793,6 @@
         "sentiment": "neutral"
       },
       {
-        "id": "4488e7f01b8b057aceb7",
-        "title": "Сергей Собянин сообщил об открытии «Театрального катка» в Парке Горького / Новости города / Сайт Москвы",
-        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9RMlVJNzhoMmN2Y1lVR2U0WWNweFpSUFhmSUZrV2ZSV0ExT05kNlBSZFZtRmpuVk9LeTNkT05CNW12dW9qQlJVVUxLMHh3NkNrQnFF?oc=5",
-        "source": "mos.ru",
-        "sourceUrl": "https://www.mos.ru",
-        "publishedAt": "2026-12-04T16:41:01Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
         "id": "ceea214020f9ad8c0303",
         "title": "В Парке Горького открылся каток площадью более 18 тысяч квадратных метров",
         "url": "https://msknovosti.ru/news/society/v-parke-gorkogo-otkrylsya-katok-ploschadyu-bolee-18-tysyach-kvadratnyh-metrov/",
@@ -1110156,6 +1110136,16 @@
           "views": 1270,
           "reactions": 5
         }
+      },
+      {
+        "id": "9be51fb9475a89564322",
+        "title": "В Челябинске открылся обновленный каток в парке Гагарина",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNMWpmaGdtTzlqR0JJMzNkUWdnY3FXS3Ruc0JHUTFSNmFWWDdmQkZDY1ZFWXBOVjZybFcxUC1hTUNmOF9vVTZSZlRsT1ZUTDBDS3JJaTBLMUNtLUIwcHppc01MaDFtbFQ5UHF2aWZDY2FRdGpWT0c5SXJSakc4M3FYbXlURzdVSkI2Q2NibWExdWdxbGZld0VSUGFTazkwMWdU?oc=5",
+        "source": "1obl.ru",
+        "sourceUrl": "https://www.1obl.ru",
+        "publishedAt": "2026-12-04T14:26:54Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "0c0120d7550e235897ad",
@@ -1113184,6 +1113174,16 @@
         }
       },
       {
+        "id": "4488e7f01b8b057aceb7",
+        "title": "Сергей Собянин сообщил об открытии «Театрального катка» в Парке Горького / Новости города / Сайт Москвы",
+        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9RMlVJNzhoMmN2Y1lVR2U0WWNweFpSUFhmSUZrV2ZSV0ExT05kNlBSZFZtRmpuVk9LeTNkT05CNW12dW9qQlJVVUxLMHh3NkNrQnFF?oc=5",
+        "source": "mos.ru",
+        "sourceUrl": "https://www.mos.ru",
+        "publishedAt": "2026-12-04T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "528f295ba2f0af877128",
         "title": "Дмитрий Миронов проверил работу катков",
         "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BSklXeGVtekVzNWhhQnpnN09ESkJ4OUtyX29WWUd6SS1MMU53NHFtY2RvNnBmd0tNUjZrYzlremt6WnVPQlV4TDJIZ3hQRVQzS29XajZWdWFOS3Q3WTd5VEJlbDNDbFoxS040MW03ZEUwWkU?oc=5",
@@ -1113197,7 +1113197,7 @@
         "id": "b670babf36f027b2903c",
         "title": "Открытие зимнего сезона на катках: театрализованное представление и танцевальный флешмоб! 5 декабря, 15:30",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQUdlZVd1RDc5TUhPcDRTU0o4VWYxVVJOREJMMTdFRGg4MnV2VktjaVJTUllMLVdTYVFhQkYzbkVhZ0tnQm1lX2VLZGRKcjVRSFoycXdrUHBfRlZseXpRQzRyM2dtNGFVS2daNWVyN2g1VF96RjBnNzJJRDJ3bFJEb1JwbXdDOTBZUEFXcUJtVEc?oc=5",
-        "source": "Музей-заповедник «Царицыно»",
+        "source": "Музей-заповедник «Царицыно",
         "sourceUrl": "https://tsaritsyno-museum.ru",
         "publishedAt": "2026-12-04T08:00:00Z",
         "via": "Google News RSS",
@@ -1126444,7 +1126444,7 @@
         "id": "e79196b99bd3a1ee0c0f",
         "title": "Катки в Дубне подключили к системе онлайн-бронирования",
         "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPV3FZQkVrMzJIeE1HZTM1ZzU2X3Y0amF1LXJ2eTFNWThqaDkxNnQyR2hab1RuaUM2YktRZWtXN2k1dVdkODJ5ck9OVUtrbWtMaUtUOHMycUlBQXVQUE56ejhLRkJNQWduNVM3aXlzYjRFRzZsa29Xd1dRd0xvUWVhd05vTUV3bWluOVp2algxMWF1Q192aGdoUmdB?oc=5",
-        "source": "Дубна.Ru",
+        "source": "Dubna.ru",
         "sourceUrl": "https://www.dubna.ru",
         "publishedAt": "2026-12-02T08:00:00Z",
         "via": "Google News RSS",
@@ -1131216,6 +1131216,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "9d90c621fdd89d35216a",
+        "title": "Ледовые шоу и музыка ждут гостей катка Северного речного вокзала 1 декабря",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQS0UybEh5YXE0NGVxMTRDUXY3UDBOR1VzLTVYV3BzM0NxZEFlTFFiODlXSEFJWENQV3ZTR1ZHVV81ZjlPMVIyNDFDSmk1dkM3cUF2eDgxZjVIZWZUaVdQWnlDOHRtSU5EOE80QWRtaWZ0N3VVNlNlQkJxZ1lHbDI3T2dVM2ZYbDgxSlJtcFdILTA0eXA0QXpiTExpeFdwYU9UQjl2UUQtU18?oc=5",
+        "source": "Типичная Москва",
+        "sourceUrl": "https://typical-moscow.ru",
+        "publishedAt": "2026-12-01T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "aa9cdc5bf57d925cb8f2",
         "title": "В Москве на первую заливку основных катков уйдёт около 2,1 миллиона литров",
         "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5fUDRqTlVQcExrcHFqUVFCOWZCb3FVOEhqRkxyQ1ctVkluVzBVOGlGYi1mT18zNWN0WFdXRE9oMkExYXlXUW9IMGdfTlRRb3MzNFhVeUtVVlFYUTZiOS05VEhfdmRIeTlG?oc=5",
@@ -1135552,16 +1135562,6 @@
         "sentiment": "positive"
       },
       {
-        "id": "9d90c621fdd89d35216a",
-        "title": "Ледовые шоу и музыка ждут гостей катка Северного речного вокзала 1 декабря",
-        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQS0UybEh5YXE0NGVxMTRDUXY3UDBOR1VzLTVYV3BzM0NxZEFlTFFiODlXSEFJWENQV3ZTR1ZHVV81ZjlPMVIyNDFDSmk1dkM3cUF2eDgxZjVIZWZUaVdQWnlDOHRtSU5EOE80QWRtaWZ0N3VVNlNlQkJxZ1lHbDI3T2dVM2ZYbDgxSlJtcFdILTA0eXA0QXpiTExpeFdwYU9UQjl2UUQtU18?oc=5",
-        "source": "Типичная Москва",
-        "sourceUrl": "https://typical-moscow.ru",
-        "publishedAt": "2026-11-29T12:54:03Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
         "id": "f6e52801395a54218f1f",
         "title": "🎙 Певица Линда выступит в VEGAS Сити! 🕑 6 декабря в 17:00 📍 Международная ул., 12, Красногорск. ТРК VEGAS Сити, 1-й этаж, ледовый каток. 💰 Вход свободный! Приходите за праздничным настроением и легендарными хитами Линды.…",
         "url": "https://t.me/moscow_dla_was/23937",
@@ -1138535,7 +1138535,7 @@
         "id": "2a0e8798a1f737d30747",
         "title": "ГУМ-Каток откроется 30 ноября | Главное | Time Out",
         "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8yMzVMUklfQ21TMm5zVFlLT0FKRDlGc19BdXlWeGMxMHpnMEZWY1E4ODh4eDBsOF92cEVJYXBBMTlyWFkyQ09nZERQR1hDYVRnRDI3aC1FVE9uQi1CdDBLazlnU19od2RCSTByZWdkUEJnU0tTbWc?oc=5",
-        "source": "TIMEOUT.RU",
+        "source": "TimeOut Москва",
         "sourceUrl": "https://www.timeout.ru",
         "publishedAt": "2026-11-27T08:00:00Z",
         "via": "Google News RSS",
@@ -1139554,7 +1139554,7 @@
         "id": "b84f253aabc634d79601",
         "title": "В пятницу откроется каток на площади Юности",
         "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9UblI0UHFFZFFmeFl1YXpNMF8xX25iekd4VE5meXF3UXRtdXRJRWhSVS1EY2FMeTFqVVc0d0JXNUhmSk5Fb3I2dFVIdVNvcWY4TVJ3NkxoLTE?oc=5",
-        "source": "Инфопортал Зеленограда",
+        "source": "Netall.ru",
         "sourceUrl": "https://www.netall.ru",
         "publishedAt": "2026-11-26T08:00:00Z",
         "via": "Google News RSS",
@@ -1140012,16 +1140012,6 @@
         }
       },
       {
-        "id": "750c93ae6eac91a97679",
-        "title": "Зеленоград - Новости - На новом катке в 5-м микрорайоне начали намораживать лёд",
-        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE4talNSWXdtNkg3RGhyRmoyQTRWd255UktNRXBCUU9IdExIOHZrTE92ZUsxQW56X01Gck9jMUZyd1BLVmJjTXc0akdsM05mUQ?oc=5",
-        "source": "Zelenograd.ru",
-        "sourceUrl": "https://www.zelenograd.ru",
-        "publishedAt": "2026-11-25T14:31:00Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
         "id": "f494027e1329ff9c5717",
         "title": "❄️ Встречаем зиму на льду! ⛸ Приглашаем вас на зимние массовые катания! Самое время достать коньки, собрать друзей и окунуться в атмосферу зимнего волшебства! А чтобы сделать декабрь ещё ярче, мы подготовили для вас прия…",
         "url": "https://vk.ru/wall-194807441_3340",
@@ -1140268,6 +1140258,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "750c93ae6eac91a97679",
+        "title": "Зеленоград - Новости - На новом катке в 5-м микрорайоне начали намораживать лёд",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE4talNSWXdtNkg3RGhyRmoyQTRWd255UktNRXBCUU9IdExIOHZrTE92ZUsxQW56X01Gck9jMUZyd1BLVmJjTXc0akdsM05mUQ?oc=5",
+        "source": "Zelenograd.ru",
+        "sourceUrl": "https://www.zelenograd.ru",
+        "publishedAt": "2026-11-25T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "b437d2e5662cbd844b9d",
         "title": "Мультимедийный Каток «Лужники» открывает новый сезон",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxON1d3NGJTOTJHQ1pxdWVwVTYwX1RFbU1RSzlhNV9zbUhIOGRLOWN5UlpXWTVybElFdHFCRWZqRnk2MWhmTEZNalp4VS1lbWF2VWRTbGJrQ0F1d2ZSaVNOS2ZSU045RGFlODJtYTk1RElPdnFpcXdLR2I3cGNZQ0xCUDZjSlE1am9aT2hZd3BOclJldG41Rl9zOWJNTWEtOHBMY2lj?oc=5",
@@ -1140301,7 +1140301,7 @@
         "id": "e1ae4488a08a93a8c722",
         "title": "Каток в «Лужниках» откроется 27 ноября | Город | Time Out",
         "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeGZ2RFJmNkZPMzNKTXJTZWNPemVuci1pbm54b3JDOW5MOFJpNVgtRU9aVTVjczB5eWhfWUtnemNOLWFsd0FxMmhHTmdZdjY3eWlkc3V2QW84MERKM2l2UDVFQ3hUQUxwckRSNUgzX19yclUyMjBJeU5BYkV2Uk14QQ?oc=5",
-        "source": "TIMEOUT.RU",
+        "source": "TimeOut Москва",
         "sourceUrl": "https://www.timeout.ru",
         "publishedAt": "2026-11-25T08:00:00Z",
         "via": "Google News RSS",
@@ -1141889,7 +1141889,7 @@
         "id": "705da25326c7c909714a",
         "title": "Каток на ВДНХ в Москве откроется 24 ноября",
         "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbHk2MU9QSHV0RV8xTmgzTGIza2J2Vzk3OHU1eV9mWVR5R0pkS0dUbzlFQ0JwSGJsYVdpOEdWY3RkWC1NemZYaGNPN1BMbVZ1M0tINllYbDRNSC1nNkl6ZHAySjczT0hpVlFMRWVUX1gzNFVvSmhwb1huaWV6bHVfN3Frd0xwaGtEbHR1c29CV3ByQQ?oc=5",
-        "source": "Интерфакс - Россия",
+        "source": "Интерфакс Россия",
         "sourceUrl": "https://www.interfax-russia.ru",
         "publishedAt": "2026-11-20T08:00:00Z",
         "via": "Google News RSS",
@@ -1148633,7 +1148633,7 @@
         "id": "89baa6e92e22061fb59b",
         "title": "Губернатору предложили открыть в Архангельске вместо аквапарка другое развлекательное место. Что он ответил",
         "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFAybkJ0d1Bjd1NTMEVKbXZlNWtsWVhQMW8tTmVDZk5YUHdFaW8wZ2ZvaGxHemZYT2Y2QkVJTnZOb2Q5ZTcyQllESnVFZjVNZU5aQWlFRklsLVFPVmJBTEE?oc=5",
-        "source": "29.RU – главные новости Архангельска. Shkulev Holding",
+        "source": "29.ru",
         "sourceUrl": "https://29.ru",
         "publishedAt": "2026-12-09T06:50:00Z",
         "via": "Google News RSS",
@@ -1170180,7 +1170180,7 @@
         "id": "2b20f8eaa94a45344fe3",
         "title": "В Саудовской Аравии открыли первый стадион, построенный к ЧМ-2034",
         "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOT045WWlIcTltdzk1QzVxTmNUYmVZdFMxMTVRbmxKSWZFNU13cU53VmdmYUc2SWI1cWJkLUVtczNkcDZzQUxVV25wVmtfbkZJdTZEZ1Jqd085ZTloY0MyOUZ5NkpldFhSRlEwVGM1b2R5ckVhZ1dPbkYxZlhNV2M3ckt3V0g4cWY4SDhpbDc5UUdlM1pnTWVtVkdJYl9KOTlUWlpxNWtpZ0sxd9IBrwFBVV95cUxQQ0wtNHRoYklxZG15dTRNeERmYmRETVVUUTRlbGExS0FyUkpHY3hBc3Q0TjRIZTNVZEc4VGFabEl6YnBZSVNXejM4UDJXLVF6bUxVeEhQaF9CUUgwWVpIQV9GODVTY2x1X1ZWQkhyVWhUZjFXaHlOWkoxaFhnVlZpVHVBMWtjLWhmaGo2NzFJcUYtUGVZNG9VYWJxQjJIT1JRMG1UcV8weWxTYl9wRmgw?oc=5",
-        "source": "Хоккей на Sport24",
+        "source": "Sport24.ru",
         "sourceUrl": "https://sport24.ru",
         "publishedAt": "2026-12-11T13:08:31Z",
         "via": "Google News RSS",
@@ -1175237,7 +1175237,7 @@
         "id": "bea57efd2375cc347995",
         "title": "Шуян ждет «Труд»: на стадионе открылся каток",
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWkgyQXlEMXZUMUR3MUVTTGVteUhrWVRzUHJlelhFSHFCem4zMTVwQU1QQW4yNXNRZURpVFJmTVNLM1VVS09VVmxmNmE4TTVVVm5RdnNOLVdabVhWSVRFZ09qUjhTcWlHNmdWNWxPNXduRkk5UGZHMkYwWkpKZWYwUl9jbVRDRFlp?oc=5",
-        "source": "Izvestno.ru",
+        "source": "Известно.ру",
         "sourceUrl": "https://i3vestno.ru",
         "publishedAt": "2026-12-11T08:32:21Z",
         "via": "Google News RSS",
@@ -1180143,7 +1180143,7 @@
         "id": "8e66c3ece559fd506e87",
         "title": "Стало известно, как продвигается строительство стадиона «Факела» в Воронеже",
         "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPR2ZEdlhqdnN1azdlS0xLcUVxTWV4RjAzZXQ0RFlVNVRfeTFuTDRwM18zRXc5RHBtLVNqWmd5SG5hNkduV1otN21XSTNybEU2WXhBN0FDM2FLVXgyVmpZdFMzdGRhcnREM0cyWW95UEFPcTBMQ1A2Y2VVMmo4b2NmaHlBSGRwMlh0Q05ZekxsamZTVkhMLTF6Z3E5dXJSZ1RPVmVhSQ?oc=5",
-        "source": "gorcom36",
+        "source": "Горком36",
         "sourceUrl": "https://gorcom36.ru",
         "publishedAt": "2026-12-10T20:00:57Z",
         "via": "Google News RSS",
@@ -1187648,7 +1187648,7 @@
         "id": "6c1ef3d3bfd076333443",
         "title": "На стадионе «Юность» смонтировали модульный зал для бокса",
         "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTnVjbkxsNVJFYXNuRmoyUWJFdWMxV0Q3aEtjN1FXT1Zad0FMUHVyUVViNHB4cUxvalc5WURMV2hSMGJPdEVNWWlGeDA5eFpoNFJSMVh4ZlhxcXZENjRROEZxTFhtVlBnZTJISnN5RDdqaWtvQm81WEdaZnJSRzlyWDZCa0t6UGRhaEQ2STduUDZjQXc?oc=5",
-        "source": "Зебра-ТВ",
+        "source": "Зебра ТВ",
         "sourceUrl": "https://zebra-tv.ru",
         "publishedAt": "2026-12-10T12:02:00Z",
         "via": "Google News RSS",
@@ -1192770,7 +1192770,7 @@
         "id": "bf12cbec1cc51416c3fe",
         "title": "На месте старого стадиона — новый спортивный кластер: какими будут «Трудовые резервы»",
         "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9YLXE4NzRmZlptQUd4NTNkdTJYQmZhSWhzc3VRSnlNRkdBVTBoUzJLZW5XWUJNMFdyeGJTVmtwVDhXRFFqdmI2Z3hjMWlZbWNPRWFuU0RCNnk?oc=5",
-        "source": "Новости Перми и Пермского края | 59.ру",
+        "source": "59.ru",
         "sourceUrl": "https://59.ru",
         "publishedAt": "2026-12-10T07:00:04Z",
         "via": "Google News RSS",
@@ -1204505,16 +1204505,6 @@
         "sentiment": "neutral"
       },
       {
-        "id": "e47a92488d4e7f5a8e90",
-        "title": "Главная ледовая арена и каток в форме сердца: где покататься на коньках в Волгограде",
-        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNamhLUDg0VUNCam9BZDNhakktLVptQ1pldHAzUVpPTzFkbURUc0daWGlDUWxQeXRxZ2wtU1RWNlhCNC1zS29aT2dsbDdiV0RFLTh5d3QzMXRLYzdEdmY2b3ByY2NUcDNRWFg0bjRKakZCNDhrT18zam52czVzOGtnRFJOSUEzb0VBZXlGaXFGTVQwSng1eHJj?oc=5",
-        "source": "Блокнот Волгоград",
-        "sourceUrl": "https://bloknot-volgograd.ru",
-        "publishedAt": "2026-12-08T14:53:13Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
         "id": "0f5862aed9863ee6d09d",
         "title": "1981 ГОД. СЕНТЯБРЬ-ОКТЯБРЬ. СБОРНАЯ ЗЕЛЕНОГРАДА ПРИНИМАЕТ УЧАСТИЕ В ПЕРВЕНСТВЕ МОСКВЫ СРЕДИ ВЕТЕРАНОВ Мы неоднократно рассказывали о матчах ветеранов зеленоградского футбола против прославленных ветеранов советского футб…",
         "url": "https://vk.ru/wall-16375806_10413",
@@ -1208328,6 +1208318,16 @@
           "views": 699,
           "reactions": 2
         }
+      },
+      {
+        "id": "e47a92488d4e7f5a8e90",
+        "title": "Главная ледовая арена и каток в форме сердца: где покататься на коньках в Волгограде",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNamhLUDg0VUNCam9BZDNhakktLVptQ1pldHAzUVpPTzFkbURUc0daWGlDUWxQeXRxZ2wtU1RWNlhCNC1zS29aT2dsbDdiV0RFLTh5d3QzMXRLYzdEdmY2b3ByY2NUcDNRWFg0bjRKakZCNDhrT18zam52czVzOGtnRFJOSUEzb0VBZXlGaXFGTVQwSng1eHJj?oc=5",
+        "source": "Блокнот Волгоград",
+        "sourceUrl": "https://bloknot-volgograd.ru",
+        "publishedAt": "2026-12-08T02:49:26Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "9e26a896e3d7bd86a8fa",
@@ -1216665,16 +1216665,6 @@
         "sentiment": "neutral"
       },
       {
-        "id": "eaa5b0b4c9720e026e86",
-        "title": "Миллер объявил о втором за два дня переименовании домашнего стадиона СКА",
-        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQkdtbFhETE9uYnVZdlpBZkJRb1hSNXQzcFIzblV3WVZnUXZGel9FV0k5NkN6Y2N1cWdYUklxd3JraVhfUzNjZktkZy1xUVk5bEhmQk1VcG5Ec3BjZjBYcm1JRWR6WElmYWRXenBaUlFCYzVuT3M2S09NRGNiS2ZuVTRfcE1aOWVCVUJKUzB1UGMxMTFPejV1dVh1TEFmWDduMVJQR0ZtLTN3SEhvUURBYW5n0gG3AUFVX3lxTFA4VzA2YWFpeThFeXBUNXp1REcxRG13ZHVEQWxSVy1wV0Fudy1xcXJMQlc0aHB4YS1rSWtHU1Y0OW5Ua3BBaGFnMEw1RVNxclZyZlJlbUlyazlyMzlocXVpN3hXeWhxRkh6a1QtSExFcGdvelNpV1JhS3E0ZGxua2cySkRtalQweXIxNkFLMk5MdmdITDFsT2RoRkVXLTJxMTkzRlZJZXhKYjZRNTN5UTZOWmowdEtlYw?oc=5",
-        "source": "Sport24.ru",
-        "sourceUrl": "https://sport24.ru",
-        "publishedAt": "2026-12-04T15:47:46Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
         "id": "e3916ab7a2a83528bcd7",
         "title": "«Газпром Ледовую Арену» вновь переименуют: Миллер раскрыл новое название",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAzNXkyMlZiVnpBLVVrQ3kzSWJFMXUzSW95WDQyNXJQTThjMDZNSWVXOTVvSUhhSzk3dVRJdDctT19rc09YY3loMzZaMFdqcXNv?oc=5",
@@ -1217894,6 +1217884,16 @@
           "views": 639,
           "reactions": 15
         }
+      },
+      {
+        "id": "eaa5b0b4c9720e026e86",
+        "title": "Миллер объявил о втором за два дня переименовании домашнего стадиона СКА",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQkdtbFhETE9uYnVZdlpBZkJRb1hSNXQzcFIzblV3WVZnUXZGel9FV0k5NkN6Y2N1cWdYUklxd3JraVhfUzNjZktkZy1xUVk5bEhmQk1VcG5Ec3BjZjBYcm1JRWR6WElmYWRXenBaUlFCYzVuT3M2S09NRGNiS2ZuVTRfcE1aOWVCVUJKUzB1UGMxMTFPejV1dVh1TEFmWDduMVJQR0ZtLTN3SEhvUURBYW5n0gG3AUFVX3lxTFA4VzA2YWFpeThFeXBUNXp1REcxRG13ZHVEQWxSVy1wV0Fudy1xcXJMQlc0aHB4YS1rSWtHU1Y0OW5Ua3BBaGFnMEw1RVNxclZyZlJlbUlyazlyMzlocXVpN3hXeWhxRkh6a1QtSExFcGdvelNpV1JhS3E0ZGxua2cySkRtalQweXIxNkFLMk5MdmdITDFsT2RoRkVXLTJxMTkzRlZJZXhKYjZRNTN5UTZOWmowdEtlYw?oc=5",
+        "source": "Sport24.ru",
+        "sourceUrl": "https://sport24.ru",
+        "publishedAt": "2026-12-04T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "3b209ee47f396b47ba4c",
@@ -1221000,7 +1221000,7 @@
         "id": "1ec5934c4c9e930f43ce",
         "title": "Омичам доверили судьбу бывшего стадиона",
         "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE80ajVFc2lSZk14aktrXzZfcFJacVE2UEZpaVFTczZZVk1NX0VHakhvaDBVWlJhZ0hYanJ0ckVGZU1Tdm5tWU5FZA?oc=5",
-        "source": "Омск-информ",
+        "source": "omskinform.ru",
         "sourceUrl": "https://omskinform.ru",
         "publishedAt": "2026-12-02T05:04:00Z",
         "via": "Google News RSS",
@@ -1223203,7 +1223203,7 @@
         "id": "9bc88b5756befe0cc591",
         "title": "Объявлены торги на третий этап реконструкции красноярского стадиона «Авангард»",
         "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZThkU3A2blB1a2tjeXhZaEUwbVhiWWVzbVZ3bVRGWXlMNEtOV2Rvd3dhdmdaYnFXUVpodVotS0FKNHF5SmxNT0daWTBTYW4wT0lHM1ltRmJ4N25xUTh5b3Z2TzJ1cnlOZFcwc280LXVKeXI3RzFrc0FKbHpUS2Y3N2dzcWcydlRNUlJwUEJLQ1Fld2hNdklrQWZHamhuVlFVLWVWeXRUWXVtdw?oc=5",
-        "source": "GORNOVOSTI.RU",
+        "source": "Городские Новости Красноярск",
         "sourceUrl": "https://gornovosti.ru",
         "publishedAt": "2026-11-29T08:00:00Z",
         "via": "Google News RSS",
@@ -1249837,16 +1249837,6 @@
         }
       },
       {
-        "id": "0a977f29349ebe8557b3",
-        "title": "Теннис. «Трофеи Северной Пальмиры 2026». 27 ноября. Трансляция",
-        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOM1RpeTdiMllhdkFYMVBqQlRXT2xxNER6TjBOaHJYMnVjUlM0VnQ2bHVVdmxQLU5KS0paQlgwNDZ0ZGFpck9LVUNXMVAtZFVZd1UydUU2WnpaUmpHY3FyaEhxMDA3eTJpOW43bWhmejgzb1FVQ2ZMemY2ZTk3cktMMVhoYlhDTDJqZHJOaHVmdjRmTnRqZ3ViT2pGUnBFVG_SAaQBQVVfeXFMUFYtUFcycTBrajR2azdJckFxUWU1TURJMnVBUHAyeVNVMHVCX29XbW94RUZ1a2Q0cjlrWmNyUWdJQWlEWXE0ekpaLWM4clBtQVJXNDQtNmlucXk5dnJ2NEViSFVQVl81Mmt1cE9OTjNHb2JVaTdKdGxrVV9Tc0lGM1ppNjNCaGZwNW5nMmVWcUFPX3dOTk1MOXpCSUdkb3BTVUF5dmo?oc=5",
-        "source": "Sport24.ru",
-        "sourceUrl": "https://sport24.ru",
-        "publishedAt": "2026-11-27T13:30:00Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
         "id": "feee79d000e56ec2bab4",
         "title": "Добрый день. Ищу партнера для игры в теннис - уровень 2. Предпочтительно Академия на Оренбургском или клуб Lime, по времени мобильна. Корт 50/50. В городе до 10 декабря",
         "url": "https://vk.ru/wall-63467315_1966",
@@ -1249983,6 +1249973,16 @@
           "forwards": 0,
           "comments": 0
         }
+      },
+      {
+        "id": "0a977f29349ebe8557b3",
+        "title": "Теннис. «Трофеи Северной Пальмиры 2026». 27 ноября. Трансляция",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOM1RpeTdiMllhdkFYMVBqQlRXT2xxNER6TjBOaHJYMnVjUlM0VnQ2bHVVdmxQLU5KS0paQlgwNDZ0ZGFpck9LVUNXMVAtZFVZd1UydUU2WnpaUmpHY3FyaEhxMDA3eTJpOW43bWhmejgzb1FVQ2ZMemY2ZTk3cktMMVhoYlhDTDJqZHJOaHVmdjRmTnRqZ3ViT2pGUnBFVG_SAaQBQVVfeXFMUFYtUFcycTBrajR2azdJckFxUWU1TURJMnVBUHAyeVNVMHVCX29XbW94RUZ1a2Q0cjlrWmNyUWdJQWlEWXE0ekpaLWM4clBtQVJXNDQtNmlucXk5dnJ2NEViSFVQVl81Mmt1cE9OTjNHb2JVaTdKdGxrVV9Tc0lGM1ppNjNCaGZwNW5nMmVWcUFPX3dOTk1MOXpCSUdkb3BTVUF5dmo?oc=5",
+        "source": "Sport24.ru",
+        "sourceUrl": "https://sport24.ru",
+        "publishedAt": "2026-11-27T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "806a2769eec8f5e5d911",
@@ -1302194,7 +1302194,7 @@
         "id": "362533f0228f40f65663",
         "title": "Тематическая экскурсия «В предчувствии Большого театра» к годовщине открытия Петровского театра в Москве",
         "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5IWlNJM2pOQ2c5YkZWanpMc1I4QlJSV25CY1hPNWEwSzVlRndSRGRpSHZKcXpMVUdLXzBFUG5kc3RfQQ?oc=5",
-        "source": "ВДНХ",
+        "source": "Официальный сайт ВДНХ",
         "sourceUrl": "https://vdnh.ru",
         "publishedAt": "2026-12-10T13:47:37Z",
         "via": "Google News RSS",
@@ -1400683,7 +1400683,7 @@
         "id": "053d3b1963ac24976c6c",
         "title": "Музей Москвы приглашает на цикл лекций и экскурсий об истории столицы и ее архитектуре",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9mcXlSdFpVMDg1RHlNY2NXYmEzLVozMVh0WWRUT0xlcmxWUXJFdG42ckJjOUFsdURGMHJJcWt1bU52SXJVNjhOMnhkcXB3SnNx?oc=5",
-        "source": "mos.ru",
+        "source": "Официальный сайт Мэра Москвы",
         "sourceUrl": "https://www.mos.ru",
         "publishedAt": "2026-11-27T09:01:01Z",
         "via": "Google News RSS",
@@ -1402847,7 +1402847,7 @@
         "id": "28c17e817415a87ea58c",
         "title": "Татьяна Кабанова пригласила жителей на экскурсии по Шаболовке от проекта «Гуляем по Москве»",
         "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9OQVcxdXNOT2I4TlJ5N0FTU2p2YWt0WFpZS2RldHNrYWdrZzRpQkRFcnVyb283THFlbDhzWjRoVi14ZHFUWGlaaU5lWWVWZjFCV21vN2NvRW9lTHd1akVXQTFqOE8?oc=5",
-        "source": "Мой район Донской",
+        "source": "Газета района Донской",
         "sourceUrl": "https://gazeta-moy-rayon-donskoy.ru",
         "publishedAt": "2026-11-25T21:44:58Z",
         "via": "Google News RSS",
