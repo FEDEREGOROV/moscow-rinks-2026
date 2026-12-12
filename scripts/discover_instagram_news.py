@@ -6,6 +6,7 @@ import json
 import math
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -28,7 +29,12 @@ CATALOG = news.OUTPUT.parent / "news-instagram-sources.json"
 RECEIPT = news.DATABASE.with_name("instagram-discovery.json")
 API = "https://api.apify.com/v2"
 ACTOR = "themineworks~instagram-keyword-posts-scraper"
+HASHTAG_ACTOR = "deepmine~instagram-hashtag-scraper"
 MAX_CREDIT = 0.10
+HASHTAG_CREDIT = 0.03
+SEARCH_TIMEOUT_SECONDS = 12 * 60
+HASHTAG_TIMEOUT_SECONDS = 4 * 60
+HASHTAGS = ("лужники", "катоклужники", "аквалужники", "стадионлужники", "теннислужники", "экскурсиивлужниках")
 QUERY_VARIANTS = {
     "luzhniki": "Лужники",
     "лужникиарена": "спортивная арена Лужники",
@@ -52,6 +58,7 @@ QUERY_VARIANTS = {
     "экскурсиимосква": "экскурсии в Москве",
 }
 KEYWORDS = tuple(dict.fromkeys((
+    "Лужники", "катоклужники", "аквалужники", "стадионлужники", "теннислужники", "экскурсиивлужниках",
     *(query.removesuffix(" when:30d") for query, _ in news.GOOGLE_QUERIES),
     *QUERY_VARIANTS,
 )))
@@ -59,6 +66,9 @@ VARIANT_PATTERN = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, QUERY_VARIA
 INSTAGRAM_HOSTS = {"instagram.com", "www.instagram.com"}
 POST_PATH = re.compile(r"/(?:p|reels?|tv)/([a-zA-Z0-9_-]+)/?")
 HANDLE = re.compile(r"[a-z0-9._]{1,30}")
+POST_FIELDS = "shortCode,url,caption,likesCount,commentsCount,videoPlayCount,timestamp,timestampIsExact,ownerUsername,ownerId"
+SUMMARY_FIELDS = ("_type,keywords_requested,keywords_with_own_page,keywords_via_google,keywords_no_results,"
+                  "posts_seen,posts_delivered,filtered_by_date,stopped_early,shortfall_reason")
 
 
 def apify_json(token, path, *, payload=None, timeout=15):
@@ -74,6 +84,29 @@ def apify_json(token, path, *, payload=None, timeout=15):
         raise ValueError(f"Сервис поиска Instagram вернул HTTP {error.code}") from None
 
 
+def run_actor(token, actor, payload, *, seconds, credit, fields):
+    options = urllib.parse.urlencode({
+        "timeout": seconds,
+        "maxTotalChargeUsd": credit,
+        "forcePermissionLevel": "LIMITED_PERMISSIONS",
+    })
+    run = apify_json(token, f"/actors/{actor}/runs?{options}", payload=payload)["data"]
+    run_id = urllib.parse.quote(run["id"], safe="")
+    deadline = time.monotonic() + seconds + 60
+    while run["status"] not in {"SUCCEEDED", "TIMED-OUT", "FAILED", "ABORTED"}:
+        if time.monotonic() >= deadline:
+            raise ValueError("Истекло время ожидания результатов")
+        run = apify_json(token, f"/actor-runs/{run_id}?waitForFinish=15", timeout=25)["data"]
+    if run["status"] not in {"SUCCEEDED", "TIMED-OUT"}:
+        raise ValueError(f"Сервис остановил поиск со статусом {run['status']}")
+    dataset = urllib.parse.quote(run["defaultDatasetId"], safe="")
+    query = urllib.parse.urlencode({"fields": fields, "limit": 200})
+    rows = apify_json(token, f"/datasets/{dataset}/items?{query}")
+    if not isinstance(rows, list):
+        raise ValueError("Сервис не вернул список публикаций")
+    return rows, run["status"], None
+
+
 def search_today(token):
     account = apify_json(token, "/users/me")["data"]
     plan = account.get("plan") or {}
@@ -85,27 +118,39 @@ def search_today(token):
     if not all(type(value) in (int, float) and math.isfinite(value) and value >= 0
                for value in (credits, used)) or credits - used < MAX_CREDIT:
         raise ValueError("Недостаточно доступных бесплатных кредитов для поиска Instagram")
-    options = urllib.parse.urlencode({
-        "timeout": 180,
-        "maxTotalChargeUsd": MAX_CREDIT,
-        "forcePermissionLevel": "LIMITED_PERMISSIONS",
-        "fields": "_type,keywords_requested,keywords_with_own_page,keywords_via_google,keywords_no_results,"
-                  "posts_seen,posts_delivered,filtered_by_date,stopped_early,shortfall_reason,"
-                  "shortCode,url,caption,likesCount,commentsCount,videoPlayCount,"
-                  "timestamp,timestampIsExact,ownerUsername,ownerId",
-    })
-    rows = apify_json(token, f"/actors/{ACTOR}/run-sync-get-dataset-items?{options}", payload={
-        "keywords": KEYWORDS,
-        "maxPostsPerKeyword": 2,
-        "newerThan": "1 day",
-        "includeRelatedKeywords": True,
-        "googleFallback": True,
-    }, timeout=195)
-    if not isinstance(rows, list) or not any(
-        isinstance(row, dict) and row.get("_type") == "summary" for row in rows
-    ):
-        raise ValueError("Сервис не подтвердил завершение поиска Instagram")
-    return rows
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        by_keyword = pool.submit(run_actor, token, ACTOR, {
+            "keywords": KEYWORDS,
+            "maxPostsPerKeyword": 2,
+            "newerThan": "1 day",
+            "includeRelatedKeywords": False,
+            "googleFallback": True,
+        }, seconds=SEARCH_TIMEOUT_SECONDS, credit=round(MAX_CREDIT - HASHTAG_CREDIT, 2),
+            fields=f"{SUMMARY_FIELDS},{POST_FIELDS}")
+        by_tag = pool.submit(run_actor, token, HASHTAG_ACTOR, {
+            "hashtags": HASHTAGS,
+            "resultsType": "all",
+            "resultsLimit": 9,
+            "onlyPostsNewerThan": "1 day",
+        }, seconds=HASHTAG_TIMEOUT_SECONDS, credit=HASHTAG_CREDIT, fields=POST_FIELDS)
+
+        results = []
+        for future in (by_keyword, by_tag):
+            try:
+                results.append(future.result())
+            except (KeyError, OSError, ValueError) as error:
+                results.append(([], "ERROR", str(error)))
+        return results
+
+
+def hashtag_rows(rows):
+    for row in rows:
+        caption = row.get("caption") if isinstance(row, dict) else None
+        if not isinstance(caption, str) or row.get("timestampIsExact") is False:
+            continue
+        tags = {tag.casefold() for tag in re.findall(r"#([\w]+)", caption)}
+        if tags.intersection(HASHTAGS):
+            yield {"timestampIsExact": True, **row}
 
 
 def post_address(url):
@@ -299,11 +344,12 @@ def write_json(path, data):
 def should_search(day, receipt):
     if not receipt or receipt.get("date") != day:
         return True
-    return (
-        receipt.get("matchedNewPosts") == 0
-        and not receipt.get("retriedWithNewKeywords")
-        and receipt.get("keywordSet") != list(KEYWORDS)
-    )
+    already_retried = receipt.get("retriedWithNewKeywords") or receipt.get("retriedAfterTimeout")
+    old_timeout = (receipt.get("searchStoppedEarly") == "time"
+                   or receipt.get("keywordRunStatus") == "TIMED-OUT")
+    upgraded = (receipt.get("keywordSet") != list(KEYWORDS)
+                or old_timeout and receipt.get("providerTimeoutSeconds") != SEARCH_TIMEOUT_SECONDS)
+    return receipt.get("matchedNewPosts") == 0 and not already_retried and upgraded
 
 
 def main():
@@ -317,25 +363,37 @@ def main():
     if not token:
         raise SystemExit("Для поиска Instagram требуется APIFY_TOKEN")
     try:
-        rows = search_today(token)
+        (rows, keyword_status, keyword_error), (tag_rows, tag_status, tag_error) = search_today(token)
     except (KeyError, OSError, ValueError) as error:
         raise SystemExit(f"Поиск Instagram остановлен. {error}") from None
     now = datetime.now(timezone.utc)
     snapshot = news.load_snapshot(news.DATABASE, news.OUTPUT)
-    catalog, added, new_sources, candidates = add_results(rows, snapshot, news.INSTAGRAM_CATALOG, now)
+    tagged = list(hashtag_rows(tag_rows))
+    catalog, added, new_sources, candidates = add_results([*tagged, *rows], snapshot, news.INSTAGRAM_CATALOG, now)
     if added or new_sources:
         snapshot.setdefault("fullUpdatedAt", snapshot["updatedAt"])
         snapshot["updatedAt"] = utc_stamp(now)
         news.save_snapshot(news.DATABASE, news.OUTPUT, snapshot, utc_stamp(datetime.now(timezone.utc)))
         if new_sources:
             write_json(CATALOG, catalog)
-    summary = next(row for row in rows if isinstance(row, dict) and row.get("_type") == "summary")
+    summary = next((row for row in rows if isinstance(row, dict) and row.get("_type") == "summary"), {})
+    retry = previous.get("date") == day
     receipt = {
         "date": now.astimezone(MOSCOW).date().isoformat(),
         "checkedAt": utc_stamp(now),
         "keywords": len(KEYWORDS),
         "keywordSet": list(KEYWORDS),
-        "retriedWithNewKeywords": previous.get("date") == day,
+        "retriedWithNewKeywords": retry and previous.get("keywordSet") != list(KEYWORDS),
+        "retriedAfterTimeout": retry and (previous.get("searchStoppedEarly") == "time"
+                                         or previous.get("keywordRunStatus") == "TIMED-OUT"),
+        "providerTimeoutSeconds": SEARCH_TIMEOUT_SECONDS,
+        "keywordRunStatus": keyword_status,
+        "keywordError": keyword_error,
+        "hashtags": list(HASHTAGS),
+        "hashtagRunStatus": tag_status,
+        "hashtagError": tag_error,
+        "hashtagPostsReturned": len(tag_rows),
+        "hashtagPostsToday": sum(parse_result(row, now) is not None for row in tagged),
         "keywordsWithSearchPages": summary.get("keywords_with_own_page"),
         "keywordsViaGoogle": summary.get("keywords_via_google"),
         "keywordsWithoutResults": summary.get("keywords_no_results"),
@@ -349,6 +407,8 @@ def main():
         "addedSources": new_sources,
     }
     write_json(RECEIPT, receipt)
+    if keyword_error or tag_error:
+        print("::warning::Один или несколько способов поиска Instagram завершились ошибкой. Причины указаны в отчёте.")
     print(json.dumps(receipt, ensure_ascii=False))
 
 

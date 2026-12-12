@@ -40,21 +40,57 @@ class InstagramDiscoveryTests(unittest.TestCase):
                 self.assertIsNone(discovery.parse_result(result(**fields), NOW))
 
     def test_search_submits_all_configured_terms_with_free_credit_cap(self):
-        with patch.object(discovery, "apify_json", side_effect=[
-            {"data": {"plan": {"monthlyBasePriceUsd": 0, "monthlyUsageCreditsUsd": 5}}},
-            {"data": {"totalUsageCreditsUsdAfterVolumeDiscount": 2}},
-            [{"_type": "summary"}],
-        ]) as api:
+        with (
+            patch.object(discovery, "apify_json", side_effect=[
+                {"data": {"plan": {"monthlyBasePriceUsd": 0, "monthlyUsageCreditsUsd": 5}}},
+                {"data": {"totalUsageCreditsUsdAfterVolumeDiscount": 2}},
+            ]),
+            patch.object(discovery, "run_actor", return_value=([], "SUCCEEDED", None)) as run,
+        ):
             discovery.search_today("test")
-        args, kwargs = api.call_args
-        self.assertIn("maxTotalChargeUsd=0.1", args[1])
-        keywords = kwargs["payload"]["keywords"]
+        calls = {call.args[1]: call for call in run.call_args_list}
+        self.assertEqual(len(calls), 2)
+        self.assertAlmostEqual(sum(call.kwargs["credit"] for call in calls.values()), 0.1)
+        keyword_call = calls[discovery.ACTOR]
+        self.assertEqual(keyword_call.kwargs["seconds"], 720)
+        self.assertFalse(keyword_call.args[2]["includeRelatedKeywords"])
+        self.assertIn("лужники", calls[discovery.HASHTAG_ACTOR].args[2]["hashtags"])
+        keywords = keyword_call.args[2]["keywords"]
         self.assertEqual(len(keywords), len(set(keywords)))
         self.assertTrue({
             phrase.removesuffix(" when:30d") for phrase, _ in discovery.news.GOOGLE_QUERIES
         }.issubset(keywords))
         self.assertTrue({"luzhniki", "катоклужники", "аквалужники", "бсалужники",
                          "теннислужники", "экскурсиивлужниках"}.issubset(keywords))
+
+    def test_async_actor_reads_items_even_after_timeout(self):
+        returned = [result()]
+        with patch.object(discovery, "apify_json", side_effect=[
+            {"data": {"id": "test-run", "status": "RUNNING"}},
+            {"data": {"id": "test-run", "status": "TIMED-OUT", "defaultDatasetId": "test-items"}},
+            returned,
+        ]) as api:
+            rows, status, error = discovery.run_actor("test", discovery.ACTOR, {"keywords": ["Лужники"]},
+                                                      seconds=720, credit=0.07, fields="caption,timestamp")
+        self.assertEqual((rows, status, error), (returned, "TIMED-OUT", None))
+        self.assertIn("/runs?timeout=720&maxTotalChargeUsd=0.07", api.call_args_list[0].args[1])
+        self.assertIn("/actor-runs/test-run?waitForFinish=15", api.call_args_list[1].args[1])
+        self.assertTrue(api.call_args_list[2].args[1].startswith("/datasets/test-items/items?"))
+
+    def test_exact_hashtag_accepts_documented_post_timestamp_and_disregards_older_posts(self):
+        def hashtag_result(code, caption, timestamp):
+            entry = result(code, caption, timestamp=timestamp)
+            del entry["timestampIsExact"]
+            return entry
+
+        rows = list(discovery.hashtag_rows([
+            hashtag_result("good", "Прогулка #Лужники", "2026-12-11T12:00:00Z"),
+            hashtag_result("old", "Гуляли #лужники", "2026-12-10T12:00:00Z"),
+            hashtag_result("unrelated", "Это #лужники_магазин", "2026-12-11T12:00:00Z"),
+        ]))
+        self.assertEqual([row["shortCode"] for row in rows], ["good", "old"])
+        self.assertIsNotNone(discovery.parse_result(rows[0], NOW))
+        self.assertIsNone(discovery.parse_result(rows[1], NOW))
 
     def test_compact_hashtags_and_transliteration_keep_original_caption(self):
         for caption, expected in (
@@ -81,6 +117,12 @@ class InstagramDiscoveryTests(unittest.TestCase):
         self.assertFalse(discovery.should_search("2026-12-11", {**previous, "retriedWithNewKeywords": True}))
         self.assertFalse(discovery.should_search("2026-12-11", {**previous, "matchedNewPosts": 1}))
         self.assertTrue(discovery.should_search("2026-12-12", previous))
+        timed_out = {**previous, "keywordSet": list(discovery.KEYWORDS), "searchStoppedEarly": "time"}
+        self.assertTrue(discovery.should_search("2026-12-11", timed_out))
+        self.assertFalse(discovery.should_search("2026-12-11", {**timed_out, "retriedAfterTimeout": True}))
+        self.assertFalse(discovery.should_search("2026-12-11", {
+            **timed_out, "providerTimeoutSeconds": discovery.SEARCH_TIMEOUT_SECONDS,
+        }))
 
     def test_does_not_run_on_paid_plan_or_insufficient_credit(self):
         for price, used, calls in ((30, 0, 1), (0, 4.99, 2)):
