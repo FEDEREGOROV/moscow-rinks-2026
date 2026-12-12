@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "checkedAt": "2026-12-12T13:57:02Z",
+  "checkedAt": "2026-12-12T14:03:23Z",
   "keywords": 35,
   "keywordSet": [
     "Лужники",
@@ -54,8 +54,8 @@
   ],
   "hashtagRunStatus": "SUCCEEDED",
   "hashtagError": null,
-  "hashtagPostsReturned": 0,
-  "hashtagPostsToday": 0,
+  "hashtagPostsReturned": 9,
+  "hashtagPostsToday": 3,
   "keywordsWithSearchPages": 5,
   "keywordsViaGoogle": 0,
   "keywordsWithoutResults": 35,
@@ -64,7 +64,9 @@
   "filteredByProviderDate": 2079,
   "searchStoppedEarly": null,
   "providerShortfall": "No posts were delivered: see per_keyword in the summary for the reason of each keyword.",
-  "matchedNewPosts": 0,
+  "matchedNewPosts": 3,
   "addedPosts": 0,
-  "addedSources": 0
+  "addedSources": 0,
+  "hashtagActor": "memo23~instagram-hashtag-scraper",
+  "hashtagErrors": []
 }
