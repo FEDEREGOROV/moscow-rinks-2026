@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T18:02:08Z",
+  "updatedAt": "2026-12-13T19:02:08Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-13T16:01:50Z",
+      "checkedAt": "2026-12-13T19:00:44Z",
       "ok": true,
       "count": 29
     },
@@ -14,7 +14,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-13T16:02:12Z",
+      "checkedAt": "2026-12-13T19:01:14Z",
       "ok": true,
       "count": 38
     },
@@ -22,7 +22,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:34Z",
+      "checkedAt": "2026-12-13T19:01:36Z",
       "ok": true,
       "count": 67
     },
@@ -30,23 +30,23 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:35Z",
+      "checkedAt": "2026-12-13T19:01:37Z",
       "ok": true,
-      "count": 64
+      "count": 63
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:37Z",
+      "checkedAt": "2026-12-13T19:01:39Z",
       "ok": true,
-      "count": 72
+      "count": 70
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:38Z",
+      "checkedAt": "2026-12-13T19:01:43Z",
       "ok": true,
       "count": 76
     },
@@ -54,15 +54,15 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:40Z",
+      "checkedAt": "2026-12-13T19:01:45Z",
       "ok": true,
-      "count": 76
+      "count": 75
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:41Z",
+      "checkedAt": "2026-12-13T19:01:46Z",
       "ok": true,
       "count": 42
     },
@@ -70,23 +70,23 @@
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:43Z",
+      "checkedAt": "2026-12-13T19:01:47Z",
       "ok": true,
-      "count": 23
+      "count": 22
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:44Z",
+      "checkedAt": "2026-12-13T19:01:49Z",
       "ok": true,
-      "count": 28
+      "count": 30
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:46Z",
+      "checkedAt": "2026-12-13T19:01:50Z",
       "ok": true,
       "count": 5
     },
@@ -94,31 +94,31 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:47Z",
+      "checkedAt": "2026-12-13T19:01:52Z",
       "ok": true,
-      "count": 53
+      "count": 52
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:49Z",
+      "checkedAt": "2026-12-13T19:01:54Z",
       "ok": true,
-      "count": 25
+      "count": 27
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:51Z",
+      "checkedAt": "2026-12-13T19:01:55Z",
       "ok": true,
-      "count": 36
+      "count": 37
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:52Z",
+      "checkedAt": "2026-12-13T19:02:03Z",
       "ok": true,
       "count": 6
     },
@@ -126,17 +126,17 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:54Z",
+      "checkedAt": "2026-12-13T19:02:05Z",
       "ok": true,
-      "count": 49
+      "count": 46
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T16:02:55Z",
+      "checkedAt": "2026-12-13T19:02:07Z",
       "ok": true,
-      "count": 14
+      "count": 12
     },
     {
       "url": "https://www.instagram.com/omsk__55/",
