@@ -21,6 +21,7 @@
   const rinkCardId = '213700526687';
   const centralRink = 'Каток «Лужники»';
   const providers = { yandex: 'Яндекс Карты', '2gis': '2ГИС' };
+  const liveSnapshot = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/reviews-data.json';
   const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Moscow'
   });
@@ -251,13 +252,25 @@
     if (button) chooseSource(button.dataset.provider);
   });
 
+  async function fetchSnapshot() {
+    if (location.hostname === 'federegorov.github.io') {
+      try {
+        const latest = await fetch(liveSnapshot, { cache: 'no-cache' });
+        if (latest.ok) return await latest.json();
+      } catch {
+        // The published page includes the latest available snapshot as a fallback.
+      }
+    }
+    const response = await fetch('reviews-data.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('Лента недоступна.');
+    return response.json();
+  }
+
   async function refreshPublished() {
     refresh.disabled = true;
     syncStatus.textContent = 'Проверяем общую ленту…';
     try {
-      const response = await fetch('reviews-data.json', { cache: 'no-cache' });
-      if (!response.ok) throw new Error('Лента недоступна.');
-      const snapshot = await response.json();
+      const snapshot = await fetchSnapshot();
       const current = parseArchive(snapshot.reviews, 'yandex');
       const legacyResponse = await fetch('rink-reviews-data.json').catch(() => null);
       const legacy = legacyResponse?.ok ? await legacyResponse.json().catch(() => null) : null;
