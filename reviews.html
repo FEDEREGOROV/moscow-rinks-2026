@@ -8,7 +8,7 @@
   <script src="section-nav.js?v=9" defer></script>
   <meta name="description" content="Отзывы о катке «Лужники» и каталог катков Москвы с просмотром отзывов по площадкам.">
   <title>Отзывы о катках Москвы — Лужники и другие площадки</title>
-  <link rel="stylesheet" href="styles.css?v=79">
+  <link rel="stylesheet" href="styles.css?v=80">
   <script src="rinks-data.js?v=64" defer></script>
   <script src="rink-review-widgets.js?v=1" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
@@ -19,31 +19,49 @@
   <main class="wrap" id="reviews">
     <div class="page-heading">
       <div><h1>Отзывы о катке «Лужники»</h1><p>Центральная площадь</p></div>
-      <a href="https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/" target="_blank" rel="noopener noreferrer">Все доступные отзывы в Яндекс Картах ↗</a>
-    </div>
-    <div class="reviews-layout">
-      <div class="reviews-import">
-        <label for="reviews-file">Открыть архив отзывов Яндекса (JSON или CSV)</label>
-        <input id="reviews-file" type="file" accept=".json,.csv,application/json,text/csv">
-        <span>Файл открывается только в вашем браузере</span>
+      <div class="review-source-links">
+        <a href="https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/" target="_blank" rel="noopener noreferrer">Отзывы в Яндекс Картах ↗</a>
+        <a href="https://2gis.ru/moscow/search/%D0%9A%D0%B0%D1%82%D0%BE%D0%BA%20%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8" target="_blank" rel="noopener noreferrer">Найти каток в 2ГИС ↗</a>
       </div>
+    </div>
+    <div class="reviews-layout reviews-hub">
+      <div class="reviews-hub-tools">
+        <div class="review-providers" id="reviews-providers" role="group" aria-label="Источник отзывов">
+          <button type="button" data-provider="all" aria-pressed="true">Все</button>
+          <button type="button" data-provider="yandex" aria-pressed="false">Яндекс Карты</button>
+          <button type="button" data-provider="2gis" aria-pressed="false">2ГИС</button>
+        </div>
+        <button type="button" id="reviews-refresh">Проверить обновления</button>
+      </div>
+      <p id="reviews-sync" class="reviews-note" role="status"></p>
+      <details class="reviews-archive">
+        <summary>Добавить архив отзывов</summary>
+        <div class="reviews-import">
+          <label for="reviews-file-provider">Источник</label>
+          <select id="reviews-file-provider"><option value="yandex">Яндекс Карты</option><option value="2gis">2ГИС</option></select>
+          <label for="reviews-file">Файл JSON или CSV</label>
+          <input id="reviews-file" type="file" accept=".json,.csv,application/json,text/csv">
+        </div>
+        <p class="reviews-note">Добавленные файлы сохраняются в этом браузере.</p>
+      </details>
+      <p id="reviews-import-status" class="reviews-note" role="status" hidden></p>
       <p id="reviews-error" class="reviews-error" role="alert" hidden></p>
+      <p id="reviews-empty" class="reviews-note" hidden>В списке пока нет отзывов из этого источника.</p>
       <div id="reviews-data-view" hidden>
         <div class="reviews-toolbar"><label for="reviews-sort">Сортировка <select id="reviews-sort"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="highest">Сначала положительные</option><option value="lowest">Сначала отрицательные</option></select></label><span id="reviews-count" role="status"></span></div>
+        <div id="reviews-list" class="reviews-list"></div>
         <div id="reviews-pagination" class="reviews-toolbar" role="group" aria-label="Страницы архива отзывов" hidden>
           <button type="button" id="reviews-prev" aria-controls="reviews-list">Назад</button>
           <span id="reviews-page" role="status"></span>
           <button type="button" id="reviews-next" aria-controls="reviews-list">Дальше</button>
         </div>
-        <div id="reviews-list" class="reviews-list"></div>
       </div>
-      <div id="reviews-widget-view"><p class="reviews-note">Официальный виджет Яндекса показывает до пяти отзывов.</p><iframe class="reviews-widget" title="Отзывы о катке Лужники в Яндекс Картах" src="https://yandex.ru/maps-reviews-widget/213700526687?comments" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-      <section class="reviews-second-source" aria-labelledby="luzhniki-2gis-title"><h2 id="luzhniki-2gis-title">2ГИС</h2><div class="reviews-import"><label for="luzhniki-2gis-file">Файл отзывов (JSON или CSV)</label><input id="luzhniki-2gis-file" type="file" accept=".json,.csv,application/json,text/csv"><span>Файл открывается только в вашем браузере</span></div><p id="luzhniki-2gis-error" class="reviews-error" role="alert" hidden></p><p id="luzhniki-2gis-empty" class="reviews-note">Данные отзывов 2ГИС не загружены.</p><div id="luzhniki-2gis-view" hidden><div class="reviews-toolbar"><label for="luzhniki-2gis-sort">Сортировка <select id="luzhniki-2gis-sort"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="highest">Сначала положительные</option><option value="lowest">Сначала отрицательные</option></select></label><span id="luzhniki-2gis-count"></span></div><div id="luzhniki-2gis-list" class="reviews-list"></div></div></section>
+      <div id="reviews-widget-view"><p class="reviews-note">Последние отзывы в виджете Яндекс Карт</p><iframe class="reviews-widget" title="Отзывы о катке Лужники в Яндекс Картах" src="https://yandex.ru/maps-reviews-widget/213700526687?comments" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </div>
     <section class="rink-reviews-directory" aria-labelledby="other-rinks-title"><div class="page-heading"><div><h2 id="other-rinks-title">Другие катки</h2><p id="ratings-date">Оценки Яндекс Карт</p></div><span id="other-rinks-count"></span></div><label class="searchbox"><span class="sr-only">Поиск катка</span><input id="rink-reviews-search" type="search" placeholder="Найти каток"></label><div id="rink-reviews-list" class="rink-reviews-list"></div></section>
   </main>
   <dialog id="rink-reviews-dialog" class="rink-reviews-dialog"><button id="rink-reviews-close" class="close" type="button" aria-label="Закрыть">×</button><h2 id="rink-reviews-title"></h2><p id="rink-reviews-address" class="reviews-note"></p><div class="review-providers" role="group" aria-label="Источник отзывов"><button type="button" data-review-provider="yandex" aria-pressed="true">Яндекс Карты</button><button type="button" data-review-provider="2gis" aria-pressed="false">2ГИС</button></div><div class="reviews-import"><label for="rink-reviews-file">Файл отзывов (JSON или CSV)</label><input id="rink-reviews-file" type="file" accept=".json,.csv,application/json,text/csv"><span>Файл открывается только в вашем браузере</span></div><p id="rink-reviews-error" class="reviews-error" role="alert" hidden></p><p id="rink-reviews-empty" class="reviews-note">Данные отзывов не загружены.</p><div id="rink-reviews-data-view" hidden><div class="reviews-toolbar"><label for="rink-reviews-sort">Сортировка <select id="rink-reviews-sort"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="highest">Сначала положительные</option><option value="lowest">Сначала отрицательные</option></select></label><span id="rink-reviews-count"></span></div><div id="rink-reviews-items" class="reviews-list"></div></div><div id="rink-reviews-widget-view" hidden><p class="reviews-note">Официальный виджет Яндекса показывает до пяти отзывов.</p><div id="rink-reviews-widget-slot"></div></div></dialog>
-  <script src="reviews.js?v=3" defer></script>
-  <script src="rink-reviews.js?v=3" defer></script>
+  <script src="reviews.js?v=4" defer></script>
+  <script src="rink-reviews.js?v=4" defer></script>
 </body>
 </html>

@@ -20,13 +20,6 @@
   const modalList = document.getElementById('rink-reviews-items');
   const modalWidget = document.getElementById('rink-reviews-widget-view');
   const modalWidgetSlot = document.getElementById('rink-reviews-widget-slot');
-  const luzhnikiFile = document.getElementById('luzhniki-2gis-file');
-  const luzhnikiError = document.getElementById('luzhniki-2gis-error');
-  const luzhnikiEmpty = document.getElementById('luzhniki-2gis-empty');
-  const luzhnikiView = document.getElementById('luzhniki-2gis-view');
-  const luzhnikiSort = document.getElementById('luzhniki-2gis-sort');
-  const luzhnikiCount = document.getElementById('luzhniki-2gis-count');
-  const luzhnikiList = document.getElementById('luzhniki-2gis-list');
   let activeRink = null;
   let activeProvider = 'yandex';
 
@@ -54,10 +47,6 @@
     if (!available) return;
     count.textContent = tools.reviewCount(items.length);
     tools.renderList(list, tools.sortReviews(items, sort.value), sourceName(provider));
-  }
-
-  function renderLuzhniki2Gis() {
-    draw(luzhnikiView, luzhnikiEmpty, luzhnikiCount, luzhnikiList, luzhnikiSort, stored.get(key(luzhniki.name, '2gis')), '2gis');
   }
 
   function renderModal() {
@@ -162,7 +151,6 @@
   dialog.addEventListener('close', () => modalWidgetSlot.replaceChildren());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   modalSort.addEventListener('change', renderModal);
-  luzhnikiSort.addEventListener('change', renderLuzhniki2Gis);
   modalFile.addEventListener('change', async () => {
     if (!modalFile.files?.[0] || !activeRink) return;
     try {
@@ -174,20 +162,8 @@
       modalError.hidden = false;
     }
   });
-  luzhnikiFile.addEventListener('change', async () => {
-    if (!luzhnikiFile.files?.[0]) return;
-    try {
-      stored.set(key(luzhniki.name, '2gis'), await readFile(luzhnikiFile.files[0], '2gis'));
-      luzhnikiError.hidden = true;
-      renderLuzhniki2Gis();
-    } catch (cause) {
-      luzhnikiError.textContent = `Не удалось открыть файл: ${cause.message}`;
-      luzhnikiError.hidden = false;
-    }
-  });
   search.addEventListener('input', renderDirectory);
   renderDirectory();
-  renderLuzhniki2Gis();
 
   fetch('rink-review-ratings.json').then(response => response.ok ? response.json() : null).then(data => {
     if (!data?.ratings || typeof data.ratings !== 'object') return;
@@ -204,7 +180,7 @@
     if (!Array.isArray(data?.reviews)) return;
     const groups = new Map();
     data.reviews.forEach(entry => {
-      if (!rinks.some(rink => rink.name === entry.rink) || !['yandex', '2gis'].includes(entry.provider)) return;
+      if (!otherRinks.some(({ rink }) => rink.name === entry.rink) || !['yandex', '2gis'].includes(entry.provider)) return;
       const groupKey = key(entry.rink, entry.provider);
       if (!groups.has(groupKey)) groups.set(groupKey, []);
       groups.get(groupKey).push(entry);
@@ -213,7 +189,6 @@
       const [rinkName, provider] = groupKey.split('\u0000');
       setReviews(rinkName, provider, rows);
     });
-    renderLuzhniki2Gis();
     renderModal();
   }).catch(() => {});
 })();
