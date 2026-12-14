@@ -6,6 +6,9 @@
   const passwordKey = 'luzhniki-market-password-v1';
   const cachePrefix = `luzhniki-metrica-cache-v1-${venue === 'rink' ? '' : `${venue}-`}`;
   const period = document.getElementById('metrica-period');
+  const dateRange = document.getElementById('metrica-date-range');
+  const dateFrom = document.getElementById('metrica-date-from');
+  const dateTo = document.getElementById('metrica-date-to');
   const refresh = document.getElementById('metrica-refresh');
   const status = document.getElementById('metrica-status');
   const results = document.getElementById('metrica-results');
@@ -29,7 +32,29 @@
   let dailyRows = [];
   let requestId = 0;
   let visiblePeriod = null;
+  let selectedRange = null;
   let utmRequest;
+
+  const dateFormatter = new Intl.DateTimeFormat('sv-SE', {
+    timeZone:'Europe/Moscow', year:'numeric', month:'2-digit', day:'2-digit'
+  });
+  const dayMilliseconds = 86400000;
+  const dateLabel = value => value.split('-').reverse().join('.');
+  function rangeReport(data, range) {
+    const days = (Date.parse(range.to) - Date.parse(range.from)) / dayMilliseconds + 1;
+    const rows = data.rows.filter(row => row.date >= range.from && row.date <= range.to);
+    if (new Set(rows.map(row => row.date)).size !== days || rows.length !== days) return null;
+    let visits = 0;
+    let pageviews = 0;
+    let duration = 0;
+    for (const row of rows) {
+      if (![row.visits, row.pageviews, row.avgDuration].every(Number.isFinite)) return null;
+      visits += row.visits;
+      pageviews += row.pageviews;
+      duration += row.avgDuration * row.visits;
+    }
+    return {...data, rows, totals:{visits, pageviews, avgDuration:visits ? duration / visits : null}};
+  }
 
   const utmSourceLabels = new Map([
     ['telegram', 'Telegram'], ['tg', 'Telegram'], ['vk', 'ВКонтакте'], ['vkontakte', 'ВКонтакте'],
@@ -155,11 +180,12 @@
     }
   }
 
-  function renderData(data) {
+  function renderData(data, range, periodKey) {
+      analytics.classList.toggle('metrica-custom', Boolean(range));
       document.getElementById('metrica-visits').textContent = format(data.totals.visits);
       document.getElementById('metrica-users').textContent = format(data.totals.users);
       document.getElementById('metrica-pageviews').textContent = format(data.totals.pageviews);
-      document.getElementById('metrica-duration').textContent = formatDuration(data.totals.avgDuration);
+      document.getElementById('metrica-duration').textContent = data.totals.avgDuration === null ? '—' : formatDuration(data.totals.avgDuration);
       document.getElementById('metrica-bounce').textContent = formatPercent(data.totals.bounceRate);
       document.getElementById('metrica-depth').textContent = formatDecimal(data.totals.pageDepth);
       dailyRows = [...data.rows].sort((a,b) => a.date.localeCompare(b.date));
@@ -186,9 +212,10 @@
       }
       sampling.hidden = !data.sampled;
       if (data.sampled) sampling.textContent = `Данные рассчитаны по выборке${data.sampleShare ? ` (${Math.round(data.sampleShare * 100)} %)` : ''}.`;
-      updated.textContent = `Обновлено ${new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'}).format(new Date(data.updatedAt))}`;
+      const updatedAt = new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'}).format(new Date(data.updatedAt));
+      updated.textContent = range ? `${dateLabel(range.from)} — ${dateLabel(range.to)} · Обновлено ${updatedAt}` : `Обновлено ${updatedAt}`;
       showReports(true);
-      visiblePeriod = String(data.days);
+      visiblePeriod = periodKey;
   }
 
   function utmElement(tag, className = '', value = '') {
@@ -306,11 +333,19 @@
   }
 
   async function load() {
+    const range = period.value === 'custom' ? selectedRange : null;
+    if (period.value === 'custom' && !range) return;
     const currentRequest = ++requestId;
-    const days = period.value;
-    void loadUtm();
+    const days = range ? '90' : period.value;
+    const periodKey = range ? `${range.from}/${range.to}` : days;
+    if (range) {
+      utmRequest?.abort();
+      utmSection.hidden = true;
+    } else {
+      void loadUtm();
+    }
     refresh.disabled = true;
-    if (visiblePeriod !== days) {
+    if (visiblePeriod !== periodKey) {
       showReports(false);
       updated.textContent = '';
     }
@@ -318,10 +353,11 @@
     status.textContent = 'Загрузка данных…';
     let cached = null;
     try {
-      cached = await loadCache(days);
+      const snapshot = await loadCache(days);
       if (currentRequest !== requestId) return;
+      cached = snapshot && range ? rangeReport(snapshot, range) : snapshot;
       if (cached) {
-        renderData(cached);
+        renderData(cached, range, periodKey);
         status.textContent = 'Показан сохранённый отчёт. Проверяем новые данные…';
       }
       const response = await fetch(reportUrl(days), {
@@ -339,12 +375,14 @@
       const data = await response.json();
       if (currentRequest !== requestId) return;
       if (data.counterId !== counterId || Number(data.days) !== Number(days) || !Array.isArray(data.rows) || !data.totals) throw new Error('Сервер вернул неполный отчёт.');
-      renderData(data);
+      const report = range ? rangeReport(data, range) : data;
+      if (!report) throw new Error('В выгрузке Метрики отсутствуют данные за часть выбранных дней.');
+      renderData(report, range, periodKey);
       status.hidden = true;
       await saveCache(days, data);
     } catch (error) {
       if (currentRequest !== requestId) return;
-      if (cached || (visiblePeriod === days && !results.hidden)) {
+      if (cached || (visiblePeriod === periodKey && !results.hidden)) {
         status.textContent = 'Нет связи с сервером аналитики. Показан последний сохранённый отчёт; дата обновления указана выше.';
       } else {
         showReports(false);
@@ -354,7 +392,68 @@
       if (currentRequest === requestId) refresh.disabled = false;
     }
   }
-  period.addEventListener('change', load);
+  function updateRangeUrl(range) {
+    const url = new URL(location.href);
+    if (range) {
+      url.searchParams.set('from', range.from);
+      url.searchParams.set('to', range.to);
+    } else {
+      url.searchParams.delete('from');
+      url.searchParams.delete('to');
+    }
+    if (url.href !== location.href) history.replaceState(null, '', url);
+  }
+
+  if (dateRange) {
+    const today = dateFormatter.format(new Date());
+    const todayAsUtc = Date.parse(today);
+    const isoDay = delta => new Date(todayAsUtc + delta * dayMilliseconds).toISOString().slice(0, 10);
+    dateFrom.min = dateTo.min = isoDay(-89);
+    dateFrom.max = dateTo.max = today;
+    const params = new URLSearchParams(location.search);
+    dateFrom.value = params.get('from') || isoDay(-2);
+    dateTo.value = params.get('to') || isoDay(-1);
+    if (dateFrom.validity.valid && dateTo.validity.valid && dateFrom.value <= dateTo.value
+      && params.has('from') && params.has('to')) {
+      selectedRange = {from:dateFrom.value, to:dateTo.value};
+      dateRange.hidden = false;
+      period.value = 'custom';
+    } else {
+      dateFrom.value = isoDay(-2);
+      dateTo.value = isoDay(-1);
+    }
+    dateRange.addEventListener('input', () => dateTo.setCustomValidity(''));
+    dateRange.addEventListener('submit', event => {
+      event.preventDefault();
+      if (dateFrom.value > dateTo.value) {
+        dateTo.setCustomValidity('Конечная дата должна быть не раньше начальной.');
+        dateTo.reportValidity();
+        return;
+      }
+      selectedRange = {from:dateFrom.value, to:dateTo.value};
+      updateRangeUrl(selectedRange);
+      void load();
+    });
+  }
+  period.addEventListener('change', () => {
+    if (dateRange) {
+      dateRange.hidden = period.value !== 'custom';
+      if (!dateRange.hidden) {
+        ++requestId;
+        utmRequest?.abort();
+        showReports(false);
+        utmSection.hidden = true;
+        updated.textContent = '';
+        status.hidden = true;
+        refresh.disabled = true;
+        selectedRange = null;
+        dateFrom.focus();
+        return;
+      }
+      updateRangeUrl(null);
+    }
+    void load();
+  });
   metric.addEventListener('change', renderChart);
   refresh.addEventListener('click', load);
   if (sessionStorage.getItem(passwordKey)) load();
