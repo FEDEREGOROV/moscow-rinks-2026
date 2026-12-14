@@ -2,7 +2,7 @@ name: Update Luzhniki rink reviews
 
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '0 16 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
         env:
           RINK_YANDEX_REVIEWS_FEED: ${{ secrets.RINK_YANDEX_REVIEWS_FEED }}
           RINK_2GIS_REVIEWS_FEED: ${{ secrets.RINK_2GIS_REVIEWS_FEED }}
-        run: python3 scripts/update_rink_reviews.py
+        run: python3 scripts/update_rink_reviews.py --with-yandex-counter
       - name: Publish successful updates
         if: ${{ !cancelled() && (steps.update.outcome == 'success' || steps.update.outcome == 'failure') }}
         run: |

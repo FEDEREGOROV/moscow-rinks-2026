@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.update_rink_reviews import main, merge, validated_reviews
+from scripts.update_rink_reviews import main, merge, update_yandex_counter, validated_reviews
 
 
 def review(**overrides):
@@ -50,6 +50,17 @@ class UpdateReviewsTest(unittest.TestCase):
             actual = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(len(actual["reviews"]), 2)
             self.assertEqual(actual["sources"]["2gis"], previous["sources"]["2gis"])
+
+    def test_widget_counter_only_compares_published_review_totals(self):
+        snapshot = {"reviews": [], "yandexWidget": {"reviewCount": 1003}}
+        with patch("scripts.update_rink_reviews.read_rating", return_value=("Каток", {"countsText": "1\u202f005 отзывов • 1\u202f228 оценок"})):
+            self.assertEqual(update_yandex_counter(snapshot, "today"), 1005)
+        self.assertEqual(snapshot["yandexWidget"], {"reviewCount": 1005, "checkedAt": "today", "change": 2})
+        with patch("scripts.update_rink_reviews.read_rating", return_value=("Каток", {"countsText": "1228 оценок"})):
+            with self.assertRaises(ValueError):
+                update_yandex_counter(snapshot, "tomorrow")
+        self.assertEqual(snapshot["yandexWidget"]["checkedAt"], "today")
+        self.assertEqual(merge(snapshot, "yandex", [], "later")["yandexWidget"], snapshot["yandexWidget"])
 
 
 if __name__ == "__main__":

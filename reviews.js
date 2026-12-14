@@ -15,6 +15,7 @@
   const empty = document.getElementById('reviews-empty');
   const refresh = document.getElementById('reviews-refresh');
   const syncStatus = document.getElementById('reviews-sync');
+  const yandexCounter = document.getElementById('reviews-yandex-counter');
   const importStatus = document.getElementById('reviews-import-status');
   const pageSize = 30;
   const rinkCardId = '213700526687';
@@ -262,6 +263,16 @@
       const legacy = legacyResponse?.ok ? await legacyResponse.json().catch(() => null) : null;
       const previousCentral = legacy?.reviews?.filter(row => row?.rink === centralRink) || [];
       published = mergeReviews(parseArchive(previousCentral, 'yandex'), current);
+      const widget = snapshot.yandexWidget;
+      const widgetCheck = Date.parse(widget?.checkedAt || '');
+      if (Number.isInteger(widget?.reviewCount) && Number.isFinite(widgetCheck)) {
+        const change = widget.change;
+        const diff = Number.isInteger(change)
+          ? ` · изменение с прошлой проверки ${change > 0 ? '+' : ''}${change}`
+          : '';
+        yandexCounter.textContent = `В карточке Яндекс Карт ${reviewCount(widget.reviewCount)} · проверено ${timeFormatter.format(widgetCheck)}${diff}`;
+        yandexCounter.hidden = false;
+      }
       const sourceStatus = Object.entries(providers).map(([provider, name]) => {
         const checkedAt = Date.parse(snapshot.sources?.[provider]?.checkedAt || '');
         return Number.isFinite(checkedAt) ? `${name} · ${timeFormatter.format(checkedAt)}` : '';

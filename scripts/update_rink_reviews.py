@@ -2,12 +2,18 @@
 
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import urlopen
+
+if __package__:
+    from .update_yandex_ratings import read_rating
+else:
+    from update_yandex_ratings import read_rating
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,9 +90,26 @@ def merge(snapshot, provider, incoming, checked_at):
         if previous is None or iso_date(previous["date"]) <= iso_date(row["date"]):
             reviews[key] = row
     return {
+        **snapshot,
         "reviews": sorted(reviews.values(), key=lambda row: iso_date(row["date"]), reverse=True),
         "sources": {**snapshot.get("sources", {}), provider: {"checkedAt": checked_at}},
     }
+
+
+def update_yandex_counter(snapshot, checked_at):
+    _, rating = read_rating(("Каток «Лужники»", "213700526687"))
+    count_text = rating["countsText"] if rating else ""
+    match = re.search(r"([0-9][0-9\s]*)\s+отзыв(?:ов|а)?\b", count_text)
+    if not match:
+        raise ValueError("Review counter unavailable")
+    count = int("".join(match[1].split()))
+    previous = snapshot.get("yandexWidget", {}).get("reviewCount")
+    snapshot["yandexWidget"] = {
+        "reviewCount": count,
+        "checkedAt": checked_at,
+        "change": count - previous if isinstance(previous, int) else None,
+    }
+    return count
 
 
 def save(path, snapshot):
@@ -101,7 +124,7 @@ def save(path, snapshot):
             temporary_path.unlink(missing_ok=True)
 
 
-def main(path=ROOT / "reviews-data.json"):
+def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False):
     snapshot = json.loads(path.read_text(encoding="utf-8"))
     changed = False
     failed = False
@@ -119,10 +142,23 @@ def main(path=ROOT / "reviews-data.json"):
             continue
         changed = True
         print(f"{provider}: received {len(rows)} reviews")
+    if with_yandex_counter:
+        try:
+            count = update_yandex_counter(snapshot, datetime.now(timezone.utc).isoformat(timespec="seconds"))
+            changed = True
+            print(f"yandex widget: {count} reviews")
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            print(f"yandex widget: check failed ({type(error).__name__})", file=sys.stderr)
+            failed = True
     if changed:
         save(path, snapshot)
     return int(failed)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from argparse import ArgumentParser
+
+    parser = ArgumentParser()
+    parser.add_argument("--with-yandex-counter", action="store_true")
+    args = parser.parse_args()
+    sys.exit(main(with_yandex_counter=args.with_yandex_counter))
