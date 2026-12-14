@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T12:37:25Z",
+  "updatedAt": "2026-12-14T14:02:12Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-14T12:01:02Z",
+      "checkedAt": "2026-12-14T14:00:37Z",
       "ok": true,
       "count": 29
     },
@@ -14,7 +14,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-14T12:01:32Z",
+      "checkedAt": "2026-12-14T14:01:08Z",
       "ok": true,
       "count": 38
     },
@@ -22,32 +22,31 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:06Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-14T14:01:34Z",
+      "ok": true,
+      "count": 68
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:08Z",
+      "checkedAt": "2026-12-14T14:01:38Z",
       "ok": true,
-      "count": 59
+      "count": 57
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:09Z",
+      "checkedAt": "2026-12-14T14:01:42Z",
       "ok": true,
-      "count": 69
+      "count": 72
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:11Z",
+      "checkedAt": "2026-12-14T14:01:43Z",
       "ok": true,
       "count": 73
     },
@@ -55,23 +54,23 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:12Z",
+      "checkedAt": "2026-12-14T14:01:52Z",
       "ok": true,
-      "count": 72
+      "count": 77
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:14Z",
+      "checkedAt": "2026-12-14T14:01:53Z",
       "ok": true,
-      "count": 42
+      "count": 41
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:15Z",
+      "checkedAt": "2026-12-14T14:01:55Z",
       "ok": true,
       "count": 22
     },
@@ -79,47 +78,47 @@
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:19Z",
+      "checkedAt": "2026-12-14T14:01:56Z",
       "ok": true,
-      "count": 30
+      "count": 28
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:20Z",
+      "checkedAt": "2026-12-14T14:02:00Z",
       "ok": true,
-      "count": 5
+      "count": 6
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:24Z",
+      "checkedAt": "2026-12-14T14:02:02Z",
       "ok": true,
-      "count": 55
+      "count": 56
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:26Z",
+      "checkedAt": "2026-12-14T14:02:03Z",
       "ok": true,
-      "count": 30
+      "count": 29
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:27Z",
+      "checkedAt": "2026-12-14T14:02:05Z",
       "ok": true,
-      "count": 37
+      "count": 38
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:28Z",
+      "checkedAt": "2026-12-14T14:02:06Z",
       "ok": true,
       "count": 6
     },
@@ -127,15 +126,15 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:30Z",
+      "checkedAt": "2026-12-14T14:02:10Z",
       "ok": true,
-      "count": 53
+      "count": 45
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-14T12:02:34Z",
+      "checkedAt": "2026-12-14T14:02:11Z",
       "ok": true,
       "count": 13
     },
@@ -979871,6 +979870,16 @@
   "feeds": {
     "luzhniki": [
       {
+        "id": "90a3b9093a156e626c0f",
+        "title": "Подмосковное предприятие создало арт-объект для «Лужников»",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNb291WEVWcklteW1zdTBHY2xzZDRCUU5jYXhPc0hyNVU2WFZwV0RIX1NLSFA4dVUxa21FcGNfdWN6OGZ5a01rZUhjZmRkbFNhcVNfZC02OXdvVy00bkRzSlhreVQyTkdLNWw4UktmMEVoZ2tqWUlhR0hvUmVVWG9BcWRZMWVnaEFFZzJDVV9saEczLW5nT2sxMGw4ZFQ?oc=5",
+        "source": "360.ru",
+        "sourceUrl": "https://360.ru",
+        "publishedAt": "2026-12-14T12:30:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "99d1399c0d2afd93f198",
         "title": "Токсис и Акмаль выступят бесплатно в День хоккея 19 декабря в Лужниках (Южный спортивный центр) Вся программа с 12:00, выступления: Toxis (14:00) и Akmal’ (15:00); мастер-классы на льду от Ильи Ковальчука, Андрея Николиш…",
         "url": "https://t.me/moscowseefree/19910",
@@ -987016,7 +987025,7 @@
         "publishedAt": "2026-12-11",
         "via": "Аквакомплекс «Лужники» sitemap",
         "sentiment": "positive",
-        "sourceModifiedAt": "2026-12-11"
+        "sourceModifiedAt": "2026-12-14"
       },
       {
         "id": "b9c63a8e930a9ef19c4e",
@@ -1002043,6 +1002052,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "c64f72071ce077969d68",
+        "title": "В Тамбове готовят каток на стадионе \"Спартак\"",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMkUzMmFlVTdCQjc3aGF3RXRSblJTNUgzU2FpakdkSW01dkRreHdYWUd5allKTG9BMHNUVVZ2NTVZQUJuSzVVQmQxT2l4WFFmT1Utd3FXM2ZLUXFFRlhrSEVtQWNrRUVPSEVfTzZEV3RYOHBHemhHTFdzcS1GNjBpQVRQWWUzMzg5cGNNSQ?oc=5",
+        "source": "Онлайн Тамбов.ру",
+        "sourceUrl": "https://www.onlinetambov.ru",
+        "publishedAt": "2026-12-14T13:38:36Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "e71a4708b9099eb233c5",
         "title": "Народный каток на стадионе Ленина открыл зимний сезон большим праздником",
         "url": "https://khabara.ru/182122-news.html",
@@ -1002051,6 +1002070,26 @@
         "publishedAt": "2026-12-14T12:39:25Z",
         "via": "Хабаровск - Khabara.Ru [новости, афиша, погода, знакомства, объявления, форум] RSS",
         "sentiment": "neutral"
+      },
+      {
+        "id": "f4e7c38613b36b6641e9",
+        "title": "На катке ВДНХ в Москве появились фотобудки, фотостолбик и тир",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9LMWFhNm5KcURHSGVFenlYT3hYNUp4SlhNRDMwV3Y5aU9lZUw0QjRkNUVKaGtMWDQzVlBCYWVxMndfM3JaVnBlQ1pabmxPUTJwbzNXZFl2bVdpSE9qbDV0RnY2QkdqWFhH?oc=5",
+        "source": "Newsroom24",
+        "sourceUrl": "https://newsroom24.ru",
+        "publishedAt": "2026-12-14T12:37:14Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "d076f164a8ebede1822c",
+        "title": "Где кататься бесплатно в Петербурге: четыре катка и условия входа",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE43aEoxV2tNQTc4RVpWWDFXckdsajBiU0ZhanN2S1dzOUptMEk0X2lDWU5zZjBNb292RHhpNzhRemdaRldlM2d4QXlobWlRTmhDS1Y5eFJ1cnJ1VVhnZHc?oc=5",
+        "source": "Санкт-Петербург.ру",
+        "sourceUrl": "https://saint-petersburg.ru",
+        "publishedAt": "2026-12-14T12:18:48Z",
+        "via": "Google News RSS",
+        "sentiment": "positive"
       },
       {
         "id": "2fa526b9d9191e52219b",
@@ -1002267,6 +1002306,16 @@
           "forwards": 0,
           "comments": 0
         }
+      },
+      {
+        "id": "52e9c3ce432aca4d04ed",
+        "title": "На стадионе «Спартак» в Тамбове начали готовить каток к зимнему сезону",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSzBKenNENUdMdm5MY29DTHVhT01oUFlRanZsOG5JZGlQYkdyWjE4MDNUZDd5UTRnU090ajZWRHkxQlM0ZGFOY0RURFE1UVZpY2hIelZFZzE3MS1DbWpJWWhwZENCb1VtMmcydl81bnJJQkZTTzN4a3k4LUNYTmoxTHhoem5rQ0NJbDNTNDlLd1pSSGdWTDNvRjhGMDNXaElyUzJKREc4OHVjWnlRMzJCODhYbjRpcWM?oc=5",
+        "source": "РИА «ТОП68",
+        "sourceUrl": "https://top68.ru",
+        "publishedAt": "2026-12-14T12:03:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "1659540247e96761e3ef",
@@ -1200921,7 +1200970,7 @@
         "publishedAt": "2026-12-11",
         "via": "Аквакомплекс «Лужники» sitemap",
         "sentiment": "positive",
-        "sourceModifiedAt": "2026-12-11"
+        "sourceModifiedAt": "2026-12-14"
       },
       {
         "id": "6bfcbe83d9fc2d7227cd",
@@ -1211407,6 +1211456,16 @@
     ],
     "bsa": [
       {
+        "id": "c64f72071ce077969d68",
+        "title": "В Тамбове готовят каток на стадионе \"Спартак\"",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMkUzMmFlVTdCQjc3aGF3RXRSblJTNUgzU2FpakdkSW01dkRreHdYWUd5allKTG9BMHNUVVZ2NTVZQUJuSzVVQmQxT2l4WFFmT1Utd3FXM2ZLUXFFRlhrSEVtQWNrRUVPSEVfTzZEV3RYOHBHemhHTFdzcS1GNjBpQVRQWWUzMzg5cGNNSQ?oc=5",
+        "source": "Онлайн Тамбов.ру",
+        "sourceUrl": "https://www.onlinetambov.ru",
+        "publishedAt": "2026-12-14T13:38:36Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "e71a4708b9099eb233c5",
         "title": "Народный каток на стадионе Ленина открыл зимний сезон большим праздником",
         "url": "https://khabara.ru/182122-news.html",
@@ -1211565,6 +1211624,16 @@
           "forwards": 0,
           "comments": 0
         }
+      },
+      {
+        "id": "52e9c3ce432aca4d04ed",
+        "title": "На стадионе «Спартак» в Тамбове начали готовить каток к зимнему сезону",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSzBKenNENUdMdm5MY29DTHVhT01oUFlRanZsOG5JZGlQYkdyWjE4MDNUZDd5UTRnU090ajZWRHkxQlM0ZGFOY0RURFE1UVZpY2hIelZFZzE3MS1DbWpJWWhwZENCb1VtMmcydl81bnJJQkZTTzN4a3k4LUNYTmoxTHhoem5rQ0NJbDNTNDlLd1pSSGdWTDNvRjhGMDNXaElyUzJKREc4OHVjWnlRMzJCODhYbjRpcWM?oc=5",
+        "source": "РИА «ТОП68",
+        "sourceUrl": "https://top68.ru",
+        "publishedAt": "2026-12-14T12:03:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "53cae82a7898f1119687",
