@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T23:39:52Z",
+  "updatedAt": "2026-12-14T00:58:03Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-13T23:03:04Z",
+      "checkedAt": "2026-12-14T00:56:47Z",
       "ok": true,
       "count": 29
     },
@@ -14,7 +14,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-13T23:03:24Z",
+      "checkedAt": "2026-12-14T00:57:19Z",
       "ok": true,
       "count": 38
     },
@@ -22,7 +22,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:40Z",
+      "checkedAt": "2026-12-14T00:57:41Z",
       "ok": true,
       "count": 67
     },
@@ -30,7 +30,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:41Z",
+      "checkedAt": "2026-12-14T00:57:43Z",
       "ok": true,
       "count": 62
     },
@@ -38,7 +38,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:43Z",
+      "checkedAt": "2026-12-14T00:57:45Z",
       "ok": true,
       "count": 68
     },
@@ -46,7 +46,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:44Z",
+      "checkedAt": "2026-12-14T00:57:46Z",
       "ok": true,
       "count": 76
     },
@@ -54,39 +54,39 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:46Z",
+      "checkedAt": "2026-12-14T00:57:48Z",
       "ok": true,
-      "count": 77
+      "count": 75
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:47Z",
+      "checkedAt": "2026-12-14T00:57:49Z",
       "ok": true,
-      "count": 42
+      "count": 43
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:49Z",
+      "checkedAt": "2026-12-14T00:57:51Z",
       "ok": true,
-      "count": 23
+      "count": 22
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:52Z",
+      "checkedAt": "2026-12-14T00:57:52Z",
       "ok": true,
-      "count": 29
+      "count": 30
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:53Z",
+      "checkedAt": "2026-12-14T00:57:53Z",
       "ok": true,
       "count": 4
     },
@@ -94,15 +94,15 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:55Z",
+      "checkedAt": "2026-12-14T00:57:55Z",
       "ok": true,
-      "count": 60
+      "count": 58
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:56Z",
+      "checkedAt": "2026-12-14T00:57:56Z",
       "ok": true,
       "count": 26
     },
@@ -110,31 +110,31 @@
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:58Z",
+      "checkedAt": "2026-12-14T00:57:58Z",
       "ok": true,
-      "count": 38
+      "count": 37
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:03:59Z",
+      "checkedAt": "2026-12-14T00:57:59Z",
       "ok": true,
-      "count": 7
+      "count": 6
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:04:01Z",
+      "checkedAt": "2026-12-14T00:58:01Z",
       "ok": true,
-      "count": 48
+      "count": 49
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-13T23:04:02Z",
+      "checkedAt": "2026-12-14T00:58:02Z",
       "ok": true,
       "count": 12
     },
@@ -1000377,57 +1000377,6 @@
         "via": "Аквакомплекс «Лужники» sitemap",
         "sentiment": "positive",
         "sourceModifiedAt": "2026-11-13"
-      },
-      {
-        "id": "c530e37e3d27c9c41e5a",
-        "title": "В «Лужниках» проходит серия лекций о спорте и городе / Новости города / Сайт Москвы",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5MaEdMQ2lCRVRyY3F0LTJRZmFUOGZkUTBIeHhYbXlrSUlZZGQzQkJ3OHQyUTZHcDctanlaVXB6RmRhSkhPY1ZSZU9rVllVQWJK?oc=5",
-        "source": "mos.ru",
-        "sourceUrl": "https://www.mos.ru",
-        "publishedAt": "2026-11-12T14:24:42Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "6f742e092ab8b5b74ab5",
-        "title": "Кажется, у детей появились планы на субботу! 🫧 Спойлер: сидеть дома в эти планы точно не входит! 😎 14 ноября с 15:00 до 18:00 в Аквакомплексе «Лужники» маленьких гостей ждут настоящие АкваПриключения: водные игры, весёлы…",
-        "url": "https://t.me/aqualuzhniki_live/2710",
-        "source": "Аквакомплекс «Лужники» · Telegram @aqualuzhniki_live",
-        "sourceUrl": "https://t.me/aqualuzhniki_live",
-        "publishedAt": "2026-11-12T12:43:48Z",
-        "via": "Telegram",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 2560,
-          "reactions": 8
-        }
-      },
-      {
-        "id": "bb93dad614ae8c6c074c",
-        "title": "НЕЗАВТРАК «СПОРТ И БИЗНЕС»: утро, которое дало реальные контакты и идеи 🔥 11 ноября 2026 года в Международном центре бокса (Лужники) прошёл НЕЗАВТРАК «СПОРТ И БИЗНЕС» — формат, где спорт встречается с деловой повесткой, …",
-        "url": "https://vk.ru/wall-129608741_2559",
-        "source": "СПОРТИВНАЯ ДЕРЖАВА PRO · VK @sportforumrussia",
-        "sourceUrl": "https://vk.ru/sportforumrussia",
-        "publishedAt": "2026-11-12T08:33:14Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 367,
-          "reactions": 3,
-          "forwards": 0,
-          "comments": 0
-        }
-      },
-      {
-        "id": "c01b36438a489fd91330",
-        "title": "В «Дружбе» покажут финал Worlds 2026",
-        "url": "https://www.luzhniki.ru/news/v-druzhbe-pokazhut-final-worlds-2026/",
-        "source": "Лужники",
-        "sourceUrl": "https://www.luzhniki.ru/",
-        "publishedAt": "2026-11-12",
-        "via": "Лужники sitemap",
-        "sentiment": "neutral",
-        "sourceModifiedAt": "2026-11-12"
       }
     ],
     "rinks": [
@@ -1180542,66 +1180491,6 @@
         "publishedAt": "2026-11-13T07:07:08Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
-      },
-      {
-        "id": "e59bf0a3e1d17f3807b0",
-        "title": "Первый снег — и сразу на лёд: в Петербурге назвали дату открытия катка в Новой Голландии Каток в Новой Голландии откроется 21 ноября и будет работать до 14 марта 2027 года https://peterburg2.ru/news/katok-v-novoy-golland…",
-        "url": "https://t.me/peterburg2ru/10545",
-        "source": "Петербург2. Новости и события · Telegram @peterburg2ru",
-        "sourceUrl": "https://t.me/peterburg2ru",
-        "publishedAt": "2026-11-12T22:26:01Z",
-        "via": "Telegram",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 357,
-          "reactions": 0
-        }
-      },
-      {
-        "id": "556dbb2df0b0fd327518",
-        "title": "На красноярском стадионе «Локомотив» начали заливать лёд",
-        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9Jb3AyeUxWMXd0QnRJVEhOOGhjYWp3ci02aUp5bkpSUVB6YXFDNEE5ZHlVM3Via3g1YlM4eFp3STR6TGdYQjllNHhWVVMyaEwzYV93cU5oekVzdFF4?oc=5",
-        "source": "Redyarsk.Ru",
-        "sourceUrl": "https://www.redyarsk.ru",
-        "publishedAt": "2026-11-12T13:56:35Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "ccf8f4f5e15255ca7de1",
-        "title": "Когда откроются катки в Москве в сезоне 2026/2027",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE11WVNENnl3Wk5xd0tfZHBnS3F1RFVleHpPcDhSZkhwTTRFbkFtcFVTUWExaHNTYnZkY1NWSHBCcEtqOHgtRzA4X0xpS21pYzZMM3ZZNzg0a0NBck1ldTZuS3Aya3pNYXlk?oc=5",
-        "source": "Newsroom24",
-        "sourceUrl": "https://newsroom24.ru",
-        "publishedAt": "2026-11-12T08:00:00Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "eb0c59ba13ac4f2d0d06",
-        "title": "Катки Москвы 2026/27: какие открыты сегодня, бесплатные и с прокатом",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB3bGMzaERLQ2hWUWFiY3NkRG5nUHdjdS1qZmN4RlZYMlhQMkVwT2MwT1pDMF9ZQ2Y5VHBNMHJQbF9IRXVEdnFveFJmVmlxeTU5ZmpCVzdRNFotTS1mWmxaeVYtNHhIYUNO?oc=5",
-        "source": "Newsroom24",
-        "sourceUrl": "https://newsroom24.ru",
-        "publishedAt": "2026-11-12T08:00:00Z",
-        "via": "Google News RSS",
-        "sentiment": "positive"
-      },
-      {
-        "id": "d9e722297db5909a99bb",
-        "title": "🌊 «Ветер странствий» — место ваших историй на Байкале! Ищете идеальное место для семейного отпуска, романтического уик-энда или встречи с друзьями? Загородный отель на берегу Байкала, в предместье знаменитых «Ольхонских …",
-        "url": "https://vk.ru/wall-49285460_1320",
-        "source": "Центр отдыха \"Ветер странствий\" на Байкале · VK @veter_stranstviy_baikal",
-        "sourceUrl": "https://vk.ru/veter_stranstviy_baikal",
-        "publishedAt": "2026-11-12T06:21:02Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 2275,
-          "reactions": 5,
-          "forwards": 0,
-          "comments": 1
-        }
       }
     ],
     "aquaparks": [
@@ -1281794,124 +1281683,6 @@
           "views": 984,
           "reactions": 6
         }
-      },
-      {
-        "id": "2fc9dbe806394d492167",
-        "title": "⛔️ Саратов: перекрытие на Советской/Рахова в выходные На пересечении улиц Советская и Рахова (чётная сторона) ограничат движение. Причина — строительство скоростного трамвая № 3. Когда: с 16:00 15 ноября до полуночи 16 н…",
-        "url": "https://t.me/saratovdetka/25151",
-        "source": "SARATOV DETKA · Telegram @saratovdetka",
-        "sourceUrl": "https://t.me/saratovdetka",
-        "publishedAt": "2026-11-12T15:04:59Z",
-        "via": "Telegram",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 12200,
-          "reactions": 3
-        }
-      },
-      {
-        "id": "556dbb2df0b0fd327518",
-        "title": "На красноярском стадионе «Локомотив» начали заливать лёд",
-        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9Jb3AyeUxWMXd0QnRJVEhOOGhjYWp3ci02aUp5bkpSUVB6YXFDNEE5ZHlVM3Via3g1YlM4eFp3STR6TGdYQjllNHhWVVMyaEwzYV93cU5oekVzdFF4?oc=5",
-        "source": "Redyarsk.Ru",
-        "sourceUrl": "https://www.redyarsk.ru",
-        "publishedAt": "2026-11-12T13:56:35Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "fe3cacff7a24a2280d12",
-        "title": "⚽ Главное событие российского футбола сегодня! 12 ноября сборная России проведёт товарищеский матч против сборной Узбекистана. Встреча состоится в Ташкенте на стадионе «Пахтакор», начало — в 18:00 по московскому времени.…",
-        "url": "https://t.me/Interesi_Sporta/1785",
-        "source": "Интересы Спорта · Telegram @interesi_sporta",
-        "sourceUrl": "https://t.me/interesi_sporta",
-        "publishedAt": "2026-11-12T13:07:54Z",
-        "via": "Telegram",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 93300,
-          "reactions": 721
-        }
-      },
-      {
-        "id": "9dcebca330dd2ce9b1fc",
-        "title": "Снова в игре: российские атлеты возвращаются на мировые турниры",
-        "url": "https://dzen.ru/a/avWBl2J1-Tp-9jDi",
-        "source": "Умная банда",
-        "sourceUrl": "https://dzen.ru/id/68ef70f4860c0c25bf5ca76f",
-        "publishedAt": "2026-11-12T13:04:53Z",
-        "via": "Дзен",
-        "sentiment": "positive"
-      },
-      {
-        "id": "3886911e878e348839e8",
-        "title": "02.01.92. «Крылья Советов» - «Спарта» (Чехословакия)",
-        "url": "https://hcks.moscow/2026/11/12/02-01-92-krylya-sovetov-sparta-chehoslovakiya/",
-        "source": "Крылья Советов",
-        "sourceUrl": "https://hcks.moscow/",
-        "publishedAt": "2026-11-12T09:02:31Z",
-        "via": "Крылья Советов RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "48d14fa6b356d42daaea",
-        "title": "Стадион «Калининград»: какое наследие оставил чемпионат мира по футболу 2018 года",
-        "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5vYmJmaThaRFNqNEsxNUtWWnBXXy1DZ3hDblFWLUY2X3YxWmRxc280ZWxfYlB4dV9jVFltOWM2QlVQcTNKSmxWWTdB?oc=5",
-        "source": "ruwest.ru",
-        "sourceUrl": "https://ruwest.ru",
-        "publishedAt": "2026-11-12T08:00:00Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "67ad1d62160541c6e31c",
-        "title": "На красноярском стадионе «Локомотив» начали заливку льда",
-        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQlpJZ1doQjQ1UXRNdlE4aHN1T3hQQV85cC1tMld1X1FoTHpqQTVUcVNlNGNuR2RnUTFDOWtBdmZBS2NSaUpCQThNUGJnVXZSa2ViSlY2Qjd1WkhkbW93X1l5RHJMYlZQRlp4c3ROUzJObUpnRVdxZW1OMGFseERGTHowNUhHb1UyS3RN?oc=5",
-        "source": "GORNOVOSTI.RU",
-        "sourceUrl": "https://gornovosti.ru",
-        "publishedAt": "2026-11-12T08:00:00Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "b545541d8f443ea61b95",
-        "title": "Стадион «Северный» стал местом притяжения жителей микрорайона ПО-14",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1rZmhEakZ4MFlDSDBlczFXRUZ2RzM4RHFEeW56R0IwTWVXb1lDSVFwM3kyMUQwQUJYTENiMVo2dDlLVGRuZ3YtNVloWkgxMDlFZzlBckJ3?oc=5",
-        "source": "IvanovoNews",
-        "sourceUrl": "https://www.ivanovonews.ru",
-        "publishedAt": "2026-11-12T08:00:00Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "b6420c001e72e83833bd",
-        "title": "Друзья, продолжаем рубрику #ПетьИлиНеПеть ! Сегодня - «Сделан в СССР». Представляете эту песню в программе юбилейного концерта 29 ноября на ВТБ Арене? Будете петь вместе со мной? Пишите в комментариях: «Петь» или «Не пет…",
-        "url": "https://t.me/gazmanovOG/1391",
-        "source": "Газманов Олег Михайлович · Telegram @gazmanovog",
-        "sourceUrl": "https://t.me/gazmanovog",
-        "publishedAt": "2026-11-12T07:31:40Z",
-        "via": "Telegram",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 2400,
-          "reactions": 121
-        }
-      },
-      {
-        "id": "2c6438d7aaf73b44c18a",
-        "title": "⚽️ ФУТБОЛЬНАЯ ШКОЛА «АРИАРТ» | СТАДИОН «ПЛАМЯ» Открыт набор детей на футбольные тренировки! 🐯 📸 Сегодня показываем, как проходят занятия на стадионе «Пламя». В кадре наши футболисты 2010–2018 годов рождения. За каждой тр…",
-        "url": "https://vk.ru/wall-4329125_9605",
-        "source": "Футбольная школа Ариарт Москва · VK @ariart.moscow",
-        "sourceUrl": "https://vk.ru/ariart.moscow",
-        "publishedAt": "2026-11-12T05:58:26Z",
-        "via": "VK",
-        "sentiment": "positive",
-        "engagement": {
-          "views": 369,
-          "reactions": 3,
-          "forwards": 0,
-          "comments": 0
-        }
       }
     ],
     "tennis": [
@@ -1310654,128 +1310425,6 @@
         "publishedAt": "2026-11-13T13:09:11Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
-      },
-      {
-        "id": "ba6f2041f4c2defe655a",
-        "title": "💫Мелочи создают совершенство ✍🏼Благоустройство общественного пространства в Колтушах доработали с учётом пожеланий местных жителей. 💬«Ещё Микеланджело говорил: \"Не пренебрегайте мелочами, ведь именно они создают совершен…",
-        "url": "https://vk.ru/wall-142636630_17722",
-        "source": "ЖК Ясно. Янино · VK @spb_yasno_yanino",
-        "sourceUrl": "https://vk.ru/spb_yasno_yanino",
-        "publishedAt": "2026-11-12T11:39:00Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 753,
-          "reactions": 0,
-          "forwards": 0,
-          "comments": 0
-        }
-      },
-      {
-        "id": "d7da1f0eaab6de542d93",
-        "title": "🍁 Барс месяца — [id224802044|Ольга Моргачёва] Наша Оля претендендует на звание Барса прошедшего месяца! Голосуем за теннисистку ❤‍🔥 🥈🥉🇷🇺 Лучшее достижение — серебряная и бронзовая призерка всероссийских соревнований. Оля…",
-        "url": "https://vk.ru/wall-77262232_6661",
-        "source": "Настольный теннис | Кронверкские барсы | ИТМО · VK @kb_ttennis",
-        "sourceUrl": "https://vk.ru/kb_ttennis",
-        "publishedAt": "2026-11-12T11:00:02Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 4698,
-          "reactions": 60,
-          "forwards": 1,
-          "comments": 2
-        }
-      },
-      {
-        "id": "080add8aa988f9782cd8",
-        "title": "Мирра Андреева победила Соболенко в Индиан-Уэллсе и вышла в полуфинал Итогового турнира WTA",
-        "url": "https://sportpressa.ru/news/tennis/mirra-andreeva-pobedila-sobolenko-v-indian-uellse-i-vyshla-v-polufinal-itogovogo-turnira-wta/",
-        "source": "Спортпресса",
-        "sourceUrl": "https://sportpressa.ru/",
-        "publishedAt": "2026-11-12T10:38:03Z",
-        "via": "Спортпресса RSS",
-        "sentiment": "positive"
-      },
-      {
-        "id": "8faba46b5899fa2230f5",
-        "title": "В Лахте построят суперэлитный комплекс «Лахта-Резиденс» На первой линии Финского залива, по соседству с яхт-клубом «Геркулес» и «Лахта-центром» планируется многофункциональный комплекс «Лахта-Резиденс». Его можно назвать…",
-        "url": "https://vk.ru/wall-51421078_33358",
-        "source": "Обозреватель Новостроек Санкт-Петербурга · VK @obozrevatelspb",
-        "sourceUrl": "https://vk.ru/obozrevatelspb",
-        "publishedAt": "2026-11-12T10:03:51Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 1417,
-          "reactions": 13,
-          "forwards": 7,
-          "comments": 0
-        }
-      },
-      {
-        "id": "739a0984ef51ae312e7b",
-        "title": "Мирра Андреева стала первой за 10 лет российской теннисисткой, которой удалось преодолеть групповой этап Итогового турнира Женской теннисной ассоциации (WTA) в одиночном разряде. Россиянка обеспечила себе выход в полуфин…",
-        "url": "https://t.me/Smolensk_podslushal/1362",
-        "source": "Смоленск | События | Подслушано · Telegram @smolensk_podslushal",
-        "sourceUrl": "https://t.me/smolensk_podslushal",
-        "publishedAt": "2026-11-12T09:32:42Z",
-        "via": "Telegram",
-        "sentiment": "positive",
-        "engagement": {
-          "views": 25400,
-          "reactions": 0
-        }
-      },
-      {
-        "id": "9d335961e5a436440a34",
-        "title": "Мирра Андреева стала первой за 10 лет российской теннисисткой, которой удалось преодолеть групповой этап Итогового турнира Женской теннисной ассоциации (WTA) в одиночном разряде. Россиянка обеспечила себе выход в полуфин…",
-        "url": "https://t.me/Saransk_podslushal/1381",
-        "source": "Саранск | События | Подслушано · Telegram @saransk_podslushal",
-        "sourceUrl": "https://t.me/saransk_podslushal",
-        "publishedAt": "2026-11-12T09:32:03Z",
-        "via": "Telegram",
-        "sentiment": "positive",
-        "engagement": {
-          "views": 25400,
-          "reactions": 0
-        }
-      },
-      {
-        "id": "234f81a15626f99f99fd",
-        "title": "«Никогда не могла быть лидером женского тенниса». Янчук назвал уязвимость Соболенко",
-        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdUxtOXJfTC1hZEYtdC1YSXBrZnBUUGRwUXVueGhoUFlFemtGRjhpVkdMOUZ1SWI1TmhLZEtfVXYtbWJKLVZ5RmktdmVoU2R6VVBjS0JlY0VrWEVBVDUzZlpDVXRHdnA2M3NvaEI0UmluX3dKZmxQYUpvdUpvS1NkdUkzNTd0SUFLeHkzUDJ1b0pLV1pyejlLUDZGczlJdnRkenZlanNOTVQ2YlFHQ1dyaWZZN2hIMWVqYUE?oc=5",
-        "source": "Советский спорт",
-        "sourceUrl": "https://www.sovsport.ru",
-        "publishedAt": "2026-11-12T08:00:00Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "c3e324f6b51fd15443aa",
-        "title": "Спортсмены-колясочники — на теннисной орбите - новости ФТР",
-        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPZDd3bXBRNlBtMzhSUndEYlMzYjJUYW9aclhDbUg0R0R5WkZlcWl2RHd5aDhwcGJWMEtQZFgzWnhRT1lrbXkwa3BDVEVDRDMtbHJTbFRmYl92NC05YkRVMkpwUU5DX1JOVm92ejM4ZmFrRExyckRDWGdSR1o5WFdwZXRMclo?oc=5",
-        "source": "Федерация тенниса России",
-        "sourceUrl": "https://tennis-russia.ru",
-        "publishedAt": "2026-11-12T08:00:00Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "50ab56c88ef42286b10c",
-        "title": "📢‼Уважаемые посетители! Информируем вас о временном изменении графика работы спортивного сооружения. 13 и 14 ноября 2026 года на территории нашего спортивного сооружения состоятся Региональные соревнования по художествен…",
-        "url": "https://vk.ru/wall-57036848_2209",
-        "source": "TENNISHALL - теннис,фитнес центр в Лениногорске. · VK @leninogorsktennis",
-        "sourceUrl": "https://vk.ru/leninogorsktennis",
-        "publishedAt": "2026-11-12T07:58:29Z",
-        "via": "VK",
-        "sentiment": "negative",
-        "engagement": {
-          "views": 370,
-          "reactions": 1,
-          "forwards": 0,
-          "comments": 0
-        }
       }
     ],
     "excursions": [
@@ -1493065,660 +1492714,6 @@
           "forwards": 0,
           "comments": 0
         }
-      },
-      {
-        "id": "44716db6ffdcd4119c59",
-        "title": "Встреча в Резиденции традиций",
-        "url": "https://dzen.ru/a/avYDM9K6KSS6duq1",
-        "source": "Дневник гида-экскурсовода",
-        "sourceUrl": "https://dzen.ru/id/689b04a24a58b9797e3708e8",
-        "publishedAt": "2026-11-12T18:37:04Z",
-        "via": "Дзен",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "32fb3da874d514e4538e",
-        "title": "Крым. 2007 г. О фототехнике",
-        "url": "https://dzen.ru/a/avX8KYD4cDo6nKqR",
-        "source": "Артур Газаров",
-        "sourceUrl": "https://dzen.ru/id/62386bcb6994bb59088733ea",
-        "publishedAt": "2026-11-12T17:51:30Z",
-        "via": "Дзен",
-        "sentiment": "negative"
-      },
-      {
-        "id": "d8d68fb5c9e39e502640",
-        "title": "Жителей и гостей Ростовской области приглашают посетить водные маршруты",
-        "url": "https://anyrest.ru/News.aspx?id=12509",
-        "source": "Портал AnyRest.RU",
-        "sourceUrl": "https://anyrest.ru/",
-        "publishedAt": "2026-11-12T17:46:47Z",
-        "via": "Портал AnyRest.RU RSS",
-        "sentiment": "positive"
-      },
-      {
-        "id": "9ae85a8bec54b1c53e66",
-        "title": "⛏ 21 ноября в 14:00 — сборная экскурсия в Музее-шахте! Проведёт экскурсию Анатолий Каптур. В программе — знакомство с историей уральского золота, спуск в учебную шахту и мастер-класс по промывке золота. 📅 21 ноября, 14:0…",
-        "url": "https://vk.ru/wall-77123354_2239",
-        "source": "МУЗЕЙ-ШАХТА Берёзовский · VK @miningmuseum",
-        "sourceUrl": "https://vk.ru/miningmuseum",
-        "publishedAt": "2026-11-12T17:44:48Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 1993,
-          "reactions": 37,
-          "forwards": 8,
-          "comments": 5
-        }
-      },
-      {
-        "id": "4f78abf8b19a27f3b316bb3e32a6d0ce8bd97223d99c5267da0f976bd0ea6f28",
-        "title": "Тематическая экскурсия «Космос Маленького принца»",
-        "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE9sV1owb0NQd2hKVG5rSlNOS2FZUVo2UEhfSGN3X3dxT1NrcFZoRjVSUG9LY1Nla1dLVlBOUGpEVno?oc=5",
-        "source": "ВДНХ",
-        "sourceUrl": "https://vdnh.ru",
-        "publishedAt": "2026-11-12T17:34:17Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "b47c9a99591fc1e1cada",
-        "title": "Свободные даты на новогодние экскурсии: успейте забронировать, чтобы у класса случился полный «джингл-беллс»🎄 Собрали в афишах свободные даты на новогодние экскурсии. Есть варианты на ноябрь и декабрь: можно отправиться …",
-        "url": "https://vk.ru/wall-141269730_828",
-        "source": "Экскурсо́ид | Школьные экскурсии и туры · VK @ekskursoid",
-        "sourceUrl": "https://vk.ru/ekskursoid",
-        "publishedAt": "2026-11-12T17:15:03Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 170,
-          "reactions": 1,
-          "forwards": 0,
-          "comments": 0
-        }
-      },
-      {
-        "id": "d47e0f5dfff6cd7dcd96",
-        "title": "🎬 Приглашаем на открытый урок нашей киношколы! В программе: • Сценарная игра: Попробуйте себя в роли сценариста • Грим: Вы возьмёте в руки кисти и сами дополните образ героя — почувствуете, как грим меняет персонажа • Съ…",
-        "url": "https://vk.ru/wall-3265324_21086",
-        "source": "Открытая киностудия «ЛЕНДОК» · VK @lendoc",
-        "sourceUrl": "https://vk.ru/lendoc",
-        "publishedAt": "2026-11-12T17:07:29Z",
-        "via": "VK",
-        "sentiment": "positive",
-        "engagement": {
-          "views": 6382,
-          "reactions": 18,
-          "forwards": 13,
-          "comments": 0
-        }
-      },
-      {
-        "id": "d54831484ec9f7037e0f",
-        "title": "КАК СОЗДАЕТСЯ ОБУВЬ: экскурсия на фабрику RALF RINGER 🥾 Сегодня мы побывали на Владимирской обувной фабрике RALF RINGER и увидели, какой путь проходит обувь, прежде чем попасть на полки магазинов. 🔹Во время экскурсии узн…",
-        "url": "https://vk.ru/wall-212845540_1207",
-        "source": "Культурный экспресс · VK @culturalexpress",
-        "sourceUrl": "https://vk.ru/culturalexpress",
-        "publishedAt": "2026-11-12T17:05:05Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 1215,
-          "reactions": 36,
-          "forwards": 2,
-          "comments": 0
-        }
-      },
-      {
-        "id": "92aa5df299be57486851",
-        "title": "🎬 Приглашаем на открытый урок нашей киношколы! В программе: • Сценарная игра : Попробуйте себя в роли сценариста • Грим : Вы возьмёте в руки кисти и сами дополните образ героя — почувствуете, как грим меняет персонажа • …",
-        "url": "https://t.me/len_doc/5363",
-        "source": "«ЛЕНДОК» | киностудия · Telegram @len_doc",
-        "sourceUrl": "https://t.me/len_doc",
-        "publishedAt": "2026-11-12T17:03:59Z",
-        "via": "Telegram",
-        "sentiment": "positive",
-        "engagement": {
-          "views": 519,
-          "reactions": 9
-        }
-      },
-      {
-        "id": "953afccac886125bbbbf",
-        "title": "Казань на максимум: от водных пушек \"Ривьеры\" до огней ночного города",
-        "url": "https://dzen.ru/a/avBvqtjNzks16Dgz",
-        "source": "ПО-МУЖСКИ/ о вкусах/ о еде/ о путешествиях",
-        "sourceUrl": "https://dzen.ru/id/6231c9bfcf219e0cd18de8fe",
-        "publishedAt": "2026-11-12T16:57:58Z",
-        "via": "Дзен",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "c9bfc276be0c3813688a",
-        "title": "Мы в Минске! Город встретил нас насыщенной жизнью: тут и работа, и отдых, и, конечно, одно из наших хобби — покер. Ещё недавно мы были просто любителями. Благодаря клубу спортивного покера ALL IN открыли для себя не толь…",
-        "url": "https://t.me/miningsnolya/1884",
-        "source": "Совершаев Алексей 💰 Майнеры России · Telegram @miningsnolya",
-        "sourceUrl": "https://t.me/miningsnolya",
-        "publishedAt": "2026-11-12T16:57:07Z",
-        "via": "Telegram",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 376,
-          "reactions": 61
-        }
-      },
-      {
-        "id": "a85e04217bfff3ff5895",
-        "title": "Экскурсия «Легенды и мифы сталинских высоток Москвы» Сталинские высотки – одни из самых узнаваемых архитектурных символов Москвы. Их называют «семью сёстрами», но за величественными фасадами скрывается немало интересных …",
-        "url": "https://vk.ru/wall-187148210_700",
-        "source": "СК Москвич – Речные прогулки • Экскурсии • Туры · VK @skmoskvich",
-        "sourceUrl": "https://vk.ru/skmoskvich",
-        "publishedAt": "2026-11-12T16:52:09Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 205,
-          "reactions": 2,
-          "forwards": 0,
-          "comments": 0
-        }
-      },
-      {
-        "id": "78d63dbe46cbcae22501",
-        "title": "Отдых в Паттайе: интересные экскурсии, острова и незабываемые впечатления",
-        "url": "https://travelhostel.ru/otdyx-v-pattaje-interesnye-ekskursii-ostrova-i-nezabyvaemye-vpechatleniya/",
-        "source": "travelhostel.ru",
-        "sourceUrl": "https://travelhostel.ru/",
-        "publishedAt": "2026-11-12T16:42:55Z",
-        "via": "travelhostel.ru RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "1ca300191c01053fae00",
-        "title": "📝📚☕️На районном конкурсе «Юный экскурсовод школьных музеев» ученик 7а класса Железнов Иван представил экскурсию \"Миры Льва Разумовского\" и занял III место.💐",
-        "url": "https://vk.ru/wall-68690023_2583",
-        "source": "Музей Ленинградского Детства · VK @museum_of_childhood_spb",
-        "sourceUrl": "https://vk.ru/museum_of_childhood_spb",
-        "publishedAt": "2026-11-12T15:19:15Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 218,
-          "reactions": 6,
-          "forwards": 0,
-          "comments": 1
-        }
-      },
-      {
-        "id": "be05bbb71cc28b0a8bfd",
-        "title": "Прямые рейсы в Измир 🇹🇷 Чем вам может быть интересен этот турецкий город? Pegasus открывает прямые рейсы из Москвы в Измир: с 28 апреля по 23 октября 2027, с 31 мая - ежедневно. Багаж 20 кг плюс ручная кладь включены. Во…",
-        "url": "https://max.ru/id600401681674_biz/AaHQVbJXbvc",
-        "source": "Дизайнер путешествий | Анна Побединская",
-        "sourceUrl": "https://max.ru/id600401681674_biz/",
-        "publishedAt": "2026-11-12T15:17:19Z",
-        "via": "MAX",
-        "sentiment": "positive"
-      },
-      {
-        "id": "081e4c4358177377074b",
-        "title": "Яхта Шаффл Дорогие друзья, самая большая в Анапе моторно-парусная яхта Шаффл закончила свой сезон 2026, но мы всё так же ждем вас на прогулки и морскую рыбалку на других не менее комфортых и безопасных яхтах. Друзья для …",
-        "url": "https://t.me/AnapaLetom/887",
-        "source": "Экскурсии и Развлечения Анапа Витязево Джемете · Telegram @anapaletom",
-        "sourceUrl": "https://t.me/anapaletom",
-        "publishedAt": "2026-11-12T14:34:15Z",
-        "via": "Telegram",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 140,
-          "reactions": 0
-        }
-      },
-      {
-        "id": "130a65b68f33874a142b",
-        "title": "Уважаемые друзья! В это воскресенье устраиваем краеведческо-поэтический перфоманс-экскурсию-лекцию+кинопросмотр! 15 ноября, воскресенье. Начало в 13.00 у входа в бывший кинотеатр им. Шевченко со стороны ул. Горького. 13.…",
-        "url": "https://t.me/gorodpolzi/230",
-        "source": "Экскурсии по Симферополю · Telegram @gorodpolzi",
-        "sourceUrl": "https://t.me/gorodpolzi",
-        "publishedAt": "2026-11-12T14:07:04Z",
-        "via": "Telegram",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 955,
-          "reactions": 10
-        }
-      },
-      {
-        "id": "db70a9a07a2fc42ba805",
-        "title": "🌸🧖🏼‍♀️🍃КРАСНОДАР + ТЕРМАЛЬНЫЕ ИСТОЧНИКИ TERMOLAND 🧖🏼‍♀️🌸🍃 📍Выезд 21 ноября в 03:00 от Пагоды 📍Продолжительность тура: 2 дня | 1 ночь 💰Стоимость тура: 9500₽ 📍В стоимость входит: проезд, проживание, завтраки, трансфер по п…",
-        "url": "https://vk.ru/wall-56301290_2860",
-        "source": "\"АКВАМАРИН\" Туристическое агентство г.Элиста · VK @akvamarin08",
-        "sourceUrl": "https://vk.ru/akvamarin08",
-        "publishedAt": "2026-11-12T13:24:02Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 733,
-          "reactions": 4,
-          "forwards": 0,
-          "comments": 0
-        }
-      },
-      {
-        "id": "9c10b714ac73654d6b80",
-        "title": "🫧АУШИГЕР ТЕРМАЛЬНЫЕ ИСТОЧНИКИ🫧 (ЧЕГЕМСКИЕ ВОДОПАДЫ + ГОЛУБОЕ ОЗЕРО + НАЛЬЧИК) 📍 Выезд 21 ноября в 03:00 от Пагоды! 📍Продолжительность тура: 2 дня, 1 ночь 📍Стоимость тура: 9000 ₽/чел. ✅В стоимость входит: проезд, проживан…",
-        "url": "https://vk.ru/wall-56301290_2859",
-        "source": "\"АКВАМАРИН\" Туристическое агентство г.Элиста · VK @akvamarin08",
-        "sourceUrl": "https://vk.ru/akvamarin08",
-        "publishedAt": "2026-11-12T13:15:55Z",
-        "via": "VK",
-        "sentiment": "positive",
-        "engagement": {
-          "views": 640,
-          "reactions": 1,
-          "forwards": 3,
-          "comments": 0
-        }
-      },
-      {
-        "id": "0d902a5463ce8908bc06",
-        "title": "🏞️ДОМБАЙ - ВЫХОДНЫЕ В ГОРАХ🏞️ 📍Выезд 20 ноября в 23:00 от Пагоды. 📍стоимость тура: 9500 ₽ 🔥 📍Продолжительность тура: 2 дня, 1 ночь В стоимость тура входит: проезд, проживание, питание (2 завтрака), работа гида. 📆1 день: …",
-        "url": "https://vk.ru/wall-56301290_2858",
-        "source": "\"АКВАМАРИН\" Туристическое агентство г.Элиста · VK @akvamarin08",
-        "sourceUrl": "https://vk.ru/akvamarin08",
-        "publishedAt": "2026-11-12T13:12:19Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 627,
-          "reactions": 0,
-          "forwards": 2,
-          "comments": 0
-        }
-      },
-      {
-        "id": "5645522df7d886a1ecc8",
-        "title": "⛰️ ТУР ВЫХОДНОГО ДНЯ В АРХЫЗ ⛰️ 📍Выезд из Элисты: 21 ноября в 02:00 от Пагоды. 📍Продолжительность тура: 2 дня, 1 ночь 📍Стоимость тура: 11500₽ ✅В стоимость тура входит: проезд, проживание, 1 завтрак, трансфер по программе…",
-        "url": "https://vk.ru/wall-56301290_2857",
-        "source": "\"АКВАМАРИН\" Туристическое агентство г.Элиста · VK @akvamarin08",
-        "sourceUrl": "https://vk.ru/akvamarin08",
-        "publishedAt": "2026-11-12T13:10:31Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 512,
-          "reactions": 0,
-          "forwards": 2,
-          "comments": 0
-        }
-      },
-      {
-        "id": "78661e4c4b298f14c2d9",
-        "title": "Очередное заседание Совета директоров прошло на площадке Загорского трубного завода",
-        "url": "https://dzen.ru/a/avW2ctK6KSS61g5C",
-        "source": "Газета «Вперёд» Сергиев Посад",
-        "sourceUrl": "https://dzen.ru/id/5efb6aac828bb93a0ac0f99f",
-        "publishedAt": "2026-11-12T13:03:37Z",
-        "via": "Дзен",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "187ed94426a08d679e57",
-        "title": "Мы — ферма «Шварц и Гельвер». Показываем наши владения! #фермавКрыму #фермаШварциГельвер #Крым #яблоки #природа #экскурсияпоферме #питомцы",
-        "url": "https://dzen.ru/video/watch/6af5b08f819c5c472e1da50a",
-        "source": "Шварц и Гельвер | ФЕРМА В КРЫМУ",
-        "sourceUrl": "https://dzen.ru/id/5fccea38c45ab240eb398a55",
-        "publishedAt": "2026-11-12T12:31:09Z",
-        "via": "Дзен",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "ff440a4a8f1915cedeb5",
-        "title": "Всем привет! Михаил Афанасьевич деликатно напоминает, что уже завтра вечером (пятница 13-го ноября в 19:00) состоится моя экскурсия \"Мастер и Маргарита\"!",
-        "url": "https://vk.ru/wall-59507099_4679",
-        "source": "Час Москвы (экскурсии по Москве) · VK @hour_moscow",
-        "sourceUrl": "https://vk.ru/hour_moscow",
-        "publishedAt": "2026-11-12T12:20:44Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 260,
-          "reactions": 1,
-          "forwards": 0,
-          "comments": 1
-        }
-      },
-      {
-        "id": "7a7c68bbc24e4febf077",
-        "title": "⚡ ️МЕДИАПИК — НА ОДНОЙ ВОЛНЕ С ИСТОРИЕЙ ⚡ VR-инсталляции, перформансы и презентация городских медиамаршрутов: в Екатеринбурге покажут, как молодёжь переосмысляет историю Урала. 🆕 14 ноября с 11:00 до 19:00 в молодёжном к…",
-        "url": "https://vk.ru/wall-68777999_8911",
-        "source": "Музеи Свердловской области · VK @uralmuseum",
-        "sourceUrl": "https://vk.ru/uralmuseum",
-        "publishedAt": "2026-11-12T11:55:37Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 448,
-          "reactions": 0,
-          "forwards": 0,
-          "comments": 0
-        }
-      },
-      {
-        "id": "a6d4d4f3e34d6a0eb8c5",
-        "title": "Добрейшего дня, дорогие гости ✨💫 Бронирование на туры у моря , отдыхом с марта 2027 успешно прогрессируют. На летний сезон мест уже совсем немного, поэтому кому подписали отпуска, и планируете отвезти деток на море, оздо…",
-        "url": "https://vk.ru/wall-85908298_16483",
-        "source": "Отдых в Лоо,Сочи.Гостевой дом\"Северный Юг\" · VK @severvsochi",
-        "sourceUrl": "https://vk.ru/severvsochi",
-        "publishedAt": "2026-11-12T11:52:19Z",
-        "via": "VK",
-        "sentiment": "positive",
-        "engagement": {
-          "views": 876,
-          "reactions": 15,
-          "forwards": 3,
-          "comments": 0
-        }
-      },
-      {
-        "id": "2f7445e517a27b75545b",
-        "title": "☝️26 ноября 2026 года Ижевск станет центром притяжения для ведущих экспертов в области этнокультурного образования В рамках Года единства народов России здесь состоится Всероссийский научно-образовательный форум «Этнокул…",
-        "url": "https://max.ru/id1831053772_gos/AaHPZ4mbBtI",
-        "source": "НИИ национального образования УР",
-        "sourceUrl": "https://max.ru/id1831053772_gos/",
-        "publishedAt": "2026-11-12T10:57:11Z",
-        "via": "MAX",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "ace70b4666861deca60e",
-        "title": "Абхазия без России: сможет ли туристическая отрасль республики выжить самостоятельно?",
-        "url": "https://dzen.ru/a/avWakma0T2ZFHDmF",
-        "source": "Русский Голос",
-        "sourceUrl": "https://dzen.ru/id/5dc267c45ba2b500ae6ba08d",
-        "publishedAt": "2026-11-12T10:55:53Z",
-        "via": "Дзен",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "23b14f02cc14368d485e",
-        "title": "🌏 [https://vk.ru/tourawardsМАРШРУТ| МАРШРУТ ГОДА 2026] : ОТ КАЛИНИНГРАДА ДО ВЛАДИВОСТОКА. КАК ЭТО БЫЛО И ПОЧЕМУ НАМ ВАЖНО БЫТЬ ТАМ В Нижнем Новгороде отгремел финал главной туристической премии страны! На площадке встрет…",
-        "url": "https://vk.ru/wall-201044016_1628",
-        "source": "Дом для туристов. Выборг",
-        "sourceUrl": "https://vk.ru/vyborgfortourists",
-        "publishedAt": "2026-11-12T10:23:02Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 303,
-          "reactions": 8,
-          "forwards": 0,
-          "comments": 4
-        }
-      },
-      {
-        "id": "6a706303376f9f0292b6",
-        "title": "Наш ретритный центр [#alias|baikal-retreat.com/|http://baikal-retreat.com/] в месте, где природа помогает замедлиться, выдохнуть и вернуться к себе. Мы даём всё, чтобы вы могли сосредоточиться на главном: • уютное прожив…",
-        "url": "https://vk.ru/wall-138250324_2088",
-        "source": "Центр на Байкале | Ольхон · VK @baikal_retreat_olhon",
-        "sourceUrl": "https://vk.ru/baikal_retreat_olhon",
-        "publishedAt": "2026-11-12T10:22:40Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 483,
-          "reactions": 6,
-          "forwards": 3,
-          "comments": 0
-        }
-      },
-      {
-        "id": "a54b4fabbbe49e52a31c",
-        "title": "Приветствуем Друзья! ✅ Закончили строительство бани с наружной, внутренней отделкой, и коммуникациями! [#alias|goodkarkas.ru/kb-04|goodkarkas.ru/kb-04] 📍Адрес: Ленинградская область, Всеволожский район, массив Дунай, СНТ…",
-        "url": "https://vk.ru/wall-84846152_1751",
-        "source": "GoodKarkas - Каркасные дома - Гудкаркас · VK @goodkarkasspb",
-        "sourceUrl": "https://vk.ru/goodkarkasspb",
-        "publishedAt": "2026-11-12T10:13:58Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 249,
-          "reactions": 6,
-          "forwards": 0,
-          "comments": 1
-        }
-      },
-      {
-        "id": "c78a88347965ebd57114",
-        "title": "Приветствуем Друзья! ✅ Закончили строительство бани с наружной, внутренней отделкой, и коммуникациями! [#alias|goodkarkas.ru/kb-04|https://goodkarkas.ru/kb-04] 📍Адрес: Ленинградская область, Всеволожский район, массив Ду…",
-        "url": "https://vk.ru/wall-84846152_1750",
-        "source": "GoodKarkas - Каркасные дома - Гудкаркас · VK @goodkarkasspb",
-        "sourceUrl": "https://vk.ru/goodkarkasspb",
-        "publishedAt": "2026-11-12T10:10:52Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 203,
-          "reactions": 5,
-          "forwards": 0,
-          "comments": 1
-        }
-      },
-      {
-        "id": "81959c6320496598395f",
-        "title": "С Днём качества! О самом главном в каждой капле 🥛 Друзья, сегодня особенный день — Всемирный день качества! В рамках Всемирной недели качества бренд «Молоко Зауралья» хочет поделиться с вами тем, что для нас действительн…",
-        "url": "https://vk.ru/wall-201985457_2555",
-        "source": "Молоко Зауралья · VK @moloko_zauralya",
-        "sourceUrl": "https://vk.ru/moloko_zauralya",
-        "publishedAt": "2026-11-12T09:51:18Z",
-        "via": "VK",
-        "sentiment": "positive",
-        "engagement": {
-          "views": 557,
-          "reactions": 26,
-          "forwards": 1,
-          "comments": 0
-        }
-      },
-      {
-        "id": "9c3041064907f06c5c8f",
-        "title": "В воскресенье перед Фибролитовым путешествием — неформальная прогулка по умирающему райончику на Московском шоссе. А после фибролитового трипа — сходим посмотреть посёлок из бумажных домов, про который забыли даже яндекс…",
-        "url": "https://vk.ru/wall-47265060_7391",
-        "source": "Городские экспедиции · VK @cityexp",
-        "sourceUrl": "https://vk.ru/cityexp",
-        "publishedAt": "2026-11-12T09:50:05Z",
-        "via": "VK",
-        "sentiment": "positive",
-        "engagement": {
-          "views": 3310,
-          "reactions": 42,
-          "forwards": 9,
-          "comments": 3
-        }
-      },
-      {
-        "id": "948b66a3aa1a0edffdf2",
-        "title": "🚢 Ноябрь — не повод отказываться от водных прогулок! Судоходная компания «Акватория» приглашает вас на две незабываемые экскурсии по Санкт-Петербургу! ☀️ Дневная прогулка — полуторачасовой круиз на комфортабельном двухпа…",
-        "url": "https://vk.ru/wall-227354700_1545",
-        "source": "Акватория · VK @aquatoriapiter",
-        "sourceUrl": "https://vk.ru/aquatoriapiter",
-        "publishedAt": "2026-11-12T09:48:21Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 159,
-          "reactions": 2,
-          "forwards": 1,
-          "comments": 0
-        }
-      },
-      {
-        "id": "785e206661e2a750ec4a",
-        "title": "Ноябрь, потемнело, похолодало — самое время для тёплых встреч! Приезжайте к нам в это воскресенье, 15 ноября, отмечать рубеж осени и зимы вместе с шеф-кондитером Мариной Зязиной! Вас ждёт: кулинарная демонстрация, чаепит…",
-        "url": "https://vk.ru/wall-179868660_4444",
-        "source": "Лесной терем Асташово · VK @astashovo",
-        "sourceUrl": "https://vk.ru/astashovo",
-        "publishedAt": "2026-11-12T09:19:44Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 4718,
-          "reactions": 153,
-          "forwards": 5,
-          "comments": 1
-        }
-      },
-      {
-        "id": "d9c7446a592d52e88691",
-        "title": "🍂 Хотите увидеть настоящую Абхазию без лишней суеты? Организуем экскурсии по интересным маршрутам, комфортное проживание в Akva-Villa и поможем собрать поездку под ваши даты и пожелания. Вам останется только приехать и н…",
-        "url": "https://vk.ru/wall-67261206_4077",
-        "source": "Отдых от Абхазии до Ямайки · VK @akvaabazagroup",
-        "sourceUrl": "https://vk.ru/akvaabazagroup",
-        "publishedAt": "2026-11-12T08:45:18Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 240,
-          "reactions": 0,
-          "forwards": 0,
-          "comments": 0
-        }
-      },
-      {
-        "id": "957f4f97852a0a4b61c0",
-        "title": "🌅 Приглашаем на новый формат Экскурсии - Живой урок «Зоопарк на ладони»! 💫 🐾 🐥 Вы часто проходите мимо небольших обитателей зоопарка и даже не задумываетесь, сколько в них удивительного? Пришло время это исправить! 💥 При…",
-        "url": "https://t.me/ulzoo73/1150",
-        "source": "Ульяновский зоопарк · Telegram @ulzoo73",
-        "sourceUrl": "https://t.me/ulzoo73",
-        "publishedAt": "2026-11-12T08:13:37Z",
-        "via": "Telegram",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 1100,
-          "reactions": 12
-        }
-      },
-      {
-        "id": "2fbbad0c99fe6420a20d",
-        "title": "КУДА ПРИВОДЯТ МЕЧТЫ выставка акварели казанских художниц международного уровня - Анны Ивановой и Дианы Ахметзяновой! с 3 по 15 декабря В галерее современного искусства ОКНО зимняя сказка начнется с волшебной истории вдох…",
-        "url": "https://t.me/okno_gallery/812",
-        "source": "Галерея ОКНО · Telegram @okno_gallery",
-        "sourceUrl": "https://t.me/okno_gallery",
-        "publishedAt": "2026-11-12T07:32:06Z",
-        "via": "Telegram",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 463,
-          "reactions": 4
-        }
-      },
-      {
-        "id": "538752d8e70fc18b16e6",
-        "title": "🇱🇰Шри-ланка – это не только чай, слоны и пляжи. Здесь можно увидеть китов прямо во время пляжного сезона. 🔥А сезон вот-вот начнётся. Каких китов можно встретить на Шри-Ланке? 🐋Киты Брайда, кашалоты, финвалы и конечно дел…",
-        "url": "https://max.ru/id330571557266_biz/AaHOjnHPQ4Y",
-        "source": "Туристическое агентство «Манечка-тур»",
-        "sourceUrl": "https://max.ru/id330571557266_biz/",
-        "publishedAt": "2026-11-12T07:00:04Z",
-        "via": "MAX",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "61e3f9e8ce1a17f1c97e",
-        "title": "Кавказ, Карачаево-Черкесия 🌄 🏞️ Представляю для вас актуальные даты весенних конных фототуров 🏇📸 по предгорьям Архызского ущелья в Карачаево-Черкесии. Даты 21-26 февраля, 7-12 и 22-27 марта (в каждом туре 4 полных верхов…",
-        "url": "https://vk.ru/wall-2266239_3386",
-        "source": "ЛЮБИТЕЛИ КОННОГО ТУРИЗМА · VK @konniy_turizm",
-        "sourceUrl": "https://vk.ru/konniy_turizm",
-        "publishedAt": "2026-11-12T06:16:53Z",
-        "via": "VK",
-        "sentiment": "positive",
-        "engagement": {
-          "views": 3977,
-          "reactions": 75,
-          "forwards": 18,
-          "comments": 4
-        }
-      },
-      {
-        "id": "29eda947956f1359dbf3",
-        "title": "Продолжение серии «не сфотографировался, значит, нигде не был!» 6 ноября 2026 г.: 🔻утро – уже моё любимое онлайн-совещание по итерационному проекту 🔻день – договоры, счета, текущие задачи 🔻день (продолжение) – забежать н…",
-        "url": "https://max.ru/id366217034475_biz/AaHOWVAQC4s",
-        "source": "Ольга Аксёнова | Архитектура бизнеса 💚",
-        "sourceUrl": "https://max.ru/id366217034475_biz/",
-        "publishedAt": "2026-11-12T06:02:02Z",
-        "via": "MAX",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "e8e762357b81ad1aed8c",
-        "title": "Шри-Ланка: что подтвердилось, а что пришлось пересмотреть Перед поездкой у меня уже было своё представление о стране. Я много изучала материалов, знала особенности пляжей, есть список отелей для любого туриста - ⁠брониро…",
-        "url": "https://vk.ru/wall-67989175_3118",
-        "source": "Туристическая сеть Каприз-туризм · VK @kapriz.turizm.kushva",
-        "sourceUrl": "https://vk.ru/kapriz.turizm.kushva",
-        "publishedAt": "2026-11-12T05:49:04Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 355,
-          "reactions": 5,
-          "forwards": 0,
-          "comments": 0
-        }
-      },
-      {
-        "id": "558ea71125579b1d6cb0",
-        "title": "Завершился экскурсионный этап проекта «ТехноНаставник: бизнес-акселератор для школьников» конкурса инициатив родительских сообществ Российского общества «Знание» посещением старшеклассниками гимназии КубГУ - ведущего ВУЗ…",
-        "url": "https://max.ru/id2312050515_gos/AaHOQXbxK7U",
-        "source": "Канал МАОУ гимназии №82",
-        "sourceUrl": "https://max.ru/id2312050515_gos/",
-        "publishedAt": "2026-11-12T05:35:59Z",
-        "via": "MAX",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "1690464e6a76f9ef270f",
-        "title": "Технический тур студентов на площадку бывшего Байкальского целлюлозно‑бумажного комбината (БЦБК) состоялся в рамках сотрудничества Федерального экологического оператора (предприятие Госкорпорации «Росатом») и Иркутского …",
-        "url": "https://vk.ru/wall-202370835_1613",
-        "source": "Что на БЦБК в Байкальске? · VK @bcbk_baikal",
-        "sourceUrl": "https://vk.ru/bcbk_baikal",
-        "publishedAt": "2026-11-12T05:35:28Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": 555,
-          "reactions": 9,
-          "forwards": 2,
-          "comments": 0
-        }
-      },
-      {
-        "id": "8ab6abf2572a0e65b096",
-        "title": "«Тропа бобра»: как школьники из Бобровского влюбили односельчан в историю родного поселка»",
-        "url": "https://dzen.ru/a/avVOcg4lnVERRJiz",
-        "source": "Школа юного журналиста УрФУ",
-        "sourceUrl": "https://dzen.ru/id/6aa279908487d063f630111d",
-        "publishedAt": "2026-11-12T05:29:24Z",
-        "via": "Дзен",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "b5fdc365c4f3aa717fd0",
-        "title": "Здание-конвейер. Экскурсия в Дом-коммуну на улице Орджоникидзе",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQX3E4SVBFWXdQX3BBS0NoSTRDR2RaNjdZM0h4SFhzSVhweTdlclZnRjdIc3FrZHFwc2ZjME9IQUh6YlMtNzZ2YTNyRXNYS0hXcUU4dWVGaWxEeHVTd09WMzlZeEhJOUo2RTR6OWpPdkhRa0l0UXozbTVEcGlRc1FkRzNEWmNyczhDVklJdi04SG10dw?oc=5",
-        "source": "Узнай Москву",
-        "sourceUrl": "https://um.mos.ru",
-        "publishedAt": "2026-11-12T05:15:01Z",
-        "via": "Google News RSS",
-        "sentiment": "neutral"
-      },
-      {
-        "id": "f60c745f430a488d99c1",
-        "title": "Экскурсия по Восточной Абхазии. Потерянный рай Акармары.",
-        "url": "https://dzen.ru/a/avUU3vAqrmMqQIgU",
-        "source": "Не жалея ног",
-        "sourceUrl": "https://dzen.ru/id/600ddd2c27eccf7f0025b0a6",
-        "publishedAt": "2026-11-12T02:28:16Z",
-        "via": "Дзен",
-        "sentiment": "neutral"
       }
     ]
   },
