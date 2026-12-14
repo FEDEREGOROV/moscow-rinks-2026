@@ -261,25 +261,28 @@
     if (button) chooseSource(button.dataset.provider);
   });
 
-  async function fetchSnapshot() {
+  async function fetchSnapshot(force) {
+    const revision = String(force ? Date.now() : Math.floor(Date.now() / 60_000));
     if (location.hostname === 'federegorov.github.io') {
       try {
-        const latest = await fetch(liveSnapshot, { cache: 'no-cache' });
+        const url = new URL(liveSnapshot);
+        url.searchParams.set('v', revision);
+        const latest = await fetch(url.toString(), { cache: 'no-store' });
         if (latest.ok) return await latest.json();
       } catch {
         // The published page includes the latest available snapshot as a fallback.
       }
     }
-    const response = await fetch('reviews-data.json', { cache: 'no-cache' });
+    const response = await fetch(`reviews-data.json?v=${revision}`, { cache: 'no-store' });
     if (!response.ok) throw new Error('Лента недоступна.');
     return response.json();
   }
 
-  async function refreshPublished() {
+  async function refreshPublished(force = false) {
     refresh.disabled = true;
     syncStatus.textContent = 'Проверяем общую ленту…';
     try {
-      const snapshot = await fetchSnapshot();
+      const snapshot = await fetchSnapshot(force);
       const current = parseArchive(snapshot.reviews, 'yandex');
       const legacyResponse = await fetch('rink-reviews-data.json').catch(() => null);
       const legacy = legacyResponse?.ok ? await legacyResponse.json().catch(() => null) : null;
@@ -310,7 +313,7 @@
     }
   }
 
-  refresh.addEventListener('click', refreshPublished);
+  refresh.addEventListener('click', () => refreshPublished(true));
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files?.[0];
     if (!file) return;
