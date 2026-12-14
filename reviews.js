@@ -1,27 +1,27 @@
 (() => {
-  const fileInput = document.getElementById('reviews-file');
   const sortInput = document.getElementById('reviews-sort');
   const list = document.getElementById('reviews-list');
   const count = document.getElementById('reviews-count');
   const dataView = document.getElementById('reviews-data-view');
   const widgetView = document.getElementById('reviews-widget-view');
-  const error = document.getElementById('reviews-error');
   const pagination = document.getElementById('reviews-pagination');
   const pageInfo = document.getElementById('reviews-page');
   const previous = document.getElementById('reviews-prev');
   const next = document.getElementById('reviews-next');
   const sourceButtons = document.getElementById('reviews-providers');
-  const fileProvider = document.getElementById('reviews-file-provider');
   const empty = document.getElementById('reviews-empty');
   const refresh = document.getElementById('reviews-refresh');
   const syncStatus = document.getElementById('reviews-sync');
   const yandexCounter = document.getElementById('reviews-yandex-counter');
-  const importStatus = document.getElementById('reviews-import-status');
+  const yandexTotal = document.getElementById('reviews-yandex-total');
   const pageSize = 30;
   const rinkCardId = '213700526687';
   const centralRink = 'Каток «Лужники»';
   const providers = { yandex: 'Яндекс Карты', '2gis': '2ГИС' };
   const liveSnapshot = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/reviews-data.json';
+  const reviewCheckEndpoint = location.hostname === 'federegorov.github.io'
+    ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/rink-review-check'
+    : '/api/rink-review-check';
   const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Moscow'
   });
@@ -30,6 +30,7 @@
   });
   let published = [];
   let personal = [];
+  let latestYandexCounter = null;
   let sourceFilter = 'all';
   let page = 0;
 
@@ -41,21 +42,13 @@
     request.onblocked = () => reject(new Error('Хранилище открыто в другой вкладке.'));
   });
 
-  async function localArchive(incoming) {
+  async function localArchive() {
     const db = await database;
     return new Promise((resolve, reject) => {
-      const transaction = db.transaction('archives', incoming ? 'readwrite' : 'readonly');
+      const transaction = db.transaction('archives', 'readonly');
       const store = transaction.objectStore('archives');
       const request = store.get('central');
-      let result;
-      request.onsuccess = () => {
-        result = request.result || [];
-        if (incoming) {
-          result = mergeReviews(result, incoming);
-          store.put(result, 'central');
-        }
-      };
-      transaction.oncomplete = () => resolve(result);
+      transaction.oncomplete = () => resolve(request.result || []);
       transaction.onabort = () => reject(transaction.error);
     });
   }
@@ -222,15 +215,15 @@
     target.replaceChildren(fragment);
   }
 
-  function parseArchive(rows, defaultProvider, fixedProvider = false) {
+  function parseArchive(rows, defaultProvider) {
     if (!Array.isArray(rows)) throw new Error('В файле должен быть список отзывов.');
     return rows
       .filter(row => row?._type !== 'info')
       .filter(row => !row?.rink || row.rink === centralRink)
       .flatMap(row => {
         const provider = row?.provider || defaultProvider;
-        if (!Object.hasOwn(providers, provider) || (fixedProvider && provider !== defaultProvider)) {
-          throw new Error('Источник отзывов не совпадает с выбранным.');
+        if (!Object.hasOwn(providers, provider)) {
+          throw new Error('Неизвестный источник отзывов.');
         }
         if (provider === 'yandex' && row?.place_id && String(row.place_id) !== rinkCardId) return [];
         const record = row?.review_id && !row.author ? {...row, author: row.author_name || 'Без имени'} : row;
@@ -278,9 +271,60 @@
     return response.json();
   }
 
+  function showYandexCounter(widget) {
+    const checkedAt = Date.parse(widget?.checkedAt || '');
+    if (!Number.isInteger(widget?.reviewCount) || !Number.isFinite(checkedAt) ||
+        (latestYandexCounter && checkedAt < Date.parse(latestYandexCounter.checkedAt))) return;
+    latestYandexCounter = widget;
+    yandexTotal.textContent = reviewCount(widget.reviewCount);
+    yandexTotal.setAttribute('aria-label', `${yandexTotal.textContent} в Яндекс Картах`);
+    const diff = Number.isInteger(widget.change)
+      ? ` · изменение ${widget.change > 0 ? '+' : ''}${widget.change}`
+      : '';
+    yandexCounter.textContent = `Проверено ${timeFormatter.format(checkedAt)}${diff}`;
+    yandexCounter.hidden = false;
+  }
+
+  async function checkYandexReviews() {
+    const response = await fetch(reviewCheckEndpoint, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(30_000),
+      headers: { 'X-Luzhniki-Password': sessionStorage.getItem('luzhniki-market-password-v1') || '' }
+    });
+    if (response.status === 401) return { message: 'Войдите заново, чтобы проверить отзывы в Яндекс Картах.' };
+    if (!response.ok) return null;
+    return response.json();
+  }
+
+  function showYandexCheck(result) {
+    if (!result) {
+      syncStatus.textContent = 'Яндекс Карты сейчас недоступны. Показан сохранённый список.';
+      return;
+    }
+    if (result.message) {
+      syncStatus.textContent = result.message;
+      return;
+    }
+    const previous = latestYandexCounter?.reviewCount;
+    const change = Number.isInteger(previous) && Number.isInteger(result.total) ? result.total - previous : null;
+    showYandexCounter({ reviewCount: result.total, checkedAt: result.checkedAt, change });
+    const known = new Set(mergeReviews(personal, published)
+      .filter(review => review.provider === 'yandex' && review.id)
+      .map(review => review.id));
+    if (Array.isArray(result.recentReviewIds) && known.size) {
+      const fresh = new Set(result.recentReviewIds.filter(id => !known.has(id)));
+      syncStatus.textContent = `Яндекс Карты · проверено ${result.recentReviewIds.length} последних отзывов · новых ${fresh.size}`;
+    } else {
+      syncStatus.textContent = Number.isInteger(result.total)
+        ? 'Счётчик Яндекса проверен. Сравнение последних отзывов с архивом недоступно.'
+        : 'Список Яндекса получен. Сравнение с архивом недоступно.';
+    }
+  }
+
   async function refreshPublished(force = false) {
     refresh.disabled = true;
-    syncStatus.textContent = 'Проверяем общую ленту…';
+    syncStatus.textContent = force ? 'Проверяем последние отзывы в Яндекс Картах…' : 'Проверяем общую ленту…';
+    const manual = force ? checkYandexReviews().catch(() => null) : null;
     try {
       const snapshot = await fetchSnapshot(force);
       const current = parseArchive(snapshot.reviews, 'yandex');
@@ -288,62 +332,29 @@
       const legacy = legacyResponse?.ok ? await legacyResponse.json().catch(() => null) : null;
       const previousCentral = legacy?.reviews?.filter(row => row?.rink === centralRink) || [];
       published = mergeReviews(parseArchive(previousCentral, 'yandex'), current);
-      const widget = snapshot.yandexWidget;
-      const widgetCheck = Date.parse(widget?.checkedAt || '');
-      if (Number.isInteger(widget?.reviewCount) && Number.isFinite(widgetCheck)) {
-        const change = widget.change;
-        const diff = Number.isInteger(change)
-          ? ` · изменение с прошлой проверки ${change > 0 ? '+' : ''}${change}`
-          : '';
-        yandexCounter.textContent = `В карточке Яндекс Карт ${reviewCount(widget.reviewCount)} · проверено ${timeFormatter.format(widgetCheck)}${diff}`;
-        yandexCounter.hidden = false;
-      }
+      showYandexCounter(snapshot.yandexWidget);
       const sourceStatus = Object.entries(providers).map(([provider, name]) => {
         const checkedAt = Date.parse(snapshot.sources?.[provider]?.checkedAt || '');
         return Number.isFinite(checkedAt) ? `${name} · ${timeFormatter.format(checkedAt)}` : '';
       }).filter(Boolean);
-      syncStatus.textContent = sourceStatus.length
-        ? `Общая лента проверена по Москве. ${sourceStatus.join(' • ')}`
-        : 'Автообновление текстовых отзывов ожидает подключения выгрузки.';
+      if (!force) {
+        syncStatus.textContent = sourceStatus.length
+          ? `Общая лента проверена по Москве. ${sourceStatus.join(' • ')}`
+          : 'Автообновление текстовых отзывов ожидает подключения выгрузки.';
+      }
       render();
     } catch {
-      syncStatus.textContent = 'Обновление недоступно. Доступны ранее загруженные отзывы.';
+      if (!force) syncStatus.textContent = 'Обновление недоступно. Доступны ранее загруженные отзывы.';
     } finally {
-      refresh.disabled = false;
+      try {
+        if (manual) showYandexCheck(await manual);
+      } finally {
+        refresh.disabled = false;
+      }
     }
   }
 
   refresh.addEventListener('click', () => refreshPublished(true));
-  fileInput.addEventListener('change', async () => {
-    const file = fileInput.files?.[0];
-    if (!file) return;
-    const provider = fileProvider.value;
-    fileInput.value = '';
-    fileInput.disabled = true;
-    error.hidden = true;
-    importStatus.hidden = true;
-    try {
-      const source = await file.text();
-      const parsed = file.name.toLowerCase().endsWith('.csv') ? csvRows(source) : JSON.parse(source);
-      const rows = Array.isArray(parsed) ? parsed : parsed?.reviews;
-      const incoming = parseArchive(rows, provider, true);
-      if (!incoming.length) throw new Error('В файле нет отзывов о катке «Лужники».');
-      try {
-        personal = await localArchive(incoming);
-        importStatus.textContent = `Сохранено в браузере · ${providers[provider]} · ${reviewCount(personal.filter(review => review.provider === provider).length)}`;
-      } catch {
-        personal = mergeReviews(personal, incoming);
-        importStatus.textContent = 'Архив открыт. Хранилище браузера недоступно, поэтому файл потребуется открыть снова.';
-      }
-      importStatus.hidden = false;
-      chooseSource(provider);
-    } catch (cause) {
-      error.textContent = `Не удалось открыть файл: ${cause.message}`;
-      error.hidden = false;
-    } finally {
-      fileInput.disabled = false;
-    }
-  });
   sortInput.addEventListener('change', () => {
     page = 0;
     render();
@@ -359,11 +370,9 @@
     dataView.scrollIntoView({ block: 'start' });
   });
   window.reviewToolkit = { csvRows, normalize, sortReviews, reviewCount, renderList };
-  const startup = localArchive().then(rows => {
-    personal = mergeReviews(rows, personal);
+  localArchive().then(rows => {
+    personal = rows;
     render();
   }).catch(() => {});
-  fileInput.disabled = true;
-  startup.finally(() => { fileInput.disabled = false; });
   refreshPublished();
 })();

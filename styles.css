@@ -95,11 +95,10 @@ dialog{border:1px solid #dbe5e9;border-radius:7px;max-width:620px;width:calc(100
 .reviews-hub-tools{margin-bottom:10px}
 #reviews-refresh{border:1px solid #c8dce2;border-radius:6px;background:#edf5f6;color:#184d61;padding:9px 12px;font-size:13px;font-weight:700}
 #reviews-refresh:disabled{opacity:.65;cursor:wait}
-.reviews-archive{margin:16px 0;padding:12px 14px;border:1px solid #dfe6ea;border-radius:8px;background:#fff}
-.reviews-archive summary{cursor:pointer;font-size:14px;font-weight:700;color:#194e62}
-.reviews-archive .reviews-import{margin:12px 0 8px;padding:0;border:0}
-.reviews-archive .reviews-note{margin:0}
-.reviews-archive select{border:1px solid #c8dce2;border-radius:5px;background:#fff;padding:6px 8px}
+.reviews-yandex-badge{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;width:fit-content;max-width:100%;margin:12px 0 16px;padding:6px 14px 6px 8px;border:1px solid #dce5e9;border-radius:10px;background:#fff}
+.reviews-yandex-badge iframe{display:block;width:150px;height:50px;border:0}
+.reviews-yandex-badge a{font-size:15px;font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px}
+.reviews-yandex-badge .reviews-note{margin:3px 0 0}
 .review-item-stars{color:#8c5100;letter-spacing:1px;font-size:14px}
 #reviews-pagination{padding:10px 0;margin:6px 0 0}
 .review-item-reply{margin:12px 0 0;padding-left:12px;border-left:2px solid #d6e0e5}
