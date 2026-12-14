@@ -45,13 +45,13 @@
   "keywordsWithSearchPages": 5,
   "keywordsViaGoogle": 0,
   "keywordsWithoutResults": 35,
-  "postsSeen": 2552,
+  "postsSeen": 2556,
   "postsReturned": 0,
-  "filteredByProviderDate": 2075,
+  "filteredByProviderDate": 2079,
   "searchStoppedEarly": null,
   "providerShortfall": "No posts were delivered: see per_keyword in the summary for the reason of each keyword.",
-  "date": "2026-12-13",
-  "checkedAt": "2026-12-13T07:08:14Z",
+  "date": "2026-12-14",
+  "checkedAt": "2026-12-14T07:11:16Z",
   "hashtagActor": "memo23~instagram-hashtag-scraper",
   "hashtags": [
     "лужники",
@@ -63,10 +63,12 @@
   ],
   "hashtagRunStatus": "SUCCEEDED",
   "hashtagError": null,
-  "hashtagPostsReturned": 9,
-  "hashtagPostsToday": 1,
-  "hashtagErrors": [],
-  "matchedNewPosts": 1,
+  "hashtagPostsReturned": 0,
+  "hashtagPostsToday": 0,
+  "hashtagErrors": [
+    "no_posts_in_date_range"
+  ],
+  "matchedNewPosts": 0,
   "addedPosts": 0,
   "addedSources": 0
 }
