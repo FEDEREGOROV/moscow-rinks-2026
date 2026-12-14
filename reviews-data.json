@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "jloZrdsTH1Olp7ZSQoQbS97mg-qvFP",
+      "rating": 5,
+      "date": "2026-12-14T14:59:49.575000+00:00",
+      "author": "『°•🌹𝕃𝖆𝑧𝓊𝖗𝕚𝖙🦢•°』",
+      "text": "Потрясающий каток!!! Один из лучших!! Я в восторге, лёд супер, коньки удобные, много красивых фотозон, за безопасностью постоянно смотрят сотрудники. Атмосфера волшебства❤️🎄☃️. Обязательно ещё приду!! Всем рекомендую!))",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "hed7OM-KXIjAMVe3cHUAIUGLqHus53m",
       "rating": 5,
       "date": "2026-12-14T05:46:33.413000+00:00",
@@ -5402,13 +5411,13 @@
     }
   ],
   "yandexWidget": {
-    "reviewCount": 605,
-    "checkedAt": "2026-12-14T10:29:04+00:00",
-    "change": null
+    "reviewCount": 607,
+    "checkedAt": "2026-12-14T19:47:09+00:00",
+    "change": 2
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-14T10:36:35+00:00"
+      "checkedAt": "2026-12-14T19:47:09+00:00"
     }
   }
 }

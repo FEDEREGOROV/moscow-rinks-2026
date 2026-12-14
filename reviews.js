@@ -31,6 +31,7 @@
   let published = [];
   let personal = [];
   let latestYandexCounter = null;
+  let publishedYandexCheck = 0;
   let sourceFilter = 'all';
   let page = 0;
 
@@ -279,24 +280,58 @@
     yandexTotal.textContent = reviewCount(widget.reviewCount);
     yandexTotal.setAttribute('aria-label', `${yandexTotal.textContent} в Яндекс Картах`);
     const diff = Number.isInteger(widget.change)
-      ? ` · изменение ${widget.change > 0 ? '+' : ''}${widget.change}`
+      ? ` · изменение счётчика ${widget.change > 0 ? '+' : ''}${widget.change}`
       : '';
     yandexCounter.textContent = `Проверено ${timeFormatter.format(checkedAt)}${diff}`;
     yandexCounter.hidden = false;
   }
 
-  async function checkYandexReviews() {
-    const response = await fetch(reviewCheckEndpoint, {
+  function requestYandexReviews(method) {
+    return fetch(reviewCheckEndpoint, {
+      method,
       cache: 'no-store',
       signal: AbortSignal.timeout(30_000),
       headers: { 'X-Luzhniki-Password': sessionStorage.getItem('luzhniki-market-password-v1') || '' }
     });
+  }
+
+  async function checkYandexReviews() {
+    const response = await requestYandexReviews('GET');
     if (response.status === 401) return { message: 'Войдите заново, чтобы проверить отзывы в Яндекс Картах.' };
     if (!response.ok) return null;
     return response.json();
   }
 
-  function showYandexCheck(result) {
+  function yandexIds(reviews) {
+    return new Set(reviews.filter(review => review.provider === 'yandex' && review.id).map(review => review.id));
+  }
+
+  async function saveYandexReviews(fresh, known) {
+    const baseline = publishedYandexCheck;
+    const response = await requestYandexReviews('POST');
+    if (!response.ok) throw new Error('Review update dispatch failed.');
+    for (let attempt = 0; attempt < 18; attempt += 1) {
+      const snapshot = await fetchSnapshot(true).catch(() => null);
+      const checkedAt = Date.parse(snapshot?.sources?.yandex?.checkedAt || '');
+      if (checkedAt > publishedYandexCheck) {
+        published = mergeReviews(published, parseArchive(snapshot.reviews, 'yandex'));
+        publishedYandexCheck = checkedAt;
+        showYandexCounter(snapshot.yandexWidget);
+        page = 0;
+        render();
+      }
+      if (publishedYandexCheck > baseline) {
+        const ids = yandexIds(published);
+        if ([...fresh].every(id => ids.has(id))) {
+          return [...ids].filter(id => !known.has(id)).length;
+        }
+      }
+      if (attempt < 17) await new Promise(resolve => setTimeout(resolve, 4_000));
+    }
+    return null;
+  }
+
+  async function showYandexCheck(result) {
     if (!result) {
       syncStatus.textContent = 'Яндекс Карты сейчас недоступны. Показан сохранённый список.';
       return;
@@ -308,16 +343,24 @@
     const previous = latestYandexCounter?.reviewCount;
     const change = Number.isInteger(previous) && Number.isInteger(result.total) ? result.total - previous : null;
     showYandexCounter({ reviewCount: result.total, checkedAt: result.checkedAt, change });
-    const known = new Set(mergeReviews(personal, published)
-      .filter(review => review.provider === 'yandex' && review.id)
-      .map(review => review.id));
-    if (Array.isArray(result.recentReviewIds) && known.size) {
-      const fresh = new Set(result.recentReviewIds.filter(id => !known.has(id)));
-      syncStatus.textContent = `Яндекс Карты · проверено ${result.recentReviewIds.length} последних отзывов · новых ${fresh.size}`;
-    } else {
+    if (!Array.isArray(result.recentReviewIds)) {
       syncStatus.textContent = Number.isInteger(result.total)
         ? 'Счётчик Яндекса проверен. Сравнение последних отзывов с архивом недоступно.'
-        : 'Список Яндекса получен. Сравнение с архивом недоступно.';
+        : 'Список Яндекса временно недоступен.';
+      return;
+    }
+    const known = yandexIds(published);
+    const fresh = new Set(result.recentReviewIds.filter(id => !known.has(id)));
+    syncStatus.textContent = fresh.size
+      ? `Яндекс Карты · найдено новых ${fresh.size} · добавляем в список…`
+      : 'Яндекс Карты · сохраняем результат проверки…';
+    try {
+      const added = await saveYandexReviews(fresh, known);
+      syncStatus.textContent = added === null
+        ? 'Обновление запущено. Список появится после публикации выгрузки.'
+        : `Яндекс Карты · проверено ${result.recentReviewIds.length} последних отзывов · добавлено ${added}`;
+    } catch {
+      syncStatus.textContent = 'Не удалось сохранить результат проверки. Показан сохранённый список.';
     }
   }
 
@@ -332,6 +375,7 @@
       const legacy = legacyResponse?.ok ? await legacyResponse.json().catch(() => null) : null;
       const previousCentral = legacy?.reviews?.filter(row => row?.rink === centralRink) || [];
       published = mergeReviews(parseArchive(previousCentral, 'yandex'), current);
+      publishedYandexCheck = Date.parse(snapshot.sources?.yandex?.checkedAt || '') || 0;
       showYandexCounter(snapshot.yandexWidget);
       const sourceStatus = Object.entries(providers).map(([provider, name]) => {
         const checkedAt = Date.parse(snapshot.sources?.[provider]?.checkedAt || '');
@@ -347,7 +391,7 @@
       if (!force) syncStatus.textContent = 'Обновление недоступно. Доступны ранее загруженные отзывы.';
     } finally {
       try {
-        if (manual) showYandexCheck(await manual);
+        if (manual) await showYandexCheck(await manual);
       } finally {
         refresh.disabled = false;
       }

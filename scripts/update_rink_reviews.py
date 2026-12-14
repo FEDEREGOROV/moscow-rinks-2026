@@ -6,9 +6,10 @@ import re
 import sys
 import tempfile
 from datetime import datetime, timezone
+from http.cookiejar import CookieJar
 from pathlib import Path
-from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.parse import quote, urlencode, urlsplit
+from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 
 if __package__:
     from .update_yandex_ratings import read_rating
@@ -20,6 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {"yandex": "RINK_YANDEX_REVIEWS_FEED", "2gis": "RINK_2GIS_REVIEWS_FEED"}
 HOSTS = {"yandex": {"yandex.ru", "www.yandex.ru"}, "2gis": {"2gis.ru", "www.2gis.ru"}}
 MAX_FEED_BYTES = 20 * 1024 * 1024
+YANDEX_RINK_ID = "213700526687"
+YANDEX_RINK_REVIEWS = f"https://yandex.ru/maps/org/katok_luzhniki/{YANDEX_RINK_ID}/reviews/"
+YANDEX_PAGE_SIZE = 50
+YANDEX_MAX_PAGES = 12
 
 
 def read_feed(url):
@@ -35,7 +40,9 @@ def read_feed(url):
 
 
 def iso_date(value):
-    parsed = datetime.fromisoformat(value)
+    if not isinstance(value, str):
+        raise ValueError("Invalid review date")
+    parsed = datetime.fromisoformat(value[:-1] + "+00:00" if value.endswith("Z") else value)
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=timezone.utc)
     return parsed.astimezone(timezone.utc)
@@ -50,7 +57,7 @@ def validated_reviews(payload, provider):
     for row in rows:
         if row.get("provider", provider) != provider:
             raise ValueError("Provider mismatch")
-        if provider == "yandex" and str(row.get("place_id", "213700526687")) != "213700526687":
+        if provider == "yandex" and str(row.get("place_id", YANDEX_RINK_ID)) != YANDEX_RINK_ID:
             raise ValueError("Yandex listing mismatch")
         review_id = row["review_id"]
         if type(review_id) not in (str, int) or not str(review_id).strip():
@@ -76,6 +83,57 @@ def validated_reviews(payload, provider):
             clean["business_reply"] = row["business_reply"].strip()
         result.append(clean)
     return result
+
+
+def read_yandex_reviews(known_ids):
+    session = build_opener(HTTPCookieProcessor(CookieJar()))
+    with session.open(YANDEX_RINK_REVIEWS, timeout=15) as response:
+        page = response.read().decode()
+    state = re.search(r'<script[^>]+class="state-view"[^>]*>(.*?)</script>', page, re.S)
+    if not state:
+        raise ValueError("Yandex review listing unavailable")
+    config = json.loads(state[1])["config"]
+    params = {
+        "ajax": "1", "businessId": YANDEX_RINK_ID, "csrfToken": config["csrfToken"],
+        "locale": config["locale"], "pageSize": YANDEX_PAGE_SIZE, "ranking": "by_time",
+        "sessionId": config["counters"]["analytics"]["sessionId"],
+    }
+    headers = {"Accept": "application/json", "Referer": YANDEX_RINK_REVIEWS, "X-Retpath-Y": YANDEX_RINK_REVIEWS}
+    collected = {}
+    for number in range(1, YANDEX_MAX_PAGES + 1):
+        params["page"] = number
+        for _ in range(2):
+            query = urlencode(sorted(params.items(), key=lambda item: item[0].lower()), quote_via=quote)
+            checksum = 5381
+            for char in query:
+                checksum = ((33 * checksum) ^ ord(char)) & 0xFFFFFFFF
+            request = Request(f"https://yandex.ru/maps/api/business/fetchReviews?{query}&s={checksum}", headers=headers)
+            with session.open(request, timeout=15) as response:
+                payload = json.load(response)
+            if not payload.get("csrfToken"):
+                break
+            params["csrfToken"] = payload["csrfToken"]
+        batch = payload["data"]
+        rows = batch["reviews"]
+        page_info = batch["params"]
+        if page_info["page"] != number or not isinstance(rows, list) or len(rows) > YANDEX_PAGE_SIZE:
+            raise ValueError("Unexpected Yandex review page")
+        for row in rows:
+            if str(row["businessId"]) != YANDEX_RINK_ID:
+                raise ValueError("Unexpected rink review")
+            review_id = row["reviewId"]
+            if review_id in known_ids or not (row.get("text") or "").strip():
+                continue
+            collected[review_id] = {
+                "review_id": review_id, "place_id": row["businessId"],
+                "author": (row.get("author") or {}).get("name") or "Без имени",
+                "date": row["updatedTime"], "rating": row["rating"] or None,
+                "text": row["text"], "url": YANDEX_RINK_REVIEWS,
+            }
+        # A full page of known reviews confirms overlap with the saved archive.
+        if not rows or all(row["reviewId"] in known_ids for row in rows) or number >= page_info["totalPages"]:
+            break
+    return {"reviews": list(collected.values())}
 
 
 def merge(snapshot, provider, incoming, checked_at):
@@ -124,17 +182,26 @@ def save(path, snapshot):
             temporary_path.unlink(missing_ok=True)
 
 
-def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False):
+def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yandex_reviews=False):
     snapshot = json.loads(path.read_text(encoding="utf-8"))
     changed = False
     failed = False
     for provider, variable in SOURCES.items():
         url = os.environ.get(variable)
-        if not url:
+        from_yandex = provider == "yandex" and with_yandex_reviews and not url
+        if not url and not from_yandex:
             print(f"{provider}: feed not connected")
             continue
         try:
-            rows = validated_reviews(read_feed(url), provider)
+            if from_yandex:
+                known_ids = {
+                    str(row.get("review_id") or row.get("id")) for row in snapshot["reviews"]
+                    if row.get("provider", "yandex") == "yandex"
+                }
+                data = read_yandex_reviews(known_ids)
+            else:
+                data = read_feed(url)
+            rows = validated_reviews(data, provider)
             snapshot = merge(snapshot, provider, rows, datetime.now(timezone.utc).isoformat(timespec="seconds"))
         except (OSError, ValueError, TypeError, KeyError) as error:
             print(f"{provider}: update failed ({type(error).__name__})", file=sys.stderr)
@@ -160,5 +227,6 @@ if __name__ == "__main__":
 
     parser = ArgumentParser()
     parser.add_argument("--with-yandex-counter", action="store_true")
+    parser.add_argument("--with-yandex-reviews", action="store_true")
     args = parser.parse_args()
-    sys.exit(main(with_yandex_counter=args.with_yandex_counter))
+    sys.exit(main(with_yandex_counter=args.with_yandex_counter, with_yandex_reviews=args.with_yandex_reviews))

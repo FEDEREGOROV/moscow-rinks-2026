@@ -43,6 +43,18 @@ class UpdateReviewsTest(unittest.TestCase):
         reviews = validated_reviews({"reviews": [review(rating=None)]}, "yandex")
         self.assertIsNone(reviews[0]["rating"])
 
+    def test_scheduled_yandex_sync_adds_new_reviews_without_removing_archive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "snapshot.json"
+            previous = merge({"reviews": []}, "yandex", validated_reviews({"reviews": [review()]}, "yandex"), "before")
+            path.write_text(json.dumps(previous), encoding="utf-8")
+            with patch.dict("os.environ", {}, clear=True):
+                with patch("scripts.update_rink_reviews.read_yandex_reviews", return_value={"reviews": [review(review_id="43", date="2026-12-14T19:00:00Z")]}) as read:
+                    self.assertEqual(main(path, with_yandex_reviews=True), 0)
+                    read.assert_called_once_with({"42"})
+            actual = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual([row["review_id"] for row in actual["reviews"]], ["43", "42"])
+
     def test_bad_feed_keeps_previous_records_and_other_source_can_update(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "snapshot.json"
