@@ -59,8 +59,8 @@ def validated_reviews(payload, provider):
         if review_id in seen:
             raise ValueError("Duplicate review ID in the feed")
         seen.add(review_id)
-        rating = row["rating"]
-        if type(rating) is not int or not 1 <= rating <= 5:
+        rating = row.get("rating")
+        if rating is not None and (type(rating) is not int or not 1 <= rating <= 5):
             raise ValueError("Invalid rating")
         clean = {"provider": provider, "review_id": review_id, "rating": rating, "date": iso_date(row["date"]).isoformat()}
         for field in ("author", "text"):

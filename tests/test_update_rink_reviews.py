@@ -39,6 +39,10 @@ class UpdateReviewsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             validated_reviews({"reviews": [review(), review()]}, "yandex")
 
+    def test_unrated_review_remains_unrated(self):
+        reviews = validated_reviews({"reviews": [review(rating=None)]}, "yandex")
+        self.assertIsNone(reviews[0]["rating"])
+
     def test_bad_feed_keeps_previous_records_and_other_source_can_update(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "snapshot.json"

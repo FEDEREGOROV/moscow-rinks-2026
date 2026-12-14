@@ -113,12 +113,16 @@
       const author = field(row, ['author', 'автор', 'имя']);
       const text = field(row, ['text', 'текст', 'отзыв']);
       const date = field(row, ['date', 'дата']);
-      const rating = Number(field(row, ['rating', 'оценка', 'звезды']).replace(',', '.'));
+      const ratingText = field(row, ['rating', 'оценка', 'звезды']);
+      const rating = ratingText ? Number(ratingText.replace(',', '.')) : null;
       const url = field(row, ['url', 'ссылка']);
       const id = field(row, ['review_id', 'id']);
       const reply = field(row, ['business_reply', 'reply', 'ответ организации']);
-      if (!author || !text || !date || !Number.isInteger(rating) || rating < 1 || rating > 5) {
-        throw new Error(`Отзыв ${index + 1}: нужны автор, текст, дата и оценка от 1 до 5.`);
+      if (!author || !text || !date) {
+        throw new Error(`Отзыв ${index + 1}: нужны автор, текст и дата.`);
+      }
+      if (rating !== null && (!Number.isInteger(rating) || rating < 1 || rating > 5)) {
+        throw new Error(`Отзыв ${index + 1}: укажите от 1 до 5 звёзд или оставьте поле пустым.`);
       }
       let safeUrl = '';
       if (url) {
@@ -155,8 +159,8 @@
   function sortReviews(items, order) {
     return [...items].sort((a, b) => {
       if (order === 'oldest') return a.date - b.date || a.index - b.index;
-      if (order === 'highest') return b.rating - a.rating || b.date - a.date || a.index - b.index;
-      if (order === 'lowest') return a.rating - b.rating || b.date - a.date || a.index - b.index;
+      if (order === 'highest') return (b.rating ?? 0) - (a.rating ?? 0) || b.date - a.date || a.index - b.index;
+      if (order === 'lowest') return (a.rating ?? 6) - (b.rating ?? 6) || b.date - a.date || a.index - b.index;
       return b.date - a.date || a.index - b.index;
     });
   }
@@ -178,11 +182,16 @@
       author.textContent = review.author;
       const meta = document.createElement('span');
       meta.className = 'review-item-meta';
-      const stars = document.createElement('span');
-      stars.className = 'review-item-stars';
-      stars.setAttribute('aria-hidden', 'true');
-      stars.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
-      meta.append(stars, ` ${review.rating} из 5 · ${dateFormatter.format(review.date)}`);
+      if (review.rating !== null) {
+        const stars = document.createElement('span');
+        stars.className = 'review-item-stars';
+        stars.setAttribute('aria-hidden', 'true');
+        stars.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+        meta.append(stars, ` ${review.rating} из 5`);
+      } else {
+        meta.append('Без оценки');
+      }
+      meta.append(` · ${dateFormatter.format(review.date)}`);
       if (!sourceName) meta.append(` · ${providers[review.provider]}`);
       head.append(author, meta);
       const body = document.createElement('p');
