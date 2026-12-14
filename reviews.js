@@ -19,6 +19,7 @@
   const centralRink = 'Каток «Лужники»';
   const providers = { yandex: 'Яндекс Карты', '2gis': '2ГИС' };
   const liveSnapshot = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/reviews-data.json';
+  const liveBranch = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/git/ref/heads/main';
   const reviewCheckEndpoint = location.hostname === 'federegorov.github.io'
     ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/rink-review-check'
     : '/api/rink-review-check';
@@ -272,6 +273,18 @@
     return response.json();
   }
 
+  async function fetchCommittedSnapshot(previousCommit) {
+    const ref = await fetch(`${liveBranch}?v=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    if (!ref.ok) throw new Error('Review archive revision unavailable.');
+    const commit = (await ref.json()).object?.sha;
+    if (!/^[\da-f]{40}$/.test(commit || '')) throw new Error('Invalid review archive revision.');
+    if (commit === previousCommit) return { commit, snapshot: null };
+    const url = liveSnapshot.replace('/main/', `/${commit}/`);
+    const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error('Review archive unavailable.');
+    return { commit, snapshot: await response.json() };
+  }
+
   function showYandexCounter(widget) {
     const checkedAt = Date.parse(widget?.checkedAt || '');
     if (!Number.isInteger(widget?.reviewCount) || !Number.isFinite(checkedAt) ||
@@ -310,8 +323,14 @@
     const baseline = publishedYandexCheck;
     const response = await requestYandexReviews('POST');
     if (!response.ok) throw new Error('Review update dispatch failed.');
+    let commit = '';
     for (let attempt = 0; attempt < 18; attempt += 1) {
-      const snapshot = await fetchSnapshot(true).catch(() => null);
+      let snapshot;
+      try {
+        ({ commit, snapshot } = await fetchCommittedSnapshot(commit));
+      } catch {
+        snapshot = await fetchSnapshot(true).catch(() => null);
+      }
       const checkedAt = Date.parse(snapshot?.sources?.yandex?.checkedAt || '');
       if (checkedAt > publishedYandexCheck) {
         published = mergeReviews(published, parseArchive(snapshot.reviews, 'yandex'));
