@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 from scripts.update_rink_reviews import main, merge, update_yandex_counter, validated_reviews
 
@@ -54,6 +54,24 @@ class UpdateReviewsTest(unittest.TestCase):
                     read.assert_called_once_with({"42"})
             actual = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual([row["review_id"] for row in actual["reviews"]], ["43", "42"])
+
+    def test_yandex_default_order_fills_gap_reported_by_counter(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "snapshot.json"
+            previous = merge({"reviews": []}, "yandex", validated_reviews({"reviews": [review()]}, "yandex"), "before")
+            path.write_text(json.dumps(previous), encoding="utf-8")
+            newest = {"reviews": [review(review_id="43")]}
+            backfill = {"reviews": [review(review_id="44")]}
+            with patch.dict("os.environ", {}, clear=True):
+                with patch("scripts.update_rink_reviews.read_yandex_reviews", side_effect=[newest, backfill]) as read:
+                    with patch("scripts.update_rink_reviews.read_rating", return_value=("Каток", {"countsText": "3 отзыва • 8 оценок"})):
+                        self.assertEqual(main(path, with_yandex_counter=True, with_yandex_reviews=True), 0)
+                    self.assertEqual(read.call_args_list, [
+                        call({"42"}), call({"42", "43"}, use_default_order=True),
+                    ])
+            actual = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual({row["review_id"] for row in actual["reviews"]}, {"42", "43", "44"})
+            self.assertEqual(actual["yandexWidget"]["reviewCount"], len(actual["reviews"]))
 
     def test_bad_feed_keeps_previous_records_and_other_source_can_update(self):
         with tempfile.TemporaryDirectory() as directory:

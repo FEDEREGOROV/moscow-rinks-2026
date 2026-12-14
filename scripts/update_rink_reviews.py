@@ -85,17 +85,26 @@ def validated_reviews(payload, provider):
     return result
 
 
-def read_yandex_reviews(known_ids):
+def yandex_review_ids(snapshot):
+    return {
+        str(row.get("review_id") or row["id"]) for row in snapshot["reviews"]
+        if row.get("provider", "yandex") == "yandex" and (row.get("review_id") or row.get("id"))
+    }
+
+
+def read_yandex_reviews(known_ids, *, use_default_order=False):
     session = build_opener(HTTPCookieProcessor(CookieJar()))
     with session.open(YANDEX_RINK_REVIEWS, timeout=15) as response:
         page = response.read().decode()
     state = re.search(r'<script[^>]+class="state-view"[^>]*>(.*?)</script>', page, re.S)
     if not state:
         raise ValueError("Yandex review listing unavailable")
-    config = json.loads(state[1])["config"]
+    page_state = json.loads(state[1])
+    config = page_state["config"]
+    ranking = page_state["reviews"]["ranking"] if use_default_order else "by_time"
     params = {
         "ajax": "1", "businessId": YANDEX_RINK_ID, "csrfToken": config["csrfToken"],
-        "locale": config["locale"], "pageSize": YANDEX_PAGE_SIZE, "ranking": "by_time",
+        "locale": config["locale"], "pageSize": YANDEX_PAGE_SIZE, "ranking": ranking,
         "sessionId": config["counters"]["analytics"]["sessionId"],
     }
     headers = {"Accept": "application/json", "Referer": YANDEX_RINK_REVIEWS, "X-Retpath-Y": YANDEX_RINK_REVIEWS}
@@ -130,8 +139,9 @@ def read_yandex_reviews(known_ids):
                 "date": row["updatedTime"], "rating": row["rating"] or None,
                 "text": row["text"], "url": YANDEX_RINK_REVIEWS,
             }
-        # A full page of known reviews confirms overlap with the saved archive.
-        if not rows or all(row["reviewId"] in known_ids for row in rows) or number >= page_info["totalPages"]:
+        # A known page ends a chronological scan. Default ordering can interleave older records.
+        overlap = not use_default_order and all(row["reviewId"] in known_ids for row in rows)
+        if not rows or overlap or number >= page_info["totalPages"]:
             break
     return {"reviews": list(collected.values())}
 
@@ -186,6 +196,7 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
     snapshot = json.loads(path.read_text(encoding="utf-8"))
     changed = False
     failed = False
+    yandex_count = None
     for provider, variable in SOURCES.items():
         url = os.environ.get(variable)
         from_yandex = provider == "yandex" and with_yandex_reviews and not url
@@ -194,11 +205,7 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
             continue
         try:
             if from_yandex:
-                known_ids = {
-                    str(row.get("review_id") or row.get("id")) for row in snapshot["reviews"]
-                    if row.get("provider", "yandex") == "yandex"
-                }
-                data = read_yandex_reviews(known_ids)
+                data = read_yandex_reviews(yandex_review_ids(snapshot))
             else:
                 data = read_feed(url)
             rows = validated_reviews(data, provider)
@@ -211,12 +218,25 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
         print(f"{provider}: received {len(rows)} reviews")
     if with_yandex_counter:
         try:
-            count = update_yandex_counter(snapshot, datetime.now(timezone.utc).isoformat(timespec="seconds"))
+            yandex_count = update_yandex_counter(snapshot, datetime.now(timezone.utc).isoformat(timespec="seconds"))
             changed = True
-            print(f"yandex widget: {count} reviews")
+            print(f"yandex widget: {yandex_count} reviews")
         except (OSError, ValueError, TypeError, KeyError) as error:
             print(f"yandex widget: check failed ({type(error).__name__})", file=sys.stderr)
             failed = True
+    if with_yandex_reviews and yandex_count is not None and not os.environ.get(SOURCES["yandex"]):
+        known_ids = yandex_review_ids(snapshot)
+        if len(known_ids) < yandex_count:
+            try:
+                data = read_yandex_reviews(known_ids, use_default_order=True)
+                rows = validated_reviews(data, "yandex")
+                if rows:
+                    snapshot = merge(snapshot, "yandex", rows, datetime.now(timezone.utc).isoformat(timespec="seconds"))
+                    changed = True
+                print(f"yandex default order: {len(rows)} additional reviews")
+            except (OSError, ValueError, TypeError, KeyError) as error:
+                print(f"yandex default order: check failed ({type(error).__name__})", file=sys.stderr)
+                failed = True
     if changed:
         save(path, snapshot)
     return int(failed)
