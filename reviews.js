@@ -6,7 +6,16 @@
   const dataView = document.getElementById('reviews-data-view');
   const widgetView = document.getElementById('reviews-widget-view');
   const error = document.getElementById('reviews-error');
+  const pagination = document.getElementById('reviews-pagination');
+  const pageInfo = document.getElementById('reviews-page');
+  const previous = document.getElementById('reviews-prev');
+  const next = document.getElementById('reviews-next');
+  const pageSize = 30;
+  const rinkCardId = '213700526687';
   let reviews = [];
+  let page = 0;
+  let archiveLoaded = false;
+  let fileRequest = 0;
 
   function csvRows(source) {
     const header = source.split(/\r?\n/, 1)[0] || '';
@@ -63,6 +72,8 @@
       const date = field(row, ['date', 'дата']);
       const rating = Number(field(row, ['rating', 'оценка', 'звезды']).replace(',', '.'));
       const url = field(row, ['url', 'ссылка']);
+      const id = field(row, ['review_id', 'id']);
+      const reply = field(row, ['business_reply', 'reply', 'ответ организации']);
       if (!author || !text || !date || !Number.isInteger(rating) || rating < 1 || rating > 5) {
         throw new Error(`Отзыв ${index + 1}: нужны автор, текст, дата и оценка от 1 до 5.`);
       }
@@ -75,7 +86,7 @@
         }
         safeUrl = parsed.href;
       }
-      return { author, text, date: dateValue(date), rating, url: safeUrl, index };
+      return { author, text, date: dateValue(date), rating, url: safeUrl, index, id, reply };
     });
   }
 
@@ -84,7 +95,12 @@
     const sorted = sortReviews(reviews, order);
     const total = sorted.length;
     count.textContent = reviewCount(total);
-    renderList(list, sorted, 'Яндекс Картах');
+    const pages = Math.ceil(total / pageSize);
+    pagination.hidden = pages <= 1;
+    pageInfo.textContent = `Страница ${page + 1} из ${pages}`;
+    previous.disabled = page === 0;
+    next.disabled = page + 1 >= pages;
+    renderList(list, sorted.slice(page * pageSize, (page + 1) * pageSize), 'Яндекс Картах');
   }
 
   function sortReviews(items, order) {
@@ -119,6 +135,16 @@
       body.className = 'review-item-text';
       body.textContent = review.text;
       item.append(head, body);
+      if (review.reply) {
+        const reply = document.createElement('div');
+        reply.className = 'review-item-reply';
+        const label = document.createElement('strong');
+        label.textContent = 'Ответ организации';
+        const replyText = document.createElement('p');
+        replyText.textContent = review.reply;
+        reply.append(label, replyText);
+        item.append(reply);
+      }
       if (review.url) {
         const link = document.createElement('a');
         link.className = 'review-item-link';
@@ -133,9 +159,23 @@
     target.replaceChildren(fragment);
   }
 
-  function show(rows) {
-    reviews = normalize(rows);
-    if (!reviews.length) return;
+  function showArchive(rows) {
+    if (!Array.isArray(rows)) throw new Error('В файле должен быть список отзывов.');
+    const archive = rows
+      .filter(row => row?._type !== 'info')
+      .filter(row => !row?.place_id || String(row.place_id) === rinkCardId)
+      .map(row => row?.review_id && !row.author
+        ? {...row, author:row.author_name || 'Без имени'}
+        : row);
+    if (!archive.length) throw new Error('В файле нет отзывов о карточке катка «Лужники».');
+    const indexed = new Map();
+    for (const review of normalize(archive)) {
+      const key = review.id || JSON.stringify([review.author, review.date, review.rating, review.text]);
+      if (!indexed.has(key) || indexed.get(key).date <= review.date) indexed.set(key, review);
+    }
+    reviews = [...indexed.values()];
+    page = 0;
+    archiveLoaded = true;
     error.hidden = true;
     dataView.hidden = false;
     widgetView.hidden = true;
@@ -145,20 +185,34 @@
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files?.[0];
     if (!file) return;
+    const request = ++fileRequest;
+    fileInput.value = '';
     try {
       const source = await file.text();
+      if (request !== fileRequest) return;
       const parsed = file.name.toLowerCase().endsWith('.csv') ? csvRows(source) : JSON.parse(source);
-      const rows = Array.isArray(parsed) ? parsed : parsed.reviews;
-      show(rows);
-      if (!rows.length) throw new Error('В файле нет отзывов.');
+      const rows = Array.isArray(parsed) ? parsed : parsed?.reviews;
+      showArchive(rows);
     } catch (cause) {
+      if (request !== fileRequest) return;
       error.textContent = `Не удалось открыть файл: ${cause.message}`;
       error.hidden = false;
     }
   });
-  sortInput.addEventListener('change', render);
+  sortInput.addEventListener('change', () => {
+    page = 0;
+    render();
+  });
+  previous.addEventListener('click', () => {
+    page -= 1;
+    render();
+  });
+  next.addEventListener('click', () => {
+    page += 1;
+    render();
+  });
   window.reviewToolkit = { csvRows, normalize, sortReviews, reviewCount, renderList };
   fetch('reviews-data.json').then(response => response.ok ? response.json() : null).then(data => {
-    if (data?.reviews?.length) show(data.reviews);
+    if (!archiveLoaded && data?.reviews?.length) showArchive(data.reviews);
   }).catch(() => {});
 })();
