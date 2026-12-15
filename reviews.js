@@ -49,6 +49,7 @@
   let publishedYandexCheck = 0;
   let sourceFilter = 'all';
   let chartPeriod = 7;
+  let filterByPeriod = false;
   let selectedDay = '';
   let selectedCategory = 'total';
   let page = 0;
@@ -158,8 +159,9 @@
     empty.hidden = available.length > 0 || hasWidget;
     const period = available.length ? renderChart(available) : null;
     const filterByCategory = selectedCategory !== 'total';
-    const from = selectedDay || (filterByCategory && period?.first);
-    const to = selectedDay || (filterByCategory && period?.last);
+    const limitToChart = filterByPeriod || filterByCategory;
+    const from = selectedDay || (limitToChart && period?.first);
+    const to = selectedDay || (limitToChart && period?.last);
     const visible = from ? available.filter(review => {
       const day = dayKey.format(review.date);
       return day >= from && day <= to && (!filterByCategory || reviewCategory(review) === selectedCategory);
@@ -170,7 +172,7 @@
     const pages = Math.ceil(total / pageSize);
     page = Math.max(0, Math.min(page, pages - 1));
     filteredEmpty.hidden = !from || total > 0;
-    filteredEmpty.textContent = filterByCategory ? 'По выбранным условиям отзывов нет.' : 'За этот день отзывов нет.';
+    filteredEmpty.textContent = selectedDay && !filterByCategory ? 'За этот день отзывов нет.' : 'По выбранным условиям отзывов нет.';
     pagination.hidden = pages <= 1;
     pageInfo.textContent = `Страница ${page + 1} из ${pages}`;
     previous.disabled = page === 0;
@@ -229,7 +231,8 @@
     chartRange.textContent = selectedDay
       ? dateFormatter.format(new Date(selectedDay))
       : `${dateFormatter.format(new Date(first))} — ${dateFormatter.format(new Date(last))}`;
-    chartReset.hidden = !selectedDay;
+    chartReset.hidden = !selectedDay && !filterByPeriod;
+    chartReset.textContent = selectedDay ? 'Все даты' : 'Весь архив';
     const summary = selectedDay ? daily.get(selectedDay) : totals;
     for (const [key, total] of Object.entries(summary)) chartTotals[key].textContent = numberFormat.format(total);
 
@@ -586,8 +589,9 @@
   refresh.addEventListener('click', () => refreshPublished(true));
   chartPeriods.addEventListener('click', event => {
     const button = event.target.closest('button');
-    if (!button || chartPeriod === Number(button.value)) return;
+    if (!button || (filterByPeriod && !selectedDay && chartPeriod === Number(button.value))) return;
     chartPeriod = Number(button.value);
+    filterByPeriod = true;
     chartPeriods.querySelectorAll('button').forEach(period => {
       period.setAttribute('aria-pressed', String(period === button));
     });
@@ -618,9 +622,11 @@
   chartReset.addEventListener('click', () => {
     const day = selectedDay;
     selectedDay = '';
+    if (!day) filterByPeriod = false;
     page = 0;
     render();
-    chart.querySelector(`button[data-day="${day}"]`)?.focus();
+    const focus = day ? chart.querySelector(`button[data-day="${day}"]`) : chartPeriods.querySelector('[aria-pressed="true"]');
+    focus?.focus({ preventScroll: true });
   });
   sortInput.addEventListener('change', () => {
     page = 0;
