@@ -24,6 +24,7 @@ SOURCES = {"yandex": "RINK_YANDEX_REVIEWS_FEED", "2gis": "RINK_2GIS_REVIEWS_FEED
 HOSTS = {"yandex": {"yandex.ru", "www.yandex.ru"}, "2gis": {"2gis.ru", "www.2gis.ru"}}
 MAX_FEED_BYTES = 20 * 1024 * 1024
 YANDEX_RINK_ID = "213700526687"
+TWO_GIS_RINK_ID = "70000001109847197"
 YANDEX_RINK_REVIEWS = f"https://yandex.ru/maps/org/katok_luzhniki/{YANDEX_RINK_ID}/reviews/"
 YANDEX_PAGE_SIZE = 50
 YANDEX_MAX_PAGES = 12
@@ -61,6 +62,8 @@ def validated_reviews(payload, provider):
             raise ValueError("Provider mismatch")
         if provider == "yandex" and str(row.get("place_id", YANDEX_RINK_ID)) != YANDEX_RINK_ID:
             raise ValueError("Yandex listing mismatch")
+        if provider == "2gis" and str(row.get("place_id") or TWO_GIS_RINK_ID).strip() != TWO_GIS_RINK_ID:
+            raise ValueError("2GIS listing mismatch")
         review_id = row["review_id"]
         if type(review_id) not in (str, int) or not str(review_id).strip():
             raise ValueError("Invalid review ID")
@@ -80,6 +83,10 @@ def validated_reviews(payload, provider):
             url = urlsplit(row["url"])
             if url.scheme != "https" or url.netloc not in HOSTS[provider]:
                 raise ValueError("Unexpected review link")
+            if provider == "2gis":
+                listing = re.search(r"/firm/(\d+)(?:/|$)", url.path)
+                if listing and listing[1] != TWO_GIS_RINK_ID:
+                    raise ValueError("2GIS listing mismatch")
             clean["url"] = row["url"]
         if isinstance(row.get("business_reply"), str) and row["business_reply"].strip():
             clean["business_reply"] = row["business_reply"].strip()
@@ -211,19 +218,14 @@ def import_2gis_archive(archive, path=ROOT / "reviews-data.json"):
         raise ValueError("Expected a list of review records")
 
     records = []
-    place_ids = set()
     for row in rows:
         if row.get("_type") == "info":
             continue
-        if row.get("place_id"):
-            place_ids.add(str(row["place_id"]).strip())
         rating = row.get("rating")
         if isinstance(rating, str):
             rating = int(rating) if rating.strip() else None
         records.append({**row, "author": row.get("author") or row.get("author_name") or "Без имени",
                         "rating": rating, "url": row.get("url") or row.get("place_url")})
-    if len(place_ids) > 1:
-        raise ValueError("Expected an archive for a single 2GIS listing")
     if not records:
         raise ValueError("The 2GIS archive contains no reviews")
 

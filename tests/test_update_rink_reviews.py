@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import call, patch
 
-from scripts.update_rink_reviews import import_2gis_archive, main, merge, update_yandex_counter, validated_reviews
+from scripts.update_rink_reviews import TWO_GIS_RINK_ID, import_2gis_archive, main, merge, update_yandex_counter, validated_reviews
 
 
 def review(**overrides):
@@ -38,6 +38,8 @@ class UpdateReviewsTest(unittest.TestCase):
                 validated_reviews({"reviews": [invalid]}, "yandex")
         with self.assertRaises(ValueError):
             validated_reviews({"reviews": [review(), review()]}, "yandex")
+        with self.assertRaisesRegex(ValueError, "2GIS listing mismatch"):
+            validated_reviews({"reviews": [review(url="https://2gis.ru/moscow/firm/1/reviews")]}, "2gis")
 
     def test_unrated_review_remains_unrated(self):
         reviews = validated_reviews({"reviews": [review(rating=None)]}, "yandex")
@@ -50,8 +52,8 @@ class UpdateReviewsTest(unittest.TestCase):
                             validated_reviews({"reviews": [review()]}, "yandex"), "previous")
             path.write_text(json.dumps(initial), encoding="utf-8")
             archive = Path(directory) / "reviews.json"
-            row = review(place_id="1", author=None, author_name="Ник", photo_urls=["photo"],
-                         place_url="https://2gis.ru/moscow/firm/1")
+            row = review(place_id=TWO_GIS_RINK_ID, author=None, author_name="Ник", photo_urls=["photo"],
+                         place_url=f"https://2gis.ru/moscow/firm/{TWO_GIS_RINK_ID}")
             archive.write_text(json.dumps([row, {"_type": "info"}]), encoding="utf-8")
             self.assertEqual(import_2gis_archive(archive, path), 1)
             result = json.loads(path.read_text(encoding="utf-8"))
@@ -63,7 +65,8 @@ class UpdateReviewsTest(unittest.TestCase):
             self.assertNotIn("photo_urls", two_gis)
 
             archive = Path(directory) / "reviews.csv"
-            archive.write_text('review_id;author;text;date;rating;place_id\n42;Ник;"Строка; с разделителем";2026-12-15;3;1\n',
+            archive.write_text('review_id;author;text;date;rating;place_id\n'
+                               f'42;Ник;"Строка; с разделителем";2026-12-15;3;{TWO_GIS_RINK_ID}\n',
                                encoding="utf-8-sig")
             self.assertEqual(import_2gis_archive(archive, path), 1)
             result = json.loads(path.read_text(encoding="utf-8"))
@@ -77,9 +80,9 @@ class UpdateReviewsTest(unittest.TestCase):
             initial = '{"reviews": []}'
             path.write_text(initial, encoding="utf-8")
             archive = Path(directory) / "reviews.json"
-            archive.write_text(json.dumps({"reviews": [review(place_id="1"), review(place_id="2", review_id="43")]}),
+            archive.write_text(json.dumps({"reviews": [review(place_id=TWO_GIS_RINK_ID), review(place_id="2", review_id="43")]}),
                                encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "single 2GIS listing"):
+            with self.assertRaisesRegex(ValueError, "2GIS listing mismatch"):
                 import_2gis_archive(archive, path)
             self.assertEqual(path.read_text(encoding="utf-8"), initial)
 
