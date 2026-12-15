@@ -1,0 +1,107 @@
+.regional-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 20px;
+}
+
+.regional-scope a, .regional-button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #c9d8e0;
+  border-radius: 7px;
+  background: #fff;
+  color: #234856;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.regional-scope a[aria-current] {
+  background: #214e5b;
+  border-color: #214e5b;
+  color: #fff;
+}
+
+.regional-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #dce5eb;
+  border-radius: 9px;
+}
+
+.regional-controls label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: #284554;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.regional-controls input, .regional-controls select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #c9d8e0;
+  border-radius: 6px;
+  color: #172d39;
+  background: #fff;
+  font-weight: 400;
+}
+
+.regional-status { margin: 18px 0 12px; color: #284554; font-weight: 650; }
+.regional-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.regional-cards li {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  padding: 18px;
+  border: 1px solid #dce5eb;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.regional-cards h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+.regional-cards p { margin: 0; }
+.regional-place { color: #45606f; font-size: 14px; font-weight: 650; }
+.regional-address { color: #45606f; font-size: 14px; }
+.regional-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 14px;
+}
+
+.regional-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0 0;
+  font-size: 14px;
+}
+
+.regional-catalog [hidden] { display: none; }
+.regional-button:disabled { opacity: .5; cursor: default; }
+.regional-credits { padding: 8px 0 24px; color: #45606f; font-size: 13px; }
+.regional-credits:empty { display: none; }
+
+@media (max-width: 640px) {
+  .regional-controls { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .regional-scope { padding-top: 15px; }
+}

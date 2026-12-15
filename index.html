@@ -15,11 +15,13 @@
   <link rel="stylesheet" href="source-health.css?v=1">
   <script src="source-health.js?v=1" defer></script>
   <link rel="stylesheet" href="design.css?v=2">
+  <link rel="stylesheet" href="regional-catalog.css?v=1">
+  <script src="regional-catalog.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalog">К каталогу</a>
   <header class="topbar wrap"><span class="site-title">Катки Москвы <span>2026/27</span></span><nav aria-label="Разделы"><a href="index.html" aria-current="page">Каталог</a><a href="analysis.html">Сравнение</a><a href="map.html">На карте</a><a href="promotions.html">Акции</a><a href="reviews.html">Отзывы</a><a href="rinks-metrica.html">Аналитика</a><a href="rink-voices.html">Что говорят люди</a></nav></header>
-  <main class="wrap" id="catalog">
+  <main class="wrap" id="catalog" data-regional-catalog="rinks">
     <div class="page-heading"><div><h1>Каталог катков</h1><p>Организованные площадки с официальными источниками · 30 ноября 2026</p></div><span id="heading-count"></span></div>
     <section class="catalog" aria-label="Список катков">
       <div class="filters"><label class="searchbox"><span class="sr-only">Поиск</span><input id="search" type="search" placeholder="Название, округ или адрес"></label><div class="chips" role="group" aria-label="Фильтр"><button class="chip active" data-filter="all" aria-pressed="true">Все</button><button class="chip" data-filter="open" aria-pressed="false">Открыты</button><button class="chip" data-filter="free" aria-pressed="false">Есть бесплатный вход</button><button class="chip" data-filter="pending" aria-pressed="false">Не открыты / нет данных</button></div><label class="sort-label">Порядок <select id="sort"><option value="featured">По каталогу</option><option value="price">По цене входа</option><option value="name">По названию</option></select></label></div>
