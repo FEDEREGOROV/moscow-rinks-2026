@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import call, patch
 
-from scripts.update_rink_reviews import main, merge, update_yandex_counter, validated_reviews
+from scripts.update_rink_reviews import import_2gis_archive, main, merge, update_yandex_counter, validated_reviews
 
 
 def review(**overrides):
@@ -42,6 +42,46 @@ class UpdateReviewsTest(unittest.TestCase):
     def test_unrated_review_remains_unrated(self):
         reviews = validated_reviews({"reviews": [review(rating=None)]}, "yandex")
         self.assertIsNone(reviews[0]["rating"])
+
+    def test_import_2gis_archives_preserves_yandex_and_updates_without_duplicates(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "snapshot.json"
+            initial = merge({"reviews": [], "yandexWidget": {"reviewCount": 1}}, "yandex",
+                            validated_reviews({"reviews": [review()]}, "yandex"), "previous")
+            path.write_text(json.dumps(initial), encoding="utf-8")
+            archive = Path(directory) / "reviews.json"
+            row = review(place_id="1", author=None, author_name="Ник", photo_urls=["photo"],
+                         place_url="https://2gis.ru/moscow/firm/1")
+            archive.write_text(json.dumps([row, {"_type": "info"}]), encoding="utf-8")
+            self.assertEqual(import_2gis_archive(archive, path), 1)
+            result = json.loads(path.read_text(encoding="utf-8"))
+            yandex, two_gis = result["reviews"]
+            self.assertEqual(yandex, initial["reviews"][0])
+            self.assertEqual(result["yandexWidget"], initial["yandexWidget"])
+            self.assertEqual(two_gis["author"], "Ник")
+            self.assertEqual(two_gis["url"], row["place_url"])
+            self.assertNotIn("photo_urls", two_gis)
+
+            archive = Path(directory) / "reviews.csv"
+            archive.write_text('review_id;author;text;date;rating;place_id\n42;Ник;"Строка; с разделителем";2026-12-15;3;1\n',
+                               encoding="utf-8-sig")
+            self.assertEqual(import_2gis_archive(archive, path), 1)
+            result = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(len(result["reviews"]), 2)
+            self.assertEqual(result["reviews"][0]["rating"], 3)
+            self.assertEqual(result["reviews"][0]["text"], "Строка; с разделителем")
+
+    def test_import_2gis_rejects_mixed_listings_before_writing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "snapshot.json"
+            initial = '{"reviews": []}'
+            path.write_text(initial, encoding="utf-8")
+            archive = Path(directory) / "reviews.json"
+            archive.write_text(json.dumps({"reviews": [review(place_id="1"), review(place_id="2", review_id="43")]}),
+                               encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "single 2GIS listing"):
+                import_2gis_archive(archive, path)
+            self.assertEqual(path.read_text(encoding="utf-8"), initial)
 
     def test_scheduled_yandex_sync_adds_new_reviews_without_removing_archive(self):
         with tempfile.TemporaryDirectory() as directory:

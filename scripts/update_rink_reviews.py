@@ -1,5 +1,7 @@
 """Merge licensed review feeds for the central Luzhniki rink."""
 
+import csv
+import io
 import json
 import os
 import re
@@ -192,6 +194,46 @@ def save(path, snapshot):
             temporary_path.unlink(missing_ok=True)
 
 
+def import_2gis_archive(archive, path=ROOT / "reviews-data.json"):
+    with archive.open("rb") as source:
+        data = source.read(MAX_FEED_BYTES + 1)
+    if len(data) > MAX_FEED_BYTES:
+        raise ValueError("Archive exceeds size limit")
+    content = data.decode("utf-8-sig")
+    if archive.suffix.lower() == ".csv":
+        header = content.partition("\n")[0]
+        delimiter = ";" if header.count(";") > header.count(",") else ","
+        rows = list(csv.DictReader(io.StringIO(content), delimiter=delimiter))
+    else:
+        document = json.loads(content)
+        rows = document.get("reviews") if isinstance(document, dict) else document
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        raise ValueError("Expected a list of review records")
+
+    records = []
+    place_ids = set()
+    for row in rows:
+        if row.get("_type") == "info":
+            continue
+        if row.get("place_id"):
+            place_ids.add(str(row["place_id"]).strip())
+        rating = row.get("rating")
+        if isinstance(rating, str):
+            rating = int(rating) if rating.strip() else None
+        records.append({**row, "author": row.get("author") or row.get("author_name") or "Без имени",
+                        "rating": rating, "url": row.get("url") or row.get("place_url")})
+    if len(place_ids) > 1:
+        raise ValueError("Expected an archive for a single 2GIS listing")
+    if not records:
+        raise ValueError("The 2GIS archive contains no reviews")
+
+    reviews = validated_reviews({"reviews": records}, "2gis")
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    save(path, merge(snapshot, "2gis", reviews, checked_at))
+    return len(reviews)
+
+
 def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yandex_reviews=False):
     snapshot = json.loads(path.read_text(encoding="utf-8"))
     changed = False
@@ -248,5 +290,15 @@ if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--with-yandex-counter", action="store_true")
     parser.add_argument("--with-yandex-reviews", action="store_true")
+    parser.add_argument("--import-2gis", type=Path, metavar="ARCHIVE", help="Import a JSON or UTF-8 CSV archive of 2GIS reviews")
     args = parser.parse_args()
+    if args.import_2gis is not None:
+        if args.with_yandex_counter or args.with_yandex_reviews:
+            parser.error("--import-2gis is a standalone local import")
+        try:
+            count = import_2gis_archive(args.import_2gis)
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            parser.exit(1, f"2gis: import failed ({type(error).__name__})\n")
+        print(f"2gis: imported {count} reviews")
+        sys.exit(0)
     sys.exit(main(with_yandex_counter=args.with_yandex_counter, with_yandex_reviews=args.with_yandex_reviews))
