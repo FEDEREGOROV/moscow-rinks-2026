@@ -14,6 +14,15 @@
   const syncStatus = document.getElementById('reviews-sync');
   const yandexCounter = document.getElementById('reviews-yandex-counter');
   const yandexTotal = document.getElementById('reviews-yandex-total');
+  const chart = document.getElementById('reviews-chart');
+  const chartPeriods = document.getElementById('reviews-chart-period');
+  const chartRange = document.getElementById('reviews-chart-range');
+  const chartDay = document.getElementById('reviews-chart-day');
+  const chartReset = document.getElementById('reviews-chart-reset');
+  const dayEmpty = document.getElementById('reviews-day-empty');
+  const chartCategories = { negative: 'Негативных', unrated: 'Без оценки', positive: 'Положительных' };
+  const chartTotals = Object.fromEntries(['total', ...Object.keys(chartCategories)].map(key =>
+    [key, document.getElementById(`reviews-chart-${key}`)]));
   const pageSize = 30;
   const rinkCardId = '213700526687';
   const centralRink = 'Каток «Лужники»';
@@ -29,11 +38,16 @@
   const timeFormatter = new Intl.DateTimeFormat('ru-RU', {
     dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Moscow'
   });
+  const dayKey = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Moscow' });
+  const shortDay = new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: '2-digit', timeZone: 'Europe/Moscow' });
+  const numberFormat = new Intl.NumberFormat('ru-RU');
   let published = [];
   let personal = [];
   let latestYandexCounter = null;
   let publishedYandexCheck = 0;
   let sourceFilter = 'all';
+  let chartPeriod = 7;
+  let selectedDay = '';
   let page = 0;
 
   const database = new Promise((resolve, reject) => {
@@ -134,22 +148,103 @@
 
   function render() {
     const reviews = mergeReviews(personal, published);
-    const visible = sourceFilter === 'all' ? reviews : reviews.filter(review => review.provider === sourceFilter);
+    const available = sourceFilter === 'all' ? reviews : reviews.filter(review => review.provider === sourceFilter);
+    const hasWidget = sourceFilter !== '2gis' && !reviews.some(review => review.provider === 'yandex');
+    dataView.hidden = available.length === 0;
+    widgetView.hidden = !hasWidget;
+    empty.hidden = available.length > 0 || hasWidget;
+    if (available.length) renderChart(available);
+    const visible = selectedDay ? available.filter(review => dayKey.format(review.date) === selectedDay) : available;
     const sorted = sortReviews(visible, sortInput.value);
     const total = sorted.length;
     count.textContent = reviewCount(total);
     const pages = Math.ceil(total / pageSize);
     page = Math.max(0, Math.min(page, pages - 1));
-    const hasWidget = sourceFilter !== '2gis' && !reviews.some(review => review.provider === 'yandex');
-    dataView.hidden = total === 0;
-    widgetView.hidden = !hasWidget;
-    empty.hidden = total > 0 || hasWidget;
+    dayEmpty.hidden = !selectedDay || total > 0;
     pagination.hidden = pages <= 1;
     pageInfo.textContent = `Страница ${page + 1} из ${pages}`;
     previous.disabled = page === 0;
     next.disabled = page + 1 >= pages;
     const grouped = sortInput.value === 'newest' || sortInput.value === 'oldest';
     renderFeed(sorted.slice(page * pageSize, (page + 1) * pageSize), grouped);
+  }
+
+  function chartElement(tag, className, value) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (value !== undefined) element.textContent = value;
+    return element;
+  }
+
+  function describeChartDay(day, counts) {
+    const breakdown = Object.entries(chartCategories).map(([key, label]) => `${label} ${numberFormat.format(counts[key])}`);
+    return [dateFormatter.format(new Date(day)), `Всего ${numberFormat.format(counts.total)}`, ...breakdown].join(' · ');
+  }
+
+  function renderChart(reviews) {
+    const today = Date.parse(dayKey.format(Date.now()));
+    const totals = { total: 0, negative: 0, unrated: 0, positive: 0 };
+    const days = Array.from({ length: chartPeriod }, (_, index) => {
+      const offset = chartPeriod - 1 - index;
+      return new Date(today - offset * 86_400_000).toISOString().slice(0, 10);
+    });
+    const daily = new Map(days.map(day => [day, { ...totals }]));
+    if (!daily.has(selectedDay)) selectedDay = '';
+    for (const review of reviews) {
+      const counts = daily.get(dayKey.format(review.date));
+      if (!counts) continue;
+      const category = review.rating === null ? 'unrated' : review.rating >= 4 ? 'positive' : 'negative';
+      counts[category] += 1;
+      counts.total += 1;
+      totals[category] += 1;
+      totals.total += 1;
+    }
+    chartRange.textContent = `${dateFormatter.format(new Date(days[0]))} — ${dateFormatter.format(new Date(days.at(-1)))}`;
+    chartReset.hidden = !selectedDay;
+    for (const [key, total] of Object.entries(totals)) chartTotals[key].textContent = numberFormat.format(total);
+
+    const peak = Math.max(...[...daily.values()].map(counts => counts.total));
+    const step = Math.max(1, Math.ceil(peak / 4));
+    const scale = 4 * step;
+    const axis = chartElement('div', 'news-stats-axis');
+    axis.setAttribute('aria-hidden', 'true');
+    for (let tick = scale; tick >= 0; tick -= step) axis.append(chartElement('span', '', numberFormat.format(tick)));
+    const plot = chartElement('div', 'news-stats-plot');
+    const focusedDay = chart.contains(document.activeElement) ? document.activeElement.dataset.day : '';
+    let focusedColumn;
+    for (const [day, counts] of daily) {
+      const column = chartElement('button', 'news-stats-column');
+      column.type = 'button';
+      column.dataset.day = day;
+      column.title = describeChartDay(day, counts);
+      column.setAttribute('aria-label', column.title);
+      column.setAttribute('aria-controls', list.id);
+      column.setAttribute('aria-pressed', String(day === selectedDay));
+      if (day === focusedDay) focusedColumn = column;
+      const bar = chartElement('span', 'news-stats-bar');
+      bar.style.height = `${counts.total / scale * 100}%`;
+      bar.setAttribute('aria-hidden', 'true');
+      for (const category of Object.keys(chartCategories)) {
+        if (!counts[category]) continue;
+        const color = category === 'unrated' ? 'neutral' : category;
+        const segment = chartElement('span', `news-stats-segment is-${color}`);
+        segment.style.flexGrow = counts[category];
+        bar.append(segment);
+      }
+      bar.append(chartElement('span', 'news-stats-number', numberFormat.format(counts.total)));
+      const date = chartElement('time', 'news-stats-date', shortDay.format(new Date(day)));
+      date.dateTime = day;
+      column.append(bar, date);
+      plot.append(column);
+    }
+    const periodChanged = chart.dataset.period !== String(chartPeriod);
+    chart.dataset.period = chartPeriod;
+    chart.style.setProperty('--days', chartPeriod);
+    chart.replaceChildren(axis, plot);
+    const detailDay = selectedDay || days.findLast(day => daily.get(day).total > 0) || days.at(-1);
+    chartDay.textContent = describeChartDay(detailDay, daily.get(detailDay));
+    if (periodChanged) chart.parentElement.scrollLeft = chart.scrollWidth;
+    focusedColumn?.focus({ preventScroll: true });
   }
 
   function sortReviews(items, order) {
@@ -283,6 +378,7 @@
 
   function chooseSource(provider) {
     sourceFilter = provider;
+    selectedDay = '';
     sourceButtons.querySelectorAll('button[data-provider]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.provider === provider));
     });
@@ -457,6 +553,31 @@
   }
 
   refresh.addEventListener('click', () => refreshPublished(true));
+  chartPeriods.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || chartPeriod === Number(button.value)) return;
+    chartPeriod = Number(button.value);
+    chartPeriods.querySelectorAll('button').forEach(period => {
+      period.setAttribute('aria-pressed', String(period === button));
+    });
+    selectedDay = '';
+    page = 0;
+    render();
+  });
+  chart.addEventListener('click', event => {
+    const day = event.target.closest('button[data-day]')?.dataset.day;
+    if (!day) return;
+    selectedDay = day === selectedDay ? '' : day;
+    page = 0;
+    render();
+  });
+  chartReset.addEventListener('click', () => {
+    const day = selectedDay;
+    selectedDay = '';
+    page = 0;
+    render();
+    chart.querySelector(`button[data-day="${day}"]`)?.focus();
+  });
   sortInput.addEventListener('change', () => {
     page = 0;
     render();
@@ -464,12 +585,12 @@
   previous.addEventListener('click', () => {
     page -= 1;
     render();
-    dataView.scrollIntoView({ block: 'start' });
+    count.scrollIntoView({ block: 'start' });
   });
   next.addEventListener('click', () => {
     page += 1;
     render();
-    dataView.scrollIntoView({ block: 'start' });
+    count.scrollIntoView({ block: 'start' });
   });
   window.reviewToolkit = { csvRows, normalize, sortReviews, reviewCount, renderList };
   localArchive().then(rows => {
