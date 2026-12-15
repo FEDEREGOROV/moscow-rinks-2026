@@ -148,7 +148,8 @@
     pageInfo.textContent = `Страница ${page + 1} из ${pages}`;
     previous.disabled = page === 0;
     next.disabled = page + 1 >= pages;
-    renderList(list, sorted.slice(page * pageSize, (page + 1) * pageSize));
+    const grouped = sortInput.value === 'newest' || sortInput.value === 'oldest';
+    renderFeed(sorted.slice(page * pageSize, (page + 1) * pageSize), grouped);
   }
 
   function sortReviews(items, order) {
@@ -165,56 +166,94 @@
     return `${total} ${ending}`;
   }
 
+  function renderFeed(reviews, grouped) {
+    const fragment = document.createDocumentFragment();
+    const now = Date.now();
+    const today = dateFormatter.format(now);
+    const yesterday = dateFormatter.format(now - 86_400_000);
+    let rows;
+    let currentDay;
+    for (const review of reviews) {
+      const day = grouped ? dateFormatter.format(review.date) : '';
+      if (day !== currentDay) {
+        currentDay = day;
+        rows = document.createElement('ul');
+        rows.className = 'news-list';
+        if (grouped) {
+          const section = document.createElement('section');
+          section.className = 'news-day';
+          const heading = document.createElement('h2');
+          heading.className = 'news-day-heading';
+          heading.textContent = day === today ? `Сегодня, ${day}` : day === yesterday ? `Вчера, ${day}` : day;
+          section.append(heading, rows);
+          fragment.append(section);
+        } else {
+          fragment.append(rows);
+        }
+      }
+      rows.append(createReviewItem(review, { feed: true, showDate: !grouped }));
+    }
+    list.replaceChildren(fragment);
+  }
+
   function renderList(target, items, sourceName) {
     const fragment = document.createDocumentFragment();
-    items.forEach(review => {
-      const item = document.createElement('article');
-      item.className = 'review-item';
-      const head = document.createElement('div');
-      head.className = 'review-item-head';
-      const author = document.createElement('span');
-      author.className = 'review-item-author';
-      author.textContent = review.author;
-      const meta = document.createElement('span');
-      meta.className = 'review-item-meta';
-      if (review.rating !== null) {
-        const stars = document.createElement('span');
-        stars.className = 'review-item-stars';
-        stars.setAttribute('aria-hidden', 'true');
-        stars.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
-        meta.append(stars, ` ${review.rating} из 5`);
-      } else {
-        meta.append('Без оценки');
-      }
-      meta.append(` · ${dateFormatter.format(review.date)}`);
-      if (!sourceName) meta.append(` · ${providers[review.provider]}`);
-      head.append(author, meta);
-      const body = document.createElement('p');
-      body.className = 'review-item-text';
-      body.textContent = review.text;
-      item.append(head, body);
-      if (review.reply) {
-        const reply = document.createElement('div');
-        reply.className = 'review-item-reply';
-        const label = document.createElement('strong');
-        label.textContent = 'Ответ организации';
-        const replyText = document.createElement('p');
-        replyText.textContent = review.reply;
-        reply.append(label, replyText);
-        item.append(reply);
-      }
-      if (review.url) {
-        const link = document.createElement('a');
-        link.className = 'review-item-link';
-        link.href = review.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = `Открыть в ${sourceName || (review.provider === '2gis' ? '2ГИС' : 'Яндекс Картах')}`;
-        item.append(link);
-      }
-      fragment.append(item);
-    });
+    items.forEach(review => fragment.append(createReviewItem(review, { sourceName })));
     target.replaceChildren(fragment);
+  }
+
+  function createReviewItem(review, { sourceName, feed = false, showDate = true }) {
+    const item = document.createElement(feed ? 'li' : 'article');
+    item.className = 'review-item';
+    const head = document.createElement('div');
+    head.className = feed ? 'news-article-top' : 'review-item-head';
+    if (feed) {
+      const platform = document.createElement('span');
+      platform.className = 'news-platform';
+      platform.textContent = providers[review.provider];
+      head.append(platform);
+    }
+    const author = document.createElement('span');
+    author.className = 'review-item-author';
+    author.textContent = review.author;
+    const meta = document.createElement('span');
+    meta.className = 'review-item-meta';
+    if (review.rating !== null) {
+      const stars = document.createElement('span');
+      stars.className = 'review-item-stars';
+      stars.setAttribute('aria-hidden', 'true');
+      stars.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+      meta.append(stars, ` ${review.rating} из 5`);
+    } else {
+      meta.append('Без оценки');
+    }
+    if (showDate) meta.append(` · ${dateFormatter.format(review.date)}`);
+    if (!feed && !sourceName) meta.append(` · ${providers[review.provider]}`);
+    head.append(author, meta);
+    const body = document.createElement('p');
+    body.className = 'review-item-text';
+    body.textContent = review.text;
+    item.append(head, body);
+    if (review.reply) {
+      const reply = document.createElement('div');
+      reply.className = 'review-item-reply';
+      const label = document.createElement('strong');
+      label.textContent = 'Ответ организации';
+      const replyText = document.createElement('p');
+      replyText.textContent = review.reply;
+      reply.append(label, replyText);
+      item.append(reply);
+    }
+    if (review.url) {
+      const link = document.createElement('a');
+      link.className = 'review-item-link';
+      link.href = review.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = `Открыть в ${sourceName || (review.provider === '2gis' ? '2ГИС' : 'Яндекс Картах')}`;
+      item.append(link);
+    }
+    return item;
   }
 
   function parseArchive(rows, defaultProvider) {

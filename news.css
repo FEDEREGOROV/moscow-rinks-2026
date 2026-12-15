@@ -29,7 +29,7 @@
   font-weight: 650;
 }
 .news-views button:hover { color: #154d67; background: #f5f8fa; }
-.news-views button[aria-selected="true"] { border-color: #d7e3eb; background: #fff; color: #134b67; box-shadow: 0 1px 2px #173a5411; }
+.news-views button[aria-selected="true"], .news-views button[aria-pressed="true"] { border-color: #d7e3eb; background: #fff; color: #134b67; box-shadow: 0 1px 2px #173a5411; }
 .news-updated { margin: 10px 0 19px; color: #526977; font-size: 13px; line-height: 1.5; }
 .news-logs { max-width: 640px; border-radius: 12px; background: #fff; }
 .news-logs-header, .news-log-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 7px 14px; }
@@ -163,7 +163,7 @@
 .news-day { margin-bottom: 16px; }
 .news-day-heading { display: flex; align-items: baseline; gap: 9px; margin: 0 0 7px; color: #263f50; font-size: 15px; }
 .news-day-heading span { color: #596e7b; font-size: 12px; font-weight: 500; }
-body[data-news-feed] .news-list {
+body[data-news-feed] .news-list, .reviews-hub .news-list {
   overflow: hidden;
   margin: 0;
   padding: 0;
