@@ -14,6 +14,7 @@
   const syncStatus = document.getElementById('reviews-sync');
   const yandexCounter = document.getElementById('reviews-yandex-counter');
   const yandexTotal = document.getElementById('reviews-yandex-total');
+  const yandexArchiveCount = document.getElementById('reviews-yandex-archive-count');
   const chart = document.getElementById('reviews-chart');
   const chartPeriods = document.getElementById('reviews-chart-period');
   const chartRange = document.getElementById('reviews-chart-range');
@@ -26,10 +27,12 @@
   const chartTotals = Object.fromEntries(['total', ...Object.keys(chartCategories)].map(key =>
     [key, document.getElementById(`reviews-chart-${key}`)]));
   const pageSize = 30;
-  const rinkCardId = '213700526687';
+  const aqua = Boolean(document.getElementById('aqua-review-directory'));
+  const yandexCardId = aqua ? '184720394032' : '213700526687';
   const centralRink = 'Каток «Лужники»';
+  const snapshotFile = aqua ? 'aqua-reviews-data.json' : 'reviews-data.json';
   const providers = { yandex: 'Яндекс Карты', '2gis': '2ГИС' };
-  const liveSnapshot = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/reviews-data.json';
+  const liveSnapshot = `https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/${snapshotFile}`;
   const liveBranch = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/git/ref/heads/main';
   const reviewCheckEndpoint = location.hostname === 'federegorov.github.io'
     ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/rink-review-check'
@@ -67,7 +70,7 @@
     return new Promise((resolve, reject) => {
       const transaction = db.transaction('archives', 'readonly');
       const store = transaction.objectStore('archives');
-      const request = store.get('central');
+      const request = store.get(aqua ? 'aqua' : 'central');
       transaction.oncomplete = () => resolve(request.result || []);
       transaction.onabort = () => reject(transaction.error);
     });
@@ -131,7 +134,8 @@
       const url = field(row, ['url', 'ссылка']);
       const id = field(row, ['review_id', 'id']);
       const reply = field(row, ['business_reply', 'reply', 'ответ организации']);
-      if (!author || !text || !date) {
+      const unconfirmed = provider === '2gis' && row.unconfirmed === true;
+      if (!author || !text || (!date && !unconfirmed)) {
         throw new Error(`Отзыв ${index + 1}: нужны автор, текст и дата.`);
       }
       if (rating !== null && (!Number.isInteger(rating) || rating < 1 || rating > 5)) {
@@ -146,12 +150,17 @@
         }
         safeUrl = parsed.href;
       }
-      return { author, text, date: dateValue(date), rating, url: safeUrl, index, id, reply, provider };
+      return { author, text, date: date ? dateValue(date) : null, rating, url: safeUrl, index, id, reply, provider, unconfirmed };
     });
   }
 
   function render() {
     const reviews = mergeReviews(personal, published);
+    if (yandexArchiveCount) {
+      const count = published.filter(review => review.provider === 'yandex').length;
+      yandexArchiveCount.textContent = `В архиве сайта ${reviewCount(count)}`;
+      yandexArchiveCount.hidden = false;
+    }
     const available = sourceFilter === 'all' ? reviews : reviews.filter(review => review.provider === sourceFilter);
     const hasWidget = sourceFilter !== '2gis' && !reviews.some(review => review.provider === 'yandex');
     dataView.hidden = available.length === 0;
@@ -163,7 +172,7 @@
     const from = selectedDay || (limitToChart && period?.first);
     const to = selectedDay || (limitToChart && period?.last);
     const visible = from ? available.filter(review => {
-      const day = dayKey.format(review.date);
+      const day = review.date === null ? '' : dayKey.format(review.date);
       return day >= from && day <= to && (!filterByCategory || reviewCategory(review) === selectedCategory);
     }) : available;
     const sorted = sortReviews(visible, sortInput.value);
@@ -218,6 +227,7 @@
     const daily = new Map(days.map(day => [day, { ...totals }]));
     if (!daily.has(selectedDay)) selectedDay = '';
     for (const review of reviews) {
+      if (review.date === null) continue;
       const counts = daily.get(dayKey.format(review.date));
       if (!counts) continue;
       const category = reviewCategory(review);
@@ -283,7 +293,7 @@
 
   function sortReviews(items, order) {
     return [...items].sort((a, b) => {
-      if (order === 'oldest') return a.date - b.date || a.index - b.index;
+      if (order === 'oldest') return (a.date ?? Infinity) - (b.date ?? Infinity) || a.index - b.index;
       if (order === 'highest') return (b.rating ?? 0) - (a.rating ?? 0) || b.date - a.date || a.index - b.index;
       if (order === 'lowest') return (a.rating ?? 6) - (b.rating ?? 6) || b.date - a.date || a.index - b.index;
       return b.date - a.date || a.index - b.index;
@@ -292,7 +302,7 @@
 
   function reviewCount(total) {
     const ending = total % 10 === 1 && total % 100 !== 11 ? 'отзыв' : total % 10 >= 2 && total % 10 <= 4 && (total % 100 < 12 || total % 100 > 14) ? 'отзыва' : 'отзывов';
-    return `${total} ${ending}`;
+    return `${numberFormat.format(total)} ${ending}`;
   }
 
   function renderFeed(reviews, grouped) {
@@ -303,7 +313,7 @@
     let rows;
     let currentDay;
     for (const review of reviews) {
-      const day = grouped ? dateFormatter.format(review.date) : '';
+      const day = grouped ? (review.date === null ? 'Без даты' : dateFormatter.format(review.date)) : '';
       if (day !== currentDay) {
         currentDay = day;
         rows = document.createElement('ul');
@@ -356,7 +366,8 @@
     } else {
       meta.append('Без оценки');
     }
-    if (showDate) meta.append(` · ${dateFormatter.format(review.date)}`);
+    if (review.unconfirmed) meta.append(' · Неподтверждённый');
+    if (showDate) meta.append(` · ${review.date === null ? 'Без даты' : dateFormatter.format(review.date)}`);
     if (!feed && !sourceName) meta.append(` · ${providers[review.provider]}`);
     head.append(author, meta);
     const body = document.createElement('p');
@@ -395,7 +406,7 @@
         if (!Object.hasOwn(providers, provider)) {
           throw new Error('Неизвестный источник отзывов.');
         }
-        if (provider === 'yandex' && row?.place_id && String(row.place_id) !== rinkCardId) return [];
+        if (provider === 'yandex' && row?.place_id && String(row.place_id) !== yandexCardId) return [];
         const record = row?.review_id && !row.author ? {...row, author: row.author_name || 'Без имени'} : row;
         return normalize([record], provider);
       });
@@ -437,7 +448,7 @@
         // The published page includes the latest available snapshot as a fallback.
       }
     }
-    const response = await fetch(`reviews-data.json?v=${revision}`, { cache: 'no-store' });
+    const response = await fetch(`${snapshotFile}?v=${revision}`, { cache: 'no-store' });
     if (!response.ok) throw new Error('Лента недоступна.');
     return response.json();
   }
@@ -491,7 +502,8 @@
   async function saveYandexReviews(fresh, known) {
     const baseline = publishedYandexCheck;
     const response = await requestYandexReviews('POST');
-    if (!response.ok) throw new Error('Review update dispatch failed.');
+    if (response.status === 401) throw new Error('Войдите заново, чтобы обновить отзывы.');
+    if (!response.ok) throw new Error('Не удалось запустить проверку. Показан сохранённый архив.');
     let commit = '';
     for (let attempt = 0; attempt < 18; attempt += 1) {
       let snapshot;
@@ -555,11 +567,11 @@
   async function refreshPublished(force = false) {
     refresh.disabled = true;
     syncStatus.textContent = force ? 'Проверяем последние отзывы в Яндекс Картах…' : 'Проверяем общую ленту…';
-    const manual = force ? checkYandexReviews().catch(() => null) : null;
+    const manual = force && !aqua ? checkYandexReviews().catch(() => null) : null;
     try {
       const snapshot = await fetchSnapshot(force);
       const current = parseArchive(snapshot.reviews, 'yandex');
-      const legacyResponse = await fetch('rink-reviews-data.json').catch(() => null);
+      const legacyResponse = aqua ? null : await fetch('rink-reviews-data.json').catch(() => null);
       const legacy = legacyResponse?.ok ? await legacyResponse.json().catch(() => null) : null;
       const previousCentral = legacy?.reviews?.filter(row => row?.rink === centralRink) || [];
       published = mergeReviews(parseArchive(previousCentral, 'yandex'), current);
@@ -580,6 +592,18 @@
     } finally {
       try {
         if (manual) await showYandexCheck(await manual);
+        if (force && aqua) {
+          try {
+            const added = await saveYandexReviews(new Set(), yandexIds(published));
+            syncStatus.textContent = added === null
+              ? 'Проверка запущена. Архив появится после выгрузки.'
+              : `Яндекс Карты · проверка завершена · добавлено ${added}`;
+          } catch (error) {
+            syncStatus.textContent = error.message === 'Войдите заново, чтобы обновить отзывы.'
+              ? error.message
+              : 'Не удалось запустить проверку. Показан сохранённый архив.';
+          }
+        }
       } finally {
         refresh.disabled = false;
       }

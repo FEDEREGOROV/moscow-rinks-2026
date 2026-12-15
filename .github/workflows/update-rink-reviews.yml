@@ -1,4 +1,4 @@
-name: Update Luzhniki rink reviews
+name: Update Luzhniki venue reviews
 
 on:
   schedule:
@@ -22,20 +22,27 @@ jobs:
           ref: main
       - name: Validate the review importer
         run: python3 -m unittest discover -s tests -p test_update_rink_reviews.py
-      - name: Update the review snapshot
+      - name: Update the review snapshots
         id: update
         env:
           RINK_YANDEX_REVIEWS_FEED: ${{ secrets.RINK_YANDEX_REVIEWS_FEED }}
           RINK_2GIS_REVIEWS_FEED: ${{ secrets.RINK_2GIS_REVIEWS_FEED }}
-        run: python3 scripts/update_rink_reviews.py --with-yandex-counter --with-yandex-reviews
+          AQUA_YANDEX_REVIEWS_FEED: ${{ secrets.AQUA_YANDEX_REVIEWS_FEED }}
+          AQUA_2GIS_REVIEWS_FEED: ${{ secrets.AQUA_2GIS_REVIEWS_FEED }}
+        run: |
+          status=0
+          for venue in rink aqua; do
+            python3 scripts/update_rink_reviews.py --venue "$venue" --with-yandex-counter --with-yandex-reviews || status=1
+          done
+          exit "$status"
       - name: Publish successful updates
         if: ${{ !cancelled() && (steps.update.outcome == 'success' || steps.update.outcome == 'failure') }}
         run: |
-          if git diff --quiet -- reviews-data.json; then
+          if git diff --quiet -- reviews-data.json aqua-reviews-data.json; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add reviews-data.json
-          git commit -m 'Update Luzhniki rink reviews'
+          git add reviews-data.json aqua-reviews-data.json
+          git commit -m 'Update Luzhniki venue reviews'
           git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import call, patch
 
-from scripts.update_rink_reviews import TWO_GIS_RINK_ID, import_2gis_archive, main, merge, update_yandex_counter, validated_reviews
+from scripts.update_rink_reviews import AQUA, RINK, TWO_GIS_RINK_ID, import_2gis_archive, main, merge, update_yandex_counter, validated_reviews
 
 
 def review(**overrides):
@@ -44,6 +44,37 @@ class UpdateReviewsTest(unittest.TestCase):
     def test_unrated_review_remains_unrated(self):
         reviews = validated_reviews({"reviews": [review(rating=None)]}, "yandex")
         self.assertIsNone(reviews[0]["rating"])
+
+    def test_aquacomplex_saves_undated_2gis_rows_and_rejects_the_rink_listing(self):
+        manual_feed = {"reviews": [review(
+            review_id="manual-2gis-undated", place_id=AQUA.two_gis_id,
+            date=None, rating=None, unconfirmed=True,
+        )]}
+        manual = validated_reviews(manual_feed, "2gis", AQUA)
+        with self.assertRaisesRegex(ValueError, "2GIS listing mismatch"):
+            validated_reviews(manual_feed, "2gis", RINK)
+        with self.assertRaisesRegex(ValueError, "Invalid review date"):
+            validated_reviews({"reviews": [review(date=None, unconfirmed=True)]}, "yandex", AQUA)
+        self.assertIsNone(manual[0]["date"])
+        self.assertIsNone(manual[0]["rating"])
+        self.assertTrue(manual[0]["unconfirmed"])
+        dated = validated_reviews({"reviews": [review(review_id="official", place_id=AQUA.two_gis_id)]}, "2gis", AQUA)
+        initial = merge({"reviews": []}, "2gis", manual, "before")
+        self.assertEqual(merge(initial, "2gis", dated, "after")["reviews"], dated)
+
+    def test_aquacomplex_update_uses_its_own_listing_and_feed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / AQUA.file
+            path.write_text('{"reviews": []}', encoding="utf-8")
+            aqua_review = review(place_id=AQUA.yandex_id)
+            with patch.dict("os.environ", {"RINK_2GIS_REVIEWS_FEED": "https://rink.test", "AQUA_2GIS_REVIEWS_FEED": "https://aqua.test"}, clear=True):
+                with patch("scripts.update_rink_reviews.read_yandex_reviews", return_value={"reviews": [aqua_review]}) as yandex:
+                    with patch("scripts.update_rink_reviews.read_feed", return_value={"reviews": [review(place_id=AQUA.two_gis_id)]}) as two_gis:
+                        self.assertEqual(main(path, with_yandex_reviews=True, listing=AQUA), 0)
+                    yandex.assert_called_once_with(set(), listing=AQUA)
+                    two_gis.assert_called_once_with("https://aqua.test")
+            result = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual({row["provider"] for row in result["reviews"]}, {"yandex", "2gis"})
 
     def test_2gis_official_ids_replace_matching_manual_reviews(self):
         manual = validated_reviews({"reviews": [
