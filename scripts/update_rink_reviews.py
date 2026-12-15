@@ -1,4 +1,4 @@
-"""Refresh review archives for the Luzhniki rink and aquacomplex."""
+"""Refresh review archives for Luzhniki venues."""
 
 import csv
 import io
@@ -22,7 +22,7 @@ else:
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = {"yandex": "RINK_YANDEX_REVIEWS_FEED", "2gis": "RINK_2GIS_REVIEWS_FEED"}
+SOURCES = {"yandex": "YANDEX_REVIEWS_FEED", "2gis": "2GIS_REVIEWS_FEED"}
 HOSTS = {"yandex": {"yandex.ru", "www.yandex.ru"}, "2gis": {"2gis.ru", "www.2gis.ru"}}
 MAX_FEED_BYTES = 20 * 1024 * 1024
 YANDEX_RINK_ID = "213700526687"
@@ -47,6 +47,16 @@ RINK = ReviewListing("Каток «Лужники»", YANDEX_RINK_ID, YANDEX_RIN
 AQUA = ReviewListing("Аквакомплекс «Лужники»", "184720394032",
                      "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/",
                      "70000001040359567", "aqua-reviews-data.json", "AQUA")
+BSA = ReviewListing("Большая спортивная арена «Лужники»", "1008544971",
+                    "https://yandex.ru/maps/org/bolshaya_sportivnaya_arena_luzhniki/1008544971/reviews/",
+                    "4504127914207921", "bsa-reviews-data.json", "BSA")
+TENNIS = ReviewListing("Дворец тенниса «Лужники»", "2495166648",
+                       "https://yandex.ru/maps/org/dvorets_tennisa_luzhniki/2495166648/reviews/",
+                       "70000001084321326", "tennis-reviews-data.json", "TENNIS")
+EXCURSIONS = ReviewListing("Экскурсионный центр «Лужники»", "90883026749",
+                           "https://yandex.ru/maps/org/ekskursionny_tsentr_luzhniki/90883026749/reviews/",
+                           "70000001035328832", "excursions-reviews-data.json", "EXCURSIONS")
+LISTINGS = {listing.feed_prefix.lower(): listing for listing in (RINK, AQUA, BSA, TENNIS, EXCURSIONS)}
 
 
 def read_feed(url):
@@ -294,7 +304,7 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
     changed = False
     failed = False
     yandex_count = None
-    sources = {provider: variable.replace("RINK_", f"{listing.feed_prefix}_", 1) for provider, variable in SOURCES.items()}
+    sources = {provider: f"{listing.feed_prefix}_{variable}" for provider, variable in SOURCES.items()}
     yandex_options = {} if listing == RINK else {"listing": listing}
     for provider, variable in sources.items():
         url = os.environ.get(variable)
@@ -348,9 +358,9 @@ if __name__ == "__main__":
     parser.add_argument("--with-yandex-counter", action="store_true")
     parser.add_argument("--with-yandex-reviews", action="store_true")
     parser.add_argument("--import-2gis", type=Path, metavar="ARCHIVE", help="Import a JSON or UTF-8 CSV archive of 2GIS reviews")
-    parser.add_argument("--venue", choices=("rink", "aqua"), default="rink")
+    parser.add_argument("--venue", choices=LISTINGS, default="rink")
     args = parser.parse_args()
-    listing = AQUA if args.venue == "aqua" else RINK
+    listing = LISTINGS[args.venue]
     snapshot_path = ROOT / listing.file
     if args.import_2gis is not None:
         if args.with_yandex_counter or args.with_yandex_reviews:

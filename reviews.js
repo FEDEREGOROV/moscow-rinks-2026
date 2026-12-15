@@ -27,10 +27,11 @@
   const chartTotals = Object.fromEntries(['total', ...Object.keys(chartCategories)].map(key =>
     [key, document.getElementById(`reviews-chart-${key}`)]));
   const pageSize = 30;
-  const aqua = Boolean(document.getElementById('aqua-review-directory'));
-  const yandexCardId = aqua ? '184720394032' : '213700526687';
+  const venue = document.querySelector('[data-review-venue]')?.dataset;
+  const yandexCardId = venue?.yandexId || '213700526687';
+  const twoGisCardId = venue?.twoGisId;
   const centralRink = 'Каток «Лужники»';
-  const snapshotFile = aqua ? 'aqua-reviews-data.json' : 'reviews-data.json';
+  const snapshotFile = venue ? `${venue.reviewVenue}-reviews-data.json` : 'reviews-data.json';
   const providers = { yandex: 'Яндекс Карты', '2gis': '2ГИС' };
   const liveSnapshot = `https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/${snapshotFile}`;
   const liveBranch = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/git/ref/heads/main';
@@ -70,7 +71,7 @@
     return new Promise((resolve, reject) => {
       const transaction = db.transaction('archives', 'readonly');
       const store = transaction.objectStore('archives');
-      const request = store.get(aqua ? 'aqua' : 'central');
+      const request = store.get(venue?.reviewVenue || 'central');
       transaction.oncomplete = () => resolve(request.result || []);
       transaction.onabort = () => reject(transaction.error);
     });
@@ -407,6 +408,10 @@
           throw new Error('Неизвестный источник отзывов.');
         }
         if (provider === 'yandex' && row?.place_id && String(row.place_id) !== yandexCardId) return [];
+        if (provider === '2gis' && twoGisCardId) {
+          const firm = row?.url?.match(/\/firm\/(\d+)(?:\/|$)/)?.[1];
+          if (firm && firm !== twoGisCardId) return [];
+        }
         const record = row?.review_id && !row.author ? {...row, author: row.author_name || 'Без имени'} : row;
         return normalize([record], provider);
       });
@@ -505,7 +510,8 @@
     if (response.status === 401) throw new Error('Войдите заново, чтобы обновить отзывы.');
     if (!response.ok) throw new Error('Не удалось запустить проверку. Показан сохранённый архив.');
     let commit = '';
-    for (let attempt = 0; attempt < 18; attempt += 1) {
+    const maxAttempts = venue ? 35 : 18;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
       let snapshot;
       try {
         ({ commit, snapshot } = await fetchCommittedSnapshot(commit));
@@ -526,7 +532,7 @@
           return [...ids].filter(id => !known.has(id)).length;
         }
       }
-      if (attempt < 17) await new Promise(resolve => setTimeout(resolve, 4_000));
+      if (attempt + 1 < maxAttempts) await new Promise(resolve => setTimeout(resolve, 4_000));
     }
     return null;
   }
@@ -567,11 +573,11 @@
   async function refreshPublished(force = false) {
     refresh.disabled = true;
     syncStatus.textContent = force ? 'Проверяем последние отзывы в Яндекс Картах…' : 'Проверяем общую ленту…';
-    const manual = force && !aqua ? checkYandexReviews().catch(() => null) : null;
+    const manual = force && !venue ? checkYandexReviews().catch(() => null) : null;
     try {
       const snapshot = await fetchSnapshot(force);
       const current = parseArchive(snapshot.reviews, 'yandex');
-      const legacyResponse = aqua ? null : await fetch('rink-reviews-data.json').catch(() => null);
+      const legacyResponse = venue ? null : await fetch('rink-reviews-data.json').catch(() => null);
       const legacy = legacyResponse?.ok ? await legacyResponse.json().catch(() => null) : null;
       const previousCentral = legacy?.reviews?.filter(row => row?.rink === centralRink) || [];
       published = mergeReviews(parseArchive(previousCentral, 'yandex'), current);
@@ -592,7 +598,7 @@
     } finally {
       try {
         if (manual) await showYandexCheck(await manual);
-        if (force && aqua) {
+        if (force && venue) {
           try {
             const added = await saveYandexReviews(new Set(), yandexIds(published));
             syncStatus.textContent = added === null
