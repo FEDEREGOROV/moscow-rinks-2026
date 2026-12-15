@@ -12,6 +12,7 @@ from http.cookiejar import CookieJar
 from pathlib import Path
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
+from zoneinfo import ZoneInfo
 
 if __package__:
     from .update_yandex_ratings import read_rating
@@ -25,6 +26,7 @@ HOSTS = {"yandex": {"yandex.ru", "www.yandex.ru"}, "2gis": {"2gis.ru", "www.2gis
 MAX_FEED_BYTES = 20 * 1024 * 1024
 YANDEX_RINK_ID = "213700526687"
 TWO_GIS_RINK_ID = "70000001109847197"
+TWO_GIS_MANUAL_ID_PREFIX = "manual-2gis-"
 YANDEX_RINK_REVIEWS = f"https://yandex.ru/maps/org/katok_luzhniki/{YANDEX_RINK_ID}/reviews/"
 YANDEX_PAGE_SIZE = 50
 YANDEX_MAX_PAGES = 12
@@ -90,6 +92,8 @@ def validated_reviews(payload, provider):
             clean["url"] = row["url"]
         if isinstance(row.get("business_reply"), str) and row["business_reply"].strip():
             clean["business_reply"] = row["business_reply"].strip()
+        if provider == "2gis" and review_id.startswith(TWO_GIS_MANUAL_ID_PREFIX) and row.get("display_date_edited") is True:
+            clean["display_date_edited"] = True
         result.append(clean)
     return result
 
@@ -155,6 +159,16 @@ def read_yandex_reviews(known_ids, *, use_default_order=False):
     return {"reviews": list(collected.values())}
 
 
+def same_2gis_review(manual, official):
+    for field in ("author", "text"):
+        if " ".join(manual[field].split()) != " ".join(official[field].split()):
+            return False
+    if manual.get("display_date_edited"):
+        return True
+    moscow = ZoneInfo("Europe/Moscow")
+    return iso_date(manual["date"]).astimezone(moscow).date() == iso_date(official["date"]).astimezone(moscow).date()
+
+
 def merge(snapshot, provider, incoming, checked_at):
     reviews = {}
     for index, row in enumerate(snapshot["reviews"]):
@@ -163,6 +177,17 @@ def merge(snapshot, provider, incoming, checked_at):
         reviews[(row.get("provider", "yandex"), key)] = row
     for row in incoming:
         key = (provider, row["review_id"])
+        if provider == "2gis":
+            if row["review_id"].startswith(TWO_GIS_MANUAL_ID_PREFIX):
+                if any(source == provider and isinstance(review_id, str) and not review_id.startswith(TWO_GIS_MANUAL_ID_PREFIX)
+                       and same_2gis_review(row, saved) for (source, review_id), saved in reviews.items()):
+                    continue
+            else:
+                matches = [saved_key for saved_key, saved in reviews.items() if saved_key[0] == provider
+                           and isinstance(saved_key[1], str) and saved_key[1].startswith(TWO_GIS_MANUAL_ID_PREFIX)
+                           and same_2gis_review(saved, row)]
+                if len(matches) == 1:
+                    del reviews[matches[0]]
         previous = reviews.get(key)
         if previous is None or iso_date(previous["date"]) <= iso_date(row["date"]):
             reviews[key] = row

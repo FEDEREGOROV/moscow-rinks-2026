@@ -45,6 +45,21 @@ class UpdateReviewsTest(unittest.TestCase):
         reviews = validated_reviews({"reviews": [review(rating=None)]}, "yandex")
         self.assertIsNone(reviews[0]["rating"])
 
+    def test_2gis_official_ids_replace_matching_manual_reviews(self):
+        manual = validated_reviews({"reviews": [
+            review(review_id="manual-2gis-one", date="2026-12-15"),
+            review(review_id="manual-2gis-two", date="2026-12-20", author="Другой посетитель", display_date_edited=True),
+        ]}, "2gis")
+        official = validated_reviews({"reviews": [
+            review(review_id="238", date="2026-12-14T22:00:00Z", text="Хороший  лёд"),
+            review(review_id="239", date="2026-12-16", author="Другой посетитель"),
+            review(review_id="240", date="2026-12-21"),
+        ]}, "2gis")
+        snapshot = merge({"reviews": []}, "2gis", manual, "first")
+        synced = merge(snapshot, "2gis", official, "later")
+        self.assertEqual({row["review_id"] for row in synced["reviews"]}, {"238", "239", "240"})
+        self.assertEqual(merge(synced, "2gis", manual, "repeat")["reviews"], synced["reviews"])
+
     def test_import_2gis_archives_preserves_yandex_and_updates_without_duplicates(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "snapshot.json"
