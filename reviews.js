@@ -19,7 +19,9 @@
   const chartRange = document.getElementById('reviews-chart-range');
   const chartDay = document.getElementById('reviews-chart-day');
   const chartReset = document.getElementById('reviews-chart-reset');
-  const dayEmpty = document.getElementById('reviews-day-empty');
+  const chartFilters = document.getElementById('reviews-chart-totals');
+  const categoryReset = document.getElementById('reviews-category-reset');
+  const filteredEmpty = document.getElementById('reviews-filtered-empty');
   const chartCategories = { negative: 'Негативных', unrated: 'Без оценки', positive: 'Положительных' };
   const chartTotals = Object.fromEntries(['total', ...Object.keys(chartCategories)].map(key =>
     [key, document.getElementById(`reviews-chart-${key}`)]));
@@ -48,6 +50,7 @@
   let sourceFilter = 'all';
   let chartPeriod = 7;
   let selectedDay = '';
+  let selectedCategory = 'total';
   let page = 0;
 
   const database = new Promise((resolve, reject) => {
@@ -153,14 +156,21 @@
     dataView.hidden = available.length === 0;
     widgetView.hidden = !hasWidget;
     empty.hidden = available.length > 0 || hasWidget;
-    if (available.length) renderChart(available);
-    const visible = selectedDay ? available.filter(review => dayKey.format(review.date) === selectedDay) : available;
+    const period = available.length ? renderChart(available) : null;
+    const filterByCategory = selectedCategory !== 'total';
+    const from = selectedDay || (filterByCategory && period?.first);
+    const to = selectedDay || (filterByCategory && period?.last);
+    const visible = from ? available.filter(review => {
+      const day = dayKey.format(review.date);
+      return day >= from && day <= to && (!filterByCategory || reviewCategory(review) === selectedCategory);
+    }) : available;
     const sorted = sortReviews(visible, sortInput.value);
     const total = sorted.length;
     count.textContent = reviewCount(total);
     const pages = Math.ceil(total / pageSize);
     page = Math.max(0, Math.min(page, pages - 1));
-    dayEmpty.hidden = !selectedDay || total > 0;
+    filteredEmpty.hidden = !from || total > 0;
+    filteredEmpty.textContent = filterByCategory ? 'По выбранным условиям отзывов нет.' : 'За этот день отзывов нет.';
     pagination.hidden = pages <= 1;
     pageInfo.textContent = `Страница ${page + 1} из ${pages}`;
     previous.disabled = page === 0;
@@ -181,6 +191,21 @@
     return [dateFormatter.format(new Date(day)), `Всего ${numberFormat.format(counts.total)}`, ...breakdown].join(' · ');
   }
 
+  function reviewCategory(review) {
+    if (review.rating === null) return 'unrated';
+    return review.rating >= 4 ? 'positive' : 'negative';
+  }
+
+  function selectReviewCategory(category) {
+    selectedCategory = category;
+    chartFilters.querySelectorAll('button').forEach(tile => {
+      tile.setAttribute('aria-pressed', String(tile.dataset.reviewCategory === selectedCategory));
+    });
+    categoryReset.hidden = selectedCategory === 'total';
+    page = 0;
+    render();
+  }
+
   function renderChart(reviews) {
     const today = Date.parse(dayKey.format(Date.now()));
     const totals = { total: 0, negative: 0, unrated: 0, positive: 0 };
@@ -193,15 +218,20 @@
     for (const review of reviews) {
       const counts = daily.get(dayKey.format(review.date));
       if (!counts) continue;
-      const category = review.rating === null ? 'unrated' : review.rating >= 4 ? 'positive' : 'negative';
+      const category = reviewCategory(review);
       counts[category] += 1;
       counts.total += 1;
       totals[category] += 1;
       totals.total += 1;
     }
-    chartRange.textContent = `${dateFormatter.format(new Date(days[0]))} — ${dateFormatter.format(new Date(days.at(-1)))}`;
+    const first = days[0];
+    const last = days.at(-1);
+    chartRange.textContent = selectedDay
+      ? dateFormatter.format(new Date(selectedDay))
+      : `${dateFormatter.format(new Date(first))} — ${dateFormatter.format(new Date(last))}`;
     chartReset.hidden = !selectedDay;
-    for (const [key, total] of Object.entries(totals)) chartTotals[key].textContent = numberFormat.format(total);
+    const summary = selectedDay ? daily.get(selectedDay) : totals;
+    for (const [key, total] of Object.entries(summary)) chartTotals[key].textContent = numberFormat.format(total);
 
     const peak = Math.max(...[...daily.values()].map(counts => counts.total));
     const step = Math.max(1, Math.ceil(peak / 4));
@@ -241,10 +271,11 @@
     chart.dataset.period = chartPeriod;
     chart.style.setProperty('--days', chartPeriod);
     chart.replaceChildren(axis, plot);
-    const detailDay = selectedDay || days.findLast(day => daily.get(day).total > 0) || days.at(-1);
+    const detailDay = selectedDay || days.findLast(day => daily.get(day).total > 0) || last;
     chartDay.textContent = describeChartDay(detailDay, daily.get(detailDay));
     if (periodChanged) chart.parentElement.scrollLeft = chart.scrollWidth;
     focusedColumn?.focus({ preventScroll: true });
+    return { first, last };
   }
 
   function sortReviews(items, order) {
@@ -563,6 +594,19 @@
     selectedDay = '';
     page = 0;
     render();
+  });
+  chartFilters.addEventListener('click', event => {
+    const button = event.target.closest('button[data-review-category]');
+    if (!button) return;
+    const category = button.dataset.reviewCategory;
+    selectReviewCategory(category === selectedCategory ? 'total' : category);
+    if (event.detail > 0 && count.getBoundingClientRect().top > window.innerHeight - 120) {
+      count.scrollIntoView({ block: 'center' });
+    }
+  });
+  categoryReset.addEventListener('click', () => {
+    selectReviewCategory('total');
+    sortInput.focus({ preventScroll: true });
   });
   chart.addEventListener('click', event => {
     const day = event.target.closest('button[data-day]')?.dataset.day;
