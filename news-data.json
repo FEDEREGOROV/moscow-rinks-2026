@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T19:32:33Z",
+  "updatedAt": "2026-12-16T21:05:51Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-16T17:01:16Z",
+      "checkedAt": "2026-12-16T21:04:48Z",
       "ok": true,
       "count": 30
     },
@@ -14,7 +14,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-16T17:01:39Z",
+      "checkedAt": "2026-12-16T21:05:11Z",
       "ok": true,
       "count": 40
     },
@@ -22,31 +22,31 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:01Z",
+      "checkedAt": "2026-12-16T21:05:30Z",
       "ok": true,
-      "count": 65
+      "count": 66
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:02Z",
+      "checkedAt": "2026-12-16T21:05:31Z",
       "ok": true,
-      "count": 59
+      "count": 61
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:04Z",
+      "checkedAt": "2026-12-16T21:05:33Z",
       "ok": true,
-      "count": 69
+      "count": 73
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:05Z",
+      "checkedAt": "2026-12-16T21:05:34Z",
       "ok": true,
       "count": 75
     },
@@ -54,31 +54,31 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:07Z",
+      "checkedAt": "2026-12-16T21:05:36Z",
       "ok": true,
-      "count": 75
+      "count": 73
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:09Z",
+      "checkedAt": "2026-12-16T21:05:37Z",
       "ok": true,
-      "count": 47
+      "count": 49
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:10Z",
+      "checkedAt": "2026-12-16T21:05:39Z",
       "ok": true,
-      "count": 27
+      "count": 28
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:12Z",
+      "checkedAt": "2026-12-16T21:05:40Z",
       "ok": true,
       "count": 25
     },
@@ -86,7 +86,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:13Z",
+      "checkedAt": "2026-12-16T21:05:41Z",
       "ok": true,
       "count": 6
     },
@@ -94,31 +94,31 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:15Z",
+      "checkedAt": "2026-12-16T21:05:43Z",
       "ok": true,
-      "count": 56
+      "count": 57
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:16Z",
+      "checkedAt": "2026-12-16T21:05:44Z",
       "ok": true,
-      "count": 30
+      "count": 29
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:18Z",
+      "checkedAt": "2026-12-16T21:05:46Z",
       "ok": true,
-      "count": 42
+      "count": 45
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:19Z",
+      "checkedAt": "2026-12-16T21:05:47Z",
       "ok": true,
       "count": 4
     },
@@ -126,15 +126,15 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:21Z",
+      "checkedAt": "2026-12-16T21:05:49Z",
       "ok": true,
-      "count": 55
+      "count": 52
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-16T17:02:22Z",
+      "checkedAt": "2026-12-16T21:05:50Z",
       "ok": true,
       "count": 12
     },
@@ -980142,6 +980142,16 @@
         }
       },
       {
+        "id": "98980c727d2a4f972dec",
+        "title": "Скандируют «42!» и ждут блогеров на морозе: сотни подростков в необычных костюмах собрались в Лужниках",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE91ZkVyZjZqZmtpQUlQTC03MEtTY1Q2MzluelFEX2x3aHJEWDluc3JlVzBFTE5TQWFOZWFzSUN3ZVlzNXNuZGR4eG8wRi1IVjBqX1hnT05HUWkwYW9IMTBvcjBmcWJrZw?oc=5",
+        "source": "MSK1.RU",
+        "sourceUrl": "https://msk1.ru",
+        "publishedAt": "2026-12-16T17:29:04Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "77f95ae7a4296f204913",
         "title": "🎪 Шоу «Сны Пушкина» в Лужниках Финальный сезон шоу на стыке театра и цирка: сложнейшие акробатические номера с драматическим сюжетом, гимнасты в театральных костюмах и масштабные декорации в стиле пушкинских сказок. Полн…",
         "url": "https://t.me/afishamoscownew/3967",
@@ -1006801,6 +1006811,16 @@
         }
       },
       {
+        "id": "6f585e38dba9a36c10de",
+        "title": "Каток на нижегородском стадионе «Динамо» обещают открыть к выходным",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTU8xMERTbEZab2luWmNkRVZyUmI1aGNlY2V2M1FsZ2FkbFR5NzAtTnAtVjRkUFJPenE5WUJvbkxSXzlWRFBKMGxTb09mLU12YTBFdlgyYjc3bnYxRDc0enFheC1QYVowYWVTTnhwZGpDRk9valNJSThEd3FLTDQ3dDNrSnVMa3RUNEhKMmExdmVCTDJKaEw4NVE4Qm1NbWlLUHMzQTM5bjBQVjUxYkE?oc=5",
+        "source": "Новости Нижнего Новгорода сегодня — В городе N",
+        "sourceUrl": "https://www.vgoroden.ru",
+        "publishedAt": "2026-12-16T17:58:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "fd52877acf9363b61950",
         "title": "⛸ На Нижегородской ярмарке 19 декабря откроется новогодний каток. Он будет работать до 17 января. Продолжительность одного сеанса — 1 час 10 минут. Расписание: 10:30, 12:30, 14:30, 16:30, 18:30 и 20:30. Стоимость билетов…",
         "url": "https://t.me/nizhny01/37390",
@@ -1020140,6 +1020160,16 @@
           "views": 70,
           "reactions": 0
         }
+      },
+      {
+        "id": "0aa85425683f32c48255",
+        "title": "В Екатеринбурге на этой неделе откроются сразу несколько катков, 16 декабря 2026 года",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHgyeDc5LU1ONjZhZi02VDREZnB1U1ZQWWJseDdPNUtBeGFDOVk0SXZpV1ljX2pmb09OM2hJXzdJT1V0UXBzT1pDTXBva2pGMWN6cWM4OFJYQTBLbkptLWJST2hENS1DNTBPZDVzOWc3MUVtbWY2SGRqMTlLTkxyX3FVd2REYXgtV0JlNFFqZFRfWU1meEdJc3FBRXd2TURmY3NHTWdKWmt3SXh0cUhmMFZB?oc=5",
+        "source": "Uralweb",
+        "sourceUrl": "https://www.uralweb.ru",
+        "publishedAt": "2026-12-16T09:21:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "0b7185aa8ef29f281e47",
@@ -1038776,6 +1038806,16 @@
         "sourceUrl": "https://max.ru/tomsk_region70/",
         "publishedAt": "2026-12-15T13:00:06Z",
         "via": "MAX",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "720eaa6e85a4237f31ce",
+        "title": "​Катки в Мышкине, Рыбинске и Переславле-Залесском начнут работать на этой неделе",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPYW1kY0JpR0UyZWU5RFdvSHdjT0s2eTlFdnVGUktJeGhoYU1mM1VKZXVXX2ZaZVF1X0V0S0pzclU0MmoxZEJLOXhkd2U0V2h2cFl2STAzSWdvSDBDRk0zeU4xMm9qajNheXZ6aFZFWW9WVWxnczNwNEFDdmszWldxSHlCYmpydlZKWVhBVUxrN0w2bVBxbFZ2VGdveGJRa1I4VG1GR2dvT0dzeTQ?oc=5",
+        "source": "Ярославский регион",
+        "sourceUrl": "https://yarreg.ru",
+        "publishedAt": "2026-12-15T13:00:05Z",
+        "via": "Google News RSS",
         "sentiment": "neutral"
       },
       {
@@ -1247145,6 +1247185,16 @@
         }
       },
       {
+        "id": "26a51276b9cfbe0c384d",
+        "title": "Зеленоград - Новости - Каток на Солнечной аллее открылся, две лыжни в 8-9 микрорайонах готовят к открытию",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1qcEdjdFVLNzVUNGZuc1JfYThtYjRPSmdHVzZQcGdob3hIWWNubkJybFA3clhLZnQ2MDQ2RUw0bnlYVWtvQjhnTmNSUkRTZw?oc=5",
+        "source": "Zelenograd.ru",
+        "sourceUrl": "https://www.zelenograd.ru",
+        "publishedAt": "2026-12-02T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "2d0b15afe1df481a780f",
         "title": "«Зима в Москве»: 11 декабря открываются катки «Московских сезонов»",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBMeHAzdzNFbXNZY3RpZzV3RFl2cXRpMFVLMEpPUk1jSVdwUlR4Ym5TQl83YXpvSmQzZjdOY3ZpcGd1MzhwbUdvNlY4TXh0Vlcy?oc=5",
@@ -1283731,6 +1283781,16 @@
         }
       },
       {
+        "id": "6f585e38dba9a36c10de",
+        "title": "Каток на нижегородском стадионе «Динамо» обещают открыть к выходным",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTU8xMERTbEZab2luWmNkRVZyUmI1aGNlY2V2M1FsZ2FkbFR5NzAtTnAtVjRkUFJPenE5WUJvbkxSXzlWRFBKMGxTb09mLU12YTBFdlgyYjc3bnYxRDc0enFheC1QYVowYWVTTnhwZGpDRk9valNJSThEd3FLTDQ3dDNrSnVMa3RUNEhKMmExdmVCTDJKaEw4NVE4Qm1NbWlLUHMzQTM5bjBQVjUxYkE?oc=5",
+        "source": "Новости Нижнего Новгорода сегодня — В городе N",
+        "sourceUrl": "https://www.vgoroden.ru",
+        "publishedAt": "2026-12-16T17:58:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "75b2db7606028aa91dee",
         "title": "🏆 ⚡ ПСЖ ЗАВОЕВАЛ МЕЖКОНТИНЕНТАЛЬНЫЙ КУБОК Футбол. Межконтинентальный кубок, финал. 16 декабря. Эр-Райян. Стадион \"Ахмед бин Али\". ПСЖ - МАМЕЛОДИ САНДАУНЗ - 2:0 (1:0) Голы: Торрес, 44 (1:0); Нджанту, 87 (2:0) https://foot…",
         "url": "https://t.me/footballkulichki/41309",
@@ -1286369,6 +1286429,16 @@
           "views": 320,
           "reactions": 4
         }
+      },
+      {
+        "id": "13501a587c6b570c7b43",
+        "title": "«Ньюкасл» объявил о планах построить новый стадион на 66 тысяч мест за £1,3 миллиарда",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYlg5Vm40WW1EU21HaFZZQ284RlNILWdDM0d2X1cyN0tYSWRhYnJoNURwLWJEY3E3VTVLWVBNN3dYMS1yOXN2RElmSXRPZXJpSnNQdmw3SGNhbW1NZDNXUG5XSlE3S091T3dNSDI3MjFKVEE0N2tCdjR0M3pfQWRvR2ZiOTdMSXBWUC1UM19oVXR4aFpENUxpSFVPSDFQZ2dRTWhLQ2RKTExJaHg4c1d3eHQtbElsVEc2TE10WktVUETSAcYBQVVfeXFMT25rMnhJWG9BS0dpbjFZWUMtS01tUHdjd0hpSklaa3ZYTkJxVVlHQ3hUaVZKMndpMG5PNXdHSlJHbk51Tk8xRkNGV2NNTHJGWmliWVZHLXZGTTlXMXlJanhsaHg5MUIteVZockw0aExJaFBFd1NvRjlmOVFuc1J6c0tTVlVBbU5FUW5mRVR0T09OOXkySjBZWTRueWZsN2p3cm5sdjYyWlRMMHp3ODkwZTZzVmtFbFV5NE5zY2RUYTNrYUJPMEdR?oc=5",
+        "source": "Sport24.ru",
+        "sourceUrl": "https://sport24.ru",
+        "publishedAt": "2026-12-16T12:44:27Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "c3f4d2dfb28d83a5b22d",
