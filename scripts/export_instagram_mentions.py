@@ -32,12 +32,14 @@ def export(snapshot):
             "source": article.get("source") or "Instagram",
             "date": article.get("publishedAt"),
             "description": description,
+            "sentiment": article.get("sentiment") or "neutral",
             "topics": [],
         })
         if kind == "reel":
             post["url"] = f"https://www.instagram.com/reel/{code}/"
         if len(description) > len(post["description"]):
             post["description"] = description
+            post["sentiment"] = article.get("sentiment") or "neutral"
 
     for topic in TOPICS:
         codes = set()

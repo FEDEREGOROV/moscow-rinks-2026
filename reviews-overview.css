@@ -39,12 +39,9 @@
   font: inherit;
   font-size: 14px;
 }
-#instagram-mentions-title { margin: 0 0 12px; }
-.reviews-instagram-filters { grid-template-columns: minmax(155px, 1fr) minmax(0, 3fr); }
+.news-filters.reviews-instagram-filters { grid-template-columns: minmax(0, 1fr); }
+#instagram-mentions-period { flex-wrap: wrap; }
 .review-venue-name { color: #35586d; font-weight: 650; }
 .reviews-overview .news-toolbar { margin-bottom: 12px; }
 .reviews-instagram-posts .instagram-description { white-space: pre-wrap; overflow-wrap: anywhere; }
 .reviews-instagram-more { margin: 12px 0 0; }
-@media (max-width: 520px) {
-  .reviews-instagram-filters { grid-template-columns: minmax(0, 1fr); }
-}

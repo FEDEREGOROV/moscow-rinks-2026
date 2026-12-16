@@ -17,6 +17,7 @@ class InstagramMentionsTest(unittest.TestCase):
     def test_only_unique_luzhniki_publications_preserve_caption_and_topics(self):
         article = post("https://instagram.com/p/ABC_123?igsh=something", "Коротко")
         reel = post("https://www.instagram.com/reel/ABC_123/", "Полное описание\nкатка в Лужниках")
+        reel["sentiment"] = "positive"
         unrelated = post("https://www.instagram.com/reel/other/")
         snapshot = {
             "updatedAt": "2026-12-16T09:00:00Z",
@@ -37,6 +38,7 @@ class InstagramMentionsTest(unittest.TestCase):
                 "source": "Источник",
                 "date": "2026-12-16T08:30:00Z",
                 "description": "Полное описание\nкатка в Лужниках",
+                "sentiment": "positive",
                 "topics": ["rinks", "tennis"],
             }],
         })
