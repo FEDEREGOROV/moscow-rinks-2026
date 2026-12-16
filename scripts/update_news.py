@@ -160,6 +160,33 @@ MAX_CHANNEL_IDS = {row["handle"].casefold(): row["channelId"] for row in MAX_CAT
 INSTAGRAM_BASE = "https://www.instagram.com"
 INSTAGRAM_CONTEXT = re.compile(r'"contextJSON"\s*:\s*')
 INSTAGRAM_SHORTCODE = re.compile(r"[A-Za-z0-9_-]+\Z")
+INSTAGRAM_HOSTS = {"instagram.com", "www.instagram.com"}
+INSTAGRAM_POST_PATH = re.compile(r"/(p|reels?|tv)/([A-Za-z0-9_-]+)/?")
+INSTAGRAM_LUZHNIKI_WORD = re.compile(r"(?<!\w)лужник(?:и|ах|ам|ами|ов)(?!\w)", re.I)
+INSTAGRAM_LUZHNIKI_ALIASES = {
+    "luzhniki": "Лужники",
+    "luzhnikiarena": "спортивная арена Лужники",
+    "лужникиарена": "спортивная арена Лужники",
+    "бсалужники": "БСА Лужники",
+    "стадионлужники": "стадион Лужники",
+    "олимпийскийкомплекслужники": "Лужники",
+    "катоклужники": "каток Лужники",
+    "каток_лужники": "каток Лужники",
+    "лужники_каток": "Лужники каток",
+    "лужники_москва": "Лужники",
+    "лужникимосква": "Лужники",
+    "катоквлужниках": "каток в Лужниках",
+    "лужникикаток": "Лужники каток",
+    "luzhnikiskatingrink": "каток Лужники",
+    "аквалужники": "аквакомплекс Лужники",
+    "aqualuzhniki": "аквакомплекс Лужники",
+    "теннислужники": "теннис Лужники",
+    "tennisluzhniki": "теннис Лужники",
+    "экскурсиивлужниках": "экскурсии в Лужниках",
+}
+INSTAGRAM_LUZHNIKI_ALIASES_PATTERN = re.compile(
+    r"(?<!\w)(?:" + "|".join(map(re.escape, INSTAGRAM_LUZHNIKI_ALIASES)) + r")(?!\w)", re.I
+)
 GLOBAL_SIGN_INTERMEDIATE = "https://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt"
 GLOBAL_SIGN_SHA256 = "d160e2de4e56cb10b66c1cb0adcb79cf93c78dcd9db30c2018220262c04063f9"
 
@@ -654,6 +681,43 @@ def vk_posts(cache: list[dict], label: str, community: str, group_id: int | None
     return result
 
 
+def instagram_post_address(url: str) -> tuple[str, str] | None:
+    if not isinstance(url, str):
+        return None
+    try:
+        parsed = urllib.parse.urlsplit(url)
+    except ValueError:
+        return None
+    path = INSTAGRAM_POST_PATH.fullmatch(parsed.path)
+    if parsed.scheme != "https" or parsed.netloc.casefold() not in INSTAGRAM_HOSTS or not path:
+        return None
+    kind, code = path.groups()
+    return code, f"{INSTAGRAM_BASE}/{'reel' if kind == 'reels' else kind}/{code}/"
+
+
+def instagram_search_text(text: str) -> str:
+    return INSTAGRAM_LUZHNIKI_ALIASES_PATTERN.sub(
+        lambda term: INSTAGRAM_LUZHNIKI_ALIASES[term[0].casefold()], text
+    )
+
+
+def official_instagram_topic(source: str) -> str | None:
+    parsed = urllib.parse.urlsplit(source or "")
+    if parsed.netloc.casefold() not in INSTAGRAM_HOSTS:
+        return None
+    return {
+        "luzhniki_official": "luzhniki", "aqua.luzhniki": "aquaparks", "tennis_luzhniki": "tennis"
+    }.get(parsed.path.strip("/").casefold())
+
+
+def is_instagram_mention(article: dict) -> bool:
+    return (
+        article.get("via") == "Instagram"
+        and instagram_post_address(article.get("url")) is not None
+        and bool(INSTAGRAM_LUZHNIKI_WORD.search(instagram_search_text(article.get("description") or "")))
+    )
+
+
 def instagram_context(page: bytes, handle: str) -> dict:
     html_text = page.decode("utf-8", "replace")
     for match in INSTAGRAM_CONTEXT.finditer(html_text):
@@ -891,14 +955,22 @@ def backfill_object_feeds(feeds: dict[str, list[dict]]) -> dict[str, list[dict]]
 
 def append_article(feeds: dict[str, list[dict]], article: dict, *, official: bool = False) -> None:
     content = article.pop("matchText", article.get("description") or article["title"])
+    instagram_topic = None
+    brand_word = LUZHNIKI_WORD
+    if article.get("via") == "Instagram":
+        brand_word = INSTAGRAM_LUZHNIKI_WORD
+        content = instagram_search_text(content)
+        instagram_topic = official_instagram_topic(article.get("sourceUrl"))
     topics = list(matching_objects(article, content))
-    if official or LUZHNIKI_WORD.search(content):
+    if instagram_topic and instagram_topic != "luzhniki":
+        topics.append(instagram_topic)
+    if official or instagram_topic or brand_word.search(content):
         topics.append("luzhniki")
     if RINK_WORD.search(content):
         topics.append("rinks")
     if topics and "sentiment" not in article:
         article["sentiment"] = classify_sentiment(content)
-    for name in topics:
+    for name in dict.fromkeys(topics):
         feeds[name].append(article)
 
 
@@ -987,7 +1059,7 @@ def filter_snapshot_sources(snapshot: dict) -> dict:
         allowed = []
         for article in articles:
             identity = publication_source_key(article.get("sourceUrl") or "")
-            if identity in publication_keys:
+            if identity in publication_keys or is_instagram_mention(article):
                 allowed.append(article)
             elif site := rss_sites.get((article.get("via"), identity[0])):
                 # Older feed entries could use a same-site RSS or article URL as their source.
@@ -1306,6 +1378,8 @@ def collect(
 
 
 def canonical_url(value: str) -> str:
+    if instagram := instagram_post_address(value):
+        return f"{INSTAGRAM_BASE}/p/{instagram[0]}/"
     parsed = urllib.parse.urlsplit(value)
     host = parsed.netloc.casefold()
     path = parsed.path

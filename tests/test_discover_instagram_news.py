@@ -6,6 +6,7 @@ from scripts import discover_instagram_news as discovery
 
 
 NOW = datetime(2026, 12, 11, 17, tzinfo=timezone.utc)
+MIDNIGHT = datetime(2026, 12, 10, 21, tzinfo=timezone.utc)
 
 
 def result(code="post123", caption="Открылись катки Москвы", **kwargs):
@@ -24,7 +25,7 @@ def result(code="post123", caption="Открылись катки Москвы",
 
 class InstagramDiscoveryTests(unittest.TestCase):
     def test_exact_moscow_date_and_direct_link(self):
-        article = discovery.parse_result(result(), NOW)[-1]
+        article = discovery.parse_result(result(), NOW, MIDNIGHT)[-1]
         self.assertEqual(article["description"], "Открылись катки Москвы")
         self.assertEqual(article["url"], "https://www.instagram.com/reel/post123/")
         for fields in (
@@ -37,7 +38,7 @@ class InstagramDiscoveryTests(unittest.TestCase):
             {"url": "https://example.com/reel/post123/"},
         ):
             with self.subTest(fields=fields):
-                self.assertIsNone(discovery.parse_result(result(**fields), NOW))
+                self.assertIsNone(discovery.parse_result(result(**fields), NOW, MIDNIGHT))
 
     def test_search_submits_all_configured_terms_with_free_credit_cap(self):
         with (
@@ -47,16 +48,19 @@ class InstagramDiscoveryTests(unittest.TestCase):
             ]),
             patch.object(discovery, "run_actor", return_value=([], "SUCCEEDED", None)) as run,
         ):
-            discovery.search_today("test")
+            discovery.search_today("test", discovery.window_start(NOW))
         calls = {call.args[1]: call for call in run.call_args_list}
         self.assertEqual(len(calls), 2)
         self.assertAlmostEqual(sum(call.kwargs["credit"] for call in calls.values()), 0.1)
         keyword_call = calls[discovery.ACTOR]
         self.assertEqual(keyword_call.kwargs["seconds"], 720)
         self.assertFalse(keyword_call.args[2]["includeRelatedKeywords"])
+        self.assertEqual(keyword_call.args[2]["newerThan"], "2026-12-05")
+        self.assertEqual(keyword_call.args[2]["maxPostsPerKeyword"], 8)
         hashtag_input = calls[discovery.HASHTAG_ACTOR].args[2]
         self.assertIn("лужники", hashtag_input["hashtags"])
         self.assertEqual(hashtag_input["resultsType"], "recent")
+        self.assertEqual(hashtag_input["postedAfter"], "2026-12-04T21:00:00Z")
         keywords = keyword_call.args[2]["keywords"]
         self.assertEqual(len(keywords), len(set(keywords)))
         self.assertTrue({
@@ -90,10 +94,10 @@ class InstagramDiscoveryTests(unittest.TestCase):
                 hashtag_result("old", "Гуляли #лужники", "2026-12-10T12:00:00Z"),
                 hashtag_result("unrelated", "Это #лужники_магазин", "2026-12-11T12:00:00Z"),
                 hashtag_result("preview", "Про", "2026-12-11T12:00:00Z"),
-            ], NOW)
+            ], NOW, MIDNIGHT)
             caption.assert_called_once_with("https://www.instagram.com/reel/preview/", "known")
         self.assertEqual([row["shortCode"] for row in rows], ["good", "preview"])
-        self.assertIsNotNone(discovery.parse_result(rows[0], NOW))
+        self.assertIsNotNone(discovery.parse_result(rows[0], NOW, MIDNIGHT))
 
     def test_compact_hashtags_and_transliteration_keep_original_caption(self):
         for caption, expected in (
@@ -105,27 +109,24 @@ class InstagramDiscoveryTests(unittest.TestCase):
             ("Ремонт по адресу myluzhniki", set()),
         ):
             with self.subTest(caption=caption):
-                article = discovery.parse_result(result(caption=caption), NOW)[-1]
+                article = discovery.parse_result(result(caption=caption), NOW, MIDNIGHT)[-1]
                 feeds = {topic: [] for topic in discovery.news.FEED_NAMES}
                 discovery.news.append_article(feeds, article)
                 self.assertEqual({name for name, posts in feeds.items() if posts}, expected)
                 self.assertEqual(article["description"], caption)
 
-    def test_zero_result_can_be_retried_once_with_changed_keywords(self):
-        previous = {"date": "2026-12-11", "keywords": 15, "matchedNewPosts": 0}
-        self.assertTrue(discovery.should_search("2026-12-11", previous))
-        self.assertFalse(discovery.should_search("2026-12-11", {
-            **previous, "keywordSet": list(discovery.KEYWORDS),
-        }))
-        self.assertFalse(discovery.should_search("2026-12-11", {**previous, "retriedWithNewKeywords": True}))
-        self.assertFalse(discovery.should_search("2026-12-11", {**previous, "matchedNewPosts": 1}))
-        self.assertTrue(discovery.should_search("2026-12-12", previous))
-        timed_out = {**previous, "keywordSet": list(discovery.KEYWORDS), "searchStoppedEarly": "time"}
-        self.assertTrue(discovery.should_search("2026-12-11", timed_out))
-        self.assertFalse(discovery.should_search("2026-12-11", {**timed_out, "retriedAfterTimeout": True}))
-        self.assertFalse(discovery.should_search("2026-12-11", {
-            **timed_out, "providerTimeoutSeconds": discovery.SEARCH_TIMEOUT_SECONDS,
-        }))
+    def test_search_restarts_once_when_version_changes(self):
+        day = "2026-12-11"
+        receipt = {"date": day, "matchedNewPosts": 3, "searchVersion": discovery.SEARCH_VERSION - 1}
+        self.assertTrue(discovery.should_search(day, receipt))
+        receipt["searchVersion"] = discovery.SEARCH_VERSION
+        self.assertFalse(discovery.should_search(day, receipt))
+        self.assertTrue(discovery.should_search("2026-12-12", receipt))
+
+    def test_accepts_previous_days_within_search_window(self):
+        since = discovery.window_start(NOW)
+        self.assertIsNotNone(discovery.parse_result(result(timestamp="2026-12-04T21:00:00Z"), NOW, since))
+        self.assertIsNone(discovery.parse_result(result(timestamp="2026-12-04T20:59:59Z"), NOW, since))
 
     def test_does_not_run_on_paid_plan_or_insufficient_credit(self):
         for price, used, calls in ((30, 0, 1), (0, 4.99, 2)):
@@ -171,12 +172,43 @@ class InstagramDiscoveryTests(unittest.TestCase):
         ]
         with patch.object(discovery, "verify_publisher", side_effect=lambda handle, *_:
                           (new, source) if handle == "new" else None) as verify:
-            catalog, added, added_sources, candidates = discovery.add_results(rows, snapshot, [known], NOW)
+            catalog, added, added_sources, candidates = discovery.add_results(rows, snapshot, [known], NOW, MIDNIGHT)
         self.assertEqual(verify.call_count, 2)
-        self.assertEqual((added, added_sources, candidates), (3, 1, 5))
+        self.assertEqual((added, added_sources, candidates), (3, 1, 4))
         self.assertEqual(catalog, [known, new])
         self.assertEqual(snapshot["sources"], [source])
         self.assertEqual(set(snapshot["feeds"]), {"rinks", "tennis"})
         self.assertEqual(snapshot["feeds"]["rinks"][-1], archived)
         self.assertEqual(len(snapshot["feeds"]["tennis"]), 2)
         self.assertTrue(all(article["source"] == "Редакция" for article in snapshot["feeds"]["tennis"]))
+
+    def test_saves_personal_public_mentions_without_adding_the_profile_to_catalog(self):
+        archived = {
+            "id": "existing", "via": "Instagram", "publishedAt": "2026-12-10T12:00:00Z",
+            "url": "https://www.instagram.com/p/archived/", "sourceUrl": "https://www.instagram.com/person/",
+            "description": "На катке", "title": "На катке",
+        }
+        snapshot = {"feeds": {"rinks": [archived]}, "sources": []}
+        rows = [
+            result("personal", "Прогулка #КатокВЛужниках", ownerUsername="person"),
+            result("archived", "На катке в Лужниках", ownerUsername="person"),
+            result("generic", "Новый каток в Москве", ownerUsername="person"),
+        ]
+        with patch.object(discovery, "verify_publisher", return_value=None):
+            catalog, added, added_sources, _ = discovery.add_results(rows, snapshot, [], NOW, MIDNIGHT)
+        self.assertEqual((added, added_sources, catalog), (2, 0, []))
+        self.assertEqual(snapshot["sources"], [])
+        self.assertEqual(len(snapshot["feeds"]["rinks"]), 2)
+        filtered = discovery.news.filter_snapshot_sources(snapshot)["feeds"]
+        self.assertEqual({row["url"].rstrip("/").rsplit("/", 1)[-1] for row in filtered["luzhniki"]},
+                         {"personal", "archived"})
+        self.assertEqual(discovery.news.canonical_url("https://instagram.com/reel/archived/"),
+                         discovery.news.canonical_url(archived["url"]))
+
+    def test_official_account_supplies_the_object_even_without_a_brand_mention(self):
+        article = discovery.parse_result(result(
+            caption="Новый бассейн в нашем комплексе", ownerUsername="aqua.luzhniki"
+        ), NOW, MIDNIGHT)[-1]
+        feeds = {topic: [] for topic in discovery.news.FEED_NAMES}
+        discovery.news.append_article(feeds, article)
+        self.assertEqual({key for key, items in feeds.items() if items}, {"luzhniki", "aquaparks"})

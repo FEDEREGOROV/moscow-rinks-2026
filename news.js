@@ -401,7 +401,7 @@
     if (!url) return false;
     const parsed = new URL(url);
     return ['https://www.instagram.com', 'https://instagram.com'].includes(parsed.origin)
-      && /^\/(?:p|reel)\/[\w-]+\/?$/.test(parsed.pathname);
+      && /^\/(?:p|reels?|tv)\/[\w-]+\/?$/.test(parsed.pathname);
   }
 
   function renderFeed() {

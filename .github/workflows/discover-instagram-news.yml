@@ -30,7 +30,7 @@ jobs:
         run: python3 -m pip install beautifulsoup4
       - name: Test date and publication filters
         run: python3 -m unittest discover -s tests -p 'test_discover_instagram_news.py'
-      - name: Search today's Instagram publications
+      - name: Search Instagram publications in the last seven days
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: python3 scripts/discover_instagram_news.py

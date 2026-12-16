@@ -30,7 +30,7 @@
   const pageSize = 25;
   const snapshot = 'instagram-mentions.json';
   const liveSnapshot = `https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/${snapshot}`;
-  const publication = /^https:\/\/www\.instagram\.com\/(?:p|reel)\/[A-Za-z0-9_-]+\/$/;
+  const publication = /^https:\/\/www\.instagram\.com\/(?:p|reel|tv)\/[A-Za-z0-9_-]+\/$/;
   let posts = [];
   let loaded = false;
   let loading = false;
@@ -61,7 +61,7 @@
     link.href = post.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.textContent = post.url.includes('/reel/') ? 'Открыть видео в Instagram ↗' : 'Открыть публикацию в Instagram ↗';
+    link.textContent = /\/(?:reel|tv)\//.test(post.url) ? 'Открыть видео в Instagram ↗' : 'Открыть публикацию в Instagram ↗';
     row.append(meta, caption, link);
     return row;
   }

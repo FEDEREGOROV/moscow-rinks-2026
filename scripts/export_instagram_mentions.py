@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 
 TOPICS = ("rinks", "aquaparks", "bsa", "tennis", "excursions")
-PUBLICATION_PATH = re.compile(r"/(p|reel)/([A-Za-z0-9_-]+)/?")
+PUBLICATION_PATH = re.compile(r"/(p|reels?|tv)/([A-Za-z0-9_-]+)/?")
 
 
 def publication(article):
@@ -26,6 +26,8 @@ def export(snapshot):
         if not match:
             continue
         kind, code = match.groups()
+        if kind == "reels":
+            kind = "reel"
         description = article.get("description") or article.get("title") or ""
         post = by_code.setdefault(code, {
             "url": f"https://www.instagram.com/{kind}/{code}/",
