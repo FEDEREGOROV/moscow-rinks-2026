@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Discover recent Instagram publications across the configured news topics."""
 
+import argparse
 import hashlib
 import json
 import math
@@ -44,6 +45,7 @@ HASHTAGS = (
 QUERY_VARIANTS = {
     **news.INSTAGRAM_LUZHNIKI_ALIASES,
     "катоквмоскве": "каток в Москве",
+    "каткимосквы": "катки Москвы",
     "гумкаток": "ГУМ-каток",
     "вднхкаток": "каток ВДНХ",
     "аквапаркмосква": "аквапарк Москва",
@@ -245,6 +247,64 @@ def parse_result(row, now, since):
     }
 
 
+def permalink_row(page, url):
+    address = news.instagram_post_address(url)
+    if not address:
+        raise ValueError("Нужна прямая ссылка на публикацию Instagram.")
+    code, canonical = address
+    for match in re.finditer(r'"xig_polaris_media"\s*:\s*', page):
+        try:
+            root, _ = json.JSONDecoder().raw_decode(page, match.end())
+        except ValueError:
+            continue
+        if not isinstance(root, dict) or root.get("code") != code:
+            continue
+        media = root.get("if_not_gated_logged_out")
+        if not isinstance(media, dict) or media.get("code") != code or type(media.get("taken_at")) is not int:
+            continue
+        owner = media.get("user") or {}
+        caption = media.get("caption") or {}
+        return {
+            "shortCode": code,
+            "url": canonical,
+            "timestamp": utc_stamp(datetime.fromtimestamp(media["taken_at"], timezone.utc)),
+            "timestampIsExact": True,
+            "ownerUsername": owner.get("username"),
+            "ownerId": owner.get("pk"),
+            "caption": caption.get("text"),
+            "likesCount": media.get("like_count"),
+            "commentsCount": media.get("comment_count"),
+        }
+    raise ValueError("Instagram не показал публичное описание и дату этой публикации.")
+
+
+def add_permalink(url):
+    address = news.instagram_post_address(url)
+    if not address:
+        raise ValueError("Нужна прямая ссылка на публикацию Instagram.")
+    code, canonical = address
+    request = urllib.request.Request(canonical, headers={"User-Agent": "Mozilla/5.0", "Accept": "text/html"})
+    with urllib.request.urlopen(request, timeout=12) as response:
+        resolved = news.instagram_post_address(response.geturl())
+        if not resolved or resolved[0] != code:
+            raise ValueError("Instagram открыл другую страницу вместо публикации.")
+        row = permalink_row(response.read(3_000_000).decode("utf-8", "replace"), canonical)
+
+    now = datetime.now(timezone.utc)
+    since = now - timedelta(days=120)
+    parsed = parse_result(row, now, since)
+    if not parsed or not (news.is_instagram_mention(parsed[-1]) or news.official_instagram_topic(parsed[-1]["sourceUrl"])):
+        raise ValueError("Не удалось подтвердить, что публикация относится к Лужникам и входит в период архива.")
+    snapshot = news.load_snapshot(news.DATABASE, news.OUTPUT)
+    _, added, _ = save_results([row], snapshot, now, since, verify_sources=False)
+    archived = [article for article in snapshot["feeds"].get("luzhniki", ())
+                if article.get("via") == "Instagram"
+                and news.canonical_url(article["url"]) == news.canonical_url(canonical)]
+    if not archived:
+        raise ValueError(f"Публикация {code} не прошла проверку архива.")
+    print(json.dumps({"added": added, "url": archived[0]["url"], "publishedAt": archived[0]["publishedAt"]}))
+
+
 def identity(value):
     return "".join(char for char in value.casefold() if char.isalnum())
 
@@ -312,7 +372,7 @@ def verify_publisher(handle, profile_id, sites, checked):
     return None
 
 
-def add_results(rows, snapshot, catalog, now, since):
+def add_results(rows, snapshot, catalog, now, since, *, verify_sources=True):
     checked = utc_stamp(now)
     catalog_by_handle = {row["handle"].casefold(): row for row in catalog}
     known_ids = {row["profileId"] for row in catalog}
@@ -343,7 +403,7 @@ def add_results(rows, snapshot, catalog, now, since):
         if handle not in catalog_by_handle and profile_id not in known_ids
     )
     added_sources = []
-    if pending:
+    if verify_sources and pending:
         sites = publisher_index()
         with ThreadPoolExecutor(max_workers=4) as pool:
             checks = pool.map(lambda key: verify_publisher(*key, sites, checked), pending)
@@ -392,7 +452,30 @@ def should_search(day, receipt):
     return not receipt or receipt.get("date") != day or receipt.get("searchVersion") != SEARCH_VERSION
 
 
+def save_results(rows, snapshot, now, since, *, verify_sources=True):
+    catalog, added, new_sources, candidates = add_results(
+        rows, snapshot, news.INSTAGRAM_CATALOG, now, since, verify_sources=verify_sources
+    )
+    if added or new_sources:
+        snapshot.setdefault("fullUpdatedAt", snapshot["updatedAt"])
+        snapshot["updatedAt"] = utc_stamp(now)
+        news.save_snapshot(news.DATABASE, news.OUTPUT, snapshot, utc_stamp(datetime.now(timezone.utc)))
+        if new_sources:
+            write_json(CATALOG, catalog)
+    return candidates, added, new_sources
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", help="Add one publicly available Instagram publication by permalink")
+    args = parser.parse_args()
+    if args.url:
+        try:
+            add_permalink(args.url)
+        except (OSError, ValueError) as error:
+            raise SystemExit(str(error)) from None
+        return
+
     now = datetime.now(timezone.utc)
     day = now.astimezone(MOSCOW).date().isoformat()
     previous = json.loads(RECEIPT.read_text(encoding="utf-8")) if RECEIPT.exists() else {}
@@ -410,13 +493,7 @@ def main():
     now = datetime.now(timezone.utc)
     snapshot = news.load_snapshot(news.DATABASE, news.OUTPUT)
     tagged = hashtag_rows(tag_rows, now, since)
-    catalog, added, new_sources, candidates = add_results([*tagged, *rows], snapshot, news.INSTAGRAM_CATALOG, now, since)
-    if added or new_sources:
-        snapshot.setdefault("fullUpdatedAt", snapshot["updatedAt"])
-        snapshot["updatedAt"] = utc_stamp(now)
-        news.save_snapshot(news.DATABASE, news.OUTPUT, snapshot, utc_stamp(datetime.now(timezone.utc)))
-        if new_sources:
-            write_json(CATALOG, catalog)
+    candidates, added, new_sources = save_results([*tagged, *rows], snapshot, now, since)
     summary = next((row for row in rows if isinstance(row, dict) and row.get("_type") == "summary"), {})
     keyword_receipt = {
         "keywords": len(KEYWORDS),

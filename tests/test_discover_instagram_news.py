@@ -1,3 +1,4 @@
+import json
 import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
@@ -212,3 +213,29 @@ class InstagramDiscoveryTests(unittest.TestCase):
         feeds = {topic: [] for topic in discovery.news.FEED_NAMES}
         discovery.news.append_article(feeds, article)
         self.assertEqual({key for key, items in feeds.items() if items}, {"luzhniki", "aquaparks"})
+
+    def test_public_permalink_recovers_exact_date_and_keeps_adjacent_hashtags(self):
+        code = "DhExample01"
+        url = f"https://www.instagram.com/reel/{code}/?gwp=tracking"
+        published = datetime(2026, 12, 11, 14, tzinfo=timezone.utc)
+        caption = "Будни москвички\n\n#каткимосквы#лужники#коньки"
+        media = {
+            "code": code, "user": {"username": "person", "pk": "123"},
+            "taken_at": int(published.timestamp()), "caption": {"text": caption},
+            "like_count": 119, "comment_count": 11,
+        }
+        page = '<script>' + json.dumps({
+            "xig_polaris_media": {"code": code, "if_not_gated_logged_out": media},
+        }) + '</script>'
+        row = discovery.permalink_row(page, url)
+        article = discovery.parse_result(row, NOW, MIDNIGHT)[-1]
+        self.assertEqual(article["description"], caption)
+        self.assertEqual(article["url"], f"https://www.instagram.com/reel/{code}/")
+        self.assertEqual(article["publishedAt"], "2026-12-11T14:00:00Z")
+        feeds = {topic: [] for topic in discovery.news.FEED_NAMES}
+        discovery.news.append_article(feeds, article)
+        self.assertEqual({name for name, posts in feeds.items() if posts}, {"luzhniki", "rinks"})
+        with self.assertRaises(ValueError):
+            discovery.permalink_row(page, "https://www.instagram.com/reel/OtherPost/")
+        with self.assertRaises(ValueError):
+            discovery.permalink_row(page.replace('"taken_at"', '"timestamp_unavailable"'), url)

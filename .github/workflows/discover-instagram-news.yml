@@ -9,6 +9,11 @@ on:
     - cron: '30 20 * * *'
       timezone: Europe/Moscow
   workflow_dispatch:
+    inputs:
+      post_url:
+        description: Optional direct Instagram link to import
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -33,6 +38,12 @@ jobs:
       - name: Search Instagram publications in the last seven days
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-        run: python3 scripts/discover_instagram_news.py
+          POST_URL: ${{ inputs.post_url }}
+        run: |
+          if [ -n "$POST_URL" ]; then
+            python3 scripts/discover_instagram_news.py --url "$POST_URL"
+          else
+            python3 scripts/discover_instagram_news.py
+          fi
       - name: Publish new posts and verified sources
         run: bash scripts/publish_news_snapshot.sh 'Save daily Instagram search results' .news-store/instagram-discovery.json news-instagram-sources.json
