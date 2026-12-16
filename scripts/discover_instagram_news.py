@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from http.client import HTTPException
+from threading import Event
 from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
@@ -34,14 +35,18 @@ ACTOR = "themineworks~instagram-keyword-posts-scraper"
 HASHTAG_ACTOR = "memo23~instagram-hashtag-scraper"
 MAX_CREDIT = 0.10
 HASHTAG_CREDIT = 0.03
+REELS_CREDIT = 0.04
 SEARCH_TIMEOUT_SECONDS = 12 * 60
 HASHTAG_TIMEOUT_SECONDS = 4 * 60
 LOOKBACK_DAYS = 7
-SEARCH_VERSION = 2
+SEARCH_VERSION = 3
+PROFILE_LOOKBACK_DAYS = 30
+PROFILE_LIMIT = 40
 HASHTAGS = (
     "лужники", "катоклужники", "катоквлужниках", "лужникикаток", "luzhniki",
     "аквалужники", "стадионлужники", "теннислужники", "экскурсиивлужниках",
 )
+REELS_HASHTAGS = ("лужники", "катоклужники", "каткимосквы", "luzhniki")
 QUERY_VARIANTS = {
     **news.INSTAGRAM_LUZHNIKI_ALIASES,
     "катоквмоскве": "каток в Москве",
@@ -131,31 +136,33 @@ def search_today(token, since=None):
 
     since = since or window_start(datetime.now(timezone.utc))
 
-    def search_hashtags():
+    def search_hashtags(hashtags, results_type, credit):
         return run_actor(token, HASHTAG_ACTOR, {
-            "hashtags": HASHTAGS,
-            "resultsType": "recent",
+            "hashtags": hashtags,
+            "resultsType": results_type,
             "maxPostsPerHashtag": 20,
             "postedAfter": utc_stamp(since),
-        }, seconds=HASHTAG_TIMEOUT_SECONDS, credit=HASHTAG_CREDIT, fields=HASHTAG_FIELDS)
+        }, seconds=HASHTAG_TIMEOUT_SECONDS, credit=credit, fields=HASHTAG_FIELDS)
 
-    def safe_result(get_result):
-        try:
-            return get_result()
-        except (KeyError, OSError, ValueError) as error:
-            return [], "ERROR", str(error)
-
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         by_keyword = pool.submit(run_actor, token, ACTOR, {
             "keywords": KEYWORDS,
             "maxPostsPerKeyword": 8,
             "newerThan": since.date().isoformat(),
             "includeRelatedKeywords": False,
             "googleFallback": True,
-        }, seconds=SEARCH_TIMEOUT_SECONDS, credit=round(MAX_CREDIT - HASHTAG_CREDIT, 2),
+        }, seconds=SEARCH_TIMEOUT_SECONDS, credit=round(MAX_CREDIT - HASHTAG_CREDIT - REELS_CREDIT, 2),
             fields=f"{SUMMARY_FIELDS},{POST_FIELDS}")
-        by_tag = pool.submit(search_hashtags)
-        return safe_result(by_keyword.result), safe_result(by_tag.result)
+        by_tag = pool.submit(search_hashtags, HASHTAGS, "recent", HASHTAG_CREDIT)
+        by_reel = pool.submit(search_hashtags, REELS_HASHTAGS, "reels", REELS_CREDIT)
+        return tuple(search_result(future.result) for future in (by_keyword, by_tag, by_reel))
+
+
+def search_result(get_result):
+    try:
+        return get_result()
+    except (KeyError, OSError, ValueError, HTTPException) as error:
+        return [], "ERROR", str(error)
 
 
 def fetch_post_caption(url, handle):
@@ -201,6 +208,67 @@ def hashtag_rows(rows, now, since):
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         return [post for post in pool.map(prepare, rows) if post is not None]
+
+
+def rescan_profiles(snapshot, now, since):
+    cutoff = (now - timedelta(days=PROFILE_LOOKBACK_DAYS)).date().isoformat()
+    recent = sorted(snapshot["feeds"].get("luzhniki", ()), key=lambda post: post["publishedAt"], reverse=True)
+    handles = {}
+    for post in recent:
+        if post["publishedAt"][:10] < cutoff:
+            break
+        if not news.is_instagram_mention(post):
+            continue
+        source = urllib.parse.urlsplit(post.get("sourceUrl") or "")
+        handle = source.path.strip("/").casefold()
+        if source.netloc.casefold() in news.INSTAGRAM_HOSTS and HANDLE.fullmatch(handle):
+            handles[handle] = None
+        if len(handles) >= PROFILE_LIMIT:
+            break
+
+    limited = Event()
+
+    def check(handle):
+        if limited.is_set():
+            return None
+        try:
+            posts, profile = news.instagram_posts(news.fetch_instagram_embed(handle), handle, handle)
+        except urllib.error.HTTPError as error:
+            if error.code == 429:
+                limited.set()
+            return None
+        except (OSError, ValueError, HTTPException):
+            return None
+        profile_id = profile.get("profileId")
+        if not profile_id or profile_id != news.INSTAGRAM_PAGE_IDS.get(handle, profile_id):
+            return None
+        return [
+            {
+                "shortCode": news.instagram_post_address(post["url"])[0],
+                "url": post["url"],
+                "timestamp": post["publishedAt"],
+                "timestampIsExact": True,
+                "ownerUsername": handle,
+                "ownerId": profile_id,
+                "caption": post["description"],
+                "likesCount": post["engagement"].get("reactions"),
+                "commentsCount": post["engagement"].get("comments"),
+                "videoPlayCount": post["engagement"].get("views"),
+            }
+            for post in posts
+            if utc_stamp(since) <= post["publishedAt"] <= utc_stamp(now) and news.is_instagram_mention(post)
+        ]
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = [rows for rows in pool.map(check, handles) if rows is not None]
+    return [row for rows in results for row in rows], len(handles), len(results)
+
+
+def candidate_codes(rows, url_field):
+    return sorted({
+        address[0] for row in rows
+        if isinstance(row, dict) and (address := news.instagram_post_address(row.get(url_field)))
+    })
 
 
 def utc_stamp(value):
@@ -483,17 +551,24 @@ def main():
         print(f"Поиск Instagram за {day} уже выполнен")
         return
     token = os.environ.get("APIFY_TOKEN")
-    if not token:
-        raise SystemExit("Для поиска Instagram требуется APIFY_TOKEN")
     since = window_start(now)
-    try:
-        (rows, keyword_status, keyword_error), (tag_rows, tag_status, tag_error) = search_today(token, since)
-    except (KeyError, OSError, ValueError) as error:
-        raise SystemExit(f"Поиск Instagram остановлен. {error}") from None
-    now = datetime.now(timezone.utc)
     snapshot = news.load_snapshot(news.DATABASE, news.OUTPUT)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        profile_scan = pool.submit(rescan_profiles, snapshot, now, since)
+        try:
+            if not token:
+                raise ValueError("Для поиска Instagram требуется APIFY_TOKEN")
+            keyword, hashtag, reel = search_today(token, since)
+        except (KeyError, OSError, ValueError, HTTPException) as error:
+            keyword = hashtag = reel = ([], "ERROR", str(error))
+        profile_posts, profiles_selected, profiles_checked = profile_scan.result()
+    rows, keyword_status, keyword_error = keyword
+    tag_rows, tag_status, tag_error = hashtag
+    reel_rows, reel_status, reel_error = reel
+    now = datetime.now(timezone.utc)
     tagged = hashtag_rows(tag_rows, now, since)
-    candidates, added, new_sources = save_results([*tagged, *rows], snapshot, now, since)
+    reels = hashtag_rows(reel_rows, now, since)
+    candidates, added, new_sources = save_results([*reels, *tagged, *rows, *profile_posts], snapshot, now, since)
     summary = next((row for row in rows if isinstance(row, dict) and row.get("_type") == "summary"), {})
     keyword_receipt = {
         "keywords": len(KEYWORDS),
@@ -522,6 +597,19 @@ def main():
         "hashtagError": tag_error,
         "hashtagPostsReturned": sum(isinstance(row, dict) and bool(row.get("postUrl")) for row in tag_rows),
         "hashtagPostsInWindow": len(tagged),
+        "reelsHashtags": list(REELS_HASHTAGS),
+        "reelsRunStatus": reel_status,
+        "reelsError": reel_error,
+        "reelsPostsInWindow": len(reels),
+        "profilesSelected": profiles_selected,
+        "profilesChecked": profiles_checked,
+        "profilePostsInWindow": len(profile_posts),
+        "candidatesBySearch": {
+            "keywords": candidate_codes(rows, "url"),
+            "hashtags": candidate_codes(tag_rows, "postUrl"),
+            "reels": candidate_codes(reel_rows, "postUrl"),
+            "profiles": candidate_codes(profile_posts, "url"),
+        },
         "hashtagErrors": sorted({row["error"] for row in tag_rows
                                   if isinstance(row, dict) and isinstance(row.get("error"), str)}),
         "matchedNewPosts": candidates,
@@ -529,7 +617,7 @@ def main():
         "addedSources": new_sources,
     }
     write_json(RECEIPT, receipt)
-    if keyword_error or tag_error:
+    if keyword_error or tag_error or reel_error:
         print("::warning::Один или несколько способов поиска Instagram завершились ошибкой. Причины указаны в отчёте.")
     print(json.dumps(receipt, ensure_ascii=False))
 

@@ -50,15 +50,18 @@ class InstagramDiscoveryTests(unittest.TestCase):
             patch.object(discovery, "run_actor", return_value=([], "SUCCEEDED", None)) as run,
         ):
             discovery.search_today("test", discovery.window_start(NOW))
-        calls = {call.args[1]: call for call in run.call_args_list}
-        self.assertEqual(len(calls), 2)
-        self.assertAlmostEqual(sum(call.kwargs["credit"] for call in calls.values()), 0.1)
-        keyword_call = calls[discovery.ACTOR]
+        calls = run.call_args_list
+        self.assertEqual(len(calls), 3)
+        self.assertAlmostEqual(sum(call.kwargs["credit"] for call in calls), 0.1)
+        keyword_call = next(call for call in calls if call.args[1] == discovery.ACTOR)
         self.assertEqual(keyword_call.kwargs["seconds"], 720)
         self.assertFalse(keyword_call.args[2]["includeRelatedKeywords"])
         self.assertEqual(keyword_call.args[2]["newerThan"], "2026-12-05")
         self.assertEqual(keyword_call.args[2]["maxPostsPerKeyword"], 8)
-        hashtag_input = calls[discovery.HASHTAG_ACTOR].args[2]
+        hashtag_input = next(call.args[2] for call in calls if call.args[2].get("resultsType") == "recent")
+        reels_input = next(call.args[2] for call in calls if call.args[2].get("resultsType") == "reels")
+        self.assertIn("лужники", reels_input["hashtags"])
+        self.assertEqual(reels_input["postedAfter"], "2026-12-04T21:00:00Z")
         self.assertIn("лужники", hashtag_input["hashtags"])
         self.assertEqual(hashtag_input["resultsType"], "recent")
         self.assertEqual(hashtag_input["postedAfter"], "2026-12-04T21:00:00Z")
@@ -239,3 +242,27 @@ class InstagramDiscoveryTests(unittest.TestCase):
             discovery.permalink_row(page, "https://www.instagram.com/reel/OtherPost/")
         with self.assertRaises(ValueError):
             discovery.permalink_row(page.replace('"taken_at"', '"timestamp_unavailable"'), url)
+
+    def test_profile_scan_recovers_new_public_post_from_previously_seen_author(self):
+        snapshot = {"feeds": {"luzhniki": [{
+            "via": "Instagram", "url": "https://www.instagram.com/reel/Seen/",
+            "description": "На катке в Лужниках", "publishedAt": "2026-12-05T12:00:00Z",
+            "sourceUrl": "https://www.instagram.com/person/",
+        }]}}
+        found = {
+            "via": "Instagram", "url": "https://www.instagram.com/p/Missed/",
+            "description": "Будни москвички #каткимосквы#лужники", "publishedAt": "2026-12-11T12:00:00Z",
+            "engagement": {},
+        }
+        with (
+            patch.object(discovery.news, "fetch_instagram_embed", return_value=b"profile") as fetch,
+            patch.object(discovery.news, "instagram_posts", return_value=(
+                [found, {**found, "url": "https://www.instagram.com/p/Generic/", "description": "Обычный пост"}],
+                {"profileId": "123"},
+            )),
+        ):
+            rows, selected, checked = discovery.rescan_profiles(snapshot, NOW, MIDNIGHT)
+        fetch.assert_called_once_with("person")
+        self.assertEqual((selected, checked), (1, 1))
+        self.assertEqual(discovery.candidate_codes(rows, "url"), ["Missed"])
+        self.assertEqual(discovery.parse_result(rows[0], NOW, MIDNIGHT)[0], "person")
