@@ -8,21 +8,24 @@
     const marketing = page === 'marketing.html';
     const updates = page === 'updates.html';
     const feedback = page === 'feedback.html';
-    document.documentElement.dataset.section = aqua ? 'aquaparks' : bsa ? 'bsa' : tennis ? 'tennis' : marketing ? 'marketing' : news ? 'news' : updates ? 'updates' : feedback ? 'feedback' : 'rinks';
+    const reviews = page === 'reviews-overview.html';
+    document.documentElement.dataset.section = aqua ? 'aquaparks' : bsa ? 'bsa' : tennis ? 'tennis' : marketing ? 'marketing' : news ? 'news' : updates ? 'updates' : feedback ? 'feedback' : reviews ? 'reviews' : 'rinks';
     const header = document.querySelector('.topbar');
-    if (!header) return;
+    const anchor = reviews ? document.getElementById('reviews-overview') : header;
+    if (!anchor) return;
     const primary = document.createElement('nav');
     primary.className = 'primary-nav has-sections wrap';
     primary.setAttribute('aria-label', 'Главные разделы');
     const sections = document.createElement('div');
     sections.className = 'primary-sections';
     for (const [label, href, active] of [
-      ['Катки', 'index.html', !aqua && !bsa && !tennis && !marketing && !news && !updates && !feedback],
+      ['Катки', 'index.html', !aqua && !bsa && !tennis && !marketing && !news && !updates && !feedback && !reviews],
       ['Аквакомплексы', 'aquaparks.html', aqua],
       ['БСА', 'bsa.html', bsa],
       ['Дворец тенниса', 'tennis.html', tennis],
       ['Маркетинг', 'marketing.html', marketing],
       ['Новости', 'news.html', news],
+      ['Отзывы', 'reviews-overview.html', reviews],
       ['Обновления', 'updates.html', updates]
     ]) {
       const item = document.createElement('a');
@@ -39,7 +42,7 @@
     feedbackLink.innerHTML = '<span class="feedback-full">Вопросы и предложения</span><span class="feedback-short" aria-hidden="true">Предложения</span>';
     if (feedback) feedbackLink.setAttribute('aria-current', 'page');
     primary.append(feedbackLink);
-    header.before(primary);
+    anchor.before(primary);
     const updatesLink = primary.querySelector('a[href="updates.html"]');
     if (!updates) {
       fetch('updates-data.json', {cache:'no-store'}).then(response => response.ok ? response.json() : null).then(data => {
@@ -55,7 +58,7 @@
         }
       }).catch(() => {});
     }
-    for (const nav of [sections, header.querySelector('nav')]) {
+    for (const nav of [sections, header?.querySelector('nav')]) {
       const current = nav?.querySelector('[aria-current="page"]');
       if (!current || nav.scrollWidth <= nav.clientWidth) continue;
       nav.scrollLeft += current.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - current.clientWidth) / 2;

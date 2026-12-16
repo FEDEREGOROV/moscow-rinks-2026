@@ -163,7 +163,7 @@
 .news-day { margin-bottom: 16px; }
 .news-day-heading { display: flex; align-items: baseline; gap: 9px; margin: 0 0 7px; color: #263f50; font-size: 15px; }
 .news-day-heading span { color: #596e7b; font-size: 12px; font-weight: 500; }
-body[data-news-feed] .news-list, .reviews-hub .news-list {
+body[data-news-feed] .news-list, .reviews-hub .news-list, .reviews-instagram-posts {
   overflow: hidden;
   margin: 0;
   padding: 0;

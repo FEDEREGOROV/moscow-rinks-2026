@@ -1,0 +1,50 @@
+.reviews-overview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.reviews-overview-views { width: fit-content; }
+.reviews-overview-views a {
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #35586d;
+  font-weight: 650;
+  text-decoration: none;
+}
+.reviews-overview-views a:hover,
+.reviews-overview-views a[aria-current] {
+  border-color: #d7e3eb;
+  background: #fff;
+  color: #134b67;
+}
+.reviews-overview-object {
+  display: grid;
+  gap: 4px;
+  width: min(100%, 290px);
+  color: #3d5665;
+  font-size: 13px;
+  font-weight: 650;
+}
+.reviews-overview-object select {
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid #cbd9e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #17364b;
+  font: inherit;
+  font-size: 14px;
+}
+#instagram-mentions-title { margin: 0 0 12px; }
+.reviews-instagram-filters { grid-template-columns: minmax(155px, 1fr) minmax(0, 3fr); }
+.review-venue-name { color: #35586d; font-weight: 650; }
+.reviews-overview .news-toolbar { margin-bottom: 12px; }
+.reviews-instagram-posts .instagram-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.reviews-instagram-more { margin: 12px 0 0; }
+@media (max-width: 520px) {
+  .reviews-instagram-filters { grid-template-columns: minmax(0, 1fr); }
+}

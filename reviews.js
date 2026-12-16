@@ -28,10 +28,12 @@
     [key, document.getElementById(`reviews-chart-${key}`)]));
   const pageSize = 30;
   const venue = document.querySelector('[data-review-venue]')?.dataset;
+  const overview = document.getElementById('reviews-overview-object');
   const yandexCardId = venue?.yandexId || '213700526687';
   const twoGisCardId = venue?.twoGisId;
   const centralRink = 'Каток «Лужники»';
-  const snapshotFile = venue ? `${venue.reviewVenue}-reviews-data.json` : 'reviews-data.json';
+  const venueArchive = id => id === 'rink' ? 'reviews-data.json' : `${id}-reviews-data.json`;
+  const snapshotFile = venueArchive(venue?.reviewVenue || 'rink');
   const providers = { yandex: 'Яндекс Карты', '2gis': '2ГИС' };
   const liveSnapshot = `https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/${snapshotFile}`;
   const liveBranch = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/git/ref/heads/main';
@@ -48,6 +50,7 @@
   const shortDay = new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: '2-digit', timeZone: 'Europe/Moscow' });
   const numberFormat = new Intl.NumberFormat('ru-RU');
   let published = [];
+  const overviewArchives = new Map();
   let personal = [];
   let latestYandexCounter = null;
   let publishedYandexCheck = 0;
@@ -58,7 +61,7 @@
   let selectedCategory = 'total';
   let page = 0;
 
-  const database = new Promise((resolve, reject) => {
+  const database = overview ? null : new Promise((resolve, reject) => {
     const request = indexedDB.open('luzhniki-rink-reviews', 1);
     request.onupgradeneeded = () => request.result.createObjectStore('archives');
     request.onsuccess = () => resolve(request.result);
@@ -156,16 +159,18 @@
   }
 
   function render() {
-    const reviews = mergeReviews(personal, published);
+    const reviews = overview
+      ? published.filter(review => overview.value === 'all' || review.venueId === overview.value)
+      : mergeReviews(personal, published);
     if (yandexArchiveCount) {
       const count = published.filter(review => review.provider === 'yandex').length;
       yandexArchiveCount.textContent = `В архиве сайта ${reviewCount(count)}`;
       yandexArchiveCount.hidden = false;
     }
     const available = sourceFilter === 'all' ? reviews : reviews.filter(review => review.provider === sourceFilter);
-    const hasWidget = sourceFilter !== '2gis' && !reviews.some(review => review.provider === 'yandex');
+    const hasWidget = widgetView && sourceFilter !== '2gis' && !reviews.some(review => review.provider === 'yandex');
     dataView.hidden = available.length === 0;
-    widgetView.hidden = !hasWidget;
+    if (widgetView) widgetView.hidden = !hasWidget;
     empty.hidden = available.length > 0 || hasWidget;
     const period = available.length ? renderChart(available) : null;
     const filterByCategory = selectedCategory !== 'total';
@@ -352,6 +357,12 @@
       platform.className = 'news-platform';
       platform.textContent = providers[review.provider];
       head.append(platform);
+      if (review.venueName) {
+        const venueLabel = document.createElement('span');
+        venueLabel.className = 'review-venue-name';
+        venueLabel.textContent = review.venueName;
+        head.append(venueLabel);
+      }
     }
     const author = document.createElement('span');
     author.className = 'review-item-author';
@@ -397,7 +408,7 @@
     return item;
   }
 
-  function parseArchive(rows, defaultProvider) {
+  function parseArchive(rows, defaultProvider, card = { yandexId: yandexCardId, twoGisId: twoGisCardId }) {
     if (!Array.isArray(rows)) throw new Error('В файле должен быть список отзывов.');
     return rows
       .filter(row => row?._type !== 'info')
@@ -407,10 +418,10 @@
         if (!Object.hasOwn(providers, provider)) {
           throw new Error('Неизвестный источник отзывов.');
         }
-        if (provider === 'yandex' && row?.place_id && String(row.place_id) !== yandexCardId) return [];
-        if (provider === '2gis' && twoGisCardId) {
+        if (provider === 'yandex' && row?.place_id && String(row.place_id) !== card.yandexId) return [];
+        if (provider === '2gis' && card.twoGisId) {
           const firm = row?.url?.match(/\/firm\/(\d+)(?:\/|$)/)?.[1];
-          if (firm && firm !== twoGisCardId) return [];
+          if (firm && firm !== card.twoGisId) return [];
         }
         const record = row?.review_id && !row.author ? {...row, author: row.author_name || 'Без имени'} : row;
         return normalize([record], provider);
@@ -441,19 +452,19 @@
     if (button) chooseSource(button.dataset.provider);
   });
 
-  async function fetchSnapshot(force) {
+  async function fetchSnapshot(force, file = snapshotFile) {
     const revision = String(force ? Date.now() : Math.floor(Date.now() / 60_000));
     if (location.hostname === 'federegorov.github.io') {
       try {
-        const url = new URL(liveSnapshot);
+        const url = new URL(file, liveSnapshot);
         url.searchParams.set('v', revision);
-        const latest = await fetch(url.toString(), { cache: 'no-store' });
+        const latest = await fetch(url.toString(), { cache: 'no-store', signal: AbortSignal.timeout(8000) });
         if (latest.ok) return await latest.json();
       } catch {
         // The published page includes the latest available snapshot as a fallback.
       }
     }
-    const response = await fetch(`${snapshotFile}?v=${revision}`, { cache: 'no-store' });
+    const response = await fetch(`${file}?v=${revision}`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error('Лента недоступна.');
     return response.json();
   }
@@ -616,7 +627,31 @@
     }
   }
 
-  refresh.addEventListener('click', () => refreshPublished(true));
+  async function refreshOverview(force = false) {
+    refresh.disabled = true;
+    syncStatus.textContent = 'Загружаем отзывы об объектах…';
+    const objects = [...overview.options].filter(option => option.value !== 'all');
+    const results = await Promise.allSettled(objects.map(async option => {
+      const snapshot = await fetchSnapshot(force, venueArchive(option.value));
+      const reviews = mergeReviews(parseArchive(snapshot.reviews, 'yandex', option.dataset));
+      overviewArchives.set(option.value, reviews.map(review => ({
+        ...review, venueId: option.value, venueName: option.textContent
+      })));
+    }));
+    published = [...overviewArchives.values()].flat();
+    const unavailable = objects.filter((_, index) => results[index].status === 'rejected');
+    syncStatus.textContent = unavailable.length
+      ? `Не удалось обновить: ${unavailable.map(option => option.textContent).join(', ')}.`
+      : '';
+    render();
+    refresh.disabled = false;
+  }
+
+  refresh.addEventListener('click', () => overview ? refreshOverview(true) : refreshPublished(true));
+  overview?.addEventListener('change', () => {
+    page = 0;
+    render();
+  });
   chartPeriods.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || (filterByPeriod && !selectedDay && chartPeriod === Number(button.value))) return;
@@ -673,9 +708,13 @@
     count.scrollIntoView({ block: 'start' });
   });
   window.reviewToolkit = { csvRows, normalize, sortReviews, reviewCount, renderList };
-  localArchive().then(rows => {
-    personal = rows;
-    render();
-  }).catch(() => {});
-  refreshPublished();
+  if (overview) {
+    refreshOverview();
+  } else {
+    localArchive().then(rows => {
+      personal = rows;
+      render();
+    }).catch(() => {});
+    refreshPublished();
+  }
 })();

@@ -1,7 +1,9 @@
 (() => {
-  const panel = document.querySelector('[data-review-venue]');
-  const yandexId = panel?.dataset.yandexId;
-  if (!/^\d+$/.test(yandexId || '')) return;
+  const panel = document.querySelector('[data-review-venue], [data-reviews-overview]');
+  if (!panel) return;
+  const overview = panel.hasAttribute('data-reviews-overview');
+  const yandexId = panel.dataset.yandexId;
+  if (!overview && !/^\d+$/.test(yandexId || '')) return;
   panel.innerHTML = `
     <div class="news-toolbar">
       <div class="news-views" id="reviews-providers" role="group" aria-label="Источник отзывов">
@@ -10,19 +12,19 @@
         <button type="button" data-provider="2gis" aria-pressed="false">2ГИС</button>
       </div>
       <div class="news-update-actions">
-        <button type="button" id="reviews-refresh" class="news-button news-button-primary">Обновить</button>
+        <button type="button" id="reviews-refresh" class="news-button news-button-primary">${overview ? 'Обновить список' : 'Обновить'}</button>
       </div>
     </div>
-    <p class="news-updated reviews-update-note">Яндекс Карты обновляются ежедневно в 19:00 по Москве. В 2ГИС загружен архив.</p>
+    ${overview ? '' : '<p class="news-updated reviews-update-note">Яндекс Карты обновляются ежедневно в 19:00 по Москве. В 2ГИС загружен архив.</p>'}
     <p id="reviews-sync" class="news-updated reviews-update-note" role="status"></p>
-    <div class="reviews-yandex-badge">
+    ${overview ? '' : `<div class="reviews-yandex-badge">
       <iframe title="Рейтинг объекта в Яндекс Картах" src="https://yandex.ru/sprav/widget/rating-badge/${yandexId}?type=rating" width="150" height="50" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <div>
         <a id="reviews-yandex-total" href="https://yandex.ru/maps/org/${yandexId}/reviews/" target="_blank" rel="noopener noreferrer">Отзывы в Яндекс Картах</a>
         <p id="reviews-yandex-counter" class="reviews-note" hidden></p>
         <p id="reviews-yandex-archive-count" class="reviews-note" hidden></p>
       </div>
-    </div>
+    </div>`}
     <p id="reviews-empty" class="news-empty" hidden>В списке пока нет отзывов из этого источника.</p>
     <div id="reviews-data-view" hidden>
       <section class="news-stats" aria-labelledby="reviews-chart-title">
@@ -89,6 +91,6 @@
         <button type="button" id="reviews-next" class="news-button" aria-controls="reviews-list">Дальше</button>
       </div>
     </div>
-    <div id="reviews-widget-view"><p class="reviews-note">Последние отзывы в виджете Яндекс Карт</p><iframe class="reviews-widget" title="Отзывы об объекте в Яндекс Картах" src="https://yandex.ru/maps-reviews-widget/${yandexId}?comments" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    ${overview ? '' : `<div id="reviews-widget-view"><p class="reviews-note">Последние отзывы в виджете Яндекс Карт</p><iframe class="reviews-widget" title="Отзывы об объекте в Яндекс Картах" src="https://yandex.ru/maps-reviews-widget/${yandexId}?comments" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`}
   `;
 })();
