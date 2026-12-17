@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T16:04:47Z",
+  "updatedAt": "2026-12-17T16:33:52Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -230,6 +230,14 @@
             "forwards": 0,
             "comments": 2
           }
+        },
+        {
+          "url": "https://vestnik-zyablikovo.ru/posts/4853",
+          "date": "2026-12-17T00:00:01+03:00",
+          "source": "Интернет-газета \"Новости. Зябликово\"",
+          "sentiment": "neutral",
+          "title": "Мастер-класс от чемпионки",
+          "platform": "sites"
         },
         {
           "url": "https://t.me/meropriatia/2948",
@@ -8553,7 +8561,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeGZ2RFJmNkZPMzNKTXJTZWNPemVuci1pbm54b3JDOW5MOFJpNVgtRU9aVTVjczB5eWhfWUtnemNOLWFsd0FxMmhHTmdZdjY3eWlkc3V2QW84MERKM2l2UDVFQ3hUQUxwckRSNUgzX19yclUyMjBJeU5BYkV2Uk14QQ?oc=5",
           "date": "2026-11-25T11:00:00+03:00",
-          "source": "TimeOut Москва",
+          "source": "TIMEOUT.RU",
           "sentiment": "neutral",
           "title": "Каток в «Лужниках» откроется 27 ноября | Город | Time Out",
           "platform": "sites"
@@ -8786,6 +8794,14 @@
     "gorky": {
       "news": [
         {
+          "url": "https://www.vremyan.ru/news/618148",
+          "date": "2026-12-17T17:12:00+03:00",
+          "source": "РИА «Время Н»",
+          "sentiment": "neutral",
+          "title": "T2 обеспечил качественной связью главные катки Нижнего Новгорода и других городов Приволжья",
+          "platform": "sites"
+        },
+        {
           "url": "https://t.me/parki_mos/8999",
           "date": "2026-12-17T16:17:20+03:00",
           "source": "Парки Москвы · Telegram @parki_mos",
@@ -8831,7 +8847,7 @@
         },
         {
           "url": "https://ruposters.ru/news/17-12-2026/mosbilet-predlagaet-ustroit-romanticheskii-vecher-katke-parke-imeni-gorkogo",
-          "date": "2026-12-17T00:28:46+03:00",
+          "date": "2026-12-17T00:28:00+03:00",
           "source": "Рупостерс",
           "sentiment": "neutral",
           "title": "\"Мосбилет\" предлагает устроить романтический вечер на катке в парке имени Горького",
@@ -8982,6 +8998,14 @@
             "views": 2570,
             "reactions": 18
           }
+        },
+        {
+          "url": "https://vestnik-tinao.ru/?p=7277",
+          "date": "2026-12-16T08:58:54+03:00",
+          "source": "Вестник ТиНАО",
+          "sentiment": "neutral",
+          "title": "Где провести романтический вечер в атмосфере 1930-х годов",
+          "platform": "sites"
         },
         {
           "url": "https://vm.ru/news/1382417-mosbilet-sobral-idei-dlya-neobychnogo-svidaniya-na-katke-v-parke-gorkogo",
@@ -14772,6 +14796,14 @@
           "platform": "sites"
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBwNzdEWnYwLWI1Ul9fYkMwRHpJNTVTSEpaOFJKUEJhY0xOaEM2M0VlVG04anAwaW1BNy1xZDBYVTIyQzBDc0tkZnNMQQ?oc=5",
+          "date": "2026-12-03T18:00:00+03:00",
+          "source": "Радио Москвы",
+          "sentiment": "neutral",
+          "title": "Елизавета Фокина — про 95-й ледовый сезон в Парке Горького",
+          "platform": "sites"
+        },
+        {
           "url": "https://vk.ru/wall-210645966_4108",
           "date": "2026-12-03T17:46:00+03:00",
           "source": "Подслушано Хамовники | Арбат | Новости Москва · VK @podslushano_afisha_moskva1",
@@ -15660,6 +15692,14 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE05VGU2ZmxIMXlpMFJXb29NX3JqUjVXWm81V1ZpV1JvU2wzSmQ5S1VDV1R3QjZqUjJFNm11X09lUQ?oc=5",
+          "date": "2026-12-17T19:02:44+03:00",
+          "source": "ВДНХ",
+          "sentiment": "neutral",
+          "title": "«Дорожное радио» познакомит слушателей с Чебурашкой на катке ВДНХ",
+          "platform": "sites"
+        },
+        {
           "url": "https://www.m24.ru/news/17122026/977055",
           "date": "2026-12-17T14:25:00+03:00",
           "source": "Москва 24",
@@ -16112,6 +16152,14 @@
           "source": "Newsroom24",
           "sentiment": "neutral",
           "title": "На катке ВДНХ в Москве появились фотобудки, фотостолбик и тир",
+          "platform": "sites"
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3579050",
+          "date": "2026-12-14T15:23:29+03:00",
+          "source": "Агентство «Москва»: культура",
+          "sentiment": "positive",
+          "title": "Фотобудки и тир стали новинками «Звездной зимы» на ВДНХ",
           "platform": "sites"
         },
         {
@@ -17092,7 +17140,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
           "platform": "sites"
@@ -19002,7 +19050,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
           "platform": "sites"
@@ -19802,7 +19850,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE42RU44MlBzMDMzNURIamRYQnZGNzQwWFNGanhUWDZpRXFKd0h3azlXNzJyWWdQc296VnEwcWRiLTVuQQ?oc=5",
           "date": "2026-12-07T20:10:18+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "title": "Оздоровительная программа «Энергия звезд» на Катке ВДНХ",
           "platform": "sites"
@@ -21478,7 +21526,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbHk2MU9QSHV0RV8xTmgzTGIza2J2Vzk3OHU1eV9mWVR5R0pkS0dUbzlFQ0JwSGJsYVdpOEdWY3RkWC1NemZYaGNPN1BMbVZ1M0tINllYbDRNSC1nNkl6ZHAySjczT0hpVlFMRWVUX1gzNFVvSmhwb1huaWV6bHVfN3Frd0xwaGtEbHR1c29CV3ByQQ?oc=5",
           "date": "2026-11-20T11:00:00+03:00",
-          "source": "Интерфакс Россия",
+          "source": "Интерфакс - Россия",
           "sentiment": "neutral",
           "title": "Каток на ВДНХ в Москве откроется 24 ноября",
           "platform": "sites"
@@ -22359,6 +22407,14 @@
             "comments": 0
           },
           "description": "⛸ Бесплатно покататься на коньках можно на Красной площади!\n\nНа ГУМ-катке действуют бесплатные утренние сеансы по будням. Отличная возможность насладиться новогодней атмосферой в самом центре Москвы.\n\n🕐 Расписание бесплатных сеансов:\n\n• 09:00–10:00\n• 10:30–11:30\n• 12:00–13:00\n• 13:30–14:30\n\n📅 До 25 декабря включительно и с 11 января по 28 февраля, кроме 23 февраля и закрытых сеансов.\n\n🎟 Бесплатный билет можно получить только в кассе катка в день посещения, не ранее чем за час до начала сеанса. В одни руки выдают до двух билетов. Онлайн-регистрация не предусмотрена.\n\n💰 Со своими коньками — полностью бесплатно. Прокат взрослых коньков — от 700 ₽, детских — от 350 ₽.\n\n📍 Красная площадь, ГУМ-каток\n\n🚇 м. Охотный Ряд, Площадь Революции\n\n🔗 Актуальное расписание: https://gum-katok.ru/\n\n💬 Напишите «ссылка» или «+» в комментариях — отправим активную ссылку в директ."
+        },
+        {
+          "url": "https://therussiannews.ru/news/zvezdy/soberi-obrazy-zvezd-zimy/",
+          "date": "2026-12-16T14:38:29+03:00",
+          "source": "runews",
+          "sentiment": "neutral",
+          "title": "Собери образы звёзд зимы",
+          "platform": "sites"
         },
         {
           "url": "https://t.me/focus_moda/21109",
@@ -25198,6 +25254,14 @@
           }
         },
         {
+          "url": "https://dzen.ru/a/axg-bnvMRSTJJSF8",
+          "date": "2026-12-08T20:32:48+03:00",
+          "source": "Ангел в Движении Дзен 11:11",
+          "sentiment": "positive",
+          "title": "Бесплатная 🆓 Москва. Центральный рынок. Приходите пить чай ☕️",
+          "platform": "sites"
+        },
+        {
           "url": "https://vk.ru/wall-167733911_479397",
           "date": "2026-12-08T20:30:03+03:00",
           "source": "Москвич Mag · VK @moskvichmag",
@@ -26566,7 +26630,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8yMzVMUklfQ21TMm5zVFlLT0FKRDlGc19BdXlWeGMxMHpnMEZWY1E4ODh4eDBsOF92cEVJYXBBMTlyWFkyQ09nZERQR1hDYVRnRDI3aC1FVE9uQi1CdDBLazlnU19od2RCSTByZWdkUEJnU0tTbWc?oc=5",
           "date": "2026-11-27T11:00:00+03:00",
-          "source": "TimeOut Москва",
+          "source": "TIMEOUT.RU",
           "sentiment": "neutral",
           "title": "ГУМ-Каток откроется 30 ноября | Главное | Time Out",
           "platform": "sites"
@@ -26599,6 +26663,14 @@
           "source": "Новости Менделеевска",
           "sentiment": "neutral",
           "title": "ГУМ-каток на Красной площади откроется 28 ноября",
+          "platform": "sites"
+        },
+        {
+          "url": "https://dzen.ru/a/av3bTeStxTkaCZ5r",
+          "date": "2026-11-18T20:07:06+03:00",
+          "source": "Просто о Москве.",
+          "sentiment": "neutral",
+          "title": "Немного с Красной площади",
           "platform": "sites"
         },
         {
