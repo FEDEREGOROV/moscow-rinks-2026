@@ -7,16 +7,24 @@
   const rinkLinks = [...root.querySelectorAll('.rink-profile-nav a')];
   const views = {overview:'О катке и тарифы', offers:'Акции', reviews:'Отзывы и Instagram', news:'Новости', analytics:'Аналитика'};
   const providers = {yandex:'Яндекс Карты', '2gis':'2ГИС'};
+  const platforms = {all:'Все площадки', sites:'СМИ и сайты', Telegram:'Telegram', VK:'VK', MAX:'MAX', Instagram:'Instagram'};
+  const newsMetrics = {views:'Просмотры', forwards:'Репосты', reactions:'Реакции', comments:'Комментарии'};
   const cached = new Map();
   const calendar = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow'});
   const dateLabel = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', timeZone:'Europe/Moscow'});
   const shortDay = new Intl.DateTimeFormat('ru-RU', {day:'2-digit', month:'2-digit', timeZone:'Europe/Moscow'});
+  const snapshotDate = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', timeZone:'Europe/Moscow'});
   const number = new Intl.NumberFormat('ru-RU');
   const dayLength = 86400000;
+  const refreshDelay = 60000;
   const ratingLabels = {negative:'Негативные · 1–3 ★', neutral:'Без оценки', positive:'Положительные · 4–5 ★'};
   const toneLabels = {negative:'Негативные', neutral:'Нейтральные', positive:'Позитивные'};
   let generation = 0;
   let analyticsObserver;
+  let mentionTimer;
+  let mentionRequest;
+  let mentionRequestAt = 0;
+  let latestMentions;
 
   function node(tag, value = '', className = '') {
     const element = document.createElement(tag);
@@ -58,6 +66,49 @@
     return cached.get(path);
   }
 
+  function fetchMentions() {
+    const now = Date.now();
+    if (mentionRequest && now - mentionRequestAt < refreshDelay) return mentionRequest;
+    mentionRequestAt = now;
+    const read = async path => {
+      const response = await fetch(path, {cache:'no-cache'});
+      if (!response.ok) throw Error('HTTP ' + response.status);
+      return response.json();
+    };
+    const load = async base => {
+      const query = '?t=' + Math.floor(now / refreshDelay);
+      const version = await read(base + 'news-version.json' + query);
+      if (latestMentions?.updatedAt === version.updatedAt) return latestMentions;
+      const snapshot = await read(base + 'rink-mentions.json?v=' + encodeURIComponent(version.updatedAt));
+      if (!snapshot.rinks || !Number.isFinite(Date.parse(snapshot.updatedAt))) throw Error('Неверный формат ленты');
+      if (Date.parse(snapshot.updatedAt) < Date.parse(version.updatedAt)) throw Error('Выгрузка ещё публикуется');
+      if (!latestMentions || Date.parse(snapshot.updatedAt) >= Date.parse(latestMentions.updatedAt)) latestMentions = snapshot;
+      return latestMentions;
+    };
+    const raw = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/';
+    mentionRequest = location.hostname === 'federegorov.github.io' ? load(raw).catch(() => load('')) : load('');
+    return mentionRequest;
+  }
+
+  function watchMentions(token, onSnapshot, onFailure) {
+    let updated = -Infinity;
+    async function refresh() {
+      try {
+        const snapshot = await fetchMentions();
+        const timestamp = Date.parse(snapshot.updatedAt);
+        if (token !== generation || timestamp <= updated) return;
+        onSnapshot(snapshot);
+        updated = timestamp;
+      } catch {
+        if (token === generation && updated === -Infinity) onFailure();
+      }
+    }
+    void refresh();
+    mentionTimer = setInterval(() => {
+      if (!document.hidden) void refresh();
+    }, refreshDelay);
+  }
+
   function dataList(rows) {
     const list = node('dl', '', 'rink-profile-facts');
     for (const [label, value] of rows) {
@@ -91,7 +142,7 @@
       node('h3', 'Официальные источники'), links([['Сайт катка', rink.source], ...profile.links, ...(rink.moreSources || []), ...rink.socials]));
   }
 
-  function itemCard({title, text, label, date, href, rating}) {
+  function itemCard({title, text, label, date, href, rating, linkLabel = 'Открыть источник'}) {
     const article = node('article', '', 'rink-profile-item');
     const heading = node('h4');
     heading.append(href && !text ? external(title, href) : node('span', title));
@@ -99,7 +150,7 @@
     article.append(heading);
     if (info.textContent) article.append(info);
     if (text) article.append(node('p', text, 'rink-profile-text'));
-    if (href && text) article.append(external(label === 'Instagram' ? 'Открыть публикацию в Instagram' : 'Открыть источник', href));
+    if (href && text) article.append(external(linkLabel, href));
     return article;
   }
 
@@ -152,15 +203,11 @@
     button.setAttribute('aria-pressed', String(active));
   }
 
-  function renderDailyFeed({panel, heading, status}, rows, {id, totalLabel, labels, category, empty, renderItem}) {
-    const now = Date.now();
-    const today = Date.parse(calendar.format(now));
+  function renderDailyFeed({panel, heading, status}, rows, {
+    id, totalLabel, labels, category, empty, renderItem, updatedAt, periodOptions = [7, 14, 30], byPlatform = false
+  }) {
     const categories = Object.keys(labels);
-    const records = rows.flatMap(row => {
-      const timestamp = Date.parse(row.date);
-      if (!Number.isFinite(timestamp) || timestamp > now) return [];
-      return [{row, timestamp, day:calendar.format(timestamp), category:category(row)}];
-    }).sort((a, b) => b.timestamp - a.timestamp);
+    let records, today;
     const section = node('section', '', 'news-stats');
     const header = node('div', '', 'news-stats-header');
     const headingBlock = node('div');
@@ -170,6 +217,8 @@
     const period = node('div', '', 'news-stats-period');
     const periods = node('div', '', 'news-stats-period-buttons');
     const totals = node('div', '', 'news-stats-totals');
+    const sources = node('div', '', 'news-stats-period-buttons rink-profile-platforms');
+    const freshness = node('p', '', 'rink-profile-meta');
     const viewport = node('div', '', 'news-stats-viewport');
     const chart = node('div', '', 'news-stats-chart');
     const detail = node('p', '', 'news-stats-detail');
@@ -178,6 +227,7 @@
     let days = 30;
     let selectedDay = '';
     let selectedCategory = 'total';
+    let selectedPlatform = 'all';
     list.id = id + '-list';
     heading.id = id + '-title';
     section.setAttribute('aria-labelledby', heading.id);
@@ -195,12 +245,18 @@
     period.append(node('span', 'Период графика'), periods);
     header.append(headingBlock, period);
     viewport.append(chart);
-    section.append(header, totals, viewport, detail);
+    section.append(header);
+    if (byPlatform) {
+      sources.setAttribute('role', 'group');
+      sources.setAttribute('aria-label', 'Площадки');
+      section.append(sources, freshness);
+    }
+    section.append(totals, viewport, detail);
     status.remove();
     panel.prepend(section);
     panel.append(count, list);
 
-    const periodButtons = [7, 14, 30].map(value => {
+    const periodButtons = periodOptions.map(value => {
       const button = node('button', value + ' дн.');
       button.type = 'button';
       button.setAttribute('aria-controls', list.id);
@@ -213,6 +269,18 @@
       return [value, button];
     });
 
+    const platformButtons = byPlatform ? Object.entries(platforms).map(([key, label]) => {
+      const button = node('button', label);
+      button.type = 'button';
+      button.setAttribute('aria-controls', list.id);
+      button.addEventListener('click', () => {
+        selectedPlatform = key;
+        render();
+      });
+      sources.append(button);
+      return [key, button];
+    }) : [];
+
     const tiles = Object.entries({total:totalLabel, ...labels}).map(([key, label]) => {
       const button = node('button', '', 'news-stats-tile');
       const title = node('span', '', 'news-stats-tile-label');
@@ -222,20 +290,23 @@
       if (key !== 'total') title.append(node('span', '', 'news-stats-key is-' + key));
       title.append(label);
       button.append(title, amount);
+      const metrics = node('span', '', 'news-stats-engagement news-stats-metric-list');
+      if (byPlatform) button.append(metrics);
       button.addEventListener('click', () => {
         selectedCategory = selectedCategory === key ? 'total' : key;
         render();
       });
       totals.append(button);
-      return {key, button, amount};
+      return {key, button, amount, metrics};
     });
 
     reset.addEventListener('click', () => {
       days = 30;
       selectedDay = '';
       selectedCategory = 'total';
+      selectedPlatform = 'all';
       render();
-      periodButtons.at(-1)[1].focus({preventScroll:true});
+      periodButtons.find(([value]) => value === days)[1].focus({preventScroll:true});
     });
 
     const dayText = day => dateLabel.format(new Date(day));
@@ -249,7 +320,9 @@
         return [day, {...emptyCounts}];
       }));
       const dates = [...daily.keys()];
-      const inPeriod = records.filter(record => daily.has(record.day));
+      if (selectedDay && !daily.has(selectedDay)) selectedDay = '';
+      const inPeriod = records.filter(record => daily.has(record.day) &&
+        (selectedPlatform === 'all' || selectedPlatform === record.row.platform));
       for (const record of inPeriod) {
         const counts = daily.get(record.day);
         counts[record.category]++;
@@ -261,11 +334,15 @@
       for (const record of selectedDates) summary[record.category]++;
       const visible = selectedDates.filter(record => selectedCategory === 'total' || record.category === selectedCategory);
       rangeText.textContent = dayText(dates[0]) + ' — ' + dayText(dates.at(-1)) + ' · Москва';
-      reset.hidden = !selectedDay && selectedCategory === 'total' && days === 30;
+      reset.hidden = !selectedDay && selectedCategory === 'total' && selectedPlatform === 'all' && days === 30;
       for (const [value, button] of periodButtons) markPressed(button, value === days);
-      for (const {key, button, amount} of tiles) {
+      for (const [key, button] of platformButtons) markPressed(button, key === selectedPlatform);
+      for (const {key, button, amount, metrics} of tiles) {
         markPressed(button, key === selectedCategory);
         amount.textContent = number.format(summary[key]);
+        if (byPlatform) {
+          renderMetrics(metrics, key === 'total' ? selectedDates : selectedDates.filter(row => row.category === key));
+        }
       }
 
       const firstDraw = chart.dataset.period !== String(days);
@@ -311,14 +388,47 @@
       chart.replaceChildren(axis, plot);
       viewport.scrollLeft = firstDraw ? chart.scrollWidth : scrollLeft;
       activeColumn?.focus({preventScroll:true});
-      const detailDay = selectedDay || dates.findLast(day => daily.get(day).total) || dates.at(-1);
+      const detailDay = selectedDay || dates.at(-1);
       detail.textContent = describe(detailDay, daily.get(detailDay));
       count.textContent = 'В списке ' + number.format(visible.length);
       list.replaceChildren();
       paged(list, visible.map(record => record.row), empty, renderItem);
     }
 
-    render();
+    function replaceRows(newRows, snapshotAt) {
+      const now = Date.now();
+      today = Date.parse(calendar.format(snapshotAt ? new Date(snapshotAt) : now));
+      if (byPlatform && snapshotAt) freshness.textContent = 'Сбор ' + snapshotDate.format(new Date(snapshotAt)) + ' МСК';
+      records = newRows.flatMap(row => {
+        const timestamp = Date.parse(row.date);
+        if (!Number.isFinite(timestamp) || (!snapshotAt && timestamp > now)) return [];
+        return [{row, timestamp, day:calendar.format(timestamp), category:category(row)}];
+      }).sort((a, b) => b.timestamp - a.timestamp);
+      render();
+    }
+    replaceRows(rows, updatedAt);
+    return replaceRows;
+  }
+
+  function renderMetrics(metrics, records) {
+    metrics.replaceChildren(...Object.entries(newsMetrics).map(([key, label]) => {
+      let sum = 0;
+      let measured = 0;
+      for (const {row} of records) {
+        const value = row.engagement?.[key];
+        if (!Number.isFinite(value) || value < 0) continue;
+        sum += value;
+        measured++;
+      }
+      const line = node('span', '', 'news-stats-metric');
+      line.dataset.metric = key;
+      const value = node('span', measured ? number.format(sum) : '—', 'news-stats-metric-amount');
+      const coverage = measured ? `Данные по ${number.format(measured)} из ${number.format(records.length)} публикаций` : 'Нет данных';
+      value.title = coverage;
+      value.setAttribute('aria-label', value.textContent + ' · ' + coverage);
+      line.append(node('span', label, 'news-stats-metric-label'), value);
+      return line;
+    }));
   }
 
   function publicationCategory(row) {
@@ -326,54 +436,76 @@
   }
 
   async function renderReviews(profile, rink, token) {
-    const reviews = loadingPane('Отзывы по дням');
+    const reviewPanes = Object.entries(providers).map(([code, label]) => [code, label, loadingPane('Отзывы по дням · ' + label)]);
     const instagram = loadingPane('Публикации по дням · Instagram');
-    const [reviewResult, mentionResult] = await Promise.allSettled([fetchSnapshot(profile.reviews), fetchSnapshot('rink-mentions.json')]);
-    if (token !== generation) return;
-    if (reviewResult.status === 'fulfilled') {
-      reviews.panel.append(links([['Карточка в Яндекс Картах', profile.yandex], ['Карточка в 2ГИС', profile.twoGis]]));
-      renderDailyFeed(reviews, reviewResult.value.reviews, {
-        id:'rink-daily-reviews', totalLabel:'Всего отзывов', labels:ratingLabels,
-        category:row => Number.isInteger(row.rating) ? (row.rating >= 4 ? 'positive' : 'negative') : 'neutral',
-        empty:'По выбранным условиям отзывов нет.',
-        renderItem(review) {
-          const provider = review.provider || 'yandex';
-          return itemCard({title:review.author || 'Без имени', text:review.text, date:review.date, label:providers[provider],
-            rating:Number.isInteger(review.rating) ? '★'.repeat(review.rating) + ' ' + review.rating + ' из 5' : '',
-            href:review.url || (provider === '2gis' ? profile.twoGis : profile.yandex)});
-        }
-      });
-    } else {
-      reviews.status.textContent = 'Не удалось загрузить сохранённые отзывы.';
-    }
-    if (mentionResult.status === 'fulfilled') {
-      renderDailyFeed(instagram, mentionResult.value.rinks[rink].instagram, {
+    let updateInstagram;
+    watchMentions(token, snapshot => {
+      const posts = snapshot.rinks[rink].instagram;
+      if (updateInstagram) {
+        updateInstagram(posts, snapshot.updatedAt);
+        return;
+      }
+      updateInstagram = renderDailyFeed(instagram, posts, {
         id:'rink-daily-instagram', totalLabel:'Всего публикаций', labels:toneLabels, category:publicationCategory,
-        empty:'По выбранным условиям публикаций в Instagram нет.',
+        empty:'По выбранным условиям публикаций в Instagram нет.', updatedAt:snapshot.updatedAt,
         renderItem:post => itemCard({title:post.source || 'Публикация Instagram', text:post.description, date:post.date,
-          label:'Instagram', href:post.url}),
+          label:'Instagram', href:post.url, linkLabel:'Открыть публикацию в Instagram'}),
       });
-    } else {
+    }, () => {
       instagram.status.textContent = 'Не удалось загрузить публикации Instagram.';
+    });
+
+    try {
+      const snapshot = await fetchSnapshot(profile.reviews);
+      if (token !== generation) return;
+      for (const [code, label, reviews] of reviewPanes) {
+        const providerUrl = code === 'yandex' ? profile.yandex : profile.twoGis;
+        const saved = snapshot.reviews.filter(row => (row.provider || 'yandex') === code);
+        const empty = saved.length ? 'За выбранный период сохранённых отзывов нет.' : 'В нашей базе пока нет отзывов из этого источника.';
+        reviews.panel.append(links([[code === 'yandex' ? 'Открыть в Яндекс Картах' : 'Открыть в 2ГИС', providerUrl]]));
+        renderDailyFeed(reviews, saved, {
+          id:'rink-daily-reviews-' + code, totalLabel:'Всего отзывов', labels:ratingLabels,
+          category:row => Number.isInteger(row.rating) ? (row.rating >= 4 ? 'positive' : 'negative') : 'neutral',
+          periodOptions:rink === 'luzhniki' ? [7, 14, 30, 90] : [7, 14, 30], empty,
+          renderItem:review => itemCard({title:review.author || 'Без имени', text:review.text, date:review.date, label,
+            rating:Number.isInteger(review.rating) ? '★'.repeat(review.rating) + ' ' + review.rating + ' из 5' : '',
+            href:review.url || providerUrl}),
+        });
+      }
+    } catch {
+      if (token === generation) {
+        for (const [, , reviews] of reviewPanes) reviews.status.textContent = 'Не удалось загрузить сохранённые отзывы.';
+      }
     }
   }
 
-  async function renderNews(rink, token) {
-    const news = loadingPane('Публикации по дням · СМИ и сайты');
-    try {
-      const snapshot = await fetchSnapshot('rink-mentions.json');
-      if (token !== generation) return;
-      renderDailyFeed(news, snapshot.rinks[rink].news, {
+  function renderNews(rink, token) {
+    const news = loadingPane('Публикации по дням');
+    let updateNews;
+    watchMentions(token, snapshot => {
+      const rows = snapshot.rinks[rink].news;
+      if (updateNews) {
+        updateNews(rows, snapshot.updatedAt);
+        return;
+      }
+      updateNews = renderDailyFeed(news, rows, {
         id:'rink-daily-news', totalLabel:'Всего новостей', labels:toneLabels, category:publicationCategory,
-        empty:'По выбранным условиям в ленте СМИ публикаций нет.',
-        renderItem:article => itemCard({title:article.title, label:article.source, date:article.date, href:article.url}),
+        empty:'По выбранным условиям публикаций нет.', updatedAt:snapshot.updatedAt, byPlatform:true,
+        renderItem(article) {
+          const label = [platforms[article.platform], article.source].filter(Boolean).join(' · ');
+          if (article.platform === 'Instagram') {
+            return itemCard({title:article.source || 'Публикация Instagram', label:'Instagram', date:article.date,
+              text:article.description || article.title, href:article.url, linkLabel:'Открыть публикацию в Instagram'});
+          }
+          return itemCard({title:article.title, label, date:article.date, href:article.url});
+        }
       });
       const all = node('a', 'Открыть общую ленту новостей');
-      all.href = 'news-rinks.html';
+      all.href = rink === 'luzhniki' ? 'news.html?subtopic=rinks' : 'news-rinks.html';
       news.panel.append(all);
-    } catch {
-      if (token === generation) news.status.textContent = 'Не удалось открыть сохранённую ленту СМИ.';
-    }
+    }, () => {
+      news.status.textContent = 'Не удалось загрузить ленту новостей.';
+    });
   }
 
   function renderAnalytics(token) {
@@ -396,6 +528,7 @@
 
   function render() {
     const token = ++generation;
+    clearInterval(mentionTimer);
     analyticsObserver?.disconnect();
     analyticsObserver = null;
     const query = new URLSearchParams(location.search);
@@ -422,7 +555,7 @@
     if (view === 'overview') renderOverview(selected);
     if (view === 'offers') renderOffers(selected);
     if (view === 'reviews') void renderReviews(selected, rink, token);
-    if (view === 'news') void renderNews(rink, token);
+    if (view === 'news') renderNews(rink, token);
     if (view === 'analytics') renderAnalytics(token);
   }
 

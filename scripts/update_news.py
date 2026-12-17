@@ -34,10 +34,12 @@ from bs4 import BeautifulSoup
 
 if __package__:
     from . import max_news
+    from .export_rink_mentions import COMPETITOR_TOPICS, rink_mentions
     from .news_sentiment import classify_sentiment
     from .news_store import load_snapshot, save_snapshot
 else:
     import max_news
+    from export_rink_mentions import COMPETITOR_TOPICS, rink_mentions
     from news_sentiment import classify_sentiment
     from news_store import load_snapshot, save_snapshot
 
@@ -78,6 +80,7 @@ TABLE_TENNIS = re.compile(r"\bнастольн\w+\s+теннис\w*\b", re.I)
 FEED_NAMES = {
     "luzhniki": "Лужники", "rinks": "катки", "aquaparks": "аквапарки",
     "bsa": "арены и стадионы", "tennis": "теннис", "excursions": "экскурсии",
+    "rink-gorky": "каток Парка Горького", "rink-vdnh": "каток на ВДНХ", "rink-gum": "ГУМ-каток",
 }
 PUBLISHER_FEEDS = (
     ("Москва 24", "https://www.m24.ru/", "https://www.m24.ru/rss.xml"),
@@ -117,6 +120,9 @@ GOOGLE_QUERIES = (
     ("каток Москва when:30d", "rinks"),
     ("катки Москва when:30d", "rinks"),
     ("ледовая площадка Москва when:30d", "rinks"),
+    ("каток Лужники when:30d", "rinks"),
+    ("каток Парк Горького when:30d", "rinks"),
+    ("каток ВДНХ when:30d", "rinks"),
     ("ГУМ-каток when:30d", "rinks"),
     ("аквапарк when:30d", "aquaparks"),
     ("аквакомплекс when:30d", "aquaparks"),
@@ -955,9 +961,12 @@ def backfill_object_feeds(feeds: dict[str, list[dict]]) -> dict[str, list[dict]]
 
 def append_article(feeds: dict[str, list[dict]], article: dict, *, official: bool = False) -> None:
     content = article.pop("matchText", article.get("description") or article["title"])
+    is_instagram = article.get("via") == "Instagram"
+    featured_rinks = rink_mentions(article["title"], content, instagram=is_instagram)
+    competitor_topics = [topic for rink, topic in COMPETITOR_TOPICS.items() if rink in featured_rinks]
     instagram_topic = None
     brand_word = LUZHNIKI_WORD
-    if article.get("via") == "Instagram":
+    if is_instagram:
         brand_word = INSTAGRAM_LUZHNIKI_WORD
         content = instagram_search_text(content)
         instagram_topic = official_instagram_topic(article.get("sourceUrl"))
@@ -966,8 +975,9 @@ def append_article(feeds: dict[str, list[dict]], article: dict, *, official: boo
         topics.append(instagram_topic)
     if official or instagram_topic or brand_word.search(content):
         topics.append("luzhniki")
-    if RINK_WORD.search(content):
+    if competitor_topics or RINK_WORD.search(content):
         topics.append("rinks")
+    topics.extend(competitor_topics)
     if topics and "sentiment" not in article:
         article["sentiment"] = classify_sentiment(content)
     for name in dict.fromkeys(topics):

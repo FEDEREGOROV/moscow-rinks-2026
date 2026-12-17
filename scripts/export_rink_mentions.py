@@ -1,10 +1,10 @@
-"""Publish the last 30 Moscow calendar days of media and Instagram per featured rink."""
+"""Publish the last 30 Moscow calendar days of collected news and Instagram per featured rink."""
 
 import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 if __package__:
@@ -14,14 +14,15 @@ else:
 
 
 MOSCOW = ZoneInfo("Europe/Moscow")
-ICE = r"(?:кат(?:ок|к\w*)|коньк\w*|льд\w*|ледов\w*|skating|rink)"
+ICE = r"(?:кат(?:ок|ка|ку|ке|ки|ков|кам|ками|ках|ком)|коньк\w*|льд\w*|ледов\w*|skating|rink)"
 NAMES = {
     "luzhniki": r"(?:лужник\w*|luzhnik\w*)",
-    "gorky": r"(?:парк\w*\s*(?:имени\s+|им\.?\s+)?горьк\w*|gorky\s*park|gorkypark)",
+    "gorky": r"(?:парк\w*\s*(?:имени\s+|им\.?\s+)?[«„\"]?горьк\w*|gorky\s*park)",
     "vdnh": r"(?:вднх|vdnh|вэдээнха)",
     "gum": r"(?:гум(?:а|е|ом|кат\w*)?|gum(?:katok|rink)?|красн\w+\s+площад\w*)",
 }
 SOCIAL = {"Telegram", "VK", "MAX", "Instagram"}
+COMPETITOR_TOPICS = {"gorky": "rink-gorky", "vdnh": "rink-vdnh", "gum": "rink-gum"}
 TERM_LIMIT = 70
 
 
@@ -34,12 +35,16 @@ ICE_TERM = terms(ICE)
 NAME_TERMS = {key: terms(expression) for key, expression in NAMES.items()}
 OTHER_VDNH = re.compile(r"\b(?:рязанск|тамбовск|уфимск|региональн)\w*\s+вднх\b")
 COMPACT = {
-    "luzhniki": ("катоклужники", "лужникикаток", "luzhnikirink"),
+    "luzhniki": ("катоклужники", "катоквлужниках", "лужникикаток", "luzhnikirink"),
     "gorky": ("катокпаркгорького", "паркгорькогокаток", "gorkyparkicerink"),
     "vdnh": ("катоквднх", "вднхкаток", "vdnhrink"),
     "gum": ("гумкаток", "катокгум", "gumkatok", "gumrink"),
 }
-NEAR = re.compile(r"[.!?⛸\n]|[📍📌]")
+NEAR = re.compile(r"[.!?⛸\n📍📌]|\b\d{1,2}:\d{2}\b")
+CENTRAL_LUZHNIKI = terms(
+    r'(?:кат(?:ок|ка|ку|ке|ки|ков|кам|ками|ках|ком)[\s«»"—–-]+(?:в\s+)?лужник\w*'
+    r'|каток(?:в)?лужник\w*|лужникикаток|luzhnikirink)'
+)
 
 
 def rink_mentions(title, description, *, instagram=False):
@@ -51,11 +56,14 @@ def rink_mentions(title, description, *, instagram=False):
                 found.add(key)
         if instagram and re.search(r"#(?:лужник\w*|luzhnik\w*)\b", text) and re.search(r"#(?:каток|каткимосквы|коньки)\b", text):
             found.add("luzhniki")
+        names = {key: pattern for key, pattern in NAME_TERMS.items() if key not in found and pattern.search(text)}
+        if not names:
+            continue
         for clause in NEAR.split(text):
             ice = list(ICE_TERM.finditer(clause))
             if not ice:
                 continue
-            for key, pattern in NAME_TERMS.items():
+            for key, pattern in names.items():
                 if key in found:
                     continue
                 if any(max(name.start() - cue.end(), cue.start() - name.end()) <= TERM_LIMIT
@@ -74,73 +82,72 @@ def date_at(value):
         return None
 
 
-def media_url(url):
-    try:
-        parts = urlsplit(url)
-    except ValueError:
-        return None
-    if parts.scheme not in {"https", "http"} or not parts.hostname or parts.username or parts.password:
-        return None
-    tracking = {"from", "fbclid", "gclid", "ysclid", "yclid"}
-    params = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True)
-              if key.lower() not in tracking and not key.lower().startswith("utm_")]
-    return urlunsplit((parts.scheme, parts.netloc.lower(), parts.path, urlencode(params), ""))
+def archive_key(article):
+    return article.get("id") or article["url"]
 
 
-def unique_news(rows):
-    by_story = {}
-    for row in rows:
-        source = re.sub(r"^официальный сайт\s+", "", row["source"].casefold())
-        key = (source, row["date"][:10], re.sub(r"\W+", "", row["title"].casefold().replace("ё", "е")))
-        previous = by_story.get(key)
-        if not previous or (urlsplit(previous["url"]).hostname == "news.google.com"
-                            and urlsplit(row["url"]).hostname != "news.google.com"):
-            by_story[key] = row
-    return by_story.values()
+def news_url(article):
+    if article.get("via") == "Instagram":
+        match = publication(article)
+        if not match:
+            return None
+        kind, code = match.groups()
+        return f"https://www.instagram.com/{'reel' if kind == 'reels' else kind}/{code}/"
+    url = article.get("url") or ""
+    parts = urlsplit(url)
+    return url if parts.scheme == "https" and parts.hostname and not parts.username and not parts.password else None
 
 
 def export(snapshot):
     updated = date_at(snapshot["updatedAt"])
     cutoff = updated.date() - timedelta(days=29)
+    feeds = snapshot["feeds"]
+    articles = {archive_key(article): article for posts in feeds.values() for article in posts}
+    luzhniki_news = {archive_key(article) for article in feeds.get("luzhniki", ())}
+    luzhniki_news.intersection_update(archive_key(article) for article in feeds.get("rinks", ()))
+    competitors = {
+        key: {archive_key(article) for article in feeds.get(topic, ())}
+        for key, topic in COMPETITOR_TOPICS.items()
+    }
     rinks = {key: {"news": {}, "instagram": {}} for key in NAMES}
-    for feed in ("rinks", "luzhniki"):
-        for article in snapshot["feeds"].get(feed, ()):
-            when = date_at(article.get("publishedAt"))
-            if not when or not cutoff <= when.date() <= updated.date():
-                continue
-            title = article.get("title") or ""
-            description = article.get("description") or ""
-            source = article.get("source") or ""
-            sentiment = article.get("sentiment") or "neutral"
-            if article.get("via") in SOCIAL:
-                post = publication(article)
-                if not post:
-                    continue
-                kind, code = post.groups()
-                url = f"https://www.instagram.com/{'reel' if kind == 'reels' else kind}/{code}/"
-                for key in rink_mentions(title, description, instagram=True):
-                    bucket = rinks[key]["instagram"]
-                    caption = description or title
-                    saved = bucket.get(code)
-                    if not saved or len(caption) > len(saved["description"]):
-                        permalink = saved["url"] if saved and "/reel/" in saved["url"] else url
-                        bucket[code] = {"url": permalink, "date": when.isoformat(), "source": source,
-                                        "description": caption, "sentiment": sentiment}
-                    elif kind in {"reel", "reels"}:
-                        saved["url"] = url
-                continue
-            url = media_url(article.get("url") or "")
-            if not title or not url:
-                continue
-            for key in rink_mentions(title, description):
-                rinks[key]["news"].setdefault(url, {"url": url, "date": when.isoformat(), "source": source,
-                                                    "title": title, "sentiment": sentiment})
+    for identity, article in articles.items():
+        when = date_at(article.get("publishedAt"))
+        if not when or not cutoff <= when.date() <= updated.date():
+            continue
+        title = article.get("title") or ""
+        url = news_url(article)
+        if not title or not url:
+            continue
+        source = article.get("source") or ""
+        sentiment = article.get("sentiment") or "neutral"
+        description = article.get("description") or ""
+        via = article.get("via")
+        platform = via if via in SOCIAL else "sites"
+        targets = rink_mentions(title, description, instagram=platform == "Instagram")
+        targets.update(key for key, saved in competitors.items() if identity in saved)
+        # Match the main Luzhniki rink view and accept explicit mentions from other feeds.
+        if identity in luzhniki_news or any(CENTRAL_LUZHNIKI.search(field) for field in (title, description)):
+            targets.add("luzhniki")
+        else:
+            targets.discard("luzhniki")
+        if not targets:
+            continue
+        row = {"url": url, "date": when.isoformat(), "source": source, "sentiment": sentiment}
+        news = {**row, "title": title, "platform": platform}
+        if article.get("engagement"):
+            news["engagement"] = article["engagement"]
+        if platform == "Instagram" and description:
+            news["description"] = description
+        for key in targets:
+            rinks[key]["news"][url] = news
+            if platform == "Instagram":
+                rinks[key]["instagram"][url] = {**row, "description": description or title}
     return {
         "updatedAt": snapshot["updatedAt"],
         "rinks": {
             key: {
-                "news": sorted(unique_news(sections["news"].values()), key=lambda row: (row["date"], row["url"]), reverse=True),
-                "instagram": sorted(sections["instagram"].values(), key=lambda row: (row["date"], row["url"]), reverse=True),
+                section: sorted(rows.values(), key=lambda row: (row["date"], row["url"]), reverse=True)
+                for section, rows in sections.items()
             }
             for key, sections in rinks.items()
         },

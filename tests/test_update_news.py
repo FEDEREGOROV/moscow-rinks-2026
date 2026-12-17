@@ -11,12 +11,35 @@ from threading import Event
 from unittest.mock import patch
 from urllib.error import HTTPError
 
+from scripts import export_rink_mentions
 from scripts import news_store
 from scripts import recover_collections
 from scripts import update_news as news
 
 
 class NewsFeedTest(unittest.TestCase):
+    def test_rink_news_uses_archive_memberships_and_full_text_of_new_posts(self):
+        luzhniki = {"id": "luz", "url": "https://t.me/example/1", "title": "Семейный выходной",
+                    "source": "Пример", "publishedAt": "2026-12-17T09:00:00Z", "via": "Telegram",
+                    "sentiment": "positive", "engagement": {"views": 120, "comments": 0}}
+        fresh = {**luzhniki, "id": "gorky", "url": "https://vk.ru/wall-42_1", "via": "VK",
+                 "matchText": "Семейный выходной. Театральный каток в Парке Горького открыл вечерний сеанс."}
+        gum = {**luzhniki, "id": "gum", "url": "https://example.ru/post", "via": "Афиша RSS",
+               "title": "Стартовали продажи билетов на ГУМ-каток"}
+        instagram = {**luzhniki, "id": "vdnh", "url": "https://www.instagram.com/reels/Vdnh/",
+                     "via": "Instagram", "description": "Сходили на #катокВДНХ"}
+        previous = {"luzhniki": [luzhniki], "rinks": [luzhniki], "excursions": [luzhniki, gum, instagram]}
+        batch = {name: [] for name in news.FEED_NAMES}
+        news.append_article(batch, fresh)
+        saved = news.merge_feeds(previous, batch, "2026-11-18")
+        rinks = export_rink_mentions.export({"updatedAt": "2026-12-17T10:29:12Z", "feeds": saved})["rinks"]
+        self.assertEqual(len(rinks["luzhniki"]["news"]), 1)
+        self.assertEqual(rinks["luzhniki"]["news"][0]["engagement"], {"views": 120, "comments": 0})
+        self.assertEqual(rinks["gorky"]["news"][0]["platform"], "VK")
+        self.assertEqual(rinks["gum"]["news"][0]["platform"], "sites")
+        self.assertEqual(rinks["vdnh"]["news"][0]["url"], "https://www.instagram.com/reel/Vdnh/")
+        self.assertEqual(rinks["vdnh"]["instagram"][0]["description"], instagram["description"])
+
     def test_quick_scan_reuses_old_post_and_keeps_a_telegram_overlap(self):
         now = datetime(2026, 12, 11, 12, tzinfo=timezone.utc)
         previous = {"url": "https://t.me/s/channel", "lastPublishedAt": "2026-12-11T09:00:00Z",
