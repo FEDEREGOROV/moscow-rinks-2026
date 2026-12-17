@@ -1,52 +1,53 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T07:42:41Z",
+  "updatedAt": "2026-12-17T09:02:14Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-17T07:06:07Z",
+      "checkedAt": "2026-12-17T09:00:55Z",
       "ok": true,
-      "count": 30
+      "count": 31
     },
     {
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-17T07:06:27Z",
+      "checkedAt": "2026-12-17T09:01:19Z",
       "ok": true,
-      "count": 40
+      "count": 41
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:06:44Z",
-      "ok": true,
-      "count": 68
+      "checkedAt": "2026-12-17T09:01:48Z",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:06:46Z",
+      "checkedAt": "2026-12-17T09:01:50Z",
       "ok": true,
-      "count": 61
+      "count": 62
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:06:47Z",
+      "checkedAt": "2026-12-17T09:01:51Z",
       "ok": true,
-      "count": 74
+      "count": 73
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:06:49Z",
+      "checkedAt": "2026-12-17T09:01:52Z",
       "ok": true,
       "count": 76
     },
@@ -54,7 +55,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:06:50Z",
+      "checkedAt": "2026-12-17T09:01:54Z",
       "ok": true,
       "count": 80
     },
@@ -62,15 +63,15 @@
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:06:52Z",
+      "checkedAt": "2026-12-17T09:01:55Z",
       "ok": true,
-      "count": 47
+      "count": 46
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:06:53Z",
+      "checkedAt": "2026-12-17T09:01:57Z",
       "ok": true,
       "count": 29
     },
@@ -78,7 +79,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:06:54Z",
+      "checkedAt": "2026-12-17T09:02:01Z",
       "ok": true,
       "count": 24
     },
@@ -86,7 +87,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:06:55Z",
+      "checkedAt": "2026-12-17T09:02:02Z",
       "ok": true,
       "count": 6
     },
@@ -94,39 +95,39 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:06:57Z",
+      "checkedAt": "2026-12-17T09:02:03Z",
       "ok": true,
-      "count": 56
+      "count": 57
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:06:58Z",
+      "checkedAt": "2026-12-17T09:02:05Z",
       "ok": true,
-      "count": 33
+      "count": 31
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:07:00Z",
+      "checkedAt": "2026-12-17T09:02:06Z",
       "ok": true,
-      "count": 47
+      "count": 48
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:07:01Z",
+      "checkedAt": "2026-12-17T09:02:08Z",
       "ok": true,
-      "count": 5
+      "count": 6
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:07:03Z",
+      "checkedAt": "2026-12-17T09:02:12Z",
       "ok": true,
       "count": 52
     },
@@ -134,7 +135,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T07:07:06Z",
+      "checkedAt": "2026-12-17T09:02:13Z",
       "ok": true,
       "count": 12
     },
@@ -979439,6 +979440,16 @@
   "feeds": {
     "luzhniki": [
       {
+        "id": "e5d9fbc73724ebec7c4d",
+        "title": "Новогодняя ночь на Катке «Лужники»",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFA0YVFieE1ONF80UTZrZGxac3U4LUx2bWMzbURORXhWb2h6eTJMajcyeXQtMnNsWlZ1QmY4N2gxeEdqaXlMTVgxd0d3WkkwTnE5UDBTZW8wNjNJSlk5eEtwQjRiS3RwV18yTTJkeFVFeFUwMGtLT1JzdlNFOHY?oc=5",
+        "source": "Лужники",
+        "sourceUrl": "https://www.luzhniki.ru",
+        "publishedAt": "2026-12-17T07:17:47Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "23b028209173b2416238",
         "title": "ВАНЯ ДМИТРИЕНКО ГОТОВ ПОЖЕРТВОВАТЬ КАРЬЕРОЙ РАДИ ОТНОШЕНИЙ С АННОЙ ПЕРЕСИЛЬД ❤ В интервью Ксении Собчак певец рассказал, что из-за плотных графиков им с Аней всё сложнее проводить время вместе. Пока Ваня готовился к конц…",
         "url": "https://vk.ru/wall-207553069_652772",
@@ -979535,6 +979546,28 @@
         "publishedAt": "2026-12-17T03:15:00Z",
         "via": "Новости России. Новостной агрегатор smi.today RSS",
         "sentiment": "neutral"
+      },
+      {
+        "id": "0856629cdbd5ee049c48",
+        "title": "Встречайте Новый год на Катке «Лужники»",
+        "url": "https://aqua.luzhniki.ru/news/news/vstrechajte-novyj-god-na-katke-luzhniki/",
+        "source": "Аквакомплекс «Лужники»",
+        "sourceUrl": "https://aqua.luzhniki.ru/",
+        "publishedAt": "2026-12-17",
+        "via": "Аквакомплекс «Лужники» sitemap",
+        "sentiment": "neutral",
+        "sourceModifiedAt": "2026-12-17"
+      },
+      {
+        "id": "e33d9673c2705656b36a",
+        "title": "Встречайте Новый год на Катке «Лужники»",
+        "url": "https://www.luzhniki.ru/news/vstrechajte-novyj-god-na-katke-luzhniki/",
+        "source": "Лужники",
+        "sourceUrl": "https://www.luzhniki.ru/",
+        "publishedAt": "2026-12-17",
+        "via": "Лужники sitemap",
+        "sentiment": "neutral",
+        "sourceModifiedAt": "2026-12-17"
       },
       {
         "id": "569cbcb8f9ca90c28b62",
@@ -1006127,6 +1006160,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "dce394aa22555e2da6c1",
+        "title": "Для горожан подготовили около 500 мероприятий на катках проекта «Зима в Москве»",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9KODhVdTVCbGRyWVlqZnI0S2JLeXZRajdhdFZheDdORUtyZzQtYmZzTlNyaVZCUmVLWWFRUFo0bmZpcFljQWsyb1d2SWg4bFRi?oc=5",
+        "source": "mos.ru",
+        "sourceUrl": "https://www.mos.ru",
+        "publishedAt": "2026-12-17T08:01:01Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "c96ecb8043b3fc81e251",
         "title": "В Кузбассе дороги асфальтируют и зимой. Дирекция автомобильных дорог Кузбасса сообщила, что в регионе подрядчики ведут ямочный ремонт литым асфальтом. Технология позволяет устранять дефекты покрытия в холодный период. Су…",
         "url": "https://t.me/prokopievsk_ru/44016",
@@ -1006381,6 +1006424,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "e5d9fbc73724ebec7c4d",
+        "title": "Новогодняя ночь на Катке «Лужники»",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFA0YVFieE1ONF80UTZrZGxac3U4LUx2bWMzbURORXhWb2h6eTJMajcyeXQtMnNsWlZ1QmY4N2gxeEdqaXlMTVgxd0d3WkkwTnE5UDBTZW8wNjNJSlk5eEtwQjRiS3RwV18yTTJkeFVFeFUwMGtLT1JzdlNFOHY?oc=5",
+        "source": "Лужники",
+        "sourceUrl": "https://www.luzhniki.ru",
+        "publishedAt": "2026-12-17T07:17:47Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "888c765f7372c157e8a7",
         "title": "На главном катке Екатеринбурга изменили цены на билеты — сколько теперь стоит сеанс?",
         "url": "https://www.e1.ru/text/gorod/2026/12/17/76839161/",
@@ -1006403,6 +1006456,16 @@
           "views": 244,
           "reactions": 3
         }
+      },
+      {
+        "id": "c82db78d9d6e419be364",
+        "title": "От катков до кинопарка: куда сходить с 18 по 20 декабря с проектом «Зима в Москве»",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1ubWVfeFRLaHY1MEtGdEdsenYzdnJOY3M5TjVqTk5sa000aHdxRW5XVHBxV0pnSWdRTWViSUI3Y3dVYl9fYnowd0FBajJMbWxu?oc=5",
+        "source": "mos.ru",
+        "sourceUrl": "https://www.mos.ru",
+        "publishedAt": "2026-12-17T07:15:04Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "01415fafa731bf323a9a",
@@ -1010739,6 +1010802,28 @@
           "views": 159,
           "reactions": 3
         }
+      },
+      {
+        "id": "0856629cdbd5ee049c48",
+        "title": "Встречайте Новый год на Катке «Лужники»",
+        "url": "https://aqua.luzhniki.ru/news/news/vstrechajte-novyj-god-na-katke-luzhniki/",
+        "source": "Аквакомплекс «Лужники»",
+        "sourceUrl": "https://aqua.luzhniki.ru/",
+        "publishedAt": "2026-12-17",
+        "via": "Аквакомплекс «Лужники» sitemap",
+        "sentiment": "neutral",
+        "sourceModifiedAt": "2026-12-17"
+      },
+      {
+        "id": "e33d9673c2705656b36a",
+        "title": "Встречайте Новый год на Катке «Лужники»",
+        "url": "https://www.luzhniki.ru/news/vstrechajte-novyj-god-na-katke-luzhniki/",
+        "source": "Лужники",
+        "sourceUrl": "https://www.luzhniki.ru/",
+        "publishedAt": "2026-12-17",
+        "via": "Лужники sitemap",
+        "sentiment": "neutral",
+        "sourceModifiedAt": "2026-12-17"
       },
       {
         "id": "a2fad08490090fa3077c",
@@ -1271560,6 +1271645,17 @@
         }
       },
       {
+        "id": "0856629cdbd5ee049c48",
+        "title": "Встречайте Новый год на Катке «Лужники»",
+        "url": "https://aqua.luzhniki.ru/news/news/vstrechajte-novyj-god-na-katke-luzhniki/",
+        "source": "Аквакомплекс «Лужники»",
+        "sourceUrl": "https://aqua.luzhniki.ru/",
+        "publishedAt": "2026-12-17",
+        "via": "Аквакомплекс «Лужники» sitemap",
+        "sentiment": "neutral",
+        "sourceModifiedAt": "2026-12-17"
+      },
+      {
         "id": "ffba18bf9ec1d0c5bdd4",
         "title": "СОБСТВЕННИК .Посуточно 1комн.кв-ра по адресу: ЭНЕРГЕТИКОВ 3 . Способна разместить до 4 человек . Расположено возле МОСКОВСКОГО рынка , метро \"Яшьлек\" - 2 мин.ходьбы . КОЛ-ВО СПАЛЬНЫХ МЕСТ: 2 + 2 ОБСТАВЛЕНО МЕБЕЛЬЮ : двус…",
         "url": "https://vk.ru/wall-57231406_218880",
@@ -1291049,22 +1291145,6 @@
         "publishedAt": "2026-09-11T19:18:41Z",
         "via": "MAX",
         "sentiment": "positive"
-      },
-      {
-        "id": "7d91bb1e2b1a2152686d",
-        "title": "Добро пожаловать. Ялта. Центр. Низ. Собственник. Коттедж с парковкой для 2х-3х гостей, 5 мин. к Набережной, Приморскому пляжу по ровному. +79780576300. Заселение с 14:00, выезд до 12:00. Одноэтажный, однокомнатный коттед…",
-        "url": "https://vk.ru/wall-13753540_176504",
-        "source": "Отдых в Крыму. Экскурсии по Крыму. аренда жилья. · VK @crimeaexcursion",
-        "sourceUrl": "https://vk.ru/crimeaexcursion",
-        "publishedAt": "2026-09-11T10:42:29Z",
-        "via": "VK",
-        "sentiment": "neutral",
-        "engagement": {
-          "views": null,
-          "reactions": 0,
-          "forwards": 0,
-          "comments": 0
-        }
       }
     ],
     "bsa": [
@@ -1323433,6 +1323513,16 @@
         "sourceUrl": "https://grani21.ru/",
         "publishedAt": "2026-12-14T11:46:04Z",
         "via": "Газета Грани - Чувашская Республика RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "9384f3af516d4f15b88d",
+        "title": "На стадион «Кубка Анны Богалий» заглянула лиса",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRDBFaXlVNGJCdUVwWHJ4S0tDNS1sZW9ZeUFZR19DS3p5Nlpya3psNFdyVTNCdFpzN256TVdzUkhBZnZtek5hcWpPMHBnNGNWQlRDczdELUMySzFtbjBkMDdHMk56X3hmRjA0LTROSlRTeHR0d3NHeWU2c0gySlV3eg?oc=5",
+        "source": "СТОЛИЦА на Онего",
+        "sourceUrl": "https://stolicaonego.ru",
+        "publishedAt": "2026-12-14T11:45:00Z",
+        "via": "Google News RSS",
         "sentiment": "neutral"
       },
       {
@@ -1418062,6 +1418152,16 @@
         "publishedAt": "2026-12-17T07:23:18Z",
         "via": "Последние события в мире RSS",
         "sentiment": "positive"
+      },
+      {
+        "id": "33f7b91dde081151baa4",
+        "title": "Теннисом не интересуется, результатов больше нет. Закат Андрея Рублёва всё ближе",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPYmdIX0lLRTdHQXEwM0h2YUNEdjNzaVpueEdvY3NPUk9DWFJhSkdWUWhfcVBWcldNS3RISEl6ZGJIODF0eWRKd2ZtcUo0YldkQjhYeVRQb2VJXy1OaFNNdGRGSDJ4WFpmbEtGYW9RMjFCSGZ5cHZ5bjYySDJjeDBFMDRESmNRUTFMd3hxNmlZM0FlV3JWUXM2bFZfcDFSaldtd1Bnc050ZzFqSVMxRld2ZnhSNmlvNE1EclZKYVdpYw?oc=5",
+        "source": "Советский спорт",
+        "sourceUrl": "https://www.sovsport.ru",
+        "publishedAt": "2026-12-17T07:20:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "a9c38ad9d344a608a5db",
