@@ -32,6 +32,7 @@
   const format = new Intl.NumberFormat('ru-RU');
   const percentage = new Intl.NumberFormat('ru-RU', {style:'percent', maximumFractionDigits:1});
   const shortTime = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', timeZone:'Europe/Moscow'});
+  const reportDate = new Intl.DateTimeFormat('ru-RU', {dateStyle:'medium', timeZone:'Europe/Moscow'});
   const moscowCalendar = new Intl.DateTimeFormat('sv-SE', {year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',timeZone:'Europe/Moscow',hourCycle:'h23'});
   const refreshAfter = 5 * 60 * 1000;
   let campaigns = [];
@@ -43,6 +44,7 @@
   let deleting = false;
   let writeGeneration = 0;
   let activeRequest;
+  let reportPoll;
   let checkedAt = 0;
   let initialized = false;
 
@@ -314,7 +316,11 @@
     conversionHeading.hidden = !showConversion;
     const updated = $('campaign-updated');
     updated.hidden = !data.updatedAt;
-    if (data.updatedAt) updated.textContent = 'Обновлено ' + shortTime.format(new Date(data.updatedAt)) + ' МСК';
+    if (data.updatedAt) {
+      const end = new Date(data.to);
+      const coverage = Number.isFinite(end.getTime()) ? 'Данные по ' + reportDate.format(end) + ' · ' : '';
+      updated.textContent = coverage + 'Обновлено ' + shortTime.format(new Date(data.updatedAt)) + ' МСК';
+    }
     const goal = Number.isFinite(data.totals.goalVisits);
     $('campaign-goal-total').hidden = !goal;
     if (goal) {
@@ -324,6 +330,7 @@
     const notes = [];
     if (data.sampled) notes.push('Данные по выборке' + (data.sampleShare > 0 ? ' (' + percentage.format(data.sampleShare) + ')' : ''));
     if (data.goalUnavailable) notes.push('Метрика не приняла ID цели. Проверьте его в настройках счётчика.');
+    if (data.purchaseUnavailable) notes.push('Метрика не вернула данные о покупках.');
     if (hasReusedSocialLink(item)) notes.push('Эта UTM-ссылка есть и в другой карточке. Метрика учитывает переходы по ней вместе.');
     $('campaign-sampling').hidden = !notes.length;
     $('campaign-sampling').textContent = notes.join(' · ');
@@ -384,7 +391,8 @@
     report.hidden = false;
   }
 
-  async function loadReport({preserve = false} = {}) {
+  async function loadReport({preserve = false, retryUntil = Date.now() + 50000} = {}) {
+    clearTimeout(reportPoll);
     activeRequest?.abort();
     const item = current();
     if (!preserve) {
@@ -408,15 +416,25 @@
     const request = new AbortController();
     activeRequest = request;
     refresh.disabled = true;
-    status.textContent = 'Открываем сохранённый отчёт…';
+    status.textContent = 'Проверяем данные Метрики…';
     try {
       let offset = 1;
       let firstPage;
       const sources = new Map();
       while (offset) {
-        const query = new URLSearchParams({report:'campaign', venue:item.venue, campaignId:item.id, scope, period:'lifetime', offset});
+        const query = new URLSearchParams({report:'campaign', venue:item.venue, campaignId:item.id, scope, period:'lifetime', fresh:'1', offset});
         const data = await api('/api/metrica?' + query, {signal:request.signal});
         if (request.signal.aborted) return;
+        const refreshState = data.state || data.refreshState;
+        if (data.campaignId === item.id && refreshState === 'refreshing' && Date.now() < retryUntil) {
+          reportPoll = setTimeout(() => {
+            if (!document.hidden && form.hidden) void loadReport({preserve:true, retryUntil});
+          }, 4000);
+        }
+        if (data.campaignId === item.id && ['refreshing', 'unavailable'].includes(data.state)) {
+          status.textContent = data.state === 'refreshing' ? 'Загружаем статистику из Метрики…' : 'Метрика пока недоступна. Повторите проверку позже.';
+          return;
+        }
         if (data.campaignId === item.id && data.state === 'unconfigured') {
           status.textContent = 'Для этой подборки ссылок нет однозначной UTM-разметки.';
           return;
@@ -441,7 +459,8 @@
         offset = data.nextOffset;
       }
       renderReport(firstPage, [...sources.values()]);
-      status.textContent = '';
+      status.textContent = firstPage.refreshState === 'refreshing' ? 'Запрашиваем свежие данные. Пока показана последняя выгрузка.' :
+        firstPage.refreshState === 'unavailable' ? 'Метрика пока недоступна. Показана последняя выгрузка.' : '';
     } catch (error) {
       if (!request.signal.aborted) status.textContent = error.name === 'TimeoutError' || error.name === 'TypeError'
         ? 'Нет связи с хранилищем отчётов. Попробуйте ещё раз.' : error.message;
@@ -773,7 +792,7 @@
       remove.disabled = false;
     }
   });
-  refresh.addEventListener('click', () => void loadList({preserve:true}));
+  refresh.addEventListener('click', () => void loadReport({preserve:true}));
 
   function autoRefresh() {
     if (initialized && !document.hidden && form.hidden && !activeRequest && Date.now() - checkedAt >= refreshAfter) {
