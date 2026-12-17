@@ -1,6 +1,15 @@
 {
   "reviews": [
     {
+      "provider": "yandex",
+      "review_id": "3sIvZPfSemDvL_VVQ3UaI2Z-QJ5BFI_t",
+      "rating": 3,
+      "date": "2026-12-17T15:25:57.458000+00:00",
+      "author": "Вера Х.",
+      "text": "Большой каток,  очень много людей , плохой лед",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
       "provider": "2gis",
       "review_id": "330908259",
       "rating": 5,
@@ -5795,16 +5804,16 @@
     }
   ],
   "yandexWidget": {
-    "reviewCount": 610,
-    "checkedAt": "2026-12-16T22:50:40+00:00",
-    "change": 2
+    "reviewCount": 613,
+    "checkedAt": "2026-12-17T20:12:20+00:00",
+    "change": 3
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-17T10:08:14+00:00"
+      "checkedAt": "2026-12-17T20:12:18+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-17T10:11:40+00:00"
+      "checkedAt": "2026-12-17T20:12:20+00:00"
     }
   }
 }

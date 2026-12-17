@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "HHOmlgcDIL8oBeg4CeYHC3-6rRV77V",
+      "rating": 5,
+      "date": "2026-12-17T18:12:03.859000+00:00",
+      "author": "Дмитрий Титаренко",
+      "text": "Всё супер, спасибо. Кто то работает для этой красоты, а кто то ради этой красоты. Работаем!!! 🫡",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "BGaYTkAQB_C1IrY87wqJElF1dEFe8MHHp",
       "rating": 5,
       "date": "2026-12-16T20:40:04.370000+00:00",
@@ -291,10 +300,10 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-17T10:07:26+00:00"
+      "checkedAt": "2026-12-17T20:13:27+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-17T10:11:40+00:00"
+      "checkedAt": "2026-12-17T20:13:30+00:00"
     }
   }
 }
