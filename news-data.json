@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T11:32:45Z",
+  "updatedAt": "2026-12-17T13:02:23Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-17T10:55:15Z",
+      "checkedAt": "2026-12-17T13:01:13Z",
       "ok": true,
       "count": 31
     },
@@ -14,7 +14,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-17T10:55:39Z",
+      "checkedAt": "2026-12-17T13:01:31Z",
       "ok": true,
       "count": 41
     },
@@ -22,7 +22,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:01Z",
+      "checkedAt": "2026-12-17T13:01:48Z",
       "ok": true,
       "count": 66
     },
@@ -30,15 +30,15 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:03Z",
+      "checkedAt": "2026-12-17T13:01:50Z",
       "ok": true,
-      "count": 63
+      "count": 62
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:04Z",
+      "checkedAt": "2026-12-17T13:01:51Z",
       "ok": true,
       "count": 73
     },
@@ -46,7 +46,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:06Z",
+      "checkedAt": "2026-12-17T13:01:53Z",
       "ok": true,
       "count": 78
     },
@@ -54,23 +54,23 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:07Z",
+      "checkedAt": "2026-12-17T13:01:54Z",
       "ok": true,
-      "count": 78
+      "count": 80
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:09Z",
+      "checkedAt": "2026-12-17T13:01:56Z",
       "ok": true,
-      "count": 46
+      "count": 47
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:17Z",
+      "checkedAt": "2026-12-17T13:02:04Z",
       "ok": true,
       "count": 29
     },
@@ -78,15 +78,15 @@
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:18Z",
+      "checkedAt": "2026-12-17T13:02:12Z",
       "ok": true,
-      "count": 24
+      "count": 25
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:22Z",
+      "checkedAt": "2026-12-17T13:02:13Z",
       "ok": true,
       "count": 6
     },
@@ -94,7 +94,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:23Z",
+      "checkedAt": "2026-12-17T13:02:15Z",
       "ok": true,
       "count": 59
     },
@@ -102,31 +102,31 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:25Z",
+      "checkedAt": "2026-12-17T13:02:16Z",
       "ok": true,
-      "count": 29
+      "count": 28
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:27Z",
+      "checkedAt": "2026-12-17T13:02:18Z",
       "ok": true,
-      "count": 49
+      "count": 46
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:28Z",
+      "checkedAt": "2026-12-17T13:02:19Z",
       "ok": true,
-      "count": 6
+      "count": 4
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:29Z",
+      "checkedAt": "2026-12-17T13:02:21Z",
       "ok": true,
       "count": 53
     },
@@ -134,9 +134,9 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:31Z",
+      "checkedAt": "2026-12-17T13:02:22Z",
       "ok": true,
-      "count": 12
+      "count": 10
     },
     {
       "url": "https://www.instagram.com/aqua.luzhniki/",
@@ -980267,15 +980267,15 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:12Z",
+      "checkedAt": "2026-12-17T13:01:57Z",
       "ok": true,
-      "count": 40
+      "count": 41
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9F%D0%B0%D1%80%D0%BA+%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Парк Горького when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:14Z",
+      "checkedAt": "2026-12-17T13:01:59Z",
       "ok": true,
       "count": 35
     },
@@ -980283,9 +980283,9 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%92%D0%94%D0%9D%D0%A5+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток ВДНХ when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-17T10:56:15Z",
+      "checkedAt": "2026-12-17T13:02:00Z",
       "ok": true,
-      "count": 50
+      "count": 45
     }
   ],
   "feeds": {
@@ -1007398,6 +1007398,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "fbc91a7eca369c813178",
+        "title": "Александр Энберт назвал лучшие катки Москвы для любительского катания",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA4SHhXbXZ6YW9uUnUyYTdvbzBOeGlCM0U0aGgwTnJlaWJ6Rk44RjZ5MkVYTE9TaUZnRnFSM2N4ZTlSaWQ5Q1FiS085a3k0LUlsY1lxY3FUeXZWeXJ3S1o5Qm9LUEpoVlZa?oc=5",
+        "source": "Newsroom24",
+        "sourceUrl": "https://newsroom24.ru",
+        "publishedAt": "2026-12-17T11:39:03Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "7e94d76e22c9b42bf04c",
         "title": "Два билета + коньки в Алмаз, Катание на льду 1000р за все, нет возможности прийти в этот день",
         "url": "https://vk.ru/wall-77612989_56282",
@@ -1009145,6 +1009155,16 @@
         }
       },
       {
+        "id": "5aee561fd19c4c4cd436",
+        "title": "Сколько стоит билет на каток на Нижегородской ярмарке: смотрим цены",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQckNFYkFhcmI0alpmWXhHSGNGVTVDLXFOOElpSzh5R0RPUlJ3ZGJRT21BTWhtcm5kN2Y3VEM3SEJmclFSeUZneGF1TkhOeVEwQndibEVZTkVWazdJNWpxLUpJbjF0NlFOZ2JMSnV4MFZSbEtEdE1YbUowQmtuQkZ1cy1JcUZJXzRraXZMc2RhdDZmbXBRV0UzRzg1RlVSTHBnb2JNRjg2OA?oc=5",
+        "source": "В городе N",
+        "sourceUrl": "https://www.vgoroden.ru",
+        "publishedAt": "2026-12-17T09:07:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "f1b8e9051233bf2b6409",
         "title": "На Ставрополье обновили дороги к местам новогодних гуляний",
         "url": "https://kavkaz.mk.ru/social/2026/12/17/na-stavropole-obnovili-dorogi-k-mestam-novogodnikh-gulyaniy.html",
@@ -1009549,6 +1009569,16 @@
           "forwards": 0,
           "comments": 0
         }
+      },
+      {
+        "id": "625462d416f99695bff4",
+        "title": "Зимой — каток, летом — футбол и баскетбол: новые площадки на...",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZnRQOGlycVZfcTNlUWV6UzFWN3BWb0kxemJJVVE4R0NlcjlBOExpRlNDYzlXMDB5OVRyMkZVNm5fbFl3ZEFPbEtfOWJCeWVnNFBtbEVKdUN0emhRZFFFa3dEYTRtejloTDJoUlVDQzdyaUFFT0x4RTJycTJUQ1dGTWxJSU95VjNpc1JPNWxqbHNuZks2Tk01MlRvMVFIZnJpVHpLQ9IBqgFBVV95cUxNeHduZ2dDTXItUlJKRHJrb0VCYzhtOHAtUnRsd0drWnB2Z1NDVGllZ1NJVlJxc29nTXVhaFJzQ29GaTgzSU1nbmUtQlFTRlBibkNrb3VPNExDSV9DMDRFMmRxUHFjcWhRZFVtaVZjVElxdnJwbDBubmkyMktDN3VuS2RMS211d19UQWZ0YzdWZGNUNGpQekJsdGw5MGdFS0JhWkpWcXpCSHlRZw?oc=5",
+        "source": "moydom.moscow",
+        "sourceUrl": "https://moydom.moscow",
+        "publishedAt": "2026-12-17T08:58:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "d4a0dbdbcdfc644cff1d",
@@ -1278662,6 +1278692,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "07988d2298e212cc356f98cffadd611c93833186b31b47ea284de5b0be6a0dcb",
+        "title": "Открытие 95-го ледового сезона в Парке Горького пройдет 4 декабря в формате бала-маскарада",
+        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxON3NUVEs5dzgxbjBmUEc4eVpxYm5ZT25MNjlyb0QyTTRZQjRpRmtyZjNhS1ZJYkVjNUVOOWQ3dHh4UXZoTVEtbnZjOFRpRk13dG8zNXJ6LXBpT0VNOWJNQUhhSWcyZ1QwZm5pSkpJWG1zZVNrY3lTZW1GSkZVcGlyWTlxcUYyNldlWEpxY0ZGWk00YnRCNEdHYzVHQ0otWWRSY1VtRWhyb0VxUXJZX2U2UHA0YW5uU2ptWTA0Sm1uMnBIMVo5WTR1VjB3NXQ4UQ?oc=5",
+        "source": "Интерфакс Россия",
+        "sourceUrl": "https://www.interfax-russia.ru",
+        "publishedAt": "2026-11-18T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "0a25595727ab297b6715",
         "title": "Каток на Северном речном вокзале Москвы откроется 20 ноября",
         "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOd05CbmJQMDNnMTFYcHVuRXoyY0JGdHhIbjF3RjVaWmxOcGc4cXh0eGI3Y3YzUF9hcVFidm4wMF9rbGZWM2R3YURwR2YzbUV2OG9VUWF6WERKLWdrRjRoSjVVcUNNbW5ZcnRPeFdfblpKT0IwRzNEUWo3OTBrUHk2UW5PajN1ZVR3bmppU1pCQy1FQ1Rob2M1Nmp4ZXotYzFv?oc=5",
@@ -1299041,6 +1299081,36 @@
         "sentiment": "neutral"
       },
       {
+        "id": "6055f60a3f02073d077d",
+        "title": "«Стадион „Спартак“» продолжает строительство Клубного города на реке «Примавера»",
+        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPYjNBazBCUVlZa3gyZzlnN3dRYmtwZ1VBMzZoV2tIZkh0aDNLZU9yLWgwS1lNeU5BU202MUk4QlBWZm1EamdlWWlJM0JyU0Nlcm9QaWFxQ0tJQUhuN0M0T3hEQXlFeENJSTNXelI2ajZqcWRTcnl1NVNnQmVNa3F5QUxlLXlGSjR4dFdGaHFydGc5emJldWxzcFpwRDd4cElERDNlblVFX3M2TW5ISHNUU3RoWS1CLUI3QXNBY3BLaWpOY0xicVNrc3JCNnp3YWMzckQw?oc=5",
+        "source": "Эксперт",
+        "sourceUrl": "https://expert.ru",
+        "publishedAt": "2026-12-17T12:25:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "359a63e0e37cd1588f6f",
+        "title": "Параметры КРТ территории стадиона «Водник» утвердили в Нижнем Новгороде",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNSllWeWd1cmVielNRWm1PRWcyY0hUTW5ucFpuRWVxT3FvT0RQSGc1TFZPVThVNEJxTjJCc0pMby1BVW5teVB2MW8xMDFoUDJ5aGFVcnhQZFJVUWtyaTgxVnFzWUl1R3JqbWJMakNsaDRkWHBMVFJ0SGtvQUNrM3RLTEhIOGp0bjh6aVlNU09BeS1TR3ZfU05ISjNnZC0?oc=5",
+        "source": "Живем в Нижнем",
+        "sourceUrl": "https://livennov.ru",
+        "publishedAt": "2026-12-17T12:11:47Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "71bc2efb2585ec4cf669",
+        "title": "В 2027 году в Кургане построят два мини-стадион у школ",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5nNFM3cEw5bHVIS203dEhNUFptelZOQ0Y2bzB3X1lTT0JYNktKRl9YU0JubnhESzFmQ01SbEJvdXpFMTVrdkxPeWFDOEE5T3FtVTVyQm1fbTNEa3phXzJRQnVXMGJGVENfY2ZSckt5SUNMTVlQRkRTdGpieFVNUQ?oc=5",
+        "source": "Медиахолдинг Новый мир",
+        "sourceUrl": "https://nm45.ru",
+        "publishedAt": "2026-12-17T12:11:21Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "0f550f82926c3176180a",
         "title": "Астраханцев вновь приглашают собрать автомобильную новогоднюю ёлку",
         "url": "https://budni-tv.ru/news/vdohnovenie/astrahanczev-vnov-priglashayut-sobrat-avtomobilnuyu-novogodnyuyu-yolku.html",
@@ -1301640,6 +1301710,16 @@
         "sourceUrl": "https://zttim.ru/",
         "publishedAt": "2026-12-17T07:13:48Z",
         "via": "сайт общественно-политической газеты \"Знамя труда\" Тимашевского района Краснодарского края RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "46850752ce7274621eb0",
+        "title": "19 декабря оренбуржцы смогут опробовать лед на стадионе «Оренбург»",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQXJPdXRCYzNibG5NelBySkpVcTh6SlUxX2ZDd3IwekExSTJVSk9ldEZweGdkZ0xjVS1lMUxUR0V1ZHVfUnZYaGVDWV9VdnFlM2ZzLTRJTk1VRThLaG9DLUJNb2F5eV8tUjNWc2NrVUZTVVlSaEhkbzV2QWVPX255RUh0NzM4MEdvU3ZONnZ6V19kbk5W?oc=5",
+        "source": "RIA56",
+        "sourceUrl": "https://ria56.ru",
+        "publishedAt": "2026-12-17T07:13:37Z",
+        "via": "Google News RSS",
         "sentiment": "neutral"
       },
       {
@@ -1429229,6 +1429309,16 @@
         "sourceUrl": "https://developmentmedia.ru/",
         "publishedAt": "2027-06-01T07:00:53Z",
         "via": "Девелопмент Медиа RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "f2aa877840dfd3261f35",
+        "title": "Чемпионка Санкт-Петербурга Нелли Иванова стремится к покорению новых высот в теннисе",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd2dyRXA4UDM2dVNtYzZOajRub080eEExYXJqX2lVNFJZTTk3TXBoMHJHem9wTTN3UVNOOXJHam5adjVmcl9kbjdYYTdVaXJ6SkxINm5FRmlWRHFIcl9sZnZsSlhmbmVzQW1ja1VSZmRGcFM4OXMtdFAzM3VCQTdKRktnQ21BbER3Ri1QQlFRTzRmQ21kR09Za3JvcFRWdzN2eGRxUUJQQ0JXbDIwUWxtM0lLWWROSkY0VFpMa3FNcw?oc=5",
+        "source": "Федерация тенниса России",
+        "sourceUrl": "https://tennis-russia.ru",
+        "publishedAt": "2026-12-17T11:22:14Z",
+        "via": "Google News RSS",
         "sentiment": "neutral"
       },
       {
@@ -1743096,6 +1743186,16 @@
         "source": "Московская правда",
         "sourceUrl": "https://mospravda.ru",
         "publishedAt": "2026-11-25T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "07988d2298e212cc356f98cffadd611c93833186b31b47ea284de5b0be6a0dcb",
+        "title": "Открытие 95-го ледового сезона в Парке Горького пройдет 4 декабря в формате бала-маскарада",
+        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxON3NUVEs5dzgxbjBmUEc4eVpxYm5ZT25MNjlyb0QyTTRZQjRpRmtyZjNhS1ZJYkVjNUVOOWQ3dHh4UXZoTVEtbnZjOFRpRk13dG8zNXJ6LXBpT0VNOWJNQUhhSWcyZ1QwZm5pSkpJWG1zZVNrY3lTZW1GSkZVcGlyWTlxcUYyNldlWEpxY0ZGWk00YnRCNEdHYzVHQ0otWWRSY1VtRWhyb0VxUXJZX2U2UHA0YW5uU2ptWTA0Sm1uMnBIMVo5WTR1VjB3NXQ4UQ?oc=5",
+        "source": "Интерфакс Россия",
+        "sourceUrl": "https://www.interfax-russia.ru",
+        "publishedAt": "2026-11-18T08:00:00Z",
         "via": "Google News RSS",
         "sentiment": "neutral"
       },
