@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-17T11:31:27Z",
+  "updatedAt": "2026-12-17T11:32:16Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://filimonkovsky-smi.ru/posts/7980",
+          "date": "2026-12-17T14:00:00+03:00",
+          "source": "Наш Филимонковский сегодня",
+          "sentiment": "neutral",
+          "title": "Мастер-класс от звезды фигурного катания пройдет в «Лужниках»",
+          "platform": "sites"
+        },
         {
           "url": "https://vk.ru/wall-29357706_18620",
           "date": "2026-12-17T11:33:42+03:00",
@@ -15518,7 +15526,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTFBFdmxKXzVXLWdrTkZ0RUhqNmxNTkk4NDFWNEd6WUtHRGhWbHpwMl9NaWRKc2llSVpmNU5PLTBn?oc=5",
           "date": "2026-12-17T13:02:40+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "title": "«Дорожное радио» познакомит слушателей с Чебурашкой на катке ВДНХ",
           "platform": "sites"
