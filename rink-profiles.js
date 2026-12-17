@@ -10,6 +10,11 @@
   const cached = new Map();
   const calendar = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow'});
   const dateLabel = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', timeZone:'Europe/Moscow'});
+  const shortDay = new Intl.DateTimeFormat('ru-RU', {day:'2-digit', month:'2-digit', timeZone:'Europe/Moscow'});
+  const number = new Intl.NumberFormat('ru-RU');
+  const dayLength = 86400000;
+  const ratingLabels = {negative:'Негативные · 1–3 ★', neutral:'Без оценки', positive:'Положительные · 4–5 ★'};
+  const toneLabels = {negative:'Негативные', neutral:'Нейтральные', positive:'Позитивные'};
   let generation = 0;
   let analyticsObserver;
 
@@ -51,21 +56,6 @@
       }));
     }
     return cached.get(path);
-  }
-
-  function range() {
-    const to = calendar.format(new Date());
-    const from = new Date(Date.parse(to + 'T00:00:00Z') - 29 * 86400000).toISOString().slice(0, 10);
-    return {from, to};
-  }
-
-  function periodRows(rows, {from, to}) {
-    return rows.filter(row => {
-      const timestamp = Date.parse(row.date);
-      if (!Number.isFinite(timestamp) || timestamp > Date.now()) return false;
-      const date = calendar.format(timestamp);
-      return date >= from && date <= to;
-    }).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   }
 
   function dataList(rows) {
@@ -148,62 +138,236 @@
     }
   }
 
-  function dateRangeLabel(window) {
-    return dateLabel.format(new Date(window.from)) + ' — ' + dateLabel.format(new Date(window.to)) + ' · 30 дней по Москве';
-  }
-
-  function loadingPane(title, window) {
+  function loadingPane(title) {
     const panel = node('section', '', 'rink-profile-list');
     const heading = node('h3', title);
     const status = node('p', 'Загрузка…', 'rink-profile-note');
     status.setAttribute('role', 'status');
-    panel.append(heading, node('p', dateRangeLabel(window), 'rink-profile-meta'), status);
+    panel.append(heading, status);
     content.append(panel);
     return {panel, heading, status};
   }
 
+  function markPressed(button, active) {
+    button.setAttribute('aria-pressed', String(active));
+  }
+
+  function renderDailyFeed({panel, heading, status}, rows, {id, totalLabel, labels, category, empty, renderItem}) {
+    const now = Date.now();
+    const today = Date.parse(calendar.format(now));
+    const categories = Object.keys(labels);
+    const records = rows.flatMap(row => {
+      const timestamp = Date.parse(row.date);
+      if (!Number.isFinite(timestamp) || timestamp > now) return [];
+      return [{row, timestamp, day:calendar.format(timestamp), category:category(row)}];
+    }).sort((a, b) => b.timestamp - a.timestamp);
+    const section = node('section', '', 'news-stats');
+    const header = node('div', '', 'news-stats-header');
+    const headingBlock = node('div');
+    const range = node('div', '', 'news-stats-range');
+    const rangeText = node('p');
+    const reset = node('button', 'Сбросить фильтры', 'news-link-button');
+    const period = node('div', '', 'news-stats-period');
+    const periods = node('div', '', 'news-stats-period-buttons');
+    const totals = node('div', '', 'news-stats-totals');
+    const viewport = node('div', '', 'news-stats-viewport');
+    const chart = node('div', '', 'news-stats-chart');
+    const detail = node('p', '', 'news-stats-detail');
+    const count = node('p', '', 'rink-profile-chart-results');
+    const list = node('div');
+    let days = 30;
+    let selectedDay = '';
+    let selectedCategory = 'total';
+    list.id = id + '-list';
+    heading.id = id + '-title';
+    section.setAttribute('aria-labelledby', heading.id);
+    reset.type = 'button';
+    periods.setAttribute('role', 'group');
+    periods.setAttribute('aria-label', 'Период графика');
+    totals.setAttribute('role', 'group');
+    totals.setAttribute('aria-label', 'Фильтр по категориям');
+    viewport.tabIndex = 0;
+    viewport.setAttribute('role', 'region');
+    viewport.setAttribute('aria-label', heading.textContent);
+    detail.setAttribute('role', 'status');
+    range.append(rangeText, reset);
+    headingBlock.append(heading, range);
+    period.append(node('span', 'Период графика'), periods);
+    header.append(headingBlock, period);
+    viewport.append(chart);
+    section.append(header, totals, viewport, detail);
+    status.remove();
+    panel.prepend(section);
+    panel.append(count, list);
+
+    const periodButtons = [7, 14, 30].map(value => {
+      const button = node('button', value + ' дн.');
+      button.type = 'button';
+      button.setAttribute('aria-controls', list.id);
+      button.addEventListener('click', () => {
+        days = value;
+        selectedDay = '';
+        render();
+      });
+      periods.append(button);
+      return [value, button];
+    });
+
+    const tiles = Object.entries({total:totalLabel, ...labels}).map(([key, label]) => {
+      const button = node('button', '', 'news-stats-tile');
+      const title = node('span', '', 'news-stats-tile-label');
+      const amount = node('span', '', 'news-stats-tile-count');
+      button.type = 'button';
+      button.setAttribute('aria-controls', list.id);
+      if (key !== 'total') title.append(node('span', '', 'news-stats-key is-' + key));
+      title.append(label);
+      button.append(title, amount);
+      button.addEventListener('click', () => {
+        selectedCategory = selectedCategory === key ? 'total' : key;
+        render();
+      });
+      totals.append(button);
+      return {key, button, amount};
+    });
+
+    reset.addEventListener('click', () => {
+      days = 30;
+      selectedDay = '';
+      selectedCategory = 'total';
+      render();
+      periodButtons.at(-1)[1].focus({preventScroll:true});
+    });
+
+    const dayText = day => dateLabel.format(new Date(day));
+    const describe = (day, counts) => [dayText(day), 'Всего ' + number.format(counts.total),
+      ...categories.map(key => labels[key] + ' ' + number.format(counts[key]))].join(' · ');
+
+    function render() {
+      const emptyCounts = {total:0, negative:0, neutral:0, positive:0};
+      const daily = new Map(Array.from({length:days}, (_, index) => {
+        const day = new Date(today - (days - 1 - index) * dayLength).toISOString().slice(0, 10);
+        return [day, {...emptyCounts}];
+      }));
+      const dates = [...daily.keys()];
+      const inPeriod = records.filter(record => daily.has(record.day));
+      for (const record of inPeriod) {
+        const counts = daily.get(record.day);
+        counts[record.category]++;
+        counts.total++;
+      }
+
+      const selectedDates = selectedDay ? inPeriod.filter(record => record.day === selectedDay) : inPeriod;
+      const summary = {...emptyCounts, total:selectedDates.length};
+      for (const record of selectedDates) summary[record.category]++;
+      const visible = selectedDates.filter(record => selectedCategory === 'total' || record.category === selectedCategory);
+      rangeText.textContent = dayText(dates[0]) + ' — ' + dayText(dates.at(-1)) + ' · Москва';
+      reset.hidden = !selectedDay && selectedCategory === 'total' && days === 30;
+      for (const [value, button] of periodButtons) markPressed(button, value === days);
+      for (const {key, button, amount} of tiles) {
+        markPressed(button, key === selectedCategory);
+        amount.textContent = number.format(summary[key]);
+      }
+
+      const firstDraw = chart.dataset.period !== String(days);
+      const activeDay = chart.contains(document.activeElement) ? document.activeElement.dataset.day : '';
+      const scrollLeft = viewport.scrollLeft;
+      const step = Math.max(1, Math.ceil(Math.max(...Array.from(daily.values(), counts => counts.total)) / 4));
+      const scale = 4 * step;
+      const axis = node('div', '', 'news-stats-axis');
+      axis.setAttribute('aria-hidden', 'true');
+      for (let tick = scale; tick >= 0; tick -= step) axis.append(node('span', number.format(tick)));
+      const plot = node('div', '', 'news-stats-plot');
+      let activeColumn;
+      for (const [day, counts] of daily) {
+        const column = node('button', '', 'news-stats-column');
+        column.type = 'button';
+        column.dataset.day = day;
+        column.title = describe(day, counts);
+        column.setAttribute('aria-label', column.title);
+        column.setAttribute('aria-controls', list.id);
+        markPressed(column, selectedDay === day);
+        column.addEventListener('click', () => {
+          selectedDay = selectedDay === day ? '' : day;
+          render();
+        });
+        if (day === activeDay) activeColumn = column;
+        const bar = node('span', '', 'news-stats-bar');
+        bar.style.height = (counts.total / scale * 100) + '%';
+        bar.setAttribute('aria-hidden', 'true');
+        for (const key of categories) {
+          if (!counts[key]) continue;
+          const segment = node('span', '', 'news-stats-segment is-' + key);
+          segment.style.flexGrow = counts[key];
+          bar.append(segment);
+        }
+        bar.append(node('span', number.format(counts.total), 'news-stats-number'));
+        const date = node('time', shortDay.format(new Date(day)), 'news-stats-date');
+        date.dateTime = day;
+        column.append(bar, date);
+        plot.append(column);
+      }
+      chart.dataset.period = String(days);
+      chart.style.setProperty('--days', days);
+      chart.replaceChildren(axis, plot);
+      viewport.scrollLeft = firstDraw ? chart.scrollWidth : scrollLeft;
+      activeColumn?.focus({preventScroll:true});
+      const detailDay = selectedDay || dates.findLast(day => daily.get(day).total) || dates.at(-1);
+      detail.textContent = describe(detailDay, daily.get(detailDay));
+      count.textContent = 'В списке ' + number.format(visible.length);
+      list.replaceChildren();
+      paged(list, visible.map(record => record.row), empty, renderItem);
+    }
+
+    render();
+  }
+
+  function publicationCategory(row) {
+    return Object.hasOwn(toneLabels, row.sentiment) ? row.sentiment : 'neutral';
+  }
+
   async function renderReviews(profile, rink, token) {
-    const window = range();
-    const reviews = loadingPane('Отзывы посетителей', window);
-    const instagram = loadingPane('Публикации в Instagram', window);
+    const reviews = loadingPane('Отзывы по дням');
+    const instagram = loadingPane('Публикации по дням · Instagram');
     const [reviewResult, mentionResult] = await Promise.allSettled([fetchSnapshot(profile.reviews), fetchSnapshot('rink-mentions.json')]);
     if (token !== generation) return;
     if (reviewResult.status === 'fulfilled') {
-      const rows = periodRows(reviewResult.value.reviews, window);
-      reviews.heading.textContent += ' · ' + rows.length;
-      reviews.status.remove();
       reviews.panel.append(links([['Карточка в Яндекс Картах', profile.yandex], ['Карточка в 2ГИС', profile.twoGis]]));
-      paged(reviews.panel, rows, 'За этот период в доступной выгрузке отзывов нет.', review => {
-        const provider = review.provider || 'yandex';
-        return itemCard({title:review.author || 'Без имени', text:review.text, date:review.date, label:providers[provider],
-          rating:Number.isInteger(review.rating) ? '★'.repeat(review.rating) + ' ' + review.rating + ' из 5' : '',
-          href:review.url || (provider === '2gis' ? profile.twoGis : profile.yandex)});
+      renderDailyFeed(reviews, reviewResult.value.reviews, {
+        id:'rink-daily-reviews', totalLabel:'Всего отзывов', labels:ratingLabels,
+        category:row => Number.isInteger(row.rating) ? (row.rating >= 4 ? 'positive' : 'negative') : 'neutral',
+        empty:'По выбранным условиям отзывов нет.',
+        renderItem(review) {
+          const provider = review.provider || 'yandex';
+          return itemCard({title:review.author || 'Без имени', text:review.text, date:review.date, label:providers[provider],
+            rating:Number.isInteger(review.rating) ? '★'.repeat(review.rating) + ' ' + review.rating + ' из 5' : '',
+            href:review.url || (provider === '2gis' ? profile.twoGis : profile.yandex)});
+        }
       });
     } else {
       reviews.status.textContent = 'Не удалось загрузить сохранённые отзывы.';
     }
     if (mentionResult.status === 'fulfilled') {
-      const rows = periodRows(mentionResult.value.rinks[rink].instagram, window);
-      instagram.heading.textContent += ' · ' + rows.length;
-      instagram.status.remove();
-      paged(instagram.panel, rows, 'За этот период в мониторинге публикаций нет.', post =>
-        itemCard({title:post.source || 'Публикация Instagram', text:post.description, date:post.date, label:'Instagram', href:post.url}));
+      renderDailyFeed(instagram, mentionResult.value.rinks[rink].instagram, {
+        id:'rink-daily-instagram', totalLabel:'Всего публикаций', labels:toneLabels, category:publicationCategory,
+        empty:'По выбранным условиям публикаций в Instagram нет.',
+        renderItem:post => itemCard({title:post.source || 'Публикация Instagram', text:post.description, date:post.date,
+          label:'Instagram', href:post.url}),
+      });
     } else {
       instagram.status.textContent = 'Не удалось загрузить публикации Instagram.';
     }
   }
 
   async function renderNews(rink, token) {
-    const window = range();
-    const news = loadingPane('СМИ и сайты из раздела «Новости»', window);
+    const news = loadingPane('Публикации по дням · СМИ и сайты');
     try {
       const snapshot = await fetchSnapshot('rink-mentions.json');
       if (token !== generation) return;
-      const rows = periodRows(snapshot.rinks[rink].news, window);
-      news.heading.textContent += ' · ' + rows.length;
-      news.status.remove();
-      paged(news.panel, rows, 'За этот период в ленте СМИ публикаций нет.', article =>
-        itemCard({title:article.title, label:article.source, date:article.date, href:article.url}));
+      renderDailyFeed(news, snapshot.rinks[rink].news, {
+        id:'rink-daily-news', totalLabel:'Всего новостей', labels:toneLabels, category:publicationCategory,
+        empty:'По выбранным условиям в ленте СМИ публикаций нет.',
+        renderItem:article => itemCard({title:article.title, label:article.source, date:article.date, href:article.url}),
+      });
       const all = node('a', 'Открыть общую ленту новостей');
       all.href = 'news-rinks.html';
       news.panel.append(all);

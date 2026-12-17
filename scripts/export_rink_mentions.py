@@ -2,7 +2,7 @@
 
 import json
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
@@ -66,7 +66,10 @@ def rink_mentions(title, description, *, instagram=False):
 
 def date_at(value):
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(MOSCOW)
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.astimezone(MOSCOW)
     except (AttributeError, ValueError):
         return None
 
@@ -108,6 +111,7 @@ def export(snapshot):
             title = article.get("title") or ""
             description = article.get("description") or ""
             source = article.get("source") or ""
+            sentiment = article.get("sentiment") or "neutral"
             if article.get("via") in SOCIAL:
                 post = publication(article)
                 if not post:
@@ -120,7 +124,8 @@ def export(snapshot):
                     saved = bucket.get(code)
                     if not saved or len(caption) > len(saved["description"]):
                         permalink = saved["url"] if saved and "/reel/" in saved["url"] else url
-                        bucket[code] = {"url": permalink, "date": when.isoformat(), "source": source, "description": caption}
+                        bucket[code] = {"url": permalink, "date": when.isoformat(), "source": source,
+                                        "description": caption, "sentiment": sentiment}
                     elif kind in {"reel", "reels"}:
                         saved["url"] = url
                 continue
@@ -128,7 +133,8 @@ def export(snapshot):
             if not title or not url:
                 continue
             for key in rink_mentions(title, description):
-                rinks[key]["news"].setdefault(url, {"url": url, "date": when.isoformat(), "source": source, "title": title})
+                rinks[key]["news"].setdefault(url, {"url": url, "date": when.isoformat(), "source": source,
+                                                    "title": title, "sentiment": sentiment})
     return {
         "updatedAt": snapshot["updatedAt"],
         "rinks": {
