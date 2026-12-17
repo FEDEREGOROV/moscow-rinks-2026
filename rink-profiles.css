@@ -19,8 +19,8 @@
 .rink-profile-content .news-stats-period-buttons {flex-wrap:wrap}
 .rink-profile-content .news-stats-engagement {align-self:stretch}
 .rink-profile-platforms {width:fit-content;margin-top:12px}
+.rink-profile-review-switches {margin-bottom:14px}
 .rink-profile-chart-results {margin:0 0 12px;color:#465f6c}
-.rink-profile-list + .rink-profile-list {margin-top:26px;padding-top:21px;border-top:1px solid #dce5eb}
 .rink-profile-facts {margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .rink-profile-facts div {background:#f4f8fa;border-radius:7px;padding:11px 12px;overflow-wrap:anywhere}
 .rink-profile-facts dt {font-weight:650;color:#234957}

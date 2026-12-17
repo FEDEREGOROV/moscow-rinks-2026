@@ -189,18 +189,41 @@
     }
   }
 
-  function loadingPane(title) {
+  function loadingPane(title, host = content) {
     const panel = node('section', '', 'rink-profile-list');
     const heading = node('h3', title);
     const status = node('p', 'Загрузка…', 'rink-profile-note');
     status.setAttribute('role', 'status');
     panel.append(heading, status);
-    content.append(panel);
+    host.append(panel);
     return {panel, heading, status};
   }
 
   function markPressed(button, active) {
     button.setAttribute('aria-pressed', String(active));
+  }
+
+  function reviewSwitches(label, choices, onSelect) {
+    const group = node('div', '', 'news-views rink-profile-review-switches');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', label);
+    let active;
+    for (const [key, title, controls] of choices) {
+      const button = node('button', title);
+      button.type = 'button';
+      button.setAttribute('aria-controls', controls);
+      active ||= button;
+      markPressed(button, button === active);
+      button.addEventListener('click', () => {
+        if (button === active) return;
+        markPressed(active, false);
+        active = button;
+        markPressed(active, true);
+        onSelect(key);
+      });
+      group.append(button);
+    }
+    return group;
   }
 
   function renderDailyFeed({panel, heading, status}, rows, {
@@ -395,9 +418,10 @@
       paged(list, visible.map(record => record.row), empty, renderItem);
     }
 
-    function replaceRows(newRows, snapshotAt) {
+    function replaceRows(newRows, snapshotAt, {clearDay = false} = {}) {
       const now = Date.now();
       today = Date.parse(calendar.format(snapshotAt ? new Date(snapshotAt) : now));
+      if (clearDay) selectedDay = '';
       if (byPlatform && snapshotAt) freshness.textContent = 'Сбор ' + snapshotDate.format(new Date(snapshotAt)) + ' МСК';
       records = newRows.flatMap(row => {
         const timestamp = Date.parse(row.date);
@@ -436,46 +460,85 @@
   }
 
   async function renderReviews(profile, rink, token) {
-    const reviewPanes = Object.entries(providers).map(([code, label]) => [code, label, loadingPane('Отзывы по дням · ' + label)]);
-    const instagram = loadingPane('Публикации по дням · Instagram');
-    let updateInstagram;
-    watchMentions(token, snapshot => {
-      const posts = snapshot.rinks[rink].instagram;
-      if (updateInstagram) {
-        updateInstagram(posts, snapshot.updatedAt);
-        return;
+    const visitor = node('div');
+    visitor.id = 'rink-visitor-reviews';
+    const reviews = loadingPane('Отзывы по дням', visitor);
+    reviews.panel.id = 'rink-review-results';
+    const social = node('div');
+    social.id = 'rink-instagram-mentions';
+    social.hidden = true;
+    const instagram = loadingPane('Публикации по дням · Instagram', social);
+    const providerUrls = {yandex:profile.yandex, '2gis':profile.twoGis};
+    const providerLinks = node('div');
+    let provider = 'all';
+    let selectReviews;
+    let instagramStarted = false;
+
+    const viewSwitches = reviewSwitches('Отзывы и публикации', [
+      ['reviews', 'Отзывы посетителей', visitor.id],
+      ['instagram', 'Instagram', social.id],
+    ], key => {
+      const showInstagram = key === 'instagram';
+      visitor.hidden = showInstagram;
+      social.hidden = !showInstagram;
+      if (showInstagram && !instagramStarted) {
+        instagramStarted = true;
+        let updateInstagram;
+        watchMentions(token, snapshot => {
+          const posts = snapshot.rinks[rink].instagram;
+          if (updateInstagram) {
+            updateInstagram(posts, snapshot.updatedAt);
+            return;
+          }
+          updateInstagram = renderDailyFeed(instagram, posts, {
+            id:'rink-daily-instagram', totalLabel:'Всего публикаций', labels:toneLabels, category:publicationCategory,
+            empty:'По выбранным условиям публикаций в Instagram нет.', updatedAt:snapshot.updatedAt,
+            renderItem:post => itemCard({title:post.source || 'Публикация Instagram', text:post.description, date:post.date,
+              label:'Instagram', href:post.url, linkLabel:'Открыть публикацию в Instagram'}),
+          });
+        }, () => {
+          instagram.status.textContent = 'Не удалось загрузить публикации Instagram.';
+        });
       }
-      updateInstagram = renderDailyFeed(instagram, posts, {
-        id:'rink-daily-instagram', totalLabel:'Всего публикаций', labels:toneLabels, category:publicationCategory,
-        empty:'По выбранным условиям публикаций в Instagram нет.', updatedAt:snapshot.updatedAt,
-        renderItem:post => itemCard({title:post.source || 'Публикация Instagram', text:post.description, date:post.date,
-          label:'Instagram', href:post.url, linkLabel:'Открыть публикацию в Instagram'}),
-      });
-    }, () => {
-      instagram.status.textContent = 'Не удалось загрузить публикации Instagram.';
     });
+    const sourceSwitches = reviewSwitches('Источник отзывов',
+      Object.entries({all:'Все', ...providers}).map(([key, title]) => [key, title, reviews.panel.id]), key => {
+        provider = key;
+        selectReviews?.();
+      });
+    visitor.prepend(sourceSwitches);
+    content.append(viewSwitches, visitor, social);
 
     try {
       const snapshot = await fetchSnapshot(profile.reviews);
       if (token !== generation) return;
-      for (const [code, label, reviews] of reviewPanes) {
-        const providerUrl = code === 'yandex' ? profile.yandex : profile.twoGis;
-        const saved = snapshot.reviews.filter(row => (row.provider || 'yandex') === code);
-        const empty = saved.length ? 'За выбранный период сохранённых отзывов нет.' : 'В нашей базе пока нет отзывов из этого источника.';
-        reviews.panel.append(links([[code === 'yandex' ? 'Открыть в Яндекс Картах' : 'Открыть в 2ГИС', providerUrl]]));
-        renderDailyFeed(reviews, saved, {
-          id:'rink-daily-reviews-' + code, totalLabel:'Всего отзывов', labels:ratingLabels,
-          category:row => Number.isInteger(row.rating) ? (row.rating >= 4 ? 'positive' : 'negative') : 'neutral',
-          periodOptions:rink === 'luzhniki' ? [7, 14, 30, 90] : [7, 14, 30], empty,
-          renderItem:review => itemCard({title:review.author || 'Без имени', text:review.text, date:review.date, label,
+      const currentReviews = () => provider === 'all' ? snapshot.reviews :
+        snapshot.reviews.filter(row => (row.provider || 'yandex') === provider);
+      const updateReviews = renderDailyFeed(reviews, currentReviews(), {
+        id:'rink-daily-reviews', totalLabel:'Всего отзывов', labels:ratingLabels,
+        category:row => Number.isInteger(row.rating) ? (row.rating >= 4 ? 'positive' : 'negative') : 'neutral',
+        periodOptions:rink === 'luzhniki' ? [7, 14, 30, 90] : [7, 14, 30],
+        empty:'По выбранным условиям сохранённых отзывов нет.',
+        renderItem(review) {
+          const source = review.provider || 'yandex';
+          return itemCard({title:review.author || 'Без имени', text:review.text, date:review.date, label:providers[source],
             rating:Number.isInteger(review.rating) ? '★'.repeat(review.rating) + ' ' + review.rating + ' из 5' : '',
-            href:review.url || providerUrl}),
-        });
+            href:review.url || providerUrls[source]});
+        },
+      });
+      function showProviderLinks() {
+        const selected = Object.entries(providerUrls).filter(([key]) => provider === 'all' || provider === key);
+        providerLinks.replaceChildren(links(selected.map(([key, url]) =>
+          [key === 'yandex' ? 'Открыть в Яндекс Картах' : 'Открыть в 2ГИС', url])));
       }
+      showProviderLinks();
+      reviews.panel.append(providerLinks);
+      selectReviews = () => {
+        updateReviews(currentReviews(), undefined, {clearDay:true});
+        showProviderLinks();
+      };
     } catch {
-      if (token === generation) {
-        for (const [, , reviews] of reviewPanes) reviews.status.textContent = 'Не удалось загрузить сохранённые отзывы.';
-      }
+      if (token === generation) reviews.status.textContent = 'Не удалось загрузить сохранённые отзывы.';
     }
   }
 
