@@ -1,5 +1,7 @@
 """Refresh review archives for Luzhniki venues."""
 
+from __future__ import annotations
+
 import csv
 import io
 import json
@@ -8,10 +10,10 @@ import re
 import sys
 import tempfile
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from http.cookiejar import CookieJar
 from pathlib import Path
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 from zoneinfo import ZoneInfo
 
@@ -41,6 +43,7 @@ class ReviewListing:
     two_gis_id: str
     file: str
     feed_prefix: str
+    window_days: int | None = None
 
 
 RINK = ReviewListing("Каток «Лужники»", YANDEX_RINK_ID, YANDEX_RINK_REVIEWS, TWO_GIS_RINK_ID, "reviews-data.json", "RINK")
@@ -56,7 +59,16 @@ TENNIS = ReviewListing("Дворец тенниса «Лужники»", "249516
 EXCURSIONS = ReviewListing("Экскурсионный центр «Лужники»", "90883026749",
                            "https://yandex.ru/maps/org/ekskursionny_tsentr_luzhniki/90883026749/reviews/",
                            "70000001035328832", "excursions-reviews-data.json", "EXCURSIONS")
-LISTINGS = {listing.feed_prefix.lower(): listing for listing in (RINK, AQUA, BSA, TENNIS, EXCURSIONS)}
+GORKY = ReviewListing("Театральный каток в Парке Горького", "43294988865",
+                      "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/",
+                      "70000001109947939", "gorky-rink-reviews.json", "GORKY", 30)
+VDNH = ReviewListing("Каток на ВДНХ", "28838459376",
+                     "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/",
+                     "70000001094764351", "vdnh-rink-reviews.json", "VDNH", 30)
+GUM = ReviewListing("ГУМ-каток", "1008627065",
+                    "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/",
+                    "70000001066727003", "gum-rink-reviews.json", "GUM", 30)
+LISTINGS = {listing.feed_prefix.lower(): listing for listing in (RINK, AQUA, BSA, TENNIS, EXCURSIONS, GORKY, VDNH, GUM)}
 
 
 def read_feed(url):
@@ -74,6 +86,7 @@ def read_feed(url):
 def iso_date(value):
     if not isinstance(value, str):
         raise ValueError("Invalid review date")
+    value = re.sub(r"\.(\d+)", lambda match: "." + match[1].ljust(6, "0")[:6], value)
     parsed = datetime.fromisoformat(value[:-1] + "+00:00" if value.endswith("Z") else value)
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=timezone.utc)
@@ -136,7 +149,7 @@ def yandex_review_ids(snapshot):
     }
 
 
-def read_yandex_reviews(known_ids, *, use_default_order=False, listing=RINK):
+def read_yandex_reviews(known_ids, *, use_default_order=False, listing=RINK, since=None):
     session = build_opener(HTTPCookieProcessor(CookieJar()))
     with session.open(listing.yandex_url, timeout=15) as response:
         page = response.read().decode()
@@ -177,6 +190,8 @@ def read_yandex_reviews(known_ids, *, use_default_order=False, listing=RINK):
             review_id = row["reviewId"]
             if review_id in known_ids or not (row.get("text") or "").strip():
                 continue
+            if since and iso_date(row["updatedTime"]) < since:
+                continue
             collected[review_id] = {
                 "review_id": review_id, "place_id": row["businessId"],
                 "author": (row.get("author") or {}).get("name") or "Без имени",
@@ -185,9 +200,61 @@ def read_yandex_reviews(known_ids, *, use_default_order=False, listing=RINK):
             }
         # A known page ends a chronological scan. Default ordering can interleave older records.
         overlap = not use_default_order and all(row["reviewId"] in known_ids for row in rows)
-        if not rows or overlap or number >= page_info["totalPages"]:
+        before_window = since and not use_default_order and all(iso_date(row["updatedTime"]) < since for row in rows)
+        if not rows or overlap or before_window or number >= page_info["totalPages"]:
             break
     return {"reviews": list(collected.values())}
+
+
+def read_2gis_reviews(listing, since):
+    url = f"https://2gis.ru/moscow/firm/{listing.two_gis_id}/tab/reviews"
+    headers = {"User-Agent": "Mozilla/5.0", "Referer": "https://2gis.ru/"}
+    with urlopen(Request(url, headers=headers), timeout=15) as response:
+        page = response.read(MAX_FEED_BYTES).decode("utf-8")
+    state = re.search(r"__REACT_QUERY_STATE__\s*=\s*JSON.parse\('((?:\\.|[^'\\])*)'\)", page)
+    if not state:
+        raise ValueError("2GIS reviews page unavailable")
+    raw = re.sub(r"""\\(?:\\|'|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2})""",
+                 lambda match: chr(int(match[0][2:], 16)) if match[0][1] in "ux" else match[0][1], state[1])
+    queries = json.loads(raw)["queries"]
+    query = next((query for query in queries if query["queryKey"][0] == "fetchEntityReviews"
+                  and query["queryKey"][1][0] == listing.two_gis_id), None)
+    if not query:
+        raise ValueError("2GIS review listing unavailable")
+    pages = query["state"]["data"]["pages"]
+    rows = [row for entry in pages for row in entry["items"]]
+    continuation = pages[-1].get("next_link")
+    if continuation:
+        parts = urlsplit(continuation)
+        if (parts.scheme, parts.netloc, parts.path) != (
+            "https", "public-api.reviews.2gis.com", f"/3.0/branches/{listing.two_gis_id}/reviews"
+        ):
+            raise ValueError("Unexpected 2GIS review page")
+        query = dict(parse_qsl(parts.query))
+        offset, limit = int(query["offset"]), int(query["limit"])
+        total = pages[-1]["totalForRequest"]
+        while offset < total:
+            query["offset"] = offset
+            next_url = urlunsplit(parts._replace(query=urlencode(query)))
+            with urlopen(Request(next_url, headers=headers), timeout=15) as response:
+                batch = json.load(response)["reviews"]
+            if not batch or len(batch) > limit:
+                raise ValueError("Unexpected 2GIS review count")
+            rows.extend(batch)
+            offset += limit
+    records = {}
+    for row in rows:
+        if str(row["object"]["id"]) != listing.two_gis_id:
+            raise ValueError("Unexpected 2GIS listing")
+        if row.get("is_hidden") or not (row.get("text") or "").strip() or iso_date(row["date_created"]) < since:
+            continue
+        review_id = str(row["id"])
+        records[review_id] = {
+            "review_id": review_id, "place_id": listing.two_gis_id, "rating": row.get("rating") or None,
+            "author": (row.get("user") or {}).get("name") or "Без имени",
+            "date": row["date_created"], "text": row["text"], "url": url,
+        }
+    return {"reviews": list(records.values())}
 
 
 def same_2gis_review(manual, official):
@@ -298,23 +365,32 @@ def import_2gis_archive(archive, path=ROOT / "reviews-data.json", listing=RINK):
     return len(reviews)
 
 
-def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yandex_reviews=False,
+def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yandex_reviews=False, with_2gis_reviews=False,
          listing=RINK):
-    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    snapshot = json.loads(path.read_text(encoding="utf-8")) if path.exists() or not listing.window_days else {"reviews": []}
     changed = False
     failed = False
     yandex_count = None
     sources = {provider: f"{listing.feed_prefix}_{variable}" for provider, variable in SOURCES.items()}
     yandex_options = {} if listing == RINK else {"listing": listing}
+    since = None
+    if listing.window_days or with_2gis_reviews:
+        midnight = datetime.now(ZoneInfo("Europe/Moscow")).replace(hour=0, minute=0, second=0, microsecond=0)
+        since = midnight - timedelta(days=(listing.window_days or 30) - 1)
+    if listing.window_days:
+        yandex_options["since"] = since
     for provider, variable in sources.items():
         url = os.environ.get(variable)
         from_yandex = provider == "yandex" and with_yandex_reviews and not url
-        if not url and not from_yandex:
+        from_2gis = provider == "2gis" and with_2gis_reviews and listing.two_gis_id and not url
+        if not url and not from_yandex and not from_2gis:
             print(f"{provider}: feed not connected")
             continue
         try:
             if from_yandex:
                 data = read_yandex_reviews(yandex_review_ids(snapshot), **yandex_options)
+            elif from_2gis:
+                data = read_2gis_reviews(listing, since)
             else:
                 data = read_feed(url)
             rows = validated_reviews(data, provider, listing)
@@ -347,6 +423,8 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
                 print(f"yandex default order: check failed ({type(error).__name__})", file=sys.stderr)
                 failed = True
     if changed:
+        if listing.window_days:
+            snapshot["reviews"] = [row for row in snapshot["reviews"] if review_time(row) >= since]
         save(path, snapshot)
     return int(failed)
 
@@ -357,13 +435,14 @@ if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--with-yandex-counter", action="store_true")
     parser.add_argument("--with-yandex-reviews", action="store_true")
+    parser.add_argument("--with-2gis-reviews", action="store_true")
     parser.add_argument("--import-2gis", type=Path, metavar="ARCHIVE", help="Import a JSON or UTF-8 CSV archive of 2GIS reviews")
     parser.add_argument("--venue", choices=LISTINGS, default="rink")
     args = parser.parse_args()
     listing = LISTINGS[args.venue]
     snapshot_path = ROOT / listing.file
     if args.import_2gis is not None:
-        if args.with_yandex_counter or args.with_yandex_reviews:
+        if args.with_yandex_counter or args.with_yandex_reviews or args.with_2gis_reviews:
             parser.error("--import-2gis is a standalone local import")
         try:
             count = import_2gis_archive(args.import_2gis, snapshot_path, listing)
@@ -372,4 +451,4 @@ if __name__ == "__main__":
         print(f"2gis: imported {count} reviews")
         sys.exit(0)
     sys.exit(main(snapshot_path, with_yandex_counter=args.with_yandex_counter, with_yandex_reviews=args.with_yandex_reviews,
-                  listing=listing))
+                  with_2gis_reviews=args.with_2gis_reviews, listing=listing))

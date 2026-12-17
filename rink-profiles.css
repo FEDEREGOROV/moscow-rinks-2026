@@ -1,0 +1,41 @@
+.rink-profiles {margin-block:24px;scroll-margin-top:16px}
+.rink-profile-nav,.rink-profile-subnav {display:flex;flex-wrap:wrap;gap:8px}
+.rink-profile-nav a,.rink-profile-subnav a,.rink-profile-more {
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #cbdce4;
+  border-radius:8px;background:#fff;color:#155870;font-weight:650;text-decoration:none;line-height:1.3;
+}
+.rink-profile-nav a[aria-current],.rink-profile-subnav a[aria-current] {background:#155870;color:#fff;border-color:#155870}
+.rink-profile-nav a:hover,.rink-profile-subnav a:hover,.rink-profile-more:hover {border-color:#155870}
+.rink-profile-more {cursor:pointer;margin-top:12px}
+.rink-profile-more[hidden],.rink-profile-card[hidden] {display:none}
+.rink-profile-card {margin-top:14px;padding:22px;border:1px solid #d5e0e5;border-radius:12px;background:#fff}
+.rink-profile-heading {display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rink-profile-heading h2 {margin:0;color:#153746}
+.rink-profile-subnav {margin:18px 0;padding-bottom:16px;border-bottom:1px solid #dce5eb}
+.rink-profile-subnav a {min-height:40px;font-size:.94rem}
+.rink-profile-content h3 {margin:20px 0 10px;color:#153746}
+.rink-profile-content h3:first-child,.rink-profile-list + .rink-profile-list h3 {margin-top:0}
+.rink-profile-list + .rink-profile-list {margin-top:26px;padding-top:21px;border-top:1px solid #dce5eb}
+.rink-profile-facts {margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rink-profile-facts div {background:#f4f8fa;border-radius:7px;padding:11px 12px;overflow-wrap:anywhere}
+.rink-profile-facts dt {font-weight:650;color:#234957}
+.rink-profile-facts dd {margin:4px 0 0}
+.rink-profile-details {padding-inline-start:20px;line-height:1.55}
+.rink-profile-links {display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 14px}
+.rink-profile-note,.rink-profile-meta {color:#465f6c;margin:8px 0 12px}
+.rink-profile-feed {display:grid;gap:8px;margin:12px 0}
+.rink-profile-item {padding:12px 14px;border:1px solid #dce5eb;border-radius:8px;overflow-wrap:anywhere}
+.rink-profile-item h4 {margin:0;font-size:1rem}
+.rink-profile-item .rink-profile-meta {margin:4px 0;font-size:.89rem}
+.rink-profile-text {margin:9px 0;white-space:pre-line}
+.rink-profile-archive {margin-top:16px}
+.rink-profile-archive summary {cursor:pointer;font-weight:650}
+.rink-profile-analytics {display:block;width:100%;height:380px;margin-top:12px;border:0}
+.rink-analytics-embedded body {background:#fff}
+.rink-analytics-embedded body > :is(.primary-nav,.topbar,.skip) {display:none}
+.rink-analytics-embedded #metrica {width:100%;max-width:none;margin:0;padding:0}
+@media (max-width:620px) {
+  .rink-profile-card {padding:14px}
+  .rink-profile-facts {grid-template-columns:minmax(0,1fr)}
+  .rink-profile-nav a,.rink-profile-subnav a {padding-inline:10px}
+}

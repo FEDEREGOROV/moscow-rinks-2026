@@ -23,8 +23,10 @@ from bs4 import BeautifulSoup
 
 if __package__:
     from . import update_news as news
+    from .export_rink_mentions import rink_mentions
 else:
     import update_news as news
+    from export_rink_mentions import rink_mentions
 
 
 MOSCOW = ZoneInfo("Europe/Moscow")
@@ -39,7 +41,7 @@ REELS_CREDIT = 0.04
 SEARCH_TIMEOUT_SECONDS = 12 * 60
 HASHTAG_TIMEOUT_SECONDS = 4 * 60
 LOOKBACK_DAYS = 7
-SEARCH_VERSION = 3
+SEARCH_VERSION = 4
 PROFILE_LOOKBACK_DAYS = 30
 PROFILE_LIMIT = 40
 HASHTAGS = (
@@ -53,6 +55,9 @@ QUERY_VARIANTS = {
     "каткимосквы": "катки Москвы",
     "гумкаток": "ГУМ-каток",
     "вднхкаток": "каток ВДНХ",
+    "катоквднх": "каток ВДНХ",
+    "катокпаркгорького": "каток в Парке Горького",
+    "паркгорькогокаток": "каток в Парке Горького",
     "аквапаркмосква": "аквапарк Москва",
     "мореон": "аквапарк Мореон",
     "лукойларена": "Лукойл Арена",
@@ -63,6 +68,7 @@ QUERY_VARIANTS = {
 KEYWORDS = tuple(dict.fromkeys((
     "Лужники", "каток Лужники", "каток в Лужниках", "Аквакомплекс Лужники",
     "Дворец тенниса Лужники", "БСА Лужники", "экскурсии Лужники",
+    "каток Парк Горького", "каток ВДНХ", "ГУМ-каток",
     *HASHTAGS, *QUERY_VARIANTS,
     *(query.removesuffix(" when:30d") for query, _ in news.GOOGLE_QUERIES),
 )))
@@ -462,6 +468,9 @@ def add_results(rows, snapshot, catalog, now, since, *, verify_sources=True):
             continue
         topics = {name: [] for name in news.FEED_NAMES}
         news.append_article(topics, article)
+        if not topics["rinks"] and rink_mentions(article["title"], article["description"], instagram=True):
+            article.setdefault("sentiment", news.classify_sentiment(article["description"]))
+            topics["rinks"].append(article)
         memberships = [name for name, articles in topics.items() if articles and name not in archive.get(code, {})]
         if memberships:
             candidates[code] = (handle, profile_id, article, memberships)
@@ -490,7 +499,9 @@ def add_results(rows, snapshot, catalog, now, since, *, verify_sources=True):
         source = catalog_by_handle.get(handle)
         verified = source and source.get("country") == "RU" and source["profileId"] == profile_id
         if not verified and not news.is_instagram_mention(article):
-            continue
+            if "rinks" not in topics or not rink_mentions(article["title"], article["description"], instagram=True):
+                continue
+            topics = ["rinks"]
         if code in archive:
             existing = next(iter(archive[code].values()))
             if news.is_instagram_mention(article) and not news.is_instagram_mention(existing):

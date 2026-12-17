@@ -37,14 +37,18 @@ jobs:
           EXCURSIONS_2GIS_REVIEWS_FEED: ${{ secrets.EXCURSIONS_2GIS_REVIEWS_FEED }}
         run: |
           status=0
-          for venue in rink aqua bsa tennis excursions; do
+          python3 scripts/update_rink_reviews.py --venue rink --with-yandex-counter --with-yandex-reviews --with-2gis-reviews || status=1
+          for venue in aqua bsa tennis excursions; do
             python3 scripts/update_rink_reviews.py --venue "$venue" --with-yandex-counter --with-yandex-reviews || status=1
+          done
+          for venue in gorky vdnh gum; do
+            python3 scripts/update_rink_reviews.py --venue "$venue" --with-yandex-reviews --with-2gis-reviews || status=1
           done
           exit "$status"
       - name: Publish successful updates
         if: ${{ !cancelled() && (steps.update.outcome == 'success' || steps.update.outcome == 'failure') }}
         run: |
-          snapshots=(reviews-data.json aqua-reviews-data.json bsa-reviews-data.json tennis-reviews-data.json excursions-reviews-data.json)
+          snapshots=(reviews-data.json aqua-reviews-data.json bsa-reviews-data.json tennis-reviews-data.json excursions-reviews-data.json gorky-rink-reviews.json vdnh-rink-reviews.json gum-rink-reviews.json)
           if git diff --quiet -- "${snapshots[@]}"; then
             exit 0
           fi
