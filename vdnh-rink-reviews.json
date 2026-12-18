@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "2otNXbux8zb2E4qLXVOI8Gn9Cqyy4u",
+      "rating": 5,
+      "date": "2026-12-17T18:55:42.173000+00:00",
+      "author": "Ксения",
+      "text": "Самый лучший и однозначно самый любимый каток в Москве! Красивый, огромный, лед хороший, ценник не еду и глинтвейн очень адекватный! \nВДНХ 🩵",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "4HY_rdTqa2Pc65LRNU1voP_1vd9XCDpm",
       "rating": 5,
       "date": "2026-12-17T15:27:49.102000+00:00",
@@ -768,10 +777,10 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-17T20:13:21+00:00"
+      "checkedAt": "2026-12-18T07:16:50+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-17T20:13:23+00:00"
+      "checkedAt": "2026-12-18T07:16:52+00:00"
     }
   }
 }
