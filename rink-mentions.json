@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T08:37:08Z",
+  "updatedAt": "2026-12-18T08:38:02Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -194,6 +194,20 @@
           "sentiment": "neutral",
           "title": "Ракова: Столичные загсы проведут церемонии бракосочетания на катке в «Лужниках» 14 февраля",
           "platform": "sites"
+        },
+        {
+          "url": "https://vk.ru/wall-211658089_6187",
+          "date": "2026-12-18T09:00:01+03:00",
+          "source": "Мой Спортивный Район · VK @moysportrayon",
+          "sentiment": "negative",
+          "title": "➡ 17:30, 18:45 — Катание на коньках (10+) ➡ 19:30 — Зимний бег в ОК «Лужники» (18+) ➡ 20:00 — Катание на коньках (18+) Записаться на тренировки на площадках София и ВДНХ можно будет только по новой ссылке: [#alias|myspor…",
+          "platform": "VK",
+          "engagement": {
+            "views": 32,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://max.ru/topafishamoskva/AaKFPSAPGBc",
@@ -16519,6 +16533,20 @@
           "engagement": {
             "views": 1330,
             "reactions": 13
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-211658089_6187",
+          "date": "2026-12-18T09:00:01+03:00",
+          "source": "Мой Спортивный Район · VK @moysportrayon",
+          "sentiment": "negative",
+          "title": "➡ 17:30, 18:45 — Катание на коньках (10+) ➡ 19:30 — Зимний бег в ОК «Лужники» (18+) ➡ 20:00 — Катание на коньках (18+) Записаться на тренировки на площадках София и ВДНХ можно будет только по новой ссылке: [#alias|myspor…",
+          "platform": "VK",
+          "engagement": {
+            "views": 32,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
