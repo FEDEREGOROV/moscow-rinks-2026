@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-18T08:31:25Z",
+  "updatedAt": "2026-12-18T08:33:44Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://www.mskagency.ru/materials/3579683",
+          "date": "2026-12-18T10:16:35+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "neutral",
+          "title": "Собянин: В 2027 году начнутся работы по возрождению стадиона «Крылья Советов»",
+          "platform": "sites"
+        },
+        {
+          "url": "https://www.m24.ru/news/18122026/977332",
+          "date": "2026-12-18T09:36:00+03:00",
+          "source": "Москва 24",
+          "sentiment": "neutral",
+          "title": "Церемонии бракосочетания проведут на катке в \"Лужниках\" 14 февраля 2027 года",
+          "platform": "sites"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9TeTIzWmFFb2hoRjZVelBxUzlTejA3ZEZEZkZhcjV0aXNlaV9GblNjTzc2Q2hOb04tVnRfRjdldmJELUJYTUNRa1Qtaw?oc=5",
+          "date": "2026-12-18T09:34:00+03:00",
+          "source": "Новости НТВ",
+          "sentiment": "neutral",
+          "title": "В Москве две пары смогут пожениться на катке в «Лужниках» 14 февраля",
+          "platform": "sites"
+        },
+        {
+          "url": "https://rg.ru/2026/12/18/reg-cfo/vice-mer-rakova-dve-pary-smogut-pozhenitsia-v-luzhnikah-14-fevralia-2027-goda.html",
+          "date": "2026-12-18T09:22:21+03:00",
+          "source": "Российская газета",
+          "sentiment": "neutral",
+          "title": "Вице-мэр Ракова: Две пары смогут пожениться в \"Лужниках\" 14 февраля 2027 года",
+          "platform": "sites"
+        },
         {
           "url": "https://msk-news.net/society/2026/12/18/938458.html",
           "date": "2026-12-18T09:07:07+03:00",
