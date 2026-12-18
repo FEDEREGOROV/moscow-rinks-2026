@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T06:43:26Z",
+  "updatedAt": "2026-12-18T08:02:35Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-18T06:05:57Z",
+      "checkedAt": "2026-12-18T08:01:27Z",
       "ok": true,
-      "count": 31
+      "count": 32
     },
     {
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-18T06:06:16Z",
+      "checkedAt": "2026-12-18T08:01:48Z",
       "ok": true,
       "count": 41
     },
@@ -22,7 +22,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:34Z",
+      "checkedAt": "2026-12-18T08:02:05Z",
       "ok": true,
       "count": 63
     },
@@ -30,31 +30,31 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:35Z",
+      "checkedAt": "2026-12-18T08:02:07Z",
       "ok": true,
-      "count": 64
+      "count": 63
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:37Z",
+      "checkedAt": "2026-12-18T08:02:08Z",
       "ok": true,
-      "count": 73
+      "count": 72
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:38Z",
+      "checkedAt": "2026-12-18T08:02:10Z",
       "ok": true,
-      "count": 80
+      "count": 81
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:40Z",
+      "checkedAt": "2026-12-18T08:02:11Z",
       "ok": true,
       "count": 78
     },
@@ -62,47 +62,47 @@
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:41Z",
+      "checkedAt": "2026-12-18T08:02:15Z",
       "ok": true,
-      "count": 48
+      "count": 45
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:43Z",
+      "checkedAt": "2026-12-18T08:02:16Z",
       "ok": true,
-      "count": 35
+      "count": 42
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9F%D0%B0%D1%80%D0%BA+%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Парк Горького when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:44Z",
+      "checkedAt": "2026-12-18T08:02:20Z",
       "ok": true,
-      "count": 35
+      "count": 30
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%92%D0%94%D0%9D%D0%A5+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток ВДНХ when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:45Z",
+      "checkedAt": "2026-12-18T08:02:21Z",
       "ok": true,
-      "count": 45
+      "count": 46
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:47Z",
+      "checkedAt": "2026-12-18T08:02:23Z",
       "ok": true,
-      "count": 29
+      "count": 25
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:48Z",
+      "checkedAt": "2026-12-18T08:02:24Z",
       "ok": true,
       "count": 29
     },
@@ -110,7 +110,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:49Z",
+      "checkedAt": "2026-12-18T08:02:25Z",
       "ok": true,
       "count": 5
     },
@@ -118,7 +118,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:51Z",
+      "checkedAt": "2026-12-18T08:02:27Z",
       "ok": true,
       "count": 64
     },
@@ -126,31 +126,31 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:52Z",
+      "checkedAt": "2026-12-18T08:02:28Z",
       "ok": true,
-      "count": 29
+      "count": 30
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:54Z",
+      "checkedAt": "2026-12-18T08:02:30Z",
       "ok": true,
-      "count": 41
+      "count": 40
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:55Z",
+      "checkedAt": "2026-12-18T08:02:31Z",
       "ok": true,
-      "count": 5
+      "count": 4
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:57Z",
+      "checkedAt": "2026-12-18T08:02:33Z",
       "ok": true,
       "count": 55
     },
@@ -158,9 +158,9 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-18T06:06:58Z",
+      "checkedAt": "2026-12-18T08:02:34Z",
       "ok": true,
-      "count": 11
+      "count": 12
     },
     {
       "url": "https://www.instagram.com/aqua.luzhniki/",
@@ -979558,6 +979558,16 @@
   "feeds": {
     "luzhniki": [
       {
+        "id": "a0456b6587949ae2d624",
+        "title": "Леонид Агутин: концерт в «Лужниках»",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5KTl9IR1NKeERMb3lHUU8xbEU0WG9NUUVmTDdZRFRUYkJqTnhoQVNlcl9YSkNQYllhV1A5b2FhaVd5ZXdqNC1VWUVLbTk2R2tOMHVHaENDSThLUklTYklyZ2FpcHB4ZE5zcVFCX3g1NGxTSERoejZWNXZmRmQ?oc=5",
+        "source": "Лужники",
+        "sourceUrl": "https://www.luzhniki.ru",
+        "publishedAt": "2026-12-18T07:59:13Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "0d581324d2f2bc3dd629",
         "title": "🏒 День хоккея в Лужниках 🗓 19 декабря, 12:00–16:00 В программе — мастер-классы Ильи Ковальчука, Андрея Николишина и Павла Дацюка, автограф-сессии со звёздами хоккея, турниры 3×3 и спортивные активности. В 14:00 выступит …",
         "url": "https://t.me/freeafisha/8387",
@@ -979596,6 +979606,16 @@
         "title": "Свадьба на льду: как зарегистрировать брак на катке в «Лужниках» / Новости города / Сайт Москвы",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA0Z0ZOZm1WbXpqVEE1MTRIaEtORTlGOGEwRzFtNHBiY2NpeDctbGpKR2JhT1I1dGJBQlFDWkpkMVl2MGtISGNOcXlmbmJNd28?oc=5",
         "source": "Официальный сайт Мэра Москвы",
+        "sourceUrl": "https://www.mos.ru",
+        "publishedAt": "2026-12-18T06:00:08Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "16554989193bfa27c500a5a2893c6906152b4e2377a19e1c6b4e711c7ab9d6d0",
+        "title": "Свадьба на льду: как зарегистрировать брак на катке в «Лужниках» / Новости города / Сайт Москвы",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1CTEkzVVdESlJLQzFFNnhtY3M2TzVkdHNkRzA3ZmpZRXYtZ052cW9OazdtS1N6eU1NY01vekgxeGtEeEZzQWRGNHZ6Z3Vkb1c4?oc=5",
+        "source": "mos.ru",
         "sourceUrl": "https://www.mos.ru",
         "publishedAt": "2026-12-18T06:00:08Z",
         "via": "Google News RSS",
@@ -979726,6 +979746,17 @@
           "forwards": 1,
           "comments": 0
         }
+      },
+      {
+        "id": "e8bceab9b3eff8a47bb0",
+        "title": "31 июля Леонид Агутин выступит с большим сольным концертом в «Лужниках»",
+        "url": "https://www.luzhniki.ru/news/31-iyulya-leonid-agutin-vystupit-s-bolshim-solnym-koncertom-v-luzhnikah/",
+        "source": "Лужники",
+        "sourceUrl": "https://www.luzhniki.ru/",
+        "publishedAt": "2026-12-18",
+        "via": "Лужники sitemap",
+        "sentiment": "neutral",
+        "sourceModifiedAt": "2026-12-18"
       },
       {
         "id": "161adfa3e04d6b77bacc",
@@ -1007939,6 +1007970,26 @@
     ],
     "rinks": [
       {
+        "id": "449789f48adb8c0f59eb",
+        "title": "В Москве отремонтировали более 100 катков и 1948 дворов в 2026 году",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBZbnZVb01BenNlTzloMlVwMVBSZWNZWXJhNUE4d2ptZHl2UFhrT0xyNzNYRlVQQzQzY3FVT1FUZmNqbVJta3RKaGJUYzNuQUtkYzZrWVZIY0phampZMmtzZTdQa25zd1BT?oc=5",
+        "source": "Newsroom24",
+        "sourceUrl": "https://newsroom24.ru",
+        "publishedAt": "2026-12-18T07:07:53Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "ad33a77734eed0604499",
+        "title": "Более 100 катков отремонтировали в Москве в 2026 году / Новости города / Сайт Москвы",
+        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBmNWR2WDFIZmJWVzcxYUVIRlFfR2RmNDF0N0dsWUNNbHpWcU5jSjhMZWZ0NGV0WGQ1QXl0dUUxTXRCZDdpQ0V2cWU5OUwwZWxpTXdB?oc=5",
+        "source": "mos.ru",
+        "sourceUrl": "https://www.mos.ru",
+        "publishedAt": "2026-12-18T07:00:08Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "42d8bee6607684641d82",
         "title": "⛸️ На катке у «Флагштока» можно покататься бесплатно Бесплатные сеансы проходят со вторника по воскресенье с 9:30 до 11:30. Для посещения необходимо оформить билет на сайте катка или в кассе. Бронирование открывается за …",
         "url": "https://max.ru/themotivationbook/AaKH2KMGXDY",
@@ -1008523,6 +1008574,16 @@
         "title": "Свадьба на льду: как зарегистрировать брак на катке в «Лужниках» / Новости города / Сайт Москвы",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA0Z0ZOZm1WbXpqVEE1MTRIaEtORTlGOGEwRzFtNHBiY2NpeDctbGpKR2JhT1I1dGJBQlFDWkpkMVl2MGtISGNOcXlmbmJNd28?oc=5",
         "source": "Официальный сайт Мэра Москвы",
+        "sourceUrl": "https://www.mos.ru",
+        "publishedAt": "2026-12-18T06:00:08Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "16554989193bfa27c500a5a2893c6906152b4e2377a19e1c6b4e711c7ab9d6d0",
+        "title": "Свадьба на льду: как зарегистрировать брак на катке в «Лужниках» / Новости города / Сайт Москвы",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1CTEkzVVdESlJLQzFFNnhtY3M2TzVkdHNkRzA3ZmpZRXYtZ052cW9OazdtS1N6eU1NY01vekgxeGtEeEZzQWRGNHZ6Z3Vkb1c4?oc=5",
+        "source": "mos.ru",
         "sourceUrl": "https://www.mos.ru",
         "publishedAt": "2026-12-18T06:00:08Z",
         "via": "Google News RSS",
@@ -1300199,6 +1300260,16 @@
         "publishedAt": "2026-11-20T08:00:00Z",
         "via": "Google News RSS",
         "sentiment": "positive"
+      },
+      {
+        "id": "fc0502b48cb0f57e6a106b006dceb0a965d6c03745b9f75ac2806ec4e4233c45",
+        "title": "Каток на ВДНХ в Москве откроется 24 ноября",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYzNwa3ltSUZpVG1oQnlVTWl4eW94WGNXMEFrM19PcWRKemRaUExzdk1mWWlMYU92bFZDYmh0M1lubE8xNGpFN1pnOG9uYXFMTFNUTUVJcC1OZnZaQTVlYnJpYnRCRUtqdGtwYy02cmRMZldwR3phSTRYWEh5NXhUUGMwaGppUDhVTS1CUER1QTJ6Zy0zLWNKQnBod1UyZ00?oc=5",
+        "source": "Интерфакс Россия",
+        "sourceUrl": "https://www.interfax-russia.ru",
+        "publishedAt": "2026-11-20T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "a9a1d7c3904cd1134506",
@@ -1799842,6 +1799913,16 @@
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE16bGxKeVNGWi0wV2tSSnhERl9ZaDRTdjBXa05lc0VhQkJMQjlncWhwMFVuWV9KZUZPM0pKMTZaQzhXd3lTY1c3RVdYeHpzNGtB?oc=5",
         "source": "Официальный сайт Мэра Москвы",
         "sourceUrl": "https://www.mos.ru",
+        "publishedAt": "2026-11-20T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "fc0502b48cb0f57e6a106b006dceb0a965d6c03745b9f75ac2806ec4e4233c45",
+        "title": "Каток на ВДНХ в Москве откроется 24 ноября",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYzNwa3ltSUZpVG1oQnlVTWl4eW94WGNXMEFrM19PcWRKemRaUExzdk1mWWlMYU92bFZDYmh0M1lubE8xNGpFN1pnOG9uYXFMTFNUTUVJcC1OZnZaQTVlYnJpYnRCRUtqdGtwYy02cmRMZldwR3phSTRYWEh5NXhUUGMwaGppUDhVTS1CUER1QTJ6Zy0zLWNKQnBod1UyZ00?oc=5",
+        "source": "Интерфакс Россия",
+        "sourceUrl": "https://www.interfax-russia.ru",
         "publishedAt": "2026-11-20T08:00:00Z",
         "via": "Google News RSS",
         "sentiment": "neutral"

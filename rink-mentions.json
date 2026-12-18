@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T06:43:26Z",
+  "updatedAt": "2026-12-18T08:02:35Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -17,6 +17,14 @@
           "source": "Вечерняя Москва",
           "sentiment": "neutral",
           "title": "Заммэра Ракова: Столичные ЗАГСы проведут церемонии бракосочетания на катке в «Лужниках» 14 февраля",
+          "platform": "sites"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1CTEkzVVdESlJLQzFFNnhtY3M2TzVkdHNkRzA3ZmpZRXYtZ052cW9OazdtS1N6eU1NY01vekgxeGtEeEZzQWRGNHZ6Z3Vkb1c4?oc=5",
+          "date": "2026-12-18T09:00:08+03:00",
+          "source": "mos.ru",
+          "sentiment": "neutral",
+          "title": "Свадьба на льду: как зарегистрировать брак на катке в «Лужниках» / Новости города / Сайт Москвы",
           "platform": "sites"
         },
         {
@@ -22579,6 +22587,14 @@
           "source": "The World Inform",
           "sentiment": "neutral",
           "title": "Сергунина рассказала, что ждет посетителей катка на ВДНХ этой зимой",
+          "platform": "sites"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYzNwa3ltSUZpVG1oQnlVTWl4eW94WGNXMEFrM19PcWRKemRaUExzdk1mWWlMYU92bFZDYmh0M1lubE8xNGpFN1pnOG9uYXFMTFNUTUVJcC1OZnZaQTVlYnJpYnRCRUtqdGtwYy02cmRMZldwR3phSTRYWEh5NXhUUGMwaGppUDhVTS1CUER1QTJ6Zy0zLWNKQnBod1UyZ00?oc=5",
+          "date": "2026-11-20T11:00:00+03:00",
+          "source": "Интерфакс Россия",
+          "sentiment": "neutral",
+          "title": "Каток на ВДНХ в Москве откроется 24 ноября",
           "platform": "sites"
         },
         {
