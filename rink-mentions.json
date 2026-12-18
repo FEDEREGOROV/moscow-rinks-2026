@@ -1,14 +1,38 @@
 {
-  "updatedAt": "2026-12-18T06:08:24Z",
+  "updatedAt": "2026-12-18T06:28:21Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://msk-news.net/society/2026/12/18/938458.html",
+          "date": "2026-12-18T09:07:07+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "title": "Свадьба на льду: как зарегистрировать брак на катке в «Лужниках»",
+          "platform": "sites"
+        },
+        {
+          "url": "https://vm.ru/news/1383098-zammera-rakova-stolichnye-zagsy-provedut-ceremonii-brakosochetaniya-na-katke-v-luzhnikah-14-fevralya",
+          "date": "2026-12-18T09:05:01+03:00",
+          "source": "Вечерняя Москва",
+          "sentiment": "neutral",
+          "title": "Заммэра Ракова: Столичные ЗАГСы проведут церемонии бракосочетания на катке в «Лужниках» 14 февраля",
+          "platform": "sites"
+        },
         {
           "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA0Z0ZOZm1WbXpqVEE1MTRIaEtORTlGOGEwRzFtNHBiY2NpeDctbGpKR2JhT1I1dGJBQlFDWkpkMVl2MGtISGNOcXlmbmJNd28?oc=5",
           "date": "2026-12-18T09:00:08+03:00",
           "source": "Официальный сайт Мэра Москвы",
           "sentiment": "neutral",
           "title": "Свадьба на льду: как зарегистрировать брак на катке в «Лужниках» / Новости города / Сайт Москвы",
+          "platform": "sites"
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3579670",
+          "date": "2026-12-18T09:00:04+03:00",
+          "source": "Агентство «Москва»: общество",
+          "sentiment": "neutral",
+          "title": "Ракова: Столичные загсы проведут церемонии бракосочетания на катке в «Лужниках» 14 февраля",
           "platform": "sites"
         },
         {
@@ -9075,6 +9099,14 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://www.mskagency.ru/materials/3579670",
+          "date": "2026-12-18T09:00:04+03:00",
+          "source": "Агентство «Москва»: общество",
+          "sentiment": "neutral",
+          "title": "Ракова: Столичные загсы проведут церемонии бракосочетания на катке в «Лужниках» 14 февраля",
+          "platform": "sites"
+        },
         {
           "url": "https://vk.ru/wall-126205007_118990",
           "date": "2026-12-17T22:58:00+03:00",
@@ -22601,6 +22633,62 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://msknews77.ru/tg/2026/12/18/259720.html",
+          "date": "2026-12-18T08:43:23+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "title": "Любовь на ГУМ-катке. Пара фигуристов серебряного возраста покорила соцсети",
+          "platform": "sites"
+        },
+        {
+          "url": "https://msk-news.net/tg/2026/12/18/938452.html",
+          "date": "2026-12-18T08:40:52+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "title": "Любовь на ГУМ-катке. Пара фигуристов серебряного возраста покорила соцсети",
+          "platform": "sites"
+        },
+        {
+          "url": "https://moskva-news.ru/tg/2026/12/18/138287.html",
+          "date": "2026-12-18T08:39:58+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "title": "Любовь на ГУМ-катке. Пара фигуристов серебряного возраста покорила соцсети",
+          "platform": "sites"
+        },
+        {
+          "url": "https://msk-news.net/smi/2026/12/18/938439.html",
+          "date": "2026-12-18T08:24:48+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "title": "Любовь на ГУМ-катке . Пара фигуристов серебряного возраста покорила соцсети",
+          "platform": "sites"
+        },
+        {
+          "url": "https://msknews77.ru/smi/2026/12/18/259706.html",
+          "date": "2026-12-18T08:23:51+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "title": "Любовь на ГУМ-катке . Пара фигуристов серебряного возраста покорила соцсети",
+          "platform": "sites"
+        },
+        {
+          "url": "https://moskva-news.ru/smi/2026/12/18/138275.html",
+          "date": "2026-12-18T08:22:51+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "title": "Любовь на ГУМ-катке . Пара фигуристов серебряного возраста покорила соцсети",
+          "platform": "sites"
+        },
+        {
+          "url": "https://izhlife.ru/culture/alina-zagitova-vyshla-na-led-v-ryzhey-lise-roskoshnaya-shuba-zatmila-dazhe-katok-guma.html",
+          "date": "2026-12-18T08:15:00+03:00",
+          "source": "Ижлайф",
+          "sentiment": "neutral",
+          "title": "Алина Загитова вышла на лед в рыжей «лисе» – роскошная шуба затмила даже каток ГУМа",
+          "platform": "sites"
+        },
         {
           "url": "https://t.me/kuda_dety23/14064",
           "date": "2026-12-17T20:34:32+03:00",
