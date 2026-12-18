@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "iTWtrTs9Dq1y1jC3PAJ3M33G78EuG2BV",
+      "rating": 5,
+      "date": "2026-12-18T07:17:49.441000+00:00",
+      "author": "Анатолий",
+      "text": "Очень понравилось и мне и детям. Отличные горки и продуманная безопасность для детей. Не страшно отпускать по комплексу одних. Мне очень понравилось что есть большие удобные лежаки. И уличный бассейн отдельный кайф!",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "DauGQ6tadsXXjJ_manWZ22K7uKFMJh",
       "rating": 5,
       "date": "2026-12-17T16:37:28.071000+00:00",
@@ -20150,12 +20159,12 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-18T07:15:53+00:00"
+      "checkedAt": "2026-12-18T20:16:13+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 18306,
-    "checkedAt": "2026-12-18T07:15:27+00:00",
-    "change": -1
+    "reviewCount": 18308,
+    "checkedAt": "2026-12-18T20:16:13+00:00",
+    "change": 2
   }
 }
