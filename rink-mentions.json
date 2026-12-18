@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-18T05:04:01Z",
+  "updatedAt": "2026-12-18T06:06:59Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA0Z0ZOZm1WbXpqVEE1MTRIaEtORTlGOGEwRzFtNHBiY2NpeDctbGpKR2JhT1I1dGJBQlFDWkpkMVl2MGtISGNOcXlmbmJNd28?oc=5",
+          "date": "2026-12-18T09:00:08+03:00",
+          "source": "Официальный сайт Мэра Москвы",
+          "sentiment": "neutral",
+          "title": "Свадьба на льду: как зарегистрировать брак на катке в «Лужниках» / Новости города / Сайт Москвы",
+          "platform": "sites"
+        },
         {
           "url": "https://max.ru/topafishamoskva/AaKFPSAPGBc",
           "date": "2026-12-17T21:21:45+03:00",
