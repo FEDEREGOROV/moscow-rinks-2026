@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T23:03:23Z",
+  "updatedAt": "2026-12-18T23:04:20Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -12,6 +12,20 @@
           "platform": "VK",
           "engagement": {
             "views": 2,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-13933199_31611",
+          "date": "2026-12-18T20:16:52+03:00",
+          "source": "МСК (Москва и Подмосковье) · VK @moskva3rim",
+          "sentiment": "neutral",
+          "title": "💍 Хотите пожениться на катке в «Лужниках» 14 февраля? Присылайте свою историю любви, связанную с ледовой площадкой, до 28 декабря на почту: zags@mos.ru. Необходимо прикрепить совместную фотографию и указать контактный но…",
+          "platform": "VK",
+          "engagement": {
+            "views": 11,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -24467,6 +24481,20 @@
     "gum": {
       "news": [
         {
+          "url": "https://vk.ru/wall-227110339_38854",
+          "date": "2026-12-18T23:00:00+03:00",
+          "source": "Лайкни Москву · VK @club227110339",
+          "sentiment": "neutral",
+          "title": "На ГУМ-Катке царит особая новогодняя атмосфера. Посмотрите на реакцию гостей столицы😃 📹 Любовь Пасиха",
+          "platform": "VK",
+          "engagement": {
+            "views": 155,
+            "reactions": 2,
+            "forwards": 3,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/travel2youNews/43104",
           "date": "2026-12-18T20:59:01+03:00",
           "source": "TraVel2you.News ⚡️ · Telegram @travel2younews",
@@ -24476,6 +24504,20 @@
           "engagement": {
             "views": 98,
             "reactions": 5
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-99937016_167849",
+          "date": "2026-12-18T20:46:31+03:00",
+          "source": "Завтра в Москве | Афиша Москвы · VK @zavtra_v_moskve",
+          "sentiment": "neutral",
+          "title": "ГУМ - каток на Красной площади можно посетить бесплатно! Бесплатно покататься на катке можно по будням с 09:00 до 14:30. Сеансы начинаются в 09:00, 10:30, 12:00 и 13:30. Билеты выдают в кассе за час до начала катания. 📆 …",
+          "platform": "VK",
+          "engagement": {
+            "views": 924,
+            "reactions": 3,
+            "forwards": 2,
+            "comments": 0
           }
         },
         {
