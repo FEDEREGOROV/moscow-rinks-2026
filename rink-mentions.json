@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:12:56Z",
+  "updatedAt": "2026-12-19T19:32:29Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -10890,6 +10890,14 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://dzen.ru/a/ayZ1YSRaZwbNjT1v",
+          "date": "2026-12-19T20:16:12+03:00",
+          "source": "Дневник впечатлений",
+          "sentiment": "negative",
+          "title": "Обзор катков Москвы: парк Горького",
+          "platform": "sites"
+        },
         {
           "url": "https://vk.ru/wall-77253035_850174",
           "date": "2026-12-19T19:00:03+03:00",
