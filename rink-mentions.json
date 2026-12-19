@@ -1,8 +1,44 @@
 {
-  "updatedAt": "2026-12-19T08:36:53Z",
+  "updatedAt": "2026-12-19T08:38:20Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/moscowplan/14329",
+          "date": "2026-12-19T10:06:01+03:00",
+          "source": "Москва как на ладони | места, афиша 💔 · Telegram @moscowplan",
+          "sentiment": "positive",
+          "title": "⛓️‍💥 АФИША НА ВЫХОДНЫЕ 19-20 ДЕКАБРЯ В МОСКВЕ Концерты и вечеринки ⛓ 19 декабря 12:00-16:00 – бесплатные концерты XOLIDAYBOY и Akmal’, мастер-классы от хоккеистов, хоккейные турниры и активности на территории «Лужников» …",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 323,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/mosrutop/63246",
+          "date": "2026-12-19T09:33:45+03:00",
+          "source": "Город Москва · Telegram @mosrutop",
+          "sentiment": "neutral",
+          "title": "Дайджест интересных мероприятий в субботу 👇 День хоккея 📍 Каток в Южном спортивном центре «Лужников» Квест фестиваля «Путешествие в Рождество» 📍 Площадки «Московских сезонов» Ледовое шоу «Кролик Бро: ночь, когда оживают …",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 1070,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/kudamos/22829",
+          "date": "2026-12-19T09:31:25+03:00",
+          "source": "Куда сходить с ребёнком в Москве · Telegram @kudamos",
+          "sentiment": "positive",
+          "title": "🔥 Большая афиша на выходные 19.12–20.12 📆 19.12 🆓️ Бесплатная детская новогодняя ёлка «Новогодняя сказка» в фудмолле «ПРИВОЗ» 🆓️ Бесплатная музыкальная сказка «Щелкунчик» на ВДНХ 🆓️ Суббота в Астрокомплексе: Арктика, Ави…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 120,
+            "reactions": 8
+          }
+        },
         {
           "url": "https://vk.ru/wall-106849164_219866",
           "date": "2026-12-19T09:30:00+03:00",
@@ -10491,6 +10527,54 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/mosnovost/51807",
+          "date": "2026-12-19T10:19:36+03:00",
+          "source": "Москва сегодня · Telegram @mosnovost",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 144,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/news_of_moscow/29910",
+          "date": "2026-12-19T10:19:23+03:00",
+          "source": "Москва News · Telegram @news_of_moscow",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 437,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/moscowplan/14329",
+          "date": "2026-12-19T10:06:01+03:00",
+          "source": "Москва как на ладони | места, афиша 💔 · Telegram @moscowplan",
+          "sentiment": "positive",
+          "title": "⛓️‍💥 АФИША НА ВЫХОДНЫЕ 19-20 ДЕКАБРЯ В МОСКВЕ Концерты и вечеринки ⛓ 19 декабря 12:00-16:00 – бесплатные концерты XOLIDAYBOY и Akmal’, мастер-классы от хоккеистов, хоккейные турниры и активности на территории «Лужников» …",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 323,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/gorkyparkmsk/15103",
+          "date": "2026-12-19T10:03:09+03:00",
+          "source": "Парк Горького · Telegram @gorkyparkmsk",
+          "sentiment": "neutral",
+          "title": "Смотрим на прогноз погоды и не отчаиваемся: несмотря на оттепель, на катке продолжается настоящая зима ❄️ Лед в Парке Горького не тает при температуре до +10! Поэтому ждем вас на этих выходных — будем поднимать новогодне…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 539,
+            "reactions": 12
+          }
+        },
+        {
           "url": "https://vk.ru/wall-27098092_71261",
           "date": "2026-12-19T10:00:02+03:00",
           "source": "Парк Горького · VK @gorkypark",
@@ -10502,6 +10586,54 @@
             "reactions": 2,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/mscculture/39341",
+          "date": "2026-12-19T09:35:50+03:00",
+          "source": "Куда сходить в Москве · Telegram @mscculture",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 1320,
+            "reactions": 7
+          }
+        },
+        {
+          "url": "https://t.me/afishamoskvy/13894",
+          "date": "2026-12-19T09:19:52+03:00",
+          "source": "Куда сходить в Москве? Афиша города · Telegram @afishamoskvy",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 248,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/moscowinmyheart/42693",
+          "date": "2026-12-19T09:19:45+03:00",
+          "source": "Интересная Москва · Telegram @moscowinmyheart",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 492,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/novostimskv/16596",
+          "date": "2026-12-19T09:19:28+03:00",
+          "source": "Происшествия и новости Москвы · Telegram @novostimskv",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 243,
+            "reactions": 0
           }
         },
         {
@@ -10517,6 +10649,66 @@
           }
         },
         {
+          "url": "https://t.me/moskva_tretiy_rim/41005",
+          "date": "2026-12-19T09:19:24+03:00",
+          "source": "Москва - новостная · Telegram @moskva_tretiy_rim",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 1700,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/moscowtop/77267",
+          "date": "2026-12-19T09:19:22+03:00",
+          "source": "Москва с огоньком · Telegram @moscowtop",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 10800,
+            "reactions": 24
+          }
+        },
+        {
+          "url": "https://t.me/moscowtoplive/42814",
+          "date": "2026-12-19T09:19:17+03:00",
+          "source": "Москва с огоньком Live · Telegram @moscowtoplive",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 1920,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/moscowtopafisha/26948",
+          "date": "2026-12-19T09:19:10+03:00",
+          "source": "Московская афиша · Telegram @moscowtopafisha",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 691,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/moscowafishi/18446",
+          "date": "2026-12-19T09:19:04+03:00",
+          "source": "Бесплатная Москва · Telegram @moscowafishi",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 2370,
+            "reactions": 11
+          }
+        },
+        {
           "url": "https://t.me/mospressa/10178",
           "date": "2026-12-19T09:19:03+03:00",
           "source": "Московская пресса · Telegram @mospressa",
@@ -10529,6 +10721,30 @@
           }
         },
         {
+          "url": "https://t.me/wondermoscow/47153",
+          "date": "2026-12-19T09:18:52+03:00",
+          "source": "Красивые места Москвы и Подмосковья · Telegram @wondermoscow",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 561,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/mosafishka/33004",
+          "date": "2026-12-19T09:18:47+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mosafishka",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 1260,
+            "reactions": 4
+          }
+        },
+        {
           "url": "https://t.me/AroundMos/11363",
           "date": "2026-12-19T09:18:40+03:00",
           "source": "Around Moscow · Telegram @aroundmos",
@@ -10538,6 +10754,30 @@
           "engagement": {
             "views": 103,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/moscowafishniy/28832",
+          "date": "2026-12-19T09:18:37+03:00",
+          "source": "Афиша Москвы · Telegram @moscowafishniy",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 495,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/mostrips/47991",
+          "date": "2026-12-19T09:18:33+03:00",
+          "source": "MosTrips 🔸Афиша Москва🔸Интересные места Москвы и Подмосковья · Telegram @mostrips",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 897,
+            "reactions": 3
           }
         },
         {
@@ -18101,6 +18341,18 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/kudamos/22829",
+          "date": "2026-12-19T09:31:25+03:00",
+          "source": "Куда сходить с ребёнком в Москве · Telegram @kudamos",
+          "sentiment": "positive",
+          "title": "🔥 Большая афиша на выходные 19.12–20.12 📆 19.12 🆓️ Бесплатная детская новогодняя ёлка «Новогодняя сказка» в фудмолле «ПРИВОЗ» 🆓️ Бесплатная музыкальная сказка «Щелкунчик» на ВДНХ 🆓️ Суббота в Астрокомплексе: Арктика, Ави…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 120,
+            "reactions": 8
+          }
+        },
+        {
           "url": "https://t.me/moysportrayon/4404",
           "date": "2026-12-19T09:03:58+03:00",
           "source": "Мой спортивный район · Telegram @moysportrayon",
@@ -24776,6 +25028,18 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://t.me/nskkp/60314",
+          "date": "2026-12-19T10:14:38+03:00",
+          "source": "КП - Новосибирск · Telegram @nskkp",
+          "sentiment": "negative",
+          "title": "Билеты на массовое катание в «Сибирь-Арене» разобрали за час В честь 80-летия отечественного хоккея на «Сибирь-Арене» 20 декабря впервые пройдёт массовое катание. ХК «Сибирь» пригласил болельщиков и всех желающих попробо…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 129,
+            "reactions": 0
+          }
+        },
         {
           "url": "https://vk.ru/wall-181865144_103741",
           "date": "2026-12-19T08:21:14+03:00",
