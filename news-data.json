@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T10:41:05Z",
+  "updatedAt": "2026-12-19T11:59:34Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-19T10:03:33Z",
+      "checkedAt": "2026-12-19T11:58:29Z",
       "ok": true,
       "count": 32
     },
@@ -14,7 +14,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-19T10:03:50Z",
+      "checkedAt": "2026-12-19T11:58:50Z",
       "ok": true,
       "count": 41
     },
@@ -22,163 +22,145 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:04:13Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:09Z",
+      "ok": true,
+      "count": 64
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:04:21Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:11Z",
+      "ok": true,
+      "count": 70
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:04:29Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:12Z",
+      "ok": true,
+      "count": 72
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:04:37Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:14Z",
+      "ok": true,
+      "count": 76
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:04:45Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:15Z",
+      "ok": true,
+      "count": 77
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:04:53Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:17Z",
+      "ok": true,
+      "count": 42
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:05:01Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:18Z",
+      "ok": true,
+      "count": 46
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9F%D0%B0%D1%80%D0%BA+%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Парк Горького when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:05:10Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:19Z",
+      "ok": true,
+      "count": 30
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%92%D0%94%D0%9D%D0%A5+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток ВДНХ when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:05:18Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:21Z",
+      "ok": true,
+      "count": 47
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:05:26Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:22Z",
+      "ok": true,
+      "count": 24
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:05:34Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:23Z",
+      "ok": true,
+      "count": 31
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:05:42Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:25Z",
+      "ok": true,
+      "count": 5
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:05:50Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:26Z",
+      "ok": true,
+      "count": 62
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:05:59Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:28Z",
+      "ok": true,
+      "count": 31
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:06:07Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:29Z",
+      "ok": true,
+      "count": 51
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:06:15Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:30Z",
+      "ok": true,
+      "count": 5
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:06:23Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:32Z",
+      "ok": true,
+      "count": 56
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T10:06:31Z",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests"
+      "checkedAt": "2026-12-19T11:59:33Z",
+      "ok": true,
+      "count": 15
     },
     {
       "url": "https://www.instagram.com/luzhniki_official/",
@@ -984552,6 +984534,16 @@
         }
       },
       {
+        "id": "16eceb251a62bd6096dac13d2ccdf70582a4a29f9f2432dff16f968308b50140",
+        "title": "«Зима в Москве»: чемпионка России по фигурному катанию проведет мастер-класс в «Лужниках»",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1kZTNUeG1QSzAyZmZ1cHFrZE9RMzlkX3hoTnFtVEJwc010M1ZPZmZjRENnVVhsdUs3TWlDc3ZxakxRZnp1VlZOOV80MC1YMFk?oc=5",
+        "source": "mos.ru",
+        "sourceUrl": "https://www.mos.ru",
+        "publishedAt": "2026-12-17T09:01:01Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "c95807b88b6e1e129beb",
         "title": "«Зима в Москве»: чемпионка России по фигурному катанию проведет мастер-класс в «Лужниках»",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1PUi1sM2JmMUNZT2gyMWJxZGJqUml1RFFOc2FVVHQzME4zSmR0cGdyLTRwZVBjZFhzbm5nemlSU05HLVE0RTQ2YlZoY3VVT1VZ?oc=5",
@@ -1012957,6 +1012949,16 @@
         }
       },
       {
+        "id": "4eb888baf54cfbde79d2",
+        "title": "В Екатеринбурге заработали катки. Где и за сколько можно выйти на лед",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNempGTjlKd25kbk9TR3lLcElzZ284Um1PVy1oLXU0NVNjRW5nZG5XV2FxLWlldGJqeHhmeDFYQ09TdDdrMWZ3cEs1czBUZ0dKakVSYkJBVVZob2lYT3JScTU2d2NoMW0yc3gyTWxodnItcUE3cDdieTdKTXA2dHFGNlhZTy0yV0RoMTBnYm5YQTE4Q1psTGdVTmc1TW1Uc3c?oc=5",
+        "source": "66.ру",
+        "sourceUrl": "https://66.ru",
+        "publishedAt": "2026-12-19T08:46:11Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "fc9431b983f953a89d03",
         "title": "😳 Река разлилась у Центробанка . К вечеру подморозит и будет сплошной каток... 📱 Не грузит видео? Смотри в МАКС",
         "url": "https://t.me/tresh_ulyan/59031",
@@ -1013577,6 +1013579,16 @@
           "forwards": 2,
           "comments": 2
         }
+      },
+      {
+        "id": "50e81a6a221315212729",
+        "title": "В Белгороде заработал бесплатный городской каток в парке Ленина. Новости общества",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XYmRNRGNScHBhNXdEc1pzYW5yVFVtdWNaZzlSaS1PeGRzdi1laGlNWm5BeDVNUnVwY1FNNFhCMHYxZEtieDdUN0FoMU03WGtyYk9Qc0h1Wmo5VU1wRHVPYw?oc=5",
+        "source": "belpressa.ru",
+        "sourceUrl": "https://www.belpressa.ru",
+        "publishedAt": "2026-12-19T08:08:00Z",
+        "via": "Google News RSS",
+        "sentiment": "positive"
       },
       {
         "id": "5621f786cbeead1d2209",
@@ -1191487,7 +1191499,7 @@
         }
       },
       {
-        "id": "4eb888baf54cfbde79d2",
+        "id": "10d5bd5db70312e1d2bbdb96a975d5588888da5f842c6666882061f64c1ae3bb",
         "title": "В Екатеринбурге заработали катки. Где и за сколько можно выйти на лед",
         "url": "https://66.ru/society/6529004-v-ekaterinburge-zarabotali-katki-gde-i-za-skolko-mojno-vyyti-na-led/",
         "source": "66.RU Здесь все всё понимают",
@@ -1366605,6 +1366617,16 @@
         "sentiment": "neutral"
       },
       {
+        "id": "7ff781c2b56f0b25fb7d",
+        "title": "«Валенсия» продала землю под «Местальей» — старейший стадион в Ла Лиге снесут",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZTZyaUJTODRURVlkTEFZSzFtd3lJU21jYWhYT3hnMWthZGZuVlBNRzE2UkRpRlJ1aERtamJJN29rYjl4d0V5VDBlanVvQlZfQllHWm1lbVJnaE5iaDI0ZUh1SU1fUTZPbW1pY0dPTHFIOG50TFRwYkVwWVJCd3ZRQVR0bVZXNGphOEJSMk94N3BiOUMyQWY0QTJXZElfUy1zRFNJT01VcGVGUnJmcDR5al95Yk3SAboBQVVfeXFMUFI2cEdwVjh4TWp4MzJOcHJjd2d0TF9PRm1rLWZkSXJSakpBU1gycktzR2JucHZNVlpFdFJpTXFGX3VLak1rcV9xNExibFIta1JYVmRsamFFckFhdGVla0V1dWV0R2ZTY21jVGhPQk9aMmF6V2piY0ZGT2ZWN0lPazlfTHIwRXhjR0NiTEJiZjNoOTI4ejgxZ2RnRms5bTdwc2pXSmx3SWdJYTlmTHNaOGdpZUdfNGtjakJ3?oc=5",
+        "source": "Sport24.ru",
+        "sourceUrl": "https://sport24.ru",
+        "publishedAt": "2026-12-19T08:32:08Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "ce5bfdecbde5c1d7b9c8",
         "title": "⛸️ ПРИГЛАШАЕМ НА КАТОК! ❄ Друзья! Спешим напомнить, что мы открыли сразу три ледовых катка! Теперь у вас есть возможность насладиться зимними забавами на свежем воздухе в самых уютных уголках города: 📍 Центральный парк (…",
         "url": "https://vk.ru/wall-45436465_27485",
@@ -1374793,6 +1374815,16 @@
           "views": 754,
           "reactions": 9
         }
+      },
+      {
+        "id": "893f6548edbec971981a",
+        "title": "Ярославский стадион «Спартаковец» получил диплом Союза архитекторов России на международном архитектурном фестивале «Зодчество»- Яррег - новости Ярославской области",
+        "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOWVU1bGhIRXl0RzUwMU9wUmVOU2VhLU9TYkQzdzd0VEJ3TFNCMHJ0MW5RZ0RsMXllZWdtY3A1NTA2dC1MbGY5Q2RYTWk2OFgwazU3TXQ5eUdvRGFNX3NLSjd1ZXFEc3BCX1Q2SGZmQTZSSkZ4dXc2Qkw5YW1XTERlRGJKVk9Ld0JqZTdNdjh2QS1HRnJoSW1WN2xqZURJZVlJOEttRDlFdkdlRk1HNFktMWlrRHpNV0Z4VlYtcmctLV9nSTA4NU45amVOZ2NpUmE0cHRXZnE5aHpvV0RHckRHWlpEOWdLN0dTRHo0?oc=5",
+        "source": "Ярославский регион",
+        "sourceUrl": "https://yarreg.ru",
+        "publishedAt": "2026-12-18T13:00:05Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "244645568f339ce0f03b",
