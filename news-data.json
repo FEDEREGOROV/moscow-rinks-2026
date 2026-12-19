@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T12:35:51Z",
+  "updatedAt": "2026-12-19T14:07:06Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-19T11:58:29Z",
+      "checkedAt": "2026-12-19T14:05:34Z",
       "ok": true,
       "count": 32
     },
@@ -14,7 +14,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-19T11:58:50Z",
+      "checkedAt": "2026-12-19T14:06:05Z",
       "ok": true,
       "count": 41
     },
@@ -22,31 +22,31 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:09Z",
+      "checkedAt": "2026-12-19T14:06:40Z",
       "ok": true,
-      "count": 64
+      "count": 63
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:11Z",
+      "checkedAt": "2026-12-19T14:06:41Z",
       "ok": true,
-      "count": 70
+      "count": 69
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:12Z",
+      "checkedAt": "2026-12-19T14:06:43Z",
       "ok": true,
-      "count": 72
+      "count": 71
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:14Z",
+      "checkedAt": "2026-12-19T14:06:44Z",
       "ok": true,
       "count": 76
     },
@@ -54,7 +54,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:15Z",
+      "checkedAt": "2026-12-19T14:06:46Z",
       "ok": true,
       "count": 77
     },
@@ -62,15 +62,15 @@
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:17Z",
+      "checkedAt": "2026-12-19T14:06:48Z",
       "ok": true,
-      "count": 42
+      "count": 41
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:18Z",
+      "checkedAt": "2026-12-19T14:06:49Z",
       "ok": true,
       "count": 46
     },
@@ -78,7 +78,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9F%D0%B0%D1%80%D0%BA+%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Парк Горького when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:19Z",
+      "checkedAt": "2026-12-19T14:06:50Z",
       "ok": true,
       "count": 30
     },
@@ -86,7 +86,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%92%D0%94%D0%9D%D0%A5+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток ВДНХ when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:21Z",
+      "checkedAt": "2026-12-19T14:06:52Z",
       "ok": true,
       "count": 47
     },
@@ -94,7 +94,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:22Z",
+      "checkedAt": "2026-12-19T14:06:53Z",
       "ok": true,
       "count": 24
     },
@@ -102,7 +102,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:23Z",
+      "checkedAt": "2026-12-19T14:06:55Z",
       "ok": true,
       "count": 31
     },
@@ -110,7 +110,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:25Z",
+      "checkedAt": "2026-12-19T14:06:56Z",
       "ok": true,
       "count": 5
     },
@@ -118,31 +118,31 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:26Z",
+      "checkedAt": "2026-12-19T14:06:57Z",
       "ok": true,
-      "count": 62
+      "count": 65
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:28Z",
+      "checkedAt": "2026-12-19T14:06:59Z",
       "ok": true,
-      "count": 31
+      "count": 30
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:29Z",
+      "checkedAt": "2026-12-19T14:07:00Z",
       "ok": true,
-      "count": 51
+      "count": 49
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:30Z",
+      "checkedAt": "2026-12-19T14:07:02Z",
       "ok": true,
       "count": 5
     },
@@ -150,7 +150,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:32Z",
+      "checkedAt": "2026-12-19T14:07:03Z",
       "ok": true,
       "count": 56
     },
@@ -158,9 +158,9 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-19T11:59:33Z",
+      "checkedAt": "2026-12-19T14:07:05Z",
       "ok": true,
-      "count": 15
+      "count": 14
     },
     {
       "url": "https://www.instagram.com/luzhniki_official/",
@@ -1025965,6 +1025965,16 @@
         }
       },
       {
+        "id": "3d0b370f5878e59f3ea4",
+        "title": "В Казани показали, как будет выглядеть кольцевой каток «Шугалак» у Чаши",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSVBrUUtZLXhWaF9vbUJReTJBQ2NtYk83MURoczV5aHZEc2V2c3NSVDQ2T182OXppMWk1VU9kS2lNY1FWdE05LURnLWtBdDR4TnktUmRibUl0YUtmcEFTSGdVcHk2VGRSdWtWLUhsMUs5cmk5TWFhUXpnWm1nTk1mOExsMGdXNXdWRmhfMk91ck9aNVNPQ25RSC0wbnBwS2fSAacBQVVfeXFMTjVJUEIwTVBMa3hnSkMwemViUFlTakU5TS1DS1dfbUEtTWxmTllUNWpHMGdQbmlrazloZnNPbUNGMjBUTXBGaXJJN3NfM2lkMVBqY0tMQ0JEVUJjcDY2dEY1WV9OczdHMXBkZDlLdXRTX3ZRc05pdHM0Wnh4R1l1OGlXSXFfQ3I0czFLd0ZBeFp2dUF0M19BaV9FU3J5eUlOQWhTdERPd00?oc=5",
+        "source": "KazanFirst",
+        "sourceUrl": "https://kazanfirst.ru",
+        "publishedAt": "2026-12-18T17:04:47Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "1c8fcdeedba09262605e",
         "title": "⛸ Новый Оскол хочет каток. А почему бы и нет? Мы спросили наших читателей, чего им не хватает зимой рядом с домом. Среди предложенных вариантов были каток, горка для катания на санках, освещённая прогулочная дорожка и лы…",
         "url": "https://t.me/no_oskol/3736",
@@ -1313042,6 +1313052,16 @@
           "forwards": 0,
           "comments": 0
         }
+      },
+      {
+        "id": "3a985b7a5fee1b10055e",
+        "title": "Акция «Сладкая пауза после катка»",
+        "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBYYUxYZmJ6aTJQNGc5eHpuLWlaT1ZKcDJfS3dnam5jdWtuc1JHVVAyVWRZaDZCcmFWc0tCQlkxRDROQQ?oc=5",
+        "source": "Официальный сайт ВДНХ",
+        "sourceUrl": "https://vdnh.ru",
+        "publishedAt": "2026-12-04T14:45:14Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
       },
       {
         "id": "4849fe66fe3cf970ee62",
