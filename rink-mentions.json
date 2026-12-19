@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T01:38:23Z",
+  "updatedAt": "2026-12-19T01:39:05Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -26,6 +26,20 @@
           "platform": "VK",
           "engagement": {
             "views": 11,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-50134525_34152",
+          "date": "2026-12-18T20:16:05+03:00",
+          "source": "Афиша МСК | Москва и Подмосковье | Мероприятия · VK @afisha777",
+          "sentiment": "neutral",
+          "title": "💍 Хотите пожениться на катке в «Лужниках» 14 февраля? Присылайте свою историю любви, связанную с ледовой площадкой, до 28 декабря на почту: zags@mos.ru. Необходимо прикрепить совместную фотографию и указать контактный но…",
+          "platform": "VK",
+          "engagement": {
+            "views": 27,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
