@@ -1,8 +1,20 @@
 {
-  "updatedAt": "2026-12-19T06:31:19Z",
+  "updatedAt": "2026-12-19T06:37:00Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/moysportrayon/4404",
+          "date": "2026-12-19T09:03:58+03:00",
+          "source": "Мой спортивный район · Telegram @moysportrayon",
+          "sentiment": "negative",
+          "title": "🤩 9:30 — Йога на ВДНХ (16+) 🤩 10:00 — Фитнес (18+) 🤩 10:00, 11:05, 11:15 — Катание на коньках (10+) 🤩 10:30 — Йога в «Место встречи \"София\"» (16+) 🤩 10:45 — Зумба на ВДНХ (16+) 🤩 11:45 — Зумба в «Место встречи \"София\"» (…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 59,
+            "reactions": 2
+          }
+        },
         {
           "url": "https://vk.ru/wall-84375310_26553",
           "date": "2026-12-18T20:17:16+03:00",
@@ -10413,6 +10425,42 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/msk_top1/15799",
+          "date": "2026-12-19T09:19:26+03:00",
+          "source": "Москва сегодня · Telegram @msk_top1",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 90,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/mospressa/10178",
+          "date": "2026-12-19T09:19:03+03:00",
+          "source": "Московская пресса · Telegram @mospressa",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 117,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/AroundMos/11363",
+          "date": "2026-12-19T09:18:40+03:00",
+          "source": "Around Moscow · Telegram @aroundmos",
+          "sentiment": "positive",
+          "title": "Куда сходить в Москве 19-20 декабря: самые интересные места и лучшие идеи для прогулок на выходные Интересные мероприятия: ❄️ Фестиваль русской банной культуры «Банный дух» https://t.me/mosafishka/32871 ❄️ Фестиваль «Пут…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 103,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://ktv-ray.ru/novost/katok_gorki_vatrushki_i_banan_syzranskiy_park_gorkogo_otkryvaet_zimniy_sezon/199954/",
           "date": "2026-12-18T20:27:00+03:00",
           "source": "Телекомпания КТВ-ЛУЧ",
@@ -17972,6 +18020,18 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://t.me/moysportrayon/4404",
+          "date": "2026-12-19T09:03:58+03:00",
+          "source": "Мой спортивный район · Telegram @moysportrayon",
+          "sentiment": "negative",
+          "title": "🤩 9:30 — Йога на ВДНХ (16+) 🤩 10:00 — Фитнес (18+) 🤩 10:00, 11:05, 11:15 — Катание на коньках (10+) 🤩 10:30 — Йога в «Место встречи \"София\"» (16+) 🤩 10:45 — Зумба на ВДНХ (16+) 🤩 11:45 — Зумба в «Место встречи \"София\"» (…",
+          "platform": "Telegram",
+          "engagement": {
+            "views": 59,
+            "reactions": 2
+          }
+        },
         {
           "url": "https://t.me/inmsklove/172038",
           "date": "2026-12-18T21:45:14+03:00",
