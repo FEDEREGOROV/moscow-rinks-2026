@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-19T08:03:56Z",
+  "updatedAt": "2026-12-19T08:23:15Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://msknews77.ru/official/2026/12/19/260297.html",
+          "date": "2026-12-19T09:23:54+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "title": "Дайджест интересных мероприятий в субботу",
+          "platform": "sites"
+        },
+        {
+          "url": "https://msk-news.net/official/2026/12/19/939096.html",
+          "date": "2026-12-19T09:23:19+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "title": "Дайджест интересных мероприятий в субботу",
+          "platform": "sites"
+        },
+        {
+          "url": "https://moskva-news.ru/official/2026/12/19/138868.html",
+          "date": "2026-12-19T09:22:19+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "title": "Дайджест интересных мероприятий в субботу",
+          "platform": "sites"
+        },
         {
           "url": "https://t.me/moysportrayon/4404",
           "date": "2026-12-19T09:03:58+03:00",
