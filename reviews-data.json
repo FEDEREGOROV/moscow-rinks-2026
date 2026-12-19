@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "nGyUjOXG0Uzn8AxDXlR3LT5lPldqU5",
+      "rating": 5,
+      "date": "2026-12-19T14:48:50.680000+00:00",
+      "author": "vv",
+      "text": "кайфовый каток, есть скидка студентам, лед хороший, раздевалки чистые",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "Ma6Ha8EgvvHL-C25M3cEyosWHd-IEHL",
       "rating": 5,
       "date": "2026-12-18T16:08:04.159000+00:00",
@@ -5840,16 +5849,16 @@
     }
   ],
   "yandexWidget": {
-    "reviewCount": 614,
-    "checkedAt": "2026-12-18T20:16:06+00:00",
-    "change": 0
+    "reviewCount": 618,
+    "checkedAt": "2026-12-19T19:27:04+00:00",
+    "change": 4
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-18T20:16:04+00:00"
+      "checkedAt": "2026-12-19T19:27:02+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-18T20:16:06+00:00"
+      "checkedAt": "2026-12-19T19:27:04+00:00"
     }
   }
 }

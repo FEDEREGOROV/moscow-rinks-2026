@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "B6YDI9ob6VbVcLtqNJRLryyEhZmi6yO6",
+      "rating": 4,
+      "date": "2026-12-19T13:28:54.422000+00:00",
+      "author": "Надин Савельева",
+      "text": "Каток понравился, а коньки нет-деревянная колодка, у меня к концу катания ноги ныли",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "rO0efyDx5aLTXYmSC2tx0_UyBObZ0hfaK",
       "rating": 2,
       "date": "2026-12-18T04:30:17.079000+00:00",
@@ -309,10 +318,10 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-18T20:17:38+00:00"
+      "checkedAt": "2026-12-19T19:28:46+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-18T20:17:42+00:00"
+      "checkedAt": "2026-12-19T19:28:51+00:00"
     }
   }
 }

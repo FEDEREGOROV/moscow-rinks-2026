@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "zrPCj1nLlKUSqregcoOB7p0uEFP9K8R",
+      "rating": 5,
+      "date": "2026-12-19T16:34:48.117000+00:00",
+      "author": "Эллина Приходько",
+      "text": "После спорта отлично сходить в баню H2O либо на массаж к Мишель, либо на индивидуальное парение к Алексею 🤩",
+      "url": "https://yandex.ru/maps/org/dvorets_tennisa_luzhniki/2495166648/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "ToZBoTKT0Qm-0GrWnEDSi88oaQRy-B8XY",
       "rating": 4,
       "date": "2026-12-16T11:27:26.828000+00:00",
@@ -5319,12 +5328,12 @@
   ],
   "yandexWidget": {
     "reviewCount": 511,
-    "checkedAt": "2026-12-18T20:17:07+00:00",
+    "checkedAt": "2026-12-19T19:28:11+00:00",
     "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-18T20:17:07+00:00"
+      "checkedAt": "2026-12-19T19:28:11+00:00"
     },
     "2gis": {
       "checkedAt": "2026-12-15T10:39:36+00:00"

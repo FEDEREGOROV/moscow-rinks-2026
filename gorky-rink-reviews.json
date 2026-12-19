@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "VL9h7yCHFrU6gm9N19kYQ4uWrQvindu",
+      "rating": 4,
+      "date": "2026-12-19T09:07:14.337000+00:00",
+      "author": "Екатерина Ку",
+      "text": "Здорово, что снова залили большую площадь\nСделано красиво✨️\nЛёд неочень(\nНикто не смотрит, что не соблюдается катание по Стрелкам(\n\nСлишком МАЛО места в раздевалке(( и, самих посадочных лавок(",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "nHyx107XGTUeOOcnv8SrF32Vgn_arm3",
       "rating": 5,
       "date": "2026-12-18T17:02:10.190000+00:00",
@@ -1182,10 +1191,10 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-18T20:17:19+00:00"
+      "checkedAt": "2026-12-19T19:28:25+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-18T20:17:21+00:00"
+      "checkedAt": "2026-12-19T19:28:27+00:00"
     }
   }
 }
