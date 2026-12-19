@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T23:29:29Z",
+  "updatedAt": "2026-12-19T23:32:41Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -12,6 +12,20 @@
           "platform": "VK",
           "engagement": {
             "views": 26,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-172038168_50397",
+          "date": "2026-12-19T22:31:57+03:00",
+          "source": "Новости Москвы | Главные новости | Москва · VK @nowostimskk",
+          "sentiment": "neutral",
+          "title": "Проект «Зима в Москве» ([club44359478|@moscowfests]) представил программу ближайших выходных. В разных частях столицы пройдут фестивали, музыкальные мероприятия и спортивные события. В «Кузьминках-Люблине» состоится фест…",
+          "platform": "VK",
+          "engagement": {
+            "views": 1733,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -10917,6 +10931,20 @@
           "platform": "VK",
           "engagement": {
             "views": 26,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-172038168_50397",
+          "date": "2026-12-19T22:31:57+03:00",
+          "source": "Новости Москвы | Главные новости | Москва · VK @nowostimskk",
+          "sentiment": "neutral",
+          "title": "Проект «Зима в Москве» ([club44359478|@moscowfests]) представил программу ближайших выходных. В разных частях столицы пройдут фестивали, музыкальные мероприятия и спортивные события. В «Кузьминках-Люблине» состоится фест…",
+          "platform": "VK",
+          "engagement": {
+            "views": 1733,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
