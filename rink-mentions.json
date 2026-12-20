@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T14:02:28Z",
+  "updatedAt": "2026-12-20T14:22:15Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -26,6 +26,14 @@
             "views": 199,
             "reactions": 4
           }
+        },
+        {
+          "url": "https://typical-moscow.ru/den-hokkeya-v-luzhnikah-sobral-bolee-10-tysyach-lyubitelej-sporta/",
+          "date": "2026-12-20T14:33:09+03:00",
+          "source": "Типичная Москва",
+          "sentiment": "neutral",
+          "title": "«День хоккея» в «Лужниках» собрал более 10 тысяч любителей спорта",
+          "platform": "sites"
         },
         {
           "url": "https://vk.ru/wall-210645966_4236",
@@ -19202,6 +19210,14 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://pronedra.ru/kak-rabotayut-moskovskie-katki-v-novogodnie-prazdniki-2022-goda-628651.html",
+          "date": "2026-12-20T15:37:05+03:00",
+          "source": "ПРОНЕДРА",
+          "sentiment": "neutral",
+          "title": "Какие катки Москвы работают в новогодние каникулы",
+          "platform": "sites"
+        },
         {
           "url": "https://t.me/rzafisha/24450",
           "date": "2026-12-20T12:00:05+03:00",
