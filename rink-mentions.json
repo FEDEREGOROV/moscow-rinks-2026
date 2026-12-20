@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-20T06:42:01Z",
+  "updatedAt": "2026-12-20T06:42:57Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://vm.ru/news/1383498-svyshe-10-tysyach-chelovek-posetili-den-hokkeya-v-luzhnikah",
+          "date": "2026-12-20T09:28:32+03:00",
+          "source": "Вечерняя Москва",
+          "sentiment": "neutral",
+          "title": "Свыше 10 тысяч человек посетили «День хоккея» в «Лужниках»",
+          "platform": "sites"
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3579931",
+          "date": "2026-12-20T09:12:52+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "neutral",
+          "title": "Более 10 тыс. человек посетили «День хоккея» в «Лужниках»",
+          "platform": "sites"
+        },
+        {
+          "url": "https://msk-news.net/society/2026/12/20/939664.html",
+          "date": "2026-12-20T09:07:07+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "title": "Более 10 тысяч человек посетили «День хоккея» в «Лужниках»",
+          "platform": "sites"
+        },
         {
           "url": "https://t.me/otmoskvi/29801",
           "date": "2026-12-20T08:23:01+03:00",
