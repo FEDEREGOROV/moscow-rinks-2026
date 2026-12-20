@@ -1,6 +1,24 @@
 {
   "reviews": [
     {
+      "provider": "yandex",
+      "review_id": "gFJazJ18YHIOmWEmzkqkACLyeGI0AB6T",
+      "rating": 5,
+      "date": "2026-12-20T10:53:48.320000+00:00",
+      "author": "Алексей Баненын",
+      "text": "очень качественный ремонт,персонал вежливый,время ожидания маленькое,очень чисто и прибрано",
+      "url": "https://yandex.ru/maps/org/bolshaya_sportivnaya_arena_luzhniki/1008544971/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "bF_tOIJFTnIAqB4vjKJkarbq4ka5XLDar",
+      "rating": 5,
+      "date": "2026-12-19T20:06:18.561000+00:00",
+      "author": "Артём Сапрыкин",
+      "text": "Очень красивое место всё понравилось рекомендую",
+      "url": "https://yandex.ru/maps/org/bolshaya_sportivnaya_arena_luzhniki/1008544971/reviews/"
+    },
+    {
       "provider": "2gis",
       "review_id": "manual-2gis-54af9de15b1d75d0d7d36e6a91501724",
       "rating": 5,
@@ -13571,12 +13589,12 @@
   ],
   "yandexWidget": {
     "reviewCount": 3555,
-    "checkedAt": "2026-12-19T19:27:42+00:00",
+    "checkedAt": "2026-12-20T19:43:54+00:00",
     "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-19T19:27:42+00:00"
+      "checkedAt": "2026-12-20T19:43:54+00:00"
     },
     "2gis": {
       "checkedAt": "2026-12-15T10:39:36+00:00"

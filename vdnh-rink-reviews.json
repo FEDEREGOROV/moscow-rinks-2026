@@ -2,6 +2,42 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "U9DTwzSF3yl-60jU4hDQ3G6CHAG6x9Hu",
+      "rating": 5,
+      "date": "2026-12-20T16:55:03.415000+00:00",
+      "author": "Сергей",
+      "text": "Очень понравилось!\nМы были в восторге!",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "ZwRg3IZCfUbJl2ybTZdsgeMALwK0df",
+      "rating": 5,
+      "date": "2026-12-20T11:10:44.175000+00:00",
+      "author": "Владимир Д.",
+      "text": "Времени хватает вдоволь покататься можно со своими коньками, можно также взять на прокат места много, единственное вечером в выходные много народу.",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "nE-Dzf4V_FIGBznJHa-iTLXNc7La3pIi",
+      "rating": 1,
+      "date": "2026-12-20T06:54:04.347000+00:00",
+      "author": "Мария",
+      "text": "Совершенно не продумана заточка! Очередь по 40 минут - 1 часу. И тратиться конечно время из вашего сеанса! Просто ужас. Пришлось в отвратительных прокатных коньках кататься. Почему для людей нельзя продумать удобство?",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "MDDBw2daOFEAcP9tFnSFHb2fdCMC0wNaL",
+      "rating": 1,
+      "date": "2026-12-20T04:27:23.524000+00:00",
+      "author": "Инна",
+      "text": "Ужасно,билеты продают максимальное количество,кататься невозможно,лед в ужасном состоянии,раньше такого ужаса не было,продержались час и уехали!выбирайте другие катки",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "br8p3BHKSJe0CjSpZOke2GWKp7cTrj32",
       "rating": 5,
       "date": "2026-12-19T16:55:56.097000+00:00",
@@ -849,10 +885,10 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-19T19:28:35+00:00"
+      "checkedAt": "2026-12-20T19:44:44+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-19T19:28:39+00:00"
+      "checkedAt": "2026-12-20T19:44:47+00:00"
     }
   }
 }
