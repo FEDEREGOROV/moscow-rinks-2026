@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T22:38:02Z",
+  "updatedAt": "2026-12-20T22:38:55Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -33,6 +33,20 @@
           "engagement": {
             "views": 233,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-29597800_48638",
+          "date": "2026-12-20T22:00:00+03:00",
+          "source": "Интересная Москва · VK @intersnaymoscow",
+          "sentiment": "neutral",
+          "title": "А вы видели какoй катoк oткрылся в Лужниках? Егo плoщадь сoставляет 16 500 квадратных метрoв, на фасаде бoльшoй спoртивнoй арены прoецируется 3D-шoу, а дoрoжки прoхoдят прям пo лесу. В выхoдные на катке именитые звезды у…",
+          "platform": "VK",
+          "engagement": {
+            "views": 1857,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
@@ -19499,6 +19513,20 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://vk.ru/wall-45023623_11386",
+          "date": "2026-12-20T23:38:12+03:00",
+          "source": "Красивые места Москвы и Подмосковья · VK @view_moscow",
+          "sentiment": "positive",
+          "title": "Каток на ВДНХ Если взглянуть на каток сверху, он словно превращается в миниатюрную волшебную страну. Праздничная подсветка добавляет пейзажу сказочности, а с живописного пешеходного моста можно полюбоваться панорамой пав…",
+          "platform": "VK",
+          "engagement": {
+            "views": 54,
+            "reactions": 1,
+            "forwards": 1,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/vdnh_moscow/24904",
           "date": "2026-12-20T20:02:39+03:00",
           "source": "ВДНХ · Telegram @vdnh_moscow",
@@ -26511,6 +26539,48 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-126205007_119024",
+          "date": "2026-12-20T20:13:38+03:00",
+          "source": "Москва: афиша, места, события · VK @bestplacesmoscow",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 122,
+            "reactions": 2,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-133811705_102311",
+          "date": "2026-12-20T20:13:10+03:00",
+          "source": "Красивые места Москвы и Московской области · VK @beatifulmoscowoblast",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 77,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-115718282_210790",
+          "date": "2026-12-20T20:13:04+03:00",
+          "source": "Афиша Москвы · VK @interestingmoscowafisha",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 494,
+            "reactions": 1,
+            "forwards": 1,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-172959188_112077",
           "date": "2026-12-20T20:12:55+03:00",
           "source": "Esthétique Moscow (Интересные места Москвы) · VK @esthtique_moscow",
@@ -26520,6 +26590,76 @@
           "engagement": {
             "views": 92,
             "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-52735667_217950",
+          "date": "2026-12-20T20:12:52+03:00",
+          "source": "Красивые места Москвы и Подмосковья · VK @viewmoscow",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 2557,
+            "reactions": 20,
+            "forwards": 7,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-191125346_72527",
+          "date": "2026-12-20T20:12:40+03:00",
+          "source": "Москва Live · VK @moscograd",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 249,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-126212725_1868734",
+          "date": "2026-12-20T20:08:09+03:00",
+          "source": "Москва с огоньком | Новости Москвы · VK @moscowtop1",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 2220,
+            "reactions": 7,
+            "forwards": 2,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-38834885_386125",
+          "date": "2026-12-20T20:08:04+03:00",
+          "source": "Интересная Москва | События, Места, Афиша · VK @bestmoscow",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 3787,
+            "reactions": 19,
+            "forwards": 3,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-109189672_364288",
+          "date": "2026-12-20T20:08:00+03:00",
+          "source": "Москва: История Москвы · VK @historyofmoscow1",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 1342,
+            "reactions": 17,
             "forwards": 0,
             "comments": 0
           }
@@ -26548,6 +26688,62 @@
           "engagement": {
             "views": 113,
             "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-142918777_1009820",
+          "date": "2026-12-20T20:07:38+03:00",
+          "source": "Москва online · VK @mskonline1",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 1106,
+            "reactions": 2,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-99937016_167883",
+          "date": "2026-12-20T20:07:34+03:00",
+          "source": "Завтра в Москве | Афиша Москвы · VK @zavtra_v_moskve",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 895,
+            "reactions": 1,
+            "forwards": 1,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-88411018_307653",
+          "date": "2026-12-20T20:07:29+03:00",
+          "source": "Интересная Москва | Афиша и новости Москвы · VK @moscow24online",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 1083,
+            "reactions": 5,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-109198561_284041",
+          "date": "2026-12-20T20:07:25+03:00",
+          "source": "Москва: афиша бесплатных событий · VK @afishamsk1",
+          "sentiment": "positive",
+          "title": "Бесплатное посещение ГУМ-катка на Красной площади. Расписание и даты: [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaJ_Gi-WfeE]",
+          "platform": "VK",
+          "engagement": {
+            "views": 2766,
+            "reactions": 17,
             "forwards": 0,
             "comments": 0
           }
