@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-20T10:34:08Z",
+  "updatedAt": "2026-12-20T10:34:56Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://vm.ru/news/1383527-zammera-gorbenko-rasskazal-o-znachenii-festivalya-den-hokkeya-dlya-moskvichej",
+          "date": "2026-12-20T12:29:57+03:00",
+          "source": "Вечерняя Москва",
+          "sentiment": "neutral",
+          "title": "Заммэра Горбенко рассказал о значении фестиваля «День хоккея» для москвичей",
+          "platform": "sites"
+        },
+        {
+          "url": "https://www.ng.ru/news/853318.html",
+          "date": "2026-12-20T12:22:00+03:00",
+          "source": "Независимая газета",
+          "sentiment": "neutral",
+          "title": "Заммэра Горбенко: «День хоккея» в «Лужниках» объединил разные поколения",
+          "platform": "sites"
+        },
+        {
+          "url": "https://rg.ru/2026/12/20/reg-cfo/zammera-gorbenko-rasskazal-o-znachenii-festivalia-den-hokkeia-dlia-moskvichej.html",
+          "date": "2026-12-20T12:13:12+03:00",
+          "source": "Российская газета",
+          "sentiment": "neutral",
+          "title": "Заммэра Горбенко рассказал о значении фестиваля \"День хоккея\" для москвичей",
+          "platform": "sites"
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3579953",
+          "date": "2026-12-20T11:54:07+03:00",
+          "source": "Агентство «Москва»: общество",
+          "sentiment": "positive",
+          "title": "Заммэра Горбенко: «День хоккея» в «Лужниках» объединил разные поколения",
+          "platform": "sites"
+        },
         {
           "url": "https://max.ru/aqualuzhniki_live/AaKSnAdiFIo",
           "date": "2026-12-20T11:40:28+03:00",
@@ -26001,6 +26033,14 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://superomsk.ru/news/170499-vratar_dolgov_stal_geroem_vkhl_12_legend_avangarda_sygraiut_na_krasnoi_ploshchadi/",
+          "date": "2026-12-20T12:40:00+03:00",
+          "source": "Региональное информационное агентство СуперОмск",
+          "sentiment": "neutral",
+          "title": "Второй молодой талант омского «Авангарда» сыграет в Москве",
+          "platform": "sites"
         },
         {
           "url": "https://t.me/rusicehockey/13078",
