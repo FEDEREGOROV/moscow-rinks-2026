@@ -59,21 +59,22 @@
   color: #173c4d;
   font-size: 14px;
 }
-.dashboard-rinks { display: flex; flex-wrap: wrap; gap: 7px; margin-block: 14px; }
-.dashboard-rinks a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
-  padding-inline: 12px;
-  border: 1px solid #cbdce5;
-  border-radius: 8px;
+.dashboard-comparison {
+  margin-block: 14px;
+  padding: 12px clamp(13px, 2.2vw, 22px);
+  border: 1px solid #d5e2e8;
+  border-radius: 12px;
   background: #fff;
-  color: #155269;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 650;
 }
-.dashboard-rinks a:hover { background: #e7f1f5; }
+.dashboard-comparison h2 { margin: 0 0 5px; color: #17364b; font-size: 19px; }
+.dashboard-comparison table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.dashboard-comparison th, .dashboard-comparison td { padding: 5px 8px; text-align: right; }
+.dashboard-comparison th:first-child { text-align: left; }
+.dashboard-comparison thead { color: #516a79; font-size: 13px; }
+.dashboard-comparison tbody tr { border-top: 1px solid #e1eaef; }
+.dashboard-comparison tbody tr:first-child { background: #edf5f8; }
+.dashboard-comparison td { font-variant-numeric: tabular-nums; }
+.dashboard-comparison a { color: #155269; font-weight: 650; }
 .dashboard-rink {
   scroll-margin-top: 12px;
   overflow: hidden;

@@ -192,6 +192,7 @@
 
   function createRinkBlocks() {
     const list = $('dashboard-rink-list');
+    const comparison = $('dashboard-comparison-rows');
     const template = $('dashboard-rink-template');
     const traffic = $('dashboard-traffic-template');
     return Object.entries(rinks).map(([scope, name]) => {
@@ -205,7 +206,18 @@
       block.querySelector('[data-reviews-link]').href = 'reviews-overview.html?rink=' + scope;
       if (scope === 'luzhniki') block.append(traffic.content.cloneNode(true));
       list.append(block);
-      return {scope, block};
+
+      const row = element('tr');
+      const cell = element('th');
+      cell.scope = 'row';
+      const link = element('a', name);
+      link.href = '#' + block.id;
+      cell.append(link);
+      const newsTotal = element('td', '—');
+      const reviewsTotal = element('td', '—');
+      row.append(cell, newsTotal, reviewsTotal);
+      comparison.append(row);
+      return {scope, block, newsTotal, reviewsTotal};
     });
   }
 
@@ -270,13 +282,21 @@
   function render() {
     const range = getRange();
     $('dashboard-range').textContent = `${label(range.from)} — ${label(range.to, longDate)} · МСК`;
+    let incomplete = false;
     for (const item of blocks) {
-      const {scope, block} = item;
+      const {scope, block, newsTotal, reviewsTotal} = item;
       const newsParams = new URLSearchParams({object: 'rinks', rink: scope, from: range.from, to: range.to});
       block.querySelector('[data-news-link]').href = 'news.html?' + newsParams;
-      renderReport(item, 'news', state.news, range, newsSummary(scope, range));
-      renderReport(item, 'reviews', state.reviews[scope], range, reviewSummary(scope, range));
+      const news = newsSummary(scope, range);
+      const reviews = reviewSummary(scope, range);
+      for (const [summary, total] of [[news, newsTotal], [reviews, reviewsTotal]]) {
+        total.textContent = summary ? number.format(summary.total) + (summary.complete ? '' : '*') : '—';
+        if (summary && !summary.complete) incomplete = true;
+      }
+      renderReport(item, 'news', state.news, range, news);
+      renderReport(item, 'reviews', state.reviews[scope], range, reviews);
     }
+    $('dashboard-comparison-note').hidden = !incomplete;
     $('dashboard-metrica-link').href = 'rinks-metrica.html?' + new URLSearchParams({from: range.from, to: range.to});
     renderVisitors(range);
     renderSources();

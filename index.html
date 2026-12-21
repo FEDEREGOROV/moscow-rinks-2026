@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=41">
-  <link rel="stylesheet" href="dashboard.css?v=3">
+  <link rel="stylesheet" href="dashboard.css?v=4">
   <script src="section-nav.js?v=15" defer></script>
-  <script src="dashboard.js?v=3" defer></script>
+  <script src="dashboard.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#dashboard">К сводке</a>
@@ -50,12 +50,14 @@
       </div>
     </header>
 
-    <nav class="dashboard-rinks" aria-label="Катки на странице">
-      <a href="#summary-luzhniki">Лужники</a>
-      <a href="#summary-gorky">Парк Горького</a>
-      <a href="#summary-vdnh">ВДНХ</a>
-      <a href="#summary-gum">ГУМ-каток</a>
-    </nav>
+    <section class="dashboard-comparison" aria-labelledby="dashboard-comparison-title">
+      <h2 id="dashboard-comparison-title">Сравнение катков</h2>
+      <table>
+        <thead><tr><th scope="col">Каток</th><th scope="col">Новости</th><th scope="col">Отзывы</th></tr></thead>
+        <tbody id="dashboard-comparison-rows"></tbody>
+      </table>
+      <p class="dashboard-muted" id="dashboard-comparison-note" hidden>* За часть периода данные неполные.</p>
+    </section>
 
     <div id="dashboard-rink-list"></div>
 
