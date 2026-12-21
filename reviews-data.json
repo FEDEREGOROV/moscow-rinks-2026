@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "6sDYoQi8mFbUnqZCt53nvzaymabsTyf",
+      "rating": 1,
+      "date": "2026-12-21T09:26:59.279000+00:00",
+      "author": "Kvait",
+      "text": "Прокат коньков не организован, платишь за аренду и ждешь полчаса свой размер, если не хочешь ждать бери на 3 размера больше и персонал не волнуется, что это может быть травмоопасно",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "LfTUMCOwE57tNhtmLtsUyGKsfZefVRTh",
       "rating": 1,
       "date": "2026-12-20T18:17:30.333000+00:00",
@@ -5895,18 +5904,43 @@
   ],
   "yandexWidget": {
     "reviewCount": 624,
-    "checkedAt": "2026-12-21T07:55:09+00:00",
+    "checkedAt": "2026-12-21T18:00:09+00:00",
     "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-21T07:55:08+00:00"
+      "checkedAt": "2026-12-21T18:00:08+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-21T07:55:09+00:00"
+      "checkedAt": "2026-12-21T18:00:09+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-21T18:00:08+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 5,
+        "added": 0,
+        "checkedAt": "2026-12-21T18:00:09+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 624,
+        "checkedAt": "2026-12-21T18:00:10+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

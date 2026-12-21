@@ -1,6 +1,15 @@
 {
   "reviews": [
     {
+      "provider": "2gis",
+      "review_id": "332217238",
+      "rating": 1,
+      "date": "2026-12-21T08:41:58.437244+00:00",
+      "author": "Татьяна Савельева",
+      "text": "О залоге при прокате Коньков, нужно оставлять информацию на кассе! А не на выдаче коньков. \nВряд ли кто-то ходит с паспортом и наличкой на каток",
+      "url": "https://2gis.ru/moscow/firm/70000001066727003/tab/reviews"
+    },
+    {
       "provider": "yandex",
       "review_id": "IfHiT7FKdCpJf_W0oW_d52KmAHv0pnNG",
       "rating": 2,
@@ -327,18 +336,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-21T07:56:44+00:00"
+      "checkedAt": "2026-12-21T18:01:18+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-21T07:56:46+00:00"
+      "checkedAt": "2026-12-21T18:01:21+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 3886,
-    "checkedAt": "2026-12-21T07:56:46+00:00",
-    "change": 0
+    "reviewCount": 3887,
+    "checkedAt": "2026-12-21T18:01:21+00:00",
+    "change": 1
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-21T18:01:18+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 6,
+        "added": 1,
+        "checkedAt": "2026-12-21T18:01:21+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 3887,
+        "checkedAt": "2026-12-21T18:01:22+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

@@ -2,6 +2,24 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "W-PWpp0tOX1jCVmdcm4NMIbkQqtACzg",
+      "rating": 5,
+      "date": "2026-12-21T09:43:53.845000+00:00",
+      "author": "Александр К.",
+      "text": "Хороший каток в красивом месте, обожаю Парк Горького! Ходим каждые выходные",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "1uBVYs1TJuxIXqf34vwXurFsR3DxUXd",
+      "rating": 5,
+      "date": "2026-12-21T07:34:44.856000+00:00",
+      "author": "Гость",
+      "text": "Очень понравился Театральный каток в Парке Горького! Особенно впечатлила атмосфера: красивое оформление, вечерняя подсветка и праздничное настроение. Отличное место, чтобы провести время с друзьями, покататься и отдохнуть от повседневной суеты. Осталось много положительных эмоций и приятных впечатлений. Обязательно приду ещё раз, всем рекомендую!",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "zOkjGi_N7YcfS7vAwZYmHO7QAWoKCel",
       "rating": 4,
       "date": "2026-12-20T20:17:05.419000+00:00",
@@ -1299,18 +1317,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-21T07:56:27+00:00"
+      "checkedAt": "2026-12-21T18:01:03+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-21T07:56:28+00:00"
+      "checkedAt": "2026-12-21T18:01:04+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 2666,
-    "checkedAt": "2026-12-21T07:56:28+00:00",
+    "checkedAt": "2026-12-21T18:01:04+00:00",
     "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 2,
+        "checkedAt": "2026-12-21T18:01:03+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 0,
+        "checkedAt": "2026-12-21T18:01:04+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 2666,
+        "checkedAt": "2026-12-21T18:01:05+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

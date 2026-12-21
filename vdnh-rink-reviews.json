@@ -2,6 +2,24 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "uebra-Sm4Dk6RRqaXbwgP8HJKIZSC6",
+      "rating": 5,
+      "date": "2026-12-21T09:01:26.246000+00:00",
+      "author": "Карина Крят",
+      "text": "Прекрасная локация ,вечером все огонечки святиться и очень красиво ,,но людей побольше",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "UMoywZZG0OJ0ZiEVT6tS1YYjK0BIaQ",
+      "rating": 1,
+      "date": "2026-12-21T05:46:07.414000+00:00",
+      "author": "Нелли Антонова",
+      "text": "Не советую . Сходили на детский каток, народу куча, видимо лимитов никаких на билеты нет, пингвинов свободных не было . Просила хотя бы продать, сказали нету! Пришлось ловить ждать пингвина ,после того как нашла , катался ребенок, как только останавливался отдохнуть пытались люди вырвать . Что за идиотизм ??? Сделайте платный прокат пингвинов  !! Чтобы не было такой дичи, прям чуть ли не драка за них. И это детский каток !",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "U9DTwzSF3yl-60jU4hDQ3G6CHAG6x9Hu",
       "rating": 5,
       "date": "2026-12-20T16:55:03.415000+00:00",
@@ -885,18 +903,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-21T07:56:34+00:00"
+      "checkedAt": "2026-12-21T18:01:10+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-21T07:56:37+00:00"
+      "checkedAt": "2026-12-21T18:01:13+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 8035,
-    "checkedAt": "2026-12-21T07:56:37+00:00",
+    "checkedAt": "2026-12-21T18:01:13+00:00",
     "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 2,
+        "checkedAt": "2026-12-21T18:01:10+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-21T18:01:13+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 8035,
+        "checkedAt": "2026-12-21T18:01:13+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
