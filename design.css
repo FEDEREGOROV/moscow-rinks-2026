@@ -33,27 +33,45 @@ button, input, select { font: inherit; }
 }
 .primary-sections { display: flex; align-items: center; gap: 5px; }
 .primary-nav-group { position: relative; }
+.primary-nav-tab,
+.primary-nav .feedback-link {
+  display: flex;
+  align-items: stretch;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #233f4f;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.primary-nav-link,
 .primary-nav-trigger,
 .primary-nav .feedback-link {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  background: transparent;
-  color: #233f4f;
-  font-size: 15px;
-  font-weight: 650;
-  line-height: 1.2;
+  color: inherit;
   text-decoration: none;
-  white-space: nowrap;
+}
+.primary-nav-link {
+  flex: 1;
+  gap: 6px;
+  padding-inline: 12px 4px;
+  border-radius: 8px 0 0 8px;
+}
+.primary-nav-trigger {
+  width: 34px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid transparent;
+  border-radius: 0 8px 8px 0;
+  background: transparent;
 }
 .primary-nav-trigger::after {
   content: "";
-  flex: none;
   width: 7px;
   height: 7px;
   margin-top: -3px;
@@ -61,21 +79,24 @@ button, input, select { font: inherit; }
   border-bottom: 1.6px solid currentColor;
   transform: rotate(45deg);
 }
-.primary-nav-trigger:hover,
-.primary-nav-trigger[aria-expanded="true"],
+.primary-nav-group:hover .primary-nav-tab,
+.primary-nav-tab:has([aria-expanded="true"]),
 .primary-nav .feedback-link:hover,
 .primary-nav .feedback-link[aria-current="page"] {
   border-color: #cfdee6;
   background: #e9f1f5;
 }
+.primary-nav-trigger:hover { background: rgb(35 63 79 / 9%); }
 .primary-nav-trigger[aria-expanded="true"]::after { margin-top: 3px; transform: rotate(225deg); }
-.primary-nav-trigger.is-current {
+.primary-nav-group .primary-nav-tab.is-current {
   border-color: #155269;
   background: #155269;
   color: #fff;
 }
-.primary-nav .nav-badge { margin-left: -4px; }
-.primary-nav .feedback-link { color: #4a636f; font-size: 14px; }
+.primary-nav-tab.is-current .primary-nav-trigger:hover { background: rgb(255 255 255 / 14%); }
+.primary-nav-tab > :focus-visible { outline-offset: -3px; }
+.primary-nav-tab.is-current > :focus-visible { outline-color: #fff; }
+.primary-nav .feedback-link { padding-inline: 14px; color: #4a636f; font-size: 14px; }
 .feedback-short { display: none; }
 
 .primary-nav-dropdown {
@@ -121,16 +142,16 @@ button, input, select { font: inherit; }
   }
   .primary-sections { display: contents; }
   .primary-nav-group { position: static; }
-  .primary-nav-trigger,
+  .primary-nav-tab,
   .primary-nav .feedback-link {
-    width: 100%;
-    gap: 5px;
-    padding-inline: 5px;
     border-color: #d7e3ea;
     background: #fff;
     font-size: clamp(12px, 2.8vw, 14px);
   }
-  .primary-nav-trigger { position: relative; }
+  .primary-nav-tab { position: relative; }
+  .primary-nav-link { padding-inline: 4px; }
+  .primary-nav-trigger { width: 32px; border-inline-start-color: #d7e3ea; }
+  .primary-nav-tab.is-current .primary-nav-trigger { border-inline-start-color: rgb(255 255 255 / 25%); }
   .primary-nav .nav-badge {
     position: absolute;
     top: -5px;
@@ -138,11 +159,28 @@ button, input, select { font: inherit; }
     height: 17px;
     margin: 0;
     font-size: 10px;
+    pointer-events: none;
   }
   .primary-nav-group .primary-nav-dropdown,
   .primary-nav-group:last-child .primary-nav-dropdown { inset-inline: 0; min-width: 0; }
   .feedback-full { display: none; }
   .feedback-short { display: inline; }
+}
+@media (max-width: 380px) {
+  .primary-nav.has-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .primary-nav-trigger { width: 40px; }
+}
+/* Anchor a hovered menu below its row so the pointer can reach it. */
+@media (max-width: 920px) and (any-hover: hover) {
+  .primary-nav-group .primary-nav-dropdown {
+    top: calc(60px + var(--nav-row, 0) * 50px);
+    z-index: 1;
+  }
+  .primary-nav-group:nth-child(n+4) { --nav-row: 1; }
+}
+@media (max-width: 380px) and (any-hover: hover) {
+  .primary-nav-group:nth-child(n+3) { --nav-row: 1; }
+  .primary-nav-group:nth-child(n+5) { --nav-row: 2; }
 }
 .topbar {
   display: grid;

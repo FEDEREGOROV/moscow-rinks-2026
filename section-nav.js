@@ -27,20 +27,20 @@
     ['tennis', 'Теннис']
   ];
   const groups = [
-    ['objects', 'Объекты', [
+    ['objects', 'Объекты', 'index.html', [
       ['rinks', 'Катки', 'index.html'],
       ['aquaparks', 'Аквакомплексы', 'aquaparks.html'],
       ['bsa', 'БСА', 'bsa.html'],
       ['tennis', 'Теннис', 'tennis.html']
     ]],
-    ['marketing', 'Маркетинг', [
+    ['marketing', 'Маркетинг', 'marketing.html', [
       ['social', 'Каналы', 'marketing.html#social'],
       ['campaigns', 'Каталог', 'marketing.html#campaigns']
     ]],
-    ['news', 'Новости', [...commonTopics, ['excursions', 'Экскурсии']].map(([key, label]) => [
+    ['news', 'Новости', 'news.html', [...commonTopics, ['excursions', 'Экскурсии']].map(([key, label]) => [
       key, label, key === 'luzhniki' ? 'news.html' : 'news.html?object=' + key
     ])],
-    ['reviews', 'Отзывы', [
+    ['reviews', 'Отзывы', 'reviews-overview.html', [
       ['all', 'Все объекты Лужников', 'reviews-overview.html'],
       ['rink', 'Катки', 'reviews-overview.html?rink=luzhniki'],
       ['aqua', 'Аквакомплекс', 'reviews-overview.html?object=aqua'],
@@ -48,7 +48,7 @@
       ['tennis', 'Дворец тенниса', 'reviews-overview.html?object=tennis'],
       ['excursions', 'Экскурсионный центр', 'reviews-overview.html?object=excursions']
     ]],
-    ['updates', 'Обновления', commonTopics.map(([key, label]) => [
+    ['updates', 'Обновления', 'updates.html', commonTopics.map(([key, label]) => [
       key, label, 'updates.html?object=' + key
     ])]
   ];
@@ -78,8 +78,10 @@
     const newsTopicLinks = new Map(news ? Array.from(header.querySelectorAll('[data-news-topic]'),
       link => [link.dataset.newsTopic, link]) : []);
     let openMenu;
+    let hoverCloseTimer;
 
     function closeMenu(restoreFocus = false) {
+      clearTimeout(hoverCloseTimer);
       if (!openMenu) return;
       const {button, list} = openMenu;
       openMenu = undefined;
@@ -88,16 +90,25 @@
       if (restoreFocus) button.focus();
     }
 
-    for (const [id, label, items] of groups) {
+    for (const [id, label, href, items] of groups) {
       const group = document.createElement('div');
       group.className = 'primary-nav-group';
       group.dataset.navGroup = id;
+      const tab = document.createElement('div');
+      tab.className = 'primary-nav-tab';
+      if (id === section) tab.classList.add('is-current');
+
+      const landing = document.createElement('a');
+      landing.className = 'primary-nav-link';
+      landing.href = href;
+      landing.textContent = label;
+      if (id === section && page === href && location.search === '') landing.setAttribute('aria-current', 'page');
+
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'primary-nav-trigger';
-      button.textContent = label;
+      button.setAttribute('aria-label', 'Подразделы: ' + label);
       button.setAttribute('aria-expanded', 'false');
-      if (id === section) button.classList.add('is-current');
 
       const list = document.createElement('ul');
       list.className = 'primary-nav-dropdown';
@@ -127,8 +138,12 @@
         if (id === 'reviews') reviewObject?.addEventListener('change', () => markCurrent(reviewObject.value));
       }
 
-      function showMenu() {
-        if (openMenu?.button === button) return;
+      function showMenu(hover = false) {
+        clearTimeout(hoverCloseTimer);
+        if (openMenu?.button === button) {
+          if (!hover) openMenu.hover = false;
+          return;
+        }
         closeMenu();
         if (id === 'news' && news) {
           for (const link of links) {
@@ -138,19 +153,30 @@
         }
         list.hidden = false;
         button.setAttribute('aria-expanded', 'true');
-        openMenu = {button, list, group};
+        openMenu = {button, list, group, hover};
       }
+
+      group.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') showMenu(true);
+      });
+      group.addEventListener('pointerleave', event => {
+        if (event.pointerType !== 'mouse' || openMenu?.group !== group || !openMenu.hover) return;
+        hoverCloseTimer = setTimeout(() => {
+          if (!list.contains(document.activeElement)) closeMenu();
+        }, 180);
+      });
       button.addEventListener('click', () => {
-        if (openMenu?.button === button) closeMenu();
+        if (openMenu?.button === button && !openMenu.hover) closeMenu();
         else showMenu();
       });
-      button.addEventListener('keydown', event => {
+      tab.addEventListener('keydown', event => {
         if (event.key !== 'ArrowDown') return;
         event.preventDefault();
         showMenu();
         links[0].focus();
       });
-      group.append(button, list);
+      tab.append(landing, button);
+      group.append(tab, list);
       sections.append(group);
     }
 
@@ -165,15 +191,15 @@
 
     document.addEventListener('click', event => {
       if (openMenu && !openMenu.group.contains(event.target)) closeMenu();
-      else if (openMenu?.list.contains(event.target) && event.target.closest('a')) closeMenu(true);
+      else if (openMenu && event.target.closest('a')) closeMenu(openMenu.list.contains(event.target));
     });
     document.addEventListener('focusin', event => {
       if (openMenu && !openMenu.group.contains(event.target)) closeMenu();
     });
-    nav.addEventListener('keydown', event => {
+    document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !openMenu) return;
       event.preventDefault();
-      closeMenu(true);
+      closeMenu(openMenu.list.contains(document.activeElement));
     });
 
     if (news || updates) {
@@ -205,7 +231,7 @@
         badge.className = 'nav-badge';
         badge.textContent = count > 99 ? '99+' : String(count);
         badge.setAttribute('aria-label', `${count} новых изменений`);
-        nav.querySelector('[data-nav-group="updates"] button').append(badge);
+        nav.querySelector('[data-nav-group="updates"] .primary-nav-link').append(badge);
       }).catch(() => {});
     }
     const localNav = header?.querySelector('nav:not([hidden])');
