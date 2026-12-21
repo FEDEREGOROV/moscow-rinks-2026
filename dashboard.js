@@ -192,7 +192,7 @@
 
   const comparisonFields = {
     news: ['total', 'views', 'positive', 'negative', 'neutral'],
-    reviews: ['total', 'positive', 'negative', 'neutral']
+    reviews: ['total', 'positive', 'negative']
   };
 
   function createComparisonRow(kind, name, href) {

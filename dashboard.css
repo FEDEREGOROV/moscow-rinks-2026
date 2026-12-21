@@ -72,7 +72,7 @@
 .dashboard-comparison-scroll:focus-visible { outline-offset: -2px; }
 .dashboard-comparison table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
 .dashboard-comparison-news { min-width: 620px; }
-.dashboard-comparison-reviews { min-width: 565px; }
+.dashboard-comparison-reviews { min-width: 480px; }
 .dashboard-comparison th, .dashboard-comparison td { padding: 5px 8px; text-align: right; }
 .dashboard-comparison th:first-child { text-align: left; min-width: 104px; }
 .dashboard-comparison thead { color: #516a79; font-size: 13px; }
