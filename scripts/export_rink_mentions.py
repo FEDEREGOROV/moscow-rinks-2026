@@ -40,6 +40,7 @@ COMPACT = {
     "vdnh": ("катоквднх", "вднхкаток", "vdnhrink"),
     "gum": ("гумкаток", "катокгум", "gumkatok", "gumrink"),
 }
+COMPARISON = re.compile(r"\b(?:фаворит[а-я]*|предпочита[а-я]*|любим(?:ый|ым))\b")
 NEAR = re.compile(r"[.!?⛸\n📍📌]|\b\d{1,2}:\d{2}\b")
 CENTRAL_LUZHNIKI = terms(
     r'(?:кат(?:ок|ка|ку|ке|ки|ков|кам|ками|ках|ком)[\s«»"—–-]+(?:в\s+)?лужник\w*'
@@ -59,15 +60,18 @@ def rink_mentions(title, description, *, instagram=False):
         names = {key: pattern for key, pattern in NAME_TERMS.items() if key not in found and pattern.search(text)}
         if not names:
             continue
+        skating_context = instagram and ICE_TERM.search(text)
         for clause in NEAR.split(text):
-            ice = list(ICE_TERM.finditer(clause))
-            if not ice:
+            cues = list(ICE_TERM.finditer(clause))
+            if skating_context:
+                cues.extend(COMPARISON.finditer(clause))
+            if not cues:
                 continue
             for key, pattern in names.items():
                 if key in found:
                     continue
                 if any(max(name.start() - cue.end(), cue.start() - name.end()) <= TERM_LIMIT
-                       for name in pattern.finditer(clause) for cue in ice):
+                       for name in pattern.finditer(clause) for cue in cues):
                     found.add(key)
     return found
 

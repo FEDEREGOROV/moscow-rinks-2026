@@ -57,7 +57,8 @@ class InstagramDiscoveryTests(unittest.TestCase):
         self.assertEqual(keyword_call.kwargs["seconds"], 720)
         self.assertFalse(keyword_call.args[2]["includeRelatedKeywords"])
         self.assertEqual(keyword_call.args[2]["newerThan"], "2026-12-05")
-        self.assertEqual(keyword_call.args[2]["maxPostsPerKeyword"], 8)
+        self.assertEqual(keyword_call.args[2]["maxPostsPerKeyword"], 12)
+        self.assertAlmostEqual(keyword_call.kwargs["credit"], 0.05)
         hashtag_input = next(call.args[2] for call in calls if call.args[2].get("resultsType") == "recent")
         reels_input = next(call.args[2] for call in calls if call.args[2].get("resultsType") == "reels")
         self.assertIn("лужники", reels_input["hashtags"])
@@ -242,6 +243,14 @@ class InstagramDiscoveryTests(unittest.TestCase):
             discovery.permalink_row(page, "https://www.instagram.com/reel/OtherPost/")
         with self.assertRaises(ValueError):
             discovery.permalink_row(page.replace('"taken_at"', '"timestamp_unavailable"'), url)
+
+    def test_caption_without_hashtags_can_match_luzhniki_and_a_competitor(self):
+        caption = "Проверяю катки Москвы. Лужники приятно удивили. Моим фаворитом остаётся ВДНХ."
+        row = result(caption=caption)
+        snapshot = {"feeds": {}, "sources": []}
+        _, added, _, _ = discovery.add_results([row], snapshot, [], NOW, MIDNIGHT, verify_sources=False)
+        self.assertEqual(added, 1)
+        self.assertEqual(set(snapshot["feeds"]), {"luzhniki", "rinks", "rink-vdnh"})
 
     def test_profile_scan_recovers_new_public_post_from_previously_seen_author(self):
         snapshot = {"feeds": {"luzhniki": [{

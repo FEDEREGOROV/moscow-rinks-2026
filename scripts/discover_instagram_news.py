@@ -36,12 +36,12 @@ API = "https://api.apify.com/v2"
 ACTOR = "themineworks~instagram-keyword-posts-scraper"
 HASHTAG_ACTOR = "memo23~instagram-hashtag-scraper"
 MAX_CREDIT = 0.10
-HASHTAG_CREDIT = 0.03
-REELS_CREDIT = 0.04
+HASHTAG_CREDIT = 0.02
+REELS_CREDIT = 0.03
 SEARCH_TIMEOUT_SECONDS = 12 * 60
 HASHTAG_TIMEOUT_SECONDS = 4 * 60
 LOOKBACK_DAYS = 7
-SEARCH_VERSION = 4
+SEARCH_VERSION = 5
 PROFILE_LOOKBACK_DAYS = 30
 PROFILE_LIMIT = 40
 HASHTAGS = (
@@ -153,7 +153,7 @@ def search_today(token, since=None):
     with ThreadPoolExecutor(max_workers=3) as pool:
         by_keyword = pool.submit(run_actor, token, ACTOR, {
             "keywords": KEYWORDS,
-            "maxPostsPerKeyword": 8,
+            "maxPostsPerKeyword": 12,
             "newerThan": since.date().isoformat(),
             "includeRelatedKeywords": False,
             "googleFallback": True,
@@ -208,7 +208,9 @@ def hashtag_rows(rows, now, since):
         if not isinstance(caption, str) or len(caption.strip()) <= 3:
             caption = fetch_post_caption(parsed[-1]["url"], parsed[0])
         tags = {tag.casefold() for tag in re.findall(r"#([\w]+)", caption)}
-        if tags.intersection(HASHTAGS) or news.INSTAGRAM_LUZHNIKI_WORD.search(news.instagram_search_text(caption)):
+        if (tags.intersection(HASHTAGS)
+                or news.INSTAGRAM_LUZHNIKI_WORD.search(news.instagram_search_text(caption))
+                or rink_mentions(caption, "", instagram=True)):
             return {**article, "caption": caption}
         return None
 
@@ -216,14 +218,25 @@ def hashtag_rows(rows, now, since):
         return [post for post in pool.map(prepare, rows) if post is not None]
 
 
+def is_tracked_instagram_post(post):
+    return post.get("via") == "Instagram" and (
+        news.is_instagram_mention(post)
+        or rink_mentions(post.get("title", ""), post.get("description", ""), instagram=True)
+    )
+
+
 def rescan_profiles(snapshot, now, since):
     cutoff = (now - timedelta(days=PROFILE_LOOKBACK_DAYS)).date().isoformat()
-    recent = sorted(snapshot["feeds"].get("luzhniki", ()), key=lambda post: post["publishedAt"], reverse=True)
+    topics = ("luzhniki", *news.COMPETITOR_TOPICS.values())
+    recent = sorted(
+        (post for topic in topics for post in snapshot["feeds"].get(topic, ())),
+        key=lambda post: post["publishedAt"], reverse=True,
+    )
     handles = {}
     for post in recent:
         if post["publishedAt"][:10] < cutoff:
             break
-        if not news.is_instagram_mention(post):
+        if not is_tracked_instagram_post(post):
             continue
         source = urllib.parse.urlsplit(post.get("sourceUrl") or "")
         handle = source.path.strip("/").casefold()
@@ -262,7 +275,7 @@ def rescan_profiles(snapshot, now, since):
                 "videoPlayCount": post["engagement"].get("views"),
             }
             for post in posts
-            if utc_stamp(since) <= post["publishedAt"] <= utc_stamp(now) and news.is_instagram_mention(post)
+            if utc_stamp(since) <= post["publishedAt"] <= utc_stamp(now) and is_tracked_instagram_post(post)
         ]
 
     with ThreadPoolExecutor(max_workers=4) as pool:
