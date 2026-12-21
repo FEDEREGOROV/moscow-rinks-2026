@@ -4,7 +4,25 @@
   const instagram = document.getElementById('instagram-mentions');
   const viewLinks = overview.querySelectorAll('.reviews-overview-views a');
   const object = document.getElementById('reviews-overview-object');
+  const rinkTabs = document.getElementById('review-rink-tabs');
+  const requestedRink = rinkSections.selectedRink();
+  const requestedObject = new URLSearchParams(location.search).get('object');
+  if (requestedRink) object.value = 'rink';
+  else if ([...object.options].some(option => option.value === requestedObject)) object.value = requestedObject;
+  const rink = object.value === 'rink' ? requestedRink || 'luzhniki' : '';
+  if (rink) {
+    rinkTabs.hidden = false;
+    rinkSections.showTabs(rinkTabs, 'reviews', rink);
+    for (const link of rinkTabs.querySelectorAll('a')) link.hash = location.hash;
+  }
+  object.dataset.rink = rink;
+  const viewTitle = rink ? rinkSections.venues[rink].name : '';
+  if (viewTitle) {
+    overview.querySelector('h1').textContent = 'Отзывы и упоминания · ' + viewTitle;
+    document.title = 'Отзывы и упоминания · ' + viewTitle;
+  }
   const period = document.getElementById('instagram-mentions-period');
+  if (rink) period.querySelector('[value="90"]').hidden = true;
   const chartPanel = document.getElementById('instagram-stats');
   const chart = document.getElementById('instagram-stats-chart');
   const chartRange = document.getElementById('instagram-stats-range');
@@ -159,7 +177,7 @@
     if (!loaded) return;
     const topic = object.selectedOptions[0].dataset.topic;
     const text = normalize(search.value);
-    const matching = posts.filter(post => (!topic || post.topics.includes(topic))
+    const matching = posts.filter(post => (rink || !topic || post.topics.includes(topic))
       && (!text || post.searchText.includes(text)));
     chartPanel.hidden = false;
     const {first, last} = renderChart(matching);
@@ -189,17 +207,20 @@
     return data;
   }
 
-  async function load() {
-    if (loaded || loading) return;
+  async function load(refresh = false) {
+    if ((loaded && !refresh) || loading) return;
     loading = true;
-    status.textContent = 'Загружаем публикации из мониторинга…';
+    if (!loaded) status.textContent = 'Загружаем публикации из мониторинга…';
     try {
-      const data = await (location.hostname === 'federegorov.github.io'
-        ? fetchSnapshot(liveSnapshot).catch(() => fetchSnapshot(snapshot))
-        : fetchSnapshot(snapshot));
-      posts = data.posts.flatMap(post => {
+      const data = await (rink ? rinkSections.loadMentions() :
+        location.hostname === 'federegorov.github.io'
+          ? fetchSnapshot(liveSnapshot).catch(() => fetchSnapshot(snapshot))
+          : fetchSnapshot(snapshot));
+      const rows = rink ? data.rinks[rink]?.instagram : data.posts;
+      if (!Array.isArray(rows)) throw new Error('Выгрузка недоступна.');
+      posts = rows.flatMap(post => {
         const timestamp = Date.parse(post.date);
-        if (!publication.test(post.url) || !Number.isFinite(timestamp) || !Array.isArray(post.topics)) return [];
+        if (!publication.test(post.url) || !Number.isFinite(timestamp) || (!rink && !Array.isArray(post.topics))) return [];
         return [{
           ...post, timestamp, day: day.format(timestamp), searchText: normalize(post.description || ''),
           sentiment: Object.hasOwn(tones, post.sentiment) ? post.sentiment : 'neutral'
@@ -209,15 +230,17 @@
       status.textContent = Number.isFinite(updatedAt)
         ? `Данные мониторинга на ${dateTime.format(updatedAt)} мск`
         : 'Данные мониторинга Instagram';
+      if (rink) status.textContent += ' · последние 30 дней';
       loaded = true;
       render();
     } catch {
+      if (loaded) return;
       status.textContent = 'Не удалось загрузить публикации Instagram.';
       const retry = document.createElement('button');
       retry.type = 'button';
       retry.className = 'news-link-button';
       retry.textContent = 'Повторить';
-      retry.addEventListener('click', load);
+      retry.addEventListener('click', () => load());
       status.append(' ', retry);
     } finally {
       loading = false;
@@ -235,6 +258,7 @@
         link.removeAttribute('aria-current');
       }
     }
+    for (const link of rinkTabs.querySelectorAll('a')) link.hash = location.hash;
     if (showInstagram) {
       if (loaded && revealRecent) render();
       else load();
@@ -277,12 +301,23 @@
     render();
     period.querySelector('[aria-pressed="true"]').focus({preventScroll: true});
   });
-  for (const [field, event] of [[object, 'change'], [search, 'input']]) {
-    field.addEventListener(event, () => {
-      limit = pageSize;
-      render();
-    });
-  }
+  object.addEventListener('change', () => {
+    const url = new URL(location.href);
+    if (rink || object.value === 'rink') {
+      url.searchParams.delete('rink');
+      url.searchParams.delete('object');
+      if (object.value === 'rink') url.searchParams.set('rink', 'luzhniki');
+      else if (object.value !== 'all') url.searchParams.set('object', object.value);
+      location.assign(url);
+      return;
+    }
+    limit = pageSize;
+    render();
+  });
+  search.addEventListener('input', () => {
+    limit = pageSize;
+    render();
+  });
   more.addEventListener('click', () => {
     limit += pageSize;
     render();
@@ -297,4 +332,7 @@
   }
   window.addEventListener('hashchange', showView);
   showView();
+  if (rink) setInterval(() => {
+    if (!document.hidden && !instagram.hidden) void load(true);
+  }, 5 * 60_000);
 })();

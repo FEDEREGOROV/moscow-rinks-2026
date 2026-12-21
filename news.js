@@ -14,6 +14,9 @@
   const requestedObject = params.get('subtopic');
   let objectFilter = feed === 'luzhniki' && Object.hasOwn(topicQueries, requestedObject) ? requestedObject : 'all';
   const byId = id => document.getElementById(id);
+  const rinkTabs = byId('news-rink-tabs');
+  const rink = rinkTabs ? rinkSections.selectedRink() : '';
+  const rinkName = rink ? rinkSections.venues[rink].name : '';
   const list = byId('news-list');
   if (!list) return;
   const topicLinks = [...document.querySelectorAll('[data-news-topic]')];
@@ -254,8 +257,21 @@
     return 'C';
   }
 
-  function setData(snapshot) {
+  async function setData(snapshot) {
     if (!isNewsSnapshot(snapshot)) throw Error('Неверный формат ленты');
+    let rinkArticles;
+    if (rink) {
+      const projection = await rinkSections.loadMentions(snapshot.updatedAt);
+      const rows = projection.rinks[rink]?.news;
+      if (!Array.isArray(rows)) throw new Error('Выгрузка катка недоступна.');
+      const originalByUrl = new Map(Object.values(snapshot.feeds).flat()
+        .filter(article => article?.url).map(article => [article.url, article]));
+      rinkArticles = rows.map(row => {
+        const original = originalByUrl.get(row.url);
+        return {...original, ...row, id: original?.id || row.url,
+          via: original?.via || row.platform, publishedAt: row.date};
+      });
+    }
     lastSnapshot = snapshot;
     lastSnapshotAt = snapshot.updatedAt;
     lastFullSnapshotAt = fullSnapshotAt(snapshot);
@@ -281,7 +297,7 @@
 
     const isArticle = item => item && typeof item.title === 'string' && typeof item.source === 'string' && publicUrl(item.url)
       && (item.via !== 'Instagram' || isInstagramPublication(item.url));
-    const articles = snapshot.feeds[feed].filter(isArticle);
+    const articles = (rinkArticles || snapshot.feeds[feed]).filter(isArticle);
     const articleKey = item => item.id || item.url;
     const memberships = new Map(articles.map(item => [articleKey(item), new Set([feed])]));
     for (const topic of Object.keys(topicQueries)) {
@@ -346,7 +362,12 @@
       else link.removeAttribute('aria-current');
     }
     if (objectFilters) objectFilters.hidden = feed !== 'luzhniki';
-    document.title = `Новости ${topicLabels[feed]}`;
+    if (rinkTabs) rinkSections.showTabs(rinkTabs, 'news', rink, true);
+    if (rinkName) {
+      byId('news-content').querySelector('.news-heading h1').textContent = rinkName + ' в новостях';
+      byId('news-content').querySelector('.news-heading p').textContent = 'Публикации за последние 30 дней';
+    }
+    document.title = rinkName ? 'Новости · ' + rinkName : `Новости ${topicLabels[feed]}`;
     list.setAttribute('aria-label', `Публикации ${topicLabels[feed]}`);
   }
 
@@ -1112,7 +1133,8 @@
     if (!lastSnapshotAt) return;
     if (view === 'feed') {
       const selectedObject = objectFilter === 'all' ? null : topicButtons.find(button => button.dataset.newsObject === objectFilter);
-      statsTitle.textContent = selectedObject ? `Публикации по дням · ${selectedObject.textContent}` : 'Публикации по дням';
+      const subject = rinkName || selectedObject?.textContent;
+      statsTitle.textContent = subject ? `Публикации по дням · ${subject}` : 'Публикации по дням';
       renderStats(articlesForObject());
       renderFeed();
     } else if (sourceView === 'check') renderHealth();
@@ -1362,7 +1384,7 @@
       }
       try {
         const snapshot = await getPublished();
-        if (recent(snapshot.updatedAt) > recent(lastSnapshotAt)) setData(snapshot);
+        if (recent(snapshot.updatedAt) > recent(lastSnapshotAt)) await setData(snapshot);
         if (isReady(snapshot)) return snapshot;
       } catch { /* Повторяем проверку публикации файла. */ }
       if (runs?.every(run => run.status === 'completed')) {
@@ -1376,7 +1398,7 @@
   async function waitForFullSync(since, attemptId, requestedAt) {
     const snapshot = await waitForPublishedNews(data => recent(fullSnapshotAt(data)) > (since ? recent(since) : 0), requestedAt);
     if (snapshot) {
-      if (recent(snapshot.updatedAt) >= recent(lastSnapshotAt)) setData(snapshot);
+      if (recent(snapshot.updatedAt) >= recent(lastSnapshotAt)) await setData(snapshot);
       const {deferred} = sourceCoverage(snapshot.sources);
       const detail = deferred ? ` Отложены: ${number.format(deferred)}.` : '';
       updated.textContent = `Выгрузка общего сбора от ${formatDate(fullSnapshotAt(snapshot))}.${detail}`;
@@ -1422,7 +1444,7 @@
         report(`Результат ещё не опубликован. Последний запуск можно посмотреть в логах.`, true);
         return;
       }
-      if (recent(snapshot.updatedAt) >= recent(lastSnapshotAt)) setData(snapshot);
+      if (recent(snapshot.updatedAt) >= recent(lastSnapshotAt)) await setData(snapshot);
       const {available, deferred, total} = snapshot.sourceRefreshes.find(row => row.id === requestId);
       const failed = total - available - deferred;
       const summary = source
@@ -1451,7 +1473,7 @@
     try {
       if (!manual) {
         const snapshot = await getPublished().catch(() => getLive('GET'));
-        if (!lastSnapshotAt || recent(snapshot.updatedAt) > recent(lastSnapshotAt)) setData(snapshot);
+        if (!lastSnapshotAt || recent(snapshot.updatedAt) > recent(lastSnapshotAt)) await setData(snapshot);
         if (!updated.textContent.includes('Полный сбор запущен')) {
           updated.textContent = `Сбор ${formatDate(lastSnapshotAt)} · Доступно ${number.format(sources.filter(source => source.ok).length)} из ${number.format(sources.length)} источников`;
         }
@@ -1471,7 +1493,7 @@
       const hasLiveRanking = liveSources.some(source => source.audience);
       const display = !isNewsSnapshot(snapshot) || publishedSources.length > liveSources.length || (hasPublishedRanking && !hasLiveRanking)
         ? published : snapshot;
-      if (display && (!lastSnapshotAt || recent(display.updatedAt) >= recent(lastSnapshotAt))) setData(display);
+      if (display && (!lastSnapshotAt || recent(display.updatedAt) >= recent(lastSnapshotAt))) await setData(display);
       const found = items.filter(item => !previousIds.has(item.id)).length;
       if (['started', 'pending'].includes(snapshot?.fullSync)) {
         updated.textContent = `Полный сбор запущен. Показаны данные от ${formatDate(lastSnapshotAt)}.`;

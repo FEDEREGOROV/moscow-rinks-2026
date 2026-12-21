@@ -1,0 +1,45 @@
+.rink-section-tabs {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  max-width: 100%;
+}
+
+.rink-section-tabs[hidden] {
+  display: none;
+}
+
+.rink-section-tabs a {
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #35586d;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.rink-section-tabs a:hover,
+.rink-section-tabs a[aria-current="page"] {
+  border-color: #d7e3eb;
+  background: #fff;
+  color: #134b67;
+}
+
+.rink-section-embedded body {
+  margin: 0;
+  background: #fff;
+}
+
+.rink-section-embedded .topbar,
+.rink-section-embedded .primary-nav,
+.rink-section-embedded .rink-section-tabs,
+.rink-section-embedded .reviews-overview-object,
+.rink-section-embedded main > .page-heading {
+  display: none;
+}
+
+.rink-section-embedded main.wrap {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}

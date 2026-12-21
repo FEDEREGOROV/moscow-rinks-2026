@@ -29,6 +29,8 @@
   const pageSize = 30;
   const venue = document.querySelector('[data-review-venue]')?.dataset;
   const overview = document.getElementById('reviews-overview-object');
+  const overviewRink = overview?.dataset.rink;
+  const rinkConfig = overviewRink ? rinkSections.venues[overviewRink] : null;
   const yandexCardId = venue?.yandexId || '213700526687';
   const twoGisCardId = venue?.twoGisId;
   const centralRink = 'Каток «Лужники»';
@@ -160,7 +162,7 @@
 
   function render() {
     const reviews = overview
-      ? published.filter(review => overview.value === 'all' || review.venueId === overview.value)
+      ? published.filter(review => overview.value === 'all' || review.venueId === (overviewRink || overview.value))
       : mergeReviews(personal, published);
     if (yandexArchiveCount) {
       const count = published.filter(review => review.provider === 'yandex').length;
@@ -630,24 +632,32 @@
   async function refreshOverview(force = false) {
     refresh.disabled = true;
     syncStatus.textContent = 'Загружаем отзывы об объектах…';
-    const objects = [...overview.options].filter(option => option.value !== 'all');
-    const results = await Promise.allSettled(objects.map(async option => {
-      const snapshot = await fetchSnapshot(force, venueArchive(option.value));
-      const reviews = mergeReviews(parseArchive(snapshot.reviews, 'yandex', option.dataset));
-      overviewArchives.set(option.value, reviews.map(review => ({
-        ...review, venueId: option.value, venueName: option.textContent
-      })));
+    const objects = rinkConfig
+      ? [{id: overviewRink, label: rinkConfig.name, archive: rinkConfig.archive, card: rinkConfig}]
+      : [...overview.options].filter(option => option.value !== 'all').map(option => ({
+        id: option.value,
+        label: option.value === 'rink' ? centralRink : option.textContent,
+        archive: venueArchive(option.value),
+        card: option.dataset
+      }));
+    const results = await Promise.allSettled(objects.map(async ({id, archive, card, label}) => {
+      const snapshot = await fetchSnapshot(force, archive);
+      const reviews = mergeReviews(parseArchive(snapshot.reviews, 'yandex', card));
+      overviewArchives.set(id, reviews.map(review => ({...review, venueId: id, venueName: label})));
     }));
     published = [...overviewArchives.values()].flat();
     const unavailable = objects.filter((_, index) => results[index].status === 'rejected');
     syncStatus.textContent = unavailable.length
-      ? `Не удалось обновить: ${unavailable.map(option => option.textContent).join(', ')}.`
+      ? `Не удалось обновить: ${unavailable.map(item => item.label).join(', ')}.`
       : '';
     render();
     refresh.disabled = false;
   }
 
   refresh.addEventListener('click', () => overview ? refreshOverview(true) : refreshPublished(true));
+  if (overviewRink) setInterval(() => {
+    if (!document.hidden && !refresh.disabled && !dataView.closest('section')?.hidden) void refreshOverview();
+  }, 5 * 60_000);
   overview?.addEventListener('change', () => {
     page = 0;
     render();

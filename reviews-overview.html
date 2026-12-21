@@ -12,9 +12,11 @@
   <link rel="stylesheet" href="design.css?v=2">
   <link rel="stylesheet" href="news.css?v=44">
   <link rel="stylesheet" href="reviews-overview.css?v=2">
+  <link rel="stylesheet" href="rink-sections.css?v=1">
+  <script src="rink-sections.js?v=1" defer></script>
   <script src="reviews-panel.js?v=2" defer></script>
-  <script src="reviews.js?v=18" defer></script>
-  <script src="reviews-overview.js?v=3" defer></script>
+  <script src="reviews-overview.js?v=rinks1" defer></script>
+  <script src="reviews.js?v=rinks1" defer></script>
 </head>
 <body>
   <a class="skip" href="#reviews-overview">К отзывам и упоминаниям</a>
@@ -29,7 +31,7 @@
         Объект
         <select id="reviews-overview-object">
           <option value="all">Все объекты Лужников</option>
-          <option value="rink" data-yandex-id="213700526687" data-two-gis-id="70000001109847197" data-topic="rinks">Каток «Лужники»</option>
+          <option value="rink" data-yandex-id="213700526687" data-two-gis-id="70000001109847197" data-topic="rinks">Катки</option>
           <option value="aqua" data-yandex-id="184720394032" data-two-gis-id="70000001040359567" data-topic="aquaparks">Аквакомплекс «Лужники»</option>
           <option value="bsa" data-yandex-id="1008544971" data-two-gis-id="4504127914207921" data-topic="bsa">Большая спортивная арена</option>
           <option value="tennis" data-yandex-id="2495166648" data-two-gis-id="70000001084321326" data-topic="tennis">Дворец тенниса</option>
@@ -37,6 +39,7 @@
         </select>
       </label>
     </div>
+    <nav id="review-rink-tabs" class="news-views rink-section-tabs" aria-label="Катки" hidden></nav>
     <section id="visitor-reviews" aria-label="Отзывы посетителей">
       <div class="reviews-hub" data-reviews-overview></div>
     </section>
