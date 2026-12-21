@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:38:40Z",
+  "updatedAt": "2026-12-21T14:40:09Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -35321,6 +35321,21 @@
             "reactions": 1,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/tv5ru/86451",
+          "date": "2026-12-21T13:25:38+03:00",
+          "source": "Пятый канал|Новости · Telegram @tv5ru",
+          "sentiment": "positive",
+          "id": "3db5c0ddceef3432660f",
+          "title": "🎥 Фетисов против Якушева: легенды хоккея устроили ледовое шоу на Красной площади. На вершине мирового хоккея — наша страна уже больше полувека! Знаменитая «Красная машина» в свое время набрала такой ход, что зарядила на …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/tv5ru",
+          "engagement": {
+            "views": 138,
+            "reactions": 4
           }
         },
         {
