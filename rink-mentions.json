@@ -1,8 +1,38 @@
 {
-  "updatedAt": "2026-12-21T10:28:05Z",
+  "updatedAt": "2026-12-21T10:29:21Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/freeafisha/8441",
+          "date": "2026-12-21T13:10:09+03:00",
+          "source": "Москва бесплатно | Афиша бесплатных мероприятий · Telegram @freeafisha",
+          "sentiment": "positive",
+          "id": "faf23f7ceaf26e4f9ad0",
+          "title": "⛸ Бесплатные катки Москвы Площадки в центре и городских парках, где можно выйти на лёд без оплаты входного билета. Гум-каток По будням утренние сеансы бесплатны для посетителей со своими коньками. С 26 декабря по 10 янва…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/freeafisha",
+          "engagement": {
+            "views": 84,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/marusia_stile/31796",
+          "date": "2026-12-21T12:22:48+03:00",
+          "source": "Че по стилю? · Telegram @marusia_stile",
+          "sentiment": "neutral",
+          "id": "c10d3a07ed02663090de",
+          "title": "В субботу провожали зиму на Светском катке в Лужниках вместе с Бедной Богатой девочкой Катей Земской Просто идеальные проводы для этого неидеального года – керлинг, коньки, глинтвейн, шикарная музыка, обалденно вкусные п…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/marusia_stile",
+          "engagement": {
+            "views": 282,
+            "reactions": 24
+          }
+        },
         {
           "url": "https://moskvalux.ru/archives/133106",
           "date": "2026-12-21T00:20:33+03:00",
@@ -14597,6 +14627,21 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/bakingprincesa/5562",
+          "date": "2026-12-21T11:29:11+03:00",
+          "source": "Bakingprincesa · Telegram @bakingprincesa",
+          "sentiment": "neutral",
+          "id": "a64c9754f0c0a14e0eb7",
+          "title": "Зимний чек-лист постепенно выполняется… сходили на каток ! ⛸️ ❄️ Каток в Парке Горького — самый любимый с детства, в этом году его открыли после реконструкции, как красиво и атмосферно!! Очень советую сходить (и взять гл…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/bakingprincesa",
+          "engagement": {
+            "views": 1340,
+            "reactions": 74
+          }
+        },
+        {
           "url": "https://msk-news.net/society/2026/12/21/940187.html",
           "date": "2026-12-21T11:21:05+03:00",
           "source": "Лента новостей Москвы",
@@ -25557,6 +25602,21 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/mskafishadeti/2539",
+          "date": "2026-12-21T12:02:19+03:00",
+          "source": "Детская Афиша Москвы · Telegram @mskafishadeti",
+          "sentiment": "positive",
+          "id": "2f491c7601e949552009",
+          "title": "🐻 Командные соревнования для детей на катке ВДНХ По выходным на детском катке ВДНХ проходят командные соревнования: эстафеты и игры — собрать созвездие, разгадать загадки, перевезти надувную планету. Самых активных ждут …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mskafishadeti",
+          "engagement": {
+            "views": 40,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-18517041_138895",
           "date": "2026-12-21T12:00:23+03:00",
           "source": "ВДНХ · VK @vdnh",
@@ -25583,6 +25643,21 @@
           "platform": "sites",
           "via": "Издательство \"Пресса\" RSS",
           "sourceUrl": "https://ryazpressa.ru/"
+        },
+        {
+          "url": "https://t.me/rznlifetg/132014",
+          "date": "2026-12-21T10:59:06+03:00",
+          "source": "RZN LIFE | ЖИЗНЬ РЯЗАНИ | РЯЗАНЬ · Telegram @rznlifetg",
+          "sentiment": "neutral",
+          "id": "41d5f9be88109f5bcd88",
+          "title": "🎄 Рязанская область запускает трёхнедельную программу «Новый год 2027 в Рязанской семейной губернии» до 10 января. Фестивали, спорт, мастер-классы, ремесленные ярмарки и семейные квесты. Лыбедский бульвар, Рязанская ВДНХ…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/rznlifetg",
+          "engagement": {
+            "views": 931,
+            "reactions": 5
+          }
         },
         {
           "url": "https://vk.ru/wall-49427108_37599",
@@ -34851,6 +34926,36 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://t.me/freeafisha/8441",
+          "date": "2026-12-21T13:10:09+03:00",
+          "source": "Москва бесплатно | Афиша бесплатных мероприятий · Telegram @freeafisha",
+          "sentiment": "positive",
+          "id": "faf23f7ceaf26e4f9ad0",
+          "title": "⛸ Бесплатные катки Москвы Площадки в центре и городских парках, где можно выйти на лёд без оплаты входного билета. Гум-каток По будням утренние сеансы бесплатны для посетителей со своими коньками. С 26 декабря по 10 янва…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/freeafisha",
+          "engagement": {
+            "views": 84,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/mskaafisha/14933",
+          "date": "2026-12-21T09:10:09+03:00",
+          "source": "Куда сходить в Москве без кошелька · Telegram @mskaafisha",
+          "sentiment": "positive",
+          "id": "9cff3d47ea816af89309",
+          "title": "⛸ Бесплатные сеансы на ГУМ-катке 🗓 по будням: до 25 декабря и с 11 января по 28 февраля, сеансы в 09:00, 10:30, 12:00 и 13:30 Билеты выдают в кассе за час до начала. 📍 ГУМ-каток, Красная площадь 🎟️ бесплатно 📌 Подпишитес…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mskaafisha",
+          "engagement": {
+            "views": 1040,
+            "reactions": 5
+          }
+        },
         {
           "url": "https://max.ru/id3123028298_gos/AaKW-KEPc1g",
           "date": "2026-12-21T08:00:06+03:00",
