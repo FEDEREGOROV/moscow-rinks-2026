@@ -184,7 +184,7 @@
     active.setAttribute('aria-current', 'location');
     inactive.removeAttribute('aria-current');
     for (const section of document.querySelectorAll('.primary-sections a')) {
-      if (/^(index|aquaparks|bsa|tennis)\.html(?:#russia)?$/.test(section.getAttribute('href'))) {
+      if (/^(rinks|aquaparks|bsa|tennis)\.html(?:#russia)?$/.test(section.getAttribute('href'))) {
         section.hash = showRussia ? 'russia' : '';
       }
     }

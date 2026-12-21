@@ -1684,7 +1684,15 @@
   byId('news-log-check').addEventListener('click', () => logDialog.close());
   updateTopicNavigation();
   updateObjectButtons();
-  if (objectFilter !== 'all') setFeedFiltersOpen(true);
+  const from = params.get('from') || '';
+  const to = params.get('to') || '';
+  if (isoDay.test(from) && isoDay.test(to) && from <= to) {
+    filter.from.value = from;
+    filter.to.value = to;
+    if (filter.from.value && filter.to.value) filter.period.value = 'custom';
+  }
+  if (params.get('sort') === 'views') filter.sort.value = 'views';
+  if (objectFilter !== 'all' || filter.period.value === 'custom' || filter.sort.value === 'views') setFeedFiltersOpen(true);
   syncViewFromUrl();
   load();
   setInterval(() => load(), 5 * 60 * 1000);

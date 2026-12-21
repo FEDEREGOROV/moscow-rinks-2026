@@ -1,5 +1,6 @@
 (() => {
   const page = location.pathname.split('/').pop() || 'index.html';
+  const dashboard = page === 'index.html';
   const params = new URLSearchParams(location.search);
   const object = params.get('object');
   const aqua = page.startsWith('aquaparks');
@@ -14,7 +15,7 @@
   const objectReviews = page.endsWith('-reviews.html');
   const reviews = reviewHub || rinkReviews || objectReviews;
   const objectSection = aqua ? 'aquaparks' : bsa ? 'bsa' : tennis ? 'tennis' : 'rinks';
-  const section = marketing ? 'marketing' : news ? 'news' : updates ? 'updates' : feedback ? 'feedback' : reviews ? 'reviews' : 'objects';
+  const section = dashboard ? 'dashboard' : marketing ? 'marketing' : news ? 'news' : updates ? 'updates' : feedback ? 'feedback' : reviews ? 'reviews' : 'objects';
 
   // Standalone review pages keep the colour of their object.
   document.documentElement.dataset.section = reviewHub ? 'reviews' : section === 'objects' || reviews ? objectSection : section;
@@ -27,8 +28,8 @@
     ['tennis', 'Теннис']
   ];
   const groups = [
-    ['objects', 'Объекты', 'index.html', [
-      ['rinks', 'Катки', 'index.html'],
+    ['objects', 'Объекты', 'rinks.html', [
+      ['rinks', 'Катки', 'rinks.html'],
       ['aquaparks', 'Аквакомплексы', 'aquaparks.html'],
       ['bsa', 'БСА', 'bsa.html'],
       ['tennis', 'Теннис', 'tennis.html']
@@ -66,6 +67,7 @@
     home.href = 'index.html';
     home.setAttribute('aria-label', 'На главную');
     home.title = 'На главную';
+    if (dashboard) home.setAttribute('aria-current', 'page');
     const emblem = document.createElement('img');
     emblem.src = 'parser-emblem.png';
     emblem.alt = '';
@@ -234,7 +236,9 @@
     }
 
     if (!updates) {
-      fetch('updates-data.json', {cache: 'no-store'}).then(response => response.ok ? response.json() : null).then(data => {
+      const updatesData = () => fetch('updates-data.json', {cache: 'no-store'}).then(response => response.ok ? response.json() : null);
+      const dashboardUpdates = dashboard && window.dashboardUpdates;
+      (dashboardUpdates || updatesData()).then(data => {
         if (!data) return;
         const seen = localStorage.getItem('luzhniki-updates-seen') || '';
         const count = (data.changes || []).filter(change => change.detectedAt > seen).length;

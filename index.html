@@ -1,54 +1,134 @@
 <!doctype html>
 <html lang="ru" class="access-locked">
-<head><meta name="referrer" content="no-referrer">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f8">
-  <script src="access.js?v=6"></script>
-  <script src="section-nav.js?v=13" defer></script>
-  <meta name="description" content="Каталог организованных катков Москвы: адреса, официальные фото, тарифы сезона 2026/27, прокат и социальные сети организаторов.">
-  <title>Катки Москвы — каталог и цены 2026/27</title>
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f4f7f9">
+  <meta name="description" content="Сводка мониторинга Лужников: публикации, отзывы, посещаемость сайта и сравнение катков.">
+  <title>Сводка по Лужникам</title>
   <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+  <script>
+    const legacyRinkUrl = new URL(location.href);
+    if (legacyRinkUrl.searchParams.has('rink') || ['#russia', '#catalog', '#rink-profiles'].includes(legacyRinkUrl.hash)) {
+      location.replace('rinks.html' + legacyRinkUrl.search + legacyRinkUrl.hash);
+    }
+  </script>
+  <script src="access.js?v=6"></script>
   <link rel="stylesheet" href="styles.css?v=83">
-  <script src="rinks-data.js?v=64" defer></script>
-  <script src="gum-tariffs.js?v=2" defer></script>
-  <script src="script.js" defer></script>
-  <link rel="stylesheet" href="source-health.css?v=1">
-  <script src="source-health.js?v=1" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
-  <link rel="stylesheet" href="regional-catalog.css?v=1">
-  <script src="regional-catalog.js?v=1" defer></script>
-  <link rel="stylesheet" href="news.css?v=44">
-  <link rel="stylesheet" href="rink-profiles.css?v=4">
-  <script src="promotions-data.js" defer></script>
-  <script src="rink-profiles-data.js?v=1" defer></script>
-  <script src="rink-sections.js?v=2" defer></script>
-  <script src="rink-profiles.js?v=rinks1" defer></script>
+  <link rel="stylesheet" href="dashboard.css?v=1">
+  <script src="section-nav.js?v=14" defer></script>
+  <script src="dashboard.js?v=1" defer></script>
 </head>
 <body>
-  <a class="skip" href="#catalog">К каталогу</a>
-  <header class="topbar wrap"><span class="site-title">Катки Москвы <span>2026/27</span></span><nav aria-label="Разделы"><a href="index.html" aria-current="page">Каталог</a><a href="analysis.html">Сравнение</a><a href="map.html">На карте</a><a href="promotions.html">Акции</a><a href="reviews.html">Отзывы</a><a href="rinks-metrica.html">Аналитика</a><a href="rink-voices.html">Что говорят люди</a></nav></header>
-  <section class="wrap rink-profiles" id="rink-profiles" aria-label="Главные катки">
-      <nav class="rink-profile-nav" aria-label="Площадки">
-        <a href="?rink=luzhniki#rink-profiles" data-rink="luzhniki">Каток «Лужники»</a>
-        <a href="?rink=gorky#rink-profiles" data-rink="gorky">Каток Парка Горького</a>
-        <a href="?rink=vdnh#rink-profiles" data-rink="vdnh">Каток на ВДНХ</a>
-        <a href="?rink=gum#rink-profiles" data-rink="gum">ГУМ-каток</a>
-      </nav>
-      <div id="rink-profile" class="rink-profile-card" hidden>
-        <div class="rink-profile-heading"><h2 id="rink-profile-name"></h2><a href="index.html#catalog" data-rink="">Все катки</a></div>
-        <nav class="rink-profile-subnav" id="rink-profile-subnav" aria-label="Разделы катка"></nav>
-        <div class="rink-profile-content" id="rink-profile-content"></div>
+  <a class="skip" href="#dashboard">К сводке</a>
+  <header class="topbar wrap dashboard-nav-anchor" hidden></header>
+  <main class="wrap dashboard" id="dashboard">
+    <header class="dashboard-intro">
+      <div>
+        <h1>Сводка по Лужникам</h1>
+        <p id="dashboard-range"></p>
+        <p id="dashboard-compare" class="dashboard-compare"></p>
+        <p id="dashboard-news-freshness" class="dashboard-compare"></p>
       </div>
-  </section>
-  <main class="wrap" id="catalog" data-regional-catalog="rinks">
-    <div class="page-heading"><div><h1>Каталог катков</h1><p>Организованные площадки с официальными источниками · 30 ноября 2026</p></div><span id="heading-count"></span></div>
-    <section class="catalog" aria-label="Список катков">
-      <div class="filters"><label class="searchbox"><span class="sr-only">Поиск</span><input id="search" type="search" placeholder="Название, округ или адрес"></label><div class="chips" role="group" aria-label="Фильтр"><button class="chip active" data-filter="all" aria-pressed="true">Все</button><button class="chip" data-filter="open" aria-pressed="false">Открыты</button><button class="chip" data-filter="free" aria-pressed="false">Есть бесплатный вход</button><button class="chip" data-filter="pending" aria-pressed="false">Не открыты / нет данных</button></div><label class="sort-label">Порядок <select id="sort"><option value="featured">По каталогу</option><option value="price">По цене входа</option><option value="name">По названию</option></select></label></div>
-      <div class="catalog-meta"><span id="result-count" aria-live="polite"></span><span>Цены только за сезон 2026/27</span></div>
-      <div class="cards" id="cards"></div><p class="empty" id="empty" hidden>Ничего не найдено.</p>
+      <div class="dashboard-controls">
+        <label>Объект
+          <select id="dashboard-scope">
+            <option value="all">Лужники · весь комплекс</option>
+            <option value="luzhniki">Каток · Центральная площадь</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Период</legend>
+          <div class="dashboard-segment">
+            <label><input type="radio" name="dashboard-days" value="7" checked><span>7 дней</span></label>
+            <label><input type="radio" name="dashboard-days" value="14"><span>14 дней</span></label>
+            <label><input type="radio" name="dashboard-days" value="30"><span>30 дней</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </header>
+
+    <section class="dashboard-kpis" aria-label="Ключевые показатели">
+      <a class="dashboard-kpi" id="dashboard-news-link" href="news.html">
+        <span>Публикации</span><strong id="dashboard-publications">—</strong>
+        <small id="dashboard-publications-note">Загрузка новостей…</small>
+      </a>
+      <a class="dashboard-kpi" id="dashboard-views-link" href="news.html">
+        <span>Просмотры публикаций</span><strong id="dashboard-views">—</strong>
+        <small id="dashboard-views-note">Загрузка счётчиков…</small>
+      </a>
+      <a class="dashboard-kpi" id="dashboard-reviews-link" href="reviews-overview.html">
+        <span>Отзывы на 1–3 ★</span><strong id="dashboard-negative">—</strong>
+        <small id="dashboard-negative-note">Загрузка отзывов…</small>
+      </a>
+      <a class="dashboard-kpi" href="rinks-metrica.html">
+        <span>Визиты на сайт катка</span><strong id="dashboard-visits">—</strong>
+        <small id="dashboard-visits-note">Загрузка Метрики…</small>
+      </a>
     </section>
+
+    <div class="dashboard-grid dashboard-grid-main">
+      <section class="dashboard-panel" aria-labelledby="dashboard-trend-title">
+        <div class="dashboard-panel-heading">
+          <h2 id="dashboard-trend-title">Динамика публикаций</h2>
+          <fieldset class="dashboard-segment dashboard-segment-light">
+            <legend class="sr-only">Данные графика</legend>
+            <label><input type="radio" name="dashboard-chart" value="news" checked><span>Новости</span></label>
+            <label><input type="radio" name="dashboard-chart" value="reviews"><span>Отзывы</span></label>
+          </fieldset>
+        </div>
+        <div class="dashboard-chart" id="dashboard-chart"></div>
+        <div class="dashboard-chart-dates" id="dashboard-chart-dates" aria-hidden="true"></div>
+        <div class="dashboard-chart-legend" id="dashboard-legend" hidden>
+          <span><i class="dashboard-tone-positive"></i>Позитивные</span>
+          <span><i class="dashboard-tone-neutral"></i><span id="dashboard-legend-neutral">Нейтральные</span></span>
+          <span><i class="dashboard-tone-negative"></i>Негативные</span>
+        </div>
+        <p class="dashboard-chart-caption" id="dashboard-caption">Загрузка данных…</p>
+        <div class="dashboard-topics" id="dashboard-topics" hidden>
+          <h3>О чём пишут</h3>
+          <ul id="dashboard-topic-list"></ul>
+        </div>
+      </section>
+
+      <section class="dashboard-panel dashboard-attention" aria-labelledby="dashboard-attention-title">
+        <h2 id="dashboard-attention-title">Что требует внимания</h2>
+        <section>
+          <div class="dashboard-section-heading"><h3>Темы низких оценок</h3><a id="dashboard-feedback-link" href="reviews-overview.html">Отзывы</a></div>
+          <ul class="dashboard-list" id="dashboard-complaints"></ul>
+          <p class="dashboard-muted" id="dashboard-complaints-note">Загрузка отзывов…</p>
+        </section>
+        <section>
+          <div class="dashboard-section-heading"><h3 id="dashboard-changes-title">Изменения на сайтах</h3><a id="dashboard-updates-link" href="updates.html?object=luzhniki">Журнал</a></div>
+          <ul class="dashboard-list dashboard-change-list" id="dashboard-changes"></ul>
+          <p class="dashboard-muted" id="dashboard-changes-note">Загрузка журнала…</p>
+        </section>
+      </section>
+    </div>
+
+    <div class="dashboard-grid">
+      <section class="dashboard-panel" aria-labelledby="dashboard-market-title">
+        <div class="dashboard-section-heading"><h2 id="dashboard-market-title">Сравнение катков</h2><a href="rinks.html">К площадкам</a></div>
+        <table class="dashboard-table">
+          <thead><tr><th scope="col">Каток</th><th scope="col">Публикации</th><th scope="col">Отзывы</th><th scope="col">Доля 1–3 ★</th></tr></thead>
+          <tbody id="dashboard-market"></tbody>
+        </table>
+        <p class="dashboard-muted" id="dashboard-partial" hidden>* По неполной выгрузке. Доля рассчитана по отзывам с оценкой.</p>
+      </section>
+      <section class="dashboard-panel" aria-labelledby="dashboard-audience-title">
+        <div class="dashboard-section-heading"><h2 id="dashboard-audience-title">Аудитория каналов</h2><a href="marketing.html#social">К каналам</a></div>
+        <ul class="dashboard-list" id="dashboard-audience"></ul>
+        <p class="dashboard-muted" id="dashboard-audience-note">Загрузка замеров…</p>
+      </section>
+    </div>
+
+    <details class="dashboard-sources">
+      <summary>Источники и время выгрузки</summary>
+      <ul id="dashboard-sources"></ul>
+      <p>Просмотры суммируются по доступным счётчикам на время выгрузки. Отзывы — текстовые записи из Яндекс Карт и 2ГИС.</p>
+    </details>
   </main>
-  <dialog id="details"><button class="close" id="close-dialog" aria-label="Закрыть">×</button><div id="details-content"></div></dialog>
 </body>
 </html>
