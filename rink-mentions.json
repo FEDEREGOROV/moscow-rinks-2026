@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T10:24:52Z",
+  "updatedAt": "2026-12-21T10:28:05Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -14608,6 +14608,23 @@
           "sourceUrl": "https://msk-news.net/"
         },
         {
+          "url": "https://vk.ru/wall-149844142_37187",
+          "date": "2026-12-21T10:00:00+03:00",
+          "source": "Вход свободный - Москва · VK @vhodmsc",
+          "sentiment": "positive",
+          "id": "177232684a23107dd922",
+          "title": "✨ Каток в Парке Горького станет почти в 10 раз больше В этом сезоне площадь ледового покрытия превысит 18 тысяч квадратных метров. Ледовые дорожки проложат не только по территории парка, но и вдоль Пушкинской набережной.…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/vhodmsc",
+          "engagement": {
+            "views": 9,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/moslentaru/50389",
           "date": "2026-12-20T20:14:28+03:00",
           "source": "Мослента · Telegram @moslentaru",
@@ -25540,6 +25557,23 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://vk.ru/wall-18517041_138895",
+          "date": "2026-12-21T12:00:23+03:00",
+          "source": "ВДНХ · VK @vdnh",
+          "sentiment": "positive",
+          "id": "c2e11c71ad884756db1d",
+          "title": "🌟 ВДНХ под звездами: приглашаем на ночные катания! Когда город засыпает, на Звездном катке ([#alias|vdnh.ru/katok/|https://vdnh.ru/katok/]) ВДНХ начинается особенное время. Праздничные гирлянды отражаются на льду, истори…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/vdnh",
+          "engagement": {
+            "views": 553,
+            "reactions": 5,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://ryazpressa.ru/v-novogodnie-kanikuly-ryazanczev-zhdut-festivali-yarmarki-i-semejnye-kvesty/",
           "date": "2026-12-21T11:11:23+03:00",
           "source": "Издательство \"Пресса\"",
@@ -25549,6 +25583,23 @@
           "platform": "sites",
           "via": "Издательство \"Пресса\" RSS",
           "sourceUrl": "https://ryazpressa.ru/"
+        },
+        {
+          "url": "https://vk.ru/wall-49427108_37599",
+          "date": "2026-12-21T10:17:41+03:00",
+          "source": "Телекомпания Город · VK @gorod62tv",
+          "sentiment": "neutral",
+          "id": "7d24d127d9b1b43d15b1",
+          "title": "Рязанская область готовится встречать Новый год Стартует праздничная программа «Новый год 2027 в Рязанской семейной губернии». Рассказал губернатор [id711811634|Павел Малков] в своих соцсетях. В течение трёх недель жител…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/gorod62tv",
+          "engagement": {
+            "views": 145,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://www.intermedia.ru/news/408896",
