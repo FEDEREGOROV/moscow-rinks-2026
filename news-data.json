@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T18:45:04Z",
+  "updatedAt": "2026-12-21T20:00:20Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-21T16:15:31Z",
+      "checkedAt": "2026-12-21T19:59:07Z",
       "ok": true,
       "count": 32
     },
@@ -14,7 +14,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-21T16:15:59Z",
+      "checkedAt": "2026-12-21T19:59:31Z",
       "ok": true,
       "count": 38
     },
@@ -22,7 +22,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:34Z",
+      "checkedAt": "2026-12-21T19:59:52Z",
       "ok": true,
       "count": 65
     },
@@ -30,15 +30,15 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:35Z",
+      "checkedAt": "2026-12-21T19:59:54Z",
       "ok": true,
-      "count": 64
+      "count": 63
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:37Z",
+      "checkedAt": "2026-12-21T19:59:55Z",
       "ok": true,
       "count": 70
     },
@@ -46,7 +46,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:38Z",
+      "checkedAt": "2026-12-21T19:59:57Z",
       "ok": true,
       "count": 76
     },
@@ -54,23 +54,23 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:40Z",
+      "checkedAt": "2026-12-21T20:00:01Z",
       "ok": true,
-      "count": 81
+      "count": 79
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:41Z",
+      "checkedAt": "2026-12-21T20:00:02Z",
       "ok": true,
-      "count": 39
+      "count": 40
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:43Z",
+      "checkedAt": "2026-12-21T20:00:04Z",
       "ok": true,
       "count": 53
     },
@@ -78,39 +78,39 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9F%D0%B0%D1%80%D0%BA+%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Парк Горького when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:44Z",
+      "checkedAt": "2026-12-21T20:00:05Z",
       "ok": true,
-      "count": 28
+      "count": 29
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%92%D0%94%D0%9D%D0%A5+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток ВДНХ when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:46Z",
+      "checkedAt": "2026-12-21T20:00:07Z",
       "ok": true,
-      "count": 43
+      "count": 48
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:47Z",
+      "checkedAt": "2026-12-21T20:00:08Z",
       "ok": true,
-      "count": 24
+      "count": 25
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:48Z",
+      "checkedAt": "2026-12-21T20:00:10Z",
       "ok": true,
-      "count": 35
+      "count": 36
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:50Z",
+      "checkedAt": "2026-12-21T20:00:11Z",
       "ok": true,
       "count": 4
     },
@@ -118,23 +118,23 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:51Z",
+      "checkedAt": "2026-12-21T20:00:12Z",
       "ok": true,
-      "count": 60
+      "count": 59
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:53Z",
+      "checkedAt": "2026-12-21T20:00:14Z",
       "ok": true,
-      "count": 25
+      "count": 24
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:54Z",
+      "checkedAt": "2026-12-21T20:00:15Z",
       "ok": true,
       "count": 42
     },
@@ -142,7 +142,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:56Z",
+      "checkedAt": "2026-12-21T20:00:17Z",
       "ok": true,
       "count": 5
     },
@@ -150,17 +150,17 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:57Z",
+      "checkedAt": "2026-12-21T20:00:18Z",
       "ok": true,
-      "count": 52
+      "count": 53
     },
     {
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T16:16:59Z",
+      "checkedAt": "2026-12-21T20:00:19Z",
       "ok": true,
-      "count": 20
+      "count": 22
     },
     {
       "url": "https://www.instagram.com/aqua.luzhniki/",
@@ -994121,6 +994121,16 @@
         }
       },
       {
+        "id": "88addbe60ef9a81161d9",
+        "title": "С мастер-классом от Евгении Медведевой и выступлением By Индия. Как прошло открытие мультимедийного катка в Лужниках",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9KUEtfdEVEcGdPcDhxWnRDQzlZT0pPMnhFeGdNRUFjRXRQZG14ZXBrWnpXMHpVR2Q3UkRDc3h1TGtTZGtCcEtucW40RTRGaHpiMlRpaVpPblZEaGM?oc=5",
+        "source": "MSK1.RU",
+        "sourceUrl": "https://msk1.ru",
+        "publishedAt": "2026-12-13T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "b6d2f6e06f76df4a17b6",
         "title": "На каток в «Лужниках» могут одновременно выходить до двух тысяч человек",
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBpU2NKVzFTT09wOF9YVENOQTVkWVAwc3FNandlcTZVZ0JnZXVTR2k1dXhXeHlyUmUweTFTSFhFbGpPVU8wdjE1QVQ2TVRwMTc3aHl2a3p3V0RhRkFyOFotcFU3SE14dW9jM2Ew?oc=5",
@@ -994584,7 +994594,7 @@
         "sourceModifiedAt": "2026-12-16"
       },
       {
-        "id": "88addbe60ef9a81161d9",
+        "id": "9b130dc1f59617930e9e167ec3a7a765720649f071944fd5337f9b111f9cb7a4",
         "title": "С мастер-классом от Евгении Медведевой и выступлением By Индия. Как прошло открытие мультимедийного катка в Лужниках",
         "url": "https://msk1.ru/text/gorod/2026/12/13/76829394/",
         "source": "Москва онлайн",
@@ -1029039,6 +1029049,16 @@
           "views": 1110,
           "reactions": 32
         }
+      },
+      {
+        "id": "1641955cd5e6c9646814",
+        "title": "В Екатеринбурге закрыли катки из-за сильного мороза, 21 декабря 2026 года",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPY21sSTlvZV9nMXl0MDJscWpiQ3JXQnozTGdBalJZU3NfZjN4bTRia1F4dzJ1bWV0dEtudENINWNnbjZQTWpaclgwWVd2RkJzc01tUmVNTzhFa2JHYlM3M05NRTZjc05Ba2dhdXBycTZVWnpTYV9qUnRMR215eHltb0pyOWhsRjZ5RjQtdF9JeXV3TUJTT0dlVzhFcWZNa0k?oc=5",
+        "source": "Uralweb.ru",
+        "sourceUrl": "https://www.uralweb.ru",
+        "publishedAt": "2026-12-21T06:36:00Z",
+        "via": "Google News RSS",
+        "sentiment": "negative"
       },
       {
         "id": "b0c8d8f5618d166d363a",
@@ -1237738,6 +1237758,16 @@
         }
       },
       {
+        "id": "88addbe60ef9a81161d9",
+        "title": "С мастер-классом от Евгении Медведевой и выступлением By Индия. Как прошло открытие мультимедийного катка в Лужниках",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9KUEtfdEVEcGdPcDhxWnRDQzlZT0pPMnhFeGdNRUFjRXRQZG14ZXBrWnpXMHpVR2Q3UkRDc3h1TGtTZGtCcEtucW40RTRGaHpiMlRpaVpPblZEaGM?oc=5",
+        "source": "MSK1.RU",
+        "sourceUrl": "https://msk1.ru",
+        "publishedAt": "2026-12-13T08:00:00Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
+      {
         "id": "b6d2f6e06f76df4a17b6",
         "title": "На каток в «Лужниках» могут одновременно выходить до двух тысяч человек",
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBpU2NKVzFTT09wOF9YVENOQTVkWVAwc3FNandlcTZVZ0JnZXVTR2k1dXhXeHlyUmUweTFTSFhFbGpPVU8wdjE1QVQ2TVRwMTc3aHl2a3p3V0RhRkFyOFotcFU3SE14dW9jM2Ew?oc=5",
@@ -1242932,7 +1242962,7 @@
         }
       },
       {
-        "id": "88addbe60ef9a81161d9",
+        "id": "9b130dc1f59617930e9e167ec3a7a765720649f071944fd5337f9b111f9cb7a4",
         "title": "С мастер-классом от Евгении Медведевой и выступлением By Индия. Как прошло открытие мультимедийного катка в Лужниках",
         "url": "https://msk1.ru/text/gorod/2026/12/13/76829394/",
         "source": "Москва онлайн",
@@ -1429508,6 +1429538,16 @@
       }
     ],
     "bsa": [
+      {
+        "id": "7763267165d1deaf92bf",
+        "title": "Легкая Атлетика. На стадионе «Труд» определили самых быстрых!",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNVzEzZDFWTzZHUFd0SzNuUzRDQWF0VTZubGVTVFJBSTBUZEI5cXhOQXYyOENCdHpCYnFHajJIY3pQeXd4RjFvMVF2MVh6RUZSbG9Od1F3NHN3YXVuNjdZRmd0TFhDSkYwdnkzSFY2amhsNTQwY1NkMWhBZUhZUGEycjBTcXAzUXc0UWc?oc=5",
+        "source": "РГВК «Дагестан»",
+        "sourceUrl": "https://rgvktv.ru",
+        "publishedAt": "2026-12-21T19:36:24Z",
+        "via": "Google News RSS",
+        "sentiment": "neutral"
+      },
       {
         "id": "fe1126fc7738dcaabd10",
         "title": "Сдам без посредников: 3-комнатная квартира, 48м² Цена: 30000 Адрес: Ростов-на-дону, Железнодорожный р-н, Заводская улица, 25 Сдается квартира, 3 комнаты, в спальном районе с отличной инфраструктурой. Транспорт отлично хо…",

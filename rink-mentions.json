@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T18:45:04Z",
+  "updatedAt": "2026-12-21T20:00:20Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -5882,6 +5882,17 @@
           "sourceUrl": "https://newsroom24.ru"
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9KUEtfdEVEcGdPcDhxWnRDQzlZT0pPMnhFeGdNRUFjRXRQZG14ZXBrWnpXMHpVR2Q3UkRDc3h1TGtTZGtCcEtucW40RTRGaHpiMlRpaVpPblZEaGM?oc=5",
+          "date": "2026-12-13T11:00:00+03:00",
+          "source": "MSK1.RU",
+          "sentiment": "neutral",
+          "id": "88addbe60ef9a81161d9",
+          "title": "С мастер-классом от Евгении Медведевой и выступлением By Индия. Как прошло открытие мультимедийного катка в Лужниках",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://msk1.ru"
+        },
+        {
           "url": "https://t.me/olympic_russia/26422",
           "date": "2026-12-13T10:59:40+03:00",
           "source": "Олимпийский комитет России · Telegram @olympic_russia",
@@ -6056,7 +6067,7 @@
           "date": "2026-12-13T02:35:00+03:00",
           "source": "Москва онлайн",
           "sentiment": "neutral",
-          "id": "88addbe60ef9a81161d9",
+          "id": "9b130dc1f59617930e9e167ec3a7a765720649f071944fd5337f9b111f9cb7a4",
           "title": "С мастер-классом от Евгении Медведевой и выступлением By Индия. Как прошло открытие мультимедийного катка в Лужниках",
           "platform": "sites",
           "via": "Москва онлайн RSS",
