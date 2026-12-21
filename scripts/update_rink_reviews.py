@@ -409,7 +409,7 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
         except (OSError, ValueError, TypeError, KeyError) as error:
             print(f"yandex widget: check failed ({type(error).__name__})", file=sys.stderr)
             failed = True
-    if with_yandex_reviews and yandex_count is not None and not os.environ.get(sources["yandex"]):
+    if with_yandex_reviews and yandex_count is not None and not listing.window_days and not os.environ.get(sources["yandex"]):
         known_ids = yandex_review_ids(snapshot)
         if len(known_ids) < yandex_count:
             try:

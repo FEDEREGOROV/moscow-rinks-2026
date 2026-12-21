@@ -45,3 +45,38 @@
 .reviews-overview .news-toolbar { margin-bottom: 12px; }
 .reviews-instagram-posts .instagram-description { white-space: pre-wrap; overflow-wrap: anywhere; }
 .reviews-instagram-more { margin: 12px 0 0; }
+
+.reviews-yandex-badges {
+  margin-bottom: 12px;
+}
+.reviews-yandex-badges .reviews-yandex-badge {
+  margin: 0;
+}
+.reviews-yandex-badges .reviews-note {
+  font-size: 11px;
+}
+.reviews-badge-name {
+  display: none;
+  width: 100%;
+  color: #35586d;
+  font-size: 13px;
+  font-weight: 650;
+}
+.reviews-yandex-badges.is-aggregate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reviews-yandex-badges.is-aggregate .reviews-badge-name {
+  display: block;
+}
+@media (max-width: 700px) {
+  .reviews-yandex-badges.is-aggregate {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .reviews-yandex-badges.is-aggregate .reviews-yandex-badge {
+    flex: 0 0 max-content;
+  }
+}

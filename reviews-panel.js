@@ -17,7 +17,7 @@
     </div>
     ${overview ? '' : '<p class="news-updated reviews-update-note">Яндекс Карты обновляются ежедневно в 19:00 по Москве. В 2ГИС загружен архив.</p>'}
     <p id="reviews-sync" class="news-updated reviews-update-note" role="status"></p>
-    ${overview ? '' : `<div class="reviews-yandex-badge">
+    ${overview ? '<div id="reviews-yandex-badges" class="reviews-yandex-badges" role="group" aria-label="Количество отзывов в Яндекс Картах"></div>' : `<div class="reviews-yandex-badge">
       <iframe title="Рейтинг объекта в Яндекс Картах" src="https://yandex.ru/sprav/widget/rating-badge/${yandexId}?type=rating" width="150" height="50" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <div>
         <a id="reviews-yandex-total" href="https://yandex.ru/maps/org/${yandexId}/reviews/" target="_blank" rel="noopener noreferrer">Отзывы в Яндекс Картах</a>

@@ -42,7 +42,7 @@ jobs:
             python3 scripts/update_rink_reviews.py --venue "$venue" --with-yandex-counter --with-yandex-reviews || status=1
           done
           for venue in gorky vdnh gum; do
-            python3 scripts/update_rink_reviews.py --venue "$venue" --with-yandex-reviews --with-2gis-reviews || status=1
+            python3 scripts/update_rink_reviews.py --venue "$venue" --with-yandex-counter --with-yandex-reviews --with-2gis-reviews || status=1
           done
           exit "$status"
       - name: Publish successful updates

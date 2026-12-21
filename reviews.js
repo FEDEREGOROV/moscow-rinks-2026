@@ -31,11 +31,20 @@
   const overview = document.getElementById('reviews-overview-object');
   const overviewRink = overview?.dataset.rink;
   const rinkConfig = overviewRink ? rinkSections.venues[overviewRink] : null;
+  const overviewBadges = document.getElementById('reviews-yandex-badges');
   const yandexCardId = venue?.yandexId || '213700526687';
   const twoGisCardId = venue?.twoGisId;
   const centralRink = 'Каток «Лужники»';
   const venueArchive = id => id === 'rink' ? 'reviews-data.json' : `${id}-reviews-data.json`;
   const snapshotFile = venueArchive(venue?.reviewVenue || 'rink');
+  const overviewObjects = rinkConfig
+    ? [{id: overviewRink, label: rinkConfig.name, archive: rinkConfig.archive, card: rinkConfig}]
+    : [...(overview?.options || [])].filter(option => option.value !== 'all').map(option => ({
+      id: option.value,
+      label: option.value === 'rink' ? centralRink : option.textContent,
+      archive: venueArchive(option.value),
+      card: option.dataset
+    }));
   const providers = { yandex: 'Яндекс Карты', '2gis': '2ГИС' };
   const liveSnapshot = `https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/${snapshotFile}`;
   const liveBranch = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/git/ref/heads/main';
@@ -53,6 +62,9 @@
   const numberFormat = new Intl.NumberFormat('ru-RU');
   let published = [];
   const overviewArchives = new Map();
+  const overviewCounters = new Map();
+  const badgeElements = new Map();
+  let activeBadges = '';
   let personal = [];
   let latestYandexCounter = null;
   let publishedYandexCheck = 0;
@@ -161,6 +173,7 @@
   }
 
   function render() {
+    if (overviewBadges) renderOverviewBadges();
     const reviews = overview
       ? published.filter(review => overview.value === 'all' || review.venueId === (overviewRink || overview.value))
       : mergeReviews(personal, published);
@@ -629,24 +642,69 @@
     }
   }
 
+  function makeOverviewBadge({label, card}) {
+    const badge = document.createElement('div');
+    badge.className = 'reviews-yandex-badge';
+    const name = document.createElement('span');
+    name.className = 'reviews-badge-name';
+    name.textContent = label;
+    const frame = document.createElement('iframe');
+    frame.title = `Рейтинг в Яндекс Картах · ${label}`;
+    frame.src = `https://yandex.ru/sprav/widget/rating-badge/${card.yandexId}?type=rating`;
+    frame.width = 150;
+    frame.height = 50;
+    frame.loading = 'lazy';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    const detail = document.createElement('div');
+    const total = document.createElement('a');
+    total.href = `https://yandex.ru/maps/org/${card.yandexId}/reviews/`;
+    total.target = '_blank';
+    total.rel = 'noopener noreferrer';
+    const checked = document.createElement('p');
+    checked.className = 'reviews-note';
+    detail.append(total, checked);
+    badge.append(name, frame, detail);
+    return {badge, total, checked};
+  }
+
+  function renderOverviewBadges() {
+    const selection = overviewRink || overview.value;
+    const objects = overviewObjects.filter(({id}) => selection === 'all' || id === selection);
+    if (activeBadges !== selection) {
+      activeBadges = selection;
+      overviewBadges.classList.toggle('is-aggregate', objects.length > 1);
+      overviewBadges.replaceChildren(...objects.map(object => {
+        if (!badgeElements.has(object.id)) badgeElements.set(object.id, makeOverviewBadge(object));
+        return badgeElements.get(object.id).badge;
+      }));
+    }
+    for (const {id, label} of objects) {
+      const {total, checked} = badgeElements.get(id);
+      const counter = overviewCounters.get(id);
+      total.textContent = counter ? reviewCount(counter.reviewCount) : 'Открыть отзывы';
+      total.setAttribute('aria-label', `${label} · ${total.textContent} в Яндекс Картах`);
+      checked.textContent = counter ? `Проверено ${timeFormatter.format(new Date(counter.checkedAt))}`
+        : 'Число отзывов недоступно';
+    }
+  }
+
   async function refreshOverview(force = false) {
     refresh.disabled = true;
     syncStatus.textContent = 'Загружаем отзывы об объектах…';
-    const objects = rinkConfig
-      ? [{id: overviewRink, label: rinkConfig.name, archive: rinkConfig.archive, card: rinkConfig}]
-      : [...overview.options].filter(option => option.value !== 'all').map(option => ({
-        id: option.value,
-        label: option.value === 'rink' ? centralRink : option.textContent,
-        archive: venueArchive(option.value),
-        card: option.dataset
-      }));
-    const results = await Promise.allSettled(objects.map(async ({id, archive, card, label}) => {
+    const results = await Promise.allSettled(overviewObjects.map(async ({id, archive, card, label}) => {
       const snapshot = await fetchSnapshot(force, archive);
+      const counter = snapshot.yandexWidget;
+      const saved = overviewCounters.get(id);
+      if (Number.isInteger(counter?.reviewCount) && counter.reviewCount >= 0
+          && Number.isFinite(Date.parse(counter.checkedAt))
+          && (!saved || Date.parse(counter.checkedAt) >= Date.parse(saved.checkedAt))) {
+        overviewCounters.set(id, counter);
+      }
       const reviews = mergeReviews(parseArchive(snapshot.reviews, 'yandex', card));
       overviewArchives.set(id, reviews.map(review => ({...review, venueId: id, venueName: label})));
     }));
     published = [...overviewArchives.values()].flat();
-    const unavailable = objects.filter((_, index) => results[index].status === 'rejected');
+    const unavailable = overviewObjects.filter((_, index) => results[index].status === 'rejected');
     syncStatus.textContent = unavailable.length
       ? `Не удалось обновить: ${unavailable.map(item => item.label).join(', ')}.`
       : '';

@@ -1,10 +1,11 @@
 import json
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import call, patch
 
-from scripts.update_rink_reviews import AQUA, RINK, TWO_GIS_RINK_ID, import_2gis_archive, main, merge, update_yandex_counter, validated_reviews
+from scripts.update_rink_reviews import AQUA, GORKY, RINK, TWO_GIS_RINK_ID, import_2gis_archive, main, merge, update_yandex_counter, validated_reviews
 
 
 def review(**overrides):
@@ -161,6 +162,20 @@ class UpdateReviewsTest(unittest.TestCase):
             actual = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual({row["review_id"] for row in actual["reviews"]}, {"42", "43", "44"})
             self.assertEqual(actual["yandexWidget"]["reviewCount"], len(actual["reviews"]))
+
+    def test_competitor_saves_yandex_total_without_extending_review_window(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / GORKY.file
+            path.write_text('{"reviews": []}', encoding="utf-8")
+            newest = {"reviews": [review(date=datetime.now(timezone.utc).isoformat())]}
+            with patch.dict("os.environ", {}, clear=True), \
+                    patch("scripts.update_rink_reviews.read_yandex_reviews", return_value=newest) as read, \
+                    patch("scripts.update_rink_reviews.read_rating", return_value=("Каток", {"countsText": "2 666 отзывов • 3 000 оценок"})):
+                self.assertEqual(main(path, with_yandex_counter=True, with_yandex_reviews=True, listing=GORKY), 0)
+                self.assertEqual(read.call_count, 1)
+            actual = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(actual["yandexWidget"]["reviewCount"], 2666)
+            self.assertEqual([row["review_id"] for row in actual["reviews"]], ["42"])
 
     def test_bad_feed_keeps_previous_records_and_other_source_can_update(self):
         with tempfile.TemporaryDirectory() as directory:
