@@ -35,7 +35,7 @@ class RinkArchiveTest(unittest.TestCase):
             "engagement": {"views": 22, "comments": 1},
         }
         initial = export({"updatedAt": "2026-11-22T14:00:00Z", "feeds": {"rink-gum": [post]}})
-        update = {**post, "engagement": {"views": 40}}
+        update = {**post, "url": "https://t.me/ice/11", "engagement": {"views": 40}}
         new_post = {**post, "id": "second", "url": "https://t.me/ice/2", "publishedAt": "2026-12-21T05:00:00Z"}
         with_update = export({"updatedAt": "2026-12-21T06:00:00Z", "feeds": {"rink-gum": [update, new_post]}},
                              initial)
@@ -43,5 +43,6 @@ class RinkArchiveTest(unittest.TestCase):
 
         rows = rolled["rinks"]["gum"]["news"]
         self.assertEqual([row["id"] for row in rows], ["second", "first"])
+        self.assertEqual(rows[1]["url"], update["url"])
         self.assertEqual(rows[1]["engagement"], {"views": 40, "comments": 1})
         self.assertEqual(rows[1]["sourceUrl"], post["sourceUrl"])

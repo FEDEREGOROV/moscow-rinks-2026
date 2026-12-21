@@ -267,11 +267,18 @@
       const archived = rink ? projection.rinks[rink]?.news
         : Object.values(projection.rinks).flatMap(venue => venue.news || []);
       if (!Array.isArray(archived)) throw new Error('Выгрузка катка недоступна.');
-      const byUrl = new Map((rink ? [] : snapshot.feeds.rinks).map(article => [archiveUrlKey(article.url), article]));
+      const generalFeed = rink ? [] : snapshot.feeds.rinks;
+      const byUrl = new Map(generalFeed.map(article => [archiveUrlKey(article.url), article]));
+      const urlsById = new Map(generalFeed.filter(article => article.id)
+        .map(article => [article.id, archiveUrlKey(article.url)]));
       for (const row of archived) {
         const key = archiveUrlKey(row.url);
         const original = originalByUrl.get(key);
-        byUrl.set(key, {...original, ...row, id: original?.id || row.id || row.url,
+        const id = original?.id || row.id || row.url;
+        const previousUrl = urlsById.get(id);
+        if (previousUrl && previousUrl !== key) byUrl.delete(previousUrl);
+        urlsById.set(id, key);
+        byUrl.set(key, {...original, ...row, id,
           via: original?.via || row.via || row.platform, publishedAt: row.date});
       }
       rinkArticles = [...byUrl.values()];

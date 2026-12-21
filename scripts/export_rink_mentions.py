@@ -110,10 +110,13 @@ def export(snapshot, previous=None):
         for key, topic in COMPETITOR_TOPICS.items()
     }
     saved = previous.get("rinks", {}) if previous else {}
-    rinks = {
-        key: {"news": {row["url"]: row for row in saved.get(key, {}).get("news", ())}, "instagram": {}}
-        for key in NAMES
-    }
+    rinks = {}
+    saved_urls = {}
+    for key in NAMES:
+        # The collector can replace an aggregator URL with a direct URL for the same publication.
+        by_id = {row.get("id") or row["url"]: row for row in reversed(saved.get(key, {}).get("news", ()))}
+        rinks[key] = {"news": {row["url"]: row for row in by_id.values()}, "instagram": {}}
+        saved_urls[key] = {identity: row["url"] for identity, row in by_id.items()}
     for identity, article in articles.items():
         when = date_at(article.get("publishedAt"))
         if not when or when.date() > updated.date():
@@ -148,7 +151,9 @@ def export(snapshot, previous=None):
             news["description"] = description
         for key in targets:
             archive = rinks[key]["news"]
-            previous_engagement = archive.get(url, {}).get("engagement", {})
+            previous_url = saved_urls[key].get(identity, url)
+            previous_engagement = archive.pop(previous_url, {}).get("engagement", {})
+            saved_urls[key][identity] = url
             latest_engagement = news.get("engagement", {})
             if previous_engagement or latest_engagement:
                 archive[url] = {**news, "engagement": {**previous_engagement, **latest_engagement}}
