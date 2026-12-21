@@ -190,9 +190,30 @@
     activeButton?.focus({preventScroll: true});
   }
 
+  const comparisonFields = {
+    news: ['total', 'views', 'positive', 'negative', 'neutral'],
+    reviews: ['total', 'positive', 'negative', 'neutral']
+  };
+
+  function createComparisonRow(kind, name, href) {
+    const row = element('tr');
+    const heading = element('th');
+    heading.scope = 'row';
+    const link = element('a', name);
+    link.href = href;
+    heading.append(link);
+    const metrics = comparisonFields[kind].map(field => [field, element('td', '—')]);
+    row.append(heading, ...metrics.map(([, cell]) => cell));
+    $('dashboard-comparison-' + kind).append(row);
+    return metrics;
+  }
+
+  function metricValue(summary, field) {
+    return summary && (field !== 'views' || summary.withViews) ? number.format(summary[field]) : '—';
+  }
+
   function createRinkBlocks() {
     const list = $('dashboard-rink-list');
-    const comparison = $('dashboard-comparison-rows');
     const template = $('dashboard-rink-template');
     const traffic = $('dashboard-traffic-template');
     return Object.entries(rinks).map(([scope, name]) => {
@@ -207,17 +228,10 @@
       if (scope === 'luzhniki') block.append(traffic.content.cloneNode(true));
       list.append(block);
 
-      const row = element('tr');
-      const cell = element('th');
-      cell.scope = 'row';
-      const link = element('a', name);
-      link.href = '#' + block.id;
-      cell.append(link);
-      const newsTotal = element('td', '—');
-      const reviewsTotal = element('td', '—');
-      row.append(cell, newsTotal, reviewsTotal);
-      comparison.append(row);
-      return {scope, block, newsTotal, reviewsTotal};
+      const href = '#' + block.id;
+      const newsMetrics = createComparisonRow('news', name, href);
+      const reviewMetrics = createComparisonRow('reviews', name, href);
+      return {scope, block, newsMetrics, reviewMetrics};
     });
   }
 
@@ -232,7 +246,7 @@
     const reviews = kind === 'reviews';
     for (const cell of block.querySelectorAll('[data-' + kind + ']')) {
       const field = cell.dataset[kind];
-      cell.textContent = summary && (field !== 'views' || summary.withViews) ? number.format(summary[field]) : '—';
+      cell.textContent = metricValue(summary, field);
     }
     const notes = [];
     if (!summary) notes.push(source === undefined ? 'Загрузка данных…' : 'Нет данных за выбранные даты.');
@@ -284,14 +298,17 @@
     $('dashboard-range').textContent = `${label(range.from)} — ${label(range.to, longDate)} · МСК`;
     let incomplete = false;
     for (const item of blocks) {
-      const {scope, block, newsTotal, reviewsTotal} = item;
+      const {scope, block, newsMetrics, reviewMetrics} = item;
       const newsParams = new URLSearchParams({object: 'rinks', rink: scope, from: range.from, to: range.to});
       block.querySelector('[data-news-link]').href = 'news.html?' + newsParams;
       const news = newsSummary(scope, range);
       const reviews = reviewSummary(scope, range);
-      for (const [summary, total] of [[news, newsTotal], [reviews, reviewsTotal]]) {
-        total.textContent = summary ? number.format(summary.total) + (summary.complete ? '' : '*') : '—';
-        if (summary && !summary.complete) incomplete = true;
+      for (const [summary, metrics] of [[news, newsMetrics], [reviews, reviewMetrics]]) {
+        const partial = summary && !summary.complete;
+        if (partial) incomplete = true;
+        for (const [field, cell] of metrics) {
+          cell.textContent = metricValue(summary, field) + (field === 'total' && partial ? '*' : '');
+        }
       }
       renderReport(item, 'news', state.news, range, news);
       renderReport(item, 'reviews', state.reviews[scope], range, reviews);

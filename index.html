@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=41">
-  <link rel="stylesheet" href="dashboard.css?v=4">
+  <link rel="stylesheet" href="dashboard.css?v=5">
   <script src="section-nav.js?v=15" defer></script>
-  <script src="dashboard.js?v=4" defer></script>
+  <script src="dashboard.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#dashboard">К сводке</a>
@@ -52,10 +52,26 @@
 
     <section class="dashboard-comparison" aria-labelledby="dashboard-comparison-title">
       <h2 id="dashboard-comparison-title">Сравнение катков</h2>
-      <table>
-        <thead><tr><th scope="col">Каток</th><th scope="col">Новости</th><th scope="col">Отзывы</th></tr></thead>
-        <tbody id="dashboard-comparison-rows"></tbody>
-      </table>
+      <h3 id="dashboard-comparison-news-title">Новости</h3>
+      <div class="dashboard-comparison-scroll" role="region" aria-labelledby="dashboard-comparison-news-title" tabindex="0">
+        <table class="dashboard-comparison-news" aria-labelledby="dashboard-comparison-news-title">
+          <thead><tr>
+            <th scope="col">Каток</th><th scope="col">Публикации</th><th scope="col">Просмотры</th>
+            <th scope="col">Позитивные</th><th scope="col">Негативные</th><th scope="col">Нейтральные</th>
+          </tr></thead>
+          <tbody id="dashboard-comparison-news"></tbody>
+        </table>
+      </div>
+      <h3 id="dashboard-comparison-reviews-title">Отзывы</h3>
+      <div class="dashboard-comparison-scroll" role="region" aria-labelledby="dashboard-comparison-reviews-title" tabindex="0">
+        <table class="dashboard-comparison-reviews" aria-labelledby="dashboard-comparison-reviews-title">
+          <thead><tr>
+            <th scope="col">Каток</th><th scope="col">Всего отзывов</th><th scope="col">Положительные · 4–5&nbsp;★</th>
+            <th scope="col">Негативные · 1–3&nbsp;★</th><th scope="col">Без оценки</th>
+          </tr></thead>
+          <tbody id="dashboard-comparison-reviews"></tbody>
+        </table>
+      </div>
       <p class="dashboard-muted" id="dashboard-comparison-note" hidden>* За часть периода данные неполные.</p>
     </section>
 
