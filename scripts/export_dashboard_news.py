@@ -3,7 +3,6 @@
 import json
 import re
 from collections import Counter
-from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -45,7 +44,6 @@ def publication_key(url):
 def series(articles, updated):
     rows = {}
     seen = set()
-    cutoff = updated.date() - timedelta(days=64)
     first = None
     for article in sorted(articles, key=lambda row: row.get("publishedAt") or row.get("date") or "", reverse=True):
         when = date_at(article.get("publishedAt") or article.get("date"))
@@ -53,10 +51,10 @@ def series(articles, updated):
         if not when or not url or not article.get("title"):
             continue
         day = when.date()
-        first = day if first is None else min(day, first)
         key = publication_key(url)
-        if day < cutoff or key in seen:
+        if day > updated.date() or key in seen:
             continue
+        first = day if first is None else min(day, first)
         seen.add(key)
         row = rows.setdefault(day.isoformat(), {key: 0 for key in
             ("total", "negative", "neutral", "positive", "views", "withViews")})
@@ -72,7 +70,7 @@ def series(articles, updated):
         topic = next((name for name, pattern in PATTERNS if pattern.search(text)), None)
         if topic:
             row["topics"][topic] += 1
-    return {"from": max(cutoff, first).isoformat() if first else None, "days": rows}
+    return {"from": first.isoformat() if first else None, "days": rows}
 
 
 def export(snapshot, archives):

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f4f7f9">
-  <meta name="description" content="Сводка мониторинга Лужников: публикации, отзывы, посещаемость сайта и сравнение катков.">
-  <title>Сводка по Лужникам</title>
+  <meta name="description" content="Новости, отзывы и сравнение четырёх катков. Посетители сайта катка «Лужники».">
+  <title>Сводка по каткам</title>
   <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
   <script>
     const legacyRinkUrl = new URL(location.href);
@@ -17,9 +17,9 @@
   <script src="access.js?v=6"></script>
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
-  <link rel="stylesheet" href="dashboard.css?v=1">
-  <script src="section-nav.js?v=14" defer></script>
-  <script src="dashboard.js?v=1" defer></script>
+  <link rel="stylesheet" href="dashboard.css?v=2">
+  <script src="section-nav.js?v=15" defer></script>
+  <script src="dashboard.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#dashboard">К сводке</a>
@@ -27,107 +27,119 @@
   <main class="wrap dashboard" id="dashboard">
     <header class="dashboard-intro">
       <div>
-        <h1>Сводка по Лужникам</h1>
+        <h1>Сводка по каткам</h1>
         <p id="dashboard-range"></p>
-        <p id="dashboard-compare" class="dashboard-compare"></p>
-        <p id="dashboard-news-freshness" class="dashboard-compare"></p>
+        <p id="dashboard-refresh-status" class="dashboard-compare" role="status">Загрузка данных…</p>
       </div>
       <div class="dashboard-controls">
-        <label>Объект
-          <select id="dashboard-scope">
-            <option value="all">Лужники · весь комплекс</option>
-            <option value="luzhniki">Каток · Центральная площадь</option>
-          </select>
-        </label>
         <fieldset>
           <legend>Период</legend>
-          <div class="dashboard-segment">
+          <div class="dashboard-segment dashboard-presets">
             <label><input type="radio" name="dashboard-days" value="7" checked><span>7 дней</span></label>
             <label><input type="radio" name="dashboard-days" value="14"><span>14 дней</span></label>
             <label><input type="radio" name="dashboard-days" value="30"><span>30 дней</span></label>
+            <button type="button" id="dashboard-custom" aria-controls="dashboard-dates" aria-expanded="false">Выбрать даты</button>
           </div>
         </fieldset>
+        <form class="dashboard-dates" id="dashboard-dates" hidden>
+          <label>С <input type="date" id="dashboard-from" aria-label="Начальная дата" required></label>
+          <label>По <input type="date" id="dashboard-to" aria-label="Конечная дата" required></label>
+          <button type="submit">Показать</button>
+        </form>
       </div>
     </header>
 
-    <section class="dashboard-kpis" aria-label="Ключевые показатели">
-      <a class="dashboard-kpi" id="dashboard-news-link" href="news.html">
-        <span>Публикации</span><strong id="dashboard-publications">—</strong>
-        <small id="dashboard-publications-note">Загрузка новостей…</small>
-      </a>
-      <a class="dashboard-kpi" id="dashboard-views-link" href="news.html">
-        <span>Просмотры публикаций</span><strong id="dashboard-views">—</strong>
-        <small id="dashboard-views-note">Загрузка счётчиков…</small>
-      </a>
-      <a class="dashboard-kpi" id="dashboard-reviews-link" href="reviews-overview.html">
-        <span>Отзывы на 1–3 ★</span><strong id="dashboard-negative">—</strong>
-        <small id="dashboard-negative-note">Загрузка отзывов…</small>
-      </a>
-      <a class="dashboard-kpi" href="rinks-metrica.html">
-        <span>Визиты на сайт катка</span><strong id="dashboard-visits">—</strong>
-        <small id="dashboard-visits-note">Загрузка Метрики…</small>
-      </a>
+    <fieldset class="dashboard-rinks dashboard-segment dashboard-segment-light">
+      <legend>Каток</legend>
+      <label><input type="radio" name="dashboard-rink" value="luzhniki" checked><span>Лужники</span></label>
+      <label><input type="radio" name="dashboard-rink" value="gorky"><span>Парк Горького</span></label>
+      <label><input type="radio" name="dashboard-rink" value="vdnh"><span>ВДНХ</span></label>
+      <label><input type="radio" name="dashboard-rink" value="gum"><span>ГУМ-каток</span></label>
+    </fieldset>
+
+    <section class="dashboard-panel dashboard-section" aria-labelledby="dashboard-news-title">
+      <div class="dashboard-section-heading"><h2 id="dashboard-news-title">Новости</h2><a id="dashboard-news-link" href="news.html?object=rinks&rink=luzhniki">К публикациям</a></div>
+      <dl class="dashboard-kpis">
+        <div class="dashboard-kpi">
+          <dt>Публикации</dt><dd id="dashboard-publications">—</dd><dd class="dashboard-kpi-note" id="dashboard-publications-note"></dd>
+        </div>
+        <div class="dashboard-kpi">
+          <dt>Просмотры</dt><dd id="dashboard-views">—</dd><dd class="dashboard-kpi-note" id="dashboard-views-note"></dd>
+        </div>
+        <div class="dashboard-kpi" data-tone="positive">
+          <dt>Позитивные</dt><dd id="dashboard-news-positive">—</dd><dd class="dashboard-kpi-note" id="dashboard-news-positive-note"></dd>
+        </div>
+        <div class="dashboard-kpi" data-tone="negative">
+          <dt>Негативные</dt><dd id="dashboard-news-negative">—</dd><dd class="dashboard-kpi-note" id="dashboard-news-negative-note"></dd>
+        </div>
+        <div class="dashboard-kpi" data-tone="neutral">
+          <dt>Нейтральные</dt><dd id="dashboard-news-neutral">—</dd><dd class="dashboard-kpi-note" id="dashboard-news-neutral-note"></dd>
+        </div>
+      </dl>
+      <p class="dashboard-muted" id="dashboard-news-status">Загрузка данных…</p>
     </section>
 
-    <div class="dashboard-grid dashboard-grid-main">
-      <section class="dashboard-panel" aria-labelledby="dashboard-trend-title">
-        <div class="dashboard-panel-heading">
-          <h2 id="dashboard-trend-title">Динамика публикаций</h2>
-          <fieldset class="dashboard-segment dashboard-segment-light">
-            <legend class="sr-only">Данные графика</legend>
-            <label><input type="radio" name="dashboard-chart" value="news" checked><span>Новости</span></label>
-            <label><input type="radio" name="dashboard-chart" value="reviews"><span>Отзывы</span></label>
-          </fieldset>
+    <section class="dashboard-panel dashboard-section" aria-labelledby="dashboard-reviews-title">
+      <div class="dashboard-section-heading"><h2 id="dashboard-reviews-title">Отзывы</h2><a id="dashboard-reviews-link" href="reviews-overview.html?rink=luzhniki">К отзывам</a></div>
+      <dl class="dashboard-kpis">
+        <div class="dashboard-kpi">
+          <dt>Всего отзывов</dt><dd id="dashboard-review-total">—</dd><dd class="dashboard-kpi-note" id="dashboard-review-total-note"></dd>
         </div>
-        <div class="dashboard-chart" id="dashboard-chart"></div>
-        <div class="dashboard-chart-dates" id="dashboard-chart-dates" aria-hidden="true"></div>
-        <div class="dashboard-chart-legend" id="dashboard-legend" hidden>
-          <span><i class="dashboard-tone-positive"></i>Позитивные</span>
-          <span><i class="dashboard-tone-neutral"></i><span id="dashboard-legend-neutral">Нейтральные</span></span>
-          <span><i class="dashboard-tone-negative"></i>Негативные</span>
+        <div class="dashboard-kpi" data-tone="positive">
+          <dt>Позитивные · 4–5&nbsp;★</dt><dd id="dashboard-review-positive">—</dd><dd class="dashboard-kpi-note" id="dashboard-review-positive-note"></dd>
         </div>
-        <p class="dashboard-chart-caption" id="dashboard-caption">Загрузка данных…</p>
-        <div class="dashboard-topics" id="dashboard-topics" hidden>
-          <h3>О чём пишут</h3>
-          <ul id="dashboard-topic-list"></ul>
+        <div class="dashboard-kpi" data-tone="negative">
+          <dt>Негативные · 1–3&nbsp;★</dt><dd id="dashboard-review-negative">—</dd><dd class="dashboard-kpi-note" id="dashboard-review-negative-note"></dd>
         </div>
-      </section>
+        <div class="dashboard-kpi" data-tone="neutral">
+          <dt>Без оценки</dt><dd id="dashboard-review-unrated">—</dd><dd class="dashboard-kpi-note" id="dashboard-review-unrated-note"></dd>
+        </div>
+      </dl>
+      <p class="dashboard-muted" id="dashboard-reviews-status">Загрузка данных…</p>
+    </section>
 
-      <section class="dashboard-panel dashboard-attention" aria-labelledby="dashboard-attention-title">
-        <h2 id="dashboard-attention-title">Что требует внимания</h2>
-        <section>
-          <div class="dashboard-section-heading"><h3>Темы низких оценок</h3><a id="dashboard-feedback-link" href="reviews-overview.html">Отзывы</a></div>
-          <ul class="dashboard-list" id="dashboard-complaints"></ul>
-          <p class="dashboard-muted" id="dashboard-complaints-note">Загрузка отзывов…</p>
-        </section>
-        <section>
-          <div class="dashboard-section-heading"><h3 id="dashboard-changes-title">Изменения на сайтах</h3><a id="dashboard-updates-link" href="updates.html?object=luzhniki">Журнал</a></div>
-          <ul class="dashboard-list dashboard-change-list" id="dashboard-changes"></ul>
-          <p class="dashboard-muted" id="dashboard-changes-note">Загрузка журнала…</p>
-        </section>
-      </section>
-    </div>
+    <section class="dashboard-panel dashboard-section dashboard-traffic" aria-labelledby="dashboard-traffic-title">
+      <div class="dashboard-section-heading">
+        <h2 id="dashboard-traffic-title">Посетители сайта катка «Лужники»</h2><a id="dashboard-metrica-link" href="rinks-metrica.html">К аналитике сайта</a>
+      </div>
+      <p class="dashboard-traffic-value" id="dashboard-visitors">—</p>
+      <p class="dashboard-muted" id="dashboard-visitors-note">Загрузка Метрики…</p>
+    </section>
 
-    <div class="dashboard-grid">
-      <section class="dashboard-panel" aria-labelledby="dashboard-market-title">
-        <div class="dashboard-section-heading"><h2 id="dashboard-market-title">Сравнение катков</h2><a href="rinks.html">К площадкам</a></div>
-        <table class="dashboard-table">
-          <thead><tr><th scope="col">Каток</th><th scope="col">Публикации</th><th scope="col">Отзывы</th><th scope="col">Доля 1–3 ★</th></tr></thead>
-          <tbody id="dashboard-market"></tbody>
-        </table>
-        <p class="dashboard-muted" id="dashboard-partial" hidden>* По неполной выгрузке. Доля рассчитана по отзывам с оценкой.</p>
-      </section>
-      <section class="dashboard-panel" aria-labelledby="dashboard-audience-title">
-        <div class="dashboard-section-heading"><h2 id="dashboard-audience-title">Аудитория каналов</h2><a href="marketing.html#social">К каналам</a></div>
-        <ul class="dashboard-list" id="dashboard-audience"></ul>
-        <p class="dashboard-muted" id="dashboard-audience-note">Загрузка замеров…</p>
-      </section>
-    </div>
+    <section class="dashboard-panel dashboard-section" aria-labelledby="dashboard-market-title">
+      <div class="dashboard-section-heading"><h2 id="dashboard-market-title">Сравнение катков</h2><a href="rinks.html">К площадкам</a></div>
+      <table class="dashboard-table">
+        <thead><tr><th scope="col">Каток</th><th scope="col">Публикации</th><th scope="col">Отзывы</th><th scope="col">Доля 1–3&nbsp;★</th></tr></thead>
+        <tbody id="dashboard-market"></tbody>
+      </table>
+      <p class="dashboard-muted" id="dashboard-partial" hidden>* По неполной выгрузке. Доля рассчитана по отзывам с оценкой.</p>
+    </section>
+
+    <details class="dashboard-panel dashboard-section dashboard-details" id="dashboard-details">
+      <summary>Динамика и темы</summary>
+      <fieldset class="dashboard-segment dashboard-segment-light dashboard-chart-controls">
+        <legend class="sr-only">Данные графика</legend>
+        <label><input type="radio" name="dashboard-chart" value="news" checked><span>Новости</span></label>
+        <label><input type="radio" name="dashboard-chart" value="reviews"><span>Отзывы</span></label>
+      </fieldset>
+      <div class="dashboard-chart" id="dashboard-chart"></div>
+      <div class="dashboard-chart-dates" id="dashboard-chart-dates" aria-hidden="true"></div>
+      <div class="dashboard-chart-legend" id="dashboard-legend" hidden>
+        <span><i class="dashboard-tone-positive"></i>Позитивные</span>
+        <span><i class="dashboard-tone-neutral"></i><span id="dashboard-legend-neutral">Нейтральные</span></span>
+        <span><i class="dashboard-tone-negative"></i>Негативные</span>
+      </div>
+      <p class="dashboard-chart-caption" id="dashboard-caption">Загрузка данных…</p>
+      <div class="dashboard-topics" id="dashboard-topics" hidden>
+        <h3 id="dashboard-topics-title">О чём пишут</h3>
+        <ul id="dashboard-topic-list"></ul>
+      </div>
+    </details>
 
     <details class="dashboard-sources">
       <summary>Источники и время выгрузки</summary>
       <ul id="dashboard-sources"></ul>
-      <p>Просмотры суммируются по доступным счётчикам на время выгрузки. Отзывы — текстовые записи из Яндекс Карт и 2ГИС.</p>
+      <p>Просмотры — сумма доступных счётчиков. Отзывы — текстовые записи из Яндекс Карт и 2ГИС.</p>
     </details>
   </main>
 </body>

@@ -236,9 +236,7 @@
     }
 
     if (!updates) {
-      const updatesData = () => fetch('updates-data.json', {cache: 'no-store'}).then(response => response.ok ? response.json() : null);
-      const dashboardUpdates = dashboard && window.dashboardUpdates;
-      (dashboardUpdates || updatesData()).then(data => {
+      fetch('updates-data.json', {cache: 'no-store'}).then(response => response.ok ? response.json() : null).then(data => {
         if (!data) return;
         const seen = localStorage.getItem('luzhniki-updates-seen') || '';
         const count = (data.changes || []).filter(change => change.detectedAt > seen).length;
