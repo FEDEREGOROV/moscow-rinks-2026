@@ -1,6 +1,20 @@
 {
   "searches": [
     {
+      "checkedAt": "2026-12-21T08:50:00+00:00",
+      "from": "2026-12-15",
+      "date": "2026-12-21",
+      "keywords": 55,
+      "profilesChecked": 38,
+      "profilesSelected": 40,
+      "matchedNewPosts": 12,
+      "addedPosts": 11,
+      "hashtagRunStatus": "SUCCEEDED",
+      "keywordRunStatus": "SUCCEEDED",
+      "reelsRunStatus": "SUCCEEDED",
+      "limitedCoverage": true
+    },
+    {
       "checkedAt": "2026-12-20T20:49:42+00:00",
       "from": "2026-12-14",
       "date": "2026-12-20",
