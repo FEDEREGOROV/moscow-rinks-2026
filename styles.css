@@ -111,20 +111,6 @@ dialog{border:1px solid #dbe5e9;border-radius:7px;max-width:620px;width:calc(100
 .review-row-side{display:flex;align-items:center;gap:16px;flex-shrink:0}.rink-review-rating{display:block;width:170px;text-align:right}.rink-review-rating-summary{display:flex;align-items:center;justify-content:flex-end;gap:6px;line-height:1}.rink-review-rating-summary strong{font-size:19px}.rink-review-rating small{font-size:11px;white-space:nowrap}.rink-review-stars{position:relative;display:inline-block;white-space:nowrap;color:#dce3e7;letter-spacing:-1px;font-size:17px;line-height:1}.rink-review-stars-filled{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#f4b400}.rink-review-row .review-open{min-width:54px;text-align:right}
 @media(max-width:620px){.rink-review-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.rink-review-row>span:first-child{grid-column:1/-1}.review-row-side{grid-column:1/-1;justify-content:space-between}.rink-review-rating{text-align:left}.rink-review-rating-summary{justify-content:flex-start}.rink-review-row .review-open{margin-left:auto}}
 .access-locked body{overflow:hidden}.access-locked body>:not(#access-gate){visibility:hidden}#access-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:#f6f7f8}.access-form{width:min(100%,390px);padding:30px;background:#fff;border:1px solid #dfe6ea;border-radius:7px}.access-form h1{font-size:24px;margin:0 0 24px}.access-form label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}.access-form input{width:100%;padding:12px;border:1px solid #cbdce4;border-radius:4px}.access-form button{width:100%;padding:12px;margin-top:12px;border:0;border-radius:4px;background:#253f4e;color:#fff;font-weight:700}.access-error{min-height:18px;margin:8px 0 0;font-size:13px;color:#a22a2a}
-.primary-nav{display:flex;align-items:center;gap:9px;min-height:58px;padding-top:8px;padding-bottom:8px;border-bottom:1px solid #dbe2e6;overflow-x:auto;scrollbar-width:none}
-.primary-nav::-webkit-scrollbar{display:none}
-.primary-nav a{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:38px;padding:0 14px;border:1px solid transparent;border-radius:9px;white-space:nowrap;text-decoration:none;font-size:14px;font-weight:600;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
-.primary-nav a[href="index.html"]{--nav-bg:#e4f6fb;--nav-fg:#155568;--nav-border:#b9dfe9;--nav-accent:#127b97;--nav-active-fg:#fff}
-.primary-nav a[href="aquaparks.html"]{--nav-bg:#e9efff;--nav-fg:#254789;--nav-border:#c4d2f2;--nav-accent:#345bb0;--nav-active-fg:#fff}
-.primary-nav a[href="bsa.html"]{--nav-bg:#fcebee;--nav-fg:#873843;--nav-border:#edc5cb;--nav-accent:#a83f4e;--nav-active-fg:#fff}
-.primary-nav a[href="tennis.html"]{--nav-bg:#fff5d8;--nav-fg:#72520d;--nav-border:#ebd998;--nav-accent:#e4b641;--nav-active-fg:#49350a}
-.primary-nav a[href="marketing.html"]{--nav-bg:#f0eafa;--nav-fg:#55417e;--nav-border:#d9cdeb;--nav-accent:#674694;--nav-active-fg:#fff}
-.primary-nav a:not(.feedback-link){background:var(--nav-bg,#edf1f3);color:var(--nav-fg,#425764);border-color:var(--nav-border,#dce4e8);box-shadow:0 1px 2px rgba(22,45,58,.06)}
-.primary-nav a:not(.feedback-link):hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(22,45,58,.1)}
-.primary-nav a:not(.feedback-link)[aria-current=page]{background:var(--nav-accent,#425764);border-color:var(--nav-accent,#425764);color:var(--nav-active-fg,#fff);box-shadow:0 3px 9px rgba(22,45,58,.16);font-weight:700}
-.primary-nav a:focus-visible{outline:2px solid var(--nav-accent,#253f4e);outline-offset:2px}
-.primary-nav .feedback-link{margin-left:auto;border-color:#a82028;background:#b9232a;color:#fff;box-shadow:0 2px 6px rgba(185,35,42,.16);font-weight:700}
-.primary-nav .feedback-link:hover,.primary-nav .feedback-link[aria-current=page]{background:#9e1d24;box-shadow:0 3px 9px rgba(185,35,42,.2)}
 html[data-section="rinks"]{--section-accent:#127b97}
 html[data-section="aquaparks"]{--section-accent:#345bb0}
 html[data-section="bsa"]{--section-accent:#a83f4e}
@@ -134,15 +120,13 @@ html[data-section="news"]{--section-accent:#425764}
 html[data-section="feedback"]{--section-accent:#b9232a}
 html[data-section] .site-title{border-left:4px solid var(--section-accent);padding-left:10px}
 html[data-section] .topbar nav a[aria-current=page]{border-color:var(--section-accent)}
-@media(max-width:620px){.primary-nav{min-height:50px;gap:7px;padding-top:7px;padding-bottom:7px}.primary-nav a{min-height:34px;padding:0 11px;font-size:13px}.topbar nav{scrollbar-width:none}.topbar nav::-webkit-scrollbar{display:none}}
+@media(max-width:620px){.topbar nav{scrollbar-width:none}.topbar nav::-webkit-scrollbar{display:none}}
 .access-input-row{display:flex;gap:8px;align-items:stretch}.access-input-row input{min-width:0;flex:1}.access-form .access-toggle{width:auto;min-width:92px;margin:0;padding:0 10px;border:1px solid #cbdce4;border-radius:4px;background:#fff;color:#253f4e;font-weight:600;cursor:pointer}.access-form button[type=submit]{cursor:pointer}
 
 /* Unified, compact editorial layout for every section. */
 :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#172d39;background:#f3f6f8;font-size:16px;line-height:1.45}
 body{min-width:320px}
 .wrap{width:min(1320px,calc(100% - 56px))}
-.primary-nav{gap:10px;min-height:66px}
-.primary-nav a{min-height:40px;border-radius:10px;padding:0 16px}
 .topbar{height:auto;min-height:68px}
 .site-title{font-size:20px;letter-spacing:-.02em}
 .topbar nav a{font-size:14px;font-weight:600}
@@ -184,8 +168,6 @@ dialog,.aqua-dialog{border-radius:14px;padding:24px}
 .rink-review-row small,.rink-review-row .review-open{font-size:13px}
 .access-form{border-radius:14px;box-shadow:0 12px 40px rgba(28,53,67,.09)}
 @media(max-width:900px){.wrap{width:calc(100% - 36px)}.cards{gap:14px}}
-@media(max-width:620px){.wrap{width:calc(100% - 28px)}.primary-nav{min-height:54px}.primary-nav a{min-height:36px;padding:0 12px}.topbar{min-height:60px}.site-title{font-size:18px}.topbar nav a{font-size:13px}.page-heading{padding:24px 0 17px;flex-wrap:wrap;gap:8px}.page-heading>div{min-width:0;width:100%}.page-heading h1{font-size:27px}.page-heading>span{display:block;width:100%;white-space:normal;font-size:12px}.filters,.table-tools,.map-tools{padding:12px}.chips{gap:7px}.chip{font-size:13px}.card-visual{height:180px}.card-body{padding:16px}.market-table th,.market-table td,.promo-table th,.promo-table td{padding:12px 10px}dialog,.aqua-dialog{padding:18px}.dialog-grid{gap:6px}.dialog-fact{padding:9px}}
-.primary-nav a[href="updates.html"]{--nav-bg:#ececf5;--nav-fg:#4d5574;--nav-border:#d6d9ea;--nav-accent:#596581;--nav-active-fg:#fff}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.topbar{min-height:60px}.site-title{font-size:18px}.topbar nav a{font-size:13px}.page-heading{padding:24px 0 17px;flex-wrap:wrap;gap:8px}.page-heading>div{min-width:0;width:100%}.page-heading h1{font-size:27px}.page-heading>span{display:block;width:100%;white-space:normal;font-size:12px}.filters,.table-tools,.map-tools{padding:12px}.chips{gap:7px}.chip{font-size:13px}.card-visual{height:180px}.card-body{padding:16px}.market-table th,.market-table td,.promo-table th,.promo-table td{padding:12px 10px}dialog,.aqua-dialog{padding:18px}.dialog-grid{gap:6px}.dialog-fact{padding:9px}}
 html[data-section="updates"]{--section-accent:#596581}
 .nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;margin-left:7px;padding:0 5px;border-radius:99px;background:#a73b45;color:#fff;font-size:11px;font-weight:800}
-.primary-nav a[aria-current=page] .nav-badge{background:#fff;color:#a73b45}
