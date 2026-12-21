@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T20:34:18Z",
+  "updatedAt": "2026-12-21T20:35:43Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -14812,6 +14812,36 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/dostupnomos/4445",
+          "date": "2026-12-21T22:31:44+03:00",
+          "source": "Доступная Москва · Telegram @dostupnomos",
+          "sentiment": "positive",
+          "id": "6bc0eb2f4b9f718de51d",
+          "title": "💥 Дарю 1 приглашение на каток в Парк Горького. ⛸️ Приглашение действует и на вход, и на прокат коньков. Прийти можно в любой день и время в течение этого сезона!!!! Проверьте подписку на ⛸️ Интересно Москва ⛸️ Ложка люкс…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dostupnomos",
+          "engagement": {
+            "views": 530,
+            "reactions": 36
+          }
+        },
+        {
+          "url": "https://t.me/mknmoscow/32007",
+          "date": "2026-12-21T21:32:48+03:00",
+          "source": "Москва, которой нет · Telegram @mknmoscow",
+          "sentiment": "neutral",
+          "id": "43cf58101dc687fbff39",
+          "title": "⛸ Как Москва научилась скользить вверх? ️ 95 лет назад в Парке Горького появился каток. За это время изменились коньки, ледовые технологии и сама культура зимнего отдыха. Разберёмся, как всё начиналось и во что превратил…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mknmoscow",
+          "engagement": {
+            "views": 165,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://t.me/moscowfests/12666",
           "date": "2026-12-21T18:33:23+03:00",
           "source": "Зима в Москве · Telegram @moscowfests",
@@ -25953,6 +25983,36 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://t.me/mscculture/39373",
+          "date": "2026-12-21T21:00:39+03:00",
+          "source": "Куда сходить в Москве · Telegram @mscculture",
+          "sentiment": "neutral",
+          "id": "1db100a05a680a225ffa",
+          "title": "Расписание ночных катаний на ВДНХ Вход на каток — с 23:45 через павильоны проката №1 и №2. Билеты - на сайте ВДНХ Куда сходить в Москве | Подписаться",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscculture",
+          "engagement": {
+            "views": 1770,
+            "reactions": 10
+          }
+        },
+        {
+          "url": "https://t.me/moscowtopafisha/26997",
+          "date": "2026-12-21T20:23:32+03:00",
+          "source": "Московская афиша · Telegram @moscowtopafisha",
+          "sentiment": "neutral",
+          "id": "c02549dffe8c3ef36888",
+          "title": "22 декабря на катке ВДНХ отметят День российского хоккея. С 18:00 до 21:00 на катке состоится автограф- и фотосессия с известными хоккеистами и блогерами, а также интеллектуальная викторина с памятными призами. 🕐 22 дека…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowtopafisha",
+          "engagement": {
+            "views": 890,
+            "reactions": 8
+          }
+        },
         {
           "url": "https://vk.ru/wall-18517041_138904",
           "date": "2026-12-21T19:26:16+03:00",
