@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T10:22:44Z",
+  "updatedAt": "2026-12-21T10:24:52Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -14597,6 +14597,17 @@
     "gorky": {
       "news": [
         {
+          "url": "https://msk-news.net/society/2026/12/21/940187.html",
+          "date": "2026-12-21T11:21:05+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "0d6f7b2f9629c79e4589",
+          "title": "Культурный вечер: «Мосбилет» рассказывает, куда сходить после работы в будни",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
           "url": "https://t.me/moslentaru/50389",
           "date": "2026-12-20T20:14:28+03:00",
           "source": "Мослента · Telegram @moslentaru",
@@ -25528,6 +25539,28 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://ryazpressa.ru/v-novogodnie-kanikuly-ryazanczev-zhdut-festivali-yarmarki-i-semejnye-kvesty/",
+          "date": "2026-12-21T11:11:23+03:00",
+          "source": "Издательство \"Пресса\"",
+          "sentiment": "neutral",
+          "id": "2b5b6f4421b3679380b5",
+          "title": "В новогодние каникулы рязанцев ждут фестивали, ярмарки и семейные квесты",
+          "platform": "sites",
+          "via": "Издательство \"Пресса\" RSS",
+          "sourceUrl": "https://ryazpressa.ru/"
+        },
+        {
+          "url": "https://www.intermedia.ru/news/408896",
+          "date": "2026-12-21T10:00:00+03:00",
+          "source": "Информационное агентство InterMedia",
+          "sentiment": "neutral",
+          "id": "d82e80a1c0ea7156db4e",
+          "title": "«Дорожное радио» познакомит слушателей с Чебурашкой на катке ВДНХ",
+          "platform": "sites",
+          "via": "Информационное агентство InterMedia RSS",
+          "sourceUrl": "https://intermedia.ru/"
+        },
         {
           "url": "https://vk.ru/wall-45023623_11386",
           "date": "2026-12-20T23:38:12+03:00",
