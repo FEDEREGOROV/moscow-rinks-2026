@@ -83,6 +83,17 @@
     request.onblocked = () => reject(new Error('Хранилище открыто в другой вкладке.'));
   });
 
+  function logSelection() {
+    if (!overview) {
+      const label = document.querySelector('.page-heading h1')?.textContent || 'Объект';
+      return [{id: snapshotFile, label}];
+    }
+    const selected = overviewRink || overview.value;
+    return overviewObjects.filter(({id}) => selected === 'all' || id === selected)
+      .map(({archive, label}) => ({id:archive, label}));
+  }
+  const logs = window.createReviewLogs?.(refresh, logSelection);
+
   async function localArchive() {
     const db = await database;
     return new Promise((resolve, reject) => {
@@ -549,6 +560,7 @@
         published = mergeReviews(published, parseArchive(snapshot.reviews, 'yandex'));
         publishedYandexCheck = checkedAt;
         showYandexCounter(snapshot.yandexWidget);
+        logs?.save(snapshotFile, snapshot);
         page = 0;
         render();
       }
@@ -609,6 +621,7 @@
       published = mergeReviews(parseArchive(previousCentral, 'yandex'), current);
       publishedYandexCheck = Date.parse(snapshot.sources?.yandex?.checkedAt || '') || 0;
       showYandexCounter(snapshot.yandexWidget);
+      logs?.save(snapshotFile, snapshot);
       const sourceStatus = Object.entries(providers).map(([provider, name]) => {
         const checkedAt = Date.parse(snapshot.sources?.[provider]?.checkedAt || '');
         return Number.isFinite(checkedAt) ? `${name} · ${timeFormatter.format(checkedAt)}` : '';
@@ -693,6 +706,7 @@
     syncStatus.textContent = 'Загружаем отзывы об объектах…';
     const results = await Promise.allSettled(overviewObjects.map(async ({id, archive, card, label}) => {
       const snapshot = await fetchSnapshot(force, archive);
+      logs?.save(archive, snapshot);
       const counter = snapshot.yandexWidget;
       const saved = overviewCounters.get(id);
       if (Number.isInteger(counter?.reviewCount) && counter.reviewCount >= 0
@@ -710,9 +724,21 @@
       : '';
     render();
     refresh.disabled = false;
+    return unavailable.length === 0;
   }
 
-  refresh.addEventListener('click', () => overview ? refreshOverview(true) : refreshPublished(true));
+  refresh.addEventListener('click', async () => {
+    const ids = logSelection().map(({id}) => id);
+    if (overview) {
+      const ok = await refreshOverview(true);
+      logs?.record(ids, ok ? 'Загружен опубликованный архив' : 'Ошибка загрузки архива',
+        ok ? 'Сохранённые отзывы перечитаны' : syncStatus.textContent, !ok);
+    } else {
+      await refreshPublished(true);
+      logs?.record(ids, 'Ручная проверка в Яндекс Картах', syncStatus.textContent,
+        /недоступ|не удалось|войдите/i.test(syncStatus.textContent));
+    }
+  });
   if (overviewRink) setInterval(() => {
     if (!document.hidden && !refresh.disabled && !dataView.closest('section')?.hidden) void refreshOverview();
   }, 5 * 60_000);

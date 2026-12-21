@@ -371,6 +371,14 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
     changed = False
     failed = False
     yandex_count = None
+    checks = []
+
+    def record(source, status, **metrics):
+        checks.append({
+            "source": source, "status": status, **metrics,
+            "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        })
+
     sources = {provider: f"{listing.feed_prefix}_{variable}" for provider, variable in SOURCES.items()}
     yandex_options = {} if listing == RINK else {"listing": listing}
     since = None
@@ -384,6 +392,7 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
         from_yandex = provider == "yandex" and with_yandex_reviews and not url
         from_2gis = provider == "2gis" and with_2gis_reviews and listing.two_gis_id and not url
         if not url and not from_yandex and not from_2gis:
+            record(provider, "not_configured")
             print(f"{provider}: feed not connected")
             continue
         try:
@@ -396,17 +405,21 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
             rows = validated_reviews(data, provider, listing)
             snapshot = merge(snapshot, provider, rows, datetime.now(timezone.utc).isoformat(timespec="seconds"))
         except (OSError, ValueError, TypeError, KeyError) as error:
+            record(provider, "error")
             print(f"{provider}: update failed ({type(error).__name__})", file=sys.stderr)
             failed = True
             continue
         changed = True
+        record(provider, "ok", received=len(rows))
         print(f"{provider}: received {len(rows)} reviews")
     if with_yandex_counter:
         try:
             yandex_count = update_yandex_counter(snapshot, datetime.now(timezone.utc).isoformat(timespec="seconds"), listing)
             changed = True
+            record("yandexCounter", "ok", total=yandex_count)
             print(f"yandex widget: {yandex_count} reviews")
         except (OSError, ValueError, TypeError, KeyError) as error:
+            record("yandexCounter", "error")
             print(f"yandex widget: check failed ({type(error).__name__})", file=sys.stderr)
             failed = True
     if with_yandex_reviews and yandex_count is not None and not listing.window_days and not os.environ.get(sources["yandex"]):
@@ -418,13 +431,16 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
                 if rows:
                     snapshot = merge(snapshot, "yandex", rows, datetime.now(timezone.utc).isoformat(timespec="seconds"))
                     changed = True
+                record("yandexBackfill", "ok", received=len(rows))
                 print(f"yandex default order: {len(rows)} additional reviews")
             except (OSError, ValueError, TypeError, KeyError) as error:
+                record("yandexBackfill", "error")
                 print(f"yandex default order: check failed ({type(error).__name__})", file=sys.stderr)
                 failed = True
-    if changed:
-        if listing.window_days:
-            snapshot["reviews"] = [row for row in snapshot["reviews"] if review_time(row) >= since]
+    if changed and listing.window_days:
+        snapshot["reviews"] = [row for row in snapshot["reviews"] if review_time(row) >= since]
+    if changed or (path.exists() and any(row["status"] == "error" for row in checks)):
+        snapshot["updateHistory"] = [checks, *snapshot.get("updateHistory", [])][:25]
         save(path, snapshot)
     return int(failed)
 

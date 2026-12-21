@@ -188,6 +188,12 @@ class UpdateReviewsTest(unittest.TestCase):
             actual = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(len(actual["reviews"]), 2)
             self.assertEqual(actual["sources"]["2gis"], previous["sources"]["2gis"])
+            recorded = {row["source"]:row for row in actual["updateHistory"][0]}
+            self.assertEqual(recorded["yandex"]["status"], "ok")
+            self.assertEqual(recorded["yandex"]["received"], 1)
+            self.assertEqual(recorded["2gis"]["status"], "error")
+            self.assertTrue(recorded["2gis"]["checkedAt"])
+
 
     def test_widget_counter_only_compares_published_review_totals(self):
         snapshot = {"reviews": [], "yandexWidget": {"reviewCount": 1003}}
