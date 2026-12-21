@@ -227,6 +227,7 @@
         }];
       });
       const updatedAt = Date.parse(data.updatedAt);
+      status.dataset.snapshotAt = Number.isFinite(updatedAt) ? data.updatedAt : '';
       status.textContent = Number.isFinite(updatedAt)
         ? `Данные мониторинга на ${dateTime.format(updatedAt)} мск`
         : 'Данные мониторинга Instagram';

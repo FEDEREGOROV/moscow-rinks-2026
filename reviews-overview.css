@@ -80,3 +80,11 @@
     flex: 0 0 max-content;
   }
 }
+
+.reviews-instagram-toolbar {
+  align-items: center;
+  margin-top: 12px;
+}
+.reviews-instagram-toolbar .news-updated {
+  margin: 0;
+}

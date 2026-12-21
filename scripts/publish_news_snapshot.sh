@@ -10,6 +10,10 @@ if ! git diff --cached --quiet -- news-data.json; then
   python3 -c 'import json; print(json.dumps({"updatedAt": json.load(open("news-data.json", encoding="utf-8"))["updatedAt"]}))' > news-version.json
   git add news-version.json instagram-mentions.json rink-mentions.json
 fi
+if ! git diff --cached --quiet -- .news-store/instagram-discovery.json; then
+  python3 scripts/export_instagram_search_log.py
+  git add instagram-search-log.json
+fi
 if git diff --cached --quiet; then
   exit 0
 fi
@@ -20,7 +24,7 @@ git commit -m "$message"
 
 for attempt in 1 2 3; do
   git fetch origin main
-  if ! git diff --quiet HEAD^ FETCH_HEAD -- .news-store/news.sqlite3 news-data.json news-version.json instagram-mentions.json rink-mentions.json max-channel-catalogue.json 'news-*-sources.json'; then
+  if ! git diff --quiet HEAD^ FETCH_HEAD -- .news-store/news.sqlite3 .news-store/instagram-discovery.json news-data.json news-version.json instagram-search-log.json instagram-mentions.json rink-mentions.json max-channel-catalogue.json 'news-*-sources.json'; then
     echo 'News data or the source catalogue changed after the scan started.'
     exit 1
   fi
