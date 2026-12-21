@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T08:50:00Z",
+  "updatedAt": "2026-12-21T09:54:07Z",
   "sources": [
     {
       "url": "https://www.luzhniki.ru/sitemap.xml",
       "name": "Лужники",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-21T08:05:39Z",
+      "checkedAt": "2026-12-21T09:52:47Z",
       "ok": true,
       "count": 32
     },
@@ -14,7 +14,7 @@
       "url": "https://aqua.luzhniki.ru/sitemap.xml",
       "name": "Аквакомплекс «Лужники»",
       "type": "Официальный сайт",
-      "checkedAt": "2026-12-21T08:06:01Z",
+      "checkedAt": "2026-12-21T09:53:16Z",
       "ok": true,
       "count": 38
     },
@@ -22,31 +22,31 @@
       "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:17Z",
+      "checkedAt": "2026-12-21T09:53:40Z",
       "ok": true,
-      "count": 62
+      "count": 60
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:19Z",
+      "checkedAt": "2026-12-21T09:53:42Z",
       "ok": true,
-      "count": 65
+      "count": 64
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:20Z",
+      "checkedAt": "2026-12-21T09:53:43Z",
       "ok": true,
-      "count": 71
+      "count": 72
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:22Z",
+      "checkedAt": "2026-12-21T09:53:45Z",
       "ok": true,
       "count": 76
     },
@@ -54,39 +54,39 @@
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BA%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: катки Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:23Z",
+      "checkedAt": "2026-12-21T09:53:47Z",
       "ok": true,
-      "count": 78
+      "count": 77
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ледовая площадка Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:24Z",
+      "checkedAt": "2026-12-21T09:53:48Z",
       "ok": true,
-      "count": 40
+      "count": 39
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:26Z",
+      "checkedAt": "2026-12-21T09:53:50Z",
       "ok": true,
-      "count": 45
+      "count": 48
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%9F%D0%B0%D1%80%D0%BA+%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток Парк Горького when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:27Z",
+      "checkedAt": "2026-12-21T09:53:51Z",
       "ok": true,
-      "count": 29
+      "count": 27
     },
     {
       "url": "https://news.google.com/rss/search?q=%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+%D0%92%D0%94%D0%9D%D0%A5+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: каток ВДНХ when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:29Z",
+      "checkedAt": "2026-12-21T09:53:53Z",
       "ok": true,
       "count": 45
     },
@@ -94,7 +94,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%93%D0%A3%D0%9C-%D0%BA%D0%B0%D1%82%D0%BE%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: ГУМ-каток when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:30Z",
+      "checkedAt": "2026-12-21T09:53:54Z",
       "ok": true,
       "count": 24
     },
@@ -102,7 +102,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BF%D0%B0%D1%80%D0%BA+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквапарк when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:31Z",
+      "checkedAt": "2026-12-21T09:53:56Z",
       "ok": true,
       "count": 31
     },
@@ -110,7 +110,7 @@
       "url": "https://news.google.com/rss/search?q=%D0%B0%D0%BA%D0%B2%D0%B0%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: аквакомплекс when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:33Z",
+      "checkedAt": "2026-12-21T09:53:57Z",
       "ok": true,
       "count": 5
     },
@@ -118,7 +118,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: стадион when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:34Z",
+      "checkedAt": "2026-12-21T09:53:59Z",
       "ok": true,
       "count": 63
     },
@@ -126,7 +126,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F+%D0%B0%D1%80%D0%B5%D0%BD%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: спортивная арена when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:36Z",
+      "checkedAt": "2026-12-21T09:54:00Z",
       "ok": true,
       "count": 25
     },
@@ -134,7 +134,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннис when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:37Z",
+      "checkedAt": "2026-12-21T09:54:02Z",
       "ok": true,
       "count": 44
     },
@@ -142,7 +142,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%82%D0%B5%D0%BD%D0%BD%D0%B8%D1%81%D0%BD%D1%8B%D0%B5+%D0%BA%D0%BE%D1%80%D1%82%D1%8B+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: теннисные корты when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:38Z",
+      "checkedAt": "2026-12-21T09:54:03Z",
       "ok": true,
       "count": 5
     },
@@ -150,7 +150,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Москва when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:40Z",
+      "checkedAt": "2026-12-21T09:54:05Z",
       "ok": true,
       "count": 51
     },
@@ -158,7 +158,7 @@
       "url": "https://news.google.com/rss/search?q=%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8+%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+when%3A30d&hl=ru&gl=RU&ceid=RU%3Aru",
       "name": "Google News: экскурсии Лужники when:30d",
       "type": "Google News",
-      "checkedAt": "2026-12-21T08:06:41Z",
+      "checkedAt": "2026-12-21T09:54:06Z",
       "ok": true,
       "count": 18
     },
@@ -1017061,21 +1017061,6 @@
         "sentiment": "neutral"
       },
       {
-        "id": "d9798016a362d98d2a30",
-        "title": "В моём личном топе каток на ВДНХ на 1 месте😍❤️ #кудасходитьвмоскве #москва #новыйгод #вднх #каток",
-        "url": "https://www.instagram.com/p/DhLtQwCRTeM/",
-        "source": "@natasha.bryantseva",
-        "sourceUrl": "https://www.instagram.com/natasha.bryantseva/",
-        "publishedAt": "2026-12-20T19:58:55Z",
-        "via": "Instagram",
-        "sentiment": "neutral",
-        "engagement": {
-          "reactions": 0,
-          "comments": 0
-        },
-        "description": "В моём личном топе каток на ВДНХ на 1 месте😍❤️\n\n#кудасходитьвмоскве #москва #новыйгод #вднх #каток"
-      },
-      {
         "id": "824f131cf9440361a96f",
         "title": "На Болотной площади открыта площадка для бесплатной игры в керлинг. Она работает в арт-павильоне «Снежная фабрика» Часы работы: со вторника по пятницу — с 10:00 до 22:00, в выходные и праздничные дни — с 09:00 до 22:00. …",
         "url": "https://vk.ru/wall-172959188_112079",
@@ -1022969,21 +1022954,6 @@
           "views": 1910,
           "reactions": 22
         }
-      },
-      {
-        "id": "f4797eead3610be89e06",
-        "title": "Почувствуйте эту атмосферу вместе с нами ⛸️❄️ 📍Каток, ВДНХ #вднх #катоквднх",
-        "url": "https://www.instagram.com/p/DhLGB7GHuWu/",
-        "source": "@djammka.20",
-        "sourceUrl": "https://www.instagram.com/djammka.20/",
-        "publishedAt": "2026-12-20T14:15:02Z",
-        "via": "Instagram",
-        "sentiment": "neutral",
-        "engagement": {
-          "reactions": 280,
-          "comments": 18
-        },
-        "description": "Почувствуйте эту атмосферу вместе с нами ⛸️❄️\n\n📍Каток, ВДНХ\n\n#вднх #катоквднх"
       },
       {
         "id": "f1fa2b00d46afca91807",
@@ -1094283,21 +1094253,6 @@
         "sentiment": "neutral"
       },
       {
-        "id": "6654a076bdcc640b446a",
-        "title": "Нет, ну реально... Хватит сидеть дома! Идите и ищите костры - в Москве до 28 февраля работают костровые зоны проекта «Зима в Москве». Тут можно согреться после катка или лыж и поймать зимний вайб. 📍 Где искать (кроме пон…",
-        "url": "https://www.instagram.com/p/DhE9yGejTxg/",
-        "source": "@solnechnaya_rakiny_",
-        "sourceUrl": "https://www.instagram.com/solnechnaya_rakiny_/",
-        "publishedAt": "2026-12-18T05:07:32Z",
-        "via": "Instagram",
-        "sentiment": "positive",
-        "engagement": {
-          "reactions": 10,
-          "comments": 0
-        },
-        "description": "Нет, ну реально... \nХватит сидеть дома! Идите и ищите костры - в Москве до 28 февраля работают костровые зоны проекта «Зима в Москве». Тут можно согреться после катка или лыж и поймать зимний вайб.\n \n📍 Где искать (кроме понедельника):\n• Парк Горького - у катка возле главной арки\n• Сокольники - Песочная аллея, Майский просек, Хаски-парк, Фонтанная площадь\n• Фили - у летнего кинотеатра\n• Покровский берег - у реки среди елей\n• Ходынское поле - у площадки для кёрлинга\n• Лосиный остров - электрическая имитация огня\n• Ещё: Эрмитаж, сад Баумана, Измайловский парк, Кузьминки, усадьба Воронцово, парк 50-летия Октября, Тушинский парк (Алёшкинский лес).\n \n🎧 Движуха по выходным:\n• Ходынское поле - DJ-сеты (16:00–17:00, 19:00–20:00, 20:00–21:00)\n• Сокольники — 19 и 20 декабря (19:00–21:00), 21 декабря — вечерние сеты\n• Фили - 20 и 21 декабря (15:00–16:00, 16:00–17:00, 19:00–20:00)\n• Покровский берег - 20 декабря (14:00–16:00) детская анимация с Дедом Морозом и Снегурочкой.\n \n🎄 Новогодние каникулы:\nС 25 по 27 декабря и с 1 по 10 января программа каждый день: диджеи, хоры с новогодними песнями, вечера под гитару, детские эстафеты и перетягивание каната. Вход свободный ❤️‍🔥\n\n#зимавмоскве #московскиесезоны #кудапойтивмоскве"
-      },
-      {
         "id": "d5303a58a90245253839",
         "title": "В Стерлитамаке заработали катки на пришкольных территориях: график и адреса В Стерлитамаке начали работу хоккейные коробки — катки на территориях образовательных организаций. Администрация города поделилась графиком рабо…",
         "url": "https://vk.ru/wall-208511084_4551",
@@ -1152806,21 +1152761,6 @@
           "views": 140,
           "reactions": 4
         }
-      },
-      {
-        "id": "5336b4b3b89ac3387248",
-        "title": "Билет на ГУМ-каток обойдется в 12 027 рублей… за сеанс в новогоднюю ночь🥂🍾 С 22:00 31 декабря до 02:00 1 января здесь можно покататься на коньках. По сути это сейчас единственная возможность встретить Новый год на Красно…",
-        "url": "https://www.instagram.com/p/Dg--mYYRCdR/",
-        "source": "@natasha.bryantseva",
-        "sourceUrl": "https://www.instagram.com/natasha.bryantseva/",
-        "publishedAt": "2026-12-15T21:21:49Z",
-        "via": "Instagram",
-        "sentiment": "neutral",
-        "engagement": {
-          "reactions": 0,
-          "comments": 7
-        },
-        "description": "Билет на ГУМ-каток обойдется в 12 027 рублей… за сеанс в новогоднюю ночь🥂🍾\n\nС 22:00 31 декабря до 02:00 1 января здесь можно покататься на коньках. По сути это сейчас единственная возможность встретить Новый год на Красной площади под бой курантов.\n\nЕсли честно, это моя мечта😍 Если вы когда-то здесь встречали Новый год, расскажите как это было и стоит ли оно того?🤔\n\n#новыйгод #гум #каток #кудасходитьвмоскве #корреспондент"
       },
       {
         "id": "77a05b9286da1cfffba8",
@@ -1386868,6 +1386808,16 @@
     ],
     "aquaparks": [
       {
+        "id": "0a6c5b9eb94629bab87c",
+        "title": "В Ярославле на пять дней закроют аквапарк: когда он снова примет посетителей",
+        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBDWm9jTXJlYTRRM0V0NUQ4OHo3NnMxWGsybF9BWDNWeDN2c1hTZHJPYXJhdnpFYlZzNFpoU05ISjUyZDVRWDFzSg?oc=5",
+        "source": "Про Город Ярославль",
+        "sourceUrl": "https://progorod76.ru",
+        "publishedAt": "2026-12-21T07:46:47Z",
+        "via": "Google News RSS",
+        "sentiment": "negative"
+      },
+      {
         "id": "aa1af7f9e8fd7e65ad47",
         "title": "В Ярославле внезапно закрыли аквапарк — что случилось",
         "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1rNDBOQVFLVEhrb21ySE0xdTNJVnJ6WVh5RHJvdUFFS1RBM1JwbEY5bE8zcHNiZS1sZXFxeHNqVmFxZmoyTHpGSWw2dHpRbFdvUUMzVFZfbjctamtBLXN3T3l6dw?oc=5",
@@ -1411222,6 +1411172,16 @@
         "sourceUrl": "https://khabara.ru/",
         "publishedAt": "2026-12-21T10:41:44Z",
         "via": "Хабаровск - Khabara.Ru [новости, афиша, погода, знакомства, объявления, форум] RSS",
+        "sentiment": "neutral"
+      },
+      {
+        "id": "c66ee31dee390c53ace6",
+        "title": "Владимир Ефимов: в Печатниках восстановят стадион «Подшипник» и построят спорткомплекс по программе КРТ",
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQbzV6Z1FoNnlTZFRkR2N4ZlpZbk5pcmZ1MTh4RVhqc24zS29BN1hNWHNRbktCUFljN1dLbmZaNlptUFluV21UUDhCajhnLTJZVUp1aHZUS3lGM05RM1VxRXNRSEd2WlhITUZOanpXTERwTlc0SEFKeGViQ3pmeFhtRWE0SF9scUtMdEZnbS1OcDlOZTJSQWpkWFJIekRYQTEzcnBDaFFZNk56c2ZrMEdZX1hfbHVqZS1NbXQwYUt3Nm1OMFgtVGpoSS1kUVNTdE1ieFE?oc=5",
+        "source": "stroi.mos.ru",
+        "sourceUrl": "https://stroi.mos.ru",
+        "publishedAt": "2026-12-21T09:00:00Z",
+        "via": "Google News RSS",
         "sentiment": "neutral"
       },
       {
