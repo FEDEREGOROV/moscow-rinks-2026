@@ -67,7 +67,8 @@
   background: #fff;
 }
 .dashboard-comparison h2 { margin: 0 0 8px; color: #17364b; font-size: 19px; }
-.dashboard-comparison h3 { margin: 8px 0 3px; color: #17364b; font-size: 15px; }
+.dashboard-comparison h3 { margin: 0; color: #17364b; font-size: 15px; }
+.dashboard-comparison > .dashboard-section-label { margin: 8px 0 3px; }
 .dashboard-comparison-scroll { overflow-x: auto; scrollbar-width: thin; }
 .dashboard-comparison-scroll:focus-visible { outline-offset: -2px; }
 .dashboard-comparison table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
@@ -102,6 +103,8 @@
   gap: 6px 12px;
 }
 .dashboard-rink-header { padding: 14px clamp(13px, 2.2vw, 22px); background: #e7f0f4; }
+.dashboard-section-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
+.dashboard-section-label [data-dashboard-range] { color: #516a79; font-size: 13px; }
 .dashboard-rink-header h2, .dashboard-report h3 { margin: 0; color: #17364b; line-height: 1.25; }
 .dashboard-rink-header h2 { font-size: clamp(20px, 2.4vw, 27px); letter-spacing: -.025em; }
 .dashboard-report h3 { font-size: clamp(17px, 2vw, 21px); }

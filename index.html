@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=41">
-  <link rel="stylesheet" href="dashboard.css?v=7">
+  <link rel="stylesheet" href="dashboard.css?v=8">
   <script src="section-nav.js?v=15" defer></script>
-  <script src="dashboard.js?v=7" defer></script>
+  <script src="dashboard.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip" href="#dashboard">К сводке</a>
@@ -52,7 +52,9 @@
 
     <section class="dashboard-comparison" aria-labelledby="dashboard-comparison-title">
       <h2 id="dashboard-comparison-title">Сравнение катков</h2>
-      <h3 id="dashboard-comparison-news-title">Новости</h3>
+      <div class="dashboard-section-label">
+        <h3 id="dashboard-comparison-news-title">Новости</h3><span data-dashboard-range></span>
+      </div>
       <div class="dashboard-comparison-scroll" role="region" aria-labelledby="dashboard-comparison-news-title" tabindex="0">
         <table class="dashboard-comparison-news" aria-labelledby="dashboard-comparison-news-title">
           <thead><tr>
@@ -62,7 +64,9 @@
           <tbody id="dashboard-comparison-news"></tbody>
         </table>
       </div>
-      <h3 id="dashboard-comparison-reviews-title">Отзывы</h3>
+      <div class="dashboard-section-label">
+        <h3 id="dashboard-comparison-reviews-title">Отзывы</h3><span data-dashboard-range></span>
+      </div>
       <div class="dashboard-comparison-scroll" role="region" aria-labelledby="dashboard-comparison-reviews-title" tabindex="0">
         <table class="dashboard-comparison-reviews" aria-labelledby="dashboard-comparison-reviews-title">
           <thead><tr>
@@ -86,7 +90,10 @@
       </header>
 
       <section class="dashboard-report">
-        <div class="dashboard-section-heading"><h3>Новости</h3><a data-news-link>К публикациям</a></div>
+        <div class="dashboard-section-heading">
+          <div class="dashboard-section-label"><h3>Новости</h3><span data-dashboard-range></span></div>
+          <a data-news-link>К публикациям</a>
+        </div>
         <div class="news-stats dashboard-daily-chart" data-chart="news">
           <div class="news-stats-viewport"><div class="news-stats-chart"></div></div>
           <p class="news-stats-detail" hidden></p>
@@ -108,7 +115,10 @@
       </section>
 
       <section class="dashboard-report">
-        <div class="dashboard-section-heading"><h3>Отзывы</h3><a data-reviews-link>К отзывам</a></div>
+        <div class="dashboard-section-heading">
+          <div class="dashboard-section-label"><h3>Отзывы</h3><span data-dashboard-range></span></div>
+          <a data-reviews-link>К отзывам</a>
+        </div>
         <div class="news-stats dashboard-daily-chart" data-chart="reviews">
           <div class="news-stats-viewport"><div class="news-stats-chart"></div></div>
           <p class="news-stats-detail" hidden></p>
@@ -133,7 +143,9 @@
   <template id="dashboard-traffic-template">
     <section class="dashboard-report dashboard-traffic" aria-labelledby="dashboard-traffic-title">
       <div class="dashboard-section-heading">
-        <h3 id="dashboard-traffic-title">Посетители сайта катка «Лужники»</h3>
+        <div class="dashboard-section-label">
+          <h3 id="dashboard-traffic-title">Посетители сайта катка «Лужники»</h3><span data-dashboard-range></span>
+        </div>
         <a id="dashboard-metrica-link" href="rinks-metrica.html">К аналитике сайта</a>
       </div>
       <table class="dashboard-totals" aria-label="Посещаемость сайта катка «Лужники» за период">

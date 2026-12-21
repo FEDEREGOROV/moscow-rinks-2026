@@ -234,6 +234,7 @@
   }
 
   const blocks = createRinkBlocks();
+  const periodLabels = [$('dashboard-range'), ...document.querySelectorAll('[data-dashboard-range]')];
 
   function renderReport(item, kind, source, range, summary) {
     const {block} = item;
@@ -282,7 +283,9 @@
 
   function render() {
     const range = getRange();
-    $('dashboard-range').textContent = `${label(range.from)} — ${label(range.to, longDate)} · МСК`;
+    const from = label(range.from, range.from.slice(0, 4) === range.to.slice(0, 4) ? shortDate : longDate);
+    const period = `${from} — ${label(range.to, longDate)}`;
+    for (const periodLabel of periodLabels) periodLabel.textContent = period;
     for (const item of blocks) {
       const {scope, block, newsMetrics, reviewMetrics} = item;
       const newsParams = new URLSearchParams({object: 'rinks', rink: scope, from: range.from, to: range.to});
@@ -355,8 +358,8 @@
       }), state, 'news'),
       ...Object.entries(archives).map(([key, path]) => update(snapshot(path).then(reviewArchive), state.reviews, key))
     ]);
-    $('dashboard-refresh-status').textContent =
-      `${partial ? 'Часть источников недоступна' : 'Проверено ' + label(new Date().toISOString(), dateTime) + ' МСК'} · автообновление каждые 5 мин`;
+    $('dashboard-refresh-status').textContent = partial
+      ? 'Часть источников недоступна' : 'Проверено ' + label(new Date().toISOString(), dateTime);
     refreshPending = false;
   }
 
