@@ -1,8 +1,25 @@
 {
-  "updatedAt": "2026-12-21T22:35:56Z",
+  "updatedAt": "2026-12-21T22:37:00Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-40246859_394504",
+          "date": "2026-12-21T22:00:00+03:00",
+          "source": "Куда сходить в Москве? Москва! · VK @kuda_go_msk",
+          "sentiment": "neutral",
+          "id": "8485e2eb3d0789fd4e56",
+          "title": "А вы видели какой каток открылся в Лужниках? Его площадь составляет 16 500 квадратных метров, на фасаде большой спортивной арены проецируется 3D-шоу, а дорожки проходят прям по лесу. В выходные на катке именитые звезды у…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/kuda_go_msk",
+          "engagement": {
+            "views": 2055,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 1
+          }
+        },
         {
           "url": "https://t.me/kostomarovroman/398",
           "date": "2026-12-21T20:07:16+03:00",
