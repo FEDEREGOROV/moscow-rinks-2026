@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T16:19:16Z",
+  "updatedAt": "2026-12-21T16:40:51Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -14382,7 +14382,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeGZ2RFJmNkZPMzNKTXJTZWNPemVuci1pbm54b3JDOW5MOFJpNVgtRU9aVTVjczB5eWhfWUtnemNOLWFsd0FxMmhHTmdZdjY3eWlkc3V2QW84MERKM2l2UDVFQ3hUQUxwckRSNUgzX19yclUyMjBJeU5BYkV2Uk14QQ?oc=5",
           "date": "2026-11-25T11:00:00+03:00",
-          "source": "TimeOut Москва",
+          "source": "TIMEOUT.RU",
           "sentiment": "neutral",
           "id": "e1ae4488a08a93a8c722",
           "title": "Каток в «Лужниках» откроется 27 ноября | Город | Time Out",
@@ -26960,7 +26960,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE05VGU2ZmxIMXlpMFJXb29NX3JqUjVXWm81V1ZpV1JvU2wzSmQ5S1VDV1R3QjZqUjJFNm11X09lUQ?oc=5",
           "date": "2026-12-17T19:02:45+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "6cf5d4500aa207b80cd8",
           "title": "«Дорожное радио» познакомит слушателей с Чебурашкой на катке ВДНХ",
@@ -27244,7 +27244,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1QaVlMS3ZRSHB5M0txTkhtcjNYRUtMUFhoOUtISFpnOTBCMUwwSW1xY2djVWtSUXcyU2xUdmxhRQ?oc=5",
           "date": "2026-12-17T01:00:37+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "258d27412bd1e080ff70",
           "title": "Трдельники из печи, пышки, бутерброды: гастрономические впечатления катка ВДНХ",
@@ -29230,7 +29230,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "18564d585bef63801475",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
@@ -31170,7 +31170,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
           "date": "2026-12-09T15:36:46+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "9e92cfbb06cffe5c824b",
           "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
@@ -31749,7 +31749,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "b99b95654f14dab4f860",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
@@ -32764,7 +32764,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE42RU44MlBzMDMzNURIamRYQnZGNzQwWFNGanhUWDZpRXFKd0h3azlXNzJyWWdQc296VnEwcWRiLTVuQQ?oc=5",
           "date": "2026-12-07T20:10:18+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "41f8d9277ce8784fca10",
           "title": "Оздоровительная программа «Энергия звезд» на Катке ВДНХ",
@@ -35295,6 +35295,39 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://kursk-news.ru/society/2026/12/21/902808.html",
+          "date": "2026-12-21T19:05:04+03:00",
+          "source": "Лента новостей Курска",
+          "sentiment": "neutral",
+          "id": "b40ae25e4caf27ef885f",
+          "title": "Ледовое побоище: в Курске продолжают бои с сосульками на Красной площади",
+          "platform": "sites",
+          "via": "Лента новостей Курска RSS",
+          "sourceUrl": "https://kursk-news.ru/"
+        },
+        {
+          "url": "https://news-kursk.ru/society/2026/12/21/253575.html",
+          "date": "2026-12-21T19:01:35+03:00",
+          "source": "Лента новостей Курска",
+          "sentiment": "neutral",
+          "id": "dcfb24ab135616efb139",
+          "title": "Ледовое побоище: в Курске продолжают бои с сосульками на Красной площади",
+          "platform": "sites",
+          "via": "Лента новостей Курска RSS",
+          "sourceUrl": "https://news-kursk.ru/"
+        },
+        {
+          "url": "https://46tv.ru/novosti/zhkh/251774-ledovoe-poboische-v-kurske-s-peremennym-uspehom-borjutsja-s-naledju-i-sosulkami.html",
+          "date": "2026-12-21T17:55:00+03:00",
+          "source": "46 ТВ",
+          "sentiment": "neutral",
+          "id": "8ac9fd4eb85b891114d9",
+          "title": "Ледовое побоище: в Курске продолжают бои с сосульками на Красной площади",
+          "platform": "sites",
+          "via": "46 ТВ RSS",
+          "sourceUrl": "https://46tv.ru/"
+        },
         {
           "url": "https://sport76.ru/legendy-yaroslavskogo-hokkeya-zavershili-vserossijskoe-turne-matchem-na-krasnoj-ploshhadi/",
           "date": "2026-12-21T16:51:04+03:00",
@@ -44465,7 +44498,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8yMzVMUklfQ21TMm5zVFlLT0FKRDlGc19BdXlWeGMxMHpnMEZWY1E4ODh4eDBsOF92cEVJYXBBMTlyWFkyQ09nZERQR1hDYVRnRDI3aC1FVE9uQi1CdDBLazlnU19od2RCSTByZWdkUEJnU0tTbWc?oc=5",
           "date": "2026-11-27T11:00:00+03:00",
-          "source": "TimeOut Москва",
+          "source": "TIMEOUT.RU",
           "sentiment": "neutral",
           "id": "2a0e8798a1f737d30747",
           "title": "ГУМ-Каток откроется 30 ноября | Главное | Time Out",
