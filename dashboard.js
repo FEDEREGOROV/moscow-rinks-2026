@@ -74,8 +74,7 @@
       for (const key of Object.keys(totals)) totals[key] += row[key] || 0;
     }
     const through = day(state.news.updatedAt);
-    const complete = range.from >= group.from && range.to < through;
-    return {...totals, complete, series: group.days, from: group.from, through, coveredUntil: through};
+    return {...totals, series: group.days, from: group.from, through, coveredUntil: through};
   }
 
   function reviewArchive(archive) {
@@ -110,9 +109,8 @@
       totals[tone]++;
     }
     const coveredUntil = day(archive.oldestCheck);
-    const complete = Boolean(coveredUntil && coveredUntil > range.to && (!archive.from || range.from >= archive.from));
     const through = day(archive.checkedAt) || range.to;
-    return {...totals, series, complete, from: archive.from || range.from, through, coveredUntil};
+    return {...totals, series, from: archive.from || range.from, through, coveredUntil};
   }
 
   function renderChart(host, summary, range, reviews) {
@@ -250,7 +248,6 @@
     }
     const notes = [];
     if (!summary) notes.push(source === undefined ? 'Загрузка данных…' : 'Нет данных за выбранные даты.');
-    if (summary && !summary.complete) notes.push('За часть периода данные неполные.');
     if (!reviews && summary?.withViews) {
       notes.push(`Просмотры доступны у ${number.format(summary.withViews)} из ${number.format(summary.total)} публикаций.`);
     }
@@ -283,20 +280,9 @@
       : document.documentElement.classList.contains('access-locked') ? 'Данные доступны после входа.' : 'Загрузка Метрики…';
   }
 
-  function renderSources() {
-    const rows = [
-      ['Новости', state.news?.updatedAt], ['Последний полный сбор новостей', state.news?.fullUpdatedAt],
-      ...Object.entries(rinks).map(([key, name]) => [name + ' · отзывы', state.reviews[key]?.checkedAt]),
-      ['Яндекс Метрика', state.visitors?.data?.updatedAt]
-    ];
-    $('dashboard-sources').replaceChildren(...rows.map(([name, time]) =>
-      element('li', `${name} · ${day(time) ? label(time, dateTime) + ' МСК' : 'время выгрузки недоступно'}`)));
-  }
-
   function render() {
     const range = getRange();
     $('dashboard-range').textContent = `${label(range.from)} — ${label(range.to, longDate)} · МСК`;
-    let incomplete = false;
     for (const item of blocks) {
       const {scope, block, newsMetrics, reviewMetrics} = item;
       const newsParams = new URLSearchParams({object: 'rinks', rink: scope, from: range.from, to: range.to});
@@ -304,19 +290,15 @@
       const news = newsSummary(scope, range);
       const reviews = reviewSummary(scope, range);
       for (const [summary, metrics] of [[news, newsMetrics], [reviews, reviewMetrics]]) {
-        const partial = summary && !summary.complete;
-        if (partial) incomplete = true;
         for (const [field, cell] of metrics) {
-          cell.textContent = metricValue(summary, field) + (field === 'total' && partial ? '*' : '');
+          cell.textContent = metricValue(summary, field);
         }
       }
       renderReport(item, 'news', state.news, range, news);
       renderReport(item, 'reviews', state.reviews[scope], range, reviews);
     }
-    $('dashboard-comparison-note').hidden = !incomplete;
     $('dashboard-metrica-link').href = 'rinks-metrica.html?' + new URLSearchParams({from: range.from, to: range.to});
     renderVisitors(range);
-    renderSources();
   }
 
   async function refreshVisitors(range) {

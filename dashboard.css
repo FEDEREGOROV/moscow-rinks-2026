@@ -153,12 +153,9 @@
 .dashboard-totals th[data-tone="neutral"]::before { background: #6a879d; }
 .dashboard-label-short { display: none; }
 .dashboard-traffic .dashboard-totals { margin-top: 8px; border-radius: 8px; }
-.dashboard-muted, .dashboard-sources { color: #516a79; font-size: 13px; }
+.dashboard-muted { color: #516a79; font-size: 13px; }
 .dashboard-muted { margin: 5px 0 0; }
 .dashboard-muted:empty { display: none; }
-.dashboard-sources summary { width: fit-content; color: #155f83; cursor: pointer; font-weight: 650; }
-.dashboard-sources ul { margin: 6px 0 0; padding: 0; list-style: none; }
-.dashboard-sources p { margin: 4px 0 0; }
 
 @media (max-width: 640px) {
   .dashboard-table-scroll .dashboard-totals { min-width: 0; }
