@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: '0 16 * * *'
   workflow_dispatch:
+    inputs:
+      trigger:
+        description: Reason for the update
+        type: choice
+        options: [manual, recovery]
+        default: manual
+
+run-name: ${{ github.event_name == 'schedule' && 'Scheduled review scan' || (inputs.trigger == 'recovery' && 'Recovery review scan' || 'Manual review scan') }}
 
 permissions:
   contents: write
@@ -25,6 +33,7 @@ jobs:
       - name: Update the review snapshots
         id: update
         env:
+          REVIEW_UPDATE_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || inputs.trigger || 'manual' }}
           RINK_YANDEX_REVIEWS_FEED: ${{ secrets.RINK_YANDEX_REVIEWS_FEED }}
           RINK_2GIS_REVIEWS_FEED: ${{ secrets.RINK_2GIS_REVIEWS_FEED }}
           AQUA_YANDEX_REVIEWS_FEED: ${{ secrets.AQUA_YANDEX_REVIEWS_FEED }}

@@ -83,14 +83,17 @@
     request.onblocked = () => reject(new Error('Хранилище открыто в другой вкладке.'));
   });
 
+  function selectedOverviewObjects() {
+    const selected = overviewRink || overview.value;
+    return overviewObjects.filter(({id}) => selected === 'all' || id === selected);
+  }
+
   function logSelection() {
     if (!overview) {
       const label = document.querySelector('.page-heading h1')?.textContent || 'Объект';
       return [{id: snapshotFile, label}];
     }
-    const selected = overviewRink || overview.value;
-    return overviewObjects.filter(({id}) => selected === 'all' || id === selected)
-      .map(({archive, label}) => ({id:archive, label}));
+    return selectedOverviewObjects().map(({archive, label}) => ({id:archive, label}));
   }
   const logs = window.createReviewLogs?.(refresh, logSelection);
 
@@ -682,7 +685,7 @@
 
   function renderOverviewBadges() {
     const selection = overviewRink || overview.value;
-    const objects = overviewObjects.filter(({id}) => selection === 'all' || id === selection);
+    const objects = selectedOverviewObjects();
     if (activeBadges !== selection) {
       activeBadges = selection;
       overviewBadges.classList.toggle('is-aggregate', objects.length > 1);
@@ -701,46 +704,107 @@
     }
   }
 
-  async function refreshOverview(force = false) {
+  function saveOverviewObject({id, archive, card, label}, snapshot) {
+    logs?.save(archive, snapshot);
+    const counter = snapshot.yandexWidget;
+    const saved = overviewCounters.get(id);
+    if (Number.isInteger(counter?.reviewCount) && counter.reviewCount >= 0
+        && Number.isFinite(Date.parse(counter.checkedAt))
+        && (!saved || Date.parse(counter.checkedAt) >= Date.parse(saved.checkedAt))) {
+      overviewCounters.set(id, counter);
+    }
+    const reviews = mergeReviews(parseArchive(snapshot.reviews, 'yandex', card));
+    overviewArchives.set(id, reviews.map(review => ({...review, venueId: id, venueName: label})));
+  }
+
+  function renderOverview() {
+    published = [...overviewArchives.values()].flat();
+    render();
+  }
+
+  async function refreshOverview() {
+    if (refresh.disabled) return;
     refresh.disabled = true;
     syncStatus.textContent = 'Загружаем отзывы об объектах…';
-    const results = await Promise.allSettled(overviewObjects.map(async ({id, archive, card, label}) => {
-      const snapshot = await fetchSnapshot(force, archive);
-      logs?.save(archive, snapshot);
-      const counter = snapshot.yandexWidget;
-      const saved = overviewCounters.get(id);
-      if (Number.isInteger(counter?.reviewCount) && counter.reviewCount >= 0
-          && Number.isFinite(Date.parse(counter.checkedAt))
-          && (!saved || Date.parse(counter.checkedAt) >= Date.parse(saved.checkedAt))) {
-        overviewCounters.set(id, counter);
+    try {
+      const results = await Promise.allSettled(overviewObjects.map(async object => {
+        saveOverviewObject(object, await fetchSnapshot(false, object.archive));
+      }));
+      const unavailable = overviewObjects.filter((_, index) => results[index].status === 'rejected');
+      syncStatus.textContent = unavailable.length
+        ? `Не удалось загрузить: ${unavailable.map(item => item.label).join(', ')}.`
+        : '';
+      renderOverview();
+    } finally {
+      refresh.disabled = false;
+    }
+  }
+
+  async function requestOverviewUpdate(objects, ids) {
+    const requestedAt = Date.now();
+    refresh.disabled = true;
+    syncStatus.textContent = 'Отправляем запрос на проверку отзывов…';
+    try {
+      const response = await requestYandexReviews('POST');
+      if (response.status === 401) throw new Error('Войдите заново, чтобы запустить проверку отзывов.');
+      if (!response.ok) throw new Error('Не удалось запустить проверку отзывов.');
+      const {status} = await response.json();
+      if (!['started', 'pending'].includes(status)) throw new Error('Сборщик не подтвердил запуск.');
+      syncStatus.textContent = status === 'started'
+        ? 'Сбор запущен для всех объектов. Ожидаем публикацию отзывов.'
+        : 'Сбор уже запрошен. Ожидаем публикацию отзывов.';
+      logs?.record(ids, 'Ручная проверка принята', syncStatus.textContent);
+      const earliest = status === 'pending' ? requestedAt - 90_000 : Math.floor(requestedAt / 1000) * 1000;
+      const waiting = new Set(objects);
+      let added = 0;
+      let partial = false;
+      for (let attempt = 0; attempt < 30 && waiting.size; attempt += 1) {
+        await new Promise(resolve => setTimeout(resolve, 8000));
+        await Promise.allSettled([...waiting].map(async object => {
+          const snapshot = await fetchSnapshot(true, object.archive);
+          const checks = snapshot.updateHistory?.find(rows => rows.some(row =>
+            row.source === 'yandex' && Date.parse(row.checkedAt) >= earliest));
+          if (!checks) return;
+          saveOverviewObject(object, snapshot);
+          for (const check of checks) {
+            if (Number.isInteger(check.added)) added += check.added;
+            if (check.status === 'error') partial = true;
+          }
+          waiting.delete(object);
+        }));
+        renderOverview();
       }
-      const reviews = mergeReviews(parseArchive(snapshot.reviews, 'yandex', card));
-      overviewArchives.set(id, reviews.map(review => ({...review, venueId: id, venueName: label})));
-    }));
-    published = [...overviewArchives.values()].flat();
-    const unavailable = overviewObjects.filter((_, index) => results[index].status === 'rejected');
-    syncStatus.textContent = unavailable.length
-      ? `Не удалось обновить: ${unavailable.map(item => item.label).join(', ')}.`
-      : '';
-    render();
-    refresh.disabled = false;
-    return unavailable.length === 0;
+      if (waiting.size) {
+        syncStatus.textContent = 'Сбор продолжает работу. Результат появится в логах после публикации.';
+        return;
+      }
+      syncStatus.textContent = `Проверка завершена. Добавлено отзывов: ${added}.`
+        + (partial ? ' Ошибки по источникам указаны в логах.' : '');
+      logs?.record(ids, 'Ручная проверка завершена', syncStatus.textContent, partial);
+    } catch (error) {
+      const messages = ['Войдите заново, чтобы запустить проверку отзывов.', 'Сборщик не подтвердил запуск.'];
+      syncStatus.textContent = messages.includes(error.message) ? error.message : 'Не удалось запустить проверку отзывов.';
+      logs?.record(ids, 'Ручная проверка не запущена', syncStatus.textContent, true);
+    } finally {
+      refresh.disabled = false;
+    }
   }
 
   refresh.addEventListener('click', async () => {
     const ids = logSelection().map(({id}) => id);
+    logs?.record(ids, 'Ручная проверка запрошена', 'Запрос из раздела отзывов');
     if (overview) {
-      const ok = await refreshOverview(true);
-      logs?.record(ids, ok ? 'Загружен опубликованный архив' : 'Ошибка загрузки архива',
-        ok ? 'Сохранённые отзывы перечитаны' : syncStatus.textContent, !ok);
+      await requestOverviewUpdate(selectedOverviewObjects(), ids);
     } else {
       await refreshPublished(true);
-      logs?.record(ids, 'Ручная проверка в Яндекс Картах', syncStatus.textContent,
+      logs?.record(ids, 'Результат ручной проверки', syncStatus.textContent,
         /недоступ|не удалось|войдите/i.test(syncStatus.textContent));
     }
   });
-  if (overviewRink) setInterval(() => {
-    if (!document.hidden && !refresh.disabled && !dataView.closest('section')?.hidden) void refreshOverview();
+  setInterval(() => {
+    if (document.hidden || refresh.disabled || dataView.closest('section')?.hidden) return;
+    if (overview) void refreshOverview();
+    else void refreshPublished();
   }, 5 * 60_000);
   overview?.addEventListener('change', () => {
     page = 0;

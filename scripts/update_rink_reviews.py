@@ -372,10 +372,11 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
     failed = False
     yandex_count = None
     checks = []
+    trigger = os.environ.get("REVIEW_UPDATE_TRIGGER", "local")
 
     def record(source, status, **metrics):
         checks.append({
-            "source": source, "status": status, **metrics,
+            "source": source, "status": status, "trigger": trigger, **metrics,
             "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         })
 
@@ -403,6 +404,7 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
             else:
                 data = read_feed(url)
             rows = validated_reviews(data, provider, listing)
+            previous_count = len(snapshot["reviews"])
             snapshot = merge(snapshot, provider, rows, datetime.now(timezone.utc).isoformat(timespec="seconds"))
         except (OSError, ValueError, TypeError, KeyError) as error:
             record(provider, "error")
@@ -410,7 +412,7 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
             failed = True
             continue
         changed = True
-        record(provider, "ok", received=len(rows))
+        record(provider, "ok", received=len(rows), added=len(snapshot["reviews"]) - previous_count)
         print(f"{provider}: received {len(rows)} reviews")
     if with_yandex_counter:
         try:
@@ -428,10 +430,11 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
             try:
                 data = read_yandex_reviews(known_ids, use_default_order=True, **yandex_options)
                 rows = validated_reviews(data, "yandex", listing)
+                previous_count = len(snapshot["reviews"])
                 if rows:
                     snapshot = merge(snapshot, "yandex", rows, datetime.now(timezone.utc).isoformat(timespec="seconds"))
                     changed = True
-                record("yandexBackfill", "ok", received=len(rows))
+                record("yandexBackfill", "ok", received=len(rows), added=len(snapshot["reviews"]) - previous_count)
                 print(f"yandex default order: {len(rows)} additional reviews")
             except (OSError, ValueError, TypeError, KeyError) as error:
                 record("yandexBackfill", "error")

@@ -12,7 +12,7 @@
         <button type="button" data-provider="2gis" aria-pressed="false">2ГИС</button>
       </div>
       <div class="news-update-actions">
-        <button type="button" id="reviews-refresh" class="news-button news-button-primary">${overview ? 'Обновить список' : 'Обновить'}</button>
+        <button type="button" id="reviews-refresh" class="news-button news-button-primary">${overview ? 'Проверить отзывы' : 'Обновить'}</button>
       </div>
     </div>
     ${overview ? '' : '<p class="news-updated reviews-update-note">Яндекс Карты обновляются ежедневно в 19:00 по Москве. В 2ГИС загружен архив.</p>'}

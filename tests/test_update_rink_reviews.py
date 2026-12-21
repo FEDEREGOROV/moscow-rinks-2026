@@ -3,8 +3,9 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from unittest.mock import call, patch
+from unittest.mock import Mock, call, patch
 
+from scripts import recover_collections
 from scripts.update_rink_reviews import AQUA, GORKY, RINK, TWO_GIS_RINK_ID, import_2gis_archive, main, merge, update_yandex_counter, validated_reviews
 
 
@@ -191,9 +192,31 @@ class UpdateReviewsTest(unittest.TestCase):
             recorded = {row["source"]:row for row in actual["updateHistory"][0]}
             self.assertEqual(recorded["yandex"]["status"], "ok")
             self.assertEqual(recorded["yandex"]["received"], 1)
+            self.assertEqual(recorded["yandex"]["added"], 1)
             self.assertEqual(recorded["2gis"]["status"], "error")
             self.assertTrue(recorded["2gis"]["checkedAt"])
 
+
+    def test_review_recovery_checks_all_four_rinks_and_waits_for_the_evening_slot(self):
+        now = datetime.fromisoformat("2026-12-21T20:30:00+03:00")
+        current = {"sources": {provider: {"checkedAt": "2026-12-21T19:05:00+03:00"}
+                               for provider in ("yandex", "2gis")}}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in recover_collections.RINK_REVIEW_ARCHIVES:
+                (root / name).write_text(json.dumps(current), encoding="utf-8")
+            self.assertFalse(recover_collections.rink_reviews_due(now, root))
+            (root / "gum-rink-reviews.json").write_text(json.dumps({"sources": {"yandex": current["sources"]["yandex"]}}))
+            self.assertFalse(recover_collections.rink_reviews_due(now.replace(hour=19), root))
+            self.assertTrue(recover_collections.rink_reviews_due(now, root))
+            endpoint = "/actions/workflows/update-rink-reviews.yml"
+            with patch("builtins.print"):
+                api = Mock(side_effect=[{"workflow_runs": []}, None])
+                self.assertEqual(recover_collections.recover(api, root, now, [recover_collections.REVIEW_COLLECTION]), [])
+                self.assertEqual(api.call_args_list, [
+                    call(endpoint + "/runs?branch=main&per_page=10"),
+                    call(endpoint + "/dispatches", {"ref": "main", "inputs": {"trigger": "recovery"}}),
+                ])
 
     def test_widget_counter_only_compares_published_review_totals(self):
         snapshot = {"reviews": [], "yandexWidget": {"reviewCount": 1003}}

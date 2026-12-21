@@ -36,7 +36,7 @@
   }
 
   function manualHistory() {
-    try { return JSON.parse(sessionStorage.getItem(storage)) || []; }
+    try { return JSON.parse(localStorage.getItem(storage) || sessionStorage.getItem(storage)) || []; }
     catch { return []; }
   }
 
@@ -63,7 +63,7 @@
         <div class="news-log-section-heading"><h3>Запуски сборщика</h3><a href="${actions}" target="_blank" rel="noopener noreferrer">Все запуски</a></div>
         <p>Запуски для всех объектов. Автосбор запланирован на 19:00 МСК.</p><p role="status"></p><ul class="news-log-list"></ul>
       </section>
-      <section class="news-log-section"><h3>Ручные действия в этой вкладке</h3><p></p><ul class="news-log-list"></ul></section>`;
+      <section class="news-log-section"><h3>Ручные проверки в этом браузере</h3><p></p><ul class="news-log-list"></ul></section>`;
     refresh.closest('.reviews-hub').append(dialog);
     const [latest, history, runs, manual] = dialog.querySelectorAll('ul');
     const [historyStatus, runsStatus, manualStatus] = [
@@ -92,8 +92,10 @@
       const ordered = events.sort((a,b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt)).slice(0,30);
       historyStatus.textContent = ordered.length ? '' : 'Подробные записи появятся после следующего сбора.';
       history.replaceChildren(...ordered.map(row => {
-        let detail = labels[row.status] || 'Статус неизвестен';
+        const trigger = {schedule:'По расписанию', manual:'Вручную', recovery:'Резервная проверка'}[row.trigger];
+        let detail = [trigger, labels[row.status] || 'Статус неизвестен'].filter(Boolean).join(' · ');
         if (Number.isInteger(row.received)) detail += ' · получено отзывов: ' + numbers.format(row.received);
+        if (Number.isInteger(row.added)) detail += ' · добавлено: ' + numbers.format(row.added);
         if (Number.isInteger(row.total)) detail += ' · всего отзывов в Яндексе: ' + numbers.format(row.total);
         return item(`${row.label} · ${sources[row.source]}`, row.checkedAt, detail, row.status === 'error');
       }));
@@ -111,7 +113,8 @@
         const data = await response.json();
         if (!Array.isArray(data.workflow_runs)) throw new Error();
         runs.replaceChildren(...data.workflow_runs.map(run => {
-          const label = run.event === 'schedule' ? 'По расписанию' : run.event === 'workflow_dispatch' ? 'Запуск по запросу' : 'Запуск';
+          const label = run.display_title === 'Recovery review scan' ? 'Резервная проверка'
+            : run.event === 'schedule' ? 'По расписанию' : run.event === 'workflow_dispatch' ? 'Вручную' : 'Запуск';
           const status = run.conclusion || run.status;
           const row = item(`${label} · ${labels[status] || 'Статус неизвестен'}`, run.run_started_at || run.created_at,
             run.status === 'completed' && run.updated_at ? 'Завершён: ' + dates.format(new Date(run.updated_at)) + ' МСК' : '',
@@ -147,7 +150,7 @@
       },
       record(ids, title, detail, error) {
         try {
-          sessionStorage.setItem(storage, JSON.stringify([{ids,title,detail,error,at:new Date().toISOString()}, ...manualHistory()].slice(0,12)));
+          localStorage.setItem(storage, JSON.stringify([{ids,title,detail,error,at:new Date().toISOString()}, ...manualHistory()].slice(0,12)));
         } catch { /* The saved review checks remain available. */ }
         if (dialog.open) render();
       }
