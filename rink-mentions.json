@@ -1,8 +1,19 @@
 {
-  "updatedAt": "2026-12-21T14:06:05Z",
+  "updatedAt": "2026-12-21T14:23:05Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://vm.ru/society/1383757-za-klyushki-vzyalis-nastoyashie-muzhchiny-kak-den-hokkeya-obuedinil-professionalov-lyubitelej-i-bolelshikov",
+          "date": "2026-12-21T16:01:14+03:00",
+          "source": "Вечерняя Москва",
+          "sentiment": "neutral",
+          "id": "72646f83a2ea7033a41e",
+          "title": "За клюшки взялись настоящие мужчины: как «День хоккея» объединил профессионалов, любителей и болельщиков",
+          "platform": "sites",
+          "via": "Вечерняя Москва RSS",
+          "sourceUrl": "https://vm.ru/"
+        },
         {
           "url": "https://www.woman.ru/news/sovmeshaem-priyatnoe-s-poleznym-chekap-na-katke-v-luzhnikakh-id76843967/",
           "date": "2026-12-21T14:35:38+03:00",
@@ -25761,6 +25772,28 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://www.m24.ru/news/21122026/978402",
+          "date": "2026-12-21T16:29:00+03:00",
+          "source": "Москва 24",
+          "sentiment": "neutral",
+          "id": "176092330ada79ce1896",
+          "title": "На ВДНХ этой зимой проведут еще четыре ночных сеанса катания на коньках",
+          "platform": "sites",
+          "via": "Москва 24 RSS",
+          "sourceUrl": "https://www.m24.ru/"
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3580121",
+          "date": "2026-12-21T16:14:45+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "neutral",
+          "id": "c76fd48732c23376bf58",
+          "title": "Еще четыре ночных сеанса катания на коньках пройдет на ВДНХ этой зимой",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
           "url": "https://t.me/moscowcalling/23204",
           "date": "2026-12-21T12:03:10+03:00",
           "source": "Мама, я в Москве! · Telegram @moscowcalling",
@@ -35116,6 +35149,28 @@
     "gum": {
       "news": [
         {
+          "url": "https://sport76.ru/legendy-yaroslavskogo-hokkeya-zavershili-vserossijskoe-turne-matchem-na-krasnoj-ploshhadi/",
+          "date": "2026-12-21T16:51:04+03:00",
+          "source": "Спорт76",
+          "sentiment": "neutral",
+          "id": "80853bec3387127a3f5b",
+          "title": "Легенды ярославского хоккея завершили всероссийское турне матчем на Красной площади",
+          "platform": "sites",
+          "via": "Спорт76 RSS",
+          "sourceUrl": "https://sport76.ru/"
+        },
+        {
+          "url": "https://sport76.ru/zvyozdy-yaroslavskogo-lokomotiva-prinyali-uchastie-v-yubilejnom-matche-na-krasnoj-ploshhadi/",
+          "date": "2026-12-21T15:43:44+03:00",
+          "source": "Спорт76",
+          "sentiment": "neutral",
+          "id": "85b3ce2167a2aeb0f59c",
+          "title": "Звёзды ярославского «Локомотива» приняли участие в юбилейном матче на Красной площади",
+          "platform": "sites",
+          "via": "Спорт76 RSS",
+          "sourceUrl": "https://sport76.ru/"
+        },
+        {
           "url": "https://vk.ru/wall-34777837_3857176",
           "date": "2026-12-21T13:37:37+03:00",
           "source": "Пятый канал | Новости · VK @tv5",
@@ -35161,6 +35216,17 @@
             "views": 84,
             "reactions": 1
           }
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPbWkyM0lsRmhqa3h6Zi1kWWVvbVduSjlWOWdrWGhVZ1dLd1BEekxUSDdZNTZhenA2SlpqcDZELWJXYW16VU41YWZLamp1dU9RR1JPTWlGbHBibXc4eFVQRjg2ZFl6ZXJEdEVIaHZWQ0FHYVotZEFEWVBtc0RNRFlkdWRyR1VEamJkN1hiTG4zbTVueHpaN0stSm5Gdl8yNGRISXhSMWJOSGY1UmxyYmxQd3E1blpHcHFIemJMUmpR?oc=5",
+          "date": "2026-12-21T12:21:19+03:00",
+          "source": "Общественное телевидение России",
+          "sentiment": "neutral",
+          "id": "4e9cfb0ab23d6869cfce",
+          "title": "Команда Вячеслава Фетисова выиграла финальный матч хоккейного турне на ГУМ-катке",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://otr-online.ru"
         },
         {
           "url": "https://t.me/mskaafisha/14933",
