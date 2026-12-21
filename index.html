@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=41">
-  <link rel="stylesheet" href="dashboard.css?v=9">
+  <link rel="stylesheet" href="dashboard.css?v=10">
   <script src="section-nav.js?v=15" defer></script>
   <script src="dashboard.js?v=9" defer></script>
 </head>
@@ -102,13 +102,17 @@
         <label>С <input type="date" id="dashboard-export-from" aria-label="Начальная дата отчёта" required disabled></label>
         <label>По <input type="date" id="dashboard-export-to" aria-label="Конечная дата отчёта" required disabled></label>
       </div>
-      <button type="submit" class="dashboard-export-apply" id="dashboard-export-apply">Применить</button>
+      <footer class="dashboard-export-footer">
+        <p class="dashboard-export-status" id="dashboard-export-status" role="status"></p>
+        <div class="dashboard-export-actions">
+          <button type="submit" class="dashboard-export-apply" id="dashboard-export-apply">Применить</button>
+          <div class="dashboard-export-downloads">
+            <button type="button" data-report-format="docx" disabled>Скачать Word</button>
+            <button type="button" data-report-format="pdf" disabled>Скачать PDF</button>
+          </div>
+        </div>
+      </footer>
     </form>
-    <p class="dashboard-export-status" id="dashboard-export-status" role="status"></p>
-    <div class="dashboard-export-actions">
-      <button type="button" data-report-format="docx" disabled>Скачать Word</button>
-      <button type="button" data-report-format="pdf" disabled>Скачать PDF</button>
-    </div>
   </dialog>
 
   <template id="dashboard-rink-template">

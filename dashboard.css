@@ -203,10 +203,10 @@
 }
 .dashboard-export fieldset { border: 0; padding: 0; margin: 12px 0 0; min-width: 0; }
 .dashboard-export legend { padding: 0; margin-bottom: 5px; font-size: 14px; font-weight: 650; color: #35566a; }
-.dashboard-export-periods, .dashboard-export-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.dashboard-export-periods, .dashboard-export-downloads { display: flex; flex-wrap: wrap; gap: 6px; }
 .dashboard-export-periods label { position: relative; }
 .dashboard-export-periods input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.dashboard-export-periods span, .dashboard-export-apply, .dashboard-export-actions button {
+.dashboard-export-periods span, .dashboard-export-actions button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -219,16 +219,29 @@
   font-size: 14px;
   font-weight: 650;
 }
-.dashboard-export-periods input:checked + span,
-.dashboard-export-actions button:not(:disabled) {
+.dashboard-export-periods input:checked + span {
+  border-color: #72a5b7;
+  background: #e2edf2;
+  color: #155269;
+  box-shadow: inset 0 0 0 1px #72a5b7;
+}
+.dashboard-export-periods input:focus-visible + span { outline: 2px solid #23728e; outline-offset: 2px; }
+.dashboard-export-footer {
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #dce5eb;
+}
+.dashboard-export-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 12px; }
+.dashboard-export-actions .dashboard-export-apply {
+  padding-inline: 16px;
   border-color: #155269;
   background: #155269;
   color: #fff;
 }
-.dashboard-export-periods input:focus-visible + span { outline: 2px solid #23728e; outline-offset: 2px; }
-.dashboard-export-apply { margin-top: 12px; border-color: #155269; color: #155269; }
-.dashboard-export-apply:hover, .dashboard-export-header button:hover { background: #e2edf2; }
-.dashboard-export-actions button:not(:disabled):hover { background: #103f51; }
+.dashboard-export-apply:not(:disabled):hover { background: #103f51; }
+.dashboard-export-downloads button:not(:disabled) { border-color: #72a5b7; color: #155269; }
+.dashboard-export-downloads button:not(:disabled):hover,
+.dashboard-export-header button:hover { background: #e2edf2; }
 .dashboard-export button:disabled { opacity: .56; cursor: default; }
 .dashboard-export-dates:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .dashboard-export-dates label { display: grid; gap: 3px; font-size: 14px; }
@@ -240,9 +253,14 @@
   border-radius: 8px;
   color: #173c4d;
 }
-.dashboard-export-status { margin: 10px 0 7px; color: #516a79; font-size: 14px; }
-.dashboard-export-status:empty { margin: 8px 0 0; }
+.dashboard-export-status { margin: 0 0 9px; color: #516a79; font-size: 14px; }
+.dashboard-export-status:empty { margin: 0; }
 
 @media (max-width: 720px) {
   .dashboard-export-open { justify-self: start; }
+}
+
+@media (max-width: 430px) {
+  .dashboard-export-actions .dashboard-export-apply, .dashboard-export-downloads { width: 100%; }
+  .dashboard-export-downloads button { flex: 1 1 auto; }
 }
