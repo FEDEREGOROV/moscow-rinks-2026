@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T18:02:17Z",
+  "updatedAt": "2026-12-21T18:15:32Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -14786,6 +14786,17 @@
     "gorky": {
       "news": [
         {
+          "url": "https://max.ru/moscowfests/AaKZAnEkCaA",
+          "date": "2026-12-21T17:30:03+03:00",
+          "source": "Зима в Москве",
+          "sentiment": "neutral",
+          "id": "f16852762e63e87e4292",
+          "title": "🎅 Потехе время, а работе — час! Приглашаем отдохнуть после трудного дня на площадках проекта «Зима в Москве». Вот чем можно заняться👇🏻 ❄️ Покататься на коньках на «Театральном катке» в Парке Горького ❄️ Погрузиться в нов…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/moscowfests/"
+        },
+        {
           "url": "https://vk.ru/wall-88566738_18008",
           "date": "2026-12-21T15:19:49+03:00",
           "source": "Мой район Донской | ЮАО | Москва · VK @donskoyr",
@@ -25908,6 +25919,17 @@
           }
         },
         {
+          "url": "https://max.ru/vdnh_moscow/AaKZVOBpXew",
+          "date": "2026-12-21T19:00:06+03:00",
+          "source": "ВДНХ",
+          "sentiment": "positive",
+          "id": "42090e8278863df3ea18",
+          "title": "🏒 На ВДНХ отметят День российского хоккея! Уже завтра, 22 декабря, на ВДНХ пройдут мероприятия, посвященные одному из самых любимых зимних видов спорта. Гостей ждет возможность встретиться с с известными хоккеистами и бл…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/vdnh_moscow/"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE0tM2FMTUVISDFkZVI4a1lyZzNFSnFRNExjdGRkLWhSR1lPeGpZVC1PVDM1QW1pRUFNVEVubW5tbmJmaDBfQVpvNjdmZ1Z1M3cwMF94cEJ6blRFeU5OT2otZHNlRzFuNW5LcTlJN082ck5rQQ?oc=5",
           "date": "2026-12-21T17:27:21+03:00",
           "source": "MSK1.RU",
@@ -26063,6 +26085,17 @@
           "platform": "sites",
           "via": "Издательство \"Пресса\" RSS",
           "sourceUrl": "https://ryazpressa.ru/"
+        },
+        {
+          "url": "https://max.ru/vdnh_moscow/AaKXnWS0JAk",
+          "date": "2026-12-21T11:00:04+03:00",
+          "source": "ВДНХ",
+          "sentiment": "positive",
+          "id": "69ebf4d13cc349a91620",
+          "title": "🌟 ВДНХ под звездами: приглашаем на ночные катания! Когда город засыпает, на Звездном катке ВДНХ начинается особенное время. Праздничные гирлянды отражаются на льду, исторические павильоны сияют в архитектурной подсветке,…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/vdnh_moscow/"
         },
         {
           "url": "https://t.me/rznlifetg/132014",
@@ -35436,6 +35469,17 @@
           "sourceUrl": "https://sport76.ru/"
         },
         {
+          "url": "https://max.ru/rusradio/AaKYhOgQaoc",
+          "date": "2026-12-21T15:12:56+03:00",
+          "source": "Русское Радио",
+          "sentiment": "positive",
+          "id": "e066072d6a4ef3923ceb",
+          "title": "🎁 Встаём на лёд: каждую неделю дарим билеты на ГУМ-каток! Зима уже вступила в свои права — самое время достать коньки и выйти на лёд. С 14 декабря по 15 февраля в соцсетях «Русского Радио» каждую неделю разыгрываем по 2 …",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/rusradio/"
+        },
+        {
           "url": "https://vk.ru/wall-34777837_3857176",
           "date": "2026-12-21T13:37:37+03:00",
           "source": "Пятый канал | Новости · VK @tv5",
@@ -35507,6 +35551,17 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://otr-online.ru"
+        },
+        {
+          "url": "https://max.ru/mskaafisha/AaKXQiacNHI",
+          "date": "2026-12-21T09:20:24+03:00",
+          "source": "Куда сходить в Москве бесплатно | Московская Ворона",
+          "sentiment": "positive",
+          "id": "8b21b9249ff4249b7669",
+          "title": "⛸ Бесплатные сеансы на ГУМ-катке 🗓 по будням: до 25 декабря и с 11 января по 28 февраля, сеансы в 09:00, 10:30, 12:00 и 13:30 Билеты выдают в кассе за час до начала. 📍 ГУМ-каток, Красная площадь 🎟 бесплатно 📌 Подпишитесь…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/mskaafisha/"
         },
         {
           "url": "https://t.me/mskaafisha/14933",
