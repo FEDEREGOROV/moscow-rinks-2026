@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "qGGxoucSJCdzvkWkr1nujr39defZwFeG9",
+      "rating": 4,
+      "date": "2026-12-21T16:08:01.379000+00:00",
+      "author": "Станислав Микульчик",
+      "text": "Много горок. Особенно для ватрушек. Есть ленивая река, бассейн с волной, термы.\nИз минусов: красные коврики с ромбами против скольжения на лестничных площадках. Эти коврики впиваются в ноги. Это больно и мне за 2-3 часа подъёмов ободрало верхний слой кожи. Коврики перед каждой лестницей. А лестниц 11 штук по 10 ступеней. Замените эти коврики на приятные на ощупь и это будет лучший аквапарк Москвы. Либо организуйте тапкопровод чтобы можно было подниматься в тапках и сбрасывать их вниз.",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "hHBQjP8U7j_Es_cetJSy7SdH8mglyz",
       "rating": 5,
       "date": "2026-12-21T14:15:22.402000+00:00",
@@ -20267,15 +20276,46 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-21T18:00:15+00:00"
+      "checkedAt": "2026-12-21T22:48:25+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 18317,
-    "checkedAt": "2026-12-21T18:00:15+00:00",
+    "checkedAt": "2026-12-21T22:48:25+00:00",
     "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-21T22:48:25+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "schedule",
+        "checkedAt": "2026-12-21T22:48:25+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 18317,
+        "checkedAt": "2026-12-21T22:48:26+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-21T22:48:51+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

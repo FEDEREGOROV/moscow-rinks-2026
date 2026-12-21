@@ -2,6 +2,24 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "U91LTiwukwaXSxjIj6elTdT9jmSKRoPqb",
+      "rating": 3,
+      "date": "2026-12-21T16:12:27.741000+00:00",
+      "author": "Тимур Г.",
+      "text": "Кафе и рестораны не работают. Говорят, нет поваров. Работают только блины с километровой очередью.",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "Xrw1k_kzWnO1EdqW9J8GdT_JpWes5q",
+      "rating": 1,
+      "date": "2026-12-21T16:10:46.114000+00:00",
+      "author": "Ксения Белоусова",
+      "text": "Рестораны в павильонах больше не работают, везде неверная информация(",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "6sDYoQi8mFbUnqZCt53nvzaymabsTyf",
       "rating": 1,
       "date": "2026-12-21T09:26:59.279000+00:00",
@@ -5904,18 +5922,43 @@
   ],
   "yandexWidget": {
     "reviewCount": 624,
-    "checkedAt": "2026-12-21T18:00:09+00:00",
+    "checkedAt": "2026-12-21T22:48:17+00:00",
     "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-21T18:00:08+00:00"
+      "checkedAt": "2026-12-21T22:48:15+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-21T18:00:09+00:00"
+      "checkedAt": "2026-12-21T22:48:17+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 2,
+        "added": 2,
+        "checkedAt": "2026-12-21T22:48:15+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 5,
+        "added": 0,
+        "checkedAt": "2026-12-21T22:48:17+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 624,
+        "checkedAt": "2026-12-21T22:48:18+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
