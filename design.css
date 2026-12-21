@@ -23,7 +23,7 @@ button, input, select { font: inherit; }
   position: relative;
   z-index: 20;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   min-height: 68px;
@@ -31,6 +31,15 @@ button, input, select { font: inherit; }
   border-bottom: 1px solid var(--line);
   overflow: visible;
 }
+.primary-nav-home {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+}
+.primary-nav-home:hover { background: #e9f1f5; }
+.primary-nav-home img { display: block; }
 .primary-sections { display: flex; align-items: center; gap: 5px; }
 .primary-nav-group { position: relative; }
 .primary-nav-tab,
@@ -135,10 +144,16 @@ button, input, select { font: inherit; }
   font-weight: 700;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1000px) {
   .primary-nav.has-sections {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
+  }
+  .primary-nav-home { grid-column: 1; grid-row: 1; }
+  .primary-nav .feedback-link {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    justify-self: end;
   }
   .primary-sections { display: contents; }
   .primary-nav-group { position: static; }
@@ -171,9 +186,9 @@ button, input, select { font: inherit; }
   .primary-nav-trigger { width: 40px; }
 }
 /* Anchor a hovered menu below its row so the pointer can reach it. */
-@media (max-width: 920px) and (any-hover: hover) {
+@media (max-width: 1000px) and (any-hover: hover) {
   .primary-nav-group .primary-nav-dropdown {
-    top: calc(60px + var(--nav-row, 0) * 50px);
+    top: calc(110px + var(--nav-row, 0) * 50px);
     z-index: 1;
   }
   .primary-nav-group:nth-child(n+4) { --nav-row: 1; }

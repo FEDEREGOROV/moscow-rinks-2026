@@ -61,9 +61,21 @@
     const nav = document.createElement('nav');
     nav.className = 'primary-nav has-sections wrap';
     nav.setAttribute('aria-label', 'Главные разделы');
+    const home = document.createElement('a');
+    home.className = 'primary-nav-home';
+    home.href = 'index.html';
+    home.setAttribute('aria-label', 'На главную');
+    home.title = 'На главную';
+    const emblem = document.createElement('img');
+    emblem.src = 'parser-emblem.png';
+    emblem.alt = '';
+    emblem.width = 40;
+    emblem.height = 40;
+    home.append(emblem);
+
     const sections = document.createElement('div');
     sections.className = 'primary-sections';
-    nav.append(sections);
+    nav.append(home, sections);
 
     const reviewObject = document.getElementById('reviews-overview-object');
     const currentKeys = {
