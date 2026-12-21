@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "LfTUMCOwE57tNhtmLtsUyGKsfZefVRTh",
+      "rating": 1,
+      "date": "2026-12-20T18:17:30.333000+00:00",
+      "author": "Антон",
+      "text": "Покупали билет перед входом вместе сотрудником в 16:30, который не объяснил что у них фиксированные слоты. В итоге пока спустились и переоделись, нам сообщили что кататься мы можем только оставшиеся 15 минут до 17:00 (заплачено 2000 с человека). Подошедший менеджер ситуацию не исправил, сказал что \"подумает как найти компромисс\" и ушел пить кофе, за 10 минут так и не вернулся.",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "rXX26qkACwvrgRulnC-e2Bg4fw8XRH",
       "rating": 1,
       "date": "2026-12-20T16:15:01.790000+00:00",
@@ -5886,15 +5895,42 @@
   ],
   "yandexWidget": {
     "reviewCount": 624,
-    "checkedAt": "2026-12-21T07:31:52+00:00",
-    "change": 6
+    "checkedAt": "2026-12-21T07:51:51+00:00",
+    "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-20T19:43:13+00:00"
+      "checkedAt": "2026-12-21T07:51:49+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-20T19:43:15+00:00"
+      "checkedAt": "2026-12-21T07:51:51+00:00"
     }
-  }
+  },
+  "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "manual",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-21T07:51:49+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "manual",
+        "received": 5,
+        "added": 0,
+        "checkedAt": "2026-12-21T07:51:51+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "manual",
+        "total": 624,
+        "checkedAt": "2026-12-21T07:51:51+00:00"
+      }
+    ]
+  ]
 }

@@ -2,6 +2,42 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "CatnUjFJ2lWeTQWwvERZwIQeh6xYXQU",
+      "rating": 5,
+      "date": "2026-12-20T20:18:30.929000+00:00",
+      "author": "Инкогнито 4060",
+      "text": "Парение супер)",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "jzCUCuAu0_GayljnJiLTDs_ewctM9M7D8",
+      "rating": 4,
+      "date": "2026-12-20T19:05:30.342000+00:00",
+      "author": "Андрей Садыков",
+      "text": "Большой минус это парковка 600р в час. Ходили с внуком, ему очень понравилось)",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "-bJWGPs3s5gk6gdbBzT3A7oaGNPydYH1Z",
+      "rating": 5,
+      "date": "2026-12-20T18:56:02.134000+00:00",
+      "author": "Мария Мария",
+      "text": "Все понравилось, отличный Аквакомплекс, горки супер, ребенку понравились рыбки прилипалы. Так же понравилось платное парение, спасибо Анатолию, рассказал про баню, что, зачем и как. Понравилось, что сначала  был мягкий пар, а второй заход был пожарче.  Соки свежевыжатые на первом этаже изумительны. Рекомендую.",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "60c3--YaPpNIryYzlkfFrDDmnUE85Yc5",
+      "rating": 5,
+      "date": "2026-12-20T18:06:36.647000+00:00",
+      "author": "Оля Седова",
+      "text": "Всегда все в отличном состоянии но последний посещении вода была не настолько тёплой чтобы купаться на балконе",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "3QiM1LrJQ2xsAKpPrcKtTVZRaoejHx",
       "rating": 5,
       "date": "2026-12-20T14:27:12.406000+00:00",
@@ -20213,12 +20249,45 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-20T19:43:23+00:00"
+      "checkedAt": "2026-12-21T07:51:57+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 18317,
-    "checkedAt": "2026-12-21T07:31:52+00:00",
-    "change": 7
-  }
+    "checkedAt": "2026-12-21T07:51:57+00:00",
+    "change": 0
+  },
+  "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "manual",
+        "received": 4,
+        "added": 4,
+        "checkedAt": "2026-12-21T07:51:57+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "manual",
+        "checkedAt": "2026-12-21T07:51:57+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "manual",
+        "total": 18317,
+        "checkedAt": "2026-12-21T07:51:58+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "manual",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-21T07:52:17+00:00"
+      }
+    ]
+  ]
 }
