@@ -1,4 +1,4 @@
-"""Publish the last 30 Moscow calendar days of collected news and Instagram per featured rink."""
+"""Publish the accumulated news archive and 30 days of Instagram mentions per featured rink."""
 
 import json
 import re
@@ -98,9 +98,9 @@ def news_url(article):
     return url if parts.scheme == "https" and parts.hostname and not parts.username and not parts.password else None
 
 
-def export(snapshot):
+def export(snapshot, previous=None):
     updated = date_at(snapshot["updatedAt"])
-    cutoff = updated.date() - timedelta(days=29)
+    instagram_cutoff = updated.date() - timedelta(days=29)
     feeds = snapshot["feeds"]
     articles = {archive_key(article): article for posts in feeds.values() for article in posts}
     luzhniki_news = {archive_key(article) for article in feeds.get("luzhniki", ())}
@@ -109,10 +109,14 @@ def export(snapshot):
         key: {archive_key(article) for article in feeds.get(topic, ())}
         for key, topic in COMPETITOR_TOPICS.items()
     }
-    rinks = {key: {"news": {}, "instagram": {}} for key in NAMES}
+    saved = previous.get("rinks", {}) if previous else {}
+    rinks = {
+        key: {"news": {row["url"]: row for row in saved.get(key, {}).get("news", ())}, "instagram": {}}
+        for key in NAMES
+    }
     for identity, article in articles.items():
         when = date_at(article.get("publishedAt"))
-        if not when or not cutoff <= when.date() <= updated.date():
+        if not when or when.date() > updated.date():
             continue
         title = article.get("title") or ""
         url = news_url(article)
@@ -133,14 +137,24 @@ def export(snapshot):
         if not targets:
             continue
         row = {"url": url, "date": when.isoformat(), "source": source, "sentiment": sentiment}
-        news = {**row, "title": title, "platform": platform}
+        news = {**row, "id": identity, "title": title, "platform": platform}
+        if via:
+            news["via"] = via
+        if article.get("sourceUrl"):
+            news["sourceUrl"] = article["sourceUrl"]
         if article.get("engagement"):
             news["engagement"] = article["engagement"]
         if platform == "Instagram" and description:
             news["description"] = description
         for key in targets:
-            rinks[key]["news"][url] = news
-            if platform == "Instagram":
+            archive = rinks[key]["news"]
+            previous_engagement = archive.get(url, {}).get("engagement", {})
+            latest_engagement = news.get("engagement", {})
+            if previous_engagement or latest_engagement:
+                archive[url] = {**news, "engagement": {**previous_engagement, **latest_engagement}}
+            else:
+                archive[url] = news
+            if platform == "Instagram" and when.date() >= instagram_cutoff:
                 rinks[key]["instagram"][url] = {**row, "description": description or title}
     return {
         "updatedAt": snapshot["updatedAt"],
@@ -156,4 +170,6 @@ def export(snapshot):
 
 if __name__ == "__main__":
     snapshot = json.loads(Path("news-data.json").read_text(encoding="utf-8"))
-    Path("rink-mentions.json").write_text(json.dumps(export(snapshot), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path = Path("rink-mentions.json")
+    previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    path.write_text(json.dumps(export(snapshot, previous), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

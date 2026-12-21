@@ -14,8 +14,11 @@
   }
 
   function pageUrl(section, rink = '') {
-    const url = section === 'news' ? 'news-rinks.html' : 'reviews-overview.html';
-    return rink ? url + '?' + new URLSearchParams({rink}) : url;
+    const news = section === 'news';
+    const params = new URLSearchParams(news ? {object: 'rinks'} : {});
+    if (rink) params.set('rink', rink);
+    const url = news ? 'news.html' : 'reviews-overview.html';
+    return params.size ? url + '?' + params : url;
   }
 
   function showTabs(nav, section, selected, includeAll = false) {
@@ -33,7 +36,7 @@
 
   async function loadMentions(minimumDate) {
     const revision = minimumDate || Math.floor(Date.now() / minutes);
-    const file = 'rink-mentions.json?v=' + encodeURIComponent(revision);
+    const file = 'rink-mentions.json?archive=2&v=' + encodeURIComponent(revision);
     const minimum = Date.parse(minimumDate);
     const read = async url => {
       const response = await fetch(url, {cache: 'no-store', signal: AbortSignal.timeout(8000)});

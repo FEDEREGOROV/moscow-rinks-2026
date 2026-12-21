@@ -15,7 +15,7 @@
   let objectFilter = feed === 'luzhniki' && Object.hasOwn(topicQueries, requestedObject) ? requestedObject : 'all';
   const byId = id => document.getElementById(id);
   const rinkTabs = byId('news-rink-tabs');
-  const rink = rinkTabs ? rinkSections.selectedRink() : '';
+  const rink = feed === 'rinks' ? rinkSections.selectedRink() : '';
   const rinkName = rink ? rinkSections.venues[rink].name : '';
   const list = byId('news-list');
   if (!list) return;
@@ -260,17 +260,21 @@
   async function setData(snapshot) {
     if (!isNewsSnapshot(snapshot)) throw Error('Неверный формат ленты');
     let rinkArticles;
-    if (rink) {
+    if (feed === 'rinks') {
       const projection = await rinkSections.loadMentions(snapshot.updatedAt);
-      const rows = projection.rinks[rink]?.news;
-      if (!Array.isArray(rows)) throw new Error('Выгрузка катка недоступна.');
       const originalByUrl = new Map(Object.values(snapshot.feeds).flat()
-        .filter(article => article?.url).map(article => [article.url, article]));
-      rinkArticles = rows.map(row => {
-        const original = originalByUrl.get(row.url);
-        return {...original, ...row, id: original?.id || row.url,
-          via: original?.via || row.platform, publishedAt: row.date};
-      });
+        .filter(article => article?.url).map(article => [archiveUrlKey(article.url), article]));
+      const archived = rink ? projection.rinks[rink]?.news
+        : Object.values(projection.rinks).flatMap(venue => venue.news || []);
+      if (!Array.isArray(archived)) throw new Error('Выгрузка катка недоступна.');
+      const byUrl = new Map((rink ? [] : snapshot.feeds.rinks).map(article => [archiveUrlKey(article.url), article]));
+      for (const row of archived) {
+        const key = archiveUrlKey(row.url);
+        const original = originalByUrl.get(key);
+        byUrl.set(key, {...original, ...row, id: original?.id || row.id || row.url,
+          via: original?.via || row.via || row.platform, publishedAt: row.date});
+      }
+      rinkArticles = [...byUrl.values()];
     }
     lastSnapshot = snapshot;
     lastSnapshotAt = snapshot.updatedAt;
@@ -362,13 +366,10 @@
       else link.removeAttribute('aria-current');
     }
     if (objectFilters) objectFilters.hidden = feed !== 'luzhniki';
-    if (rinkTabs) rinkSections.showTabs(rinkTabs, 'news', rink, true);
-    if (rinkName) {
-      byId('news-content').querySelector('.news-heading h1').textContent = rinkName + ' в новостях';
-      byId('news-content').querySelector('.news-heading p').textContent = 'Публикации за последние 30 дней';
-    }
+    rinkTabs.hidden = feed !== 'rinks';
+    if (!rinkTabs.hidden) rinkSections.showTabs(rinkTabs, 'news', rink, true);
     document.title = rinkName ? 'Новости · ' + rinkName : `Новости ${topicLabels[feed]}`;
-    list.setAttribute('aria-label', `Публикации ${topicLabels[feed]}`);
+    list.setAttribute('aria-label', rinkName ? 'Публикации · ' + rinkName : `Публикации ${topicLabels[feed]}`);
   }
 
   function updateObjectButtons() {
@@ -415,6 +416,12 @@
     if (instagram) row.append(element('p', 'instagram-description', item.description || item.title));
     row.append(link, details);
     return row;
+  }
+
+  function archiveUrlKey(url) {
+    if (!isInstagramPublication(url)) return url;
+    const [, , shortcode] = new URL(url).pathname.split('/');
+    return 'instagram:' + shortcode;
   }
 
   function isInstagramPublication(value) {
