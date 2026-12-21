@@ -1,8 +1,30 @@
 {
-  "updatedAt": "2026-12-21T12:29:17Z",
+  "updatedAt": "2026-12-21T12:30:33Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://www.woman.ru/news/sovmeshaem-priyatnoe-s-poleznym-chekap-na-katke-v-luzhnikakh-id76843967/",
+          "date": "2026-12-21T14:35:38+03:00",
+          "source": "WOMAN.RU",
+          "sentiment": "neutral",
+          "id": "30b7cd747a4f7612928e",
+          "title": "Совмещаем приятное с полезным: чекап на катке в «Лужниках»",
+          "platform": "sites",
+          "via": "WOMAN.RU RSS",
+          "sourceUrl": "https://www.woman.ru/"
+        },
+        {
+          "url": "https://bekasovo-smi.ru/posts/6507",
+          "date": "2026-12-21T14:17:09+03:00",
+          "source": "Бекасовский вестникъ",
+          "sentiment": "neutral",
+          "id": "0465194c1be2108f2f64",
+          "title": "Ледяное сияние любви",
+          "platform": "sites",
+          "via": "Бекасовский вестникъ RSS",
+          "sourceUrl": "https://bekasovo-smi.ru/"
+        },
         {
           "url": "https://max.ru/luzhniki_life/AaKYRed6P6A",
           "date": "2026-12-21T14:04:07+03:00",
