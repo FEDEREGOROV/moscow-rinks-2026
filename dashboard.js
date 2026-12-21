@@ -28,6 +28,7 @@
   let customRange;
   let refreshStartedAt = 0;
   let refreshPending = false;
+  let collectionLoad = Promise.resolve();
   let visitorRequest;
   const emptyRow = {total: 0, negative: 0, neutral: 0, positive: 0, views: 0, withViews: 0};
 
@@ -113,6 +114,19 @@
     return {...totals, series, from: archive.from || range.from, through, coveredUntil};
   }
 
+  function chartSeries(summary, range) {
+    if (!summary) return [];
+    const from = range.days > 365 && range.from < summary.from ? summary.from : range.from;
+    const to = range.days > 365 && range.to > summary.through ? summary.through : range.to;
+    const length = (Date.parse(to) - Date.parse(from)) / dayMS + 1;
+    return Array.from({length}, (_, index) => {
+      const date = shift(from, index);
+      const row = summary.series[date];
+      const covered = date >= summary.from && summary.coveredUntil && date < summary.coveredUntil;
+      return {date, row: row || emptyRow, known: covered || Boolean(row)};
+    });
+  }
+
   function renderChart(host, summary, range, reviews) {
     host.hidden = !summary;
     if (!summary) return;
@@ -124,15 +138,7 @@
     const previousScroll = viewport.scrollLeft;
     const selectedDay = previousKey === key ? chart.querySelector('[aria-pressed="true"]')?.dataset.day : null;
     const activeDay = chart.contains(document.activeElement) ? document.activeElement.dataset.day : '';
-    const from = range.days > 365 && range.from < summary.from ? summary.from : range.from;
-    const to = range.days > 365 && range.to > summary.through ? summary.through : range.to;
-    const length = (Date.parse(to) - Date.parse(from)) / dayMS + 1;
-    const series = Array.from({length}, (_, index) => {
-      const date = shift(from, index);
-      const row = summary.series[date];
-      const covered = date >= summary.from && summary.coveredUntil && date < summary.coveredUntil;
-      return {date, row: row || emptyRow, known: covered || Boolean(row)};
-    });
+    const series = chartSeries(summary, range);
     const peak = Math.max(0, ...series.map(({row}) => row.total));
     const step = Math.max(1, Math.ceil(peak / 4));
     const scale = 4 * step;
@@ -182,7 +188,7 @@
       plot.append(button);
     }
     chart.dataset.range = key;
-    chart.style.setProperty('--days', length);
+    chart.style.setProperty('--days', series.length);
     chart.replaceChildren(axis, plot);
     viewport.scrollLeft = previousKey === key ? previousScroll : viewport.scrollWidth;
     activeButton?.focus({preventScroll: true});
@@ -256,11 +262,18 @@
     renderChart(chart, summary, range, reviews);
   }
 
-  function getRange() {
-    const days = Number(presets.find(input => input.checked)?.value || 7);
-    if (customRange) return customRange;
+  function presetRange(days) {
     const to = shift(day(Date.now()), -1);
     return {from: shift(to, 1 - days), to, days};
+  }
+
+  function getRange() {
+    return customRange || presetRange(Number(presets.find(input => input.checked)?.value || 7));
+  }
+
+  function rangeLabel(range) {
+    const from = label(range.from, range.from.slice(0, 4) === range.to.slice(0, 4) ? shortDate : longDate);
+    return range.from === range.to ? label(range.to, longDate) : `${from} — ${label(range.to, longDate)}`;
   }
 
   function rangeKey(range) {
@@ -283,8 +296,7 @@
 
   function render() {
     const range = getRange();
-    const from = label(range.from, range.from.slice(0, 4) === range.to.slice(0, 4) ? shortDate : longDate);
-    const period = `${from} — ${label(range.to, longDate)}`;
+    const period = rangeLabel(range);
     for (const periodLabel of periodLabels) periodLabel.textContent = period;
     for (const item of blocks) {
       const {scope, block, newsMetrics, reviewMetrics} = item;
@@ -304,6 +316,19 @@
     renderVisitors(range);
   }
 
+  async function fetchVisitors(range, signal) {
+    const password = sessionStorage.getItem('luzhniki-market-password-v1');
+    const endpoint = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/metrica' : '/api/metrica';
+    const headers = legacySite ? {'X-Luzhniki-Password': password || ''} : {};
+    const query = new URLSearchParams({report: 'visitors', from: range.from, to: range.to});
+    const data = await json(endpoint + '?' + query, {
+      headers, signal: AbortSignal.any([signal, AbortSignal.timeout(18500)])
+    });
+    if (String(data.counterId) !== '114182652' || data.from !== range.from || data.to !== range.to
+      || !Number.isFinite(data.visitors) || data.visitors < 0) throw Error('Неверная сводка Метрики');
+    return data;
+  }
+
   async function refreshVisitors(range) {
     if (document.documentElement.classList.contains('access-locked')) return;
     const key = rangeKey(range);
@@ -312,16 +337,8 @@
     const controller = new AbortController();
     const request = {key, controller};
     visitorRequest = request;
-    const password = sessionStorage.getItem('luzhniki-market-password-v1');
-    const endpoint = legacySite ? 'https://luzhniki-feedback-api.darkvxdbxn.chatgpt.site/api/metrica' : '/api/metrica';
-    const headers = legacySite ? {'X-Luzhniki-Password': password || ''} : {};
-    const query = new URLSearchParams({report: 'visitors', from: range.from, to: range.to});
     try {
-      const data = await json(endpoint + '?' + query, {
-        headers, signal: AbortSignal.any([controller.signal, AbortSignal.timeout(18500)])
-      });
-      if (String(data.counterId) !== '114182652' || data.from !== range.from || data.to !== range.to
-        || !Number.isFinite(data.visitors) || data.visitors < 0) throw Error('Неверная сводка Метрики');
+      const data = await fetchVisitors(range, controller.signal);
       if (visitorRequest === request) state.visitors = {key, data};
     } catch {
       if (visitorRequest === request) {
@@ -351,13 +368,14 @@
       }
       render();
     }
-    await Promise.all([
+    collectionLoad = Promise.all([
       update(snapshot('dashboard-news.json').then(data => {
         if (!data.scopes || !day(data.updatedAt)) throw Error('Неверная сводка новостей');
         return data;
       }), state, 'news'),
       ...Object.entries(archives).map(([key, path]) => update(snapshot(path).then(reviewArchive), state.reviews, key))
     ]);
+    await collectionLoad;
     $('dashboard-refresh-status').textContent = partial
       ? 'Часть источников недоступна' : 'Проверено ' + label(new Date().toISOString(), dateTime);
     refreshPending = false;
@@ -405,6 +423,122 @@
       refreshVisitors(getRange());
     });
   }
+  function setupReportExport() {
+    const dialog = $('dashboard-export');
+    const form = $('dashboard-export-form');
+    const apply = $('dashboard-export-apply');
+    const status = $('dashboard-export-status');
+    const dates = $('dashboard-export-dates');
+    const from = $('dashboard-export-from');
+    const to = $('dashboard-export-to');
+    const buttons = [...dialog.querySelectorAll('[data-report-format]')];
+    const periodInputs = [...dialog.querySelectorAll('[name="report-days"]')];
+    let request;
+    let prepared;
+
+    const disableDownloads = disabled => buttons.forEach(button => { button.disabled = disabled; });
+    const selection = () => periodInputs.find(input => input.checked).value;
+
+    function reset() {
+      request?.abort();
+      request = null;
+      prepared = null;
+      apply.disabled = false;
+      disableDownloads(true);
+      status.textContent = '';
+      from.setCustomValidity('');
+    }
+
+    function showCustomDateInputs() {
+      const custom = selection() === 'custom';
+      dates.hidden = !custom;
+      from.disabled = to.disabled = !custom;
+    }
+
+    $('dashboard-export-open').addEventListener('click', () => {
+      const range = getRange();
+      const value = customRange ? 'custom' : String(range.days);
+      reset();
+      for (const input of periodInputs) input.checked = input.value === value;
+      from.max = to.max = day(Date.now());
+      from.value = range.from;
+      to.value = range.to;
+      showCustomDateInputs();
+      dialog.showModal();
+    });
+
+    $('dashboard-export-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', reset);
+    for (const input of periodInputs) input.addEventListener('change', () => {
+      reset();
+      showCustomDateInputs();
+    });
+    for (const input of [from, to]) input.addEventListener('input', reset);
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const custom = selection() === 'custom';
+      if (custom && from.value > to.value) {
+        from.setCustomValidity('Начальная дата должна быть раньше конечной или совпадать с ней.');
+        from.reportValidity();
+        return;
+      }
+      const range = custom ? {
+        from: from.value, to: to.value, days: (Date.parse(to.value) - Date.parse(from.value)) / dayMS + 1
+      } : presetRange(Number(selection()));
+      reset();
+      apply.disabled = true;
+      status.textContent = 'Готовим отчёт…';
+      const controller = new AbortController();
+      request = controller;
+      const cached = state.visitors?.key === rangeKey(range) ? state.visitors.data : null;
+      const [traffic] = await Promise.all([
+        cached || fetchVisitors(range, controller.signal).catch(() => null),
+        collectionLoad
+      ]);
+      if (request !== controller) return;
+      request = null;
+      apply.disabled = false;
+      const reports = Object.entries(rinks).map(([scope, name]) => {
+        const news = newsSummary(scope, range);
+        const reviews = reviewSummary(scope, range);
+        return {name, news, reviews, newsDays: chartSeries(news, range), reviewDays: chartSeries(reviews, range)};
+      });
+      if (!traffic && reports.every(report => !report.news && !report.reviews)) {
+        status.textContent = 'За выбранный период нет данных для отчёта.';
+        return;
+      }
+      prepared = {range, traffic, rinks: reports, period: rangeLabel(range), createdAt: new Date().toISOString()};
+      status.textContent = rangeLabel(range);
+      disableDownloads(false);
+    });
+
+    for (const button of buttons) button.addEventListener('click', async () => {
+      const report = prepared;
+      if (!report) return;
+      disableDownloads(true);
+      const format = button.dataset.reportFormat;
+      status.textContent = format === 'docx' ? 'Готовим Word…' : 'Готовим PDF…';
+      try {
+        const {exportReport} = await import('./dashboard-export.js?v=2');
+        const file = await exportReport(report, format);
+        if (prepared !== report) return;
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `Отчёт по каткам ${report.range.from} — ${report.range.to}.${format}`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 20000);
+        status.textContent = rangeLabel(report.range);
+      } catch {
+        if (prepared === report) status.textContent = 'Не удалось создать файл. Попробуйте ещё раз.';
+      } finally {
+        if (prepared === report) disableDownloads(false);
+      }
+    });
+  }
+
+  setupReportExport();
   document.addEventListener('access-unlocked', () => refreshVisitors(getRange()), {once: true});
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && Date.now() - refreshStartedAt >= refreshEvery) refresh();

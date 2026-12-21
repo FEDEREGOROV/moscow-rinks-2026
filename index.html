@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=41">
-  <link rel="stylesheet" href="dashboard.css?v=8">
+  <link rel="stylesheet" href="dashboard.css?v=9">
   <script src="section-nav.js?v=15" defer></script>
-  <script src="dashboard.js?v=8" defer></script>
+  <script src="dashboard.js?v=9" defer></script>
 </head>
 <body>
   <a class="skip" href="#dashboard">К сводке</a>
@@ -33,6 +33,7 @@
         <p id="dashboard-refresh-status" class="dashboard-compare" role="status">Загрузка данных…</p>
       </div>
       <div class="dashboard-controls">
+        <button type="button" class="dashboard-export-open" id="dashboard-export-open" aria-haspopup="dialog">Скачать отчёт</button>
         <fieldset>
           <legend>Период</legend>
           <div class="dashboard-segment dashboard-presets">
@@ -81,6 +82,34 @@
     <div id="dashboard-rink-list"></div>
 
   </main>
+
+  <dialog id="dashboard-export" class="dashboard-export" aria-labelledby="dashboard-export-title">
+    <header class="dashboard-export-header">
+      <h2 id="dashboard-export-title">Скачать отчёт</h2>
+      <button type="button" id="dashboard-export-close" aria-label="Закрыть">×</button>
+    </header>
+    <form id="dashboard-export-form">
+      <fieldset>
+        <legend>Период отчёта</legend>
+        <div class="dashboard-export-periods">
+          <label><input type="radio" name="report-days" value="7" checked><span>7 дней</span></label>
+          <label><input type="radio" name="report-days" value="14"><span>14 дней</span></label>
+          <label><input type="radio" name="report-days" value="30"><span>30 дней</span></label>
+          <label><input type="radio" name="report-days" value="custom"><span>Выбрать даты</span></label>
+        </div>
+      </fieldset>
+      <div class="dashboard-export-dates" id="dashboard-export-dates" hidden>
+        <label>С <input type="date" id="dashboard-export-from" aria-label="Начальная дата отчёта" required disabled></label>
+        <label>По <input type="date" id="dashboard-export-to" aria-label="Конечная дата отчёта" required disabled></label>
+      </div>
+      <button type="submit" class="dashboard-export-apply" id="dashboard-export-apply">Применить</button>
+    </form>
+    <p class="dashboard-export-status" id="dashboard-export-status" role="status"></p>
+    <div class="dashboard-export-actions">
+      <button type="button" data-report-format="docx" disabled>Скачать Word</button>
+      <button type="button" data-report-format="pdf" disabled>Скачать PDF</button>
+    </div>
+  </dialog>
 
   <template id="dashboard-rink-template">
     <article class="dashboard-rink">
