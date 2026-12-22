@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T18:01:40Z",
+  "updatedAt": "2026-12-22T19:01:47Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -27807,6 +27807,28 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaU9SV3ZkQWRuNHR2T0hWU1p4OHRmNkkybWVLakJuSDRKTElQQ0NTNFAtRC1zbU9XRHhkYjFKSUkwY2ZNWlhxd0x0SUVhMG1jcVo5eU1WdmlxV2k3bVdKdW94MDd2UmJXTXIwR3FzcVU4LWVrMlZzcndnMEZUNUNja2hBRzEydDR1TUprcWhsamh4MWNvakE?oc=5",
+          "date": "2026-12-22T21:56:05+03:00",
+          "source": "ВФокусе Mail",
+          "sentiment": "neutral",
+          "id": "eaeec99a3959b6af1858",
+          "title": "Гостей катка на ВДНХ угощают трдельниками и грогом",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://vfokuse.mail.ru"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9ZUnY2R25LMnhFQ216ZmdIUnM2b2c2ejgyX3cyaDdueWMyRklmQ05Jcm10cmtVZF9VaTVyRkxIWV9NNFpfT1JkNlVQWTJITVo0SkhPSTRDeE4yVU16N0o0YUVCakNXUU0?oc=5",
+          "date": "2026-12-22T21:51:03+03:00",
+          "source": "FashionTime",
+          "sentiment": "neutral",
+          "id": "bef1d5d919553a6e45ca",
+          "title": "Зима мягче вместе с MOON: бренд открыл пространство комфорта на катке ВДНХ",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.fashiontime.ru"
+        },
         {
           "url": "https://t.me/vdnh_moscow/24939",
           "date": "2026-12-22T20:11:27+03:00",
