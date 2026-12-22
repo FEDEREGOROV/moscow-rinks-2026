@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T06:28:38Z",
+  "updatedAt": "2026-12-22T06:34:13Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -26104,6 +26104,36 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/moysportrayon/4410",
+          "date": "2026-12-22T09:00:50+03:00",
+          "source": "Мой спортивный район · Telegram @moysportrayon",
+          "sentiment": "neutral",
+          "id": "409afe3fd22fc52712aa",
+          "title": "🤩 16:15, 17:30, 18:45 — Катание на коньках (10+) 🤩 19:00 — Йога на ВДНХ (16+) 🤩 19:00 — Йога в «Место встречи \"София\"» (16+) 🤩 19:00 — Фитнес (18+) 🤩 19:30, 20:00, 20:45 — Катание на коньках (18+) Записаться на тренировк…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moysportrayon",
+          "engagement": {
+            "views": 340,
+            "reactions": 7
+          }
+        },
+        {
+          "url": "https://t.me/mscculture/39375",
+          "date": "2026-12-22T08:55:12+03:00",
+          "source": "Куда сходить в Москве · Telegram @mscculture",
+          "sentiment": "neutral",
+          "id": "50725986f4d30dfe8624",
+          "title": "Сегодня на катке ВДНХ отметят День российского хоккея. С 18:00 до 21:00 на катке состоится автограф- и фотосессия с известными хоккеистами и блогерами, а также интеллектуальная викторина с памятными призами. 🕐 22 декабря…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscculture",
+          "engagement": {
+            "views": 487,
+            "reactions": 2
+          }
+        },
+        {
           "url": "https://t.me/mscculture/39373",
           "date": "2026-12-21T21:00:39+03:00",
           "source": "Куда сходить в Москве · Telegram @mscculture",
@@ -35626,6 +35656,21 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://t.me/anna_perelmut/14042",
+          "date": "2026-12-22T09:20:23+03:00",
+          "source": "Перельмут Анна · Telegram @anna_perelmut",
+          "sentiment": "positive",
+          "id": "b9beccbc4319deed1b4f",
+          "title": "Вчера мы с Соней ходили на ГУМ-каток. Десятый год подряд. ❤️ За эти десять лет наша традиция немного трансформировалась. Раньше после катка мы обязательно ели пирожные макарон в Ladurée, которого теперь, к сожалению, в М…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/anna_perelmut",
+          "engagement": {
+            "views": 51,
+            "reactions": 13
+          }
+        },
         {
           "url": "https://max.ru/tadamfree/AaKZxXG6KQw",
           "date": "2026-12-21T21:03:03+03:00",
