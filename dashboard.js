@@ -31,6 +31,8 @@
   let collectionLoad = Promise.resolve();
   let visitorRequest;
   const emptyRow = {total: 0, negative: 0, neutral: 0, positive: 0, views: 0, withViews: 0};
+  const publisherCollator = new Intl.Collator('ru');
+  const reviewProviders = {yandex: 'Яндекс Карты', '2gis': '2ГИС'};
 
   function element(tag, value = '', className = '') {
     const node = document.createElement(tag);
@@ -70,12 +72,28 @@
     const group = state.news?.scopes?.[scope];
     if (!group || !group.from || range.to < group.from || range.from > day(state.news.updatedAt)) return null;
     const totals = {...emptyRow};
+    const platforms = new Map();
+    const publishers = new Map();
     for (const [date, row] of Object.entries(group.days)) {
       if (date < range.from || date > range.to) continue;
       for (const key of Object.keys(totals)) totals[key] += row[key] || 0;
+      for (const [platform, count] of Object.entries(row.platforms || {})) {
+        platforms.set(platform, (platforms.get(platform) || 0) + count);
+      }
+      for (const [id, stats] of Object.entries(row.publishers || {})) {
+        if (!publishers.has(id)) publishers.set(id, {name: stats.name, platform: stats.platform, ...emptyRow});
+        const entry = publishers.get(id);
+        for (const key of Object.keys(emptyRow)) entry[key] += stats[key] || 0;
+      }
     }
     const through = day(state.news.updatedAt);
-    return {...totals, series: group.days, from: group.from, through, coveredUntil: through};
+    const breakdown = [...platforms].sort((a, b) => b[1] - a[1] || publisherCollator.compare(a[0], b[0]));
+    const sources = breakdown.length ? 'Площадки · ' + breakdown.map(([platform, count]) =>
+      platform + ' ' + number.format(count)).join(' · ') : '';
+    const ranking = [...publishers.values()].sort((a, b) => b.total - a.total
+      || (b.withViews ? b.views : -1) - (a.withViews ? a.views : -1)
+      || publisherCollator.compare(a.name, b.name)).slice(0, 10);
+    return {...totals, series: group.days, from: group.from, through, coveredUntil: through, sources, ranking};
   }
 
   function reviewArchive(archive) {
@@ -86,12 +104,12 @@
       if (!date) continue;
       const key = JSON.stringify([review.provider, review.review_id || [review.author, date, review.rating, review.text]]);
       const rating = Number(review.rating);
-      rows.set(key, {date, rating: rating >= 1 && rating <= 5 ? rating : null});
+      rows.set(key, {date, provider: review.provider, rating: rating >= 1 && rating <= 5 ? rating : null});
     }
     const checks = Object.values(archive.sources || {}).map(row => row.checkedAt).filter(value => day(value)).sort();
     const records = [...rows.values()];
     const from = records.reduce((oldest, row) => !oldest || row.date < oldest ? row.date : oldest, null);
-    return {rows: records, from, checkedAt: checks.at(-1), oldestCheck: checks[0]};
+    return {rows: records, from, checkedAt: checks.at(-1), oldestCheck: checks[0], providerChecks: archive.sources || {}};
   }
 
   function reviewSummary(key, range) {
@@ -100,7 +118,8 @@
       || (archive.checkedAt && day(archive.checkedAt) < range.from)) return null;
     const series = {};
     const totals = {total: 0, negative: 0, neutral: 0, positive: 0};
-    for (const {date, rating} of archive.rows) {
+    const counts = {};
+    for (const {date, rating, provider} of archive.rows) {
       if (date < range.from || date > range.to) continue;
       const row = series[date] ||= {...emptyRow};
       const tone = rating === null ? 'neutral' : rating <= 3 ? 'negative' : 'positive';
@@ -108,10 +127,19 @@
       row[tone]++;
       totals.total++;
       totals[tone]++;
+      const key = Object.hasOwn(reviewProviders, provider) ? provider : 'unknown';
+      counts[key] = (counts[key] || 0) + 1;
     }
     const coveredUntil = day(archive.oldestCheck);
     const through = day(archive.checkedAt) || range.to;
-    return {...totals, series, from: archive.from || range.from, through, coveredUntil};
+    const breakdown = Object.entries(reviewProviders).map(([provider, name]) => {
+      const checked = day(archive.providerChecks[provider]?.checkedAt);
+      const count = counts[provider] ?? (checked && range.to < checked ? 0 : null);
+      return name + ' ' + (count === null ? '—' : number.format(count));
+    });
+    if (counts.unknown) breakdown.push('Источник не указан ' + number.format(counts.unknown));
+    const sources = 'Источники отзывов · ' + breakdown.join(' · ');
+    return {...totals, series, from: archive.from || range.from, through, coveredUntil, sources};
   }
 
   function chartSeries(summary, range) {
@@ -242,6 +270,21 @@
   const blocks = createRinkBlocks();
   const periodLabels = [$('dashboard-range'), ...document.querySelectorAll('[data-dashboard-range]')];
 
+  function renderNewsRanking(block, summary) {
+    const panel = block.querySelector('[data-news-ranking]');
+    const rows = summary?.ranking || [];
+    panel.hidden = !rows.length;
+    panel.querySelector('tbody').replaceChildren(...rows.map(publisher => {
+      const row = element('tr');
+      const name = element('th', publisher.name);
+      name.scope = 'row';
+      const fields = ['total', 'views', 'positive', 'negative', 'neutral'];
+      row.append(name, element('td', publisher.platform),
+        ...fields.map(field => element('td', metricValue(publisher, field))));
+      return row;
+    }));
+  }
+
   function renderReport(item, kind, source, range, summary) {
     const {block} = item;
     const chart = block.querySelector('[data-chart="' + kind + '"]');
@@ -249,6 +292,9 @@
     chart.source = source;
     chart.range = rangeKey(range);
     const reviews = kind === 'reviews';
+    const sources = block.querySelector('[data-' + kind + '-sources]');
+    sources.textContent = summary?.sources || (reviews ? 'Источники отзывов · Яндекс Карты и 2ГИС' : '');
+    if (!reviews && item.scope === 'luzhniki') renderNewsRanking(block, summary);
     for (const cell of block.querySelectorAll('[data-' + kind + ']')) {
       const field = cell.dataset[kind];
       cell.textContent = metricValue(summary, field);
@@ -370,6 +416,9 @@
     }
     collectionLoad = Promise.all([
       update(snapshot('dashboard-news.json').then(data => {
+        const firstDay = Object.values(data.scopes?.luzhniki?.days || {})[0];
+        return legacySite && firstDay && !firstDay.platforms ? json('dashboard-news.json').catch(() => data) : data;
+      }).then(data => {
         if (!data.scopes || !day(data.updatedAt)) throw Error('Неверная сводка новостей');
         return data;
       }), state, 'news'),
@@ -502,7 +551,7 @@
       const reports = Object.entries(rinks).map(([scope, name]) => {
         const news = newsSummary(scope, range);
         const reviews = reviewSummary(scope, range);
-        return {name, news, reviews, newsDays: chartSeries(news, range), reviewDays: chartSeries(reviews, range)};
+        return {scope, name, news, reviews, newsDays: chartSeries(news, range), reviewDays: chartSeries(reviews, range)};
       });
       if (!traffic && reports.every(report => !report.news && !report.reviews)) {
         status.textContent = 'За выбранный период нет данных для отчёта.';
@@ -520,7 +569,7 @@
       const format = button.dataset.reportFormat;
       status.textContent = format === 'docx' ? 'Готовим Word…' : 'Готовим PDF…';
       try {
-        const {exportReport} = await import('./dashboard-export.js?v=2');
+        const {exportReport} = await import('./dashboard-export.js?v=3');
         const file = await exportReport(report, format);
         if (prepared !== report) return;
         const url = URL.createObjectURL(file);

@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=41">
-  <link rel="stylesheet" href="dashboard.css?v=10">
+  <link rel="stylesheet" href="dashboard.css?v=11">
   <script src="section-nav.js?v=16" defer></script>
-  <script src="dashboard.js?v=9" defer></script>
+  <script src="dashboard.js?v=10" defer></script>
 </head>
 <body>
   <a class="skip" href="#dashboard">К сводке</a>
@@ -127,6 +127,7 @@
           <div class="dashboard-section-label"><h3>Новости</h3><span data-dashboard-range></span></div>
           <a data-news-link>К публикациям</a>
         </div>
+        <p class="dashboard-muted dashboard-source-caption" data-news-sources></p>
         <div class="news-stats dashboard-daily-chart" data-chart="news">
           <div class="news-stats-viewport"><div class="news-stats-chart"></div></div>
           <p class="news-stats-detail" hidden></p>
@@ -145,6 +146,19 @@
           </table>
         </div>
         <p class="dashboard-muted" data-news-status>Загрузка публикаций…</p>
+        <section class="dashboard-source-ranking" data-news-ranking hidden>
+          <h4>Рейтинг новостных источников</h4>
+          <div class="dashboard-comparison-scroll" tabindex="0" role="region" aria-label="Рейтинг новостных источников">
+            <table aria-label="До десяти источников по числу публикаций">
+              <thead>
+                <tr><th scope="col">Источник</th><th scope="col">Площадка</th>
+                  <th scope="col">Публикации</th><th scope="col">Просмотры</th>
+                  <th scope="col">Позитивные</th><th scope="col">Негативные</th><th scope="col">Нейтральные</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
       </section>
 
       <section class="dashboard-report">
@@ -152,6 +166,7 @@
           <div class="dashboard-section-label"><h3>Отзывы</h3><span data-dashboard-range></span></div>
           <a data-reviews-link>К отзывам</a>
         </div>
+        <p class="dashboard-muted dashboard-source-caption" data-reviews-sources></p>
         <div class="news-stats dashboard-daily-chart" data-chart="reviews">
           <div class="news-stats-viewport"><div class="news-stats-chart"></div></div>
           <p class="news-stats-detail" hidden></p>

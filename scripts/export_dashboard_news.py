@@ -2,14 +2,15 @@
 
 import json
 import re
+from datetime import timedelta
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
 if __package__:
-    from .export_rink_mentions import date_at, news_url
+    from .export_rink_mentions import SOCIAL, date_at, news_url
 else:
-    from export_rink_mentions import date_at, news_url
+    from export_rink_mentions import SOCIAL, date_at, news_url
 
 
 TOPICS = {
@@ -41,11 +42,80 @@ def publication_key(url):
     return host, path, parts.query if host not in {"vk", "t.me", "instagram.com"} else ""
 
 
-def series(articles, updated):
+MOSCOW_NEWS_HOST = "msk-news.net"
+MOSCOW_NEWS_MIRRORS = {MOSCOW_NEWS_HOST, "moskva-news.ru", "msknews77.ru"}
+SPECIAL_PLATFORMS = {"Дзен": "Дзен", "Форум": "Форумы", "Блог": "Блоги"}
+COUNTS = {"total": 0, "negative": 0, "neutral": 0, "positive": 0, "views": 0, "withViews": 0}
+
+
+def source_host(article):
+    return (urlsplit(article.get("sourceUrl") or "").hostname or "").removeprefix("www.")
+
+
+def merge_moscow_mirrors(articles):
+    retained = []
+    stories = {}
+    for article in articles:
+        domain = source_host(article)
+        when = date_at(article.get("publishedAt") or article.get("date"))
+        if domain not in MOSCOW_NEWS_MIRRORS or not when:
+            retained.append(article)
+            continue
+        key = " ".join((article.get("title") or "").casefold().replace("ё", "е").split())
+        matches = stories.setdefault(key, [])
+        match = next(((index, domains) for index, timestamp, domains in matches
+                      if domain not in domains and abs(when - timestamp) <= timedelta(minutes=15)), None)
+        if match is None:
+            matches.append((len(retained), when, {domain}))
+            retained.append(article)
+            continue
+        index, domains = match
+        domains.add(domain)
+        previous = publication_key(retained[index]["url"])[0]
+        current = publication_key(article["url"])[0]
+        if current == MOSCOW_NEWS_HOST or (current in MOSCOW_NEWS_MIRRORS and previous not in MOSCOW_NEWS_MIRRORS):
+            retained[index] = article
+    return retained
+
+
+def source_details(article, profiles):
+    via = article.get("via") or article.get("platform")
+    address = article.get("sourceUrl") or ""
+    host = source_host(article)
+    name = article.get("source") or host or "Источник не указан"
+    if via in SOCIAL:
+        key = social_address(address)
+        profile = profiles.get((via, key)) if key else None
+        name = re.sub(r"\s+·\s+(?:Telegram|VK|Instagram|MAX)(?:\s+@[^\s]+)?$", "", name)
+        return via, f"{via}:{profile or key or name}", name
+    platform = SPECIAL_PLATFORMS.get(via, "СМИ и сайты")
+    if host in MOSCOW_NEWS_MIRRORS:
+        host = MOSCOW_NEWS_HOST
+    key = address.rstrip("/") if via in SPECIAL_PLATFORMS else host
+    return platform, f"{platform}:{key or name}", name
+
+
+def social_address(value):
+    path = urlsplit(value).path.strip("/").removeprefix("s/").split("/")[0].lower()
+    return path
+
+
+def record(row, article):
+    row["total"] += 1
+    tone = article.get("sentiment")
+    row[tone if tone in {"negative", "positive"} else "neutral"] += 1
+    views = (article.get("engagement") or {}).get("views")
+    if type(views) in (int, float) and views >= 0:
+        row["views"] += views
+        row["withViews"] += 1
+
+
+def series(articles, updated, profiles, *, ranking=False):
     rows = {}
     seen = set()
     first = None
-    for article in sorted(articles, key=lambda row: row.get("publishedAt") or row.get("date") or "", reverse=True):
+    ordered = sorted(articles, key=lambda row: row.get("publishedAt") or row.get("date") or "", reverse=True)
+    for article in merge_moscow_mirrors(ordered):
         when = date_at(article.get("publishedAt") or article.get("date"))
         url = news_url(article)
         if not when or not url or not article.get("title"):
@@ -56,16 +126,14 @@ def series(articles, updated):
             continue
         first = day if first is None else min(day, first)
         seen.add(key)
-        row = rows.setdefault(day.isoformat(), {key: 0 for key in
-            ("total", "negative", "neutral", "positive", "views", "withViews")})
-        row.setdefault("topics", Counter())
-        row["total"] += 1
-        tone = article.get("sentiment")
-        row[tone if tone in {"negative", "positive"} else "neutral"] += 1
-        views = (article.get("engagement") or {}).get("views")
-        if type(views) in (int, float) and views >= 0:
-            row["views"] += views
-            row["withViews"] += 1
+        row = rows.setdefault(day.isoformat(), {**COUNTS, "topics": Counter(), "platforms": Counter()})
+        record(row, article)
+        platform, publisher_id, publisher_name = source_details(article, profiles)
+        row["platforms"][platform] += 1
+        if ranking:
+            publishers = row.setdefault("publishers", {})
+            publisher = publishers.setdefault(publisher_id, {"name": publisher_name, "platform": platform, **COUNTS})
+            record(publisher, article)
         text = f'{article["title"]} {article.get("description") or ""}'
         topic = next((name for name, pattern in PATTERNS if pattern.search(text)), None)
         if topic:
@@ -77,8 +145,13 @@ def export(snapshot, archives):
     updated = date_at(snapshot["updatedAt"])
     feeds = {"all": snapshot["feeds"]["luzhniki"]}
     feeds.update({key: value["news"] for key, value in archives["rinks"].items()})
+    profiles = {
+        (source["type"], social_address(source["url"])): profile
+        for source in snapshot.get("sources", ())
+        if source.get("type") in SOCIAL and (profile := (source.get("audience") or {}).get("profileId"))
+    }
     return {"updatedAt": snapshot["updatedAt"], "fullUpdatedAt": snapshot.get("fullUpdatedAt"),
-            "scopes": {key: series(rows, updated) for key, rows in feeds.items()}}
+            "scopes": {key: series(rows, updated, profiles, ranking=key == "luzhniki") for key, rows in feeds.items()}}
 
 
 if __name__ == "__main__":

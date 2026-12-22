@@ -91,6 +91,8 @@ function asChart(series) {
 
 function addReport(blocks, heading, period, headers, fields, summary, days, note) {
   blocks.push({type: 'section', text: heading, period});
+  const sources = summary?.sources || (heading === 'Отзывы' ? 'Источники отзывов · Яндекс Карты и 2ГИС' : '');
+  if (sources) blocks.push({type: 'note', text: sources});
   for (let index = 0; index < days.length; index += 30) {
     blocks.push(asChart(days.slice(index, index + 30)));
   }
@@ -120,16 +122,27 @@ function makeReport({period, createdAt, traffic, rinks}) {
       weights: [36, 16, 24, 24], comparison: true
     }
   ];
-  for (const {name, news, reviews, newsDays, reviewDays} of rinks) {
+  for (const {scope, name, news, reviews, newsDays, reviewDays} of rinks) {
     const notes = news?.withViews
       ? 'Просмотры доступны у ' + number.format(news.withViews) + ' из ' + number.format(news.total) + ' публикаций.'
       : '';
     blocks.push({type: 'rink', text: name});
     addReport(blocks, 'Новости', period, ['Публикации', 'Просмотры', 'Позитивные', 'Негативные', 'Нейтральные'],
       ['total', 'views', 'positive', 'negative', 'neutral'], news, newsDays, notes);
+    if (scope === 'luzhniki' && news?.ranking.length) {
+      blocks.push({type: 'section', text: 'Рейтинг новостных источников'}, {
+        type: 'table',
+        headers: ['Источник', 'Площадка', 'Публикации', 'Просмотры', 'Позитивные', 'Негативные', 'Нейтральные'],
+        rows: news.ranking.map(publisher => [
+          publisher.name, publisher.platform,
+          ...['total', 'views', 'positive', 'negative', 'neutral'].map(field => metric(publisher, field))
+        ]),
+        weights: [32, 13, 11, 11, 11, 10, 12], textColumns: 2
+      }, {type: 'rink', text: name});
+    }
     addReport(blocks, 'Отзывы', period, ['Отзывы', 'Положительные · 4–5 звёзд', 'Негативные · 1–3 звезды', 'Без оценки'],
       ['total', 'positive', 'negative', 'neutral'], reviews, reviewDays);
-    if (name === rinks[0].name) {
+    if (scope === 'luzhniki') {
       blocks.push({type: 'section', text: 'Посетители сайта катка «Лужники»', period}, {
         type: 'table', totals: true,
         headers: ['Уникальные посетители', 'Среднее время на сайте'],
@@ -184,7 +197,7 @@ async function word(blocks) {
           size: block.totals && index ? 25 : 18, bold: index === 0 || block.totals || column === 0,
           color: index ? theme.heading : theme.subtext
         })], {
-          alignment: !block.totals && column ? AlignmentType.RIGHT : AlignmentType.LEFT,
+          alignment: !block.totals && column >= (block.textColumns || 1) ? AlignmentType.RIGHT : AlignmentType.LEFT,
           keepNext: index === 0, spacing: {after: 0}
         })]
       }))
@@ -290,7 +303,7 @@ async function pdf(blocks) {
           text, bold: index === 0 || block.totals || column === 0,
           fontSize: block.totals && index ? 14 : 9.5,
           color: '#' + (index ? theme.heading : theme.subtext),
-          alignment: !block.totals && column ? 'right' : 'left',
+          alignment: !block.totals && column >= (block.textColumns || 1) ? 'right' : 'left',
           fillColor: block.totals || block.comparison && index === 1 ? '#' + theme.table : '#fff'
         })));
         return {layout: tableLayout, table: {
