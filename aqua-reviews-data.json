@@ -12022,6 +12022,15 @@
       "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
     },
     {
+      "provider": "yandex",
+      "review_id": "fzCjzIxmyNzBdnpOwsN9lGFpGzvIF1E",
+      "rating": 5,
+      "date": "2025-07-03T02:59:40.376000+00:00",
+      "author": "Редж",
+      "text": "Просто шикарное место , чисто , можно перекусить ( не так уж и дорого ) , единственное но скажу что больше всего раздражала , это не просто очередь , а то что ее нарушают и люди вклюниваются , это что касается самой верхней корки , а самое хреновое что нельзя как-то разграничить и получается толкучка \n\nЛучше всего приходить в будние дни в первой половине дня , так меньше всего народу \n\nЕсли что есть скидка ветеранам бд ( боевых действий ) но на ограниченное время в 4 часа",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
       "provider": "2gis",
       "review_id": "manual-2gis-70d1548873c7eb7858951cf0a12284ab",
       "rating": 3,
@@ -20303,15 +20312,46 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-22T17:06:30+00:00"
+      "checkedAt": "2026-12-22T21:12:45+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 18317,
-    "checkedAt": "2026-12-22T17:06:13+00:00",
+    "checkedAt": "2026-12-22T21:12:22+00:00",
     "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-22T21:12:22+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "schedule",
+        "checkedAt": "2026-12-22T21:12:22+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 18317,
+        "checkedAt": "2026-12-22T21:12:23+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-22T21:12:45+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
