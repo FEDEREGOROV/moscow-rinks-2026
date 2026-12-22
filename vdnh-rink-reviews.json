@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "oDYEQ5Ojcs1NWJIcRZsksr49Ju9UWQ6",
+      "rating": 1,
+      "date": "2026-12-22T10:28:30.053000+00:00",
+      "author": "Сэм Джонсон",
+      "text": "Каток шикарный, приехали издалека чтобы покататься на нём вместе с ребенком, взяли коляску санки, пристегнуть ребенка и один круг не успели пройти как служба безопасности катка попросила покинуть лед на такой коляске. Отмечу, что в официальных правилах катка данного пункта нет, сказать что это не честно ничего не сказать. Испорчено настроение мне, супруге и ребенку, поэтому и такая оценка. Прошу администрацию катка не запрещать кататься на предусмотренных для льда санок кататься.",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "uebra-Sm4Dk6RRqaXbwgP8HJKIZSC6",
       "rating": 5,
       "date": "2026-12-21T09:01:26.246000+00:00",
@@ -903,18 +912,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-21T22:49:47+00:00"
+      "checkedAt": "2026-12-22T17:07:09+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-21T22:49:50+00:00"
+      "checkedAt": "2026-12-22T17:07:12+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 8035,
-    "checkedAt": "2026-12-21T22:49:50+00:00",
-    "change": 0
+    "reviewCount": 8037,
+    "checkedAt": "2026-12-22T17:07:12+00:00",
+    "change": 2
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-22T17:07:09+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-22T17:07:12+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 8037,
+        "checkedAt": "2026-12-22T17:07:13+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
