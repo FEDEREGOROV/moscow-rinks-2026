@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T01:04:47Z",
+  "updatedAt": "2026-12-22T01:30:56Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -145,6 +145,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://max.ru/MoskvanaSporte24/AaKYNxOuKgE",
+          "date": "2026-12-21T13:47:56+03:00",
+          "source": "Москва на спорте",
+          "sentiment": "positive",
+          "id": "6c6834c0f5e28c24b767",
+          "title": "⛸ Повод встать на коньки номер 1234: Аделия Петросян проведёт в «Лужниках» бесплатный мастер-класс по фигурному катанию. 26 декабря на катке «Южный» трёхкратная чемпионка России поможет новичкам освоить азы, а более опыт…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/moskvanasporte24/"
         },
         {
           "url": "https://vk.ru/wall-72432577_102024",
