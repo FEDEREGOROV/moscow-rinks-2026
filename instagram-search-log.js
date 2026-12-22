@@ -149,7 +149,7 @@
   }
 
   button.addEventListener('click', () => {
-    const archived = timestamp(byId(button.dataset.snapshotStatus || 'instagram-mentions-status')?.dataset.snapshotAt);
+    const archived = timestamp(byId(button.dataset.snapshotStatus)?.dataset.snapshotAt);
     feedStatus.textContent = archived ? 'Выгрузка ленты · ' + archived : '';
     dialog.showModal();
     void showSearches();

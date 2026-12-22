@@ -5,7 +5,7 @@
   const subnav = document.getElementById('rink-profile-subnav');
   const content = document.getElementById('rink-profile-content');
   const rinkLinks = [...root.querySelectorAll('.rink-profile-nav a')];
-  const views = {overview:'О катке и тарифы', offers:'Акции', reviews:'Отзывы и Instagram', news:'Новости', analytics:'Аналитика'};
+  const views = {overview:'О катке и тарифы', offers:'Акции', reviews:'Отзывы', news:'Новости', analytics:'Аналитика'};
   const dateLabel = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', timeZone:'Europe/Moscow'});
   let generation = 0;
   let embeddedObserver;

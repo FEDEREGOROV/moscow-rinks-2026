@@ -5,104 +5,39 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f8">
-  <title>Отзывы и упоминания о Лужниках</title>
+  <title>Отзывы о Лужниках</title>
   <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
   <script src="access.js?v=review-check"></script>
   <script src="section-nav.js?v=16" defer></script>
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=44">
-  <link rel="stylesheet" href="reviews-overview.css?v=instagram-logs">
+  <link rel="stylesheet" href="reviews-overview.css?v=visitor-reviews">
   <link rel="stylesheet" href="rink-sections.css?v=1">
   <script src="rink-sections.js?v=1" defer></script>
   <script src="reviews-panel.js?v=review-check" defer></script>
-  <script src="reviews-overview.js?v=instagram-logs" defer></script>
-  <script src="instagram-search-log.js?v=2" defer></script>
+  <script src="reviews-overview.js?v=visitor-reviews" defer></script>
   <script src="reviews-log.js?v=2" defer></script>
   <script src="reviews.js?v=review-check" defer></script>
 </head>
 <body>
-  <a class="skip" href="#reviews-overview">К отзывам и упоминаниям</a>
+  <a class="skip" href="#reviews-overview">К отзывам</a>
   <main class="wrap reviews-overview" id="reviews-overview">
-    <div class="page-heading"><div><h1>Отзывы и упоминания о Лужниках</h1></div></div>
-    <div class="reviews-overview-toolbar">
-      <nav class="news-views reviews-overview-views" aria-label="Отзывы и публикации">
-        <a href="#visitor-reviews" aria-current="location">Отзывы посетителей</a>
-        <a href="#instagram-mentions">Instagram</a>
-      </nav>
-      <label class="reviews-overview-object" for="reviews-overview-object">
-        Объект
-        <select id="reviews-overview-object">
-          <option value="all">Все объекты Лужников</option>
-          <option value="rink" data-yandex-id="213700526687" data-two-gis-id="70000001109847197" data-topic="rinks">Катки</option>
-          <option value="aqua" data-yandex-id="184720394032" data-two-gis-id="70000001040359567" data-topic="aquaparks">Аквакомплекс «Лужники»</option>
-          <option value="bsa" data-yandex-id="1008544971" data-two-gis-id="4504127914207921" data-topic="bsa">Большая спортивная арена</option>
-          <option value="tennis" data-yandex-id="2495166648" data-two-gis-id="70000001084321326" data-topic="tennis">Дворец тенниса</option>
-          <option value="excursions" data-yandex-id="90883026749" data-two-gis-id="70000001035328832" data-topic="excursions">Экскурсионный центр</option>
-        </select>
-      </label>
-    </div>
+    <div class="page-heading"><div><h1>Отзывы о Лужниках</h1></div></div>
+    <label class="reviews-overview-object" for="reviews-overview-object">
+      Объект
+      <select id="reviews-overview-object">
+        <option value="all">Все объекты Лужников</option>
+        <option value="rink" data-yandex-id="213700526687" data-two-gis-id="70000001109847197" data-topic="rinks">Катки</option>
+        <option value="aqua" data-yandex-id="184720394032" data-two-gis-id="70000001040359567" data-topic="aquaparks">Аквакомплекс «Лужники»</option>
+        <option value="bsa" data-yandex-id="1008544971" data-two-gis-id="4504127914207921" data-topic="bsa">Большая спортивная арена</option>
+        <option value="tennis" data-yandex-id="2495166648" data-two-gis-id="70000001084321326" data-topic="tennis">Дворец тенниса</option>
+        <option value="excursions" data-yandex-id="90883026749" data-two-gis-id="70000001035328832" data-topic="excursions">Экскурсионный центр</option>
+      </select>
+    </label>
     <nav id="review-rink-tabs" class="news-views rink-section-tabs" aria-label="Катки" hidden></nav>
     <section id="visitor-reviews" aria-label="Отзывы посетителей">
       <div class="reviews-hub" data-reviews-overview></div>
-    </section>
-    <section id="instagram-mentions" aria-label="Публикации Instagram" hidden>
-      <div class="news-filter-panel">
-        <div class="news-filters reviews-instagram-filters">
-          <label for="instagram-mentions-search">Поиск по описанию
-            <input id="instagram-mentions-search" type="search" placeholder="Например, Лужники">
-          </label>
-        </div>
-      </div>
-      <div class="news-toolbar reviews-instagram-toolbar">
-        <p class="news-updated" id="instagram-mentions-status" role="status">Загружаем публикации из мониторинга…</p>
-        <button id="instagram-log-open" class="news-button" type="button" aria-haspopup="dialog" aria-controls="instagram-search-logs">Логи</button>
-      </div>
-      <div class="news-stats" id="instagram-stats" hidden>
-        <div class="news-stats-header">
-          <div>
-            <h2 id="instagram-mentions-title">Публикации Instagram по дням</h2>
-            <div class="news-stats-range">
-              <p id="instagram-stats-range"></p>
-              <button id="instagram-stats-reset" class="news-link-button" type="button" hidden>Весь архив</button>
-            </div>
-          </div>
-          <div class="news-stats-period">
-            <span id="instagram-period-label">Период графика</span>
-            <div id="instagram-mentions-period" class="news-stats-period-buttons" role="group" aria-labelledby="instagram-period-label">
-              <button type="button" value="7" aria-pressed="true">7 дней</button>
-              <button type="button" value="14" aria-pressed="false">14 дней</button>
-              <button type="button" value="30" aria-pressed="false">30 дней</button>
-              <button type="button" value="90" aria-pressed="false">90 дней</button>
-            </div>
-          </div>
-        </div>
-        <div class="news-stats-totals" id="instagram-stats-totals" role="group" aria-label="Фильтр по тональности">
-          <button type="button" class="news-stats-tile" data-tone="total" aria-pressed="true" aria-controls="instagram-mentions-list">
-            <span class="news-stats-tile-label">Всего публикаций</span>
-            <span class="news-stats-tile-count">0</span>
-          </button>
-          <button type="button" class="news-stats-tile" data-tone="negative" aria-pressed="false" aria-controls="instagram-mentions-list">
-            <span class="news-stats-tile-label"><span class="news-stats-key is-negative" aria-hidden="true"></span>Негативные</span>
-            <span class="news-stats-tile-count">0</span>
-          </button>
-          <button type="button" class="news-stats-tile" data-tone="neutral" aria-pressed="false" aria-controls="instagram-mentions-list">
-            <span class="news-stats-tile-label"><span class="news-stats-key is-neutral" aria-hidden="true"></span>Нейтральные</span>
-            <span class="news-stats-tile-count">0</span>
-          </button>
-          <button type="button" class="news-stats-tile" data-tone="positive" aria-pressed="false" aria-controls="instagram-mentions-list">
-            <span class="news-stats-tile-label"><span class="news-stats-key is-positive" aria-hidden="true"></span>Позитивные</span>
-            <span class="news-stats-tile-count">0</span>
-          </button>
-        </div>
-        <div class="news-stats-viewport" role="region" aria-label="График публикаций Instagram по дням" tabindex="0">
-          <div id="instagram-stats-chart" class="news-stats-chart"></div>
-        </div>
-        <p id="instagram-stats-day" class="news-stats-detail" role="status"></p>
-      </div>
-      <div class="news-results-bar"><p id="instagram-mentions-count" role="status"></p></div>
-      <ul class="news-list reviews-instagram-posts" id="instagram-mentions-list" aria-label="Публикации Instagram" hidden></ul>
-      <button type="button" class="news-button reviews-instagram-more" id="instagram-mentions-more" hidden>Показать ещё</button>
     </section>
   </main>
 </body>
