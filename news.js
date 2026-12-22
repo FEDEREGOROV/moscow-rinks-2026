@@ -210,6 +210,9 @@
     dzen: 'Дзен', forum: 'Форум', blog: 'Блог', site: 'Сайт · RSS / Atom'
   };
   const separateMediaSources = new Set(['Дзен', 'Форум', 'Блог']);
+  const moscowNewsHost = 'msk-news.net';
+  const moscowNewsMirrors = new Set([moscowNewsHost, 'moskva-news.ru', 'msknews77.ru']);
+  const mirrorPublicationWindow = 15 * 60_000;
   const score = value => Number.isFinite(value) ? value : -1;
   const recent = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : -1;
 
@@ -247,6 +250,45 @@
     const url = publicUrl(value);
     const host = url ? new URL(url).hostname.replace(/^www\./, '') : '';
     return host === 'news.google.com' ? '' : host;
+  }
+
+  function canonicalMediaHost(host) {
+    return moscowNewsMirrors.has(host) ? moscowNewsHost : host;
+  }
+
+  function mergeMirrorPosts(articles) {
+    const result = [];
+    const stories = new Map();
+    for (const article of articles) {
+      const domain = article.platform === 'sites' ? mediaHost(article.sourceUrl) : '';
+      if (!moscowNewsMirrors.has(domain) || article.timestamp < 0) {
+        result.push(article);
+        continue;
+      }
+
+      const title = normalize(article.title).replace(/\s+/g, ' ');
+      const posts = stories.get(title) || [];
+      const matched = posts.find(post => !post.domains.has(domain)
+        && Math.abs(post.timestamp - article.timestamp) <= mirrorPublicationWindow);
+      if (!matched) {
+        posts.push({index: result.length, timestamp: article.timestamp, domains: new Set([domain])});
+        stories.set(title, posts);
+        result.push(article);
+        continue;
+      }
+
+      matched.domains.add(domain);
+      const previous = result[matched.index];
+      const previousHost = mediaHost(previous.url);
+      const currentHost = mediaHost(article.url);
+      const useCurrent = currentHost === moscowNewsHost
+        || (moscowNewsMirrors.has(currentHost) && !moscowNewsMirrors.has(previousHost));
+      result[matched.index] = {
+        ...(useCurrent ? article : previous),
+        topics: new Set([...previous.topics, ...article.topics])
+      };
+    }
+    return result;
   }
 
   function tier(value) {
@@ -323,7 +365,7 @@
     const mediaHosts = new Map();
     for (const article of articles) {
       if (socialPlatform(article.via)) continue;
-      const host = mediaHost(article.sourceUrl);
+      const host = canonicalMediaHost(mediaHost(article.sourceUrl));
       if (!host) continue;
       const name = normalize(article.source);
       const known = mediaHosts.get(name);
@@ -333,7 +375,7 @@
     const toNewsItem = item => {
       const platform = socialPlatform(item.via) ? item.via : 'sites';
       const name = normalize(item.source);
-      const host = platform === 'sites' ? mediaHost(item.sourceUrl) || mediaHosts.get(name) || '' : '';
+      const host = platform === 'sites' ? canonicalMediaHost(mediaHost(item.sourceUrl)) || mediaHosts.get(name) || '' : '';
       const alias = platform === 'sites' ? '' : networkKey(item.sourceUrl, platform);
       const mediaAddress = separateMediaSources.has(item.via) ? publicUrl(item.sourceUrl) : '';
       const publisher = platform === 'sites' ? `sites:${mediaAddress || host || name}` : (aliases.get(alias) || alias || `${platform}:${item.source}`);
@@ -344,7 +386,7 @@
         day: dayKey(item.publishedAt), timestamp: recent(item.publishedAt),
         sentiment: Object.hasOwn(toneLabels, item.sentiment) ? item.sentiment : 'neutral'};
     };
-    items = articles.map(toNewsItem);
+    items = mergeMirrorPosts(articles.map(toNewsItem));
     publishers = [...groups.values()];
     publisherMentions = new Map();
     const selected = filter.source.value;
