@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T21:41:08Z",
+  "updatedAt": "2026-12-22T21:42:46Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -27960,6 +27960,36 @@
           "sourceUrl": "https://www.fashiontime.ru"
         },
         {
+          "url": "https://t.me/vdnh_moscow/24940",
+          "date": "2026-12-22T21:00:23+03:00",
+          "source": "ВДНХ · Telegram @vdnh_moscow",
+          "sentiment": "neutral",
+          "id": "056625613738771fd5e0",
+          "title": "Празднуем День российского хоккея на катке ВДНХ! 🏒 🎉 Наш сегодняшний гость — актер Илья Коробко — уже успел выйти на лед и приглашает всех провести эту зиму в движении. До встречи на Звездном катке ! ❄️ 🏛 ВДНХ в МАХ Мы в…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vdnh_moscow",
+          "engagement": {
+            "views": 932,
+            "reactions": 11
+          }
+        },
+        {
+          "url": "https://t.me/halfmarathon_zabegrf/4040",
+          "date": "2026-12-22T20:25:37+03:00",
+          "source": "Полумарафон ЗаБег.РФ · Telegram @halfmarathon_zabegrf",
+          "sentiment": "positive",
+          "id": "70d859307fd35961a741",
+          "title": "Достаём новогодние костюмы и беговые кроссовки! 🎅🏻 26 декабря мы совместно с беговым клубом «Динамо Бежит» устраиваем бесплатную новогоднюю пробежку на ВДНХ. В планах — 4–5 км в разговорном темпе, хорошая компания, горяч…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/halfmarathon_zabegrf",
+          "engagement": {
+            "views": 848,
+            "reactions": 7
+          }
+        },
+        {
           "url": "https://t.me/vdnh_moscow/24939",
           "date": "2026-12-22T20:11:27+03:00",
           "source": "ВДНХ · Telegram @vdnh_moscow",
@@ -37925,6 +37955,21 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://t.me/gumkatok/963",
+          "date": "2026-12-22T21:34:11+03:00",
+          "source": "ГУМ-Каток ⛸ · Telegram @gumkatok",
+          "sentiment": "neutral",
+          "id": "5bff6aa8f80b5ff011b7",
+          "title": "🏒 Красная площадь. Лёд. Легенды 20 декабря турне Федерации хоккея России «Связь поколений. Хоккей объединяет» финишировало на ГУМ-Катке. До Москвы оно проехало Владивосток, Новосибирск и Нижний Новгород. Олимпийские чемп…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gumkatok",
+          "engagement": {
+            "views": 198,
+            "reactions": 3
+          }
+        },
         {
           "url": "https://vk.ru/wall-37119411_1119717",
           "date": "2026-12-22T16:30:07+03:00",
