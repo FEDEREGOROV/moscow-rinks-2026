@@ -9,8 +9,10 @@ from urllib.parse import urlsplit
 
 if __package__:
     from .export_rink_mentions import SOCIAL, date_at, news_url
+    from .official_social_accounts import ACCOUNTS
 else:
     from export_rink_mentions import SOCIAL, date_at, news_url
+    from official_social_accounts import ACCOUNTS
 
 
 TOPICS = {
@@ -100,6 +102,17 @@ def social_address(value):
     return path
 
 
+def official_publishers(profiles):
+    handles = {(platform, handle) for _, platform, handle in ACCOUNTS}
+    handles.add(("VK", "luznikiofficial"))
+    return {f"{platform}:{key}" for platform, handle in handles
+            for key in (handle, profiles.get((platform, handle))) if key}
+
+
+def is_official_site(host):
+    return host == "luzhniki.ru" or host.endswith(".luzhniki.ru")
+
+
 def record(row, article):
     row["total"] += 1
     tone = article.get("sentiment")
@@ -110,7 +123,7 @@ def record(row, article):
         row["withViews"] += 1
 
 
-def series(articles, updated, profiles, *, ranking=False):
+def series(articles, updated, profiles, *, excluded_publishers=None):
     rows = {}
     seen = set()
     first = None
@@ -130,7 +143,8 @@ def series(articles, updated, profiles, *, ranking=False):
         record(row, article)
         platform, publisher_id, publisher_name = source_details(article, profiles)
         row["platforms"][platform] += 1
-        if ranking:
+        if (excluded_publishers is not None and publisher_id not in excluded_publishers
+                and not is_official_site(source_host(article)) and not is_official_site(key[0])):
             publishers = row.setdefault("publishers", {})
             publisher = publishers.setdefault(publisher_id, {"name": publisher_name, "platform": platform, **COUNTS})
             record(publisher, article)
@@ -150,8 +164,15 @@ def export(snapshot, archives):
         for source in snapshot.get("sources", ())
         if source.get("type") in SOCIAL and (profile := (source.get("audience") or {}).get("profileId"))
     }
-    return {"updatedAt": snapshot["updatedAt"], "fullUpdatedAt": snapshot.get("fullUpdatedAt"),
-            "scopes": {key: series(rows, updated, profiles, ranking=key == "luzhniki") for key, rows in feeds.items()}}
+    exclusions = official_publishers(profiles)
+    return {
+        "updatedAt": snapshot["updatedAt"],
+        "fullUpdatedAt": snapshot.get("fullUpdatedAt"),
+        "scopes": {
+            key: series(rows, updated, profiles, excluded_publishers=exclusions if key == "luzhniki" else None)
+            for key, rows in feeds.items()
+        },
+    }
 
 
 if __name__ == "__main__":

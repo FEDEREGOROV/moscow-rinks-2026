@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
 
+from official_social_accounts import ACCOUNTS
 from update_news import compact_count, vk_audience, vk_prefetch
 
 
@@ -21,20 +22,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "social-data.json"
 MOSCOW = timezone(timedelta(hours=3))
 APIFY_PROFILES = "https://api.apify.com/v2/actors/apify~instagram-profile-scraper/run-sync-get-dataset-items"
-ACCOUNTS = (
-    ("luzhniki", "Telegram", "luzhniki_life"),
-    ("luzhniki", "Instagram", "luzhniki_official"),
-    ("luzhniki", "VK", "luzhniki"),
-    ("luzhniki", "MAX", "luzhniki_life"),
-    ("aqua", "Telegram", "aqualuzhniki_live"),
-    ("aqua", "Instagram", "aqua.luzhniki"),
-    ("aqua", "VK", "aqualuzhniki"),
-    ("aqua", "MAX", "aqualuzhniki_live"),
-    ("tennis", "Telegram", "tennis_luzhniki"),
-    ("tennis", "Instagram", "tennis_luzhniki"),
-    ("tennis", "VK", "tennis_luzhniki"),
-    ("padel", "Telegram", "every_day_games"),
-)
 BASE = {
     "Telegram": "https://t.me/", "Instagram": "https://www.instagram.com/",
     "VK": "https://vk.ru/", "MAX": "https://max.ru/",

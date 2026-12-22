@@ -617,7 +617,7 @@
       const format = button.dataset.reportFormat;
       status.textContent = format === 'docx' ? 'Готовим Word…' : 'Готовим PDF…';
       try {
-        const {exportReport} = await import('./dashboard-export.js?v=4');
+        const {exportReport} = await import('./dashboard-export.js?v=5');
         const file = await exportReport(report, format);
         if (prepared !== report) return;
         const url = URL.createObjectURL(file);

@@ -169,7 +169,7 @@ function makeReport({period, createdAt, traffic, rinks, comparisonSources}) {
       ['total', 'views', 'positive', 'negative', 'neutral'], news, newsDays, notes);
     if (scope === 'luzhniki' && news?.ranking.length) {
       const peak = news.ranking[0].total;
-      blocks.push({type: 'section', text: 'Рейтинг новостных источников'}, {
+      blocks.push({type: 'section', text: 'Лидеры среди внешних источников'}, {
         type: 'ranking',
         rows: news.ranking.map(publisher => ({...publisher, bar: ratingBar(publisher, peak)}))
       }, {type: 'rink', text: name});

@@ -1,5 +1,6 @@
 import unittest
 
+from scripts.export_dashboard_news import export as export_dashboard
 from scripts.export_rink_mentions import export
 
 
@@ -46,3 +47,38 @@ class RinkArchiveTest(unittest.TestCase):
         self.assertEqual(rows[1]["url"], update["url"])
         self.assertEqual(rows[1]["engagement"], {"views": 40, "comments": 1})
         self.assertEqual(rows[1]["sourceUrl"], post["sourceUrl"])
+
+    def test_dashboard_ranking_excludes_official_accounts_but_keeps_all_news_in_totals(self):
+        def post(url, source_url, platform):
+            return {
+                "url": url, "sourceUrl": source_url, "source": "Лужники",
+                "via": platform, "title": "Каток в Лужниках",
+                "date": "2026-12-20T13:00:00Z", "sentiment": "positive",
+                "engagement": {"views": 10},
+            }
+
+        articles = [
+            post("https://t.me/luzhniki_life/33", "https://t.me/s/luzhniki_life", "Telegram"),
+            post("https://vk.ru/wall-123_10", "https://vk.ru/club123", "VK"),
+            post("https://www.instagram.com/reel/Owned/", "https://instagram.com/luzhniki_official/", "Instagram"),
+            post("https://max.ru/luzhniki_life/9", "https://max.ru/luzhniki_life", "MAX"),
+            post("https://luzhniki.ru/news/ice", "https://news.google.com/", "Google News"),
+            post("https://aqua.luzhniki.ru/news/ice", "https://aqua.luzhniki.ru/", "Официальный сайт"),
+            post("https://t.me/ice_news/2", "https://t.me/ice_news", "Telegram"),
+            post("https://luzhniki.ru.example.org/ice", "https://luzhniki.ru.example.org/", "СМИ / RSS"),
+        ]
+        snapshot = {
+            "updatedAt": "2026-12-21T06:00:00Z",
+            "feeds": {"luzhniki": articles},
+            "sources": [
+                {"type": "VK", "url": "https://vk.ru/luzhniki", "audience": {"profileId": 123}},
+                {"type": "VK", "url": "https://vk.ru/club123", "audience": {"profileId": 123}},
+            ],
+        }
+        scopes = export_dashboard(snapshot, {"rinks": {"luzhniki": {"news": articles}}})["scopes"]
+        day = scopes["luzhniki"]["days"]["2026-12-20"]
+
+        self.assertEqual((day["total"], day["views"], day["positive"]), (8, 80, 8))
+        self.assertEqual(day["platforms"]["Telegram"], 2)
+        self.assertEqual(set(day["publishers"]), {"Telegram:ice_news", "СМИ и сайты:luzhniki.ru.example.org"})
+        self.assertNotIn("publishers", scopes["all"]["days"]["2026-12-20"])
