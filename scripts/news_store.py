@@ -201,6 +201,6 @@ def save_snapshot(database: Path, export: Path, snapshot: dict, finished_at: str
             if connection.execute("PRAGMA foreign_key_check").fetchone() is not None:
                 raise ValueError("В базе есть разорванные связи")
             data = read_snapshot(connection)
-            staged_export.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            staged_export.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         os.replace(staged_database, database)
         os.replace(staged_export, export)

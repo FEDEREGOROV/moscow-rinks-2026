@@ -207,7 +207,7 @@
   const platformLabel = value => value === 'sites' ? 'СМИ / сайт' : value;
   const mediaFormatLabels = {
     rss: 'RSS', sitemap: 'Карта новостей', google: 'Через Google News', official: 'Официальный сайт',
-    dzen: 'Дзен', forum: 'Форум', blog: 'Блог'
+    dzen: 'Дзен', forum: 'Форум', blog: 'Блог', site: 'Сайт · RSS / Atom'
   };
   const separateMediaSources = new Set(['Дзен', 'Форум', 'Блог']);
   const score = value => Number.isFinite(value) ? value : -1;
@@ -808,7 +808,7 @@
       name.append(externalLink(row.website || row.url, row.name, 'publisher-name'));
       if (row.hostname) name.append(element('span', 'publisher-detail', row.hostname));
       const read = row.ok ? number.format(row.count ?? 0) : healthStatus(row) === 'deferred' ? 'Отложено' : 'Ошибка проверки';
-      tr.append(name, valueCell('Подключение', externalLink(row.format === 'dzen' ? row.website || row.url : row.url, row.label)),
+      tr.append(name, valueCell('Подключение', externalLink(row.format === 'dzen' ? row.website || row.url : row.feedUrl || row.url, row.label)),
         valueCell('Прочитано записей', read), valueCell('Последняя публикация', dateNode(row.lastPublishedAt)));
       return tr;
     }));
@@ -905,6 +905,7 @@
 
   function healthFailureReason(source, status) {
     const error = source.error || '';
+    if (status === 'deferred' && /^Ожидает первой проверки/i.test(error)) return 'Ожидает первой проверки';
     if (status === 'deferred') return /истекло время/i.test(error) ? 'Истекло время сбора' : 'Достигнут лимит запросов';
     if (/\b429\b/.test(error)) return 'Источник ограничил запросы';
     if (/\b(?:401|403)\b/.test(error)) return 'Доступ закрыт';

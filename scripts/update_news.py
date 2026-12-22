@@ -227,7 +227,7 @@ def https_url(value: str | None) -> str | None:
     return value.strip() if parsed.scheme == "https" and parsed.netloc else None
 
 
-def fetch(url: str, *, validators=None, response_validators=None) -> bytes:
+def fetch(url: str, *, validators=None, response_validators=None, timeout=20, attempts=3) -> bytes:
     hostname = urllib.parse.urlparse(url).hostname or ""
     headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/rss+xml, application/xml, text/xml, */*"}
     social_host = hostname in {"t.me", "vk.ru", "dzen.ru"}
@@ -237,9 +237,9 @@ def fetch(url: str, *, validators=None, response_validators=None) -> bytes:
         headers.update({"If-" + ("None-Match" if name == "ETag" else "Modified-Since"): value
                         for name, value in validators.items() if name in {"ETag", "Last-Modified"}})
     request = urllib.request.Request(url, headers=headers)
-    for attempt in range(3):
+    for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(request, timeout=20) as response:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
                 if response_validators is not None:
                     response_validators.clear()
                     response_validators.update(
@@ -252,16 +252,16 @@ def fetch(url: str, *, validators=None, response_validators=None) -> bytes:
                 return response.read(4_000_000 if hostname == "dzen.ru" else 2_000_000)
         except urllib.error.HTTPError as error:
             transient = error.code in (408, 429, 500, 502, 503, 504)
-            if not transient or attempt == 2 or (social_host and error.code == 429):
+            if not transient or attempt == attempts - 1 or (social_host and error.code == 429):
                 raise
         except urllib.error.URLError as error:
             if isinstance(error.reason, ssl.SSLCertVerificationError) and (hostname == "luzhniki.ru" or hostname.endswith(".luzhniki.ru")):
-                with urllib.request.urlopen(request, timeout=20, context=luzhniki_tls_context()) as response:
+                with urllib.request.urlopen(request, timeout=timeout, context=luzhniki_tls_context()) as response:
                     return response.read(2_000_000)
-            if attempt == 2:
+            if attempt == attempts - 1:
                 raise
         except (socket.timeout, TimeoutError):
-            if attempt == 2:
+            if attempt == attempts - 1:
                 raise
         time.sleep(2 * (attempt + 1))
     raise RuntimeError("RSS-запрос не выполнен")
@@ -299,7 +299,12 @@ def parse_feed(xml_data: bytes, label: str | None = None, site: str | None = Non
     result = []
     for node in root.findall(".//item"):
         title = clean_text(node.findtext("title"))
-        link = https_url(node.findtext("link"))
+        address = (node.findtext("link") or "").strip()
+        if site and address:
+            address = urllib.parse.urljoin(site, address)
+            if address.startswith("http://") and publication_source_key(address)[0] == publication_source_key(site)[0]:
+                address = "https://" + address.removeprefix("http://")
+        link = https_url(address)
         source = node.find("source")
         source_name = label or (clean_text(source.text) if source is not None else None)
         source_url = site or (https_url(source.get("url")) if source is not None else None)
@@ -430,39 +435,92 @@ def parse_dzen_feed(payload: dict, site: str) -> tuple[str, list[dict]]:
     return label, list(articles.values())
 
 
+def discover_publisher_feed(page: bytes, site: str) -> str:
+    host = urllib.parse.urlsplit(site).hostname.removeprefix("www.")
+    html_page = BeautifulSoup(page, "html.parser")
+    links = html_page.select('link[rel~=alternate][type="application/rss+xml"][href], '
+                             'link[rel~=alternate][type="application/atom+xml"][href]')
+    links.extend(a for a in html_page.select("a[href]") if a.get_text(" ", strip=True).casefold() in {"rss", "rss-лента", "atom"})
+    for link in links:
+        try:
+            url = urllib.parse.urlsplit(urllib.parse.urljoin(site, link["href"]))
+        except ValueError:
+            continue
+        if (url.scheme in {"http", "https"} and url.hostname and url.hostname.removeprefix("www.") == host
+                and url.netloc.lower() in {url.hostname, f"{url.hostname}:443"}):
+            return url._replace(scheme="https", fragment="").geturl()
+    raise ValueError("На сайте не найдена открытая RSS- или Atom-лента")
+
+
+def read_publisher_site(row, previous=None):
+    label, site, _, _ = row
+    if previous and previous.get("feedUrl"):
+        feed_url = previous["feedUrl"]
+    else:
+        page = fetch(site, timeout=8, attempts=1)
+        feed_url = discover_publisher_feed(page, site)
+    validators = previous.get("feedValidators", {}) if previous else {}
+    response_validators = {}
+    try:
+        payload = fetch(feed_url, validators=validators, response_validators=response_validators, timeout=8, attempts=1)
+    except urllib.error.HTTPError as error:
+        if error.code != 304 or not validators:
+            raise
+        return [], {key: previous[key] for key in ("count", "lastPublishedAt", "feedUrl", "feedValidators")}
+    articles = parse_feed(payload, label=label, site=site, via=label + " RSS")
+    host = urllib.parse.urlsplit(site).hostname.removeprefix("www.")
+    articles = [a for a in articles if publication_source_key(a["url"])[0] == host]
+    if not articles:
+        raise ValueError("В открытой ленте сайта нет записей с заголовком, ссылкой и датой")
+    status = {"count": len(articles), "lastPublishedAt": max(a["publishedAt"] for a in articles), "feedUrl": feed_url}
+    if response_validators:
+        status["feedValidators"] = response_validators
+    return articles, status
+
+
+def pending_publisher(row):
+    name, site, url, kind = row
+    return {"name": name, "site": site, "url": url, "type": "СМИ / RSS", "format": kind,
+            "ok": False, "deferred": True, "count": 0, "checkedAt": "", "error": "Ожидает первой проверки"}
+
+
 def read_publisher(
     row: tuple[str, str, str, str], *, previous: dict | None = None,
 ) -> tuple[list[dict], dict]:
     label, site, url, kind = row
     source = {"name": label, "url": url, "type": "СМИ / RSS", "format": kind}
-    if kind in {"dzen", "forum", "blog"}:
+    if kind in {"dzen", "site", "forum", "blog"}:
         source["site"] = site
     conditional = kind in {"rss", "sitemap", "forum", "blog"}
     validators = previous.get("feedValidators", {}) if previous and previous.get("ok") and conditional else {}
     response_validators = {}
     try:
-        payload = fetch(url, validators=validators, response_validators=response_validators) if conditional else fetch(url)
-        if kind == "dzen":
-            _, articles = parse_dzen_feed(json.loads(payload), site)
-        elif kind == "sitemap":
-            articles = parse_publisher_sitemap(payload, label, site, url)
-        elif kind == "google":
-            articles = parse_indexed_publisher(payload, label, site)
+        if kind == "site":
+            articles, status = read_publisher_site(row, previous)
+            source.update(ok=True, **status)
         else:
-            via = {"forum": "Форум", "blog": "Блог"}.get(kind, label + " RSS")
-            articles = parse_feed(payload, label=label, site=site, via=via)
-        if not articles:
-            raise ValueError("Нет записей с заголовком, ссылкой и датой")
-        source.update(ok=True, count=len(articles), lastPublishedAt=max(a["publishedAt"] for a in articles))
-        if response_validators:
-            source["feedValidators"] = response_validators
+            payload = fetch(url, validators=validators, response_validators=response_validators) if conditional else fetch(url)
+            if kind == "dzen":
+                source["name"], articles = parse_dzen_feed(json.loads(payload), site)
+            elif kind == "sitemap":
+                articles = parse_publisher_sitemap(payload, label, site, url)
+            elif kind == "google":
+                articles = parse_indexed_publisher(payload, label, site)
+            else:
+                via = {"forum": "Форум", "blog": "Блог"}.get(kind, label + " RSS")
+                articles = parse_feed(payload, label=label, site=site, via=via)
+            if not articles:
+                raise ValueError("Нет записей с заголовком, ссылкой и датой")
+            source.update(ok=True, count=len(articles), lastPublishedAt=max(a["publishedAt"] for a in articles))
+            if response_validators:
+                source["feedValidators"] = response_validators
     except urllib.error.HTTPError as error:
         articles = []
         if error.code == 304 and validators:
             source.update(previous)
         else:
             source.update(ok=False, count=0, error=str(error))
-            if kind in {"dzen", "google"} and error.code == 429:
+            if kind in {"dzen", "google", "site"} and error.code == 429:
                 source.update(deferred=True, error="Проверка отложена: источник ограничил запросы")
             else:
                 print(f"Не удалось получить ленту {label}: {error}", file=sys.stderr)
@@ -1143,7 +1201,8 @@ def collect(
             source["type"] = "Google News" if source["url"].startswith(GOOGLE_RSS) else "Официальный сайт"
         on_batch("Официальные сайты и Google News", feeds, sources)
     publishers = selected["media"]
-    direct = [row for row in publishers if row[3] not in {"google", "dzen"}]
+    direct = [row for row in publishers if row[3] not in {"google", "dzen", "site"}]
+    discovered_sites = [row for row in publishers if row[3] == "site"]
     indexed = [row for row in publishers if row[3] == "google"]
     dzen = [row for row in publishers if row[3] == "dzen"]
     previous_sources = {source.get("url"): source for source in existing.get("sources", []) if isinstance(source, dict)}
@@ -1301,13 +1360,12 @@ def collect(
     ) -> tuple[list[dict], dict]:
         rate_limited = limited is not None and limited.is_set()
         if rate_limited or time.monotonic() >= deadline:
-            name, site, url, kind = row
-            checked = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-            return [], {"name": name, "site": site, "url": url, "type": "СМИ / RSS", "format": kind,
-                        "ok": False, "deferred": True, "count": 0, "checkedAt": checked,
-                        "error": f"Проверка отложена: {provider} ограничил запросы" if rate_limited
-                        else "Проверка отложена: истекло время сбора"}
-        articles, status = read_publisher(row, previous=previous_sources.get(row[2]) if incremental else None)
+            status = pending_publisher(row)
+            status["error"] = (f"Проверка отложена: {provider} ограничил запросы" if rate_limited
+                               else "Проверка отложена: истекло время сбора")
+            return [], status
+        previous = previous_sources.get(row[2]) if incremental or row[3] == "site" else None
+        articles, status = read_publisher(row, previous=previous)
         if limited is not None and status.get("deferred"):
             limited.set()
         return articles, status
@@ -1326,7 +1384,8 @@ def collect(
                          previous_sources.get(f"{max_news.BASE}/{row[1]}/", {}).get("lastAttemptedAt", "")),
     )
     direct_publishers = sorted(direct, key=lambda row: social_priority(row[2]))
-    dzen_channels = sorted(dzen, key=lambda row: social_priority(row[2]))
+    site_publishers = sorted(discovered_sites, key=lambda row: previous_sources.get(row[2], {}).get("checkedAt", ""))
+    dzen_channels = sorted(dzen, key=lambda row: previous_sources.get(row[2], {}).get("checkedAt", ""))
     indexed_publishers = sorted(indexed, key=lambda row: social_priority(row[2]))
     def finish_vk(results):
         results = list(results)
@@ -1342,13 +1401,14 @@ def collect(
 
     with (
         ThreadPoolExecutor(max_workers=10) as direct_pool,
+        ThreadPoolExecutor(max_workers=8) as site_pool,
         ThreadPoolExecutor(max_workers=4) as indexed_pool,
         ThreadPoolExecutor(max_workers=4) as dzen_pool,
         ThreadPoolExecutor(max_workers=6) as telegram_pool,
         ThreadPoolExecutor(max_workers=5) as vk_pool,
         ThreadPoolExecutor(max_workers=5) as instagram_pool,
         ThreadPoolExecutor(max_workers=4) as max_pool,
-        ThreadPoolExecutor(max_workers=5) as batches,
+        ThreadPoolExecutor(max_workers=6) as batches,
     ):
         direct_results = direct_pool.map(read_shared_feed, direct_publishers)
         indexed_results = indexed_pool.map(lambda row: read_shared_feed(row, google_limited, "Google News"), indexed_publishers)
@@ -1363,6 +1423,8 @@ def collect(
             batches.submit(finish_vk, vk_results): "VK",
             batches.submit(list, max_pool.map(read_max, max_channels)): "MAX",
         }
+        if site_publishers:
+            pending[batches.submit(list, site_pool.map(read_shared_feed, site_publishers))] = "СМИ / RSS"
         for future in as_completed(pending):
             batch_feeds = {name: [] for name in FEED_NAMES}
             batch_sources = []
@@ -1372,7 +1434,7 @@ def collect(
                 if source.get("deferred") and previous:
                     if incremental:
                         continue
-                    if source["type"] == "MAX" and not previous.get("deferred"):
+                    if source["type"] in {"MAX", "СМИ / RSS"} and not previous.get("deferred"):
                         batch_sources.append(previous)
                         continue
                 if source["type"] == "MAX":
@@ -1558,7 +1620,8 @@ def main() -> None:
             publish(checkpoints, list(combined.values()), f"News: {label}")
 
     if not args.platform and args.publish_with:
-        missing_max = [source for entry in MAX_CATALOG if (source := max_news.initial_status(entry))["url"] not in combined]
+        new_sources = [source for entry in MAX_CATALOG if (source := max_news.initial_status(entry))["url"] not in combined]
+        new_sources.extend(pending_publisher(row) for row in configured_catalogs()["media"][0] if row[2] not in combined)
         recovery_file = DATABASE.with_name("max-status-recovery.json")
         pending_files = ()
         if recovery_file.exists():
@@ -1567,10 +1630,9 @@ def main() -> None:
             combined.update(recovered)
             recovery_file.unlink()
             pending_files = (recovery_file,)
-        if missing_max:
-            combined.update((source["url"], source) for source in missing_max)
-        if missing_max or pending_files:
-            label = "Restore last MAX checks" if pending_files else "Register the MAX channel catalogue"
+        combined.update((source["url"], source) for source in new_sources)
+        if new_sources or pending_files:
+            label = "Register MAX and media sources" if new_sources else "Restore last MAX checks"
             publish(checkpoints, list(combined.values()), label, staged_files=pending_files)
             existing["sources"] = list(combined.values())
 

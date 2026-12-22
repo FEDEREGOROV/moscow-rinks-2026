@@ -104,6 +104,29 @@ class NewsFeedTest(unittest.TestCase):
         self.assertEqual(observed, ["Telegram", "VK"])
         self.assertEqual(len(statuses), 2)
 
+    def test_catalogue_site_discovers_public_rss_and_reuses_it(self):
+        site = "https://example.ru/"
+        row = ("Новости города", site, site, "site")
+        home = b'<link rel="alternate" type="application/rss+xml" href="/rss.xml">'
+        xml = """<rss><channel>
+          <item><title>Каток открыт</title><link>http://www.example.ru/local</link>
+            <pubDate>Sat, 12 Dec 2026 10:00:00 GMT</pubDate></item>
+          <item><title>Другой сайт</title><link>https://unrelated.ru/elsewhere</link>
+            <pubDate>Sat, 12 Dec 2026 10:00:00 GMT</pubDate></item>
+        </channel></rss>""".encode()
+        with patch.object(news, "fetch", side_effect=[home, xml]) as fetch:
+            articles, status = news.read_publisher(row)
+        self.assertTrue(status["ok"])
+        self.assertEqual(fetch.call_args_list[1].args[0], site + "rss.xml")
+        self.assertEqual(status["url"], site)
+        self.assertEqual(status["feedUrl"], site + "rss.xml")
+        self.assertEqual([article["url"] for article in articles], ["https://www.example.ru/local"])
+        with patch.object(news, "fetch", return_value=xml) as fetch:
+            _, refreshed = news.read_publisher(row, previous=status)
+        self.assertTrue(refreshed["ok"])
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(fetch.call_args.args[0], site + "rss.xml")
+
     def test_checkpoint_publishes_to_sqlite_before_full_scan_is_marked_complete(self):
         previous = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat(timespec="seconds").replace("+00:00", "Z")
         article = {"id": "telegram", "title": "Каток открыт", "url": "https://t.me/first/1",
@@ -127,7 +150,8 @@ class NewsFeedTest(unittest.TestCase):
                 return batch, [telegram, vk]
 
             with (
-                patch.multiple(news, DATABASE=db, OUTPUT=export, MAX_CATALOG=[], TELEGRAM_CHANNELS=(("Канал", "first"),),
+                patch.multiple(news, DATABASE=db, OUTPUT=export, MAX_CATALOG=[], PUBLISHER_FEEDS=(),
+                               ADDITIONAL_PUBLISHERS=(), TELEGRAM_CHANNELS=(("Канал", "first"),),
                                VK_COMMUNITIES=(("VK", "other"),)),
                 patch.object(news, "collect", side_effect=collect),
                 patch.object(news.subprocess, "run") as publish,
