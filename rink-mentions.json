@@ -1,8 +1,19 @@
 {
-  "updatedAt": "2026-12-22T12:30:04Z",
+  "updatedAt": "2026-12-22T12:30:55Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://www.mskagency.ru/materials/3580276",
+          "date": "2026-12-22T14:16:32+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "neutral",
+          "id": "a0399e17fa329309bb9a",
+          "title": "Собянин: Около 1,3 тыс. сезонных катков доступно москвичам для занятий хоккеем",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
         {
           "url": "https://t.me/thecity24/40874",
           "date": "2026-12-22T12:40:36+03:00",
