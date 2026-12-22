@@ -724,6 +724,13 @@ def is_instagram_mention(article: dict) -> bool:
     )
 
 
+def is_tracked_instagram_post(article: dict) -> bool:
+    if article.get("via") != "Instagram" or not instagram_post_address(article.get("url")):
+        return False
+    caption = article.get("description") or ""
+    return is_instagram_mention(article) or bool(rink_mentions("", caption, instagram=True))
+
+
 def instagram_context(page: bytes, handle: str) -> dict:
     html_text = page.decode("utf-8", "replace")
     for match in INSTAGRAM_CONTEXT.finditer(html_text):
@@ -1069,7 +1076,7 @@ def filter_snapshot_sources(snapshot: dict) -> dict:
         allowed = []
         for article in articles:
             identity = publication_source_key(article.get("sourceUrl") or "")
-            if identity in publication_keys or is_instagram_mention(article):
+            if identity in publication_keys or is_tracked_instagram_post(article):
                 allowed.append(article)
             elif site := rss_sites.get((article.get("via"), identity[0])):
                 # Older feed entries could use a same-site RSS or article URL as their source.

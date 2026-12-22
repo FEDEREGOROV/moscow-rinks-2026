@@ -210,6 +210,21 @@ class InstagramDiscoveryTests(unittest.TestCase):
         self.assertEqual(discovery.news.canonical_url("https://instagram.com/reel/archived/"),
                          discovery.news.canonical_url(archived["url"]))
 
+    def test_competitor_posts_found_by_search_survive_the_next_news_update(self):
+        rows = [
+            result("gorky", "Каток в Парке Горького", ownerUsername="visitor"),
+            result("vdnh", "#катокВДНХ", ownerUsername="visitor"),
+            result("gum", "#ГУМкаток", ownerUsername="visitor"),
+            result("generic", "Новый каток в Москве", ownerUsername="visitor"),
+        ]
+        snapshot = {"feeds": {}, "sources": []}
+        _, added, sources, _ = discovery.add_results(rows, snapshot, [], NOW, MIDNIGHT, verify_sources=False)
+        self.assertEqual((added, sources), (3, 0))
+        retained = discovery.news.filter_snapshot_sources(snapshot)["feeds"]
+        reloaded = discovery.news.merge_feeds(retained, {}, "2026-12-01")
+        for topic, code in (("rink-gorky", "gorky"), ("rink-vdnh", "vdnh"), ("rink-gum", "gum")):
+            self.assertEqual([article["url"] for article in reloaded[topic]], [f"https://www.instagram.com/reel/{code}/"])
+
     def test_official_account_supplies_the_object_even_without_a_brand_mention(self):
         article = discovery.parse_result(result(
             caption="Новый бассейн в нашем комплексе", ownerUsername="aqua.luzhniki"

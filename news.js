@@ -285,6 +285,7 @@
     }
     lastSnapshot = snapshot;
     lastSnapshotAt = snapshot.updatedAt;
+    updated.dataset.snapshotAt = lastSnapshotAt;
     lastFullSnapshotAt = fullSnapshotAt(snapshot);
     sources = (Array.isArray(snapshot.sources) ? snapshot.sources : [])
       .filter(source => source && typeof source.name === 'string')
@@ -520,8 +521,8 @@
 
   function renderInstagramPosts() {
     const keyword = normalize(instagramPosts.search.value).replace(/\s+/g, ' ');
-    const articles = items.filter(item => item.platform === 'Instagram' &&
-      (!keyword || normalize(item.description || item.title).replace(/\s+/g, ' ').includes(keyword)));
+    const articles = articlesForObject().filter(item => item.platform === 'Instagram' &&
+      (!keyword || item.searchText.includes(keyword)));
     renderStats(articles);
     const {day, period} = statsSelections.instagram;
     const {first, last} = getStatsPeriod(period);
@@ -838,9 +839,17 @@
     button.textContent = newsRefreshKey === button.dataset.refreshKey ? 'В работе…' : 'Обновить';
   }
 
+  function setRefreshLabel() {
+    const instagramView = view === 'sources' && sourceView === 'instagram';
+    if (newsRefreshKey === 'full') refresh.textContent = 'Проверка…';
+    else if (instagramView) refresh.textContent = newsRefreshKey === 'Instagram' ? 'Поиск…' : 'Обновить Instagram';
+    else refresh.textContent = 'Обновить';
+  }
+
   function setNewsRefreshKey(key) {
     newsRefreshKey = key;
     refresh.disabled = loading || Boolean(key);
+    setRefreshLabel();
     for (const button of sourceSections.check.querySelectorAll('.news-health-refresh')) {
       setHealthRefreshState(button);
     }
@@ -1170,6 +1179,7 @@
     const instagram = section === 'instagram';
     if (section !== sourceView) resetSourceLimits();
     sourceView = section;
+    setRefreshLabel();
     instagramPosts.panel.hidden = !instagram;
     sourceMentions.panel.hidden = section === 'check' || instagram;
     sourceMentions.platform.hidden = section !== 'rating';
@@ -1203,7 +1213,7 @@
       byId('news-rank-panel').setAttribute('aria-labelledby', currentLink.id);
     }
     const sectionHash = next === 'feed' ? '' : currentLink.hash;
-    for (const link of topicLinks) link.hash = sectionHash;
+    for (const link of [...topicLinks, ...rinkTabs.querySelectorAll('a')]) link.hash = sectionHash;
     if (updateUrl) {
       const url = new URL(location.href);
       url.hash = sectionHash;
@@ -1428,6 +1438,7 @@
     if (newsRefreshKey) return;
     const requestId = crypto.randomUUID();
     const report = (message, isError = false, log = message) => {
+      if (platform === 'Instagram' && !source) updated.textContent = `${label} — ${message}`;
       health.refreshStatus.hidden = false;
       health.refreshStatus.textContent = `${label} — ${message}`;
       health.refreshStatus.classList.toggle('is-error', isError);
@@ -1452,7 +1463,9 @@
         report('Не удалось запустить обновление.', true, dispatchFailure(response || {}));
         return;
       }
-      report('Запрос принят. Ожидаю завершения проверки.');
+      report(platform === 'Instagram' && !source
+        ? 'Запрос принят. Ожидаю поиск публикаций и проверку источников.'
+        : 'Запрос принят. Ожидаю завершения проверки.');
       const snapshot = await waitForPublishedNews(data => data.sourceRefreshes?.some(row => row.id === requestId), requestedAt);
       if (!snapshot) {
         report(`Результат ещё не опубликован. Последний запуск можно посмотреть в логах.`, true);
@@ -1480,7 +1493,6 @@
     const previousFullSnapshotAt = lastFullSnapshotAt;
     refresh.disabled = true;
     if (manual) {
-      refresh.textContent = 'Проверка…';
       updated.textContent = 'Проверяю состояние текущего сбора…';
       setNewsRefreshKey('full');
     }
@@ -1488,7 +1500,7 @@
       if (!manual) {
         const snapshot = await getPublished().catch(() => getLive('GET'));
         if (!lastSnapshotAt || recent(snapshot.updatedAt) > recent(lastSnapshotAt)) await setData(snapshot);
-        if (!updated.textContent.includes('Полный сбор запущен')) {
+        if (!newsRefreshKey) {
           updated.textContent = `Сбор ${formatDate(lastSnapshotAt)} · Доступно ${number.format(sources.filter(source => source.ok).length)} из ${number.format(sources.length)} источников`;
         }
         return;
@@ -1528,7 +1540,6 @@
         recordNewsLog(attemptId, `Запрос на обновление не завершился (${requestFailure(error)}).`, true);
       }
     } finally {
-      refresh.textContent = 'Обновить';
       loading = false;
       if (manual) setNewsRefreshKey('');
       else refresh.disabled = Boolean(newsRefreshKey);
@@ -1679,7 +1690,10 @@
     });
   });
   window.addEventListener('hashchange', syncViewFromUrl);
-  refresh.addEventListener('click', () => load(true));
+  refresh.addEventListener('click', () => {
+    if (view === 'sources' && sourceView === 'instagram') void refreshSource('Instagram', 'Instagram');
+    else void load(true);
+  });
   byId('news-log-open').addEventListener('click', showNewsLogs);
   byId('news-log-check').addEventListener('click', () => logDialog.close());
   updateTopicNavigation();

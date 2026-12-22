@@ -1,7 +1,35 @@
 (() => {
   const button = document.getElementById('instagram-log-open');
+  if (!button) return;
+
+  button.insertAdjacentHTML('afterend', `
+  <dialog id="instagram-search-logs" class="news-logs" aria-labelledby="instagram-search-logs-title">
+    <header class="news-logs-header">
+      <h2 id="instagram-search-logs-title">Логи поиска Instagram</h2>
+      <form method="dialog"><button class="news-button" autofocus>Закрыть</button></form>
+    </header>
+    <section class="news-log-section">
+      <h3>Последний поиск по всем объектам</h3>
+      <p id="instagram-log-summary" role="status"></p>
+      <p id="instagram-log-coverage" hidden></p>
+      <p id="instagram-log-feed-status"></p>
+    </section>
+    <section class="news-log-section">
+      <h3>Предыдущие поиски</h3>
+      <p id="instagram-log-history-status"></p>
+      <ul class="news-log-list" id="instagram-log-history"></ul>
+    </section>
+    <section class="news-log-section">
+      <div class="news-log-section-heading">
+        <h3>Запуски сборщика</h3>
+        <a href="https://github.com/FEDEREGOROV/moscow-rinks-2026/actions/workflows/discover-instagram-news.yml" target="_blank" rel="noopener noreferrer">Все запуски</a>
+      </div>
+      <p>Плановый поиск в 20:30 МСК. Время фактических запусков указано ниже.</p>
+      <p id="instagram-log-runs-status" role="status"></p>
+      <ul class="news-log-list" id="instagram-log-runs"></ul>
+    </section>
+  </dialog>`);
   const dialog = document.getElementById('instagram-search-logs');
-  if (!button || !dialog) return;
 
   const repository = 'FEDEREGOROV/moscow-rinks-2026';
   const actions = `https://github.com/${repository}/actions/runs/`;
@@ -121,7 +149,7 @@
   }
 
   button.addEventListener('click', () => {
-    const archived = timestamp(byId('instagram-mentions-status').dataset.snapshotAt);
+    const archived = timestamp(byId(button.dataset.snapshotStatus || 'instagram-mentions-status')?.dataset.snapshotAt);
     feedStatus.textContent = archived ? 'Выгрузка ленты · ' + archived : '';
     dialog.showModal();
     void showSearches();

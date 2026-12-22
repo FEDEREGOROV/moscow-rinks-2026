@@ -58,6 +58,13 @@ jobs:
         run: python3 -m pip install beautifulsoup4
       - name: Test news collectors
         run: python3 -m unittest discover -s tests -p 'test_*news.py'
+      - name: Search Instagram by keywords, hashtags and reels on Instagram refresh
+        if: inputs.platform == 'instagram' && inputs.source == ''
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          python3 scripts/discover_instagram_news.py
+          bash scripts/publish_news_snapshot.sh 'Save Instagram search results from News' .news-store/instagram-discovery.json news-instagram-sources.json
       - name: Fetch news from public sources
         env:
           NEWS_PLATFORM: ${{ inputs.platform }}

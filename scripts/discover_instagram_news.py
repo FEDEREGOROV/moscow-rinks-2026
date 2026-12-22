@@ -218,13 +218,6 @@ def hashtag_rows(rows, now, since):
         return [post for post in pool.map(prepare, rows) if post is not None]
 
 
-def is_tracked_instagram_post(post):
-    return post.get("via") == "Instagram" and (
-        news.is_instagram_mention(post)
-        or rink_mentions(post.get("title", ""), post.get("description", ""), instagram=True)
-    )
-
-
 def rescan_profiles(snapshot, now, since):
     cutoff = (now - timedelta(days=PROFILE_LOOKBACK_DAYS)).date().isoformat()
     topics = ("luzhniki", *news.COMPETITOR_TOPICS.values())
@@ -236,7 +229,7 @@ def rescan_profiles(snapshot, now, since):
     for post in recent:
         if post["publishedAt"][:10] < cutoff:
             break
-        if not is_tracked_instagram_post(post):
+        if not news.is_tracked_instagram_post(post):
             continue
         source = urllib.parse.urlsplit(post.get("sourceUrl") or "")
         handle = source.path.strip("/").casefold()
@@ -275,7 +268,7 @@ def rescan_profiles(snapshot, now, since):
                 "videoPlayCount": post["engagement"].get("views"),
             }
             for post in posts
-            if utc_stamp(since) <= post["publishedAt"] <= utc_stamp(now) and is_tracked_instagram_post(post)
+            if utc_stamp(since) <= post["publishedAt"] <= utc_stamp(now) and news.is_tracked_instagram_post(post)
         ]
 
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -512,9 +505,11 @@ def add_results(rows, snapshot, catalog, now, since, *, verify_sources=True):
         source = catalog_by_handle.get(handle)
         verified = source and source.get("country") == "RU" and source["profileId"] == profile_id
         if not verified and not news.is_instagram_mention(article):
-            if "rinks" not in topics or not rink_mentions(article["title"], article["description"], instagram=True):
+            if not news.is_tracked_instagram_post(article):
                 continue
-            topics = ["rinks"]
+            topics = [topic for topic in topics if topic == "rinks" or topic in news.COMPETITOR_TOPICS.values()]
+            if not topics:
+                continue
         if code in archive:
             existing = next(iter(archive[code].values()))
             if news.is_instagram_mention(article) and not news.is_instagram_mention(existing):
