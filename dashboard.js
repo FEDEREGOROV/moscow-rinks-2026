@@ -68,6 +68,27 @@
     return legacySite ? json(raw + path).catch(() => json(path)) : json(path);
   }
 
+  function sourceCaption(label, entries) {
+    return entries.length ? label + ' · ' + entries.join(' · ') : '';
+  }
+
+  function countedSource(name, count) {
+    return name + ' (' + (count === null ? '—' : number.format(count)) + ')';
+  }
+
+  function comparisonSources() {
+    const platforms = new Set(['Telegram', 'VK', 'MAX', 'СМИ и сайты', 'Instagram']);
+    for (const scope of Object.keys(rinks)) {
+      for (const row of Object.values(state.news?.scopes?.[scope]?.days || {})) {
+        for (const platform of Object.keys(row.platforms || {})) platforms.add(platform);
+      }
+    }
+    return {
+      news: sourceCaption('Площадки', [...platforms]),
+      reviews: sourceCaption('Источники отзывов', Object.values(reviewProviders))
+    };
+  }
+
   function newsSummary(scope, range) {
     const group = state.news?.scopes?.[scope];
     if (!group || !group.from || range.to < group.from || range.from > day(state.news.updatedAt)) return null;
@@ -88,8 +109,7 @@
     }
     const through = day(state.news.updatedAt);
     const breakdown = [...platforms].sort((a, b) => b[1] - a[1] || publisherCollator.compare(a[0], b[0]));
-    const sources = breakdown.length ? 'Площадки · ' + breakdown.map(([platform, count]) =>
-      platform + ' ' + number.format(count)).join(' · ') : '';
+    const sources = sourceCaption('Площадки', breakdown.map(([platform, count]) => countedSource(platform, count)));
     const ranking = [...publishers.values()].sort((a, b) => b.total - a.total
       || (b.withViews ? b.views : -1) - (a.withViews ? a.views : -1)
       || publisherCollator.compare(a.name, b.name)).slice(0, 10);
@@ -135,10 +155,10 @@
     const breakdown = Object.entries(reviewProviders).map(([provider, name]) => {
       const checked = day(archive.providerChecks[provider]?.checkedAt);
       const count = counts[provider] ?? (checked && range.to < checked ? 0 : null);
-      return name + ' ' + (count === null ? '—' : number.format(count));
+      return countedSource(name, count);
     });
-    if (counts.unknown) breakdown.push('Источник не указан ' + number.format(counts.unknown));
-    const sources = 'Источники отзывов · ' + breakdown.join(' · ');
+    if (counts.unknown) breakdown.push(countedSource('Источник не указан', counts.unknown));
+    const sources = sourceCaption('Источники отзывов', breakdown);
     return {...totals, series, from: archive.from || range.from, through, coveredUntil, sources};
   }
 
@@ -274,13 +294,35 @@
     const panel = block.querySelector('[data-news-ranking]');
     const rows = summary?.ranking || [];
     panel.hidden = !rows.length;
-    panel.querySelector('tbody').replaceChildren(...rows.map(publisher => {
-      const row = element('tr');
-      const name = element('th', publisher.name);
-      name.scope = 'row';
-      const fields = ['total', 'views', 'positive', 'negative', 'neutral'];
-      row.append(name, element('td', publisher.platform),
-        ...fields.map(field => element('td', metricValue(publisher, field))));
+    const peak = rows[0]?.total || 1;
+    const tones = {negative: 'Негативных', neutral: 'Нейтральных', positive: 'Позитивных'};
+    panel.querySelector('.source-rating-bars').replaceChildren(...rows.map(publisher => {
+      const row = element('li');
+      const bar = element('div', '', 'source-rating-bar');
+      const label = element('div', '', 'source-rating-bar-label');
+      const badge = element('span', publisher.platform, 'news-platform');
+      badge.dataset.platform = publisher.platform;
+      label.append(element('span', publisher.name, 'source-rating-bar-name'), badge);
+      const track = element('span', '', 'source-rating-track');
+      track.setAttribute('aria-hidden', 'true');
+      const breakdown = element('span', '', 'source-rating-breakdown');
+      for (const [tone, name] of Object.entries(tones)) {
+        const count = publisher[tone];
+        if (count) {
+          const segment = element('span', '', 'source-rating-segment is-' + tone);
+          segment.style.width = 100 * count / peak + '%';
+          track.append(segment);
+        }
+        const value = element('span', '', 'source-rating-tone');
+        const dot = element('span', '', 'news-stats-key is-' + tone);
+        dot.setAttribute('aria-hidden', 'true');
+        value.append(dot, element('span', name + ' ', 'sr-only'), number.format(count));
+        breakdown.append(value);
+      }
+      const total = element('strong', number.format(publisher.total), 'source-rating-bar-count');
+      total.prepend(element('span', 'Всего публикаций ', 'sr-only'));
+      bar.append(label, track, breakdown, total);
+      row.append(bar);
       return row;
     }));
   }
@@ -293,7 +335,7 @@
     chart.range = rangeKey(range);
     const reviews = kind === 'reviews';
     const sources = block.querySelector('[data-' + kind + '-sources]');
-    sources.textContent = summary?.sources || (reviews ? 'Источники отзывов · Яндекс Карты и 2ГИС' : '');
+    sources.textContent = summary?.sources || (reviews ? sourceCaption('Источники отзывов', Object.values(reviewProviders)) : '');
     if (!reviews && item.scope === 'luzhniki') renderNewsRanking(block, summary);
     for (const cell of block.querySelectorAll('[data-' + kind + ']')) {
       const field = cell.dataset[kind];
@@ -344,6 +386,9 @@
     const range = getRange();
     const period = rangeLabel(range);
     for (const periodLabel of periodLabels) periodLabel.textContent = period;
+    const sources = comparisonSources();
+    $('dashboard-comparison-news-sources').textContent = sources.news;
+    $('dashboard-comparison-reviews-sources').textContent = sources.reviews;
     for (const item of blocks) {
       const {scope, block, newsMetrics, reviewMetrics} = item;
       const newsParams = new URLSearchParams({object: 'rinks', rink: scope, from: range.from, to: range.to});
@@ -557,7 +602,10 @@
         status.textContent = 'За выбранный период нет данных для отчёта.';
         return;
       }
-      prepared = {range, traffic, rinks: reports, period: rangeLabel(range), createdAt: new Date().toISOString()};
+      prepared = {
+        range, traffic, rinks: reports, comparisonSources: comparisonSources(),
+        period: rangeLabel(range), createdAt: new Date().toISOString()
+      };
       status.textContent = rangeLabel(range);
       disableDownloads(false);
     });
@@ -569,7 +617,7 @@
       const format = button.dataset.reportFormat;
       status.textContent = format === 'docx' ? 'Готовим Word…' : 'Готовим PDF…';
       try {
-        const {exportReport} = await import('./dashboard-export.js?v=3');
+        const {exportReport} = await import('./dashboard-export.js?v=4');
         const file = await exportReport(report, format);
         if (prepared !== report) return;
         const url = URL.createObjectURL(file);

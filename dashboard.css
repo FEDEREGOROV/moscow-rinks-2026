@@ -112,16 +112,13 @@
 .dashboard-report + .dashboard-report { border-top: 1px solid #e0e9ee; }
 .dashboard-rink-header a, .dashboard-section-heading a { font-size: 14px; font-weight: 650; }
 
+.dashboard-comparison .dashboard-source-caption { margin: 0 0 4px; line-height: 1.5; }
 .dashboard-report .dashboard-source-caption { margin: 4px 0 0; line-height: 1.5; }
-.dashboard-report .dashboard-source-caption:empty { display: none; }
-.dashboard-source-ranking { margin-top: 15px; }
-.dashboard-source-ranking h4 { margin: 0 0 5px; font-size: 15px; color: #17364b; }
-.dashboard-source-ranking table { width: 100%; min-width: 650px; border-collapse: collapse; font-size: 13px; }
-.dashboard-source-ranking :is(th, td) { padding: 6px 8px; border-bottom: 1px solid #e1eaef; text-align: right; }
-.dashboard-source-ranking :is(th, td):nth-child(-n+2) { text-align: left; }
-.dashboard-source-ranking thead { background: #eef5f8; color: #35566a; }
-.dashboard-source-ranking tbody th { color: #17364b; font-weight: 650; }
-.dashboard-source-ranking tbody td { font-variant-numeric: tabular-nums; }
+.dashboard .dashboard-source-caption:empty { display: none; }
+.dashboard-source-ranking { margin: 15px 0 0; }
+.dashboard-source-ranking h4 { margin: 0; font-size: 16px; color: #17364b; }
+.dashboard-source-ranking .source-rating-bar { cursor: default; }
+.dashboard-source-ranking .source-rating-bar:hover { background: transparent; }
 
 .dashboard-daily-chart.news-stats {
   --column-width: 39px;

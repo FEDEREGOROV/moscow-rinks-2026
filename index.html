@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=41">
-  <link rel="stylesheet" href="dashboard.css?v=11">
+  <link rel="stylesheet" href="dashboard.css?v=12">
   <script src="section-nav.js?v=16" defer></script>
-  <script src="dashboard.js?v=10" defer></script>
+  <script src="dashboard.js?v=11" defer></script>
 </head>
 <body>
   <a class="skip" href="#dashboard">К сводке</a>
@@ -56,6 +56,7 @@
       <div class="dashboard-section-label">
         <h3 id="dashboard-comparison-news-title">Новости</h3><span data-dashboard-range></span>
       </div>
+      <p class="dashboard-muted dashboard-source-caption" id="dashboard-comparison-news-sources"></p>
       <div class="dashboard-comparison-scroll" role="region" aria-labelledby="dashboard-comparison-news-title" tabindex="0">
         <table class="dashboard-comparison-news" aria-labelledby="dashboard-comparison-news-title">
           <thead><tr>
@@ -68,6 +69,7 @@
       <div class="dashboard-section-label">
         <h3 id="dashboard-comparison-reviews-title">Отзывы</h3><span data-dashboard-range></span>
       </div>
+      <p class="dashboard-muted dashboard-source-caption" id="dashboard-comparison-reviews-sources"></p>
       <div class="dashboard-comparison-scroll" role="region" aria-labelledby="dashboard-comparison-reviews-title" tabindex="0">
         <table class="dashboard-comparison-reviews" aria-labelledby="dashboard-comparison-reviews-title">
           <thead><tr>
@@ -146,18 +148,16 @@
           </table>
         </div>
         <p class="dashboard-muted" data-news-status>Загрузка публикаций…</p>
-        <section class="dashboard-source-ranking" data-news-ranking hidden>
-          <h4>Рейтинг новостных источников</h4>
-          <div class="dashboard-comparison-scroll" tabindex="0" role="region" aria-label="Рейтинг новостных источников">
-            <table aria-label="До десяти источников по числу публикаций">
-              <thead>
-                <tr><th scope="col">Источник</th><th scope="col">Площадка</th>
-                  <th scope="col">Публикации</th><th scope="col">Просмотры</th>
-                  <th scope="col">Позитивные</th><th scope="col">Негативные</th><th scope="col">Нейтральные</th></tr>
-              </thead>
-              <tbody></tbody>
-            </table>
+        <section class="source-rating-chart dashboard-source-ranking" data-news-ranking hidden>
+          <div class="source-rating-header">
+            <h4>Рейтинг новостных источников</h4>
+            <ul class="source-rating-legend" aria-label="Тональность публикаций">
+              <li><span class="news-stats-key is-negative" aria-hidden="true"></span>Негативные</li>
+              <li><span class="news-stats-key is-neutral" aria-hidden="true"></span>Нейтральные</li>
+              <li><span class="news-stats-key is-positive" aria-hidden="true"></span>Позитивные</li>
+            </ul>
           </div>
+          <ul class="source-rating-bars" aria-label="Рейтинг по числу публикаций"></ul>
         </section>
       </section>
 

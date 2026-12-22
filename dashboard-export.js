@@ -8,6 +8,42 @@ const theme = {
   negative: 'B94D48', neutral: '6A879D', positive: '238267'
 };
 
+const ratingTones = [
+  ['negative', 'Негативные'], ['neutral', 'Нейтральные'], ['positive', 'Позитивные']
+];
+const platformColors = {
+  Telegram: ['E5F4FA', '145875'], VK: ['E9EFFF', '274C89'],
+  Instagram: ['FAEAF3', '863760'], MAX: ['ECEBFB', '423C85']
+};
+const barWidth = 396;
+const barHeight = 9;
+
+function badgeColors(platform) {
+  return Object.hasOwn(platformColors, platform) ? platformColors[platform] : ['EDF2F5', '416071'];
+}
+
+function ratingBar(publisher, peak) {
+  const scale = 3;
+  const canvas = document.createElement('canvas');
+  canvas.width = barWidth * scale;
+  canvas.height = barHeight * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+  ctx.beginPath();
+  ctx.roundRect(0, 0, barWidth, barHeight, barHeight / 2);
+  ctx.clip();
+  ctx.fillStyle = '#edf2f5';
+  ctx.fillRect(0, 0, barWidth, barHeight);
+  let start = 0;
+  for (const [tone] of ratingTones) {
+    const width = barWidth * publisher[tone] / peak;
+    ctx.fillStyle = '#' + theme[tone];
+    ctx.fillRect(start, 0, width, barHeight);
+    start += width;
+  }
+  return canvas.toDataURL('image/png');
+}
+
 function loadScript(path) {
   if (bundles.has(path)) return bundles.get(path);
   const loaded = new Promise((resolve, reject) => {
@@ -89,9 +125,9 @@ function asChart(series) {
   return {type: 'chart', dataUrl: canvas.toDataURL('image/png'), width, height};
 }
 
-function addReport(blocks, heading, period, headers, fields, summary, days, note) {
+function addReport(blocks, heading, period, headers, fields, summary, days, note, fallbackSources) {
   blocks.push({type: 'section', text: heading, period});
-  const sources = summary?.sources || (heading === 'Отзывы' ? 'Источники отзывов · Яндекс Карты и 2ГИС' : '');
+  const sources = summary?.sources || fallbackSources;
   if (sources) blocks.push({type: 'note', text: sources});
   for (let index = 0; index < days.length; index += 30) {
     blocks.push(asChart(days.slice(index, index + 30)));
@@ -103,11 +139,12 @@ function addReport(blocks, heading, period, headers, fields, summary, days, note
   if (note) blocks.push({type: 'note', text: note});
 }
 
-function makeReport({period, createdAt, traffic, rinks}) {
+function makeReport({period, createdAt, traffic, rinks, comparisonSources}) {
   const blocks = [
     {type: 'hero', text: title, period, generated: 'Сформировано ' + stamp.format(new Date(createdAt))},
     {type: 'section', text: 'Сравнение катков'},
     {type: 'section', text: 'Новости', period},
+    {type: 'note', text: comparisonSources.news},
     {
       type: 'table',
       headers: ['Каток', 'Публикации', 'Просмотры', 'Позитивные', 'Негативные', 'Нейтральные'],
@@ -115,6 +152,7 @@ function makeReport({period, createdAt, traffic, rinks}) {
       weights: [27, 14, 16, 14, 14, 15], comparison: true
     },
     {type: 'section', text: 'Отзывы', period},
+    {type: 'note', text: comparisonSources.reviews},
     {
       type: 'table',
       headers: ['Каток', 'Всего отзывов', 'Положительные · 4–5 звёзд', 'Негативные · 1–3 звезды'],
@@ -130,18 +168,14 @@ function makeReport({period, createdAt, traffic, rinks}) {
     addReport(blocks, 'Новости', period, ['Публикации', 'Просмотры', 'Позитивные', 'Негативные', 'Нейтральные'],
       ['total', 'views', 'positive', 'negative', 'neutral'], news, newsDays, notes);
     if (scope === 'luzhniki' && news?.ranking.length) {
+      const peak = news.ranking[0].total;
       blocks.push({type: 'section', text: 'Рейтинг новостных источников'}, {
-        type: 'table',
-        headers: ['Источник', 'Площадка', 'Публикации', 'Просмотры', 'Позитивные', 'Негативные', 'Нейтральные'],
-        rows: news.ranking.map(publisher => [
-          publisher.name, publisher.platform,
-          ...['total', 'views', 'positive', 'negative', 'neutral'].map(field => metric(publisher, field))
-        ]),
-        weights: [32, 13, 11, 11, 11, 10, 12], textColumns: 2
+        type: 'ranking',
+        rows: news.ranking.map(publisher => ({...publisher, bar: ratingBar(publisher, peak)}))
       }, {type: 'rink', text: name});
     }
     addReport(blocks, 'Отзывы', period, ['Отзывы', 'Положительные · 4–5 звёзд', 'Негативные · 1–3 звезды', 'Без оценки'],
-      ['total', 'positive', 'negative', 'neutral'], reviews, reviewDays);
+      ['total', 'positive', 'negative', 'neutral'], reviews, reviewDays, '', comparisonSources.reviews);
     if (scope === 'luzhniki') {
       blocks.push({type: 'section', text: 'Посетители сайта катка «Лужники»', period}, {
         type: 'table', totals: true,
@@ -156,16 +190,21 @@ function makeReport({period, createdAt, traffic, rinks}) {
 async function word(blocks) {
   await loadScript('vendor/report/docx-9.5.1.js');
   const {Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, ImageRun, WidthType, AlignmentType,
-    BorderStyle, Footer, PageNumber, HeadingLevel, PageOrientation} = globalThis.docx;
+    BorderStyle, Footer, PageNumber, HeadingLevel, PageOrientation, VerticalAlign} = globalThis.docx;
   const fullWidth = 15200;
   const line = {style: BorderStyle.SINGLE, size: 4, color: theme.line};
   const noLine = {style: BorderStyle.NONE, size: 0};
-  const run = (text, {size = 19, bold = false, color = theme.heading} = {}) =>
-    new TextRun({text, size, bold, color, font: 'Arial'});
+  const run = (text, {size = 19, bold = false, color = theme.heading, shading} = {}) =>
+    new TextRun({text, size, bold, color, shading, font: 'Arial'});
   const paragraph = (children, options = {}) => new Paragraph({children, ...options});
   const borders = border => ({
     top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border
   });
+
+  function png(dataUrl, width, height) {
+    const data = Uint8Array.from(atob(dataUrl.split(',')[1]), char => char.charCodeAt(0));
+    return new ImageRun({data, type: 'png', transformation: {width, height}});
+  }
 
   function banner(block) {
     const hero = block.type === 'hero';
@@ -197,7 +236,7 @@ async function word(blocks) {
           size: block.totals && index ? 25 : 18, bold: index === 0 || block.totals || column === 0,
           color: index ? theme.heading : theme.subtext
         })], {
-          alignment: !block.totals && column >= (block.textColumns || 1) ? AlignmentType.RIGHT : AlignmentType.LEFT,
+          alignment: !block.totals && column > 0 ? AlignmentType.RIGHT : AlignmentType.LEFT,
           keepNext: index === 0, spacing: {after: 0}
         })]
       }))
@@ -207,6 +246,37 @@ async function word(blocks) {
       margins: {top: 50, bottom: 50, left: 115, right: 115},
       borders: borders(line)
     });
+  }
+
+  function ranking(block) {
+    const legend = paragraph(ratingTones.flatMap(([tone, name]) => [
+      run('   • ', {color: theme[tone], size: 19}),
+      run(name, {color: theme.subtext, size: 16})
+    ]), {alignment: AlignmentType.RIGHT, keepNext: true, spacing: {after: 70}});
+    const widths = [5440, 6200, 760, 760, 760, 1280];
+    const rows = block.rows.map(publisher => {
+      const [fill, color] = badgeColors(publisher.platform);
+      const values = [
+        [run(publisher.name, {bold: true, size: 18}), run('  '),
+          run(' ' + publisher.platform + ' ', {color, shading: {fill}, bold: true, size: 16})],
+        [png(publisher.bar, barWidth, barHeight)],
+        ...ratingTones.map(([tone]) => [
+          run('• ', {color: theme[tone]}), run(number.format(publisher[tone]), {size: 17})
+        ]),
+        [run(number.format(publisher.total), {bold: true, size: 22})]
+      ];
+      return new TableRow({cantSplit: true, children: values.map((runs, index) => new TableCell({
+        width: {size: widths[index], type: WidthType.DXA}, verticalAlign: VerticalAlign.CENTER,
+        children: [paragraph(runs, {
+          alignment: index === widths.length - 1 ? AlignmentType.RIGHT : AlignmentType.LEFT, spacing: {after: 0}
+        })]
+      }))});
+    });
+    return [legend, new Table({
+      width: {size: fullWidth, type: WidthType.DXA}, columnWidths: widths, rows,
+      margins: {top: 65, bottom: 65, left: 100, right: 100},
+      borders: {...borders(noLine), insideHorizontal: line}
+    })];
   }
 
   const children = [];
@@ -223,13 +293,12 @@ async function word(blocks) {
           run(block.text, {size: 25, bold: true}), ...(block.period ? [run('   ' + block.period, {size: 18, color: theme.subtext})] : [])
         ], {heading: HeadingLevel.HEADING_2, keepNext: true, spacing: {before: 115, after: 35}}));
         break;
-      case 'chart': {
-        const bytes = Uint8Array.from(atob(block.dataUrl.split(',')[1]), char => char.charCodeAt(0));
-        children.push(paragraph([new ImageRun({
-          data: bytes, type: 'png', transformation: {width: block.width, height: block.height}
-        })], {spacing: {after: 30}}));
+      case 'chart':
+        children.push(paragraph([png(block.dataUrl, block.width, block.height)], {spacing: {after: 30}}));
         break;
-      }
+      case 'ranking':
+        children.push(...ranking(block));
+        break;
       case 'table':
         children.push(table(block));
         break;
@@ -283,6 +352,36 @@ async function pdf(blocks) {
     };
   }
 
+  function ranking(block) {
+    const toneDot = tone => ({text: '•  ', color: '#' + theme[tone]});
+    const legend = {
+      text: ratingTones.flatMap(([tone, name]) => [{text: '   '}, toneDot(tone), {text: name}]),
+      color: '#' + theme.subtext, fontSize: 8.5, alignment: 'right', margin: [0, 0, 0, 4]
+    };
+    const body = block.rows.map(publisher => {
+      const [fill, color] = badgeColors(publisher.platform);
+      return [
+        {text: [
+          {text: publisher.name, bold: true}, {text: '  '},
+          {text: ' ' + publisher.platform + ' ', background: '#' + fill, color: '#' + color, fontSize: 8, bold: true}
+        ]},
+        {image: publisher.bar, width: barWidth * 0.75, margin: [0, 3, 0, 0]},
+        ...ratingTones.map(([tone]) => ({text: [toneDot(tone), {text: number.format(publisher[tone])}]})),
+        {text: number.format(publisher.total), bold: true, fontSize: 11, alignment: 'right'}
+      ];
+    });
+    return {stack: [
+      legend,
+      {
+        layout: {
+          ...tableLayout, hLineWidth: index => index > 0 && index < body.length ? 0.5 : 0, vLineWidth: () => 0,
+          paddingLeft: () => 5, paddingRight: () => 5
+        },
+        table: {widths: ['*', 303, 35, 35, 35, 46], body, dontBreakRows: true}
+      }
+    ]};
+  }
+
   const content = blocks.map(block => {
     switch (block.type) {
       case 'hero':
@@ -298,12 +397,14 @@ async function pdf(blocks) {
         };
       case 'chart':
         return {image: block.dataUrl, width: 760, margin: [0, 0, 0, 3]};
+      case 'ranking':
+        return ranking(block);
       case 'table': {
         const body = [block.headers, ...block.rows].map((row, index) => row.map((text, column) => ({
           text, bold: index === 0 || block.totals || column === 0,
           fontSize: block.totals && index ? 14 : 9.5,
           color: '#' + (index ? theme.heading : theme.subtext),
-          alignment: !block.totals && column >= (block.textColumns || 1) ? 'right' : 'left',
+          alignment: !block.totals && column > 0 ? 'right' : 'left',
           fillColor: block.totals || block.comparison && index === 1 ? '#' + theme.table : '#fff'
         })));
         return {layout: tableLayout, table: {
