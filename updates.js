@@ -7,6 +7,8 @@
   const repositorySnapshot = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/updates-data.json';
   const categories = ['Цена', 'Расписание', 'Акция', 'Условия', 'Статус', 'Содержимое'];
   const topicSections = new Map([['rinks', 'Катки'], ['aquaparks', 'Аквакомплексы'], ['bsa', 'Арены'], ['tennis', 'Теннис']]);
+  const sectionTitles = new Map([['Аквакомплексы', 'Аквапарки'], ['Арены', 'Арены и стадионы']]);
+  const sectionTitle = section => sectionTitles.get(section) ?? section;
   const requestedTopic = new URLSearchParams(location.search).get('object');
   const topic = requestedTopic === 'luzhniki' || topicSections.has(requestedTopic) ? requestedTopic : 'all';
   const venueSelect = $('updates-venue');
@@ -110,7 +112,7 @@
     const card = text('article', '', 'change-card');
     const head = text('div', '', 'change-head');
     const intro = text('div', '');
-    intro.append(text('h3', change.venues.join(', ')), text('div', change.sections.join(' · '), 'change-meta'));
+    intro.append(text('h3', change.venues.join(', ')), text('div', change.sections.map(sectionTitle).join(' · '), 'change-meta'));
     const confirmed = text('time', `Подтверждено ${formatDate(change.detectedAt)}`);
     confirmed.dateTime = change.detectedAt;
     head.append(intro, confirmed);
@@ -160,7 +162,7 @@
     for (const source of matches) {
       const row = text('div', '', 'source-row');
       const venue = text('div', '');
-      venue.append(text('strong', source.venues.join(', ')), text('small', `${source.sections.join(' · ')} · ${source.roles.join(', ')}`));
+      venue.append(text('strong', source.venues.join(', ')), text('small', `${source.sections.map(sectionTitle).join(' · ')} · ${source.roles.join(', ')}`));
       const status = text('div', '', `source-state ${source.status}`);
       status.append(text('strong', labels[source.status] || source.status));
       if (source.error) status.append(text('small', source.error));
@@ -173,7 +175,7 @@
     const missing = venues.filter(venue => !venue.monitored);
     $('sources-missing').hidden = missing.length === 0;
     $('sources-missing-title').textContent = `Без актуального официального источника: ${missing.length} ${plural(missing.length, 'объект', 'объекта', 'объектов')}`;
-    $('sources-missing-list').replaceChildren(...missing.map(venue => text('li', `${venue.name} · ${venue.section}`)));
+    $('sources-missing-list').replaceChildren(...missing.map(venue => text('li', `${venue.name} · ${sectionTitle(venue.section)}`)));
   }
 
   function matchesSelection(record) {

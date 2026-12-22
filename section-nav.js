@@ -20,20 +20,17 @@
   // Standalone review pages keep the colour of their object.
   document.documentElement.dataset.section = reviewHub ? 'reviews' : section === 'objects' || reviews ? objectSection : section;
 
-  const commonTopics = [
-    ['luzhniki', 'Лужники'],
-    ['rinks', 'Катки'],
-    ['aquaparks', 'Аквапарки'],
-    ['bsa', 'Арены и стадионы'],
-    ['tennis', 'Теннис']
-  ];
+  const objectTopics = {
+    rinks: 'Катки',
+    aquaparks: 'Аквапарки',
+    bsa: 'Арены и стадионы',
+    tennis: 'Теннис'
+  };
+  const commonTopics = [['luzhniki', 'Лужники'], ...Object.entries(objectTopics)];
   const groups = [
-    ['objects', 'Объекты', 'rinks.html', [
-      ['rinks', 'Катки', 'rinks.html'],
-      ['aquaparks', 'Аквакомплексы', 'aquaparks.html'],
-      ['bsa', 'БСА', 'bsa.html'],
-      ['tennis', 'Теннис', 'tennis.html']
-    ]],
+    ['objects', 'Объекты', 'rinks.html', Object.entries(objectTopics).map(([key, label]) => [
+      key, label, key + '.html'
+    ])],
     ['marketing', 'Маркетинг', 'marketing.html', [
       ['social', 'Каналы', 'marketing.html#social'],
       ['campaigns', 'Каталог', 'marketing.html#campaigns']
@@ -43,10 +40,10 @@
     ])],
     ['reviews', 'Отзывы', 'reviews-overview.html', [
       ['all', 'Все объекты Лужников', 'reviews-overview.html'],
-      ['rink', 'Катки', 'reviews-overview.html?rink=luzhniki'],
-      ['aqua', 'Аквакомплекс', 'reviews-overview.html?object=aqua'],
-      ['bsa', 'БСА', 'reviews-overview.html?object=bsa'],
-      ['tennis', 'Дворец тенниса', 'reviews-overview.html?object=tennis'],
+      ['rink', objectTopics.rinks, 'reviews-overview.html?rink=luzhniki'],
+      ['aqua', objectTopics.aquaparks, 'reviews-overview.html?object=aqua'],
+      ['bsa', objectTopics.bsa, 'reviews-overview.html?object=bsa'],
+      ['tennis', objectTopics.tennis, 'reviews-overview.html?object=tennis'],
       ['excursions', 'Экскурсионный центр', 'reviews-overview.html?object=excursions']
     ]],
     ['updates', 'Обновления', 'updates.html', commonTopics.map(([key, label]) => [
