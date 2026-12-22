@@ -37,11 +37,13 @@ if __package__:
     from .export_rink_mentions import COMPETITOR_TOPICS, rink_mentions
     from .news_sentiment import classify_sentiment
     from .news_store import load_snapshot, save_snapshot
+    from .sport_district_news import luzhniki_sentiment_text, platform_for as sport_district_platform
 else:
     import max_news
     from export_rink_mentions import COMPETITOR_TOPICS, rink_mentions
     from news_sentiment import classify_sentiment
     from news_store import load_snapshot, save_snapshot
+    from sport_district_news import luzhniki_sentiment_text, platform_for as sport_district_platform
 
 
 OUTPUT = Path(__file__).resolve().parents[1] / "news-data.json"
@@ -1044,7 +1046,8 @@ def append_article(feeds: dict[str, list[dict]], article: dict, *, official: boo
         topics.append("rinks")
     topics.extend(competitor_topics)
     if topics and "sentiment" not in article:
-        article["sentiment"] = classify_sentiment(content)
+        sentiment_text = luzhniki_sentiment_text(content) if "luzhniki" in topics and sport_district_platform(article) else content
+        article["sentiment"] = classify_sentiment(sentiment_text)
     for name in dict.fromkeys(topics):
         feeds[name].append(article)
 

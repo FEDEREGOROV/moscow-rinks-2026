@@ -82,3 +82,38 @@ class RinkArchiveTest(unittest.TestCase):
         self.assertEqual(day["platforms"]["Telegram"], 2)
         self.assertEqual(set(day["publishers"]), {"Telegram:ice_news", "СМИ и сайты:luzhniki.ru.example.org"})
         self.assertNotIn("publishers", scopes["all"]["days"]["2026-12-20"])
+
+    def test_dashboard_groups_sport_district_crossposts_in_the_ranking(self):
+        title = "10:00 — Зимний бег в ОК «Лужники» (16+) 11:15 — Катание на коньках (10+) на центральной площадке"
+        telegram = {
+            "url": "https://t.me/moysportrayon/110",
+            "sourceUrl": "https://t.me/moysportrayon",
+            "source": "Мой спортивный район",
+            "title": "🤩 " + title,
+            "date": "2026-12-20T09:00:31+03:00",
+            "via": "Telegram",
+            "sentiment": "neutral",
+            "engagement": {"views": 120},
+        }
+        vk = {
+            **telegram, "url": "https://vk.ru/wall-211658089_110",
+            "sourceUrl": "https://vk.ru/moysportrayon", "via": "VK", "title": "➡ " + title,
+            "date": "2026-12-20T09:00:00+03:00", "sentiment": "negative",
+            "engagement": {"views": 55},
+        }
+        update = {
+            **telegram, "url": "https://t.me/moysportrayon/111",
+            "date": "2026-12-20T15:00:00+03:00", "engagement": {},
+        }
+        articles = [telegram, vk, update]
+        snapshot = {"updatedAt": "2026-12-21T06:00:00Z", "feeds": {"luzhniki": articles}}
+        scope = export_dashboard(snapshot, {"rinks": {"luzhniki": {"news": articles}}})["scopes"]["luzhniki"]
+        day = scope["days"]["2026-12-20"]
+
+        self.assertEqual(day["total"], 3)
+        self.assertEqual(day["platforms"], {"Telegram": 2, "VK": 1})
+        self.assertEqual(set(day["publishers"]), {"moysportrayon"})
+        publisher = day["publishers"]["moysportrayon"]
+        self.assertEqual(publisher["platform"], "Telegram / VK")
+        self.assertEqual((publisher["total"], publisher["negative"], publisher["neutral"]), (2, 1, 1))
+        self.assertEqual((publisher["views"], publisher["withViews"]), (120, 1))

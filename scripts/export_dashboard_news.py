@@ -10,9 +10,11 @@ from urllib.parse import urlsplit
 if __package__:
     from .export_rink_mentions import SOCIAL, date_at, news_url
     from .official_social_accounts import ACCOUNTS
+    from . import sport_district_news
 else:
     from export_rink_mentions import SOCIAL, date_at, news_url
     from official_social_accounts import ACCOUNTS
+    import sport_district_news
 
 
 TOPICS = {
@@ -113,18 +115,49 @@ def is_official_site(host):
     return host == "luzhniki.ru" or host.endswith(".luzhniki.ru")
 
 
+def observed_views(article):
+    views = (article.get("engagement") or {}).get("views")
+    return views if type(views) in (int, float) and views >= 0 else None
+
+
 def record(row, article):
     row["total"] += 1
     tone = article.get("sentiment")
     row[tone if tone in {"negative", "positive"} else "neutral"] += 1
-    views = (article.get("engagement") or {}).get("views")
-    if type(views) in (int, float) and views >= 0:
+    views = observed_views(article)
+    if views is not None:
         row["views"] += views
         row["withViews"] += 1
 
 
+def matching_district_posts(posts):
+    """Count near-simultaneous copies of the same headline once across accounts."""
+    candidates = {}
+    stories = []
+    for when, platform, article in posts:
+        # The archive has the leading excerpt. Ignore emoji and platform-specific punctuation.
+        title = " ".join(re.findall(r"\w+", article["title"].casefold().replace("ё", "е")))
+        signature = title[:125]
+        siblings = candidates.setdefault(signature, []) if len(signature) >= 70 else []
+        match = next((story for story in siblings if platform not in story[1]
+                      and abs(when - story[0]) <= timedelta(minutes=45)), None)
+        if match is None:
+            match = when, {}
+            siblings.append(match)
+            stories.append(match)
+        match[1][platform] = article
+    for _, by_platform in stories:
+        copies = by_platform.values()
+        # Keep a cancellation if it was present on either account, and measure a story only once.
+        tones = {article.get("sentiment") for article in copies}
+        tone = next(value for value in ("negative", "positive", "neutral") if value in tones or value == "neutral")
+        views = max((value for item in copies if (value := observed_views(item)) is not None), default=None)
+        yield {"sentiment": tone, "engagement": {"views": views}}
+
+
 def series(articles, updated, profiles, *, excluded_publishers=None):
     rows = {}
+    district_posts = {}
     seen = set()
     first = None
     ordered = sorted(articles, key=lambda row: row.get("publishedAt") or row.get("date") or "", reverse=True)
@@ -145,13 +178,24 @@ def series(articles, updated, profiles, *, excluded_publishers=None):
         row["platforms"][platform] += 1
         if (excluded_publishers is not None and publisher_id not in excluded_publishers
                 and not is_official_site(source_host(article)) and not is_official_site(key[0])):
-            publishers = row.setdefault("publishers", {})
-            publisher = publishers.setdefault(publisher_id, {"name": publisher_name, "platform": platform, **COUNTS})
-            record(publisher, article)
+            district_platform = sport_district_news.platform_for(article)
+            if district_platform:
+                district_posts.setdefault(day.isoformat(), []).append((when, district_platform, article))
+            else:
+                publishers = row.setdefault("publishers", {})
+                publisher = publishers.setdefault(publisher_id, {"name": publisher_name, "platform": platform, **COUNTS})
+                record(publisher, article)
         text = f'{article["title"]} {article.get("description") or ""}'
         topic = next((name for name, pattern in PATTERNS if pattern.search(text)), None)
         if topic:
             row["topics"][topic] += 1
+    for date, posts in district_posts.items():
+        publisher = {
+            "name": sport_district_news.PUBLISHER_NAME, "platform": "Telegram / VK", **COUNTS
+        }
+        for story in matching_district_posts(posts):
+            record(publisher, story)
+        rows[date].setdefault("publishers", {})[sport_district_news.PUBLISHER_ID] = publisher
     return {"from": first.isoformat() if first else None, "days": rows}
 
 

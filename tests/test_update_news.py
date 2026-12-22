@@ -729,6 +729,20 @@ class NewsFeedTest(unittest.TestCase):
             with self.subTest(content=content):
                 self.assertEqual(news.classify_sentiment(content), expected)
 
+    def test_sport_district_schedule_checks_where_sessions_were_cancelled(self):
+        schedule = "10:00 — Зимний бег в ОК «Лужники». 15:00 — Катание на коньках. "
+        for location, expected in (("Зеленоград, корп. 165Б", "neutral"), ("ул. Лужники, д. 24", "negative")):
+            with self.subTest(location=location):
+                article = {
+                    "sourceUrl": "https://t.me/moysportrayon",
+                    "title": schedule.strip(),
+                    "matchText": schedule + "Отмены тренировок по катанию на коньках. Каток закрыт: " + location,
+                    "via": "Telegram",
+                }
+                feeds = {name: [] for name in news.FEED_NAMES}
+                news.append_article(feeds, article)
+                self.assertEqual(feeds["luzhniki"][0]["sentiment"], expected)
+
     def test_archive_reclassifies_tone_and_expands_membership_without_losing_old_topics(self):
         article = {"id": "article", "title": "В парке Победы пройдут массовые катания", "sentiment": "positive",
                    "url": "https://example.org/article", "publishedAt": "2026-12-01"}
