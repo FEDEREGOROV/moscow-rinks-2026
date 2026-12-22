@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T07:47:28Z",
+  "updatedAt": "2026-12-22T07:49:20Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -5978,6 +5978,17 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/moskvichi_ru/"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOamZyU0NiNW1ZNmFfTm1iRjJ2RmpjTExQUVNlRnQwOVdNaGlYMzJGaXhyZEkwSlNXdHI4WnlIMFczYm55ZUt3MUVET1FiUkRvbmhERTJkWmZzRklYY2FCM2xiX1dyUzE1M3VaUUpMTERtLV85a3VBUUpIWkx1QVJ4WElQVjJlWElESFNGdzNxcmJScTNZQ1kxNUJJNk9jUQ?oc=5",
+          "date": "2026-12-13T11:00:00+03:00",
+          "source": "FUROR MEDIA",
+          "sentiment": "neutral",
+          "id": "9335d9fd7c9d84567a7a",
+          "title": "Екатерина Волкова, Лиза Арзамасова, ST и Ассоль на открытии катка в Лужниках 2026",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://furormedia.ru"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBpU2NKVzFTT09wOF9YVENOQTVkWVAwc3FNandlcTZVZ0JnZXVTR2k1dXhXeHlyUmUweTFTSFhFbGpPVU8wdjE1QVQ2TVRwMTc3aHl2a3p3V0RhRkFyOFotcFU3SE14dW9jM2Ew?oc=5",
@@ -14559,17 +14570,6 @@
           "sourceUrl": "https://irbis.spb.ru"
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOLUlOVVpnQ2g3R2F6Y3JlckcyNEdiQ0FiaWZXRXlnWEpfOE8tSkVDcEpuTUlYYzdoemxhSVJXZFozcWFXeVUwT0xIVEZRenpUS3NyTVdJSy1UcXd2R1FWemktWk1sR21EODJRQ0FoUGN1b3YteVowUlZmeDJGdVRJSDdwcTl2clIxb1dmRzA2a05vNGc?oc=5",
-          "date": "2026-11-24T13:23:34+03:00",
-          "source": "saomos.news",
-          "sentiment": "neutral",
-          "id": "152a45016991a2674713",
-          "title": "Мультимедийный каток в \"Лужниках\" откроется 27 ноября - https://saomos.news/",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://saomos.news"
-        },
-        {
           "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE93VGJuc0N0NWxzOU5BbkJWSjNFZE1FRWtOTHpDR2ZqbE5NLU94MFMyTkdMd0N5NUhSdHhEekEzdjM1VU04SU1kMUM1dDRpMzJ0QVpUTmVqWUYwRmRtU2xuY2R5SnA5ajl2YnJWc1BYbTnSAXZBVV95cUxQc2dKYzBwRElSbnF1N2wyZ2tPb0s0UGhjbEZmRy0wbHNLMXMzTlo0bHRSXzZWR3ZQV0NOVWZ4bkIwc2lrb3pJOXdoVGJpYU8xYlp5Rm9rQncxZlMxUTNwR2pySG5uVGFlWlFqWUZVRldHbjJoLWFR?oc=5",
           "date": "2026-11-24T12:39:01+03:00",
           "source": "Газета",
@@ -14590,6 +14590,17 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://www.rosbalt.ru"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOLUlOVVpnQ2g3R2F6Y3JlckcyNEdiQ0FiaWZXRXlnWEpfOE8tSkVDcEpuTUlYYzdoemxhSVJXZFozcWFXeVUwT0xIVEZRenpUS3NyTVdJSy1UcXd2R1FWemktWk1sR21EODJRQ0FoUGN1b3YteVowUlZmeDJGdVRJSDdwcTl2clIxb1dmRzA2a05vNGc?oc=5",
+          "date": "2026-11-24T11:00:00+03:00",
+          "source": "saomos.news",
+          "sentiment": "neutral",
+          "id": "152a45016991a2674713",
+          "title": "Мультимедийный каток в \"Лужниках\" откроется 27 ноября - https://saomos.news/",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://saomos.news"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPbk81MlMyTlRrRGV1b2phX2xKVW5lTTI5ZTZnNEtxTHExUVRmSHk4Wm5BRnVWZm81dld1TFhyYkhVdVlXbEFncm90ZUEtaDlTLTZpcm9zQkRKNkpvMG0weFBZLTAtVmNWT0R5YjA5TnYyb0M5d1VQU3pMZ25HY0NrUQ?oc=5",
@@ -26200,6 +26211,17 @@
           }
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcGRZUWRoeWVxRDRXQzhUOVpSRkxKUGI0d0p4OG1rdXZpMUFwT1R6aXZ2d0V0MC1QeVM3SWx1TUYyMlNja2JxTUtTRGwxcVBLa0JwWDQ5WlNqYmFKMlVYcjhuaUZ3OVRuaUt2TU1QYlRyRzQweUU4VWpQZXBhV21OMXBIWGZpSFppd1A2WlozaUNCWUdkaWxCNGdEdXh4bkpua2NOZWJkcWJsMl9oOGZLdlg0Yw?oc=5",
+          "date": "2026-12-21T20:49:18+03:00",
+          "source": "saomos.news",
+          "sentiment": "neutral",
+          "id": "d921bf1826ad047bf583",
+          "title": "На ВДНХ этой зимой проведут еще четыре ночных сеанса катания на коньках - https://saomos.news/",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://saomos.news"
+        },
+        {
           "url": "https://t.me/moscowtopafisha/26997",
           "date": "2026-12-21T20:23:32+03:00",
           "source": "Московская афиша · Telegram @moscowtopafisha",
@@ -30822,6 +30844,17 @@
             "views": 1370,
             "reactions": 10
           }
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOY1FkNXhDU2tNXy1KX1RqOVh0ZFM4TUdLdEhDMEJUbzJwbnVFTEk2MjF1Y3JwV0V3ajJJckNoYTlROHdscm1rY016QUF5OERXbVRBNy13a2hDajVOWVUwdnhjVDZFZWpzZlVlYUEwWThfMFBkWDJCeFBMcEFYZWNzWjVIRGNySWpzMnc?oc=5",
+          "date": "2026-12-10T08:34:00+03:00",
+          "source": "АртМосковия",
+          "sentiment": "neutral",
+          "id": "558ad688a287837d2ec8",
+          "title": "На ВДНХ обновили инфраструктуру катка к зимнему сезону",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://artmoskovia.ru"
         },
         {
           "url": "https://t.me/rzncity/69294",
@@ -45019,7 +45052,7 @@
           "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORG96RERTaFFJcFpHUVNmTkg5S2VxUmlyMzVvMGNnU1NleE96OHllempYSmpQVHdQemRQSXkzNVVmZTc5Z1NhQ21kemlDX0NRc2RYTWtVUE5iQVNoRXp0aGdnZGZTUHNYeHlPLWxVU010LVdSbWdMLW01SC1QeUE5QlNTQmZubXppUkVUTDNfQnZaWVhrQ3ZrZw?oc=5",
           "date": "2026-11-27T16:56:08+03:00",
           "source": "Агентство социальной информации",
-          "sentiment": "positive",
+          "sentiment": "neutral",
           "id": "36b8b78795b05c105a50",
           "title": "«Новогоднее волшебство»: благотворительный праздник на ГУМ-катке",
           "platform": "sites",
