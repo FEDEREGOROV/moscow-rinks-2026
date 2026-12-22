@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T19:36:27Z",
+  "updatedAt": "2026-12-22T19:37:26Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -15743,6 +15743,17 @@
     "gorky": {
       "news": [
         {
+          "url": "https://bigpicture.ru/zima-v-sovetskih-retro-fotografijah/",
+          "date": "2026-12-22T20:20:15+03:00",
+          "source": "BigPicture.ru - Новости в фотографиях",
+          "sentiment": "neutral",
+          "id": "062bfce93726860a13c6",
+          "title": "Зима в советских ретро-фотографиях",
+          "platform": "sites",
+          "via": "BigPicture.ru - Новости в фотографиях RSS",
+          "sourceUrl": "https://bigpicture.ru/"
+        },
+        {
           "url": "https://t.me/mocdsr/2189",
           "date": "2026-12-22T19:30:10+03:00",
           "source": "Интересная Москва | афиша · Telegram @mocdsr",
@@ -27875,6 +27886,28 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://vfokuse.mail.ru"
+        },
+        {
+          "url": "https://www.smi.today/ru_smi/2503995-gostejj-katka-na-vdnkh-ugoshhajut.html",
+          "date": "2026-12-22T21:55:02+03:00",
+          "source": "Новости России. Новостной агрегатор smi.today",
+          "sentiment": "neutral",
+          "id": "26444d3627711388885e",
+          "title": "Гостей катка на ВДНХ угощают трдельниками и грогом",
+          "platform": "sites",
+          "via": "Новости России. Новостной агрегатор smi.today RSS",
+          "sourceUrl": "https://smi.today/"
+        },
+        {
+          "url": "https://rg.ru/2026/12/22/reg-cfo/gostej-katka-na-vdnh-ugoshchaiut-trdelnikami-i-grogom.html",
+          "date": "2026-12-22T21:54:55+03:00",
+          "source": "Российская газета",
+          "sentiment": "neutral",
+          "id": "1e0d35684d50324d4f66",
+          "title": "Гостей катка на ВДНХ угощают трдельниками и грогом",
+          "platform": "sites",
+          "via": "Российская газета RSS",
+          "sourceUrl": "https://rg.ru/"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9ZUnY2R25LMnhFQ216ZmdIUnM2b2c2ejgyX3cyaDdueWMyRklmQ05Jcm10cmtVZF9VaTVyRkxIWV9NNFpfT1JkNlVQWTJITVo0SkhPSTRDeE4yVU16N0o0YUVCakNXUU0?oc=5",
