@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T01:38:21Z",
+  "updatedAt": "2026-12-22T03:03:13Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -6667,17 +6667,6 @@
           }
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9PM3dCWDhRUDdHeUd0SGQzN3VMSGtSQlVzMWpZdG1yMEwzV3FWZ0RNcmF3bEdmQTdwVmx5SG54dUVvSFN3b0tqeXFXeENnRjJJRlROc3pjelFxQ2QyVHFKMTVYZXlFOGxBRVNZR1NXTjlidnhKc0E4b2FSY2ViZw?oc=5",
-          "date": "2026-12-12T17:00:00+03:00",
-          "source": "Лужники",
-          "sentiment": "neutral",
-          "id": "3a8cf55d8a61b0ba9921",
-          "title": "Праздничное открытие катка «Лужники»",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://www.luzhniki.ru"
-        },
-        {
           "url": "https://t.me/molodezhmsk/11843",
           "date": "2026-12-12T16:35:21+03:00",
           "source": "Молодёжь Москвы · Telegram @molodezhmsk",
@@ -6869,6 +6858,17 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://www.ntv.ru"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9PM3dCWDhRUDdHeUd0SGQzN3VMSGtSQlVzMWpZdG1yMEwzV3FWZ0RNcmF3bEdmQTdwVmx5SG54dUVvSFN3b0tqeXFXeENnRjJJRlROc3pjelFxQ2QyVHFKMTVYZXlFOGxBRVNZR1NXTjlidnhKc0E4b2FSY2ViZw?oc=5",
+          "date": "2026-12-12T11:00:00+03:00",
+          "source": "Лужники",
+          "sentiment": "neutral",
+          "id": "3a8cf55d8a61b0ba9921",
+          "title": "Праздничное открытие катка «Лужники»",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.luzhniki.ru"
         },
         {
           "url": "https://vk.ru/wall-40265669_150119",
@@ -14500,7 +14500,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeGZ2RFJmNkZPMzNKTXJTZWNPemVuci1pbm54b3JDOW5MOFJpNVgtRU9aVTVjczB5eWhfWUtnemNOLWFsd0FxMmhHTmdZdjY3eWlkc3V2QW84MERKM2l2UDVFQ3hUQUxwckRSNUgzX19yclUyMjBJeU5BYkV2Uk14QQ?oc=5",
           "date": "2026-11-25T11:00:00+03:00",
-          "source": "TIMEOUT.RU",
+          "source": "TimeOut Москва",
           "sentiment": "neutral",
           "id": "e1ae4488a08a93a8c722",
           "title": "Каток в «Лужниках» откроется 27 ноября | Город | Time Out",
@@ -14931,6 +14931,17 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5hM1l2RWNrNklVZjR0eDRDRkFGT0lNMm13Rll2ZE85MjlSRklzSjBzUjJVSU13NEs2ZlB0SjRjQ3ZtRHhod0hESzRJRzEyWWVwcG9XRlVsM3JXaV9lVnc?oc=5",
+          "date": "2026-12-22T01:35:35+03:00",
+          "source": "mos.ru",
+          "sentiment": "neutral",
+          "id": "1dade5a252c9f495afd6",
+          "title": "Каток в Парке Горького",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://um.mos.ru"
+        },
         {
           "url": "https://t.me/dostupnomos/4445",
           "date": "2026-12-21T22:31:44+03:00",
@@ -17340,17 +17351,6 @@
             "forwards": 0,
             "comments": 0
           }
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5hM1l2RWNrNklVZjR0eDRDRkFGT0lNMm13Rll2ZE85MjlSRklzSjBzUjJVSU13NEs2ZlB0SjRjQ3ZtRHhod0hESzRJRzEyWWVwcG9XRlVsM3JXaV9lVnc?oc=5",
-          "date": "2026-12-15T11:00:00+03:00",
-          "source": "Узнай Москву",
-          "sentiment": "neutral",
-          "id": "1dade5a252c9f495afd6",
-          "title": "Каток в Парке Горького",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://um.mos.ru"
         },
         {
           "url": "https://t.me/mephi_of/21885",
@@ -24556,7 +24556,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9RMlVJNzhoMmN2Y1lVR2U0WWNweFpSUFhmSUZrV2ZSV0ExT05kNlBSZFZtRmpuVk9LeTNkT05CNW12dW9qQlJVVUxLMHh3NkNrQnFF?oc=5",
           "date": "2026-12-04T11:00:00+03:00",
-          "source": "mos.ru",
+          "source": "Mos.ru",
           "sentiment": "neutral",
           "id": "4488e7f01b8b057aceb7",
           "title": "Сергей Собянин сообщил об открытии «Театрального катка» в Парке Горького / Новости города / Сайт Москвы",
@@ -27291,7 +27291,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE05VGU2ZmxIMXlpMFJXb29NX3JqUjVXWm81V1ZpV1JvU2wzSmQ5S1VDV1R3QjZqUjJFNm11X09lUQ?oc=5",
           "date": "2026-12-17T19:02:45+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "6cf5d4500aa207b80cd8",
           "title": "«Дорожное радио» познакомит слушателей с Чебурашкой на катке ВДНХ",
@@ -27575,7 +27575,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1QaVlMS3ZRSHB5M0txTkhtcjNYRUtMUFhoOUtISFpnOTBCMUwwSW1xY2djVWtSUXcyU2xUdmxhRQ?oc=5",
           "date": "2026-12-17T01:00:37+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "258d27412bd1e080ff70",
           "title": "Трдельники из печи, пышки, бутерброды: гастрономические впечатления катка ВДНХ",
@@ -29561,7 +29561,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "18564d585bef63801475",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
@@ -31501,7 +31501,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
           "date": "2026-12-09T15:36:46+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "9e92cfbb06cffe5c824b",
           "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
@@ -32080,7 +32080,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "b99b95654f14dab4f860",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
@@ -33095,7 +33095,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE42RU44MlBzMDMzNURIamRYQnZGNzQwWFNGanhUWDZpRXFKd0h3azlXNzJyWWdQc296VnEwcWRiLTVuQQ?oc=5",
           "date": "2026-12-07T20:10:18+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "41f8d9277ce8784fca10",
           "title": "Оздоровительная программа «Энергия звезд» на Катке ВДНХ",
@@ -44780,17 +44780,6 @@
           }
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMV2w4MnFMZ1lfaUZMSVNNXzEtTnNKQ0x0aHBSWC12bmp0Zll4eENPTnY2cFpkdWROelQ3djY1X1ZJcFhjTDhLVl9XQmRHb0hYazktMS1XWUZSSFE?oc=5",
-          "date": "2026-11-28T20:30:00+03:00",
-          "source": "МСК1.ру",
-          "sentiment": "neutral",
-          "id": "520ac1a630b9757754bd",
-          "title": "Песков, Навка, Малахов, Пересильд и другие звезды. Как прошло открытие ГУМ-катка на Красной площади: фоторепортаж",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://msk1.ru"
-        },
-        {
           "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5FMVFLTDdNcmtsQmt4VEtJcl85MEY5eHRkU1dnS1VUbEtyVFJocGdsM0c4elFmTk1LeWRsRlV1bEQ5SHplZm1JYlBCLWNqb2poRFB5dktXcEdNalFON1NXSFBEV3ZwNW9ZM01F?oc=5",
           "date": "2026-11-28T20:25:37+03:00",
           "source": "MOS.NEWS",
@@ -44845,6 +44834,17 @@
           "sentiment": "neutral",
           "id": "dde59daa340705103f48",
           "title": "В Москве открыли ГУМ-каток, звёзды шоу-бизнеса приняли участие в торжестве",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://msk1.ru"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMV2w4MnFMZ1lfaUZMSVNNXzEtTnNKQ0x0aHBSWC12bmp0Zll4eENPTnY2cFpkdWROelQ3djY1X1ZJcFhjTDhLVl9XQmRHb0hYazktMS1XWUZSSFE?oc=5",
+          "date": "2026-11-28T11:00:00+03:00",
+          "source": "MSK1.RU",
+          "sentiment": "neutral",
+          "id": "520ac1a630b9757754bd",
+          "title": "Песков, Навка, Малахов, Пересильд и другие звезды. Как прошло открытие ГУМ-катка на Красной площади: фоторепортаж",
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://msk1.ru"
@@ -44911,7 +44911,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8yMzVMUklfQ21TMm5zVFlLT0FKRDlGc19BdXlWeGMxMHpnMEZWY1E4ODh4eDBsOF92cEVJYXBBMTlyWFkyQ09nZERQR1hDYVRnRDI3aC1FVE9uQi1CdDBLazlnU19od2RCSTByZWdkUEJnU0tTbWc?oc=5",
           "date": "2026-11-27T11:00:00+03:00",
-          "source": "TIMEOUT.RU",
+          "source": "TimeOut Москва",
           "sentiment": "neutral",
           "id": "2a0e8798a1f737d30747",
           "title": "ГУМ-Каток откроется 30 ноября | Главное | Time Out",
