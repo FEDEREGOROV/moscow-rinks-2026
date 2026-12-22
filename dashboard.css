@@ -131,6 +131,26 @@
 .dashboard-daily-chart .news-stats-number { padding-bottom: 3px; }
 .dashboard-daily-chart .news-stats-detail { margin-bottom: 8px; padding: 7px 10px; }
 .dashboard-daily-chart .news-stats-date { font-variant-numeric: tabular-nums; }
+.dashboard-daily-chart .news-stats-viewport:has(.dashboard-month-start) { padding-top: 40px; }
+.dashboard-month-start::before {
+  content: '';
+  position: absolute;
+  inset: -14px auto -3px 0;
+  border-left: 1px dashed #6b8da0;
+  pointer-events: none;
+}
+.dashboard-month-label {
+  position: absolute;
+  top: -34px;
+  left: 3px;
+  color: #35566a;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dashboard-month-start .news-stats-date { color: #234f67; font-weight: 750; }
+
 
 .dashboard-table-scroll {
   overflow-x: auto;

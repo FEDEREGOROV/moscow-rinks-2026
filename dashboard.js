@@ -9,6 +9,7 @@
   const dateTime = new Intl.DateTimeFormat('ru-RU', {timeZone: moscow, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
   const number = new Intl.NumberFormat('ru-RU');
   const dayTick = new Intl.DateTimeFormat('ru-RU', {timeZone: moscow, day: '2-digit', month: '2-digit'});
+  const monthTick = new Intl.DateTimeFormat('ru-RU', {timeZone: moscow, month: 'short'});
   const rinks = {
     luzhniki: 'Каток «Лужники»', gorky: 'Каток Парка Горького',
     vdnh: 'Каток на ВДНХ', gum: 'ГУМ-каток'
@@ -196,6 +197,7 @@
     const plot = element('div', '', 'news-stats-plot');
     detail.hidden = true;
     let activeButton;
+    let previousMonth = series[0]?.date.slice(0, 7);
     for (const {date, row, known} of series) {
       const button = element('button', '', 'news-stats-column');
       button.type = 'button';
@@ -233,6 +235,14 @@
       const calendar = element('time', label(date, dayTick), 'news-stats-date');
       calendar.dateTime = date;
       button.append(bar, calendar);
+      const month = date.slice(0, 7);
+      if (month !== previousMonth) {
+        button.classList.add('dashboard-month-start');
+        const monthLabel = element('span', label(date, monthTick), 'dashboard-month-label');
+        monthLabel.setAttribute('aria-hidden', 'true');
+        button.append(monthLabel);
+      }
+      previousMonth = month;
       plot.append(button);
     }
     chart.dataset.range = key;
@@ -617,7 +627,7 @@
       const format = button.dataset.reportFormat;
       status.textContent = format === 'docx' ? 'Готовим Word…' : 'Готовим PDF…';
       try {
-        const {exportReport} = await import('./dashboard-export.js?v=5');
+        const {exportReport} = await import('./dashboard-export.js?v=6');
         const file = await exportReport(report, format);
         if (prepared !== report) return;
         const url = URL.createObjectURL(file);

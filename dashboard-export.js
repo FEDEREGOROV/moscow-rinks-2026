@@ -1,4 +1,5 @@
 const number = new Intl.NumberFormat('ru-RU');
+const monthName = new Intl.DateTimeFormat('ru-RU', {timeZone: 'UTC', month: 'short'});
 const stamp = new Intl.DateTimeFormat('ru-RU', {timeZone: 'Europe/Moscow', dateStyle: 'short', timeStyle: 'short'});
 const bundles = new Map();
 const title = 'Сводка по каткам';
@@ -15,7 +16,7 @@ const platformColors = {
   Telegram: ['E5F4FA', '145875'], VK: ['E9EFFF', '274C89'],
   Instagram: ['FAEAF3', '863760'], MAX: ['ECEBFB', '423C85']
 };
-const barWidth = 396;
+const barWidth = 340;
 const barHeight = 9;
 
 function badgeColors(platform) {
@@ -72,9 +73,25 @@ function siteTime(traffic) {
   return `${traffic.sampled ? '≈ ' : ''}${Math.floor(seconds / 60)} мин ${String(seconds % 60).padStart(2, '0')} с`;
 }
 
-function asChart(series) {
+function compactSeries(days, step) {
+  if (step === 1) return days;
+  const buckets = [];
+  let previous;
+  for (const {date, row, known} of days) {
+    if (!previous || previous.length === step || previous.date.slice(0, 7) !== date.slice(0, 7)) {
+      previous = {date, row: {total: 0, negative: 0, neutral: 0, positive: 0}, length: 0, known: false};
+      buckets.push(previous);
+    }
+    for (const field of Object.keys(previous.row)) previous.row[field] += row[field];
+    previous.known ||= known;
+    previous.length++;
+  }
+  return buckets;
+}
+
+function asChart(series, compact) {
   const width = 1013;
-  const height = 139;
+  const height = compact ? 97 : 139;
   const scaleFactor = 2;
   const canvas = document.createElement('canvas');
   canvas.width = width * scaleFactor;
@@ -83,29 +100,49 @@ function asChart(series) {
   ctx.scale(scaleFactor, scaleFactor);
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, width, height);
-  const top = 14;
-  const bottom = height - 19;
+  const monthChanges = series.map(({date}, index) => index > 0 && date.slice(0, 7) !== series[index - 1].date.slice(0, 7));
+  const top = monthChanges.includes(true) ? 26 : 15;
+  const bottom = height - 17;
   const axis = 37;
   const plotWidth = width - axis - 3;
+  const slot = plotWidth / series.length;
+  const tickCount = compact ? 3 : 4;
   const peak = Math.max(0, ...series.map(({row}) => row.total));
-  const step = Math.max(1, Math.ceil(peak / 4));
-  const maximum = step * 4;
+  const step = Math.max(1, Math.ceil(peak / tickCount));
+  const maximum = step * tickCount;
   const barHeight = (bottom - top) / maximum;
   ctx.font = '12px Arial';
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
-  for (let tick = 0; tick <= 4; tick++) {
-    const y = bottom - tick * (bottom - top) / 4;
+  for (let tick = 0; tick <= tickCount; tick++) {
+    const y = bottom - tick * (bottom - top) / tickCount;
     ctx.fillStyle = '#dce5eb';
     ctx.fillRect(axis, y, plotWidth, 1);
     ctx.fillStyle = '#' + theme.subtext;
     ctx.fillText(number.format(tick * step), axis - 6, y);
   }
+  ctx.font = 'bold 11px Arial';
+  ctx.textAlign = 'left';
+  ctx.strokeStyle = '#6b8da0';
+  ctx.setLineDash([3, 3]);
+  monthChanges.forEach((start, index) => {
+    if (!start) return;
+    const x = axis + slot * index;
+    ctx.beginPath();
+    ctx.moveTo(x, 14);
+    ctx.lineTo(x, bottom + 2);
+    ctx.stroke();
+    ctx.fillStyle = '#35566a';
+    const name = monthName.format(new Date(series[index].date + 'T12:00:00Z'));
+    const labelWidth = ctx.measureText(name).width;
+    ctx.fillText(name, Math.min(x + 4, width - labelWidth - 3), 8);
+  });
+  ctx.setLineDash([]);
+
   ctx.textAlign = 'center';
   series.forEach(({date, row, known}, index) => {
-    const slot = plotWidth / series.length;
     const center = axis + slot * (index + 0.5);
-    const barWidth = Math.min(42, slot - 5);
+    const barWidth = Math.min(42, slot * 0.85);
     let y = bottom;
     for (const tone of ['negative', 'neutral', 'positive']) {
       const segment = row[tone] * barHeight;
@@ -117,26 +154,35 @@ function asChart(series) {
     ctx.font = 'bold 12px Arial';
     ctx.fillStyle = '#315569';
     ctx.fillText(known ? number.format(row.total) : blank, center, y - 7);
-    ctx.font = '11px Arial';
+    ctx.font = monthChanges[index] ? 'bold 11px Arial' : '11px Arial';
     ctx.fillStyle = '#' + theme.subtext;
-    const [,month,day] = date.split('-');
-    ctx.fillText(day + '.' + month, center, bottom + 12);
+    const [, month, day] = date.split('-');
+    if (slot >= 30 || monthChanges[index] || index % 2 === 0 || index === series.length - 1) {
+      ctx.fillText(day + '.' + month, center, bottom + 10);
+    }
   });
   return {type: 'chart', dataUrl: canvas.toDataURL('image/png'), width, height};
 }
 
-function addReport(blocks, heading, period, headers, fields, summary, days, note, fallbackSources) {
+function addReport(blocks, heading, period, headers, fields, summary, days, {note, fallbackSources, compact} = {}) {
   blocks.push({type: 'section', text: heading, period});
-  const sources = summary?.sources || fallbackSources;
-  if (sources) blocks.push({type: 'note', text: sources});
-  for (let index = 0; index < days.length; index += 30) {
-    blocks.push(asChart(days.slice(index, index + 30)));
+  const step = compact ? Math.ceil(days.length / 31) : 1;
+  const caption = [
+    summary?.sources || fallbackSources, step > 1 ? 'До ' + step + ' дн. в столбце' : '', compact ? note : ''
+  ].filter(Boolean).join(' · ');
+  if (caption) blocks.push({type: 'note', text: caption});
+  if (compact && days.length) {
+    blocks.push(asChart(compactSeries(days, step), true));
+  } else {
+    for (let index = 0; index < days.length; index += 30) {
+      blocks.push(asChart(days.slice(index, index + 30), false));
+    }
   }
   blocks.push({
     type: 'table', headers, totals: true,
     rows: [fields.map(field => metric(summary, field))]
   });
-  if (note) blocks.push({type: 'note', text: note});
+  if (note && !compact) blocks.push({type: 'note', text: note});
 }
 
 function makeReport({period, createdAt, traffic, rinks, comparisonSources}) {
@@ -161,27 +207,30 @@ function makeReport({period, createdAt, traffic, rinks, comparisonSources}) {
     }
   ];
   for (const {scope, name, news, reviews, newsDays, reviewDays} of rinks) {
-    const notes = news?.withViews
+    const start = blocks.length;
+    const compact = scope === 'luzhniki';
+    const note = news?.withViews
       ? 'Просмотры доступны у ' + number.format(news.withViews) + ' из ' + number.format(news.total) + ' публикаций.'
       : '';
     blocks.push({type: 'rink', text: name});
     addReport(blocks, 'Новости', period, ['Публикации', 'Просмотры', 'Позитивные', 'Негативные', 'Нейтральные'],
-      ['total', 'views', 'positive', 'negative', 'neutral'], news, newsDays, notes);
-    if (scope === 'luzhniki' && news?.ranking.length) {
+      ['total', 'views', 'positive', 'negative', 'neutral'], news, newsDays, {note, compact});
+    if (compact && news?.ranking.length) {
       const peak = news.ranking[0].total;
-      blocks.push({type: 'section', text: 'Лидеры среди внешних источников'}, {
-        type: 'ranking',
+      blocks.push({
+        type: 'ranking', text: 'Лидеры среди внешних источников',
         rows: news.ranking.map(publisher => ({...publisher, bar: ratingBar(publisher, peak)}))
-      }, {type: 'rink', text: name});
+      });
     }
     addReport(blocks, 'Отзывы', period, ['Отзывы', 'Положительные · 4–5 звёзд', 'Негативные · 1–3 звезды', 'Без оценки'],
-      ['total', 'positive', 'negative', 'neutral'], reviews, reviewDays, '', comparisonSources.reviews);
-    if (scope === 'luzhniki') {
+      ['total', 'positive', 'negative', 'neutral'], reviews, reviewDays, {fallbackSources: comparisonSources.reviews, compact});
+    if (compact) {
       blocks.push({type: 'section', text: 'Посетители сайта катка «Лужники»', period}, {
         type: 'table', totals: true,
         headers: ['Уникальные посетители', 'Среднее время на сайте'],
         rows: [[traffic ? (traffic.sampled ? '≈ ' : '') + number.format(traffic.visitors) : blank, siteTime(traffic)]]
       });
+      for (const block of blocks.slice(start)) block.compact = true;
     }
   }
   return blocks;
@@ -208,7 +257,8 @@ async function word(blocks) {
 
   function banner(block) {
     const hero = block.type === 'hero';
-    const children = [paragraph([run(block.text, {size: hero ? 38 : 28, bold: true, color: hero ? 'FFFFFF' : theme.heading})], {
+    const verticalPadding = block.compact ? 65 : 135;
+    const children = [paragraph([run(block.text, {size: hero ? 38 : block.compact ? 25 : 28, bold: true, color: hero ? 'FFFFFF' : theme.heading})], {
       heading: hero ? HeadingLevel.TITLE : HeadingLevel.HEADING_1, keepNext: true, spacing: {after: 30}
     })];
     if (hero) children.push(
@@ -217,7 +267,7 @@ async function word(blocks) {
     );
     return new Table({
       width: {size: fullWidth, type: WidthType.DXA}, columnWidths: [fullWidth], borders: borders(noLine),
-      margins: {top: 135, bottom: 135, left: 180, right: 180},
+      margins: {top: verticalPadding, bottom: verticalPadding, left: 180, right: 180},
       rows: [new TableRow({cantSplit: true, children: [new TableCell({
         shading: {fill: hero ? theme.hero : theme.pale}, children
       })]})]
@@ -225,6 +275,9 @@ async function word(blocks) {
   }
 
   function table(block) {
+    const verticalPadding = block.compact ? 25 : 50;
+    const headerSize = block.compact ? 16 : 18;
+    const totalSize = block.compact ? 21 : 25;
     const widths = (block.weights || block.headers.map(() => 100 / block.headers.length))
       .map(weight => Math.round(weight * fullWidth / 100));
     const rows = [block.headers, ...block.rows].map((row, index) => new TableRow({
@@ -233,7 +286,7 @@ async function word(blocks) {
         width: {size: widths[column], type: WidthType.DXA},
         shading: {fill: block.totals ? theme.table : block.comparison && index === 1 ? theme.table : 'FFFFFF'},
         children: [paragraph([run(text, {
-          size: block.totals && index ? 25 : 18, bold: index === 0 || block.totals || column === 0,
+          size: block.totals && index ? totalSize : headerSize, bold: index === 0 || block.totals || column === 0,
           color: index ? theme.heading : theme.subtext
         })], {
           alignment: !block.totals && column > 0 ? AlignmentType.RIGHT : AlignmentType.LEFT,
@@ -243,27 +296,38 @@ async function word(blocks) {
     }));
     return new Table({
       width: {size: fullWidth, type: WidthType.DXA}, columnWidths: widths, rows,
-      margins: {top: 50, bottom: 50, left: 115, right: 115},
+      margins: {top: verticalPadding, bottom: verticalPadding, left: 115, right: 115},
       borders: borders(line)
     });
   }
 
   function ranking(block) {
+    const headerWidths = [7900, 7300];
+    const heading = paragraph([run(block.text, {bold: true, size: 22})], {
+      heading: HeadingLevel.HEADING_2, keepNext: true, spacing: {before: 65, after: 26}
+    });
     const legend = paragraph(ratingTones.flatMap(([tone, name]) => [
-      run('   • ', {color: theme[tone], size: 19}),
+      run('   • ', {color: theme[tone], size: 17}),
       run(name, {color: theme.subtext, size: 16})
-    ]), {alignment: AlignmentType.RIGHT, keepNext: true, spacing: {after: 70}});
-    const widths = [5440, 6200, 760, 760, 760, 1280];
+    ]), {alignment: AlignmentType.RIGHT, keepNext: true, spacing: {before: 65, after: 26}});
+    const header = new Table({
+      width: {size: fullWidth, type: WidthType.DXA}, columnWidths: headerWidths, borders: borders(noLine),
+      margins: {left: 0, right: 0, top: 0, bottom: 0},
+      rows: [new TableRow({cantSplit: true, children: [heading, legend].map((cell, index) => new TableCell({
+        width: {size: headerWidths[index], type: WidthType.DXA}, verticalAlign: VerticalAlign.CENTER, children: [cell]
+      }))})]
+    });
+    const widths = [6500, 5340, 760, 760, 760, 1080];
     const rows = block.rows.map(publisher => {
       const [fill, color] = badgeColors(publisher.platform);
       const values = [
-        [run(publisher.name, {bold: true, size: 18}), run('  '),
+        [run(publisher.name, {bold: true, size: 17}), run('  '),
           run(' ' + publisher.platform + ' ', {color, shading: {fill}, bold: true, size: 16})],
-        [png(publisher.bar, barWidth, barHeight)],
+        [png(publisher.bar, barWidth, 7)],
         ...ratingTones.map(([tone]) => [
           run('• ', {color: theme[tone]}), run(number.format(publisher[tone]), {size: 17})
         ]),
-        [run(number.format(publisher.total), {bold: true, size: 22})]
+        [run(number.format(publisher.total), {bold: true, size: 19})]
       ];
       return new TableRow({cantSplit: true, children: values.map((runs, index) => new TableCell({
         width: {size: widths[index], type: WidthType.DXA}, verticalAlign: VerticalAlign.CENTER,
@@ -272,9 +336,9 @@ async function word(blocks) {
         })]
       }))});
     });
-    return [legend, new Table({
+    return [header, new Table({
       width: {size: fullWidth, type: WidthType.DXA}, columnWidths: widths, rows,
-      margins: {top: 65, bottom: 65, left: 100, right: 100},
+      margins: {top: 27, bottom: 27, left: 100, right: 100},
       borders: {...borders(noLine), insideHorizontal: line}
     })];
   }
@@ -290,11 +354,15 @@ async function word(blocks) {
         break;
       case 'section':
         children.push(paragraph([
-          run(block.text, {size: 25, bold: true}), ...(block.period ? [run('   ' + block.period, {size: 18, color: theme.subtext})] : [])
-        ], {heading: HeadingLevel.HEADING_2, keepNext: true, spacing: {before: 115, after: 35}}));
+          run(block.text, {size: block.compact ? 22 : 25, bold: true}),
+          ...(block.period ? [run('   ' + block.period, {size: block.compact ? 16 : 18, color: theme.subtext})] : [])
+        ], {
+          heading: HeadingLevel.HEADING_2, keepNext: true,
+          spacing: block.compact ? {before: 60, after: 15} : {before: 115, after: 35}
+        }));
         break;
       case 'chart':
-        children.push(paragraph([png(block.dataUrl, block.width, block.height)], {spacing: {after: 30}}));
+        children.push(paragraph([png(block.dataUrl, block.width, block.height)], {spacing: {after: block.compact ? 12 : 30}}));
         break;
       case 'ranking':
         children.push(...ranking(block));
@@ -303,7 +371,9 @@ async function word(blocks) {
         children.push(table(block));
         break;
       case 'note':
-        children.push(paragraph([run(block.text, {size: 18, color: theme.subtext})], {spacing: {before: 50, after: 25}}));
+        children.push(paragraph([run(block.text, {size: block.compact ? 16 : 18, color: theme.subtext})], {
+          spacing: block.compact ? {before: 24, after: 13} : {before: 50, after: 25}
+        }));
         break;
     }
   }
@@ -339,13 +409,14 @@ async function pdf(blocks) {
 
   function banner(block) {
     const hero = block.type === 'hero';
-    const stack = [{text: block.text, fontSize: hero ? 23 : 17, bold: true, color: hero ? '#fff' : '#' + theme.heading}];
+    const verticalPadding = block.compact ? 5 : 9;
+    const stack = [{text: block.text, fontSize: hero ? 23 : block.compact ? 15 : 17, bold: true, color: hero ? '#fff' : '#' + theme.heading}];
     if (hero) stack.push(
       {text: block.period, fontSize: 12, color: '#E2EDF2', margin: [0, 4, 0, 0]},
       {text: block.generated, color: '#C1D9E3', fontSize: 9, margin: [0, 3, 0, 0]}
     );
     return {
-      layout: {hLineWidth: () => 0, vLineWidth: () => 0, paddingTop: () => 9, paddingBottom: () => 9,
+      layout: {hLineWidth: () => 0, vLineWidth: () => 0, paddingTop: () => verticalPadding, paddingBottom: () => verticalPadding,
         paddingLeft: () => 11, paddingRight: () => 11},
       table: {widths: ['*'], body: [[{stack, fillColor: '#' + (hero ? theme.hero : theme.pale)}]]},
       ...(hero ? {} : {pageBreak: 'before'})
@@ -354,9 +425,15 @@ async function pdf(blocks) {
 
   function ranking(block) {
     const toneDot = tone => ({text: '•  ', color: '#' + theme[tone]});
-    const legend = {
-      text: ratingTones.flatMap(([tone, name]) => [{text: '   '}, toneDot(tone), {text: name}]),
-      color: '#' + theme.subtext, fontSize: 8.5, alignment: 'right', margin: [0, 0, 0, 4]
+    const header = {
+      columns: [
+        {text: block.text, fontSize: 12, bold: true},
+        {
+          text: ratingTones.flatMap(([tone, name]) => [{text: '   '}, toneDot(tone), {text: name}]),
+          color: '#' + theme.subtext, fontSize: 8.5, alignment: 'right', margin: [0, 2, 0, 0]
+        }
+      ],
+      margin: [0, 5, 0, 2]
     };
     const body = block.rows.map(publisher => {
       const [fill, color] = badgeColors(publisher.platform);
@@ -365,19 +442,19 @@ async function pdf(blocks) {
           {text: publisher.name, bold: true}, {text: '  '},
           {text: ' ' + publisher.platform + ' ', background: '#' + fill, color: '#' + color, fontSize: 8, bold: true}
         ]},
-        {image: publisher.bar, width: barWidth * 0.75, margin: [0, 3, 0, 0]},
+        {image: publisher.bar, width: barWidth * 0.75, height: 5.25, margin: [0, 3, 0, 0]},
         ...ratingTones.map(([tone]) => ({text: [toneDot(tone), {text: number.format(publisher[tone])}]})),
-        {text: number.format(publisher.total), bold: true, fontSize: 11, alignment: 'right'}
+        {text: number.format(publisher.total), bold: true, fontSize: 10, alignment: 'right'}
       ];
     });
     return {stack: [
-      legend,
+      header,
       {
         layout: {
           ...tableLayout, hLineWidth: index => index > 0 && index < body.length ? 0.5 : 0, vLineWidth: () => 0,
-          paddingLeft: () => 5, paddingRight: () => 5
+          paddingLeft: () => 5, paddingRight: () => 5, paddingTop: () => 0.9, paddingBottom: () => 0.9
         },
-        table: {widths: ['*', 303, 35, 35, 35, 46], body, dontBreakRows: true}
+        table: {widths: ['*', 261, 35, 35, 35, 46], body, dontBreakRows: true}
       }
     ]};
   }
@@ -390,30 +467,34 @@ async function pdf(blocks) {
       case 'section':
         return {
           text: [
-            {text: block.text, fontSize: 14, bold: true},
-            ...(block.period ? [{text: '   ' + block.period, fontSize: 9, color: '#' + theme.subtext}] : [])
+            {text: block.text, fontSize: block.compact ? 12 : 14, bold: true},
+            ...(block.period ? [{text: '   ' + block.period, fontSize: block.compact ? 8.5 : 9, color: '#' + theme.subtext}] : [])
           ],
-          headlineLevel: 1, margin: [0, 8, 0, 4]
+          headlineLevel: 1, margin: block.compact ? [0, 5, 0, 2] : [0, 8, 0, 4]
         };
       case 'chart':
-        return {image: block.dataUrl, width: 760, margin: [0, 0, 0, 3]};
+        return {image: block.dataUrl, width: 760, margin: [0, 0, 0, block.compact ? 1 : 3]};
       case 'ranking':
         return ranking(block);
       case 'table': {
+        const padding = block.compact ? 2 : 4;
         const body = [block.headers, ...block.rows].map((row, index) => row.map((text, column) => ({
           text, bold: index === 0 || block.totals || column === 0,
-          fontSize: block.totals && index ? 14 : 9.5,
+          fontSize: block.totals && index ? (block.compact ? 11 : 14) : (block.compact ? 8.5 : 9.5),
           color: '#' + (index ? theme.heading : theme.subtext),
           alignment: !block.totals && column > 0 ? 'right' : 'left',
           fillColor: block.totals || block.comparison && index === 1 ? '#' + theme.table : '#fff'
         })));
-        return {layout: tableLayout, table: {
+        return {layout: {...tableLayout, paddingTop: () => padding, paddingBottom: () => padding}, table: {
           headerRows: 1, keepWithHeaderRows: 1, dontBreakRows: true,
           widths: block.weights ? block.weights.map(weight => weight + '%') : block.headers.map(() => '*'), body
         }};
       }
       case 'note':
-        return {text: block.text, color: '#' + theme.subtext, fontSize: 9, margin: [0, 4, 0, 1]};
+        return {
+          text: block.text, color: '#' + theme.subtext, fontSize: block.compact ? 8.5 : 9,
+          margin: block.compact ? [0, 2, 0, 1] : [0, 4, 0, 1]
+        };
     }
   });
   const doc = pdfMake.createPdf({
