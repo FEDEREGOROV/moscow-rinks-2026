@@ -351,12 +351,8 @@
       const field = cell.dataset[kind];
       cell.textContent = metricValue(summary, field);
     }
-    const notes = [];
-    if (!summary) notes.push(source === undefined ? 'Загрузка данных…' : 'Нет данных за выбранные даты.');
-    if (!reviews && summary?.withViews) {
-      notes.push(`Просмотры доступны у ${number.format(summary.withViews)} из ${number.format(summary.total)} публикаций.`);
-    }
-    block.querySelector('[data-' + kind + '-status]').textContent = notes.join(' ');
+    block.querySelector('[data-' + kind + '-status]').textContent = summary ? ''
+      : source === undefined ? 'Загрузка данных…' : 'Нет данных за выбранные даты.';
     renderChart(chart, summary, range, reviews);
   }
 
@@ -627,7 +623,7 @@
       const format = button.dataset.reportFormat;
       status.textContent = format === 'docx' ? 'Готовим Word…' : 'Готовим PDF…';
       try {
-        const {exportReport} = await import('./dashboard-export.js?v=6');
+        const {exportReport} = await import('./dashboard-export.js?v=7');
         const file = await exportReport(report, format);
         if (prepared !== report) return;
         const url = URL.createObjectURL(file);
