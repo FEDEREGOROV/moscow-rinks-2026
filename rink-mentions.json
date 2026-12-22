@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T12:29:08Z",
+  "updatedAt": "2026-12-22T12:30:04Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -26453,6 +26453,21 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/radiozvezda/24846",
+          "date": "2026-12-22T14:33:51+03:00",
+          "source": "Радио ЗВЕЗДА · Telegram @radiozvezda",
+          "sentiment": "neutral",
+          "id": "bb8a9f7dcaebeb91d1d9",
+          "title": "✨ На катке ВДНХ пройдут ночные сеансы катания В новом сезоне «Звездная зима на ВДНХ» территория Главной выставки страны стала вселенной зимнего отдыха, а каток площадью свыше 20 тысяч квадратных метров — центром притяжен…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/radiozvezda",
+          "engagement": {
+            "views": 20,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-18517041_138912",
           "date": "2026-12-22T14:00:26+03:00",
           "source": "ВДНХ · VK @vdnh",
@@ -36178,6 +36193,51 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://t.me/gumkatok/956",
+          "date": "2026-12-22T15:16:34+03:00",
+          "source": "ГУМ-Каток ⛸ · Telegram @gumkatok",
+          "sentiment": "negative",
+          "id": "78e39792d971fd01758d",
+          "title": "⛸ Лёд до 1 января: когда сеансы закрыты • 22 декабря — закрыты сеансы 16:30, 18:00, 19:30 и 21:00 • 23 декабря — каток закрыт весь день • 24 декабря — закрыты сеансы 13:30, 15:00, 16:30, 18:00 и 19:30 • 31 декабря — закр…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gumkatok",
+          "engagement": {
+            "views": 139,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/afishamska/17042",
+          "date": "2026-12-22T15:02:53+03:00",
+          "source": "Столица Мира | Афиша Москвы · Telegram @afishamska",
+          "sentiment": "positive",
+          "id": "fdf9c154a16b5cc4e472",
+          "title": "⛸ Бесплатные катки в Москве 🔹 ГУМ-каток на Красной площади — будни в 9:00, 10:30, 12:00, 13:30; билеты в кассе за час до сеанса 🔹 Ростокино 🔹 Певческое поле 🔹 Чермянка 🔹 Лазоревый проезд 🔹 Бабушкинский район 🔹 Гончаровск…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/afishamska",
+          "engagement": {
+            "views": 121,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/AVSVOMOS/2370",
+          "date": "2026-12-22T13:57:26+03:00",
+          "source": "Московская ассоциация ветеранов СВО · Telegram @avsvomos",
+          "sentiment": "negative",
+          "id": "16b98673cf0844266ee9",
+          "title": "🎄 ⛸️ Новогоднее настроение на Красной площади! Дорогие ветераны и члены их семей! Московская ассоциация ветеранов СВО приглашает вас провести предновогодний день на льду одного из самых красивых катков столицы — ГУМ-катк…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/avsvomos",
+          "engagement": {
+            "views": 335,
+            "reactions": 2
+          }
+        },
         {
           "url": "https://t.me/afishadlyamami/1609",
           "date": "2026-12-22T12:03:11+03:00",
