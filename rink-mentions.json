@@ -1,8 +1,53 @@
 {
-  "updatedAt": "2026-12-22T17:28:54Z",
+  "updatedAt": "2026-12-22T17:59:24Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/hedonistcats/10283",
+          "date": "2026-12-22T19:25:19+03:00",
+          "source": "Hedonistcats · Telegram @hedonistcats",
+          "sentiment": "positive",
+          "id": "d7833937cd2464320396",
+          "title": "Идея дня: встретить 2027 год под бой курантов на катке «Лужники» 😻 Катание начнётся за час до полуночи и продлится до трёх часов ночи под живую музыку, диджей-сеты, визуальное шоу на фасаде Большой спортивной арены, розы…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/hedonistcats",
+          "engagement": {
+            "views": 661,
+            "reactions": 23
+          }
+        },
+        {
+          "url": "https://t.me/mnews_ru/54797",
+          "date": "2026-12-22T19:17:01+03:00",
+          "source": "Московские новости · Telegram @mnews_ru",
+          "sentiment": "neutral",
+          "id": "51749c44c524dd56b173",
+          "title": "🏒 Шесть хоккейных комплексов планируют построить в Москве до конца 2028 года Среди них - Международная хоккейная академия имени А.М. Овечкина в Хорошёво-Мнёвниках. В Лужниках построят Дворец спорта площадью 80 тыс. кв. м…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mnews_ru",
+          "engagement": {
+            "views": 2540,
+            "reactions": 14
+          }
+        },
+        {
+          "url": "https://t.me/moneyandpolarfox/17771",
+          "date": "2026-12-22T19:06:59+03:00",
+          "source": "Деньги и песец · Telegram @moneyandpolarfox",
+          "sentiment": "neutral",
+          "id": "9a655be2d64928097e97",
+          "title": "Хоккейная Москва 🏒️ Сегодня в столице регулярно играют в хоккей больше 51 тысячи детей и взрослых. Для занятий доступно около 1,3 тыс. сезонных катков, а секции открыты почти в каждом округе. Хоккей — по-настоящему народ…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moneyandpolarfox",
+          "engagement": {
+            "views": 1290,
+            "reactions": 0
+          }
+        },
         {
           "url": "https://vk.ru/wall-95469867_16251",
           "date": "2026-12-22T19:04:38+03:00",
@@ -49,6 +94,96 @@
           "sourceUrl": "https://xn--d1ask.press/"
         },
         {
+          "url": "https://t.me/m125media/28323",
+          "date": "2026-12-22T18:10:01+03:00",
+          "source": "Москва М125 · Telegram @m125media",
+          "sentiment": "neutral",
+          "id": "c8d69f06d0a5c5a5c1eb",
+          "title": "🏒️ Сразу 6 спорткомплексов с ледовыми катками построят в Москве в ближайшие два года В частности, в Хорошево-Мневниках появится Международная хоккейная академия имени Овечкина. В «Лужниках» построят Дворец спорта площадь…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/m125media",
+          "engagement": {
+            "views": 962,
+            "reactions": 14
+          }
+        },
+        {
+          "url": "https://t.me/msk_detstvo/14435",
+          "date": "2026-12-22T18:00:26+03:00",
+          "source": "Москва и дети • Куда сходить? · Telegram @msk_detstvo",
+          "sentiment": "positive",
+          "id": "e965b94b7d16dbaac9f2",
+          "title": "⛸ Идем бесплатно на каток всей семьей! Жители Москвы могут записаться на бесплатные тренировки по катанию на коньках для взрослых и детей с 10 лет. Этой зимой участники проекта “Мой спортивный район” могут встать на лед …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/msk_detstvo",
+          "engagement": {
+            "views": 239,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/ru_pro_media/17252",
+          "date": "2026-12-22T17:59:23+03:00",
+          "source": "RU MEDIA · Telegram @ru_pro_media",
+          "sentiment": "neutral",
+          "id": "4781945be63add3bfb97",
+          "title": "Хоккейная инфраструктура Москвы расширяется В столице хоккеем регулярно занимаются более 51 тысячи детей и взрослых. Для них доступны около 1,3 тысячи сезонных катков, секции работают почти в каждом округе. Самым юным иг…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/ru_pro_media",
+          "engagement": {
+            "views": 6360,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/politicsinthecircle/27706",
+          "date": "2026-12-22T17:59:18+03:00",
+          "source": "ПОЛИТИКА В КРУГУ · Telegram @politicsinthecircle",
+          "sentiment": "neutral",
+          "id": "280bb3492907c3579e19",
+          "title": "Хоккейная Москва: от дворовых коробок до новых арен В столице хоккеем регулярно занимаются более 51 тысячи детей и взрослых. Для них доступны около 1,3 тысячи сезонных катков и секции почти во всех округах. Возрастной ди…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/politicsinthecircle",
+          "engagement": {
+            "views": 6150,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/tgrussia/43566",
+          "date": "2026-12-22T17:57:32+03:00",
+          "source": "ПУЛ Telegram · Telegram @tgrussia",
+          "sentiment": "neutral",
+          "id": "651a23a1ee1da81e91f2",
+          "title": "Хоккейная Москва 🏒️ Сегодня в столице регулярно играют в хоккей больше 51 тысячи детей и взрослых. Для занятий доступно около 1,3 тыс. сезонных катков, а секции открыты почти в каждом округе. Хоккей — по-настоящему народ…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/tgrussia",
+          "engagement": {
+            "views": 1260,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/vmoskva/30007",
+          "date": "2026-12-22T17:50:21+03:00",
+          "source": "Вечерняя Москва · Telegram @vmoskva",
+          "sentiment": "neutral",
+          "id": "ead8506b764368421695",
+          "title": "🏒 Для кого-то хоккей начинается с дружеской игры во дворе, для кого-то — с первых тренировок в спортивной секции Сегодня в столице этим видом спорта регулярно занимаются более 51 тысячи детей и взрослых. Чтобы каждый жел…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vmoskva",
+          "engagement": {
+            "views": 993,
+            "reactions": 5
+          }
+        },
+        {
           "url": "https://vk.ru/wall-29487103_226408",
           "date": "2026-12-22T17:50:00+03:00",
           "source": "Вечерняя Москва · VK @public29487103",
@@ -66,6 +201,111 @@
           }
         },
         {
+          "url": "https://t.me/MolniaChannel/31205",
+          "date": "2026-12-22T17:46:34+03:00",
+          "source": "Молния. Москва · Telegram @molniachannel",
+          "sentiment": "neutral",
+          "id": "4ab0f22ffabe0d4a166b",
+          "title": "🏒️ Сразу 6 спорткомплексов с ледовыми катками построят в Москве в ближайшие два года В частности, в Хорошево-Мневниках появится Международная хоккейная академия имени Овечкина. В «Лужниках» построят Дворец спорта площадь…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/molniachannel",
+          "engagement": {
+            "views": 3430,
+            "reactions": 16
+          }
+        },
+        {
+          "url": "https://t.me/moscowago/12128",
+          "date": "2026-12-22T17:46:27+03:00",
+          "source": "Москва не верит · Telegram @moscowago",
+          "sentiment": "neutral",
+          "id": "72e83d4763cf55675c3b",
+          "title": "🏒️ Сразу 6 спорткомплексов с ледовыми катками построят в Москве в ближайшие два года В частности, в Хорошево-Мневниках появится Международная хоккейная академия имени Овечкина. В «Лужниках» построят Дворец спорта площадь…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowago",
+          "engagement": {
+            "views": 574,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/mospulse/22317",
+          "date": "2026-12-22T17:42:23+03:00",
+          "source": "Пульс Москвы · Telegram @mospulse",
+          "sentiment": "neutral",
+          "id": "e110c2c6a1294b417f3c",
+          "title": "😄 Сразу 6 спорткомплексов с ледовыми катками построят в Москве в ближайшие два года В частности, в Хорошево-Мневниках появится Международная хоккейная академия имени Овечкина. В «Лужниках» построят Дворец спорта площадью…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mospulse",
+          "engagement": {
+            "views": 2730,
+            "reactions": 18
+          }
+        },
+        {
+          "url": "https://t.me/seemoscow/24920",
+          "date": "2026-12-22T17:42:02+03:00",
+          "source": "Москва Лайв · Telegram @seemoscow",
+          "sentiment": "neutral",
+          "id": "39af590821d93e477ad2",
+          "title": "🏒️ Сразу 6 спорткомплексов с ледовыми катками построят в Москве в ближайшие два года В частности, в Хорошево-Мневниках появится Международная хоккейная академия имени Овечкина. В «Лужниках» построят Дворец спорта площадь…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/seemoscow",
+          "engagement": {
+            "views": 1060,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/moskvaz/26700",
+          "date": "2026-12-22T17:41:02+03:00",
+          "source": "МоскваДА | Новости Москвы · Telegram @moskvaz",
+          "sentiment": "neutral",
+          "id": "423202542759e6a879ea",
+          "title": "🏒️ Сразу 6 спорткомплексов с ледовыми катками построят в Москве в ближайшие два года В частности, в Хорошево-Мневниках появится Международная хоккейная академия имени Овечкина. В «Лужниках» построят Дворец спорта площадь…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moskvaz",
+          "engagement": {
+            "views": 1630,
+            "reactions": 9
+          }
+        },
+        {
+          "url": "https://t.me/msk_af/10660",
+          "date": "2026-12-22T17:25:45+03:00",
+          "source": "Афиша | Москва сегодня · Telegram @msk_af",
+          "sentiment": "positive",
+          "id": "c2f65873179568e32bba",
+          "title": "☃️ Спорт в моде при любой погоде! Зимний сезон проекта “Мой спортивный район” в самом разгаре! Бесплатные тренировки на свежем воздухе по бегу, фитнесу и катанию на коньках! Самое сложное - выбрать активность по душе: • …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/msk_af",
+          "engagement": {
+            "views": 802,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/magnit_dostavkaaa/753",
+          "date": "2026-12-22T17:06:01+03:00",
+          "source": "Магнит Доставка · Telegram @magnit_dostavkaaa",
+          "sentiment": "neutral",
+          "id": "00da162c5d2ac20dece9",
+          "title": "❄️ Наша овечка уже на коньках! А для вас появился снежный шар от Whiskas , который поможет выиграть путешествие в снежную Москву на двоих 🤩 Вот такая зимняя романтика: 🤩 Два билета в столицу; 🤩 Катание на легендарном кат…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/magnit_dostavkaaa",
+          "engagement": {
+            "views": 2650,
+            "reactions": 17
+          }
+        },
+        {
           "url": "https://t.me/mosgorsportmoscow/3402",
           "date": "2026-12-22T17:03:38+03:00",
           "source": "МОСГОРСПОРТ · Telegram @mosgorsportmoscow",
@@ -76,8 +316,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosgorsportmoscow",
           "engagement": {
-            "views": 74,
-            "reactions": 0
+            "views": 247,
+            "reactions": 1
           }
         },
         {
@@ -91,8 +331,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosrutop",
           "engagement": {
-            "views": 547,
-            "reactions": 9
+            "views": 1670,
+            "reactions": 14
           }
         },
         {
@@ -106,8 +346,23 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/msk_det",
           "engagement": {
-            "views": 217,
-            "reactions": 0
+            "views": 635,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/msk4free/17293",
+          "date": "2026-12-22T16:57:08+03:00",
+          "source": "Бесплатно в Москве · Telegram @msk4free",
+          "sentiment": "positive",
+          "id": "928e1b5161e09d80ea9f",
+          "title": "“Мой спортивный район”: бесплатные тренировки без подвоха Физкульт-привет! Мы коротко и по делу - зимний сезон проекта в самом разгаре. Зимой проводятся тренировки по фитнесу, бегу, катанию на коньках. Все под руководств…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/msk4free",
+          "engagement": {
+            "views": 1070,
+            "reactions": 7
           }
         },
         {
@@ -121,8 +376,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/idemmsk",
           "engagement": {
-            "views": 739,
-            "reactions": 5
+            "views": 2030,
+            "reactions": 9
           }
         },
         {
@@ -180,8 +435,38 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/luzhniki_life",
           "engagement": {
-            "views": 487,
-            "reactions": 7
+            "views": 825,
+            "reactions": 10
+          }
+        },
+        {
+          "url": "https://t.me/woman_ru/69752",
+          "date": "2026-12-22T16:05:03+03:00",
+          "source": "Woman.ru · Telegram @woman_ru",
+          "sentiment": "neutral",
+          "id": "3b499a2800d49c1dc1f7",
+          "title": "В предновогодние дни всё кажется радостнее, интереснее и увлекательнее Даже забота о здоровье — дело серьёзное — может стать частью городского праздника. Поэтому, когда мы узнали, что в Москве можно пройти чекап прямо на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/woman_ru",
+          "engagement": {
+            "views": 1270,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/MoscowJobForYou/20730",
+          "date": "2026-12-22T16:03:01+03:00",
+          "source": "Москва: работа, вакансии, удаленка · Telegram @moscowjobforyou",
+          "sentiment": "neutral",
+          "id": "fd28dadda6918467a8b9",
+          "title": "#Охранник на каток в «Лужниках» (8 400 ₽ за смену) Обязанности: – Патрулирование территории катка – Контроль парковки и осмотр посетителей – Наблюдение за обстановкой через систему видеонаблюдения – Контроль работы охран…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowjobforyou",
+          "engagement": {
+            "views": 2090,
+            "reactions": 0
           }
         },
         {
@@ -225,7 +510,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/boulevard_ring",
           "engagement": {
-            "views": 2620,
+            "views": 3100,
             "reactions": 0
           }
         },
@@ -240,8 +525,23 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/kgh_moscow",
           "engagement": {
-            "views": 5100,
+            "views": 7150,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/mos_dgi/3551",
+          "date": "2026-12-22T15:03:34+03:00",
+          "source": "Департамент городского имущества города Москвы · Telegram @mos_dgi",
+          "sentiment": "neutral",
+          "id": "5a52b57cbf1aaf3a96e9",
+          "title": "Хоккейная Москва 🏒️ Сегодня в столице регулярно играют в хоккей больше 51 тысячи детей и взрослых. Для занятий доступно около 1,3 тыс. сезонных катков, а секции открыты почти в каждом округе. Хоккей — по-настоящему народ…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mos_dgi",
+          "engagement": {
+            "views": 108,
+            "reactions": 6
           }
         },
         {
@@ -255,8 +555,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/stroi_mos_ru",
           "engagement": {
-            "views": 1720,
-            "reactions": 16
+            "views": 2360,
+            "reactions": 21
           }
         },
         {
@@ -270,7 +570,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mos_sobyanin",
           "engagement": {
-            "views": 22100,
+            "views": 47900,
             "reactions": 0
           }
         },
@@ -285,7 +585,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscownewsagency",
           "engagement": {
-            "views": 508,
+            "views": 623,
             "reactions": 0
           }
         },
@@ -311,8 +611,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosgorsportmoscow",
           "engagement": {
-            "views": 346,
-            "reactions": 0
+            "views": 431,
+            "reactions": 1
           }
         },
         {
@@ -326,8 +626,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/thecity24",
           "engagement": {
-            "views": 244,
-            "reactions": 5
+            "views": 611,
+            "reactions": 7
           }
         },
         {
@@ -358,8 +658,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gotoarch",
           "engagement": {
-            "views": 209,
-            "reactions": 10
+            "views": 374,
+            "reactions": 13
           }
         },
         {
@@ -373,8 +673,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowplan",
           "engagement": {
-            "views": 181,
-            "reactions": 6
+            "views": 818,
+            "reactions": 14
           }
         },
         {
@@ -388,7 +688,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/afishadetimoskva",
           "engagement": {
-            "views": 86,
+            "views": 216,
             "reactions": 0
           }
         },
@@ -454,8 +754,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/kostomarovroman",
           "engagement": {
-            "views": 2490,
-            "reactions": 165
+            "views": 3650,
+            "reactions": 218
           }
         },
         {
@@ -641,7 +941,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/freeafisha",
           "engagement": {
-            "views": 468,
+            "views": 564,
             "reactions": 1
           }
         },
@@ -656,7 +956,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/luzhniki_life",
           "engagement": {
-            "views": 1400,
+            "views": 1820,
             "reactions": 8
           }
         },
@@ -671,8 +971,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/marusia_stile",
           "engagement": {
-            "views": 1260,
-            "reactions": 59
+            "views": 1530,
+            "reactions": 64
           }
         },
         {
@@ -702,7 +1002,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/afishams",
           "engagement": {
-            "views": 428,
+            "views": 527,
             "reactions": 4
           }
         },
@@ -728,8 +1028,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/ya_b_kupila",
           "engagement": {
-            "views": 1500,
-            "reactions": 97
+            "views": 6140,
+            "reactions": 99
           }
         },
         {
@@ -743,7 +1043,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosnewstodey",
           "engagement": {
-            "views": 523,
+            "views": 548,
             "reactions": 0
           }
         },
@@ -786,7 +1086,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow_muscovites",
           "engagement": {
-            "views": 2220,
+            "views": 2280,
             "reactions": 19
           }
         },
@@ -816,7 +1116,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moslentaru",
           "engagement": {
-            "views": 1810,
+            "views": 2010,
             "reactions": 20
           }
         },
@@ -853,7 +1153,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosnovosti",
           "engagement": {
-            "views": 2220,
+            "views": 2390,
             "reactions": 4
           }
         },
@@ -868,8 +1168,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/afishams",
           "engagement": {
-            "views": 582,
-            "reactions": 8
+            "views": 633,
+            "reactions": 9
           }
         },
         {
@@ -1091,7 +1391,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/go_here_moscow",
           "engagement": {
-            "views": 215,
+            "views": 237,
             "reactions": 0
           }
         },
@@ -1139,7 +1439,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moysportrayon",
           "engagement": {
-            "views": 2360,
+            "views": 2590,
             "reactions": 18
           }
         },
@@ -1171,7 +1471,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/otmoskvi",
           "engagement": {
-            "views": 311,
+            "views": 321,
             "reactions": 2
           }
         },
@@ -1186,8 +1486,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/msk1000ru",
           "engagement": {
-            "views": 2100,
-            "reactions": 19
+            "views": 2220,
+            "reactions": 20
           }
         },
         {
@@ -1262,7 +1562,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/vmestemoscow",
           "engagement": {
-            "views": 1280,
+            "views": 1360,
             "reactions": 13
           }
         },
@@ -1390,7 +1690,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/neskuchnya_msk",
           "engagement": {
-            "views": 526,
+            "views": 551,
             "reactions": 9
           }
         },
@@ -1518,7 +1818,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/luzhniki_life",
           "engagement": {
-            "views": 2010,
+            "views": 2240,
             "reactions": 13
           }
         },
@@ -1533,7 +1833,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/voronamoskva",
           "engagement": {
-            "views": 373,
+            "views": 393,
             "reactions": 2
           }
         },
@@ -1610,7 +1910,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/to_my_skin",
           "engagement": {
-            "views": 573,
+            "views": 607,
             "reactions": 85
           }
         },
@@ -1684,7 +1984,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowplan",
           "engagement": {
-            "views": 1220,
+            "views": 1340,
             "reactions": 22
           }
         },
@@ -1787,14 +2087,14 @@
           "url": "https://t.me/moysportrayon/4404",
           "date": "2026-12-19T09:03:58+03:00",
           "source": "Мой спортивный район · Telegram @moysportrayon",
-          "sentiment": "neutral",
+          "sentiment": "negative",
           "id": "1ce0d515aa04d8826108",
           "title": "🤩 9:30 — Йога на ВДНХ (16+) 🤩 10:00 — Фитнес (18+) 🤩 10:00, 11:05, 11:15 — Катание на коньках (10+) 🤩 10:30 — Йога в «Место встречи \"София\"» (16+) 🤩 10:45 — Зумба на ВДНХ (16+) 🤩 11:45 — Зумба в «Место встречи \"София\"» (…",
           "platform": "Telegram",
           "via": "Telegram",
           "sourceUrl": "https://t.me/moysportrayon",
           "engagement": {
-            "views": 2850,
+            "views": 3120,
             "reactions": 13
           }
         },
@@ -1905,8 +2205,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosgul",
           "engagement": {
-            "views": 4630,
-            "reactions": 26
+            "views": 5160,
+            "reactions": 27
           }
         },
         {
@@ -2107,7 +2407,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/luzhniki_life",
           "engagement": {
-            "views": 2000,
+            "views": 2160,
             "reactions": 5
           }
         },
@@ -2290,7 +2590,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/luzhniki_life",
           "engagement": {
-            "views": 1750,
+            "views": 1840,
             "reactions": 4
           }
         },
@@ -2401,8 +2701,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/prbezposhady",
           "engagement": {
-            "views": 14500,
-            "reactions": 73
+            "views": 15200,
+            "reactions": 74
           }
         },
         {
@@ -2461,7 +2761,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gbu_avtodor",
           "engagement": {
-            "views": 356,
+            "views": 373,
             "reactions": 3
           }
         },
@@ -2519,7 +2819,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/ks_pm",
           "engagement": {
-            "views": 1120,
+            "views": 1280,
             "reactions": 12
           }
         },
@@ -2781,7 +3081,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowculturelife",
           "engagement": {
-            "views": 301,
+            "views": 337,
             "reactions": 0
           }
         },
@@ -2822,7 +3122,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mesh_mossport",
           "engagement": {
-            "views": 332,
+            "views": 436,
             "reactions": 1
           }
         },
@@ -2837,8 +3137,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow_career",
           "engagement": {
-            "views": 805,
-            "reactions": 4
+            "views": 980,
+            "reactions": 5
           }
         },
         {
@@ -2867,7 +3167,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow98",
           "engagement": {
-            "views": 584,
+            "views": 606,
             "reactions": 2
           }
         },
@@ -2936,7 +3236,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosgul",
           "engagement": {
-            "views": 4570,
+            "views": 4990,
             "reactions": 22
           }
         },
@@ -3091,7 +3391,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/youthmoscow_mossport",
           "engagement": {
-            "views": 525,
+            "views": 565,
             "reactions": 0
           }
         },
@@ -3169,7 +3469,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/luzhniki_life",
           "engagement": {
-            "views": 1970,
+            "views": 2060,
             "reactions": 12
           }
         },
@@ -3283,7 +3583,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosgorsportmoscow",
           "engagement": {
-            "views": 722,
+            "views": 885,
             "reactions": 2
           }
         },
@@ -3328,7 +3628,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/zagsmoscow",
           "engagement": {
-            "views": 2100,
+            "views": 2190,
             "reactions": 8
           }
         },
@@ -3629,7 +3929,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/luzhniki_life",
           "engagement": {
-            "views": 8060,
+            "views": 8330,
             "reactions": 22
           }
         },
@@ -3685,7 +3985,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/luzhniki_life",
           "engagement": {
-            "views": 2080,
+            "views": 2160,
             "reactions": 11
           }
         },
@@ -3973,7 +4273,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/luzhniki_life",
           "engagement": {
-            "views": 2440,
+            "views": 2510,
             "reactions": 26
           }
         },
@@ -4108,7 +4408,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/meropriatia",
           "engagement": {
-            "views": 2430,
+            "views": 2610,
             "reactions": 0
           }
         },
@@ -4268,7 +4568,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/hullamoskva",
           "engagement": {
-            "views": 221,
+            "views": 251,
             "reactions": 0
           }
         },
@@ -5062,7 +5362,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/spiryakov",
           "engagement": {
-            "views": 4970,
+            "views": 5090,
             "reactions": 33
           }
         },
@@ -5077,7 +5377,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/spiryakov",
           "engagement": {
-            "views": 5740,
+            "views": 5860,
             "reactions": 39
           }
         },
@@ -5306,7 +5606,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/msk_headline",
           "engagement": {
-            "views": 1930,
+            "views": 2100,
             "reactions": 3
           }
         },
@@ -5362,7 +5662,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mskdetyam",
           "engagement": {
-            "views": 924,
+            "views": 946,
             "reactions": 1
           }
         },
@@ -5912,7 +6212,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/luzhniki_life",
           "engagement": {
-            "views": 5480,
+            "views": 5510,
             "reactions": 43
           }
         },
@@ -5927,8 +6227,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/ekaterinavolkovaactress",
           "engagement": {
-            "views": 6900,
-            "reactions": 226
+            "views": 7070,
+            "reactions": 227
           }
         },
         {
@@ -6357,7 +6657,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/kirill_stulov_official",
           "engagement": {
-            "views": 152,
+            "views": 154,
             "reactions": 632
           }
         },
@@ -7225,7 +7525,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/docmed_ru",
           "engagement": {
-            "views": 2350,
+            "views": 2400,
             "reactions": 35
           }
         },
@@ -7266,7 +7566,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosevent",
           "engagement": {
-            "views": 328,
+            "views": 341,
             "reactions": 5
           }
         },
@@ -9195,7 +9495,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/kamilavalieva26official",
           "engagement": {
-            "views": 62700,
+            "views": 63700,
             "reactions": 2298
           }
         },
@@ -9236,7 +9536,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mos_wrest",
           "engagement": {
-            "views": 736,
+            "views": 746,
             "reactions": 0
           }
         },
@@ -9503,7 +9803,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/vse_o_moskve",
           "engagement": {
-            "views": 606,
+            "views": 607,
             "reactions": 0
           }
         },
@@ -10275,7 +10575,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow_career",
           "engagement": {
-            "views": 1220,
+            "views": 1250,
             "reactions": 9
           }
         },
@@ -11540,8 +11840,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/aqualuzhniki_live",
           "engagement": {
-            "views": 1630,
-            "reactions": 131
+            "views": 1640,
+            "reactions": 132
           }
         },
         {
@@ -11624,7 +11924,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/aqualuzhniki_live",
           "engagement": {
-            "views": 1470,
+            "views": 1540,
             "reactions": 83
           }
         },
@@ -11639,7 +11939,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/aqualuzhniki_live",
           "engagement": {
-            "views": 1410,
+            "views": 1430,
             "reactions": 30
           }
         },
@@ -13851,7 +14151,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mskdetyam",
           "engagement": {
-            "views": 1670,
+            "views": 1680,
             "reactions": 1
           }
         },
@@ -15406,6 +15706,21 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/melfm/36599",
+          "date": "2026-12-22T19:25:53+03:00",
+          "source": "Мел · Telegram @melfm",
+          "sentiment": "neutral",
+          "id": "cc14218095fa744c43ef",
+          "title": "⏰ Еще немного, еще чуть-чуть и можно будет не заводить будильник, чтобы проверять уроки! Но придется заводить будильник, чтобы не упустить эти события: 6️⃣ Если ваш старшеклассник еще не определился с будущей профессией,…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/melfm",
+          "engagement": {
+            "views": 493,
+            "reactions": 1
+          }
+        },
+        {
           "url": "https://vk.ru/wall-62446668_346032",
           "date": "2026-12-22T19:05:34+03:00",
           "source": "Кремль | Москва | Путин · VK @putin_2",
@@ -15505,6 +15820,21 @@
             "reactions": 5,
             "forwards": 2,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/CulturMoscow/6333",
+          "date": "2026-12-22T18:12:28+03:00",
+          "source": "Культура Москвы · Telegram @culturmoscow",
+          "sentiment": "neutral",
+          "id": "528ca81c7cac80ce8038",
+          "title": "Лёд, коньки и немного волшебства Каток в Парке Горького — место, где легко поймать новогоднее настроение: музыка, огни, искрящийся лёд и ощущение приближающегося праздника. Здесь хочется кататься до самого вечера, наслаж…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/culturmoscow",
+          "engagement": {
+            "views": 282,
+            "reactions": 4
           }
         },
         {
@@ -15892,7 +16222,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowow",
           "engagement": {
-            "views": 2530,
+            "views": 13000,
             "reactions": 0
           }
         },
@@ -15907,8 +16237,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gorkyparkmsk",
           "engagement": {
-            "views": 253,
-            "reactions": 10
+            "views": 466,
+            "reactions": 16
           }
         },
         {
@@ -15922,8 +16252,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moskvichmag",
           "engagement": {
-            "views": 965,
-            "reactions": 5
+            "views": 2280,
+            "reactions": 10
           }
         },
         {
@@ -15999,7 +16329,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/teleg_tverskoi",
           "engagement": {
-            "views": 23,
+            "views": 32,
             "reactions": 0
           }
         },
@@ -16063,8 +16393,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/zloyizhevchanin",
           "engagement": {
-            "views": 2880,
-            "reactions": 7
+            "views": 3380,
+            "reactions": 8
           }
         },
         {
@@ -16095,8 +16425,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/ozon_bank_official",
           "engagement": {
-            "views": 6010,
-            "reactions": 93
+            "views": 23300,
+            "reactions": 353
           }
         },
         {
@@ -16110,8 +16440,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mama_kisonka",
           "engagement": {
-            "views": 103,
-            "reactions": 6
+            "views": 212,
+            "reactions": 11
           }
         },
         {
@@ -16176,8 +16506,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/old_moscow",
           "engagement": {
-            "views": 3190,
-            "reactions": 192
+            "views": 6790,
+            "reactions": 380
           }
         },
         {
@@ -16191,7 +16521,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/event_mssk",
           "engagement": {
-            "views": 30,
+            "views": 83,
             "reactions": 0
           }
         },
@@ -16228,8 +16558,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/dostupnomos",
           "engagement": {
-            "views": 867,
-            "reactions": 60
+            "views": 1590,
+            "reactions": 81
           }
         },
         {
@@ -16243,8 +16573,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mknmoscow",
           "engagement": {
-            "views": 235,
-            "reactions": 0
+            "views": 418,
+            "reactions": 4
           }
         },
         {
@@ -16258,8 +16588,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowfests",
           "engagement": {
-            "views": 2520,
-            "reactions": 8
+            "views": 4510,
+            "reactions": 14
           }
         },
         {
@@ -16312,7 +16642,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/culturmoscow",
           "engagement": {
-            "views": 515,
+            "views": 628,
             "reactions": 5
           }
         },
@@ -16378,8 +16708,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gorkyparkmsk",
           "engagement": {
-            "views": 792,
-            "reactions": 9
+            "views": 1110,
+            "reactions": 11
           }
         },
         {
@@ -16404,8 +16734,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/culturmoscow",
           "engagement": {
-            "views": 533,
-            "reactions": 5
+            "views": 615,
+            "reactions": 6
           }
         },
         {
@@ -16430,8 +16760,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/bakingprincesa",
           "engagement": {
-            "views": 2120,
-            "reactions": 113
+            "views": 2750,
+            "reactions": 119
           }
         },
         {
@@ -16490,7 +16820,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moslentaru",
           "engagement": {
-            "views": 1810,
+            "views": 2010,
             "reactions": 20
           }
         },
@@ -16505,7 +16835,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/rsgov_hodzhent",
           "engagement": {
-            "views": 178,
+            "views": 191,
             "reactions": 3
           }
         },
@@ -16520,8 +16850,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/rusbeyond",
           "engagement": {
-            "views": 597,
-            "reactions": 5
+            "views": 796,
+            "reactions": 6
           }
         },
         {
@@ -16646,7 +16976,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moskvamami",
           "engagement": {
-            "views": 129,
+            "views": 135,
             "reactions": 0
           }
         },
@@ -16676,7 +17006,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/otmoskvi",
           "engagement": {
-            "views": 311,
+            "views": 321,
             "reactions": 2
           }
         },
@@ -16911,7 +17241,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/culturmoscow",
           "engagement": {
-            "views": 821,
+            "views": 847,
             "reactions": 18
           }
         },
@@ -16926,7 +17256,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/to_my_skin",
           "engagement": {
-            "views": 573,
+            "views": 607,
             "reactions": 85
           }
         },
@@ -16941,7 +17271,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gorkyparkmsk",
           "engagement": {
-            "views": 1610,
+            "views": 1730,
             "reactions": 19
           }
         },
@@ -17001,7 +17331,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowplan",
           "engagement": {
-            "views": 1220,
+            "views": 1340,
             "reactions": 22
           }
         },
@@ -17016,7 +17346,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gorkyparkmsk",
           "engagement": {
-            "views": 1950,
+            "views": 2040,
             "reactions": 28
           }
         },
@@ -17048,7 +17378,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mscculture",
           "engagement": {
-            "views": 6280,
+            "views": 6650,
             "reactions": 24
           }
         },
@@ -17078,7 +17408,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/afishamoskvy",
           "engagement": {
-            "views": 782,
+            "views": 821,
             "reactions": 8
           }
         },
@@ -17108,7 +17438,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosdtp",
           "engagement": {
-            "views": 1010,
+            "views": 1110,
             "reactions": 1
           }
         },
@@ -17273,8 +17603,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/aroundmos",
           "engagement": {
-            "views": 2590,
-            "reactions": 5
+            "views": 2650,
+            "reactions": 6
           }
         },
         {
@@ -17288,7 +17618,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowafishniy",
           "engagement": {
-            "views": 1650,
+            "views": 1690,
             "reactions": 8
           }
         },
@@ -17374,7 +17704,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/pokrovkateatr",
           "engagement": {
-            "views": 428,
+            "views": 458,
             "reactions": 64
           }
         },
@@ -17456,8 +17786,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/prbezposhady",
           "engagement": {
-            "views": 14500,
-            "reactions": 73
+            "views": 15200,
+            "reactions": 74
           }
         },
         {
@@ -17536,7 +17866,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/ks_pm",
           "engagement": {
-            "views": 1120,
+            "views": 1280,
             "reactions": 12
           }
         },
@@ -17620,8 +17950,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/dpsvl",
           "engagement": {
-            "views": 12600,
-            "reactions": 374
+            "views": 12800,
+            "reactions": 375
           }
         },
         {
@@ -17635,8 +17965,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow_career",
           "engagement": {
-            "views": 805,
-            "reactions": 4
+            "views": 980,
+            "reactions": 5
           }
         },
         {
@@ -17691,7 +18021,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mknmoscow",
           "engagement": {
-            "views": 487,
+            "views": 505,
             "reactions": 8
           }
         },
@@ -17706,8 +18036,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gorkyparkmsk",
           "engagement": {
-            "views": 1700,
-            "reactions": 25
+            "views": 2050,
+            "reactions": 26
           }
         },
         {
@@ -17813,8 +18143,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/eablinova",
           "engagement": {
-            "views": 129,
-            "reactions": 6
+            "views": 131,
+            "reactions": 7
           }
         },
         {
@@ -17867,7 +18197,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow_chicko",
           "engagement": {
-            "views": 3400,
+            "views": 3550,
             "reactions": 67
           }
         },
@@ -17966,7 +18296,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/msktoday_top",
           "engagement": {
-            "views": 447,
+            "views": 504,
             "reactions": 9
           }
         },
@@ -18076,7 +18406,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/msktoday_top",
           "engagement": {
-            "views": 452,
+            "views": 465,
             "reactions": 6
           }
         },
@@ -18418,7 +18748,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/pokrovkateatr",
           "engagement": {
-            "views": 697,
+            "views": 713,
             "reactions": 97
           }
         },
@@ -19867,7 +20197,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/bazelevs_official",
           "engagement": {
-            "views": 394,
+            "views": 398,
             "reactions": 14
           }
         },
@@ -20109,7 +20439,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/molochnyj_moscwich",
           "engagement": {
-            "views": 82,
+            "views": 83,
             "reactions": 6
           }
         },
@@ -23877,7 +24207,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow_chicko",
           "engagement": {
-            "views": 5440,
+            "views": 5460,
             "reactions": 78
           }
         },
@@ -24779,7 +25109,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow_chicko",
           "engagement": {
-            "views": 5060,
+            "views": 5090,
             "reactions": 54
           }
         },
@@ -27445,6 +27775,36 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/vdnh_moscow/24939",
+          "date": "2026-12-22T20:11:27+03:00",
+          "source": "ВДНХ · Telegram @vdnh_moscow",
+          "sentiment": "neutral",
+          "id": "19930e310897df7b21d5",
+          "title": "🏒 Отмечаем День российского хоккея на Звездном катке ВДНХ ! На ледовой арене катка прошёл матч Ассоциации любительского хоккея, объединивший поклонников этого зрелищного вида спорта. 🎉 Гости смогли пообщаться с известным…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vdnh_moscow",
+          "engagement": {
+            "views": 316,
+            "reactions": 4
+          }
+        },
+        {
+          "url": "https://t.me/futurione/1936",
+          "date": "2026-12-22T19:05:40+03:00",
+          "source": "Futurione · Telegram @futurione",
+          "sentiment": "positive",
+          "id": "8aa3bcd5127a0f82235b",
+          "title": "Салаты съедены, подарки распакованы, а до школы ещё вечность? 🎄 Собрали идеи, чем занять ребёнка на каникулах: каток на ВДНХ, новогодние спектакли и настоящее цифровое приключение в FUTURIONE. У нас можно трогать свет ру…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/futurione",
+          "engagement": {
+            "views": 96,
+            "reactions": 1
+          }
+        },
+        {
           "url": "https://vk.ru/wall-77253035_850253",
           "date": "2026-12-22T18:51:32+03:00",
           "source": "Говорит и показывает Москва · VK @ohmsk",
@@ -27459,6 +27819,21 @@
             "reactions": 0,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/boyarovayulya/2626",
+          "date": "2026-12-22T18:49:38+03:00",
+          "source": "Боярова · Telegram @boyarovayulya",
+          "sentiment": "positive",
+          "id": "8913fa9834b1d37c4461",
+          "title": "Полезно иногда заново знакомиться с собой. В ворохе вечных забот, встреч и семейных движух я заметила, что не очень часто бываю по-настоящему одна. Так что было принято решение выбраться на ✨ свидание с собой ✨ Я выбрала…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/boyarovayulya",
+          "engagement": {
+            "views": 6810,
+            "reactions": 375
           }
         },
         {
@@ -27506,8 +27881,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/tnt_television",
           "engagement": {
-            "views": 1850,
-            "reactions": 1119
+            "views": 4210,
+            "reactions": 1147
           }
         },
         {
@@ -27538,8 +27913,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/vdnh_moscow",
           "engagement": {
-            "views": 862,
-            "reactions": 2
+            "views": 1540,
+            "reactions": 6
           }
         },
         {
@@ -27587,8 +27962,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/vdnh_moscow",
           "engagement": {
-            "views": 951,
-            "reactions": 2
+            "views": 1280,
+            "reactions": 3
           }
         },
         {
@@ -27602,8 +27977,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/radiozvezda",
           "engagement": {
-            "views": 20,
-            "reactions": 0
+            "views": 65,
+            "reactions": 3
           }
         },
         {
@@ -27678,15 +28053,15 @@
           "url": "https://t.me/moysportrayon/4410",
           "date": "2026-12-22T09:00:50+03:00",
           "source": "Мой спортивный район · Telegram @moysportrayon",
-          "sentiment": "neutral",
+          "sentiment": "negative",
           "id": "409afe3fd22fc52712aa",
           "title": "🤩 16:15, 17:30, 18:45 — Катание на коньках (10+) 🤩 19:00 — Йога на ВДНХ (16+) 🤩 19:00 — Йога в «Место встречи \"София\"» (16+) 🤩 19:00 — Фитнес (18+) 🤩 19:30, 20:00, 20:45 — Катание на коньках (18+) Записаться на тренировк…",
           "platform": "Telegram",
           "via": "Telegram",
           "sourceUrl": "https://t.me/moysportrayon",
           "engagement": {
-            "views": 340,
-            "reactions": 7
+            "views": 2360,
+            "reactions": 17
           }
         },
         {
@@ -27717,8 +28092,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mscculture",
           "engagement": {
-            "views": 487,
-            "reactions": 2
+            "views": 3550,
+            "reactions": 13
           }
         },
         {
@@ -27732,8 +28107,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mscculture",
           "engagement": {
-            "views": 2360,
-            "reactions": 17
+            "views": 4700,
+            "reactions": 25
           }
         },
         {
@@ -27758,8 +28133,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowtopafisha",
           "engagement": {
-            "views": 1090,
-            "reactions": 8
+            "views": 1590,
+            "reactions": 9
           }
         },
         {
@@ -27790,8 +28165,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/vdnh_moscow",
           "engagement": {
-            "views": 1890,
-            "reactions": 12
+            "views": 2860,
+            "reactions": 16
           }
         },
         {
@@ -27900,7 +28275,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowcalling",
           "engagement": {
-            "views": 1860,
+            "views": 1950,
             "reactions": 9
           }
         },
@@ -27915,7 +28290,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mskafishadeti",
           "engagement": {
-            "views": 122,
+            "views": 141,
             "reactions": 0
           }
         },
@@ -27930,8 +28305,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/vdnh_moscow",
           "engagement": {
-            "views": 1880,
-            "reactions": 8
+            "views": 2290,
+            "reactions": 9
           }
         },
         {
@@ -27984,8 +28359,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/rznlifetg",
           "engagement": {
-            "views": 1730,
-            "reactions": 7
+            "views": 1880,
+            "reactions": 8
           }
         },
         {
@@ -28071,8 +28446,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/vdnh_moscow",
           "engagement": {
-            "views": 1920,
-            "reactions": 5
+            "views": 2080,
+            "reactions": 6
           }
         },
         {
@@ -28141,8 +28516,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/zarina_brand",
           "engagement": {
-            "views": 5780,
-            "reactions": 279
+            "views": 6320,
+            "reactions": 307
           }
         },
         {
@@ -28167,7 +28542,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/rzafisha",
           "engagement": {
-            "views": 120,
+            "views": 129,
             "reactions": 0
           }
         },
@@ -28204,7 +28579,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/calendar_kids",
           "engagement": {
-            "views": 370,
+            "views": 387,
             "reactions": 0
           }
         },
@@ -28219,7 +28594,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moysportrayon",
           "engagement": {
-            "views": 2360,
+            "views": 2590,
             "reactions": 18
           }
         },
@@ -28281,7 +28656,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/pavelmalkov_official",
           "engagement": {
-            "views": 3360,
+            "views": 3480,
             "reactions": 0
           }
         },
@@ -28391,7 +28766,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/to_my_skin",
           "engagement": {
-            "views": 573,
+            "views": 607,
             "reactions": 85
           }
         },
@@ -28515,14 +28890,14 @@
           "url": "https://t.me/moysportrayon/4404",
           "date": "2026-12-19T09:03:58+03:00",
           "source": "Мой спортивный район · Telegram @moysportrayon",
-          "sentiment": "neutral",
+          "sentiment": "negative",
           "id": "1ce0d515aa04d8826108",
           "title": "🤩 9:30 — Йога на ВДНХ (16+) 🤩 10:00 — Фитнес (18+) 🤩 10:00, 11:05, 11:15 — Катание на коньках (10+) 🤩 10:30 — Йога в «Место встречи \"София\"» (16+) 🤩 10:45 — Зумба на ВДНХ (16+) 🤩 11:45 — Зумба в «Место встречи \"София\"» (…",
           "platform": "Telegram",
           "via": "Telegram",
           "sourceUrl": "https://t.me/moysportrayon",
           "engagement": {
-            "views": 2850,
+            "views": 3120,
             "reactions": 13
           }
         },
@@ -28554,7 +28929,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/inmsklove",
           "engagement": {
-            "views": 996,
+            "views": 1020,
             "reactions": 11
           }
         },
@@ -28569,8 +28944,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/tnt_television",
           "engagement": {
-            "views": 85500,
-            "reactions": 1206
+            "views": 87100,
+            "reactions": 1210
           }
         },
         {
@@ -28685,7 +29060,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/futurione",
           "engagement": {
-            "views": 402,
+            "views": 448,
             "reactions": 6
           }
         },
@@ -28744,8 +29119,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/prbezposhady",
           "engagement": {
-            "views": 14500,
-            "reactions": 73
+            "views": 15200,
+            "reactions": 74
           }
         },
         {
@@ -28770,7 +29145,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowsunofficial",
           "engagement": {
-            "views": 541,
+            "views": 714,
             "reactions": 25
           }
         },
@@ -28802,7 +29177,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/suntvru",
           "engagement": {
-            "views": 509,
+            "views": 535,
             "reactions": 10
           }
         },
@@ -28817,7 +29192,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/ks_pm",
           "engagement": {
-            "views": 1120,
+            "views": 1280,
             "reactions": 12
           }
         },
@@ -28858,7 +29233,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/naidytebya62",
           "engagement": {
-            "views": 1840,
+            "views": 1940,
             "reactions": 0
           }
         },
@@ -28873,8 +29248,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow_career",
           "engagement": {
-            "views": 805,
-            "reactions": 4
+            "views": 980,
+            "reactions": 5
           }
         },
         {
@@ -28899,7 +29274,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/naidytebya62",
           "engagement": {
-            "views": 1930,
+            "views": 2030,
             "reactions": 0
           }
         },
@@ -30017,7 +30392,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow_career",
           "engagement": {
-            "views": 1080,
+            "views": 1130,
             "reactions": 10
           }
         },
@@ -30286,7 +30661,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/orion_vdnh",
           "engagement": {
-            "views": 528,
+            "views": 569,
             "reactions": 12
           }
         },
@@ -30661,7 +31036,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosevent",
           "engagement": {
-            "views": 328,
+            "views": 341,
             "reactions": 5
           }
         },
@@ -30756,7 +31131,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/t_gorod",
           "engagement": {
-            "views": 4000,
+            "views": 4050,
             "reactions": 18
           }
         },
@@ -33648,7 +34023,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/nitkatea",
           "engagement": {
-            "views": 2210,
+            "views": 2220,
             "reactions": 64
           }
         },
@@ -34697,7 +35072,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/olomonosovsky",
           "engagement": {
-            "views": 732,
+            "views": 733,
             "reactions": 1
           }
         },
@@ -36248,7 +36623,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowsunofficial",
           "engagement": {
-            "views": 1710,
+            "views": 1760,
             "reactions": 36
           }
         },
@@ -36940,7 +37315,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moskvazdes",
           "engagement": {
-            "views": 470,
+            "views": 471,
             "reactions": 5
           }
         },
@@ -37062,7 +37437,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/newsart",
           "engagement": {
-            "views": 440,
+            "views": 441,
             "reactions": 0
           }
         },
@@ -37360,8 +37735,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gumkatok",
           "engagement": {
-            "views": 139,
-            "reactions": 0
+            "views": 529,
+            "reactions": 1
           }
         },
         {
@@ -37375,8 +37750,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/afishamska",
           "engagement": {
-            "views": 121,
-            "reactions": 0
+            "views": 806,
+            "reactions": 2
           }
         },
         {
@@ -37390,8 +37765,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/msk_stories",
           "engagement": {
-            "views": 301,
-            "reactions": 13
+            "views": 483,
+            "reactions": 17
           }
         },
         {
@@ -37422,8 +37797,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosafishka",
           "engagement": {
-            "views": 1720,
-            "reactions": 14
+            "views": 2400,
+            "reactions": 18
           }
         },
         {
@@ -37437,7 +37812,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sysoevfm",
           "engagement": {
-            "views": 17900,
+            "views": 24700,
             "reactions": 0
           }
         },
@@ -37452,8 +37827,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/avsvomos",
           "engagement": {
-            "views": 335,
-            "reactions": 2
+            "views": 1090,
+            "reactions": 6
           }
         },
         {
@@ -37467,7 +37842,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/afishadlyamami",
           "engagement": {
-            "views": 105,
+            "views": 212,
             "reactions": 0
           }
         },
@@ -37482,8 +37857,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/kudago",
           "engagement": {
-            "views": 602,
-            "reactions": 1
+            "views": 1160,
+            "reactions": 2
           }
         },
         {
@@ -37497,8 +37872,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowheel",
           "engagement": {
-            "views": 1,
-            "reactions": 6
+            "views": 32700,
+            "reactions": 226
           }
         },
         {
@@ -37512,8 +37887,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/olympic_russia",
           "engagement": {
-            "views": 680,
-            "reactions": 15
+            "views": 1310,
+            "reactions": 16
           }
         },
         {
@@ -37527,8 +37902,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/martavesna",
           "engagement": {
-            "views": 45,
-            "reactions": 7
+            "views": 162,
+            "reactions": 18
           }
         },
         {
@@ -37579,8 +37954,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/rublmsk",
           "engagement": {
-            "views": 358,
-            "reactions": 7
+            "views": 611,
+            "reactions": 15
           }
         },
         {
@@ -37711,7 +38086,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/tv5ru",
           "engagement": {
-            "views": 191,
+            "views": 213,
             "reactions": 4
           }
         },
@@ -37726,8 +38101,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/rusicehockey",
           "engagement": {
-            "views": 1340,
-            "reactions": 21
+            "views": 1550,
+            "reactions": 22
           }
         },
         {
@@ -37741,7 +38116,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/freeafisha",
           "engagement": {
-            "views": 468,
+            "views": 564,
             "reactions": 1
           }
         },
@@ -37789,8 +38164,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mskaafisha",
           "engagement": {
-            "views": 1670,
-            "reactions": 7
+            "views": 1900,
+            "reactions": 8
           }
         },
         {
@@ -37959,7 +38334,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/zaryadhockey",
           "engagement": {
-            "views": 319,
+            "views": 368,
             "reactions": 13
           }
         },
@@ -37974,7 +38349,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moslentaru",
           "engagement": {
-            "views": 1810,
+            "views": 2010,
             "reactions": 20
           }
         },
@@ -38318,7 +38693,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/baraholka_yeysk",
           "engagement": {
-            "views": 1150,
+            "views": 1210,
             "reactions": 6
           }
         },
@@ -38363,7 +38738,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosocwmaps",
           "engagement": {
-            "views": 86,
+            "views": 87,
             "reactions": 1
           }
         },
@@ -38406,7 +38781,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/ya_na_vanilla",
           "engagement": {
-            "views": 952,
+            "views": 1070,
             "reactions": 21
           }
         },
@@ -38508,7 +38883,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/olympic_russia",
           "engagement": {
-            "views": 974,
+            "views": 1080,
             "reactions": 26
           }
         },
@@ -38538,7 +38913,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowparks",
           "engagement": {
-            "views": 262,
+            "views": 279,
             "reactions": 0
           }
         },
@@ -38596,7 +38971,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/otmoskvi",
           "engagement": {
-            "views": 311,
+            "views": 321,
             "reactions": 2
           }
         },
@@ -38611,8 +38986,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/msk1000ru",
           "engagement": {
-            "views": 2100,
-            "reactions": 19
+            "views": 2220,
+            "reactions": 20
           }
         },
         {
@@ -38667,7 +39042,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosdetki",
           "engagement": {
-            "views": 173,
+            "views": 179,
             "reactions": 0
           }
         },
@@ -38682,7 +39057,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/russiabeyond",
           "engagement": {
-            "views": 851,
+            "views": 892,
             "reactions": 28
           }
         },
@@ -38708,7 +39083,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/neskuchnya_msk",
           "engagement": {
-            "views": 526,
+            "views": 551,
             "reactions": 9
           }
         },
@@ -38723,7 +39098,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/to_my_skin",
           "engagement": {
-            "views": 573,
+            "views": 607,
             "reactions": 85
           }
         },
@@ -38946,7 +39321,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/rappoport_rests",
           "engagement": {
-            "views": 354,
+            "views": 368,
             "reactions": 8
           }
         },
@@ -38961,7 +39336,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/t2you_life",
           "engagement": {
-            "views": 6320,
+            "views": 6340,
             "reactions": 350
           }
         },
@@ -38976,7 +39351,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mscculture",
           "engagement": {
-            "views": 5860,
+            "views": 6050,
             "reactions": 26
           }
         },
@@ -39054,8 +39429,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/prbezposhady",
           "engagement": {
-            "views": 14500,
-            "reactions": 73
+            "views": 15200,
+            "reactions": 74
           }
         },
         {
@@ -39101,7 +39476,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/cheboksaryafisha21",
           "engagement": {
-            "views": 522,
+            "views": 595,
             "reactions": 6
           }
         },
@@ -39127,7 +39502,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gumkatok",
           "engagement": {
-            "views": 735,
+            "views": 886,
             "reactions": 8
           }
         },
@@ -39142,7 +39517,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mknmoscow",
           "engagement": {
-            "views": 487,
+            "views": 505,
             "reactions": 8
           }
         },
@@ -39272,8 +39647,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/yourelzikk",
           "engagement": {
-            "views": 5150,
-            "reactions": 270
+            "views": 5260,
+            "reactions": 272
           }
         },
         {
@@ -39435,7 +39810,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gumkatok",
           "engagement": {
-            "views": 947,
+            "views": 1040,
             "reactions": 4
           }
         },
@@ -39530,7 +39905,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/molparlamevent",
           "engagement": {
-            "views": 464,
+            "views": 473,
             "reactions": 18
           }
         },
@@ -40097,8 +40472,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/immmargot",
           "engagement": {
-            "views": 13800,
-            "reactions": 332
+            "views": 14000,
+            "reactions": 334
           }
         },
         {
@@ -40166,7 +40541,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/meropriatia",
           "engagement": {
-            "views": 2430,
+            "views": 2610,
             "reactions": 0
           }
         },
@@ -40310,7 +40685,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moskva2",
           "engagement": {
-            "views": 1770,
+            "views": 1780,
             "reactions": 0
           }
         },
@@ -40916,8 +41291,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/bygubogloo",
           "engagement": {
-            "views": 13400,
-            "reactions": 290
+            "views": 13600,
+            "reactions": 291
           }
         },
         {
@@ -40931,7 +41306,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/milovaeah",
           "engagement": {
-            "views": 2670,
+            "views": 2720,
             "reactions": 19
           }
         },
@@ -41006,8 +41381,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/withlovealika",
           "engagement": {
-            "views": 7290,
-            "reactions": 438
+            "views": 7440,
+            "reactions": 440
           }
         },
         {
@@ -41103,7 +41478,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mosevent",
           "engagement": {
-            "views": 261,
+            "views": 301,
             "reactions": 3
           }
         },
@@ -41539,7 +41914,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gumkatok",
           "engagement": {
-            "views": 1150,
+            "views": 1240,
             "reactions": 11
           }
         },
@@ -41906,7 +42281,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/papakapitala",
           "engagement": {
-            "views": 81500,
+            "views": 82200,
             "reactions": 1756
           }
         },
@@ -42009,7 +42384,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/milovaeah",
           "engagement": {
-            "views": 3440,
+            "views": 3480,
             "reactions": 31
           }
         },
@@ -44804,7 +45179,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/prforlove",
           "engagement": {
-            "views": 388,
+            "views": 390,
             "reactions": 8
           }
         },
