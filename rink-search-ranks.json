@@ -103,6 +103,29 @@
           }
         }
       }
+    },
+    "каток москва": {
+      "yandex": {
+        "checkedAt": "2026-12-23T11:52:00Z",
+        "checkedResults": 39,
+        "method": "manual",
+        "positions": {
+          "vdnh": {"position": 17, "url": "https://vdnh.ru/katok/"},
+          "gum": {"position": 18, "url": "https://gum-katok.ru/"},
+          "gorky": {"position": 20, "url": "https://parkgorkogo.ru/rinks/"}
+        }
+      },
+      "google": {
+        "checkedAt": "2026-12-23T11:52:00Z",
+        "checkedResults": 17,
+        "method": "manual",
+        "positions": {
+          "vdnh": {"position": 5, "url": "https://vdnh.ru/katok/"},
+          "gum": {"position": 6, "url": "https://gum-katok.ru/"},
+          "luzhniki": {"position": 14, "url": "https://katok.luzhniki.ru/"},
+          "gorky": {"position": 17, "url": "https://parkgorkogo.ru/"}
+        }
+      }
     }
   }
 }

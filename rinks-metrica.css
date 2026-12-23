@@ -108,7 +108,7 @@ html.rink-analytics-embedded body { min-width:0; background:#f4f7f9; }
 }
 .rink-search-positions .report-table-scroll { border-radius:9px; }
 .rink-search-positions .report-table:not([hidden]) { table-layout:fixed; min-width:255px; }
-.rink-search-positions .report-table.rink-ranks-all:not([hidden]) { min-width:970px; }
+.rink-search-positions .report-table.rink-ranks-all:not([hidden]) { min-width:1080px; }
 .rink-search-positions .report-table .rink-ranks-venue { width:calc(100% / 3); }
 .rink-search-positions .rink-ranks-all .rink-ranks-venue { width:17%; }
 .rink-search-positions .report-table thead th { background:#f6f9fa; }

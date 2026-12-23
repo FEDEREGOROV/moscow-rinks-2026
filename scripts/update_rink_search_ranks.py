@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / "rink-search-ranks.json"
-QUERIES = ("катков", "каток", "каток катков", "катков парк")
+QUERIES = ("катков", "каток", "каток катков", "катков парк", "каток москва")
 ENGINES = ("yandex", "google")
 PAGES = 3
 RINK_PAGES = {
@@ -24,10 +24,12 @@ RINK_PAGES = {
 }
 
 
-def rink_for_url(url):
+def rink_for_url(url, query):
     address = urlsplit(url)
     domain = (address.hostname or "").removeprefix("www.")
     path = address.path or "/"
+    if query == "каток москва" and domain == "parkgorkogo.ru" and path == "/":
+        return "gorky"
     for rink, pages in RINK_PAGES.items():
         for official_domain, prefix in pages:
             if domain == official_domain and (
@@ -73,7 +75,7 @@ def scan(api_key, query, engine):
     for page in range(PAGES):
         for url in search_page(api_key, query, engine, page):
             checked += 1
-            rink = rink_for_url(url)
+            rink = rink_for_url(url, query)
             if rink and rink not in positions:
                 positions[rink] = {"position": checked, "url": url}
     return {
