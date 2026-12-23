@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:57:32Z",
+  "updatedAt": "2026-12-23T10:00:26Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -28399,6 +28399,28 @@
             "views": 102,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://voronovo-smi.ru/posts/6692",
+          "date": "2026-12-23T12:00:00+03:00",
+          "source": "Вороновский вестникъ",
+          "sentiment": "neutral",
+          "id": "063569e4cfac9e19c64a",
+          "title": "Создай свой стартап",
+          "platform": "sites",
+          "via": "Вороновский вестникъ RSS",
+          "sourceUrl": "https://voronovo-smi.ru/"
+        },
+        {
+          "url": "https://voronovo-smi.ru/posts/6688",
+          "date": "2026-12-23T11:10:09+03:00",
+          "source": "Вороновский вестникъ",
+          "sentiment": "neutral",
+          "id": "6184b88a4bce2611ee01",
+          "title": "ВДНХ приглашает на встречу со звездой",
+          "platform": "sites",
+          "via": "Вороновский вестникъ RSS",
+          "sourceUrl": "https://voronovo-smi.ru/"
         },
         {
           "url": "https://vk.ru/wall-211085066_299386",
