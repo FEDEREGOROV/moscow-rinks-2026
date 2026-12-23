@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T11:39:32Z",
+  "updatedAt": "2026-12-23T11:40:20Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -47,6 +47,17 @@
             "views": 155,
             "reactions": 4
           }
+        },
+        {
+          "url": "https://abnews.ru/news/2026/12/23/v-parkah-moskvy-v-novogodnij-sezon-2027-goda-otkroyut-katki-i-yarmarki",
+          "date": "2026-12-23T12:34:08+03:00",
+          "source": "АБН24",
+          "sentiment": "neutral",
+          "id": "d2065e6b0f24355175bd",
+          "title": "В парках Москвы в новогодний сезон 2027 года откроют катки и ярмарки",
+          "platform": "sites",
+          "via": "АБН24 RSS",
+          "sourceUrl": "https://abnews.ru/"
         },
         {
           "url": "https://t.me/moskvichca/9424",
@@ -205,6 +216,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://vestnik-khamovniki.ru/posts/5093",
+          "date": "2026-12-23T00:00:01+03:00",
+          "source": "Хамовники",
+          "sentiment": "neutral",
+          "id": "a68805f37e7c925b9946",
+          "title": "Экспресс-диагностика в Хамовниках",
+          "platform": "sites",
+          "via": "Хамовники RSS",
+          "sourceUrl": "https://vestnik-khamovniki.ru/"
         },
         {
           "url": "https://www.instagram.com/p/DhQ3h4NoP2Q/",
@@ -11406,7 +11428,7 @@
           "date": "2026-12-10T00:00:01+03:00",
           "source": "Хамовники",
           "sentiment": "neutral",
-          "id": "a68805f37e7c925b9946",
+          "id": "e64664d97bfdb712a44f3daa1c9a6d51db860272155c5d6bfee29becf9d60541",
           "title": "Экспресс-диагностика в Хамовниках",
           "platform": "sites",
           "via": "Хамовники RSS",
@@ -16089,6 +16111,17 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://msk-news.net/society/2026/12/23/941740.html",
+          "date": "2026-12-23T14:14:33+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "50c783a589585300d663",
+          "title": "Один день на льду: «Мосбилет» рассказал о работе катка в Парке Горького",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
         {
           "url": "https://t.me/moscowplan/14393",
           "date": "2026-12-23T14:06:43+03:00",
@@ -28502,6 +28535,17 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://gazeta-rostokino.ru/cheburashka-na-ldu-na-katke-vdnh-zhdut-olgu-kuzminu/",
+          "date": "2026-12-23T14:06:36+03:00",
+          "source": "Ростокинская панорама",
+          "sentiment": "neutral",
+          "id": "d46dbd63c2face30a634",
+          "title": "Чебурашка на льду: на катке ВДНХ ждут Ольгу Кузьмину",
+          "platform": "sites",
+          "via": "Ростокинская панорама RSS",
+          "sourceUrl": "https://gazeta-rostokino.ru/"
+        },
+        {
           "url": "https://t.me/gorbilet_msk/9331",
           "date": "2026-12-23T14:03:30+03:00",
           "source": "Горбилет Москва · Telegram @gorbilet_msk",
@@ -28515,6 +28559,17 @@
             "views": 52,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://gazeta-ostankino.ru/na-katke-vdnh-projdyot-vstrecha-s-aktrisoj-olgoj-kuzminoj-golosom-cheburashki/",
+          "date": "2026-12-23T13:54:25+03:00",
+          "source": "Останкинские Ведомости",
+          "sentiment": "positive",
+          "id": "406ebc69d03888f20c67",
+          "title": "На катке ВДНХ пройдёт встреча с актрисой Ольгой Кузьминой — голосом Чебурашки",
+          "platform": "sites",
+          "via": "Останкинские Ведомости RSS",
+          "sourceUrl": "https://gazeta-ostankino.ru/"
         },
         {
           "url": "https://t.me/ksenia_finance/6065",
