@@ -10,7 +10,7 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=16" defer></script>
   <link rel="stylesheet" href="styles.css?v=83">
-  <link rel="stylesheet" href="rinks-metrica.css?v=17">
+  <link rel="stylesheet" href="rinks-metrica.css?v=18">
   <link rel="stylesheet" href="report-download.css?v=1">
   <script src="report-download.js?v=1" defer></script>
   <script src="rinks-metrica.js?v=20" defer></script>
@@ -19,7 +19,9 @@
   <link rel="stylesheet" href="report-heading.css?v=1">
   <link rel="stylesheet" href="report-blocks.css?v=1">
   <script>
-    if (new URLSearchParams(location.search).get('embed') === 'rink') document.documentElement.classList.add('rink-analytics-embedded');
+    if (window.parent !== window && new URLSearchParams(location.search).get('embed') === 'rink') {
+      document.documentElement.classList.add('rink-analytics-embedded');
+    }
   </script>
 </head>
 <body>
