@@ -1,8 +1,59 @@
 {
-  "updatedAt": "2026-12-23T17:00:27Z",
+  "updatedAt": "2026-12-23T17:46:45Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-154085847_36649892",
+          "date": "2026-12-23T19:00:02+03:00",
+          "source": "М.Косметик · VK @magnitcosmetic",
+          "sentiment": "positive",
+          "id": "ae075870d814983b020f",
+          "title": "А вы уже забрали скидки и товары за 1 ₽? Нет? «Бе-е-е-гом за подарками»! В приложении «Магнит: акции и доставка» мы собрали всё для того, чтобы декабрь стал самым щедрым месяцем: ваши итоги года, адвент-календарь со скид…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/magnitcosmetic",
+          "engagement": {
+            "views": 9038,
+            "reactions": 198,
+            "forwards": 4,
+            "comments": 1
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-1672730_515329",
+          "date": "2026-12-23T18:17:09+03:00",
+          "source": "Афиша · VK @afisha",
+          "sentiment": "neutral",
+          "id": "39c9cdbd39bcb3b01e6e",
+          "title": "А можно куда-нибудь не за миллион денег? Можно! Покататься на коньках в Лужниках, послушать музыку Ханса Циммера, сходить на «Ревизора» или выставку Дали — собрали эти и другие недорогие события в Москве, на которые стои…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/afisha",
+          "engagement": {
+            "views": 1423,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-29357706_18649",
+          "date": "2026-12-23T17:09:28+03:00",
+          "source": "Олимпийский комплекс «Лужники» · VK @luzhniki",
+          "sentiment": "neutral",
+          "id": "806bb48ff097dcd6ecdd",
+          "title": "Знаем, где искать новогоднее настроение 🎄 Маш Милаш вышла на лёд, чтобы поймать праздничное настроение вместе с гостями — и вот что из этого получилось 😍 Смотрите ролик, заряжайтесь атмосферой и приходите кататься: впере…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/luzhniki",
+          "engagement": {
+            "views": 7,
+            "reactions": 4,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
         {
           "url": "https://dzen.ru/a/ayvHtkU-8lazvuLI",
           "date": "2026-12-23T17:01:05+03:00",
@@ -142,9 +193,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/europaplus",
           "engagement": {
-            "views": 63,
-            "reactions": 13,
-            "forwards": 2,
+            "views": 377,
+            "reactions": 69,
+            "forwards": 7,
             "comments": 0
           }
         },
@@ -189,7 +240,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/club68439176",
           "engagement": {
-            "views": 22,
+            "views": 61,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -221,7 +272,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mskagency",
           "engagement": {
-            "views": 157,
+            "views": 243,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -253,8 +304,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moysportrayon",
           "engagement": {
-            "views": 37,
-            "reactions": 1,
+            "views": 149,
+            "reactions": 2,
             "forwards": 0,
             "comments": 0
           }
@@ -298,7 +349,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/travel_in_moscow",
           "engagement": {
-            "views": 888,
+            "views": 895,
             "reactions": 218,
             "forwards": 0,
             "comments": 0
@@ -420,8 +471,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/club68739857",
           "engagement": {
-            "views": 103,
-            "reactions": 0,
+            "views": 159,
+            "reactions": 1,
             "forwards": 0,
             "comments": 0
           }
@@ -784,8 +835,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/luzhniki",
           "engagement": {
-            "views": 37,
-            "reactions": 5,
+            "views": 59,
+            "reactions": 19,
             "forwards": 0,
             "comments": 0
           }
@@ -1007,7 +1058,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/thecity24",
           "engagement": {
-            "views": 212,
+            "views": 234,
             "reactions": 2,
             "forwards": 0,
             "comments": 0
@@ -1069,8 +1120,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/club194171651",
           "engagement": {
-            "views": 121,
-            "reactions": 5,
+            "views": 271,
+            "reactions": 8,
             "forwards": 0,
             "comments": 0
           }
@@ -1086,8 +1137,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/museumkalina",
           "engagement": {
-            "views": 132,
-            "reactions": 8,
+            "views": 156,
+            "reactions": 10,
             "forwards": 0,
             "comments": 0
           }
@@ -1103,7 +1154,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/kuda_go_msk",
           "engagement": {
-            "views": 11765,
+            "views": 11796,
             "reactions": 2,
             "forwards": 2,
             "comments": 1
@@ -1290,7 +1341,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/luzhniki",
           "engagement": {
-            "views": 1311,
+            "views": 1474,
             "reactions": 3,
             "forwards": 2,
             "comments": 0
@@ -1836,7 +1887,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moysportrayon",
           "engagement": {
-            "views": 272,
+            "views": 295,
             "reactions": 1,
             "forwards": 0,
             "comments": 0
@@ -1987,7 +2038,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/gbuavtodorogi",
           "engagement": {
-            "views": 1524,
+            "views": 1639,
             "reactions": 4,
             "forwards": 0,
             "comments": 0
@@ -2126,7 +2177,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/luzhniki",
           "engagement": {
-            "views": 1346,
+            "views": 1398,
             "reactions": 6,
             "forwards": 0,
             "comments": 0
@@ -2345,9 +2396,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/luzhniki",
           "engagement": {
-            "views": 2263,
+            "views": 2400,
             "reactions": 8,
-            "forwards": 0,
+            "forwards": 1,
             "comments": 0
           }
         },
@@ -2513,7 +2564,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moysportrayon",
           "engagement": {
-            "views": 455,
+            "views": 471,
             "reactions": 4,
             "forwards": 1,
             "comments": 0
@@ -2530,7 +2581,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/rabota.bez.opyta.v.moskve",
           "engagement": {
-            "views": 281,
+            "views": 295,
             "reactions": 2,
             "forwards": 1,
             "comments": 0
@@ -2799,7 +2850,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/luzhniki",
           "engagement": {
-            "views": 1161,
+            "views": 1204,
             "reactions": 6,
             "forwards": 1,
             "comments": 2
@@ -2982,7 +3033,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/luzhniki",
           "engagement": {
-            "views": 1046,
+            "views": 1075,
             "reactions": 3,
             "forwards": 0,
             "comments": 0
@@ -3783,7 +3834,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/luzhniki",
           "engagement": {
-            "views": 1260,
+            "views": 1308,
             "reactions": 4,
             "forwards": 0,
             "comments": 1
@@ -5971,8 +6022,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/club140386686",
           "engagement": {
-            "views": 1024,
-            "reactions": 6,
+            "views": 1059,
+            "reactions": 7,
             "forwards": 0,
             "comments": 0
           }
@@ -10114,8 +10165,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/dzdmos",
           "engagement": {
-            "views": 17575,
-            "reactions": 77,
+            "views": 17665,
+            "reactions": 78,
             "forwards": 24,
             "comments": 86
           }
@@ -11277,7 +11328,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mgts",
           "engagement": {
-            "views": 1570,
+            "views": 1581,
             "reactions": 3,
             "forwards": 0,
             "comments": 19
@@ -13039,7 +13090,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/typical_msk",
           "engagement": {
-            "views": 649,
+            "views": 652,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -15805,10 +15856,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moysportrayon",
           "engagement": {
-            "views": 2975,
+            "views": 3065,
             "reactions": 23,
             "forwards": 9,
-            "comments": 34
+            "comments": 35
           }
         },
         {
@@ -16183,6 +16234,74 @@
     "gorky": {
       "news": [
         {
+          "url": "https://vk.ru/wall-144866050_659547",
+          "date": "2026-12-23T19:40:00+03:00",
+          "source": "Рожденный в СССР · VK @club144866050",
+          "sentiment": "neutral",
+          "id": "0330e06fade59d1bafca",
+          "title": "Каток на набережной в Парке Горького, 1952 год.",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/club144866050",
+          "engagement": {
+            "views": 291,
+            "reactions": 3,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-152260072_28286",
+          "date": "2026-12-23T18:07:39+03:00",
+          "source": "Парк «Зарядье» · VK @zaryadyepark",
+          "sentiment": "neutral",
+          "id": "4a634d710525e76390bc",
+          "title": "На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на Берлинале до судьбоносных «Курсантов», обсудили ночные репетиции с В…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/zaryadyepark",
+          "engagement": {
+            "views": 200,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-34490749_288356",
+          "date": "2026-12-23T17:56:32+03:00",
+          "source": "МОСГОРТУР. Полезный детский отдых · VK @mosgortur",
+          "sentiment": "neutral",
+          "id": "05991f6a2e5b1a8e9af0",
+          "title": "На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на Берлинале до судьбоносных «Курсантов», обсудили ночные репетиции с В…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/mosgortur",
+          "engagement": {
+            "views": 115,
+            "reactions": 2,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-2377201_213766",
+          "date": "2026-12-23T17:34:00+03:00",
+          "source": "Старая Москва · VK @public2377201",
+          "sentiment": "neutral",
+          "id": "8990266d50cd7feed0bb",
+          "title": "Если после работы хочется выйти на лёд, у [club230039663|@biletmosru] есть «Театральный каток» в Парке Горького. Для такого вечера можно придумать собственную роль, как перед выходом на сцену. Билеты на каток [#alias|bil…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/public2377201",
+          "engagement": {
+            "views": 662,
+            "reactions": 4,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://www.m24.ru/news/23122026/979375",
           "date": "2026-12-23T17:33:00+03:00",
           "source": "Москва 24",
@@ -16194,6 +16313,210 @@
           "sourceUrl": "https://www.m24.ru/"
         },
         {
+          "url": "https://vk.ru/wall-70395773_131224",
+          "date": "2026-12-23T17:06:40+03:00",
+          "source": "Марьина Роща | М125 · VK @public70395773",
+          "sentiment": "neutral",
+          "id": "d9df1bd11f7818e49d43",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/public70395773",
+          "engagement": {
+            "views": 37,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-71385713_171283",
+          "date": "2026-12-23T17:06:37+03:00",
+          "source": "Лефортово | М125 · VK @club71385713",
+          "sentiment": "neutral",
+          "id": "5b16088afd10e9ca439b",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/club71385713",
+          "engagement": {
+            "views": 49,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-37187505_235041",
+          "date": "2026-12-23T17:06:31+03:00",
+          "source": "Печатники — любимый район | М125 · VK @public37187505",
+          "sentiment": "neutral",
+          "id": "84ac5d9b3507f4d3291c",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/public37187505",
+          "engagement": {
+            "views": 66,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-68440523_167575",
+          "date": "2026-12-23T17:06:29+03:00",
+          "source": "МетроГородок М125 · VK @club68440523",
+          "sentiment": "neutral",
+          "id": "0e5aa0293c5d514c165d",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/club68440523",
+          "engagement": {
+            "views": 60,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 1
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-43523450_258336",
+          "date": "2026-12-23T17:06:26+03:00",
+          "source": "Бирюлево [Беверли] М125 · VK @beverlee",
+          "sentiment": "neutral",
+          "id": "cf92b1090efea3fccc92",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/beverlee",
+          "engagement": {
+            "views": 104,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-76350069_83554",
+          "date": "2026-12-23T17:06:23+03:00",
+          "source": "Алтуфьево ❘ Алтуфан ❘ Алтушка | М125 · VK @public76350069",
+          "sentiment": "neutral",
+          "id": "f20d8fb3321ac1606c99",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/public76350069",
+          "engagement": {
+            "views": 32,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-70758075_131043",
+          "date": "2026-12-23T17:06:20+03:00",
+          "source": "Нагорный район | Москва М125 · VK @club70758075",
+          "sentiment": "neutral",
+          "id": "c14ad03e522920748e19",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/club70758075",
+          "engagement": {
+            "views": 39,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-90133664_259110",
+          "date": "2026-12-23T17:06:16+03:00",
+          "source": "Дегунино Западное М125 · VK @public90133664",
+          "sentiment": "neutral",
+          "id": "c71112afa0e18f547832",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/public90133664",
+          "engagement": {
+            "views": 70,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-74998389_100930",
+          "date": "2026-12-23T17:06:15+03:00",
+          "source": "Филевский парк М125 · VK @fipark",
+          "sentiment": "neutral",
+          "id": "13f386c8d9c7d809af76",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/fipark",
+          "engagement": {
+            "views": 56,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-27223073_437661",
+          "date": "2026-12-23T17:06:13+03:00",
+          "source": "Жулебино | М125 · VK @public27223073",
+          "sentiment": "neutral",
+          "id": "36af7396cedf898a1197",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/public27223073",
+          "engagement": {
+            "views": 35,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-72408021_85852",
+          "date": "2026-12-23T17:06:09+03:00",
+          "source": "Ломоносовский Москва М125 · VK @club72408021",
+          "sentiment": "neutral",
+          "id": "9c8becd8dda01ca843e5",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/club72408021",
+          "engagement": {
+            "views": 27,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-74256704_260900",
+          "date": "2026-12-23T17:06:04+03:00",
+          "source": "Ивановское ВАО М125 · VK @public74256704",
+          "sentiment": "neutral",
+          "id": "49fa36bc14cda7ddd55c",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/public74256704",
+          "engagement": {
+            "views": 71,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://dzen.ru/a/ayvHtkU-8lazvuLI",
           "date": "2026-12-23T17:01:05+03:00",
           "source": "Дневник впечатлений",
@@ -16203,6 +16526,23 @@
           "platform": "sites",
           "via": "Дзен",
           "sourceUrl": "https://dzen.ru/id/5ed69c83ca6c9260b4c625e9"
+        },
+        {
+          "url": "https://vk.ru/wall-195924008_183547",
+          "date": "2026-12-23T16:37:58+03:00",
+          "source": "Москва. Город новостей · VK @tvcmoscow",
+          "sentiment": "neutral",
+          "id": "1e2c2daada8ed3d06ab9",
+          "title": "Послушать любимые песни можно будет прямо на Театральном катке в парке Горького! Чтобы принять участие, необходимо до 18:00 28 декабря добавить на специальном сайте любимые новогодние песни и композиции. Праздничный «Нар…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/tvcmoscow",
+          "engagement": {
+            "views": 308,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://t.me/tvcmoscow/39908",
@@ -16482,8 +16822,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/gorkypark",
           "engagement": {
-            "views": 333,
-            "reactions": 3,
+            "views": 441,
+            "reactions": 4,
             "forwards": 0,
             "comments": 0
           }
@@ -16510,10 +16850,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/viki_trap",
           "engagement": {
-            "views": 134,
-            "reactions": 5,
-            "forwards": 0,
-            "comments": 2
+            "views": 17580,
+            "reactions": 178,
+            "forwards": 5,
+            "comments": 12
           }
         },
         {
@@ -16561,7 +16901,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/livemosco",
           "engagement": {
-            "views": 2376,
+            "views": 2385,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -16692,7 +17032,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/russians4",
           "engagement": {
-            "views": 5714,
+            "views": 5925,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -16709,8 +17049,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/putin_2",
           "engagement": {
-            "views": 8405,
-            "reactions": 1,
+            "views": 8602,
+            "reactions": 2,
             "forwards": 0,
             "comments": 1
           }
@@ -16726,10 +17066,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/fsb41",
           "engagement": {
-            "views": 7871,
+            "views": 7888,
             "reactions": 1,
             "forwards": 0,
-            "comments": 0
+            "comments": 1
           }
         },
         {
@@ -16743,10 +17083,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/politics",
           "engagement": {
-            "views": 742,
-            "reactions": 2,
+            "views": 884,
+            "reactions": 3,
             "forwards": 0,
-            "comments": 0
+            "comments": 1
           }
         },
         {
@@ -16760,8 +17100,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ohmsk",
           "engagement": {
-            "views": 456,
-            "reactions": 1,
+            "views": 710,
+            "reactions": 2,
             "forwards": 1,
             "comments": 1
           }
@@ -16777,9 +17117,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/tvcplus",
           "engagement": {
-            "views": 62129,
-            "reactions": 183,
-            "forwards": 6,
+            "views": 67681,
+            "reactions": 197,
+            "forwards": 7,
             "comments": 3
           }
         },
@@ -16794,8 +17134,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/melfmru",
           "engagement": {
-            "views": 2559,
-            "reactions": 6,
+            "views": 3550,
+            "reactions": 9,
             "forwards": 2,
             "comments": 0
           }
@@ -16826,7 +17166,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mskmoscowmsk",
           "engagement": {
-            "views": 16572,
+            "views": 21871,
             "reactions": 119,
             "forwards": 0,
             "comments": 0
@@ -16843,7 +17183,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/public64948810",
           "engagement": {
-            "views": 14680,
+            "views": 14685,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -16877,7 +17217,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mssk2025",
           "engagement": {
-            "views": 16555,
+            "views": 18101,
             "reactions": 210,
             "forwards": 0,
             "comments": 0
@@ -16894,7 +17234,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/msk_podsl",
           "engagement": {
-            "views": 4689,
+            "views": 4695,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -16911,7 +17251,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/public77699664",
           "engagement": {
-            "views": 16162,
+            "views": 23082,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -16928,7 +17268,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/afisha1msk",
           "engagement": {
-            "views": 16034,
+            "views": 21120,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -16945,7 +17285,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/club18007290",
           "engagement": {
-            "views": 16152,
+            "views": 20591,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -16962,7 +17302,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/public84317814",
           "engagement": {
-            "views": 1785,
+            "views": 1854,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -16979,7 +17319,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/kudasgomsk",
           "engagement": {
-            "views": 233,
+            "views": 245,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -16996,7 +17336,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moscowmolodesh",
           "engagement": {
-            "views": 15742,
+            "views": 15748,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -17013,7 +17353,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mskaishat",
           "engagement": {
-            "views": 204,
+            "views": 216,
             "reactions": 1,
             "forwards": 0,
             "comments": 0
@@ -17030,7 +17370,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/intersnaymoscow",
           "engagement": {
-            "views": 15411,
+            "views": 15484,
             "reactions": 1,
             "forwards": 0,
             "comments": 0
@@ -17047,7 +17387,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/kuda_go_msk",
           "engagement": {
-            "views": 16837,
+            "views": 19400,
             "reactions": 1,
             "forwards": 0,
             "comments": 0
@@ -17064,7 +17404,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/1newsmoscow",
           "engagement": {
-            "views": 15601,
+            "views": 15605,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -17098,7 +17438,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/msksnewss",
           "engagement": {
-            "views": 16324,
+            "views": 21288,
             "reactions": 128,
             "forwards": 0,
             "comments": 0
@@ -17115,7 +17455,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/glavnovostimsk",
           "engagement": {
-            "views": 16191,
+            "views": 18707,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -17132,7 +17472,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/public40599072",
           "engagement": {
-            "views": 15511,
+            "views": 15543,
             "reactions": 108,
             "forwards": 0,
             "comments": 0
@@ -17149,7 +17489,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/bisnesmsk",
           "engagement": {
-            "views": 15794,
+            "views": 26751,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -17166,7 +17506,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/bissnesmenmsk",
           "engagement": {
-            "views": 16632,
+            "views": 22800,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -17183,7 +17523,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/club43606620",
           "engagement": {
-            "views": 15839,
+            "views": 15876,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -17301,7 +17641,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mesmos",
           "engagement": {
-            "views": 24,
+            "views": 28,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -17333,7 +17673,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/public74950854",
           "engagement": {
-            "views": 90,
+            "views": 91,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -17408,9 +17748,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ozon_bank_official",
           "engagement": {
-            "views": 27285,
-            "reactions": 1073,
-            "forwards": 30,
+            "views": 34714,
+            "reactions": 1247,
+            "forwards": 35,
             "comments": 0
           }
         },
@@ -17472,7 +17812,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/podslushano_afisha_moskva4",
           "engagement": {
-            "views": 1755,
+            "views": 1756,
             "reactions": 25,
             "forwards": 0,
             "comments": 0
@@ -17636,7 +17976,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/donskoyr",
           "engagement": {
-            "views": 4,
+            "views": 5,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -17797,7 +18137,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/okoloteatr",
           "engagement": {
-            "views": 376,
+            "views": 413,
             "reactions": 3,
             "forwards": 0,
             "comments": 0
@@ -17814,7 +18154,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/vhodmsc",
           "engagement": {
-            "views": 26,
+            "views": 27,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -18383,8 +18723,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/gorkypark",
           "engagement": {
-            "views": 2080,
-            "reactions": 30,
+            "views": 2201,
+            "reactions": 32,
             "forwards": 4,
             "comments": 0
           }
@@ -19073,7 +19413,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/gorkypark",
           "engagement": {
-            "views": 1295,
+            "views": 1377,
             "reactions": 9,
             "forwards": 0,
             "comments": 0
@@ -19796,7 +20136,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/okoloteatr",
           "engagement": {
-            "views": 589,
+            "views": 593,
             "reactions": 3,
             "forwards": 3,
             "comments": 0
@@ -22201,7 +22541,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mgts",
           "engagement": {
-            "views": 1570,
+            "views": 1581,
             "reactions": 3,
             "forwards": 0,
             "comments": 19
@@ -22930,7 +23270,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/m125info",
           "engagement": {
-            "views": 20974,
+            "views": 21036,
             "reactions": 70,
             "forwards": 109,
             "comments": 0
@@ -24479,7 +24819,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/m125info",
           "engagement": {
-            "views": 18083,
+            "views": 18122,
             "reactions": 85,
             "forwards": 96,
             "comments": 0
@@ -27172,7 +27512,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ekskursiinaavtobuse",
           "engagement": {
-            "views": 632,
+            "views": 639,
             "reactions": 22,
             "forwards": 5,
             "comments": 0
@@ -28826,6 +29166,23 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://vk.ru/wall-28429027_1421418",
+          "date": "2026-12-23T18:45:00+03:00",
+          "source": "Voice · VK @thevoicemagru",
+          "sentiment": "neutral",
+          "id": "c901983953b7496bf495",
+          "title": "«Дорожное радио» познакомит слушателей с Чебурашкой на катке ВДНХ 💛 В преддверии главной семейной кинопремьеры зимы «Дорожное радио» готовит сюрприз и приглашает на встречу с Ольгой Кузьминой — актрисой, голосом которой …",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/thevoicemagru",
+          "engagement": {
+            "views": 4011,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/marfyno/18016",
           "date": "2026-12-23T15:42:01+03:00",
           "source": "Марфино Москва М125 · Telegram @marfyno",
@@ -28851,7 +29208,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/club69102960",
           "engagement": {
-            "views": 11,
+            "views": 53,
             "reactions": 1,
             "forwards": 0,
             "comments": 0
@@ -28870,6 +29227,23 @@
           "engagement": {
             "views": 573,
             "reactions": 6
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-169812309_81275",
+          "date": "2026-12-23T15:00:21+03:00",
+          "source": "Горбилет Москва – билеты со скидкой · VK @gorbilet_moscow",
+          "sentiment": "neutral",
+          "id": "82a4f4b48d45466899e8",
+          "title": "Встретить Новый год на коньках можно будет на ВДНХ Если не хочется проводить новогоднюю ночь за праздничным столом, есть идея поинтересней. На катке ВДНХ уже открыли продажу билетов на специальный сеанс, который пройдёт …",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/gorbilet_moscow",
+          "engagement": {
+            "views": 601,
+            "reactions": 6,
+            "forwards": 2,
+            "comments": 0
           }
         },
         {
@@ -28894,9 +29268,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/vdnh",
           "engagement": {
-            "views": 440,
-            "reactions": 6,
-            "forwards": 2,
+            "views": 2484,
+            "reactions": 20,
+            "forwards": 3,
             "comments": 0
           }
         },
@@ -29071,10 +29445,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/viki_trap",
           "engagement": {
-            "views": 134,
-            "reactions": 5,
-            "forwards": 0,
-            "comments": 2
+            "views": 17580,
+            "reactions": 178,
+            "forwards": 5,
+            "comments": 12
           }
         },
         {
@@ -29182,8 +29556,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moysportrayon",
           "engagement": {
-            "views": 37,
-            "reactions": 1,
+            "views": 149,
+            "reactions": 2,
             "forwards": 0,
             "comments": 0
           }
@@ -29291,8 +29665,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/vdnh",
           "engagement": {
-            "views": 135,
-            "reactions": 35,
+            "views": 184,
+            "reactions": 48,
             "forwards": 1,
             "comments": 1
           }
@@ -29319,10 +29693,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/vdnh",
           "engagement": {
-            "views": 151,
-            "reactions": 46,
-            "forwards": 3,
-            "comments": 0
+            "views": 214,
+            "reactions": 54,
+            "forwards": 4,
+            "comments": 1
           }
         },
         {
@@ -29392,8 +29766,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ohmsk",
           "engagement": {
-            "views": 456,
-            "reactions": 1,
+            "views": 710,
+            "reactions": 2,
             "forwards": 1,
             "comments": 1
           }
@@ -29424,7 +29798,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mskmoscowmsk",
           "engagement": {
-            "views": 16572,
+            "views": 21871,
             "reactions": 119,
             "forwards": 0,
             "comments": 0
@@ -29441,7 +29815,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mssk2025",
           "engagement": {
-            "views": 16555,
+            "views": 18101,
             "reactions": 210,
             "forwards": 0,
             "comments": 0
@@ -29484,8 +29858,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/tnt",
           "engagement": {
-            "views": 16690,
-            "reactions": 40,
+            "views": 20191,
+            "reactions": 54,
             "forwards": 3,
             "comments": 0
           }
@@ -29527,10 +29901,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/vdnh",
           "engagement": {
-            "views": 5818,
-            "reactions": 74,
+            "views": 10490,
+            "reactions": 115,
             "forwards": 3,
-            "comments": 2
+            "comments": 3
           }
         },
         {
@@ -29544,9 +29918,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/gorbilet_moscow",
           "engagement": {
-            "views": 1534,
-            "reactions": 11,
-            "forwards": 10,
+            "views": 2699,
+            "reactions": 22,
+            "forwards": 15,
             "comments": 0
           }
         },
@@ -29602,8 +29976,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/vdnh",
           "engagement": {
-            "views": 1843,
-            "reactions": 14,
+            "views": 2101,
+            "reactions": 16,
             "forwards": 1,
             "comments": 0
           }
@@ -29630,7 +30004,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/pravda_tourism",
           "engagement": {
-            "views": 4,
+            "views": 6,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -29658,8 +30032,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/gymnasia42spb",
           "engagement": {
-            "views": 649,
-            "reactions": 30,
+            "views": 847,
+            "reactions": 35,
             "forwards": 1,
             "comments": 1
           }
@@ -29707,7 +30081,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moysportrayon",
           "engagement": {
-            "views": 295,
+            "views": 353,
             "reactions": 3,
             "forwards": 1,
             "comments": 1
@@ -30056,7 +30430,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/view_moscow",
           "engagement": {
-            "views": 231,
+            "views": 244,
             "reactions": 4,
             "forwards": 1,
             "comments": 0
@@ -30252,7 +30626,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moysportrayon",
           "engagement": {
-            "views": 272,
+            "views": 295,
             "reactions": 1,
             "forwards": 0,
             "comments": 0
@@ -30450,8 +30824,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/katoknavdnh",
           "engagement": {
-            "views": 99,
-            "reactions": 12,
+            "views": 109,
+            "reactions": 13,
             "forwards": 4,
             "comments": 2
           }
@@ -30555,7 +30929,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moysportrayon",
           "engagement": {
-            "views": 455,
+            "views": 471,
             "reactions": 4,
             "forwards": 1,
             "comments": 0
@@ -30734,7 +31108,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/arenaplayicenight",
           "engagement": {
-            "views": 86,
+            "views": 90,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -32352,8 +32726,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/katoknavdnh",
           "engagement": {
-            "views": 144,
-            "reactions": 1,
+            "views": 153,
+            "reactions": 2,
             "forwards": 1,
             "comments": 0
           }
@@ -34235,7 +34609,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mgts",
           "engagement": {
-            "views": 1570,
+            "views": 1581,
             "reactions": 3,
             "forwards": 0,
             "comments": 19
@@ -37428,7 +37802,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/katoknavdnh",
           "engagement": {
-            "views": 140,
+            "views": 143,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -37567,7 +37941,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/typical_msk",
           "engagement": {
-            "views": 732,
+            "views": 734,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -38378,7 +38752,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/hockeystigg",
           "engagement": {
-            "views": 4592,
+            "views": 4618,
             "reactions": 30,
             "forwards": 1,
             "comments": 0
@@ -38878,7 +39252,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/akvabus35",
           "engagement": {
-            "views": 759,
+            "views": 761,
             "reactions": 5,
             "forwards": 1,
             "comments": 0
@@ -38936,7 +39310,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/cosmosvdnh",
           "engagement": {
-            "views": 2755,
+            "views": 2770,
             "reactions": 25,
             "forwards": 3,
             "comments": 0
@@ -39387,6 +39761,57 @@
     "gum": {
       "news": [
         {
+          "url": "https://vk.ru/wall-163424250_15500",
+          "date": "2026-12-23T19:02:10+03:00",
+          "source": "КЧХК | Уралхим · VK @kckk.uralchem",
+          "sentiment": "neutral",
+          "id": "7dd3d76c205e1c425025",
+          "title": "💥 Как же прошел первый день слета «Формула молодежи»? Программа началась со знакомства с одной из самых известных и исторических улиц Москвы — Арбата. Ее часто называют «музеем под открытым небом»🏛️ У ребят была веселая …",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/kckk.uralchem",
+          "engagement": {
+            "views": 11,
+            "reactions": 3,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-112509484_90233",
+          "date": "2026-12-23T17:58:00+03:00",
+          "source": "Москва - это мой город! · VK @o_moscow.city",
+          "sentiment": "positive",
+          "id": "3c6e87a2b4da5b83cdde",
+          "title": "В первые утренние сеансы с 09:00 до 14:30 на ГУМ-катке можно покататься бесплатно. Бесплатные билеты приобретаются в кассах катка в день посещения в порядке общей очереди.",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/o_moscow.city",
+          "engagement": {
+            "views": 59,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-202286832_80259",
+          "date": "2026-12-23T17:01:22+03:00",
+          "source": "MDK Красноярск · VK @public202286832",
+          "sentiment": "neutral",
+          "id": "e330ff163187a36bac60",
+          "title": "❄️ Выкатили график работы ледовых городков в Красноярске Площадки будут работать во всех районах города. Собрали адреса, расписание и режим работы в новогодние праздники в карточках. ☃️ Сохраняйте, чтобы не потерять, и д…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/public202286832",
+          "engagement": {
+            "views": 212,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/magicalgtav/4203",
           "date": "2026-12-23T14:15:41+03:00",
           "source": "Магический — новости проектов GTA V · Telegram @magicalgtav",
@@ -39412,7 +39837,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/public75172316",
           "engagement": {
-            "views": 18,
+            "views": 44,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -39459,9 +39884,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moscgo",
           "engagement": {
-            "views": 521,
-            "reactions": 3,
-            "forwards": 0,
+            "views": 690,
+            "reactions": 5,
+            "forwards": 1,
             "comments": 0
           }
         },
@@ -39521,9 +39946,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/bestmoscow",
           "engagement": {
-            "views": 30,
-            "reactions": 0,
-            "forwards": 1,
+            "views": 2322,
+            "reactions": 17,
+            "forwards": 5,
             "comments": 0
           }
         },
@@ -39553,10 +39978,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/viki_trap",
           "engagement": {
-            "views": 134,
-            "reactions": 5,
-            "forwards": 0,
-            "comments": 2
+            "views": 17580,
+            "reactions": 178,
+            "forwards": 5,
+            "comments": 12
           }
         },
         {
@@ -39570,9 +39995,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/zavtra_v_moskve",
           "engagement": {
-            "views": 1057,
-            "reactions": 9,
-            "forwards": 4,
+            "views": 1392,
+            "reactions": 12,
+            "forwards": 5,
             "comments": 0
           }
         },
@@ -41870,7 +42295,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/molparlam",
           "engagement": {
-            "views": 169,
+            "views": 173,
             "reactions": 19,
             "forwards": 1,
             "comments": 0
@@ -42001,7 +42426,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/molparlam",
           "engagement": {
-            "views": 530,
+            "views": 554,
             "reactions": 9,
             "forwards": 1,
             "comments": 0
@@ -43661,7 +44086,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ugexpress2008",
           "engagement": {
-            "views": 90,
+            "views": 93,
             "reactions": 2,
             "forwards": 1,
             "comments": 0
@@ -45069,7 +45494,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/lunarealmoon",
           "engagement": {
-            "views": 791,
+            "views": 799,
             "reactions": 16,
             "forwards": 0,
             "comments": 2
@@ -46458,7 +46883,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mgts",
           "engagement": {
-            "views": 1570,
+            "views": 1581,
             "reactions": 3,
             "forwards": 0,
             "comments": 19
@@ -47010,7 +47435,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/zasluzhennyiyotdyih",
           "engagement": {
-            "views": 1856,
+            "views": 1862,
             "reactions": 60,
             "forwards": 1,
             "comments": 15
@@ -47814,7 +48239,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ekskursiinaavtobuse",
           "engagement": {
-            "views": 632,
+            "views": 639,
             "reactions": 22,
             "forwards": 5,
             "comments": 0
@@ -48051,7 +48476,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ekskursiinaavtobuse",
           "engagement": {
-            "views": 495,
+            "views": 498,
             "reactions": 24,
             "forwards": 2,
             "comments": 0
