@@ -1,5 +1,4 @@
 import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=3';
-import {loadSearchRanks} from './rink-search-ranks.js?v=2';
 
 const ink = '#17364b';
 const muted = '#4d6979';
@@ -257,29 +256,7 @@ const searchSubtitle = 'Визиты из обычной выдачи Яндек
 const metricExample = 'Пример. Один человек зашёл утром, открыл три страницы, вечером вернулся и открыл ещё одну. Это 1 посетитель, 2 визита и 4 просмотра.';
 const sampledNote = 'Часть показателей рассчитана по выборке Метрики.';
 
-function rankingsTable(model) {
-  if (!model) return null;
-  const queries = model.queries.map(query => {
-    const columns = model.columns.map((column, index) => ({...column, index}))
-      .filter(column => column.query === query);
-    const dates = new Set(columns.map(column => column.date).filter(Boolean));
-    const date = dates.size === 1 ? [...dates][0] : '';
-    return {query, columns, date};
-  });
-  const separateDates = queries.flatMap(({query, columns, date}) => date ? [] : columns
-    .filter(column => column.date)
-    .map(column => '«' + query + '» · ' + column.name + ' · ' + column.date));
-  return {
-    caption:[model.caption, 'Знак > показывает глубину проверки для ненайденных сайтов.', ...separateDates].join(' · '),
-    headers:['Каток', ...queries.map(({query, date}) => '«' + query + '»' + (date ? ' · ' + date : ''))],
-    rows:model.rows.map(row => [row.name, ...queries.map(({columns}) => columns.map(({name, index}) => {
-      const position = row.positions[index];
-      return name + ' ' + (position.short || (position.place ? '№ ' + position.text : position.text));
-    }).join(' · '))])
-  };
-}
-
-async function wordReport(report, cards, {period, source, visitors, organic, emblem, rankings}) {
+async function wordReport(report, cards, {period, source, visitors, organic, emblem}) {
   const {exportWordBlocks} = await import('./dashboard-export.js?v=12');
   const {sources, engines, phrases} = reportTables(report, (value, total) => shareText(shareRatio(value, total)));
   const heading = text => ({type:'section', text, compact:true});
@@ -290,20 +267,15 @@ async function wordReport(report, cards, {period, source, visitors, organic, emb
     : {type:'note', text:emptyTableText(tableData.rows)};
   return exportWordBlocks([
     {type:'hero', text:title, period, generated:source, emblem, compact:true},
-    ...(rankings ? [
-      heading('Позиции катков в поиске'),
-      {type:'note', text:rankings.caption, compact:true},
-      dataTable(rankings, [22,19,19,20,20])
-    ] : []),
     {type:'metrics', rows:cards},
     {type:'note', text:metricExample},
     heading('Посетители по дням'), chart(visitors),
+    heading('Откуда приходят на сайт'), dataTable(sources, [46,11,14,14,15]),
+    ...(report.sampled ? [{type:'note', text:sampledNote}] : []),
     {type:'hero', text:'Переходы из поиска', period, generated:searchSubtitle, compact:true, pageBreakBefore:true},
     heading('Визиты из поиска по дням'), chart(organic),
     heading('Поисковые системы'), dataTable(engines, [50,20,30]),
-    heading('Поисковые фразы'), dataTable(phrases, [70,30]),
-    heading('Откуда приходят на сайт'), dataTable(sources, [46,11,14,14,15]),
-    ...(report.sampled ? [{type:'note', text:sampledNote}] : [])
+    heading('Поисковые фразы'), dataTable(phrases, [70,30])
   ], title);
 }
 
@@ -313,9 +285,8 @@ export async function downloadAnalytics(report, metricHelp, format) {
   const cards = totalCards(report, metricHelp);
   const visitors = lineChart(report.rows, 'users', accent);
   const organic = lineChart(report.rows, 'organic', organicColor);
-  const [emblem, positions] = await Promise.all([loadReportEmblem(), loadSearchRanks()]);
-  const rankings = rankingsTable(positions);
-  if (format === 'docx') return wordReport(report, cards, {period, source, visitors, organic, emblem, rankings});
+  const emblem = await loadReportEmblem();
+  if (format === 'docx') return wordReport(report, cards, {period, source, visitors, organic, emblem});
 
   libraries ||= loadScript('vendor/report/pdfmake-0.2.20.min.js')
     .then(() => loadScript('vendor/report/roboto-vfs.js'))
@@ -329,13 +300,12 @@ export async function downloadAnalytics(report, metricHelp, format) {
   const {sources, engines, phrases} = reportTables(report, share);
   const content = [
     hero(title, period, source, emblem),
-    ...(rankings ? [
-      compactSection('Позиции катков в поиске'), note(rankings.caption),
-      table(rankings.headers, rankings.rows, ['*',115,115,115,115], compactLayout)
-    ] : []),
     metricsGrid(cards),
     note(metricExample),
     compactSection('Посетители по дням'), visitors,
+    compactSection('Откуда приходят на сайт'),
+    table(sources.headers, sources.rows, ['*',75,145,78,94], compactLayout),
+    ...(report.sampled ? [note(sampledNote)] : []),
     {pageBreak:'before', stack:[hero('Переходы из поиска', period, searchSubtitle)]},
     compactSection('Визиты из поиска по дням'), organic,
     {columns:[
@@ -347,10 +317,7 @@ export async function downloadAnalytics(report, metricHelp, format) {
         compactSection('Поисковые фразы'),
         table(phrases.headers, phrases.rows, ['*',61], compactLayout)
       ]}
-    ], columnGap:14},
-    compactSection('Откуда приходят на сайт'),
-    table(sources.headers, sources.rows, ['*',75,145,78,94], compactLayout),
-    ...(report.sampled ? [note(sampledNote)] : [])
+    ], columnGap:14}
   ];
   const document = pdfMake.createPdf({
     info:{title}, pageSize:'A4', pageOrientation:'landscape',

@@ -9,9 +9,6 @@ const rinks = [
 const timestamp = new Intl.DateTimeFormat('ru-RU', {
   timeZone:'Europe/Moscow', dateStyle:'short', timeStyle:'short'
 });
-const compactTimestamp = new Intl.DateTimeFormat('ru-RU', {
-  timeZone:'Europe/Moscow', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'
-});
 const scope = 'Москва · обычная выдача с компьютера';
 const local = new URL('./rink-search-ranks.json', import.meta.url);
 const remote = 'https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/rink-search-ranks.json';
@@ -34,17 +31,20 @@ function measured(result) {
     && Number.isFinite(Date.parse(result.checkedAt));
 }
 
-function measurementLabel(result) {
-  if (!measured(result)) return 'Нет замера';
-  const date = timestamp.format(new Date(result.checkedAt));
-  return (result.method === 'manual' ? 'Ручной замер ' : 'Замер ') + date;
+function measurementCaption(columns) {
+  const results = columns.map(column => column.result).filter(measured);
+  if (!results.length) return scope;
+  const times = results.map(result => Date.parse(result.checkedAt));
+  const when = timestamp.formatRange(new Date(Math.min(...times)), new Date(Math.max(...times)));
+  const label = results.every(result => result.method === 'manual') ? 'Проверено вручную' : 'Проверено';
+  return scope + ' · ' + label + ' ' + when;
 }
 
 function position(result, venue) {
   if (!measured(result)) return {text:'Нет данных'};
   const match = result.positions?.[venue];
   if (!Number.isInteger(match?.position) || match.position < 1 || match.position > result.checkedResults) {
-    return {text:'Вне первых ' + result.checkedResults, short:'>' + result.checkedResults};
+    return {text:'Вне первых ' + result.checkedResults};
   }
   const link = /^https?:\/\//i.test(match.url) ? match.url : undefined;
   return {text:String(match.position), place:match.position, link};
@@ -54,28 +54,16 @@ function asModel() {
   const columns = queries.flatMap(query => engines.map(([engine, name]) => ({
     query, engine, name, result:latest?.[query]?.[engine]
   })));
-  const available = columns.filter(column => measured(column.result));
-  if (!available.length) return null;
-  const labels = new Set(available.map(column => measurementLabel(column.result)));
-  const sharedDate = labels.size === 1 && available.length === columns.length;
-  const manual = available.every(column => column.result.method === 'manual');
-  const caption = sharedDate ? scope + ' · ' + [...labels][0] : scope + (manual ? ' · ручные замеры' : '');
+  if (!columns.some(column => measured(column.result))) return null;
   return {
-    caption,
-    queries,
-    columns: columns.map(({result, ...column}) => ({
-      ...column,
-      depth: measured(result) ? 'Проверено ' + result.checkedResults : 'Нет замера',
-      date: !sharedDate && measured(result) ? compactTimestamp.format(new Date(result.checkedAt)) : '',
-      note: !sharedDate && measured(result) ? measurementLabel(result) : ''
-    })),
+    columns,
     rows: rinks.map(([id, name]) => ({
       name, positions: columns.map(({result}) => position(result, id))
     }))
   };
 }
 
-export async function loadSearchRanks() {
+async function loadSearchRanks() {
   if (!pending) {
     pending = (location.hostname === 'federegorov.github.io' ? read(remote) : read(local))
       .catch(() => latest || read(local))
@@ -126,7 +114,7 @@ export function mountSearchRanks(section) {
       .map((column, index) => ({...column, index, grouped: column.engine === 'yandex'}))
       .filter(column => !selected || column.query === selected);
     const groups = selected ? [selected] : queries;
-    status.textContent = model.caption;
+    status.textContent = measurementCaption(columns);
     for (const button of filters.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.value === selected));
     }
@@ -142,16 +130,9 @@ export function mountSearchRanks(section) {
       return header;
     }));
     const engineRow = element('tr');
-    for (const {name, depth, date, note, grouped} of columns) {
+    for (const {name, grouped} of columns) {
       const header = element('th', name, grouped ? 'rink-ranks-divider' : '');
       header.scope = 'col';
-      const detail = element('small', depth);
-      if (date) {
-        const time = element('small', date);
-        time.title = note;
-        header.append(time);
-      }
-      header.append(detail);
       engineRow.append(header);
     }
     table.tHead.replaceChildren(groupRow, engineRow);
@@ -164,7 +145,7 @@ export function mountSearchRanks(section) {
         const {text, place, link} = positions[column.index];
         const cell = row.insertCell();
         if (column.grouped) cell.classList.add('rink-ranks-divider');
-        const badge = element(link ? 'a' : 'span', place ? '№ ' + text : text,
+        const badge = element(link ? 'a' : 'span', text,
           place ? 'rink-rank-value' : 'rink-rank-missing');
         if (place <= 10) badge.classList.add('rink-rank-top');
         if (link) {

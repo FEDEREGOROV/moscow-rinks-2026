@@ -122,13 +122,6 @@ html.rink-analytics-embedded body { min-width:0; background:#f4f7f9; }
 .rink-search-positions .report-table thead th[colspan],
 .rink-search-positions .report-table thead tr:last-child th,
 .rink-search-positions .report-table tbody td { text-align:center; }
-.rink-search-positions .report-table thead small {
-  display:block;
-  color:#4d6978;
-  font-size:10px;
-  font-weight:450;
-  white-space:nowrap;
-}
 .rink-search-positions .report-table tbody th { color:var(--report-ink); line-height:1.28; }
 .rink-search-positions .report-table tbody td { padding:5px 3px; }
 .rink-search-positions .rink-rank-value {
