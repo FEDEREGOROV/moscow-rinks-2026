@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:03:28Z",
+  "updatedAt": "2026-12-23T07:30:58Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -15865,6 +15865,17 @@
     "gorky": {
       "news": [
         {
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdDB0X3M5b0RzVjR5OW5YOGNzTmVxTk9NNlVuMWx6aVNwZ0FpaUJ0WFFZQjBtSk5fUWpFSlZtNXA3MlhVZmwySThQMm5MdE1OeGNTVjVNWWJZbTZWUlh5dUNEb19ubEJZZmwwdEZPTkZvSkRNdk9BTENWYTRyRnB4UHBzTDBfSldNX3RR?oc=5",
+          "date": "2026-12-23T07:33:36+03:00",
+          "source": "Москвич Mag",
+          "sentiment": "neutral",
+          "id": "d5d2f4cfd1e2ea2e6de9",
+          "title": "На катке и не только: Билайн усилил сеть в Парке Горького",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://moskvichmag.ru"
+        },
+        {
           "url": "https://bigpicture.ru/zima-v-sovetskih-retro-fotografijah/",
           "date": "2026-12-22T20:20:15+03:00",
           "source": "BigPicture.ru - Новости в фотографиях",
@@ -16508,7 +16519,7 @@
           "date": "2026-12-22T15:40:42+03:00",
           "source": "Москвич Mag",
           "sentiment": "neutral",
-          "id": "d5d2f4cfd1e2ea2e6de9",
+          "id": "905cd52adc8898674f668b39f127512cbead92d6597ded3801b9dfe71d895cb2",
           "title": "На катке и не только: Билайн усилил сеть в Парке Горького",
           "platform": "sites",
           "via": "Москвич Mag RSS",
