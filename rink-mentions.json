@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-23T21:13:05Z",
+  "updatedAt": "2026-12-23T21:18:07Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/moscowinmyheart/42825",
+          "date": "2026-12-23T22:50:09+03:00",
+          "source": "Интересная Москва · Telegram @moscowinmyheart",
+          "sentiment": "neutral",
+          "id": "c6384448ad1f2235e493",
+          "title": "Мультимедийный каток в Лужниках. Видео: Moanneta",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowinmyheart",
+          "engagement": {
+            "views": 436,
+            "reactions": 3
+          }
+        },
         {
           "url": "https://t.me/mos_daily/8650",
           "date": "2026-12-23T22:04:53+03:00",
@@ -16,6 +31,21 @@
           "engagement": {
             "views": 483,
             "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/vseomoskve/28033",
+          "date": "2026-12-23T21:31:52+03:00",
+          "source": "Всё о Москве · Telegram @vseomoskve",
+          "sentiment": "neutral",
+          "id": "2bee080ee9880dd50db5",
+          "title": "Доброго вечера, друзья! Каток в Лужниках. Фото: Редакция \"МосФото\" 😀 Подпишись на \"Всё о Москве\"",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vseomoskve",
+          "engagement": {
+            "views": 22,
+            "reactions": 0
           }
         },
         {
@@ -29516,6 +29546,36 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://t.me/chebatkov/3916",
+          "date": "2026-12-23T21:57:16+03:00",
+          "source": "CHBTKV · Telegram @chebatkov",
+          "sentiment": "neutral",
+          "id": "c26d4371bb88afcd9b6b",
+          "title": "Предновогодний каток - уже праздник! А предновогодний каток на ВДНХ - двойной праздник! А вот предновогодний каток на ВДНХ с повышенным кэшбеком от Т-Банка - это вообще сказка! Оплачивай билеты на каток, аренду коньков и…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/chebatkov",
+          "engagement": {
+            "views": 520,
+            "reactions": 41
+          }
+        },
+        {
+          "url": "https://t.me/mocsale/21878",
+          "date": "2026-12-23T21:31:01+03:00",
+          "source": "Москва Для Всех · Telegram @mocsale",
+          "sentiment": "neutral",
+          "id": "6241a2012b9283688b2c",
+          "title": "😍 На ВДНХ можно устроить романтическое свидание на коньках до трёх часов ночи! На главном катке выставки пройдут специальные ночные сеансы с праздничной иллюминацией и новогодней атмосферой. Ближайшее катание состоится у…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mocsale",
+          "engagement": {
+            "views": 259,
+            "reactions": 12
+          }
+        },
         {
           "url": "https://vk.ru/wall-28429027_1421418",
           "date": "2026-12-23T18:45:00+03:00",
