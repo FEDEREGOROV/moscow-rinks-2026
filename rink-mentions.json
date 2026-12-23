@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:35:55Z",
+  "updatedAt": "2026-12-23T13:41:12Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -16209,6 +16209,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-27098092_71273",
+          "date": "2026-12-23T12:00:02+03:00",
+          "source": "Парк Горького · VK @gorkypark",
+          "sentiment": "neutral",
+          "id": "0086151b6745e0669079",
+          "title": "Сложно представить, но первые коньки делали из костей животных: на них можно было стоять и медленно скользить, отталкиваясь палками. Железное лезвие сделало катание динамичным, а лед из препятствия превратился в дорогу ⛸…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/gorkypark",
+          "engagement": {
+            "views": 333,
+            "reactions": 3,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-211085066_299386",
           "date": "2026-12-23T10:08:00+03:00",
           "source": "Вика Трэп · VK @viki_trap",
@@ -28535,6 +28552,23 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://vk.ru/wall-69102960_123629",
+          "date": "2026-12-23T15:42:00+03:00",
+          "source": "Марфино СВАО М125 · VK @club69102960",
+          "sentiment": "neutral",
+          "id": "a135cda86f6309661a74",
+          "title": "Вечерний взгляд сверху на большой каток на ВДНХ! Администрация выставки анонсировала ночные катания на этой неделе с субботы на воскресенье. Кто желает, может покататься на коньках с полуночи до трёх часов. 📸ВДНХ",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/club69102960",
+          "engagement": {
+            "views": 11,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://max.ru/vdnh_moscow/AaKixe84WSE",
           "date": "2026-12-23T15:00:10+03:00",
           "source": "ВДНХ",
@@ -28544,6 +28578,23 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/vdnh_moscow/"
+        },
+        {
+          "url": "https://vk.ru/wall-18517041_138950",
+          "date": "2026-12-23T15:00:01+03:00",
+          "source": "ВДНХ · VK @vdnh",
+          "sentiment": "positive",
+          "id": "b286b4d186c4138d61a1",
+          "title": "❄ Гастрономическая акция «Вкусы зимы» на ВДНХ С 15 декабря по 10 января на Выставке проходит праздничное гастрономическое событие: гостей ждут специальные зимние сеты с историей, подарки и поднимающие настроение напитки.…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/vdnh",
+          "engagement": {
+            "views": 440,
+            "reactions": 6,
+            "forwards": 2,
+            "comments": 0
+          }
         },
         {
           "url": "https://gazeta-rostokino.ru/cheburashka-na-ldu-na-katke-vdnh-zhdut-olgu-kuzminu/",
@@ -38971,6 +39022,40 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-75172316_101245",
+          "date": "2026-12-23T13:58:23+03:00",
+          "source": "Замоскворечье и Якиманка | М125 · VK @public75172316",
+          "sentiment": "positive",
+          "id": "c17c78254b7cc8a51430",
+          "title": "⛸ На ГУМ-катке можно покататься бесплатно! На утренние сеансы с 9:00 до 14:30 предусмотрены бесплатные билеты. Получить их можно в кассе катка в день посещения в порядке живой очереди. 📍 Красная площадь. А вы уже каталис…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/public75172316",
+          "engagement": {
+            "views": 18,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-162260077_124604",
+          "date": "2026-12-23T12:34:19+03:00",
+          "source": "Куда сходить в Москве? Афиша Москвы! · VK @moscgo",
+          "sentiment": "positive",
+          "id": "4c97c61088dd77e40e68",
+          "title": "В первые утренние сеансы с 09:00 до 14:30 на ГУМ-катке можно покататься бесплатно. Бесплатные билеты приобретаются в кассах катка в день посещения в порядке общей очереди.",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/moscgo",
+          "engagement": {
+            "views": 521,
+            "reactions": 3,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
         {
           "url": "https://t.me/moskvasdetmi/2407",
           "date": "2026-12-23T12:02:22+03:00",
