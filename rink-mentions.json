@@ -1,8 +1,53 @@
 {
-  "updatedAt": "2026-12-23T11:33:17Z",
+  "updatedAt": "2026-12-23T11:38:47Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/moscowplan/14388",
+          "date": "2026-12-23T14:01:01+03:00",
+          "source": "Москва как на ладони | места, афиша 💔 · Telegram @moscowplan",
+          "sentiment": "positive",
+          "id": "998c2ad5d19af1d4b326",
+          "title": "🎄 Новогодняя ночь в «Лужниках» с забегом, выступлениями фигуристов и лыжными гонками #новыйгодналадони В ночь с 31 декабря на 1 января в «Лужниках» пройдет спортивный праздник. В программе: ❄️ Семейный забег на 1 км — 31…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowplan",
+          "engagement": {
+            "views": 151,
+            "reactions": 7
+          }
+        },
+        {
+          "url": "https://t.me/darkmgimo/40760",
+          "date": "2026-12-23T14:00:34+03:00",
+          "source": "Бахчисарайские гвоздики · Telegram @darkmgimo",
+          "sentiment": "positive",
+          "id": "2f4e1730727361158d68",
+          "title": "В этом сезоне в Москве открылось много разных катков. Каток в лесу, «винтажные» катки у некоторых усадеб, а где-то даже можно выйти на лед в историческом костюме. Для тех, кто хочет научиться уверенно держаться на конька…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/darkmgimo",
+          "engagement": {
+            "views": 448,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/moscow_dla_was/24210",
+          "date": "2026-12-23T13:27:01+03:00",
+          "source": "Москва для вас! Бюджетный досуг. · Telegram @moscow_dla_was",
+          "sentiment": "positive",
+          "id": "21488f649e9f9fca12c9",
+          "title": "⛸️ День фигурного катания пройдет в январе в Лужниках. 🕑 16.01.2027, 13:00 📍 Южный Спортивный центр «Лужники», ул. Лужники, дом 24, строение 7. 💰 Бесплатно 👉 Подробности (регистрация откроется позже) Гостей в «Лужниках» …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscow_dla_was",
+          "engagement": {
+            "views": 155,
+            "reactions": 4
+          }
+        },
         {
           "url": "https://t.me/moskvichca/9424",
           "date": "2026-12-23T12:25:00+03:00",
@@ -16045,6 +16090,21 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/moscowplan/14393",
+          "date": "2026-12-23T14:06:43+03:00",
+          "source": "Москва как на ладони | места, афиша 💔 · Telegram @moscowplan",
+          "sentiment": "positive",
+          "id": "149aeb6019922a549217",
+          "title": "Новый год уже через неделю — время готовить подарки 🎁 « Парк Горького » и « Москва как на ладони » дарят три парных билета на «Театральный каток»! «Театральный каток» — это больше 18 тыс. квадратных метров льда и 2 килом…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowplan",
+          "engagement": {
+            "views": 83,
+            "reactions": 9
+          }
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4waUhfZ2h2M0hOS05uWXhPQjBPNFlORXMwY0hiTVh3N1lCdmdIMFA5T3FxWmtQQWktM1cxaVBvQTFkMWc4blBZejRxblZ5UmNn?oc=5",
           "date": "2026-12-23T14:01:01+03:00",
           "source": "mos.ru",
@@ -16054,6 +16114,51 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://www.mos.ru"
+        },
+        {
+          "url": "https://t.me/gorkyparkmsk/15134",
+          "date": "2026-12-23T14:00:02+03:00",
+          "source": "Парк Горького · Telegram @gorkyparkmsk",
+          "sentiment": "positive",
+          "id": "5038aacfdf81690e5ced",
+          "title": "Новый год уже через неделю — время готовить подарки 🎁 « Парк Горького » и « Москва как на ладони » дарят три парных билета на «Театральный каток»! «Театральный каток» — это больше 18 тыс. квадратных метров льда и 2 килом…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gorkyparkmsk",
+          "engagement": {
+            "views": 119,
+            "reactions": 6
+          }
+        },
+        {
+          "url": "https://t.me/dosug_msk_rf/32326",
+          "date": "2026-12-23T13:33:16+03:00",
+          "source": "ДОСУГ 🎭 МОСКВА · Telegram @dosug_msk_rf",
+          "sentiment": "neutral",
+          "id": "81583e423840e36a2db6",
+          "title": "⛸ На Театральном катке в Парке Горького можно встретить настоящих звёзд! 4 декабря в Парке Горького открылся Театральный каток — большая сказочная площадка с красивыми декорациями, праздничной иллюминацией, новогодним по…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dosug_msk_rf",
+          "engagement": {
+            "views": 72,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/gorkyparkmsk/15133",
+          "date": "2026-12-23T12:02:39+03:00",
+          "source": "Парк Горького · Telegram @gorkyparkmsk",
+          "sentiment": "neutral",
+          "id": "98d9f4b0f61019db271b",
+          "title": "Сложно представить, но первые коньки делали из костей животных : на них можно было стоять и медленно скользить, отталкиваясь палками. Железное лезвие сделало катание динамичным, а лед из препятствия превратился в дорогу …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gorkyparkmsk",
+          "engagement": {
+            "views": 664,
+            "reactions": 12
+          }
         },
         {
           "url": "https://t.me/moskvasdetmi/2407",
@@ -28397,6 +28502,36 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/gorbilet_msk/9331",
+          "date": "2026-12-23T14:03:30+03:00",
+          "source": "Горбилет Москва · Telegram @gorbilet_msk",
+          "sentiment": "positive",
+          "id": "fad9f86f43d6e87e839d",
+          "title": "Какие павильоны ВДНХ можно посетить абсолютно бесплатно? ВДНХ зимой — это не только каток и ёлки. Многие павильоны и музеи на территории работают бесплатно. За несколько часов можно согреться и узнать много нового. Куда …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gorbilet_msk",
+          "engagement": {
+            "views": 52,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/ksenia_finance/6065",
+          "date": "2026-12-23T13:27:09+03:00",
+          "source": "Ksenia_finance · Telegram @ksenia_finance",
+          "sentiment": "neutral",
+          "id": "54c7e16b26dbe730e0a3",
+          "title": "Какие планы на каникулы? Я по себе знаю: это сейчас кажется, что план один - десять дней лежать у телека и подъедать новогодние салаты 😁 но в реальности лично мне очень быстро захочется движухи! Появится желание пойти на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/ksenia_finance",
+          "engagement": {
+            "views": 1250,
+            "reactions": 13
+          }
+        },
+        {
           "url": "https://t.me/moskvasdetmi/2407",
           "date": "2026-12-23T12:02:22+03:00",
           "source": "С детьми по Москве | Афиша · Telegram @moskvasdetmi",
@@ -38728,6 +38863,21 @@
           "engagement": {
             "views": 102,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/free4kids_official/53644",
+          "date": "2026-12-23T11:39:15+03:00",
+          "source": "Free4kids | СЕМЕЙНЫЙ ДОСУГ| МОСКВА · Telegram @free4kids_official",
+          "sentiment": "positive",
+          "id": "b9462a80143c0696e3fa",
+          "title": "🍳 Меню \"Хиты советской кухни\" в ресторане \"Восход\" Привет от Юлии @iuliia_trofimova из центра Москвы 👋 После катка и ГУМа отправились в Зарядье, встретили Дедов Морозов, нам подарили конфеты! Неожиданно и приятно! 🤩 🥳 🎅 …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/free4kids_official",
+          "engagement": {
+            "views": 453,
+            "reactions": 66
           }
         },
         {
