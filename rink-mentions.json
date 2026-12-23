@@ -1,8 +1,38 @@
 {
-  "updatedAt": "2026-12-23T09:56:01Z",
+  "updatedAt": "2026-12-23T09:57:32Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/moskvichca/9424",
+          "date": "2026-12-23T12:25:00+03:00",
+          "source": "Москвичка · Telegram @moskvichca",
+          "sentiment": "positive",
+          "id": "3efba01af681f2ce69f1",
+          "title": "Девчат, если давно хотели научиться кататься на коньках — ловите отличный вариант 💁‍♀️ В Лужниках проходят бесплатные тренировки с профессиональными инструкторами, причём коньки тоже выдают бесплатно! Занятия есть для де…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moskvichca",
+          "engagement": {
+            "views": 2380,
+            "reactions": 12
+          }
+        },
+        {
+          "url": "https://t.me/europaplus_radio/23676",
+          "date": "2026-12-23T12:18:54+03:00",
+          "source": "Европа Плюс · Telegram @europaplus_radio",
+          "sentiment": "neutral",
+          "id": "8d8916b9b52055499c34",
+          "title": "⚡️ Больше хитов, больше музыки и больше праздничного настроения от Европы Плюс на льду Лужников в Москве! Каждую пятницу и субботу в 21:00 встречаемся на катке: 25.12 — DJ Dimixer и Yarik Step 26.12 — DJ Artur Gabidullin",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/europaplus_radio",
+          "engagement": {
+            "views": 995,
+            "reactions": 13
+          }
+        },
         {
           "url": "https://vk.ru/wall-19043_4253688",
           "date": "2026-12-23T12:17:59+03:00",
@@ -21,6 +51,36 @@
           }
         },
         {
+          "url": "https://t.me/moscow_number1/20744",
+          "date": "2026-12-23T12:09:08+03:00",
+          "source": "Москва №1 • Новости · Telegram @moscow_number1",
+          "sentiment": "neutral",
+          "id": "c66ce741830d29fcd32b",
+          "title": "🏒️ Сразу 6 спорткомплексов с ледовыми катками построят в Москве в ближайшие два года В частности, в Хорошево-Мневниках появится Международная хоккейная академия имени Овечкина. В «Лужниках» построят Дворец спорта площадь…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscow_number1",
+          "engagement": {
+            "views": 126,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/idemmskdeti/15756",
+          "date": "2026-12-23T11:27:57+03:00",
+          "source": "Идем с детьми Москва · Telegram @idemmskdeti",
+          "sentiment": "positive",
+          "id": "b87a75095592a0c812f6",
+          "title": "Идем бесплатно на каток всей семьей! Жители Москвы могут записаться на бесплатные тренировки по катанию на коньках для взрослых и детей с 10 лет. Этой зимой участники проекта “Мой спортивный район” могут встать на лед по…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/idemmskdeti",
+          "engagement": {
+            "views": 299,
+            "reactions": 3
+          }
+        },
+        {
           "url": "https://vk.ru/wall-68439176_88544",
           "date": "2026-12-23T11:10:19+03:00",
           "source": "Куркино СЗАО М125 · VK @club68439176",
@@ -35,6 +95,21 @@
             "reactions": 0,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/afishamska/17056",
+          "date": "2026-12-23T11:00:09+03:00",
+          "source": "Столица Мира | Афиша Москвы · Telegram @afishamska",
+          "sentiment": "positive",
+          "id": "3f8d8db2be4ed478da8c",
+          "title": "☃️ Спорт в моде при любой погоде! Зимний сезон проекта “Мой спортивный район” в самом разгаре! Бесплатные тренировки на свежем воздухе по бегу, фитнесу и катанию на коньках! Самое сложное - выбрать активность по душе: • …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/afishamska",
+          "engagement": {
+            "views": 367,
+            "reactions": 0
           }
         },
         {
@@ -15970,6 +16045,21 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/moskvasdetmi/2407",
+          "date": "2026-12-23T12:02:22+03:00",
+          "source": "С детьми по Москве | Афиша · Telegram @moskvasdetmi",
+          "sentiment": "positive",
+          "id": "10114d3514b504ccc569",
+          "title": "ПОДБОРКА: 5 катков Москвы для семейного катания – ГУМ, ВДНХ и тихие локации На каникулах каток – почти обязательная программа. Собрали пять вариантов: большие и шумные, и небольшие, где спокойно учиться стоять на коньках…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moskvasdetmi",
+          "engagement": {
+            "views": 102,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-211085066_299386",
           "date": "2026-12-23T10:08:00+03:00",
           "source": "Вика Трэп · VK @viki_trap",
@@ -28296,6 +28386,21 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/moskvasdetmi/2407",
+          "date": "2026-12-23T12:02:22+03:00",
+          "source": "С детьми по Москве | Афиша · Telegram @moskvasdetmi",
+          "sentiment": "positive",
+          "id": "10114d3514b504ccc569",
+          "title": "ПОДБОРКА: 5 катков Москвы для семейного катания – ГУМ, ВДНХ и тихие локации На каникулах каток – почти обязательная программа. Собрали пять вариантов: большие и шумные, и небольшие, где спокойно учиться стоять на коньках…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moskvasdetmi",
+          "engagement": {
+            "views": 102,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-211085066_299386",
           "date": "2026-12-23T10:08:00+03:00",
           "source": "Вика Трэп · VK @viki_trap",
@@ -38567,6 +38672,36 @@
     "gum": {
       "news": [
         {
+          "url": "https://t.me/moskvasdetmi/2407",
+          "date": "2026-12-23T12:02:22+03:00",
+          "source": "С детьми по Москве | Афиша · Telegram @moskvasdetmi",
+          "sentiment": "positive",
+          "id": "10114d3514b504ccc569",
+          "title": "ПОДБОРКА: 5 катков Москвы для семейного катания – ГУМ, ВДНХ и тихие локации На каникулах каток – почти обязательная программа. Собрали пять вариантов: большие и шумные, и небольшие, где спокойно учиться стоять на коньках…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moskvasdetmi",
+          "engagement": {
+            "views": 102,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/event_of_krasnodar/27793",
+          "date": "2026-12-23T11:20:19+03:00",
+          "source": "Куда Пойти В Краснодаре · Telegram @event_of_krasnodar",
+          "sentiment": "positive",
+          "id": "ff00fab6fde21100dc8c",
+          "title": "⛸ Юные фигуристы выступят на катке «Красной Площади» В субботу на первом этаже мегацентра пройдут показательные выступления учеников школы фигурного катания. На час каток станет площадкой для их номеров. Это второй и пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/event_of_krasnodar",
+          "engagement": {
+            "views": 172,
+            "reactions": 2
+          }
+        },
+        {
           "url": "https://vk.ru/wall-38834885_386228",
           "date": "2026-12-23T10:53:11+03:00",
           "source": "Интересная Москва | События, Места, Афиша · VK @bestmoscow",
@@ -38581,6 +38716,21 @@
             "reactions": 0,
             "forwards": 1,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/mostrips/48088",
+          "date": "2026-12-23T10:52:39+03:00",
+          "source": "MosTrips 🔸Афиша Москва🔸Интересные места Москвы и Подмосковья · Telegram @mostrips",
+          "sentiment": "positive",
+          "id": "9001d5b7b580c654ab01",
+          "title": "В первые утренние сеансы с 09:00 до 14:30 на ГУМ-катке можно покататься бесплатно. Бесплатные билеты приобретаются в кассах катка в день посещения в порядке общей очереди. Подписаться | Интересные места Москвы и Подмоско…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mostrips",
+          "engagement": {
+            "views": 1080,
+            "reactions": 6
           }
         },
         {
