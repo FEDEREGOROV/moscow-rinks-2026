@@ -1,3 +1,5 @@
+import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=1';
+
 const ink = '#17364b';
 const muted = '#4d6979';
 const grid = '#dce8ee';
@@ -69,17 +71,18 @@ function table(headers, rows, widths, layout = tableLayout) {
   };
 }
 
-function hero(title, period, subtitle) {
+function hero(title, period, subtitle, emblem) {
+  const stack = [
+    {text:title,bold:true,fontSize:21,color:'#ffffff'},
+    {text:period,color:'#e2eff1',fontSize:11,margin:[0,4,0,0]},
+    {text:subtitle,color:'#cff0ef',fontSize:9,margin:[0,3,0,0]}
+  ];
   return {
     layout:{
       hLineWidth:() => 0, vLineWidth:() => 0, paddingLeft:() => 14, paddingRight:() => 14,
       paddingTop:() => 10, paddingBottom:() => 10
     },
-    table:{widths:['*'], body:[[{fillColor:'#123d50', stack:[
-      {text:title,bold:true,fontSize:21,color:'#ffffff'},
-      {text:period,color:'#e2eff1',fontSize:11,margin:[0,4,0,0]},
-      {text:subtitle,color:'#cff0ef',fontSize:9,margin:[0,3,0,0]}
-    ]}]]}
+    table:{widths:['*'], body:[[{fillColor:'#123d50', ...pdfHeadingContent(stack, emblem)}]]}
   };
 }
 
@@ -235,8 +238,8 @@ const searchSubtitle = 'Визиты из обычной выдачи Яндек
 const metricExample = 'Пример. Один человек зашёл утром, открыл три страницы, вечером вернулся и открыл ещё одну. Это 1 посетитель, 2 визита и 4 просмотра.';
 const sampledNote = 'Часть показателей рассчитана по выборке Метрики.';
 
-async function wordReport(report, cards, period, source, visitors, organic) {
-  const {exportWordBlocks} = await import('./dashboard-export.js?v=9');
+async function wordReport(report, cards, {period, source, visitors, organic, emblem}) {
+  const {exportWordBlocks} = await import('./dashboard-export.js?v=10');
   const {sources, engines, phrases, entrances} = reportTables(report, (value, total) => shareText(shareRatio(value, total)));
   const heading = text => ({type:'section', text, compact:true});
   const chart = plot => plot.image ? {type:'chart', dataUrl:plot.image, width:chartWidth, height:chartHeight, compact:true}
@@ -245,7 +248,7 @@ async function wordReport(report, cards, period, source, visitors, organic) {
     ? {type:'table', compact:true, weights, ...tableData}
     : {type:'note', text:emptyTableText(tableData.rows)};
   return exportWordBlocks([
-    {type:'hero', text:title, period, generated:source},
+    {type:'hero', text:title, period, generated:source, emblem},
     {type:'metrics', rows:cards},
     {type:'note', text:metricExample},
     heading('Посетители по дням'), chart(visitors),
@@ -265,7 +268,8 @@ export async function downloadAnalytics(report, metricHelp, format) {
   const cards = totalCards(report, metricHelp);
   const visitors = lineChart(report.rows, 'users', accent);
   const organic = lineChart(report.rows, 'organic', organicColor);
-  if (format === 'docx') return wordReport(report, cards, period, source, visitors, organic);
+  const emblem = await loadReportEmblem();
+  if (format === 'docx') return wordReport(report, cards, {period, source, visitors, organic, emblem});
 
   libraries ||= loadScript('vendor/report/pdfmake-0.2.20.min.js')
     .then(() => loadScript('vendor/report/roboto-vfs.js'))
@@ -278,7 +282,7 @@ export async function downloadAnalytics(report, metricHelp, format) {
   }});
   const {sources, engines, phrases, entrances} = reportTables(report, share);
   const content = [
-    hero(title, period, source),
+    hero(title, period, source, emblem),
     metricsGrid(cards),
     note(metricExample),
     compactSection('Посетители по дням'), visitors,

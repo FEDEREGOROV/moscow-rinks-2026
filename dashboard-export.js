@@ -1,3 +1,5 @@
+import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=1';
+
 const number = new Intl.NumberFormat('ru-RU');
 const monthName = new Intl.DateTimeFormat('ru-RU', {timeZone: 'UTC', month: 'short'});
 const stamp = new Intl.DateTimeFormat('ru-RU', {timeZone: 'Europe/Moscow', dateStyle: 'short', timeStyle: 'short'});
@@ -184,9 +186,9 @@ function addReport(blocks, heading, period, headers, fields, summary, days, {fal
   });
 }
 
-function makeReport({period, createdAt, traffic, rinks, comparisonSources}) {
+function makeReport({period, createdAt, traffic, rinks, comparisonSources}, emblem) {
   const blocks = [
-    {type: 'hero', text: title, period, generated: 'Сформировано ' + stamp.format(new Date(createdAt))},
+    {type: 'hero', text: title, period, generated: 'Сформировано ' + stamp.format(new Date(createdAt)), emblem},
     {type: 'section', text: 'Сравнение катков'},
     {type: 'section', text: 'Новости', period},
     {type: 'note', text: comparisonSources.news},
@@ -246,9 +248,9 @@ export async function exportWordBlocks(blocks, documentTitle = title) {
     top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border
   });
 
-  function png(dataUrl, width, height) {
+  function png(dataUrl, width, height, altText) {
     const data = Uint8Array.from(atob(dataUrl.split(',')[1]), char => char.charCodeAt(0));
-    return new ImageRun({data, type: 'png', transformation: {width, height}});
+    return new ImageRun({data, type: 'png', transformation: {width, height}, altText});
   }
 
   function banner(block) {
@@ -261,12 +263,24 @@ export async function exportWordBlocks(blocks, documentTitle = title) {
       paragraph([run(block.period, {size: 22, color: 'E2EDF2'})], {spacing: {after: 35}, keepNext: true}),
       paragraph([run(block.generated, {size: 18, color: 'C1D9E3'})], {spacing: {after: 0}})
     );
+    const fill = hero ? theme.hero : theme.pale;
+    const emblemColumn = 1140;
+    const widths = block.emblem ? [emblemColumn, fullWidth - emblemColumn] : [fullWidth];
+    const cells = [new TableCell({
+      width: {size: widths.at(-1), type: WidthType.DXA}, shading: {fill}, children
+    })];
+    if (block.emblem) {
+      const title = 'Эмблема сайта';
+      cells.unshift(new TableCell({
+        width: {size: emblemColumn, type: WidthType.DXA}, shading: {fill},
+        verticalAlign: VerticalAlign.TOP, margins: {left:180, right:0, top:verticalPadding, bottom:verticalPadding},
+        children: [paragraph([png(block.emblem, 60, 60, {name:title, title, description:title})], {spacing: {after: 0}})]
+      }));
+    }
     return new Table({
-      width: {size: fullWidth, type: WidthType.DXA}, columnWidths: [fullWidth], borders: borders(noLine),
+      width: {size: fullWidth, type: WidthType.DXA}, columnWidths: widths, borders: borders(noLine),
       margins: {top: verticalPadding, bottom: verticalPadding, left: 180, right: 180},
-      rows: [new TableRow({cantSplit: true, children: [new TableCell({
-        shading: {fill: hero ? theme.hero : theme.pale}, children
-      })]})]
+      rows: [new TableRow({cantSplit: true, children: cells})]
     });
   }
 
@@ -476,7 +490,7 @@ async function pdf(blocks) {
     return {
       layout: {hLineWidth: () => 0, vLineWidth: () => 0, paddingTop: () => verticalPadding, paddingBottom: () => verticalPadding,
         paddingLeft: () => 11, paddingRight: () => 11},
-      table: {widths: ['*'], body: [[{stack, fillColor: '#' + (hero ? theme.hero : theme.pale)}]]},
+      table: {widths: ['*'], body: [[{...pdfHeadingContent(stack, block.emblem), fillColor: '#' + (hero ? theme.hero : theme.pale)}]]},
       ...(hero ? {} : {pageBreak: 'before'})
     };
   }
@@ -574,7 +588,7 @@ async function pdf(blocks) {
   return new Promise(resolve => doc.getBlob(resolve));
 }
 
-export function exportReport(data, format) {
-  const report = makeReport(data);
+export async function exportReport(data, format) {
+  const report = makeReport(data, await loadReportEmblem());
   return format === 'docx' ? exportWordBlocks(report) : pdf(report);
 }
