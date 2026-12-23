@@ -525,7 +525,7 @@
     } else {
       void loadUtm();
     }
-    refresh.disabled = true;
+    if (refresh) refresh.disabled = true;
     if (visiblePeriod !== periodKey) {
       showReports(false);
       updated.textContent = '';
@@ -576,7 +576,7 @@
           ? 'Нет связи с сервером аналитики. Попробуйте обновить данные.' : error.message;
       }
     } finally {
-      if (currentRequest === requestId) refresh.disabled = false;
+      if (refresh && currentRequest === requestId) refresh.disabled = false;
     }
   }
   function updateRangeUrl(range) {
@@ -697,7 +697,7 @@
       }
     });
   }
-  refresh.addEventListener('click', load);
+  refresh?.addEventListener('click', load);
   if (sessionStorage.getItem(passwordKey)) load();
   else document.addEventListener('access-unlocked', load, {once:true});
 })();
