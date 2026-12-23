@@ -30,9 +30,8 @@ const percent = value => Number.isFinite(value) ? decimal.format(value) + ' %' :
 const shareRatio = (value, total) => Number.isFinite(value) && total > 0 ? Math.max(0, value / total) : null;
 const shareText = ratio => ratio === null ? '—' : ratio > 0 && ratio < .0005 ? '< 0,1 %' : percent(100 * ratio);
 
-function share(value, total) {
+function share(value, total, barWidth = 94) {
   const ratio = shareRatio(value, total);
-  const barWidth = 94;
   return {columns:[
     {width:barWidth, margin:[0,3,0,0], canvas:[
       {type:'rect', x:0, y:0, w:barWidth, h:5, color:'#e4eef0'},
@@ -59,15 +58,6 @@ const compactLayout = {...tableLayout,paddingTop:() => 1,paddingBottom:() => 1};
 
 const emptyTableText = rows => rows === null ? 'Данные за период недоступны.' : 'Визитов за период нет.';
 
-function tableCell(cell, column) {
-  if (typeof cell === 'string') return {text:cell, alignment:column ? 'right' : 'left'};
-  if (!cell.description) return cell;
-  return {stack:[
-    {text:cell.text, bold:true},
-    {text:cell.description, color:muted, fontSize:8.5, margin:[0,1,0,0]}
-  ]};
-}
-
 function table(headers, rows, widths, layout = tableLayout) {
   if (!rows?.length) return note(emptyTableText(rows));
   return {
@@ -75,7 +65,8 @@ function table(headers, rows, widths, layout = tableLayout) {
     table:{
       headerRows:1, dontBreakRows:true, widths,
       body:[headers.map((text, index) => ({text, bold:true, fillColor:pale, color:muted, alignment:index ? 'right' : 'left'})),
-        ...rows.map(row => row.map(tableCell))]
+        ...rows.map(row => row.map((cell, index) =>
+          typeof cell === 'string' ? {text:cell, alignment:index ? 'right' : 'left'} : cell))]
     }
   };
 }
@@ -218,15 +209,9 @@ function metricsGrid(rows) {
 const channelLabels = new Map([
   ['Переходы из поисковых систем', 'Поиск (обычная выдача Яндекса, Google и др.)'],
   ['Переходы по рекламе', 'Реклама (платные объявления)'],
-  ['Прямые заходы', {
-    text:'Прямые заходы',
-    description:'Ввели адрес сайта или открыли его из закладок.'
-  }],
+  ['Прямые заходы', 'Прямые заходы (ввели адрес сайта или открыли его из закладок)'],
   ['Переходы по ссылкам на сайтах', 'Ссылки на других сайтах'],
-  ['Внутренние переходы', {
-    text:'Внутренние переходы',
-    description:'Вернулись к открытой вкладке после долгой паузы.'
-  }]
+  ['Внутренние переходы', 'Внутренние переходы (вернулись к открытой вкладке после долгой паузы)']
 ]);
 
 function reportTables(report, formatShare) {
@@ -234,7 +219,7 @@ function reportTables(report, formatShare) {
     sources: {
       headers:['Источник визита','Визиты','Доля всех визитов','Доля отказов','Среднее время'],
       rows:report.sources?.slice(0,7).map(row => [
-        channelLabels.get(row.name) ?? row.name, number(row.visits), formatShare(row.visits, report.totals.visits),
+        channelLabels.get(row.name) ?? row.name, number(row.visits), formatShare(row.visits, report.totals.visits, 55),
         percent(row.bounceRate), duration(row.avgDuration)
       ]) ?? null
     },
@@ -304,7 +289,7 @@ export async function downloadAnalytics(report, metricHelp, format) {
     note(metricExample),
     compactSection('Посетители по дням'), visitors,
     compactSection('Откуда приходят на сайт'),
-    table(sources.headers, sources.rows, ['*',75,145,78,94], compactLayout),
+    table(sources.headers, sources.rows, ['*',64,102,64,76], compactLayout),
     ...(report.sampled ? [note(sampledNote)] : []),
     {pageBreak:'before', stack:[hero('Переходы из поиска', period, searchSubtitle)]},
     compactSection('Визиты из поиска по дням'), organic,
