@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:42:14Z",
+  "updatedAt": "2026-12-23T13:45:02Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -16157,6 +16157,17 @@
           }
         },
         {
+          "url": "https://www.m24.ru/news/23122026/979325",
+          "date": "2026-12-23T16:08:00+03:00",
+          "source": "Москва 24",
+          "sentiment": "neutral",
+          "id": "eeef3bffd4c951316656",
+          "title": "\"Народный плейлист\" прозвучит на катке в Парке Горького 1–10 января",
+          "platform": "sites",
+          "via": "Москва 24 RSS",
+          "sourceUrl": "https://www.m24.ru/"
+        },
+        {
           "url": "https://t.me/m125media/28348",
           "date": "2026-12-23T16:05:38+03:00",
           "source": "Москва М125 · Telegram @m125media",
@@ -16172,6 +16183,50 @@
           }
         },
         {
+          "url": "https://msk-news.net/smi/2026/12/23/941816.html",
+          "date": "2026-12-23T15:47:00+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "a8fbd0342584fb199460",
+          "title": "Праздничный \"Народный плейлист\", в который посетители могут добавить свои любимые новогодние песни и композиции, зазвучит с 1 по 10 января 2027 года на Театральном катке в парке Горького, сообщили ТАСС в пресс-службе парка",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://msknews77.ru/smi/2026/12/23/262829.html",
+          "date": "2026-12-23T15:46:26+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "a1f58cff912d68118ba7",
+          "title": "Праздничный \"Народный плейлист\", в который посетители могут добавить свои любимые новогодние песни и композиции, зазвучит с 1 по 10 января 2027 года на Театральном катке в парке Горького, сообщили ТАСС в пресс-службе парка",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3580476",
+          "date": "2026-12-23T15:42:41+03:00",
+          "source": "Агентство «Москва»: общество",
+          "sentiment": "neutral",
+          "id": "d9c9983b655160a6fb40",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка",
+          "platform": "sites",
+          "via": "Агентство «Москва»: общество RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://moskva-news.ru/smi/2026/12/23/141416.html",
+          "date": "2026-12-23T15:39:26+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "40874306d23a8e800f74",
+          "title": "Праздничный \"Народный плейлист\", в который посетители могут добавить свои любимые новогодние песни и композиции, зазвучит с 1 по 10 января 2027 года на Театральном катке в парке Горького, сообщили ТАСС в пресс-службе парка",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
           "url": "https://t.me/moscow_tass/53040",
           "date": "2026-12-23T15:35:48+03:00",
           "source": "ТАСС / Москва · Telegram @moscow_tass",
@@ -16185,6 +16240,28 @@
             "views": 361,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://tass.ru/obschestvo/28447171",
+          "date": "2026-12-23T15:13:35+03:00",
+          "source": "ТАСС",
+          "sentiment": "neutral",
+          "id": "7702b2e440f478deb33b",
+          "title": "Парк Горького соберет \"Народный плейлист\" для Театрального катка",
+          "platform": "sites",
+          "via": "ТАСС RSS",
+          "sourceUrl": "https://tass.ru/"
+        },
+        {
+          "url": "https://vm.ru/news/1384380-v-mosbilete-rasskazali-kak-prohodit-den-na-katke-v-parke-gorkogo",
+          "date": "2026-12-23T14:55:13+03:00",
+          "source": "Вечерняя Москва",
+          "sentiment": "neutral",
+          "id": "1dc8d9e3aa894c49e7f7",
+          "title": "В «Мосбилете» рассказали, как проходит день на катке в Парке Горького",
+          "platform": "sites",
+          "via": "Вечерняя Москва RSS",
+          "sourceUrl": "https://vm.ru/"
         },
         {
           "url": "https://msk-news.net/society/2026/12/23/941740.html",
@@ -16211,6 +16288,17 @@
             "views": 83,
             "reactions": 9
           }
+        },
+        {
+          "url": "https://dzen.ru/a/ayus-99wAQzK6QfW",
+          "date": "2026-12-23T14:06:01+03:00",
+          "source": "НОВОСТИ",
+          "sentiment": "neutral",
+          "id": "7ed01e5a8b437f32f8fb",
+          "title": "В Парке Горького рассказали, как готовят лед после вечернего сеанса",
+          "platform": "sites",
+          "via": "Дзен",
+          "sourceUrl": "https://dzen.ru/id/61ee3a48b04ae350a2616ec8"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4waUhfZ2h2M0hOS05uWXhPQjBPNFlORXMwY0hiTVh3N1lCdmdIMFA5T3FxWmtQQWktM1cxaVBvQTFkMWc4blBZejRxblZ5UmNn?oc=5",
