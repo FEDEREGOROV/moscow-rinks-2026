@@ -1,0 +1,44 @@
+{
+  "queryResults": {
+    "катков": {
+      "yandex": {
+        "checkedAt": "2026-12-23T10:23:00Z",
+        "checkedResults": 30,
+        "method": "manual",
+        "positions": {
+          "vdnh": {"position": 29, "url": "https://vdnh.ru/katok/"}
+        }
+      },
+      "google": {
+        "checkedAt": "2026-12-23T10:23:00Z",
+        "checkedResults": 27,
+        "method": "manual",
+        "positions": {}
+      }
+    },
+    "каток": {
+      "yandex": {
+        "checkedAt": "2026-12-23T10:23:00Z",
+        "checkedResults": 29,
+        "method": "manual",
+        "positions": {
+          "luzhniki": {"position": 24, "url": "https://katok.luzhniki.ru/"},
+          "gorky": {"position": 13, "url": "https://parkgorkogo.ru/rinks/"},
+          "vdnh": {"position": 5, "url": "https://vdnh.ru/katok/"},
+          "gum": {"position": 15, "url": "https://gum-katok.ru/"}
+        }
+      },
+      "google": {
+        "checkedAt": "2026-12-23T10:23:00Z",
+        "checkedResults": 28,
+        "method": "manual",
+        "positions": {
+          "luzhniki": {"position": 25, "url": "https://www.luzhniki.ru/objects/multimedijnyj-katok-v-luzhnikah/"},
+          "gorky": {"position": 5, "url": "https://parkgorkogo.ru/rinks/"},
+          "vdnh": {"position": 2, "url": "https://vdnh.ru/katok/"},
+          "gum": {"position": 4, "url": "https://gum-katok.ru/"}
+        }
+      }
+    }
+  }
+}

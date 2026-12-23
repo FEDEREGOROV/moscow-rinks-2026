@@ -662,6 +662,10 @@
   }
   metric.addEventListener('change', () => renderChart());
   if (executive) {
+    const searchPositions = document.getElementById('rink-search-positions');
+    import('./rink-search-ranks.js?v=1')
+      .then(({mountSearchRanks}) => mountSearchRanks(searchPositions))
+      .catch(() => { searchPositions.querySelector('[data-rank-caption]').textContent = 'Данные о позициях недоступны.'; });
     for (const explanation of analytics.querySelectorAll('[data-metrica-explains]')) {
       explanation.textContent = metricHelp[explanation.dataset.metricaExplains];
     }
@@ -692,7 +696,7 @@
         return exactReport({...data, organicVisits}, range);
       },
       async download(report, format) {
-        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=12');
+        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=13');
         return {
           file: await downloadAnalytics(report, metricHelp, format),
           filename: `Аналитика катка Лужники ${report.from} — ${report.to}.${format}`

@@ -82,6 +82,17 @@ html.rink-analytics-embedded { overflow:hidden; }
 .rink-analytics-embedded #metrica { display:flow-root; }
 html.rink-analytics-embedded body { min-width:0; background:#f4f7f9; }
 .rink-executive > .report-heading { margin-bottom:14px; }
+.rink-search-positions [data-rank-caption] { margin:4px 0 9px; color:#4d6978; font-size:13px; }
+.rink-search-positions .report-table { min-width:480px; }
+.rink-search-positions thead th { background:var(--report-totals-surface); }
+.rink-search-positions thead th[colspan],
+.rink-search-positions thead tr:last-child th,
+.rink-search-positions tbody td { text-align:center; }
+.rink-search-positions thead tr:last-child th { min-width:92px; }
+.rink-search-positions thead small { display:block; font-size:11px; font-weight:400; }
+.rink-search-positions tbody th { color:var(--report-ink); }
+.rink-search-positions tbody a { font-weight:700; }
+
 .rink-executive .metrica-totals {
   gap:12px;
   margin-bottom:16px;

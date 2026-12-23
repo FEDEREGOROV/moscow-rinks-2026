@@ -10,10 +10,10 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=16" defer></script>
   <link rel="stylesheet" href="styles.css?v=83">
-  <link rel="stylesheet" href="rinks-metrica.css?v=18">
+  <link rel="stylesheet" href="rinks-metrica.css?v=19">
   <link rel="stylesheet" href="report-download.css?v=1">
   <script src="report-download.js?v=1" defer></script>
-  <script src="rinks-metrica.js?v=25" defer></script>
+  <script src="rinks-metrica.js?v=26" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="rink-profiles.css?v=1">
   <link rel="stylesheet" href="report-heading.css?v=1">
@@ -55,6 +55,28 @@
         </form>
       </div>
     </header>
+    <section class="metrica-section report-card rink-search-positions" id="rink-search-positions" aria-labelledby="rink-search-positions-title">
+      <h2 class="report-card-title" id="rink-search-positions-title">Позиции катков в поиске</h2>
+      <p data-rank-caption role="status">Загрузка позиций…</p>
+      <div class="report-table-scroll" role="region" aria-label="Таблица позиций катков" tabindex="0">
+        <table class="report-table report-table-highlight" hidden>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Каток</th>
+              <th scope="colgroup" colspan="2">«катков»</th>
+              <th scope="colgroup" colspan="2">«каток»</th>
+            </tr>
+            <tr>
+              <th scope="col">Яндекс<small data-rank-measurement></small></th>
+              <th scope="col">Google<small data-rank-measurement></small></th>
+              <th scope="col">Яндекс<small data-rank-measurement></small></th>
+              <th scope="col">Google<small data-rank-measurement></small></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
     <p id="metrica-status" class="metrica-status" role="status" aria-live="polite">Загрузка данных…</p>
     <section id="metrica-results" hidden aria-label="Показатели сайта катка">
       <dl class="metrica-totals">

@@ -1,0 +1,38 @@
+name: Update rink positions in search
+
+on:
+  schedule:
+    - cron: '21 6 1-31/2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rink-search-ranks
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Measure organic positions
+        id: measure
+        env:
+          RINK_SERPAPI_KEY: ${{ secrets.RINK_SERPAPI_KEY }}
+        run: python3 scripts/update_rink_search_ranks.py
+      - name: Publish successful measurements
+        if: ${{ !cancelled() && (steps.measure.outcome == 'success' || steps.measure.outcome == 'failure') }}
+        run: |
+          if git diff --quiet -- rink-search-ranks.json; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- rink-search-ranks.json
+          git commit -m 'Update rink search positions'
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
