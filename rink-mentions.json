@@ -1,8 +1,59 @@
 {
-  "updatedAt": "2026-12-23T09:50:36Z",
+  "updatedAt": "2026-12-23T09:56:01Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-19043_4253688",
+          "date": "2026-12-23T12:17:59+03:00",
+          "source": "Европа Плюс · VK @europaplus",
+          "sentiment": "neutral",
+          "id": "1ac0cbec45a249840a45",
+          "title": "⚡️ Больше хитов, больше музыки и больше праздничного настроения от Европы Плюс на льду Лужников в Москве! Каждую пятницу и субботу в 21:00 встречаемся на катке: 25.12 — DJ Dimixer и Yarik Step 26.12 — DJ Artur Gabidullin",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/europaplus",
+          "engagement": {
+            "views": 63,
+            "reactions": 13,
+            "forwards": 2,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-68439176_88544",
+          "date": "2026-12-23T11:10:19+03:00",
+          "source": "Куркино СЗАО М125 · VK @club68439176",
+          "sentiment": "neutral",
+          "id": "d685bd4d505467acbe4c",
+          "title": "Ледовая арена «Сталкер» в Куркино — один из 29 спортивных комплексов с катками, построенных и реконструированных в Москве с 2011 по 2026 год. Хоккейная инфраструктура столицы продолжает развиваться. Сергей Собянин расска…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/club68439176",
+          "engagement": {
+            "views": 22,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-35460441_31596",
+          "date": "2026-12-23T11:00:01+03:00",
+          "source": "АГН \"Москва\" · VK @mskagency",
+          "sentiment": "neutral",
+          "id": "bff2e03d2908a225cabb",
+          "title": "Более 51 тысячи детей и взрослых в Москве регулярно играют в хоккей, для занятий доступно около 1,3 тысячи сезонных катков. Об этом Сергей Собянин сообщил в мессенджере «Макс». В этом сезоне доступно 2378 многофункционал…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/mskagency",
+          "engagement": {
+            "views": 157,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
         {
           "url": "https://t.me/moysportrayon/4412",
           "date": "2026-12-23T09:02:23+03:00",
@@ -15936,6 +15987,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-37527521_39367",
+          "date": "2026-12-23T09:43:58+03:00",
+          "source": "Горячие Новости Москва · VK @novostimoskow",
+          "sentiment": "neutral",
+          "id": "6fe46dad5cff74145050",
+          "title": "На городской зимний вечер у [club44359478|«Зимы в Москве»] сразу семь планов. Среди них ночное катание на ВДНХ, классика в «Зарядье» и фестиваль «Усадьбы Москвы». Для поздней прогулки на коньках есть ночные сеансы на ВДН…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/novostimoskow",
+          "engagement": {
+            "views": 2601,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-172038168_50438",
           "date": "2026-12-23T09:42:30+03:00",
           "source": "Новости Москвы | Главные новости | Москва · VK @nowostimskk",
@@ -15947,6 +16015,23 @@
           "sourceUrl": "https://vk.ru/nowostimskk",
           "engagement": {
             "views": 1201,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-34538089_120000",
+          "date": "2026-12-23T09:40:31+03:00",
+          "source": "Москва Live · VK @livemosco",
+          "sentiment": "neutral",
+          "id": "a3359554c10b0082bf1c",
+          "title": "Из привычной прогулки на коньках может получиться театральная затея. В Парке Горького этому посвящён «Театральный каток», билеты на который есть в афише [club230039663|Мосбилета]. Билеты на каток [#alias|bilet.mos.ru/eve…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/livemosco",
+          "engagement": {
+            "views": 2376,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -28228,6 +28313,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-37527521_39367",
+          "date": "2026-12-23T09:43:58+03:00",
+          "source": "Горячие Новости Москва · VK @novostimoskow",
+          "sentiment": "neutral",
+          "id": "6fe46dad5cff74145050",
+          "title": "На городской зимний вечер у [club44359478|«Зимы в Москве»] сразу семь планов. Среди них ночное катание на ВДНХ, классика в «Зарядье» и фестиваль «Усадьбы Москвы». Для поздней прогулки на коньках есть ночные сеансы на ВДН…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/novostimoskow",
+          "engagement": {
+            "views": 2601,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-172038168_50438",
           "date": "2026-12-23T09:42:30+03:00",
           "source": "Новости Москвы | Главные новости | Москва · VK @nowostimskk",
@@ -28411,6 +28513,40 @@
           "engagement": {
             "views": 1150,
             "reactions": 20
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-18517041_138926",
+          "date": "2026-12-22T21:00:04+03:00",
+          "source": "ВДНХ · VK @vdnh",
+          "sentiment": "neutral",
+          "id": "74f9b4ed40b854894838",
+          "title": "Празднуем День российского хоккея на катке ВДНХ! 🏒🎉 Наш сегодняшний гость — актер Илья Коробко — уже успел выйти на лед и приглашает всех провести эту зиму в движении. До встречи на Звездном катке ([#alias|vdnh.ru/katok/…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/vdnh",
+          "engagement": {
+            "views": 135,
+            "reactions": 35,
+            "forwards": 1,
+            "comments": 1
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-18517041_138922",
+          "date": "2026-12-22T20:27:09+03:00",
+          "source": "ВДНХ · VK @vdnh",
+          "sentiment": "neutral",
+          "id": "c267ccf4b7a1986a720e",
+          "title": "🏒 Отмечаем День российского хоккея на Звездном катке ВДНХ! На ледовой арене катка [#alias|vdnh.ru/katok/|https://vdnh.ru/katok/] прошёл матч Ассоциации любительского хоккея, объединивший поклонников этого зрелищного вида…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/vdnh",
+          "engagement": {
+            "views": 151,
+            "reactions": 46,
+            "forwards": 3,
+            "comments": 0
           }
         },
         {
