@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T07:46:15Z",
+  "updatedAt": "2026-12-23T07:59:56Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -261,6 +261,17 @@
           }
         },
         {
+          "url": "https://max.ru/vmoskva/AaKeOxTBZo4",
+          "date": "2026-12-22T17:50:01+03:00",
+          "source": "Вечерняя Москва",
+          "sentiment": "neutral",
+          "id": "a115d27b3d90e68aafa1",
+          "title": "🏒 Для кого-то хоккей начинается с дружеской игры во дворе, для кого-то — с первых тренировок в спортивной секции Сегодня в столице этим видом спорта регулярно занимаются более 51 тысячи детей и взрослых. Чтобы каждый жел…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/vmoskva/"
+        },
+        {
           "url": "https://vk.ru/wall-29487103_226408",
           "date": "2026-12-22T17:50:00+03:00",
           "source": "Вечерняя Москва · VK @public29487103",
@@ -396,6 +407,17 @@
             "views": 331,
             "reactions": 1
           }
+        },
+        {
+          "url": "https://max.ru/MoscowJobForYou/AaKeEBWzbAI",
+          "date": "2026-12-22T17:03:03+03:00",
+          "source": "Москва: работа, вакансии, удаленка",
+          "sentiment": "neutral",
+          "id": "2105d1d24900473fddc2",
+          "title": "#Охранник на каток в «Лужниках» (8 400 ₽ за смену) Обязанности: – Патрулирование территории катка – Контроль парковки и осмотр посетителей – Наблюдение за обстановкой через систему видеонаблюдения – Контроль работы охран…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/moscowjobforyou/"
         },
         {
           "url": "https://t.me/mosrutop/63336",
@@ -28050,6 +28072,17 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://max.ru/voronczova1970/AaKgtJsZFpo",
+          "date": "2026-12-23T05:22:00+03:00",
+          "source": "Досуг в Москве",
+          "sentiment": "neutral",
+          "id": "ff32df68702f89322d00",
+          "title": "🔥 Ночные катания на катке ВДНХ С 24:00 до 3 часов ночи. 💸Вход по билетам на каток Даты ночных катаний: 🔹С 26 на 27 декабря 🔹С 6 на 7 января 🔹С 23 на 24 января 🔹С 13 на 14 февраля",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/voronczova1970/"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9XOTFOcDFnZTZEUlF4MHNBY016TlFkZmF6cHJHamo4dDItd1JYb01Cb2VVWnYzU2prS3ZfMXdkeVRYUQ?oc=5",
           "date": "2026-12-23T04:16:16+03:00",
           "source": "ВДНХ",
@@ -28396,6 +28429,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://max.ru/moscowaffiche/AaKc37A1QdY",
+          "date": "2026-12-22T11:30:35+03:00",
+          "source": "Бесплатная Москва | Афиша - Промокоды - скидки",
+          "sentiment": "neutral",
+          "id": "ce15070360351074e050",
+          "title": "🏒 День российского хоккея на вднх 🏒 Сегодня отмечаем праздник прямо на льду ❄️⛸ 📅 22 декабря 🕐 С 18:00 до 21:00 📍 Каток ВДНХ ✨ что вас ждёт ✍️ Автограф-сессия с известными хоккеистами и блогерами 📸 Фотосессия с гостями п…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/moscowaffiche/"
         },
         {
           "url": "https://vk.ru/wall-161593269_5171",
