@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T21:18:07Z",
+  "updatedAt": "2026-12-23T21:19:03Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -46,6 +46,23 @@
           "engagement": {
             "views": 22,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-57771066_124697",
+          "date": "2026-12-23T21:30:00+03:00",
+          "source": "Всё о Москве · VK @you_love_moscow",
+          "sentiment": "neutral",
+          "id": "2d0d9c1cac5cb9552f13",
+          "title": "Доброго вечера, друзья! Каток в Лужниках. Фото: Редакция \"МосФото\" #всеомоскве #москва #красивая_москва #вечерняя_москва #каток #зима",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/you_love_moscow",
+          "engagement": {
+            "views": 262,
+            "reactions": 3,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
