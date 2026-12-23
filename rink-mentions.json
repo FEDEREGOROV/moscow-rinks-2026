@@ -1,8 +1,25 @@
 {
-  "updatedAt": "2026-12-23T08:00:50Z",
+  "updatedAt": "2026-12-23T08:05:11Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-211658089_6204",
+          "date": "2026-12-23T09:00:00+03:00",
+          "source": "Мой Спортивный Район · VK @moysportrayon",
+          "sentiment": "neutral",
+          "id": "5a1d64f35911a77c3986",
+          "title": "➡ 16:15, 17:30, 18:00, 18:45, 19:00 — Катание на коньках (10+) ➡ 19:00 — Танцевальный фитнес на ВДНХ (16+) ➡ 19:00 — Танцевальный фитнес в «Место встречи \"София\"» (16+) ➡ 19:30 — Зимний бег в ОК «Лужники» (16+) ➡ 19:05, …",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/moysportrayon",
+          "engagement": {
+            "views": 37,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
         {
           "url": "https://www.instagram.com/p/DhQ3h4NoP2Q/",
           "date": "2026-12-22T23:04:10+03:00",
@@ -15887,6 +15904,57 @@
     "gorky": {
       "news": [
         {
+          "url": "https://vk.ru/wall-211085066_299386",
+          "date": "2026-12-23T10:08:00+03:00",
+          "source": "Вика Трэп · VK @viki_trap",
+          "sentiment": "positive",
+          "id": "2db37632f4a9c889c7be",
+          "title": "Сижу составляю список мест , которые я хочу обязательно посетить в Новогодние каникулы. На ГУМ катке я уже побывала , это мой первый раз здесь и мне очень понравилась атмосфера 😇✨ Ещё по плану обязательно посетить Парк Г…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/viki_trap",
+          "engagement": {
+            "views": 134,
+            "reactions": 5,
+            "forwards": 0,
+            "comments": 2
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-172038168_50438",
+          "date": "2026-12-23T09:42:30+03:00",
+          "source": "Новости Москвы | Главные новости | Москва · VK @nowostimskk",
+          "sentiment": "neutral",
+          "id": "6f734bd5c099848e33c5",
+          "title": "Если вечер пока свободен, в программе [club44359478|«Зима в Москве»] есть несколько идей. В Москве можно провести время на льду, послушать классику или погулять по рождественским площадкам. Для новогодней прогулки есть ф…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/nowostimskk",
+          "engagement": {
+            "views": 1201,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-40265669_150257",
+          "date": "2026-12-23T09:39:16+03:00",
+          "source": "Москва Горячие новости · VK @hotnewsmsk",
+          "sentiment": "neutral",
+          "id": "521869744879f07a4608",
+          "title": "В афише [club230039663|Мосбилета] есть идея для прогулки на коньках в Парке Горького. На «Театральном катке» можно даже вообразить, что у вашего катания есть сюжет и главные герои. Билеты на каток [#alias|bilet.mos.ru/ev…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/hotnewsmsk",
+          "engagement": {
+            "views": 1581,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdDB0X3M5b0RzVjR5OW5YOGNzTmVxTk9NNlVuMWx6aVNwZ0FpaUJ0WFFZQjBtSk5fUWpFSlZtNXA3MlhVZmwySThQMm5MdE1OeGNTVjVNWWJZbTZWUlh5dUNEb19ubEJZZmwwdEZPTkZvSkRNdk9BTENWYTRyRnB4UHBzTDBfSldNX3RR?oc=5",
           "date": "2026-12-23T07:33:36+03:00",
           "source": "Москвич Mag",
@@ -28072,6 +28140,57 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://vk.ru/wall-211085066_299386",
+          "date": "2026-12-23T10:08:00+03:00",
+          "source": "Вика Трэп · VK @viki_trap",
+          "sentiment": "positive",
+          "id": "2db37632f4a9c889c7be",
+          "title": "Сижу составляю список мест , которые я хочу обязательно посетить в Новогодние каникулы. На ГУМ катке я уже побывала , это мой первый раз здесь и мне очень понравилась атмосфера 😇✨ Ещё по плану обязательно посетить Парк Г…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/viki_trap",
+          "engagement": {
+            "views": 134,
+            "reactions": 5,
+            "forwards": 0,
+            "comments": 2
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-172038168_50438",
+          "date": "2026-12-23T09:42:30+03:00",
+          "source": "Новости Москвы | Главные новости | Москва · VK @nowostimskk",
+          "sentiment": "neutral",
+          "id": "6f734bd5c099848e33c5",
+          "title": "Если вечер пока свободен, в программе [club44359478|«Зима в Москве»] есть несколько идей. В Москве можно провести время на льду, послушать классику или погулять по рождественским площадкам. Для новогодней прогулки есть ф…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/nowostimskk",
+          "engagement": {
+            "views": 1201,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-211658089_6204",
+          "date": "2026-12-23T09:00:00+03:00",
+          "source": "Мой Спортивный Район · VK @moysportrayon",
+          "sentiment": "neutral",
+          "id": "5a1d64f35911a77c3986",
+          "title": "➡ 16:15, 17:30, 18:00, 18:45, 19:00 — Катание на коньках (10+) ➡ 19:00 — Танцевальный фитнес на ВДНХ (16+) ➡ 19:00 — Танцевальный фитнес в «Место встречи \"София\"» (16+) ➡ 19:30 — Зимний бег в ОК «Лужники» (16+) ➡ 19:05, …",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/moysportrayon",
+          "engagement": {
+            "views": 37,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://max.ru/voronczova1970/AaKgtJsZFpo",
           "date": "2026-12-23T05:22:00+03:00",
           "source": "Досуг в Москве",
@@ -38180,6 +38299,40 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-38834885_386228",
+          "date": "2026-12-23T10:53:11+03:00",
+          "source": "Интересная Москва | События, Места, Афиша · VK @bestmoscow",
+          "sentiment": "positive",
+          "id": "00cd22d12879a4f6d426",
+          "title": "В первые утренние сеансы с 09:00 до 14:30 на ГУМ-катке можно покататься бесплатно. Бесплатные билеты приобретаются в кассах катка в день посещения в порядке общей очереди.",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/bestmoscow",
+          "engagement": {
+            "views": 30,
+            "reactions": 0,
+            "forwards": 1,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-211085066_299386",
+          "date": "2026-12-23T10:08:00+03:00",
+          "source": "Вика Трэп · VK @viki_trap",
+          "sentiment": "positive",
+          "id": "2db37632f4a9c889c7be",
+          "title": "Сижу составляю список мест , которые я хочу обязательно посетить в Новогодние каникулы. На ГУМ катке я уже побывала , это мой первый раз здесь и мне очень понравилась атмосфера 😇✨ Ещё по плану обязательно посетить Парк Г…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/viki_trap",
+          "engagement": {
+            "views": 134,
+            "reactions": 5,
+            "forwards": 0,
+            "comments": 2
+          }
+        },
         {
           "url": "https://vk.ru/wall-99937016_167939",
           "date": "2026-12-22T22:40:57+03:00",
