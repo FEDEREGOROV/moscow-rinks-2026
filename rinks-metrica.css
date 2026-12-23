@@ -85,6 +85,7 @@
 .metrica-date-range small{color:#506a78}
 
 .rink-executive { padding-block: 20px 34px; }
+.rink-analytics-embedded body { min-width:0; }
 .rink-analytics-hero {
   display:flex;
   align-items:center;

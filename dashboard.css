@@ -2,6 +2,37 @@
 .primary-nav-home[aria-current="page"] { background: #e6eff3; }
 .dashboard { padding-block: 20px 34px; }
 .dashboard [hidden] { display: none; }
+.dashboard-home-tabs {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 4px;
+  border: 1px solid #d5e3eb;
+  border-radius: 12px;
+  background: #eaf1f5;
+}
+.dashboard-home-tabs button {
+  min-height: 42px;
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #305467;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.dashboard-home-tabs button:hover { background: #f3f8fa; }
+.dashboard-home-tabs button[aria-selected="true"] {
+  border-color: #cbdce5;
+  background: #fff;
+  color: #123d50;
+  box-shadow: 0 1px 3px #18354c0d;
+}
+.dashboard-analytics-frame { display: block; width: 100%; height: 440px; border: 0; border-radius: 14px; }
+@media (max-width: 520px) {
+  .dashboard-home-tabs { display: grid; grid-template-columns: 1fr 1.2fr; }
+  .dashboard-home-tabs button { padding-inline: 5px; font-size: 13px; }
+}
 .dashboard-intro {
   display: flex;
   align-items: end;

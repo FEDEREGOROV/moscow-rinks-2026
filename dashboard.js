@@ -641,6 +641,70 @@
     });
   }
 
+  function setupHomeTabs() {
+    const tabs = [$('dashboard-tab-comparison'), $('dashboard-tab-analytics')];
+    const panels = tabs.map(tab => $(tab.getAttribute('aria-controls')));
+    const frame = $('dashboard-analytics-frame');
+    let frameObserver;
+
+    frame.addEventListener('load', () => {
+      frameObserver?.disconnect();
+      const documentInside = frame.contentDocument;
+      const main = documentInside?.getElementById('metrica');
+      if (!main) return;
+      frameObserver = new ResizeObserver(() => {
+        if (panels[1].hidden) return;
+        const height = documentInside.documentElement.classList.contains('access-locked')
+          ? 440 : Math.ceil(main.getBoundingClientRect().height);
+        if (height > 0) frame.style.height = height + 'px';
+      });
+      frameObserver.observe(main);
+    });
+
+    function openAnalytics() {
+      if (!panels[1].hidden && !frame.hasAttribute('src')
+          && !document.documentElement.classList.contains('access-locked')) {
+        frame.src = frame.dataset.src;
+      }
+    }
+
+    function select(index, focus = false) {
+      for (const [position, tab] of tabs.entries()) {
+        tab.setAttribute('aria-selected', String(position === index));
+        tab.tabIndex = position === index ? 0 : -1;
+        panels[position].hidden = position !== index;
+      }
+      if (focus) tabs[index].focus();
+      openAnalytics();
+    }
+
+    function selectFromUrl() {
+      select(Number(new URLSearchParams(location.search).get('tab') === 'analytics'));
+    }
+
+    function activate(index, focus = false) {
+      const url = new URL(location.href);
+      if (index === 1) url.searchParams.set('tab', 'analytics');
+      else url.searchParams.delete('tab');
+      if (url.href !== location.href) history.pushState(null, '', url);
+      select(index, focus);
+    }
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', event => {
+        const next = {ArrowLeft:1-index, ArrowRight:1-index, Home:0, End:1};
+        if (!Object.hasOwn(next, event.key)) return;
+        event.preventDefault();
+        activate(next[event.key], true);
+      });
+    }
+    window.addEventListener('popstate', selectFromUrl);
+    document.addEventListener('access-unlocked', openAnalytics, {once:true});
+    selectFromUrl();
+  }
+
+  setupHomeTabs();
   setupReportExport();
   document.addEventListener('access-unlocked', () => refreshVisitors(getRange()), {once: true});
   document.addEventListener('visibilitychange', () => {

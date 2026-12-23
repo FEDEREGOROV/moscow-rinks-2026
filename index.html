@@ -18,14 +18,19 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=41">
-  <link rel="stylesheet" href="dashboard.css?v=13">
+  <link rel="stylesheet" href="dashboard.css?v=14">
   <script src="section-nav.js?v=16" defer></script>
-  <script src="dashboard.js?v=14" defer></script>
+  <script src="dashboard.js?v=15" defer></script>
 </head>
 <body>
   <a class="skip" href="#dashboard">К сводке</a>
   <header class="topbar wrap dashboard-nav-anchor" hidden></header>
   <main class="wrap dashboard" id="dashboard">
+    <div class="dashboard-home-tabs" role="tablist" aria-label="Отчёты на главной">
+      <button type="button" role="tab" id="dashboard-tab-comparison" aria-controls="dashboard-panel-comparison" aria-selected="true">Сравнение катков</button>
+      <button type="button" role="tab" id="dashboard-tab-analytics" aria-controls="dashboard-panel-analytics" aria-selected="false" tabindex="-1">Аналитика катка «Лужники»</button>
+    </div>
+    <div id="dashboard-panel-comparison" role="tabpanel" aria-labelledby="dashboard-tab-comparison" tabindex="0">
     <header class="dashboard-intro">
       <div>
         <h1>Сводка по каткам</h1>
@@ -82,7 +87,11 @@
     </section>
 
     <div id="dashboard-rink-list"></div>
+    </div>
 
+    <section id="dashboard-panel-analytics" role="tabpanel" aria-labelledby="dashboard-tab-analytics" tabindex="0" hidden>
+      <iframe id="dashboard-analytics-frame" class="dashboard-analytics-frame" title="Аналитика катка «Лужники»" data-src="rinks-metrica.html?embed=rink"></iframe>
+    </section>
   </main>
 
   <dialog id="dashboard-export" class="dashboard-export" aria-labelledby="dashboard-export-title">
