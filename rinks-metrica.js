@@ -693,7 +693,7 @@
       exportStatus.hidden = false;
       exportStatus.textContent = 'Готовим PDF…';
       try {
-        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=3');
+        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=4');
         const pdf = await downloadAnalytics(report, metricHelp);
         if (activeReport !== report) return;
         const url = URL.createObjectURL(pdf);

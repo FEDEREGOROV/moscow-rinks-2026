@@ -203,14 +203,20 @@ export async function downloadAnalytics(report, metricHelp) {
       + (report.sampled ? ' Часть показателей рассчитана по выборке Метрики.' : '')),
     {pageBreak:'before', stack:[hero('Переходы из поиска', period, 'Переходы по обычным результатам поиска. Поисковая реклама учитывается отдельно.')]},
     compactSection('Визиты из поиска по дням'), lineChart(report.rows, 'organic', organicColor, 114),
-    compactSection('Поисковые системы'),
-    table(['Система','Визиты','Доля визитов из поиска'],
-      report.searchEngines?.slice(0,5).map(row => [row.name,number(row.visits),share(row.visits,report.organicVisits)]) ?? null,
-      ['*',100,156], compactLayout),
-    compactSection('Поисковые фразы'),
-    table(['Фраза','Визиты'],
-      report.searchPhrases?.slice(0,5).map(row => [row.name,number(row.visits)]) ?? null,['*',100], compactLayout),
-    note('Метрика показывает доступные ей фразы.'),
+    {columns:[
+      {width:'50%', stack:[
+        compactSection('Поисковые системы'),
+        table(['Система','Визиты','Доля визитов из поиска'],
+          report.searchEngines?.slice(0,5).map(row => [row.name,number(row.visits),share(row.visits,report.organicVisits)]) ?? null,
+          ['*',61,156], compactLayout)
+      ]},
+      {width:'*', stack:[
+        compactSection('Поисковые фразы'),
+        table(['Фраза','Визиты'],
+          report.searchPhrases?.slice(0,5).map(row => [row.name,number(row.visits)]) ?? null,['*',61], compactLayout),
+        note('Метрика показывает доступные ей фразы.')
+      ]}
+    ], columnGap:14},
     compactSection('Страницы входа из поиска'),
     table(['Страница','Визиты','Доля отказов','Среднее время'],
       report.organicEntrances?.slice(0,5).map(row => [

@@ -10,8 +10,8 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=16" defer></script>
   <link rel="stylesheet" href="styles.css?v=83">
-  <link rel="stylesheet" href="rinks-metrica.css?v=10">
-  <script src="rinks-metrica.js?v=13" defer></script>
+  <link rel="stylesheet" href="rinks-metrica.css?v=11">
+  <script src="rinks-metrica.js?v=14" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="rink-profiles.css?v=1">
   <script>
@@ -93,23 +93,25 @@
         <span class="metrica-chart-announcement" role="status" data-chart-announcement></span>
         <p class="metrica-chart-instructions" data-chart-scroll-hint hidden>Прокрутите график в сторону, чтобы увидеть все даты.</p>
       </section>
-      <section class="metrica-section" aria-labelledby="metrica-engines-title">
-        <h2 id="metrica-engines-title">Поисковые системы</h2>
-        <p class="metrica-empty" id="metrica-engines-empty" hidden></p>
-        <div class="table-scroll"><table class="metrica-table metrica-share-table" id="metrica-engines-table">
-          <thead><tr><th scope="col">Система</th><th scope="col">Визиты</th><th scope="col">Доля визитов из поиска</th></tr></thead>
-          <tbody id="metrica-engines-rows"></tbody>
-        </table></div>
-      </section>
-      <section class="metrica-section" aria-labelledby="metrica-phrases-title">
-        <h2 id="metrica-phrases-title">Поисковые фразы</h2>
-        <p class="metrica-section-intro">Запросы, доступные в Метрике</p>
-        <p class="metrica-empty" id="metrica-phrases-empty" hidden></p>
-        <div class="table-scroll"><table class="metrica-table" id="metrica-phrases-table">
-          <thead><tr><th scope="col">Фраза</th><th scope="col">Визиты</th></tr></thead>
-          <tbody id="metrica-phrases-rows"></tbody>
-        </table></div>
-      </section>
+      <div class="metrica-detail-grid rink-search-tables">
+        <section class="metrica-section" aria-labelledby="metrica-engines-title">
+          <h2 id="metrica-engines-title">Поисковые системы</h2>
+          <p class="metrica-empty" id="metrica-engines-empty" hidden></p>
+          <div class="table-scroll"><table class="metrica-table metrica-share-table" id="metrica-engines-table">
+            <thead><tr><th scope="col">Система</th><th scope="col">Визиты</th><th scope="col">Доля визитов из поиска</th></tr></thead>
+            <tbody id="metrica-engines-rows"></tbody>
+          </table></div>
+        </section>
+        <section class="metrica-section" aria-labelledby="metrica-phrases-title">
+          <h2 id="metrica-phrases-title">Поисковые фразы</h2>
+          <p class="metrica-empty" id="metrica-phrases-empty" hidden></p>
+          <div class="table-scroll"><table class="metrica-table" id="metrica-phrases-table">
+            <thead><tr><th scope="col">Фраза</th><th scope="col">Визиты</th></tr></thead>
+            <tbody id="metrica-phrases-rows"></tbody>
+          </table></div>
+          <p class="metrica-section-intro">Запросы, доступные в Метрике</p>
+        </section>
+      </div>
       <section class="metrica-section" aria-labelledby="metrica-entrances-title"><div class="metrica-section-heading"><div><h2 id="metrica-entrances-title">Страницы входа из поиска</h2><p>Страницы, с которых начался визит после перехода из поисковой системы</p></div></div><p class="metrica-empty" id="metrica-entrances-empty" hidden></p><div class="table-scroll"><table class="metrica-table" id="metrica-entrances-table"><thead><tr><th scope="col">Путь страницы</th><th scope="col">Визиты</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead><tbody id="metrica-entrances-rows"></tbody></table></div></section>
       <details class="metrica-section rink-analytics-details"><summary>Показатели по дням</summary><div class="table-scroll"><table class="metrica-table"><thead><tr><th scope="col">Дата</th><th scope="col">Визиты</th><th scope="col">Посетители</th><th scope="col">Просмотры</th><th scope="col">Время</th><th scope="col">Отказы</th><th scope="col">Глубина</th></tr></thead><tbody id="metrica-rows"></tbody></table></div></details>
     </section>

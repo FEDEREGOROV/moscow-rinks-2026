@@ -190,6 +190,13 @@
 .rink-executive .metrica-section .metrica-table td:not(:first-child) { white-space:nowrap; }
 .rink-executive .metrica-share-table th:nth-child(3),
 .rink-executive .metrica-share-table td:nth-child(3) { width:26%; }
+.rink-search-tables { margin-bottom:14px; }
+.rink-search-tables .metrica-section { margin:0; padding:14px 16px 12px; }
+.rink-search-tables h2 { font-size:16px; }
+.rink-search-tables .metrica-section > .table-scroll { margin-top:9px; }
+.rink-executive .rink-search-tables .metrica-section .metrica-table :is(th,td) { padding:7px 10px; }
+.rink-search-tables .metrica-section-intro { margin-top:8px; }
+.rink-executive .rink-search-tables .metrica-share-table :is(th,td):nth-child(3) { width:45%; }
 .metrica-share-cell { display:grid; grid-template-columns:minmax(45px,1fr) 8ch; align-items:center; gap:10px; }
 .metrica-share-value { color:#234f64; font-weight:700; }
 .metrica-share-track { display:block; height:7px; background:#e5eef0; border-radius:6px; overflow:hidden; }
