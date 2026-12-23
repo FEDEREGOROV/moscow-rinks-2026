@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-23T19:40:19Z",
+  "updatedAt": "2026-12-23T19:41:13Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/mos_daily/8650",
+          "date": "2026-12-23T22:04:53+03:00",
+          "source": "Москва Daily / Афиша · Telegram @mos_daily",
+          "sentiment": "positive",
+          "id": "6a781342128f7cac3bd2",
+          "title": "⛸️ Жители Москвы могут записаться на бесплатные тренировки по катанию на коньках Тренировки проходят на 70+ катках по всей столице, а флагманская площадка — каток в комплексе Лужники. Тренировки бесплатные, по предварите…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mos_daily",
+          "engagement": {
+            "views": 483,
+            "reactions": 2
+          }
+        },
         {
           "url": "https://t.me/dvevmoskve/14735",
           "date": "2026-12-23T19:15:01+03:00",
