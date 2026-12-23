@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "GaedgQf_B6A3pzuS2pFxNx9aEuaEKt",
+      "rating": 5,
+      "date": "2026-12-23T15:56:45.264000+00:00",
+      "author": "Пользователь",
+      "text": "хороший каток",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "Q0bf6vKZfw2DXg9RnypIcWTBKR8wALN7Z",
       "rating": 2,
       "date": "2026-12-23T10:56:16.614000+00:00",
@@ -5958,18 +5967,43 @@
   ],
   "yandexWidget": {
     "reviewCount": 628,
-    "checkedAt": "2026-12-23T17:03:29+00:00",
-    "change": 3
+    "checkedAt": "2026-12-23T20:59:50+00:00",
+    "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-23T17:03:27+00:00"
+      "checkedAt": "2026-12-23T20:59:47+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-23T17:03:29+00:00"
+      "checkedAt": "2026-12-23T20:59:50+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-23T20:59:47+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 5,
+        "added": 0,
+        "checkedAt": "2026-12-23T20:59:50+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 628,
+        "checkedAt": "2026-12-23T20:59:51+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

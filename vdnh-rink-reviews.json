@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "B3TZtIyh2V0i0QZRWQkYFGjQe_r6Hqx",
+      "rating": 1,
+      "date": "2026-12-23T16:59:22.824000+00:00",
+      "author": "Евгений Дятлов",
+      "text": "Пришел в будний день. \nСайт лежит, с компьютера билеты покупаются через раз, с телефона — кнопка покупки не работает вообще. \n\nКоньки напрокат неудобные и тупые, а лед такой, что нужно ходить пешком — совершенно не скользит. \n\n- вайб в этом году.",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "ajigSr6BB9NUpGYy-6NfOchL3oJ5UfyDE",
       "rating": 5,
       "date": "2026-12-22T18:37:30.454000+00:00",
@@ -953,31 +962,47 @@
       "author": "Алиса 🦊",
       "text": "Была на всех катках Москвы, тут самый ужасный лёд, разбивается моментально, скольжения по факту нет, на проф.коньках жалко ездить по такому льду, а на прокатных скорее всего трудно, площадь большая, есть где разогнаться, покрутиться, попрыгать, музыка современная, подсветки вечером хорошо работают",
       "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
-    },
-    {
-      "provider": "yandex",
-      "review_id": "KT5aavxeXH1mFo3MagF5l8FTU2xE97Km",
-      "rating": 5,
-      "date": "2026-11-24T12:29:57.119000+00:00",
-      "author": "Sergey Popov",
-      "text": "Каток 2026-2027 открылся. Всё без изменений. Парковки у ВДНХ вменяемой нет, топать далеко, лед быстро разбивают у 5-го павильона и даже носящиеся дети уже были на 1 сеансе. Всё за что мы любим каток тоже на месте.",
-      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
     }
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-23T17:04:53+00:00"
+      "checkedAt": "2026-12-23T21:01:17+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-23T17:04:57+00:00"
+      "checkedAt": "2026-12-23T21:01:19+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 8044,
-    "checkedAt": "2026-12-23T17:04:57+00:00",
-    "change": 7
+    "checkedAt": "2026-12-23T21:01:19+00:00",
+    "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-23T21:01:17+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-23T21:01:19+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 8044,
+        "checkedAt": "2026-12-23T21:01:20+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
