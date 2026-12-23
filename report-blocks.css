@@ -1,0 +1,42 @@
+:root {
+  --report-ink: #17364b;
+  --report-border: #d5e2e8;
+  --report-divider: #e1eaef;
+  --report-highlight: #edf5f8;
+  --report-totals-surface: #eef5f8;
+}
+.report-card {
+  min-width: 0;
+  padding: 12px clamp(13px, 2.2vw, 22px);
+  border: 1px solid var(--report-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+}
+.report-card .report-card-title {
+  margin-top: 0;
+  color: var(--report-ink);
+  font-size: 19px;
+  line-height: 1.3;
+}
+.report-table-scroll { overflow-x: auto; scrollbar-width: thin; }
+.report-table-scroll:focus-visible { outline-offset: -2px; }
+.report-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+.report-table :is(th, td) {
+  padding: 5px 8px;
+  border-bottom: 0;
+  text-align: right;
+  vertical-align: middle;
+}
+.report-table :is(th, td):first-child { padding-left: 8px; text-align: left; }
+.report-table :is(th, td):last-child { padding-right: 8px; }
+.report-table thead th { color: #516a79; font-size: 13px; font-weight: 700; }
+.report-table tbody :is(th, td) { border-top: 1px solid var(--report-divider); }
+.report-table tr { --report-row: #fff; background: var(--report-row); }
+.report-table-highlight tbody tr:first-child { --report-row: var(--report-highlight); }
+.report-table td { font-variant-numeric: tabular-nums; white-space: nowrap; }

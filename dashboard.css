@@ -33,31 +33,16 @@
   .dashboard-home-tabs { display: grid; grid-template-columns: 1fr 1.2fr; }
   .dashboard-home-tabs button { padding-inline: 5px; font-size: 13px; }
 }
-.dashboard-comparison {
-  margin-block: 14px;
-  padding: 12px clamp(13px, 2.2vw, 22px);
-  border: 1px solid #d5e2e8;
-  border-radius: 12px;
-  background: #fff;
-}
-.dashboard-comparison h2 { margin: 0 0 8px; color: #17364b; font-size: 19px; }
-.dashboard-comparison h3 { margin: 0; color: #17364b; font-size: 15px; }
+.dashboard-comparison { margin-block: 14px; }
+.dashboard-comparison h2 { margin-bottom: 8px; }
+.dashboard-comparison h3 { margin: 0; color: var(--report-ink); font-size: 15px; }
 .dashboard-comparison > .dashboard-section-label { margin: 8px 0 3px; }
-.dashboard-comparison-scroll { overflow-x: auto; scrollbar-width: thin; }
-.dashboard-comparison-scroll:focus-visible { outline-offset: -2px; }
-.dashboard-comparison table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
 .dashboard-comparison-news { min-width: 620px; }
 .dashboard-comparison-reviews { min-width: 480px; }
-.dashboard-comparison th, .dashboard-comparison td { padding: 5px 8px; text-align: right; }
-.dashboard-comparison th:first-child { text-align: left; min-width: 104px; }
-.dashboard-comparison thead { color: #516a79; font-size: 13px; }
-.dashboard-comparison tbody :is(th, td) { border-top: 1px solid #e1eaef; }
-.dashboard-comparison tr { --comparison-row: #fff; background: var(--comparison-row); }
-.dashboard-comparison tbody tr:first-child { --comparison-row: #edf5f8; }
-.dashboard-comparison td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dashboard-comparison th:first-child { min-width: 104px; }
 .dashboard-comparison a { color: #155269; font-weight: 650; }
 @media (max-width: 680px) {
-  .dashboard-comparison th:first-child { position: sticky; inset-inline-start: 0; background: var(--comparison-row); }
+  .dashboard-comparison th:first-child { position: sticky; inset-inline-start: 0; background: var(--report-row); }
 }
 .dashboard-rink {
   scroll-margin-top: 12px;
@@ -132,7 +117,7 @@
   border-radius: 8px;
   scrollbar-width: thin;
 }
-.dashboard-totals { width: 100%; border-collapse: collapse; background: #eef5f8; table-layout: fixed; }
+.dashboard-totals { width: 100%; border-collapse: collapse; background: var(--report-totals-surface); table-layout: fixed; }
 .dashboard-table-scroll .dashboard-totals { min-width: 490px; }
 .dashboard-totals th, .dashboard-totals td { padding: 6px 10px; text-align: left; }
 .dashboard-totals th { color: #35566a; font-size: 13px; font-weight: 650; }

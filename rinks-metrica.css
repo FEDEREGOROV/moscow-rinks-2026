@@ -78,13 +78,40 @@
 @media(max-width:650px){.metrica-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.metrica-counter{display:none}.metrica-controls span{width:100%;margin-left:0}.metrica-chart-panel,.metrica-section{padding:16px 14px}.metrica-chart-heading label{width:100%;justify-content:space-between}.metrica-chart{width:760px;max-width:none}.metrica-section>.table-scroll{overflow-x:auto}.metrica-section>.table-scroll .metrica-table{min-width:500px}.metrica-detail-grid .metrica-table{min-width:0!important}}
 @media(max-width:350px){.metrica-totals{grid-template-columns:1fr}.metrica-totals>div{padding:15px 17px}}
 .rink-executive { padding-block: 20px 34px; }
-.rink-analytics-embedded body { min-width:0; }
+html.rink-analytics-embedded body { min-width:0; background:#f4f7f9; }
 .rink-executive > .report-heading { margin-bottom:14px; }
-.rink-executive .metrica-totals { gap:8px; margin-bottom:13px; }
-.rink-executive .metrica-totals>div { padding:14px 16px; background:#fff; }
-.rink-executive .metrica-totals>div:nth-child(-n+3) { border-top:3px solid #26838e; }
-.rink-executive .metrica-totals>div:nth-child(3) { background:#e9f5f4; }
-.rink-executive .metrica-totals dd { margin-top:5px; }
+.rink-executive .metrica-totals {
+  gap:1px;
+  margin-bottom:14px;
+  overflow:hidden;
+  border:1px solid var(--report-border);
+  border-radius:12px;
+  background:var(--report-border);
+}
+.rink-executive .metrica-totals > div {
+  padding:12px 15px;
+  border:0;
+  border-radius:0;
+  background:var(--report-totals-surface);
+  box-shadow:none;
+}
+.rink-executive .metrica-totals dt { color:#35566a; font-weight:650; }
+.rink-executive .metrica-totals dd {
+  margin-top:4px;
+  color:var(--report-ink);
+  font-size:clamp(20px,2.4vw,27px);
+  letter-spacing:0;
+}
+.rink-executive .utm-totals > div { background:var(--report-totals-surface); border-color:var(--report-border); }
+.rink-executive .report-card { margin-bottom:14px; }
+.rink-executive .report-card .report-table-scroll { margin-top:9px; }
+.rink-executive .report-card .report-table { background:transparent; }
+.rink-executive .report-card .report-table thead th { background:transparent; white-space:normal; }
+.rink-executive .report-card .report-table td:first-child { white-space:normal; }
+.rink-executive .metrica-chart-panel h2 { margin-bottom:0; }
+.rink-executive .chart-grid { stroke:var(--report-divider); }
+.rink-executive #metrica-chart .chart-line { stroke:#51778e; }
+.rink-executive #metrica-chart :is(.chart-point,.metrica-chart-selected-point) { fill:#51778e; }
 .rink-executive .metrica-totals .metrica-metric-explanation {
   margin:5px 0 0;
   color:#4d6978;
@@ -110,7 +137,6 @@
 .metrica-chart-marker { pointer-events:none; }
 .metrica-chart-crosshair { stroke:#75909c; stroke-width:1; stroke-dasharray:4 4; }
 .metrica-chart-selected-point { fill:#087481; stroke:#fff; stroke-width:2.5; }
-#metrica-organic-trend .metrica-chart-selected-point { fill:#2c7963; }
 .metrica-chart-value {
   fill:#244d61;
   font-size:11px;
@@ -125,33 +151,26 @@
 .metrica-chart-date { fill:#4e6d7e; font-size:11px; }
 .metrica-chart-date.is-weekend { fill:#a53337; font-weight:700; }
 .metrica-chart-instructions { margin:6px 0 1px; color:#4d6978; font-size:12px; line-height:1.4; }
-.rink-analytics-area { fill:#e1f2f1; }
-.rink-executive #metrica-organic-trend .chart-line { stroke:#3a7768; }
-.rink-executive #metrica-organic-trend .chart-point { fill:#3a7768; }
-.rink-executive .metrica-section .metrica-table :is(th,td) { padding:11px 15px; vertical-align:middle; }
-.rink-executive .metrica-section .metrica-table thead th { white-space:normal; }
-.rink-executive .metrica-section .metrica-table td:not(:first-child) { white-space:nowrap; }
+.rink-analytics-area { fill:var(--report-highlight); }
+.rink-executive #metrica-organic-trend .chart-line { stroke:#238267; }
+.rink-executive #metrica-organic-trend :is(.chart-point,.metrica-chart-selected-point) { fill:#238267; }
 .rink-executive .metrica-share-table th:nth-child(3),
 .rink-executive .metrica-share-table td:nth-child(3) { width:26%; }
 .rink-search-tables { margin-bottom:14px; }
-.rink-search-tables .metrica-section { margin:0; padding:14px 16px 12px; }
-.rink-search-tables h2 { font-size:16px; }
-.rink-search-tables .metrica-section > .table-scroll { margin-top:9px; }
-.rink-executive .rink-search-tables .metrica-section .metrica-table :is(th,td) { padding:7px 10px; }
+.rink-executive .rink-search-tables .report-card { margin:0; }
 .rink-executive .rink-search-tables .metrica-share-table :is(th,td):nth-child(3) { width:45%; }
 .metrica-share-cell { display:grid; grid-template-columns:minmax(45px,1fr) 8ch; align-items:center; gap:10px; }
 .metrica-share-value { color:#234f64; font-weight:700; }
-.metrica-share-track { display:block; height:7px; background:#e5eef0; border-radius:6px; overflow:hidden; }
-.metrica-share-fill { display:block; height:100%; background:#258674; border-radius:inherit; }
-.rink-analytics-details { padding-top:13px; }
-.rink-analytics-details summary { color:#155d78; cursor:pointer; font-weight:700; }
+.metrica-share-track { display:block; height:7px; background:#e1eaef; border-radius:6px; overflow:hidden; }
+.metrica-share-fill { display:block; height:100%; background:#6a879d; border-radius:inherit; }
+.rink-analytics-details summary { cursor:pointer; font-weight:700; }
 .rink-analytics-details[open] summary { margin-bottom:10px; }
 .rink-executive [hidden] { display:none; }
 @media (max-width:650px) {
   .rink-executive .metrica-totals>div { padding:11px 12px; }
   .rink-executive .metrica-chart-heading { gap:8px; }
-  .rink-executive .metrica-section .metrica-table :is(th,td) { padding:9px 10px; }
-  .rink-executive .metrica-section .metrica-table#metrica-phrases-table,
-  .rink-executive .metrica-section .metrica-table#metrica-engines-table { min-width:0; }
+  .rink-executive #metrica-sources-table { min-width:560px; }
+  .rink-executive #metrica-entrances-table { min-width:440px; }
+  .rink-executive .rink-analytics-details .report-table { min-width:520px; }
   .metrica-share-cell { grid-template-columns:minmax(28px,1fr) 7ch; gap:6px; }
 }
