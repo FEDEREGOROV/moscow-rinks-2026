@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-23T13:41:12Z",
+  "updatedAt": "2026-12-23T13:42:14Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/goonweekend/6666",
+          "date": "2026-12-23T14:13:00+03:00",
+          "source": "Олеся, го на выходных? · Telegram @goonweekend",
+          "sentiment": "positive",
+          "id": "43ab2f83360dd8a8af8e",
+          "title": "ИДЕМ БЕСПЛАТНО НА КАТОК ВСЕЙ СЕМЬЕЙ ⛸️ А вы знали, что жители Москвы могут записаться на бесплатные тренировки по катанию на коньках для взрослых и детей с 10 лет? Этой зимой участники проекта “Мой спортивный район” могу…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/goonweekend",
+          "engagement": {
+            "views": 612,
+            "reactions": 14
+          }
+        },
         {
           "url": "https://t.me/moscowplan/14388",
           "date": "2026-12-23T14:01:01+03:00",
@@ -16112,6 +16127,66 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/tvcmoscow/39908",
+          "date": "2026-12-23T16:35:25+03:00",
+          "source": "Москва. Город новостей · Telegram @tvcmoscow",
+          "sentiment": "neutral",
+          "id": "ae8b0a7b86293a1176cc",
+          "title": "Послушать любимые песни можно будет прямо на Театральном катке в парке Горького! Чтобы принять участие, необходимо до 18:00 28 декабря добавить на специальном сайте любимые новогодние песни и композиции. Праздничный «Нар…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/tvcmoscow",
+          "engagement": {
+            "views": 13,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/CulturMoscow/6344",
+          "date": "2026-12-23T16:31:28+03:00",
+          "source": "Культура Москвы · Telegram @culturmoscow",
+          "sentiment": "neutral",
+          "id": "f0d8ef9dbd89bf43eafd",
+          "title": "Смотрите новый эпизод шоу «Занавес» эксклюзивно на платформе VK Видео! Открываем новый «Занавес» вместе с Иваном Стебуновым. В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Ку…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/culturmoscow",
+          "engagement": {
+            "views": 62,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/m125media/28348",
+          "date": "2026-12-23T16:05:38+03:00",
+          "source": "Москва М125 · Telegram @m125media",
+          "sentiment": "neutral",
+          "id": "bc1182a8a55db6e2ff73",
+          "title": "🎧 Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/m125media",
+          "engagement": {
+            "views": 319,
+            "reactions": 8
+          }
+        },
+        {
+          "url": "https://t.me/moscow_tass/53040",
+          "date": "2026-12-23T15:35:48+03:00",
+          "source": "ТАСС / Москва · Telegram @moscow_tass",
+          "sentiment": "neutral",
+          "id": "11b2af2866829c351b72",
+          "title": "Праздничный \"Народный плейлист\", в который посетители могут добавить свои любимые новогодние песни и композиции, зазвучит с 1 по 10 января 2027 года на Театральном катке в парке Горького , сообщили ТАСС в пресс-службе па…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscow_tass",
+          "engagement": {
+            "views": 361,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://msk-news.net/society/2026/12/23/941740.html",
           "date": "2026-12-23T14:14:33+03:00",
           "source": "Лента новостей Москвы",
@@ -28552,6 +28627,21 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/marfyno/18016",
+          "date": "2026-12-23T15:42:01+03:00",
+          "source": "Марфино Москва М125 · Telegram @marfyno",
+          "sentiment": "neutral",
+          "id": "bf92c39ba2b38811d0c5",
+          "title": "⛸️ Вечерний взгляд сверху на большой каток на ВДНХ! Администрация выставки анонсировала ночные катания на этой неделе с субботы на воскресенье. Кто желает, может покататься на коньках с полуночи до трёх часов. 📸 ВДНХ 🏙 П…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/marfyno",
+          "engagement": {
+            "views": 15,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-69102960_123629",
           "date": "2026-12-23T15:42:00+03:00",
           "source": "Марфино СВАО М125 · VK @club69102960",
@@ -28566,6 +28656,21 @@
             "reactions": 1,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/vdnh_moscow/24948",
+          "date": "2026-12-23T15:01:45+03:00",
+          "source": "ВДНХ · Telegram @vdnh_moscow",
+          "sentiment": "positive",
+          "id": "b53b437a132a890a9a47",
+          "title": "❄️ Гастрономическая акция «Вкусы зимы» на ВДНХ С 15 декабря по 10 января на Выставке проходит праздничное гастрономическое событие : гостей ждут специальные зимние сеты с историей, подарки и поднимающие настроение напитк…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vdnh_moscow",
+          "engagement": {
+            "views": 573,
+            "reactions": 6
           }
         },
         {
@@ -28594,6 +28699,66 @@
             "reactions": 6,
             "forwards": 2,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/KMP_Kolledzh_mos_prom/12288",
+          "date": "2026-12-23T14:44:41+03:00",
+          "source": "КМП | Колледж московской промышленности · Telegram @kmp_kolledzh_mos_prom",
+          "sentiment": "positive",
+          "id": "96b0190d511c26cd8403",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/kmp_kolledzh_mos_prom",
+          "engagement": {
+            "views": 80,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/gapou_tk_24/13313",
+          "date": "2026-12-23T14:28:06+03:00",
+          "source": "ГАПОУ ТК № 24 · Telegram @gapou_tk_24",
+          "sentiment": "positive",
+          "id": "70c2538d3a0767f66c24",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gapou_tk_24",
+          "engagement": {
+            "views": 85,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/collegemoscow/11606",
+          "date": "2026-12-23T14:19:44+03:00",
+          "source": "Колледжи Москвы · Telegram @collegemoscow",
+          "sentiment": "positive",
+          "id": "da38a01d9ba5c4c79b81",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/collegemoscow",
+          "engagement": {
+            "views": 360,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/depobr_mos/29189",
+          "date": "2026-12-23T14:12:28+03:00",
+          "source": "Московское образование · Telegram @depobr_mos",
+          "sentiment": "positive",
+          "id": "d41cd3c74b5f962c1804",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/depobr_mos",
+          "engagement": {
+            "views": 4850,
+            "reactions": 10
           }
         },
         {
@@ -39023,6 +39188,21 @@
     "gum": {
       "news": [
         {
+          "url": "https://t.me/magicalgtav/4203",
+          "date": "2026-12-23T14:15:41+03:00",
+          "source": "Магический — новости проектов GTA V · Telegram @magicalgtav",
+          "sentiment": "neutral",
+          "id": "568c09f448736cead9fd",
+          "title": "Звания, реальные названия авто и новогодний маппинг. 🎄 Уже на этой неделе ❤️ Россия Онлайн выпустит обновление и зимний ивент , а пока разработчики внедряют небольшие доработки систем и готовят карту к Новому году . Доба…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/magicalgtav",
+          "engagement": {
+            "views": 710,
+            "reactions": 9
+          }
+        },
+        {
           "url": "https://vk.ru/wall-75172316_101245",
           "date": "2026-12-23T13:58:23+03:00",
           "source": "Замоскворечье и Якиманка | М125 · VK @public75172316",
@@ -39037,6 +39217,36 @@
             "reactions": 0,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/gumkatok/965",
+          "date": "2026-12-23T13:45:13+03:00",
+          "source": "ГУМ-Каток ⛸ · Telegram @gumkatok",
+          "sentiment": "neutral",
+          "id": "9335fdfc919707ef9da1",
+          "title": "🧈 Как по маслу Московское бюро Verlab придумало нож для масла в форме фигурного конька. Пока это концепт, но зимний спорт на кухне мы официально одобряем. Правила простые: скользим плавно, на поворотах не крошим. За трой…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gumkatok",
+          "engagement": {
+            "views": 136,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/gumkatok/964",
+          "date": "2026-12-23T13:00:14+03:00",
+          "source": "ГУМ-Каток ⛸ · Telegram @gumkatok",
+          "sentiment": "neutral",
+          "id": "2832bb0685e9054c3b91",
+          "title": "❤ Самая холодная зима — самая красивая на льду у стен Кремля Фигуристка Елизавета Нугуманова выбрала ГУМ-Каток. А вы уже были у нас этой зимой? Билеты: https://gum-katok.ru/ 🎬 Видео: Елизавета Нугуманова",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gumkatok",
+          "engagement": {
+            "views": 193,
+            "reactions": 3
           }
         },
         {
