@@ -10,6 +10,12 @@
   const dateFrom = document.getElementById('metrica-date-from');
   const dateTo = document.getElementById('metrica-date-to');
   const refresh = document.getElementById('metrica-refresh');
+  const exportButton = document.getElementById('metrica-export');
+  const exportStatus = document.getElementById('metrica-export-status');
+  const organicChart = document.getElementById('metrica-organic-trend');
+  const executive = Boolean(exportButton);
+  const seasonStart = '2026-11-25';
+  let activeReport;
   const status = document.getElementById('metrica-status');
   const results = document.getElementById('metrica-results');
   const details = document.getElementById('metrica-details');
@@ -26,7 +32,7 @@
   const formatDecimal = value => new Intl.NumberFormat('ru-RU', {minimumFractionDigits:1,maximumFractionDigits:1}).format(Number(value) || 0);
   const formatPercent = value => `${formatDecimal(value)} %`;
   const formatDuration = value => {const seconds=Math.max(0,Math.round(Number(value)||0));return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`};
-  const metricNames = {visits:'Визиты', users:'Посетители', pageviews:'Просмотры', avgDuration:'Время на сайте', bounceRate:'Отказы', pageDepth:'Глубина просмотра'};
+  const metricNames = {visits:'Визиты', users:'Посетители', pageviews:'Просмотры', avgDuration:'Время на сайте', bounceRate:'Отказы', pageDepth:'Глубина просмотра', organic:'Визиты из поиска'};
   const formatMetric = (key,value) => key === 'avgDuration' ? formatDuration(value) : key === 'bounceRate' ? formatPercent(value) : key === 'pageDepth' ? formatDecimal(value) : format(value);
   const svgNamespace = 'http://www.w3.org/2000/svg';
   let dailyRows = [];
@@ -39,21 +45,25 @@
     timeZone:'Europe/Moscow', year:'numeric', month:'2-digit', day:'2-digit'
   });
   const dayMilliseconds = 86400000;
-  const dateLabel = value => value.split('-').reverse().join('.');
-  function rangeReport(data, range) {
-    const days = (Date.parse(range.to) - Date.parse(range.from)) / dayMilliseconds + 1;
-    const rows = data.rows.filter(row => row.date >= range.from && row.date <= range.to);
-    if (new Set(rows.map(row => row.date)).size !== days || rows.length !== days) return null;
-    let visits = 0;
-    let pageviews = 0;
-    let duration = 0;
-    for (const row of rows) {
-      if (![row.visits, row.pageviews, row.avgDuration].every(Number.isFinite)) return null;
-      visits += row.visits;
-      pageviews += row.pageviews;
-      duration += row.avgDuration * row.visits;
-    }
-    return {...data, rows, totals:{visits, pageviews, avgDuration:visits ? duration / visits : null}};
+  const monthDay = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC', day:'numeric', month:'long'});
+  const prettyDate = value => monthDay.format(new Date(value + 'T12:00:00Z'));
+  const moscowDate = delta => new Date(Date.parse(dateFormatter.format(new Date())) + delta * dayMilliseconds).toISOString().slice(0, 10);
+  const selectedDates = () => {
+    if (period.value === 'custom') return selectedRange;
+    if (period.value === 'season') return {from:seasonStart, to:moscowDate(-1)};
+    return executive ? {from:moscowDate(-Number(period.value)), to:moscowDate(-1)} : null;
+  };
+
+  function exactReport(data, range) {
+    const count = (Date.parse(range.to) - Date.parse(range.from)) / dayMilliseconds + 1;
+    const valid = new Map(data.rows.filter(row => row.date >= range.from && row.date <= range.to).map(row => [row.date, row]));
+    const hasOrganicTrend = Number.isFinite(data.organicVisits) && data.rows.some(row => Number.isFinite(row.organic));
+    const allDays = Array.from({length:count}, (_, index) => {
+      const date = new Date(Date.parse(range.from) + index * dayMilliseconds).toISOString().slice(0, 10);
+      return valid.get(date) ?? {date, visits:0, users:0, pageviews:0, avgDuration:null, bounceRate:null, pageDepth:null,
+        ...(hasOrganicTrend ? {organic:0} : {})};
+    });
+    return {...data, rows:allDays};
   }
 
   const utmSourceLabels = new Map([
@@ -85,7 +95,7 @@
     return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'}, material, {name:'AES-GCM',length:256}, false, ['encrypt','decrypt']);
   }
 
-  async function saveCache(days, data) {
+  async function saveCache(key, data) {
     const password = sessionStorage.getItem(passwordKey);
     if (!password) return;
     try {
@@ -93,21 +103,20 @@
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const key = await cacheKey(password, salt);
       const ciphertext = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv}, key, new TextEncoder().encode(JSON.stringify(data))));
-      localStorage.setItem(`${cachePrefix}${days}`, JSON.stringify({salt:toBase64(salt),iv:toBase64(iv),data:toBase64(ciphertext)}));
+      localStorage.setItem(`${cachePrefix}${key}`, JSON.stringify({salt:toBase64(salt),iv:toBase64(iv),data:toBase64(ciphertext)}));
     } catch { /* Storage may be disabled or full; the live report still works. */ }
   }
 
-  async function loadCache(days) {
+  async function loadCache(key) {
     const password = sessionStorage.getItem(passwordKey);
     if (!password) return null;
     try {
-      const cache = JSON.parse(localStorage.getItem(`${cachePrefix}${days}`));
+      const cache = JSON.parse(localStorage.getItem(`${cachePrefix}${key}`));
       if (!cache) return null;
       const iv = fromBase64(cache.iv);
       const key = await cacheKey(password, fromBase64(cache.salt));
       const plaintext = await crypto.subtle.decrypt({name:'AES-GCM',iv}, key, fromBase64(cache.data));
-      const data = JSON.parse(new TextDecoder().decode(plaintext));
-      return data.counterId === counterId && Number(data.days) === Number(days) && Array.isArray(data.rows) && data.totals ? data : null;
+      return JSON.parse(new TextDecoder().decode(plaintext));
     } catch { return null; }
   }
 
@@ -137,16 +146,17 @@
     return element;
   }
 
-  function renderChart() {
-    chart.replaceChildren();
-    const key = metric.value;
-    chart.setAttribute('aria-label', `${metricNames[key]} по дням за выбранный период`);
+  function renderChart(target = chart, key = metric.value) {
+    target.replaceChildren();
+    target.setAttribute('aria-label', `${metricNames[key]} по дням за выбранный период`);
     if (!dailyRows.length) {
-      chart.append(svgElement('text', {x:450, y:130, 'text-anchor':'middle', class:'chart-empty'}, 'Нет данных за выбранный период'));
+      target.append(svgElement('text', {x:450, y:130, 'text-anchor':'middle', class:'chart-empty'}, 'Нет данных за выбранный период'));
       return;
     }
 
-    const left = 58, right = 882, top = 18, bottom = 218;
+    const width = executive ? Math.max(290, Math.round(target.clientWidth || 900)) : 900;
+    const left = width < 500 ? 47 : 58, right = width - 18, top = 21, bottom = width < 500 ? 152 : 196;
+    target.setAttribute('viewBox', `0 0 ${width} ${bottom + 35}`);
     const highest = Math.max(...dailyRows.map(day => Number(day[key]) || 0), 1);
     const magnitude = 10 ** Math.floor(Math.log10(highest / 4));
     const interval = Math.max(1, [1, 2, 5, 10].map(number => number * magnitude).find(value => value >= highest / 4));
@@ -157,31 +167,78 @@
     for (let tick = 0; tick <= 4; tick++) {
       const value = maximum * tick / 4;
       const position = y(value);
-      chart.append(svgElement('line', {x1:left, x2:right, y1:position, y2:position, class:'chart-grid'}));
-      chart.append(svgElement('text', {x:left - 9, y:position + 5, 'text-anchor':'end', class:'chart-label'}, formatMetric(key,value)));
+      target.append(svgElement('line', {x1:left, x2:right, y1:position, y2:position, class:'chart-grid'}));
+      target.append(svgElement('text', {x:left - 9, y:position + 5, 'text-anchor':'end', class:'chart-label'}, formatMetric(key,value)));
     }
 
-    const labelCount = Math.min(5, dailyRows.length);
+    const labelCount = Math.min(width < 550 ? 4 : 7, dailyRows.length);
     const labelIndexes = new Set(Array.from({length:labelCount}, (_, index) => Math.round(index * (dailyRows.length - 1) / Math.max(labelCount - 1, 1))));
     for (const index of labelIndexes) {
       const date = dailyRows[index].date;
       const label = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date.slice(8,10)}.${date.slice(5,7)}` : date;
-      chart.append(svgElement('text', {x:x(index), y:247, 'text-anchor':'middle', class:'chart-label'}, label));
+      target.append(svgElement('text', {x:x(index), y:bottom + 24, 'text-anchor':'middle', class:'chart-label'}, label));
     }
 
     const points = dailyRows.map((day, index) => `${index ? 'L' : 'M'}${x(index).toFixed(1)} ${y(day[key]).toFixed(1)}`).join(' ');
-    chart.append(svgElement('path', {d:points, class:'chart-line'}));
+    if (executive && dailyRows.length > 1) {
+      target.append(svgElement('path', {d:`${points} L${right} ${bottom} L${left} ${bottom} Z`, class:'rink-analytics-area'}));
+    }
+    target.append(svgElement('path', {d:points, class:'chart-line'}));
     if (dailyRows.length <= 31) {
       for (const [index, day] of dailyRows.entries()) {
         const point = svgElement('circle', {cx:x(index), cy:y(day[key]), r:4, class:'chart-point'});
         point.append(svgElement('title', {}, `${day.date}: ${formatMetric(key,day[key])}`));
-        chart.append(point);
+        target.append(point);
       }
     }
   }
 
+  function highlights(data, organic) {
+    const insights = [];
+    const peak = dailyRows.reduce((highest, day) => !highest || day.visits > highest.visits ? day : highest, null);
+    if (peak?.visits > 0) insights.push({label:'Самый посещаемый день', text:`${prettyDate(peak.date)} · ${format(peak.visits)} визитов`});
+    if (dailyRows.length >= 14) {
+      const sum = group => group.reduce((total, day) => total + day.visits, 0);
+      const current = sum(dailyRows.slice(-7));
+      const previous = sum(dailyRows.slice(-14, -7));
+      if (previous > 0) {
+        const change = 100 * (current / previous - 1);
+        insights.push({
+          label:'Последние 7 дней к предыдущим 7',
+          text:`${change > 0 ? '+' : ''}${formatPercent(change)} по визитам`
+        });
+      }
+    }
+    if (Number.isFinite(organic) && data.totals.visits > 0) {
+      const engine = data.searchEngines?.find(item => item.visits > 0);
+      insights.push({
+        label:'Органический поиск',
+        text:`${formatPercent(100 * organic / data.totals.visits)} всех визитов${engine ? ' · лидирует ' + engine.name : ''}`
+      });
+    }
+    return insights;
+  }
+
+  function renderBars(id, entries, total) {
+    const host = document.getElementById(id);
+    if (!host) return;
+    const items = (entries || []).filter(item => item.visits > 0).slice(0, 5);
+    const largest = items[0]?.visits || 1;
+    host.replaceChildren(...items.map(item => {
+      const track = utmElement('span', 'rink-analytics-bar-track');
+      const fill = utmElement('span', 'rink-analytics-bar-fill');
+      fill.style.width = `${100 * item.visits / largest}%`;
+      track.append(fill);
+      track.setAttribute('aria-hidden', 'true');
+      const row = utmElement('div', 'rink-analytics-bar-row');
+      row.append(utmElement('span', '', item.name), track,
+        utmElement('strong', '', total > 0 ? formatPercent(100 * item.visits / total) : format(item.visits)));
+      return row;
+    }));
+  }
+
   function renderData(data, range, periodKey) {
-      analytics.classList.toggle('metrica-custom', Boolean(range));
+      analytics.classList.toggle('metrica-custom', Boolean(range) && !executive);
       document.getElementById('metrica-visits').textContent = format(data.totals.visits);
       document.getElementById('metrica-users').textContent = format(data.totals.users);
       document.getElementById('metrica-pageviews').textContent = format(data.totals.pageviews);
@@ -189,10 +246,29 @@
       document.getElementById('metrica-bounce').textContent = formatPercent(data.totals.bounceRate);
       document.getElementById('metrica-depth').textContent = formatDecimal(data.totals.pageDepth);
       dailyRows = [...data.rows].sort((a,b) => a.date.localeCompare(b.date));
+      showReports(true);
       renderChart();
-      const organic = Array.isArray(data.sources) ? data.sources.find(item => item.id === 'organic' || /поисков/i.test(item.name)) : null;
-      document.getElementById('metrica-organic').textContent = organic ? format(organic.visits) : '—';
-      document.getElementById('metrica-organic-share').textContent = organic && data.totals.visits ? `${formatPercent(100*organic.visits/data.totals.visits)} всех визитов` : '';
+      const organic = data.organicVisits ?? data.sources?.find(item => item.id === 'organic')?.visits;
+      document.getElementById('metrica-organic').textContent = Number.isFinite(organic) ? format(organic) : '—';
+      document.getElementById('metrica-organic-share').textContent = Number.isFinite(organic) && data.totals.visits
+        ? `${formatPercent(100 * organic / data.totals.visits)} всех визитов` : '';
+      if (executive) {
+        const insights = highlights(data, organic);
+        document.getElementById('metrica-highlights').hidden = !insights.length;
+        document.getElementById('metrica-highlights-list').replaceChildren(...insights.map(({label, text}) => {
+          const item = utmElement('li');
+          item.append(utmElement('span', '', label), utmElement('strong', '', text));
+          return item;
+        }));
+        document.getElementById('metrica-report-range').textContent = `${prettyDate(range.from)} — ${prettyDate(range.to)} ${range.to.slice(0, 4)} г.`;
+        const organicPanel = document.getElementById('metrica-organic-panel');
+        organicPanel.hidden = !dailyRows.some(row => Number.isFinite(row.organic));
+        if (!organicPanel.hidden) renderChart(organicChart, 'organic');
+        renderBars('metrica-source-chart', data.sources, data.totals.visits);
+        renderBars('metrica-engine-chart', data.searchEngines, organic);
+        activeReport = {...data, ...range, organicVisits:organic, rows:dailyRows, insights};
+        exportButton.disabled = false;
+      }
       renderReport('sources', data.sources, item => [item.name,format(item.visits),data.totals.visits ? formatPercent(100*item.visits/data.totals.visits) : '—',formatPercent(item.bounceRate),formatDuration(item.avgDuration)]);
       renderReport('engines', data.searchEngines, item => [item.name,format(item.visits)]);
       renderReport('phrases', data.searchPhrases, item => [item.name,format(item.visits)]);
@@ -205,7 +281,7 @@
         row.append(date);
         for (const key of ['visits','users','pageviews','avgDuration','bounceRate','pageDepth']) {
           const cell = document.createElement('td');
-          cell.textContent = formatMetric(key,day[key]);
+          cell.textContent = Number.isFinite(day[key]) ? formatMetric(key,day[key]) : '—';
           row.append(cell);
         }
         rows.append(row);
@@ -213,8 +289,7 @@
       sampling.hidden = !data.sampled;
       if (data.sampled) sampling.textContent = `Данные рассчитаны по выборке${data.sampleShare ? ` (${Math.round(data.sampleShare * 100)} %)` : ''}.`;
       const updatedAt = new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'}).format(new Date(data.updatedAt));
-      updated.textContent = range ? `${dateLabel(range.from)} — ${dateLabel(range.to)} · Обновлено ${updatedAt}` : `Обновлено ${updatedAt}`;
-      showReports(true);
+      updated.textContent = `Обновлено ${updatedAt}`;
       visiblePeriod = periodKey;
   }
 
@@ -299,11 +374,10 @@
     utmReport.hidden = rows.length === 0;
   }
 
-  async function loadUtm() {
+  async function loadUtm(days = period.value, range) {
     utmRequest?.abort();
     const request = new AbortController();
     utmRequest = request;
-    const days = period.value;
     utmSection.hidden = false;
     utmReport.hidden = true;
     utmStatus.textContent = 'Загрузка меток…';
@@ -312,7 +386,7 @@
       let firstPage;
       const combinations = new Map();
       while (offset) {
-        const response = await fetch(reportUrl(days, {report:'utm', offset}), {
+        const response = await fetch(reportUrl(days, {report:'utm', offset, ...range}), {
           headers:accessHeaders(), cache:'no-store', signal:AbortSignal.any([request.signal, AbortSignal.timeout(22000)])
         });
         if (!response.ok) throw Error(`HTTP ${response.status}`);
@@ -332,15 +406,21 @@
     }
   }
 
+  function ready(data, range) {
+    return data?.counterId === counterId && Array.isArray(data.rows) && data.totals
+      && (!range || (data.from === range.from && data.to === range.to));
+  }
+
   async function load() {
-    const range = period.value === 'custom' ? selectedRange : null;
+    const range = selectedDates();
     if (period.value === 'custom' && !range) return;
     const currentRequest = ++requestId;
-    const days = range ? '90' : period.value;
+    const days = range ? '30' : period.value;
     const periodKey = range ? `${range.from}/${range.to}` : days;
-    if (range) {
+    if (executive) {
       utmRequest?.abort();
       utmSection.hidden = true;
+      utmSection.open = false;
     } else {
       void loadUtm();
     }
@@ -348,45 +428,51 @@
     if (visiblePeriod !== periodKey) {
       showReports(false);
       updated.textContent = '';
+      if (exportButton) {
+        activeReport = null;
+        exportButton.disabled = true;
+        exportStatus.hidden = true;
+        document.getElementById('metrica-report-range').textContent = '';
+      }
     }
     status.hidden = false;
     status.textContent = 'Загрузка данных…';
-    let cached = null;
+    let cached = false;
     try {
-      const snapshot = await loadCache(days);
+      const snapshot = await loadCache(periodKey);
       if (currentRequest !== requestId) return;
-      cached = snapshot && range ? rangeReport(snapshot, range) : snapshot;
-      if (cached) {
-        renderData(cached, range, periodKey);
+      if (ready(snapshot, range)) {
+        renderData(range ? exactReport(snapshot, range) : snapshot, range, periodKey);
+        cached = true;
         status.textContent = 'Показан сохранённый отчёт. Проверяем новые данные…';
       }
-      const response = await fetch(reportUrl(days), {
+      const response = await fetch(reportUrl(days, range), {
         headers:accessHeaders(),
         cache:'no-store',
-        signal:AbortSignal.timeout(18500)
+        signal:AbortSignal.timeout(24000)
       });
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
         if (response.status === 503) throw new Error('Доступ к данным Яндекс Метрики ещё не подключён.');
         if (response.status === 401) throw new Error('Сессия истекла. Обновите страницу и войдите снова.');
         if (error.error === 'No access to Yandex Metrica counter') throw new Error('Нет доступа к счётчику Яндекс Метрики.');
-        throw new Error('Не удалось загрузить общую сводку Яндекс Метрики.');
+        throw new Error('Не удалось загрузить отчёт Яндекс Метрики.');
       }
       const data = await response.json();
       if (currentRequest !== requestId) return;
-      if (data.counterId !== counterId || Number(data.days) !== Number(days) || !Array.isArray(data.rows) || !data.totals) throw new Error('Сервер вернул неполный отчёт.');
-      const report = range ? rangeReport(data, range) : data;
-      if (!report) throw new Error('В выгрузке Метрики отсутствуют данные за часть выбранных дней.');
-      renderData(report, range, periodKey);
+      if (!ready(data, range)) throw new Error('Сервер вернул неполный отчёт за выбранный период.');
+      renderData(range ? exactReport(data, range) : data, range, periodKey);
+      if (executive) utmSection.hidden = false;
       status.hidden = true;
-      await saveCache(days, data);
+      await saveCache(periodKey, data);
     } catch (error) {
       if (currentRequest !== requestId) return;
       if (cached || (visiblePeriod === periodKey && !results.hidden)) {
-        status.textContent = 'Нет связи с сервером аналитики. Показан последний сохранённый отчёт; дата обновления указана выше.';
+        status.textContent = 'Нет связи с сервером аналитики. Показан последний сохранённый отчёт.';
       } else {
         showReports(false);
-        status.textContent = error.name === 'TimeoutError' || error.name === 'TypeError' ? 'Нет связи с сервером аналитики. Для первого открытия отчёта подключитесь к VPN.' : error.message;
+        status.textContent = error.name === 'TimeoutError' || error.name === 'TypeError'
+          ? 'Нет связи с сервером аналитики. Попробуйте обновить данные.' : error.message;
       }
     } finally {
       if (currentRequest === requestId) refresh.disabled = false;
@@ -405,15 +491,14 @@
   }
 
   if (dateRange) {
-    const today = dateFormatter.format(new Date());
-    const todayAsUtc = Date.parse(today);
-    const isoDay = delta => new Date(todayAsUtc + delta * dayMilliseconds).toISOString().slice(0, 10);
-    dateFrom.min = dateTo.min = isoDay(-89);
-    dateFrom.max = dateTo.max = today;
+    const isoDay = moscowDate;
+    dateFrom.min = dateTo.min = '2013-06-19';
+    dateFrom.max = dateTo.max = isoDay(-1);
     const params = new URLSearchParams(location.search);
     dateFrom.value = params.get('from') || isoDay(-2);
     dateTo.value = params.get('to') || isoDay(-1);
     if (dateFrom.validity.valid && dateTo.validity.valid && dateFrom.value <= dateTo.value
+      && Date.parse(dateTo.value) - Date.parse(dateFrom.value) < 366 * dayMilliseconds
       && params.has('from') && params.has('to')) {
       selectedRange = {from:dateFrom.value, to:dateTo.value};
       dateRange.hidden = false;
@@ -427,6 +512,11 @@
       event.preventDefault();
       if (dateFrom.value > dateTo.value) {
         dateTo.setCustomValidity('Конечная дата должна быть не раньше начальной.');
+        dateTo.reportValidity();
+        return;
+      }
+      if (Date.parse(dateTo.value) - Date.parse(dateFrom.value) >= 366 * dayMilliseconds) {
+        dateTo.setCustomValidity('Выберите период не длиннее 366 дней.');
         dateTo.reportValidity();
         return;
       }
@@ -445,6 +535,12 @@
         utmSection.hidden = true;
         updated.textContent = '';
         status.hidden = true;
+        if (exportButton) {
+          activeReport = null;
+          exportButton.disabled = true;
+          exportStatus.hidden = true;
+          document.getElementById('metrica-report-range').textContent = '';
+        }
         refresh.disabled = true;
         selectedRange = null;
         dateFrom.focus();
@@ -454,7 +550,43 @@
     }
     void load();
   });
-  metric.addEventListener('change', renderChart);
+  metric.addEventListener('change', () => renderChart());
+  if (executive) {
+    utmSection.addEventListener('toggle', () => {
+      if (utmSection.open && activeReport) void loadUtm('30', {from:activeReport.from, to:activeReport.to});
+      else utmRequest?.abort();
+    });
+    window.addEventListener('resize', () => {
+      if (results.hidden) return;
+      renderChart();
+      if (!document.getElementById('metrica-organic-panel').hidden) renderChart(organicChart, 'organic');
+    });
+    exportButton.addEventListener('click', async () => {
+      const report = activeReport;
+      if (!report) return;
+      exportButton.disabled = true;
+      exportStatus.hidden = false;
+      exportStatus.textContent = 'Готовим PDF…';
+      try {
+        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=1');
+        const pdf = await downloadAnalytics(report);
+        if (activeReport !== report) return;
+        const url = URL.createObjectURL(pdf);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `Аналитика катка Лужники ${report.from} — ${report.to}.pdf`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        exportStatus.hidden = true;
+      } catch {
+        if (activeReport === report) exportStatus.textContent = 'Не удалось создать PDF. Попробуйте ещё раз.';
+      } finally {
+        if (activeReport === report) exportButton.disabled = false;
+      }
+    });
+  }
   refresh.addEventListener('click', load);
   if (sessionStorage.getItem(passwordKey)) load();
   else document.addEventListener('access-unlocked', load, {once:true});

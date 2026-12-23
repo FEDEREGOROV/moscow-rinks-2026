@@ -10,8 +10,8 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=16" defer></script>
   <link rel="stylesheet" href="styles.css?v=83">
-  <link rel="stylesheet" href="rinks-metrica.css?v=7">
-  <script src="rinks-metrica.js?v=10" defer></script>
+  <link rel="stylesheet" href="rinks-metrica.css?v=8">
+  <script src="rinks-metrica.js?v=11" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="rink-profiles.css?v=1">
   <script>
@@ -21,39 +21,65 @@
 <body>
   <a class="skip" href="#metrica">К аналитике</a>
   <header class="topbar wrap"><span class="site-title">Катки <span>2026/27</span></span><nav aria-label="Разделы"><a href="rinks.html">Каталог</a><a href="analysis.html">Сравнение</a><a href="map.html">На карте</a><a href="promotions.html">Акции</a><a href="reviews.html">Отзывы</a><a href="rinks-metrica.html" aria-current="page">Аналитика</a><a href="rink-voices.html">Что говорят люди</a></nav></header>
-  <main class="wrap" id="metrica">
-    <div class="page-heading"><div><h1>Аналитика катка «Лужники»</h1><p>Посещаемость, поведение и органический поиск · Яндекс Метрика</p></div><span class="metrica-counter">Счётчик 114182652</span></div>
+  <main class="wrap rink-executive" id="metrica">
+    <header class="rink-analytics-hero">
+      <div>
+        <h1>Аналитика катка «Лужники»</h1>
+        <p>Посещаемость и поисковый трафик · <a href="https://katok.luzhniki.ru/" target="_blank" rel="noopener noreferrer">katok.luzhniki.ru</a></p>
+      </div>
+      <button type="button" class="rink-analytics-export" id="metrica-export" disabled>Скачать PDF</button>
+    </header>
     <div class="metrica-controls">
-      <label for="metrica-period">Период <select id="metrica-period"><option value="7">7 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней</option><option value="custom">Выбрать даты</option></select></label>
+      <label for="metrica-period">Период <select id="metrica-period"><option value="season" selected>С 25 ноября</option><option value="7">7 дней</option><option value="30">30 дней</option><option value="90">90 дней</option><option value="custom">Выбрать даты</option></select></label>
       <button type="button" id="metrica-refresh">Обновить</button>
+      <span id="metrica-report-range"></span>
       <span id="metrica-updated"></span>
       <form id="metrica-date-range" class="metrica-date-range" hidden>
         <label for="metrica-date-from">С <input type="date" id="metrica-date-from" required aria-label="Начальная дата"></label>
         <label for="metrica-date-to">По <input type="date" id="metrica-date-to" required aria-label="Конечная дата"></label>
         <button type="submit">Показать</button>
-        <small>Доступны последние 90 дней по Москве</small>
+        <small>До 366 дней, по Москве</small>
       </form>
     </div>
+    <p id="metrica-export-status" class="metrica-status" role="status" hidden></p>
     <p id="metrica-status" class="metrica-status" role="status" aria-live="polite">Загрузка данных…</p>
     <section id="metrica-results" hidden aria-label="Показатели сайта катка">
       <dl class="metrica-totals">
-        <div><dt>Визиты</dt><dd id="metrica-visits"></dd><p>Сеансы посещения</p></div>
-        <div data-metrica-preset-only><dt>Посетители</dt><dd id="metrica-users"></dd><p>Уникальные люди</p></div>
-        <div><dt>Просмотры</dt><dd id="metrica-pageviews"></dd><p>Загрузки страниц</p></div>
-        <div><dt>Время на сайте</dt><dd id="metrica-duration"></dd><p>В среднем за визит</p></div>
-        <div data-metrica-preset-only><dt>Отказы</dt><dd id="metrica-bounce"></dd><p>Доля коротких визитов</p></div>
-        <div data-metrica-preset-only><dt>Глубина просмотра</dt><dd id="metrica-depth"></dd><p>Страниц за визит</p></div>
+        <div><dt>Посетители</dt><dd id="metrica-users"></dd><p>Уникальные за весь период</p></div>
+        <div><dt>Визиты</dt><dd id="metrica-visits"></dd></div>
+        <div><dt>Визиты из поиска</dt><dd id="metrica-organic"></dd><p id="metrica-organic-share"></p></div>
+        <div><dt>Среднее время на сайте</dt><dd id="metrica-duration"></dd></div>
+        <div><dt>Просмотры страниц</dt><dd id="metrica-pageviews"></dd></div>
+        <div><dt>Отказы</dt><dd id="metrica-bounce"></dd></div>
+        <div hidden><dt>Глубина просмотра</dt><dd id="metrica-depth"></dd></div>
       </dl>
+      <section class="rink-analytics-highlights" id="metrica-highlights" aria-labelledby="metrica-highlights-title" hidden>
+        <h2 id="metrica-highlights-title">Главное за период</h2>
+        <ul id="metrica-highlights-list"></ul>
+      </section>
       <details class="metrica-definitions"><summary>Как считаются показатели</summary><div><p><strong>Визиты</strong> — сеансы посещения; один человек может совершить несколько визитов. <strong>Посетители</strong> — уникальные посетители за период. <strong>Просмотры</strong> — просмотры страниц.</p><p><strong>Время на сайте</strong> — средняя длительность визита. <strong>Отказы</strong> — доля визитов с одним просмотром короче 15 секунд. <strong>Глубина</strong> — среднее число просмотренных страниц за визит. <a href="https://yandex.ru/dev/metrika/ru/stat/attrandmetr/dim_all" target="_blank" rel="noopener noreferrer">Определения Яндекс Метрики</a>.</p></div></details>
       <p id="metrica-sampling" class="metrica-note" hidden></p>
       <section class="metrica-chart-panel" aria-labelledby="metrica-chart-heading">
-        <div class="metrica-chart-heading"><div><h2 id="metrica-chart-heading">Динамика по дням</h2><p>Значения Яндекс Метрики за выбранный период</p></div><label for="metrica-metric">Показатель <select id="metrica-metric"><option value="visits">Визиты</option><option value="users">Посетители</option><option value="pageviews">Просмотры</option><option value="avgDuration">Время на сайте</option><option value="bounceRate">Отказы</option><option value="pageDepth">Глубина</option></select></label></div>
+        <div class="metrica-chart-heading"><div><h2 id="metrica-chart-heading">Динамика по дням</h2><p>Значения Яндекс Метрики за выбранный период</p></div><label for="metrica-metric">Показатель <select id="metrica-metric"><option value="users">Посетители</option><option value="visits">Визиты</option><option value="pageviews">Просмотры</option><option value="avgDuration">Время на сайте</option><option value="bounceRate">Отказы</option><option value="pageDepth">Глубина</option></select></label></div>
         <svg id="metrica-chart" class="metrica-chart" viewBox="0 0 900 260" role="img" aria-label="График показателей по дням"></svg>
       </section>
-      <section class="metrica-section" data-metrica-preset-only aria-labelledby="metrica-sources-title"><div class="metrica-section-heading"><div><h2 id="metrica-sources-title">Источники трафика</h2><p>По последнему источнику перехода</p></div><div class="organic-summary"><span>Из поиска</span><strong id="metrica-organic">—</strong><small id="metrica-organic-share"></small></div></div><p class="metrica-empty" id="metrica-sources-empty" hidden></p><div class="table-scroll"><table class="metrica-table" id="metrica-sources-table"><thead><tr><th scope="col">Источник</th><th scope="col">Визиты</th><th scope="col">Доля</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead><tbody id="metrica-sources-rows"></tbody></table></div></section>
+      <section class="metrica-section" aria-labelledby="metrica-sources-title"><div class="metrica-section-heading"><div><h2 id="metrica-sources-title">Источники трафика</h2><p>По последнему источнику перехода</p></div></div><div id="metrica-source-chart" class="rink-analytics-bars"></div><p class="metrica-empty" id="metrica-sources-empty" hidden></p><div class="table-scroll"><table class="metrica-table" id="metrica-sources-table"><thead><tr><th scope="col">Источник</th><th scope="col">Визиты</th><th scope="col">Доля</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead><tbody id="metrica-sources-rows"></tbody></table></div></section>
     </section>
-    <section class="metrica-section" aria-labelledby="metrica-utm-title" id="metrica-utm" hidden>
-      <div class="metrica-section-heading"><div><h2 id="metrica-utm-title">Источники по UTM</h2><p>Визиты по размеченным ссылкам · последний переход</p></div></div>
+    <section id="metrica-details" hidden aria-labelledby="metrica-search-title">
+      <header class="rink-analytics-seo-heading">
+        <h2 id="metrica-search-title">Органический поиск</h2>
+        <p>Переходы по бесплатным результатам поиска</p>
+      </header>
+      <section class="metrica-chart-panel" id="metrica-organic-panel" aria-labelledby="metrica-organic-title" hidden>
+        <div class="metrica-chart-heading"><h2 id="metrica-organic-title">Визиты из поиска по дням</h2></div>
+        <svg id="metrica-organic-trend" class="metrica-chart" role="img"></svg>
+      </section>
+      <div class="metrica-detail-grid"><section class="metrica-section" aria-labelledby="metrica-engines-title"><h2 id="metrica-engines-title">Поисковые системы</h2><div class="rink-analytics-bars" id="metrica-engine-chart"></div><p class="metrica-empty" id="metrica-engines-empty" hidden></p><div class="table-scroll"><table class="metrica-table" id="metrica-engines-table"><thead><tr><th scope="col">Система</th><th scope="col">Визиты</th></tr></thead><tbody id="metrica-engines-rows"></tbody></table></div></section><section class="metrica-section" aria-labelledby="metrica-phrases-title"><h2 id="metrica-phrases-title">Поисковые фразы</h2><p class="metrica-section-intro">Запросы, доступные в Метрике</p><p class="metrica-empty" id="metrica-phrases-empty" hidden></p><div class="table-scroll"><table class="metrica-table" id="metrica-phrases-table"><thead><tr><th scope="col">Фраза</th><th scope="col">Визиты</th></tr></thead><tbody id="metrica-phrases-rows"></tbody></table></div></section></div>
+      <section class="metrica-section" aria-labelledby="metrica-entrances-title"><div class="metrica-section-heading"><div><h2 id="metrica-entrances-title">Страницы входа из поиска</h2><p>Страницы, с которых начался визит после перехода из поисковой системы</p></div></div><p class="metrica-empty" id="metrica-entrances-empty" hidden></p><div class="table-scroll"><table class="metrica-table" id="metrica-entrances-table"><thead><tr><th scope="col">Путь страницы</th><th scope="col">Визиты</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead><tbody id="metrica-entrances-rows"></tbody></table></div></section>
+      <details class="metrica-section rink-analytics-details"><summary>Показатели по дням</summary><div class="table-scroll"><table class="metrica-table"><thead><tr><th scope="col">Дата</th><th scope="col">Визиты</th><th scope="col">Посетители</th><th scope="col">Просмотры</th><th scope="col">Время</th><th scope="col">Отказы</th><th scope="col">Глубина</th></tr></thead><tbody id="metrica-rows"></tbody></table></div></details>
+    </section>
+    <details class="metrica-section rink-analytics-details" id="metrica-utm" hidden>
+      <summary>Источники по UTM</summary>
       <p id="metrica-utm-status" class="metrica-empty" role="status">Загрузка меток…</p>
       <div id="metrica-utm-report" class="utm-report" hidden>
         <dl class="utm-totals">
@@ -64,12 +90,7 @@
         <div class="utm-list-heading"><h3>Откуда пришли</h3><span>Выберите источник, чтобы увидеть его кампании</span></div>
         <div id="utm-source-list" class="utm-source-list"></div>
       </div>
-    </section>
-    <section id="metrica-details" hidden aria-label="Детальные отчёты по трафику">
-      <div class="metrica-detail-grid" data-metrica-preset-only><section class="metrica-section" aria-labelledby="metrica-engines-title"><h2 id="metrica-engines-title">Поисковые системы</h2><p class="metrica-section-intro">Визиты из органического поиска</p><p class="metrica-empty" id="metrica-engines-empty" hidden></p><div class="table-scroll"><table class="metrica-table" id="metrica-engines-table"><thead><tr><th scope="col">Система</th><th scope="col">Визиты</th></tr></thead><tbody id="metrica-engines-rows"></tbody></table></div></section><section class="metrica-section" aria-labelledby="metrica-phrases-title"><h2 id="metrica-phrases-title">Поисковые фразы</h2><p class="metrica-section-intro">Запросы, доступные в Метрике</p><p class="metrica-empty" id="metrica-phrases-empty" hidden></p><div class="table-scroll"><table class="metrica-table" id="metrica-phrases-table"><thead><tr><th scope="col">Фраза</th><th scope="col">Визиты</th></tr></thead><tbody id="metrica-phrases-rows"></tbody></table></div></section></div>
-      <section class="metrica-section" data-metrica-preset-only aria-labelledby="metrica-entrances-title"><div class="metrica-section-heading"><div><h2 id="metrica-entrances-title">Страницы входа из поиска</h2><p>Страницы, с которых начался визит после перехода из поисковой системы</p></div></div><p class="metrica-empty" id="metrica-entrances-empty" hidden></p><div class="table-scroll"><table class="metrica-table" id="metrica-entrances-table"><thead><tr><th scope="col">Путь страницы</th><th scope="col">Визиты</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead><tbody id="metrica-entrances-rows"></tbody></table></div></section>
-      <section class="metrica-section" aria-labelledby="metrica-daily-title"><h2 id="metrica-daily-title">По дням</h2><div class="table-scroll"><table class="metrica-table"><thead><tr><th scope="col">Дата</th><th scope="col">Визиты</th><th scope="col">Посетители</th><th scope="col">Просмотры</th><th scope="col">Время</th><th scope="col">Отказы</th><th scope="col">Глубина</th></tr></thead><tbody id="metrica-rows"></tbody></table></div></section>
-    </section>
+    </details>
   </main>
 </body>
 </html>
