@@ -168,9 +168,6 @@
 .rink-analytics-area { fill:#e1f2f1; }
 .rink-executive #metrica-organic-trend .chart-line { stroke:#3a7768; }
 .rink-executive #metrica-organic-trend .chart-point { fill:#3a7768; }
-.rink-analytics-seo-heading { margin:24px 0 10px; padding-left:12px; border-left:3px solid #178274; }
-.rink-analytics-seo-heading h2 { margin:0 0 3px; color:#173b4e; font-size:23px; }
-.rink-analytics-seo-heading p { margin:0; color:#526e7c; font-size:13px; }
 .rink-executive .metrica-section .metrica-table :is(th,td) { padding:11px 15px; vertical-align:middle; }
 .rink-executive .metrica-section .metrica-table thead th { white-space:normal; }
 .rink-executive .metrica-section .metrica-table td:not(:first-child) { white-space:nowrap; }
