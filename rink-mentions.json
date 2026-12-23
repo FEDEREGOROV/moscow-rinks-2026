@@ -1,8 +1,19 @@
 {
-  "updatedAt": "2026-12-23T17:46:45Z",
+  "updatedAt": "2026-12-23T18:02:27Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://max.ru/magnit_cosmetic/AaKjpTljQiQ",
+          "date": "2026-12-23T19:04:04+03:00",
+          "source": "Новости Магнит Косметик",
+          "sentiment": "positive",
+          "id": "5f9e14c0997caab6dcec",
+          "title": "М.Косметик А вы уже забрали скидки и товары за 1 ₽? Нет? «Бе-е-е-гом за подарками»! В приложении «Магнит: акции и доставка» мы собрали всё для того, чтобы декабрь стал самым щедрым месяцем: ваши итоги года, адвент-календ…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/magnit_cosmetic/"
+        },
         {
           "url": "https://vk.ru/wall-154085847_36649892",
           "date": "2026-12-23T19:00:02+03:00",
@@ -80,6 +91,17 @@
             "comments": 4
           },
           "description": "Знаем, где искать новогоднее настроение 🎄\n\nМаш Милаш @mash_milash_hub вышла на лёд, чтобы поймать праздничное настроение вместе с гостями — и вот что из этого получилось 😍\n\nСмотрите ролик, заряжайтесь атмосферой и приходите кататься: впереди целый сезон событий и музыки на мультимедийном Катке «Лужники»!\n\n⛸ Билеты — на сайте по ссылке в шапке профиля"
+        },
+        {
+          "url": "https://max.ru/luzhniki_life/AaKjJU8AMKo",
+          "date": "2026-12-23T16:44:20+03:00",
+          "source": "Лужники",
+          "sentiment": "neutral",
+          "id": "7e1109d0c2ce7e1f6dc8",
+          "title": "Знаем, где искать новогоднее настроение 🎄 Маш Милаш вышла на лёд, чтобы поймать праздничное настроение вместе с гостями — и вот что из этого получилось 😍 Смотрите ролик, заряжайтесь атмосферой и приходите кататься: впере…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/luzhniki_life/"
         },
         {
           "url": "https://t.me/goonweekend/6666",
@@ -1005,6 +1027,17 @@
             "views": 731,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://max.ru/MoscowSport/AaKdf21ZMLg",
+          "date": "2026-12-22T14:25:03+03:00",
+          "source": "Московский спорт",
+          "sentiment": "neutral",
+          "id": "ee4482f36249c2e50a0e",
+          "title": "Хоккейная Москва 🏒️ Сегодня в столице регулярно играют в хоккей больше 51 тысячи детей и взрослых. Для занятий доступно около 1,3 тыс. сезонных катков, а секции открыты почти в каждом округе. Хоккей — по-настоящему народ…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/moscowsport/"
         },
         {
           "url": "https://www.mskagency.ru/materials/3580276",
@@ -16545,6 +16578,17 @@
           }
         },
         {
+          "url": "https://max.ru/tvcmoscow/AaKjHSWeads",
+          "date": "2026-12-23T16:35:26+03:00",
+          "source": "Москва. Город новостей",
+          "sentiment": "neutral",
+          "id": "65b656d8867224c9793c",
+          "title": "Послушать любимые песни можно будет прямо на Театральном катке в парке Горького! Чтобы принять участие, необходимо до 18:00 28 декабря добавить на специальном сайте любимые новогодние песни и композиции. Праздничный «Нар…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/tvcmoscow/"
+        },
+        {
           "url": "https://t.me/tvcmoscow/39908",
           "date": "2026-12-23T16:35:25+03:00",
           "source": "Москва. Город новостей · Telegram @tvcmoscow",
@@ -16968,6 +17012,17 @@
             "views": 8110,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://max.ru/moskvamir_24/AaKhVVMYKFE",
+          "date": "2026-12-23T08:17:33+03:00",
+          "source": "Новости Москвы Мир24",
+          "sentiment": "neutral",
+          "id": "eb3ad727f3f846d9b91b",
+          "title": "📢 КРАТКО | 23 декабря ✓ В Москве продолжается оттепель. На ночь синоптики прогнозировали от 0 до +2 °C, днём ожидается от +1 до +3 °C. Будет облачно, южный ветер усилится до 6–11 м/с. В Подмосковье местами пройдёт неболь…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/moskvamir_24/"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdDB0X3M5b0RzVjR5OW5YOGNzTmVxTk9NNlVuMWx6aVNwZ0FpaUJ0WFFZQjBtSk5fUWpFSlZtNXA3MlhVZmwySThQMm5MdE1OeGNTVjVNWWJZbTZWUlh5dUNEb19ubEJZZmwwdEZPTkZvSkRNdk9BTENWYTRyRnB4UHBzTDBfSldNX3RR?oc=5",
@@ -29361,6 +29416,17 @@
           }
         },
         {
+          "url": "https://max.ru/Moscow_school/AaKiil0XQTE",
+          "date": "2026-12-23T13:55:06+03:00",
+          "source": "Московское образование",
+          "sentiment": "positive",
+          "id": "13796687cd868da16df8",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/moscow_school/"
+        },
+        {
           "url": "https://max.ru/vdnh_moscow/AaKiilpnIxA",
           "date": "2026-12-23T13:55:05+03:00",
           "source": "ВДНХ",
@@ -29381,6 +29447,17 @@
           "platform": "sites",
           "via": "Останкинские Ведомости RSS",
           "sourceUrl": "https://gazeta-ostankino.ru/"
+        },
+        {
+          "url": "https://max.ru/ksenia_finance/AaKicjP_NvA",
+          "date": "2026-12-23T13:28:43+03:00",
+          "source": "Ksenia_finance",
+          "sentiment": "neutral",
+          "id": "3fd90f9cd86fade6bcfb",
+          "title": "Какие планы на каникулы? Я по себе знаю: это сейчас кажется, что план один - десять дней лежать у телека и подъедать новогодние салаты 😁 но в реальности лично мне очень быстро захочется движухи! Появится желание пойти на…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/ksenia_finance/"
         },
         {
           "url": "https://t.me/ksenia_finance/6065",
@@ -30009,6 +30086,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://max.ru/gluboko2014/AaKc4ZaLK3s",
+          "date": "2026-12-22T11:32:39+03:00",
+          "source": "Глубоко скидки ,отзывы, разумная экономия",
+          "sentiment": "positive",
+          "id": "deeeac92e011c53c59ce",
+          "title": "Как ВЫГОДНО купить билеты на каток? А я знаю! И сейчас вам расскажу, а вы поделитесь этой информацией со своими друзьями! Ведь у многих в планах на новогодние праздники фигурирует каток, горнолыжная или тюбинговая трасса…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/gluboko2014/"
         },
         {
           "url": "https://max.ru/moscowaffiche/AaKc37A1QdY",
