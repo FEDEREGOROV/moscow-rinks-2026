@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T02:11:01Z",
+  "updatedAt": "2026-12-23T02:17:19Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -41134,6 +41134,17 @@
           "sourceUrl": "https://max.ru/moscowplan/"
         },
         {
+          "url": "https://max.ru/polozovs1/AaJ_rGHFYcU",
+          "date": "2026-12-16T19:25:33+03:00",
+          "source": "Полозов|LIVE",
+          "sentiment": "neutral",
+          "id": "e2e689c4368238e816ce",
+          "title": "Место встречи – ГУМ-каток! К концу года количество рабочих встреч и совещаний традиционно растёт. Среди множества предновогодних мероприятий особенно выделяется ставшее уже традицией катание на коньках прямо на Красной п…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/polozovs1/"
+        },
+        {
           "url": "https://t.me/ogomoscow/15943",
           "date": "2026-12-16T19:18:23+03:00",
           "source": "Москва не спит • Афиша, новости · Telegram @ogomoscow",
@@ -47629,6 +47640,17 @@
           "sourceUrl": "https://mos.news"
         },
         {
+          "url": "https://max.ru/navkashow/AaIjG1ZAfg0",
+          "date": "2026-11-28T20:02:03+03:00",
+          "source": "Navka Show",
+          "sentiment": "neutral",
+          "id": "b4afadb96b57c55173e6",
+          "title": "XXI СЕЗОН ГУМ-КАТКА ОТКРЫТ! ГУМ-каток. Красная площадь. «Орфей и Эвридика» @navkashow",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/navkashow/"
+        },
+        {
           "url": "https://t.me/moskvaz/26414",
           "date": "2026-11-28T20:01:22+03:00",
           "source": "МоскваДА | Новости Москвы · Telegram @moskvaz",
@@ -47642,6 +47664,17 @@
             "views": 5020,
             "reactions": 62
           }
+        },
+        {
+          "url": "https://max.ru/navkashow/AaIijy-gaqU",
+          "date": "2026-11-28T17:28:58+03:00",
+          "source": "Navka Show",
+          "sentiment": "neutral",
+          "id": "2c666facbb15d24eacc7",
+          "title": "ОТКРЫТИЕ ГУМ-КАТКА УЖЕ СКОРО! Уже покажем фрагменты новогодней премьеры! @navkashow",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/navkashow/"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPUThJNi10M2U2TXpoN0ExbklCaHhBYk9NMHczcWN5cmJSTzdFbFRQd3B5OExtZWtmMy1hbk5FcGhtSnhGTHR6NnU2enRuZjZWMkFVdy10RUlBZmVsbTQ1TWhmeDJUOHZub3pJcFNZcjBNakNqQTdscFZobEpRR1FYVmRLLUIzQ2Rkdk9OeWkzV014YUVZWDlmZ1RiV05zdThDUno0WERieUpjSDFoZzREQTRRTGpwbF9LdDJ3ajFGVkJESTZGMWVoTml6RQ?oc=5",
