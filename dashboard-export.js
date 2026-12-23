@@ -1,4 +1,4 @@
-import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=1';
+import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=2';
 
 const number = new Intl.NumberFormat('ru-RU');
 const monthName = new Intl.DateTimeFormat('ru-RU', {timeZone: 'UTC', month: 'short'});
@@ -188,7 +188,7 @@ function addReport(blocks, heading, period, headers, fields, summary, days, {fal
 
 function makeReport({period, createdAt, traffic, rinks, comparisonSources}, emblem) {
   const blocks = [
-    {type: 'hero', text: title, period, generated: 'Сформировано ' + stamp.format(new Date(createdAt)), emblem},
+    {type: 'hero', text: title, period, generated: 'Сформировано ' + stamp.format(new Date(createdAt)), emblem, compact: true},
     {type: 'section', text: 'Сравнение катков'},
     {type: 'section', text: 'Новости', period},
     {type: 'note', text: comparisonSources.news},
@@ -255,16 +255,21 @@ export async function exportWordBlocks(blocks, documentTitle = title) {
 
   function banner(block) {
     const hero = block.type === 'hero';
+    const compactHero = hero && block.compact;
     const verticalPadding = block.compact ? 65 : 135;
-    const children = [paragraph([run(block.text, {size: hero ? 38 : block.compact ? 25 : 28, bold: true, color: hero ? 'FFFFFF' : theme.heading})], {
-      heading: hero ? HeadingLevel.TITLE : HeadingLevel.HEADING_1, keepNext: true, spacing: {after: 30}
+    const titleSize = hero ? (compactHero ? 32 : 38) : (block.compact ? 25 : 28);
+    const children = [paragraph([run(block.text, {size: titleSize, bold: true, color: hero ? 'FFFFFF' : theme.heading})], {
+      heading: hero ? HeadingLevel.TITLE : HeadingLevel.HEADING_1, keepNext: true, spacing: {after: compactHero ? 16 : 30}
     })];
     if (hero) children.push(
-      paragraph([run(block.period, {size: 22, color: 'E2EDF2'})], {spacing: {after: 35}, keepNext: true}),
+      paragraph([run(block.period, {size: compactHero ? 19 : 22, color: 'E2EDF2'})], {
+        spacing: {after: compactHero ? 20 : 35}, keepNext: true
+      }),
       paragraph([run(block.generated, {size: 18, color: 'C1D9E3'})], {spacing: {after: 0}})
     );
     const fill = hero ? theme.hero : theme.pale;
-    const emblemColumn = 1140;
+    const emblemSize = compactHero ? 48 : 60;
+    const emblemColumn = emblemSize * 15 + 240;
     const widths = block.emblem ? [emblemColumn, fullWidth - emblemColumn] : [fullWidth];
     const cells = [new TableCell({
       width: {size: widths.at(-1), type: WidthType.DXA}, shading: {fill}, children
@@ -274,7 +279,7 @@ export async function exportWordBlocks(blocks, documentTitle = title) {
       cells.unshift(new TableCell({
         width: {size: emblemColumn, type: WidthType.DXA}, shading: {fill},
         verticalAlign: VerticalAlign.TOP, margins: {left:180, right:0, top:verticalPadding, bottom:verticalPadding},
-        children: [paragraph([png(block.emblem, 60, 60, {name:title, title, description:title})], {spacing: {after: 0}})]
+        children: [paragraph([png(block.emblem, emblemSize, emblemSize, {name:title, title, description:title})], {spacing: {after: 0}})]
       }));
     }
     return new Table({
@@ -481,16 +486,18 @@ async function pdf(blocks) {
 
   function banner(block) {
     const hero = block.type === 'hero';
-    const verticalPadding = block.compact ? 5 : 9;
-    const stack = [{text: block.text, fontSize: hero ? 23 : block.compact ? 15 : 17, bold: true, color: hero ? '#fff' : '#' + theme.heading}];
+    const compactHero = hero && block.compact;
+    const verticalPadding = compactHero ? 6 : block.compact ? 5 : 9;
+    const titleSize = hero ? (compactHero ? 17 : 23) : (block.compact ? 15 : 17);
+    const stack = [{text: block.text, fontSize: titleSize, bold: true, color: hero ? '#fff' : '#' + theme.heading}];
     if (hero) stack.push(
-      {text: block.period, fontSize: 12, color: '#E2EDF2', margin: [0, 4, 0, 0]},
-      {text: block.generated, color: '#C1D9E3', fontSize: 9, margin: [0, 3, 0, 0]}
+      {text: block.period, fontSize: compactHero ? 10 : 12, color: '#E2EDF2', margin: [0, compactHero ? 2 : 4, 0, 0]},
+      {text: block.generated, color: '#C1D9E3', fontSize: 9, margin: [0, compactHero ? 1 : 3, 0, 0]}
     );
     return {
       layout: {hLineWidth: () => 0, vLineWidth: () => 0, paddingTop: () => verticalPadding, paddingBottom: () => verticalPadding,
         paddingLeft: () => 11, paddingRight: () => 11},
-      table: {widths: ['*'], body: [[{...pdfHeadingContent(stack, block.emblem), fillColor: '#' + (hero ? theme.hero : theme.pale)}]]},
+      table: {widths: ['*'], body: [[{...pdfHeadingContent(stack, block.emblem, compactHero ? 36 : 48), fillColor: '#' + (hero ? theme.hero : theme.pale)}]]},
       ...(hero ? {} : {pageBreak: 'before'})
     };
   }

@@ -555,7 +555,7 @@
         };
       },
       async download(report, format) {
-        const {exportReport} = await import('./dashboard-export.js?v=10');
+        const {exportReport} = await import('./dashboard-export.js?v=11');
         return {
           file: await exportReport(report, format),
           filename: `Отчёт по каткам ${report.range.from} — ${report.range.to}.${format}`

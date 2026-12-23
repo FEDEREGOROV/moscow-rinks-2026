@@ -1,4 +1,4 @@
-import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=1';
+import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=2';
 
 const ink = '#17364b';
 const muted = '#4d6979';
@@ -73,16 +73,16 @@ function table(headers, rows, widths, layout = tableLayout) {
 
 function hero(title, period, subtitle, emblem) {
   const stack = [
-    {text:title,bold:true,fontSize:21,color:'#ffffff'},
-    {text:period,color:'#e2eff1',fontSize:11,margin:[0,4,0,0]},
-    {text:subtitle,color:'#cff0ef',fontSize:9,margin:[0,3,0,0]}
+    {text:title,bold:true,fontSize:17,color:'#ffffff'},
+    {text:period,color:'#e2eff1',fontSize:10,margin:[0,2,0,0]},
+    {text:subtitle,color:'#cff0ef',fontSize:9,margin:[0,1,0,0]}
   ];
   return {
     layout:{
       hLineWidth:() => 0, vLineWidth:() => 0, paddingLeft:() => 14, paddingRight:() => 14,
-      paddingTop:() => 10, paddingBottom:() => 10
+      paddingTop:() => 6, paddingBottom:() => 6
     },
-    table:{widths:['*'], body:[[{fillColor:'#123d50', ...pdfHeadingContent(stack, emblem)}]]}
+    table:{widths:['*'], body:[[{fillColor:'#123d50', ...pdfHeadingContent(stack, emblem, 36)}]]}
   };
 }
 
@@ -206,12 +206,21 @@ function metricsGrid(rows) {
   };
 }
 
+const channelLabels = new Map([
+  ['Переходы из поисковых систем', 'Поиск (обычная выдача Яндекса, Google и др.)'],
+  ['Переходы по рекламе', 'Реклама (платные объявления)'],
+  ['Прямые заходы', 'Прямые заходы (адрес, закладки или неизвестный источник)'],
+  ['Переходы по ссылкам на сайтах', 'Ссылки на других сайтах'],
+  ['Внутренние переходы', 'Внутренние переходы (возврат после паузы)']
+]);
+
 function reportTables(report, formatShare) {
   return {
     sources: {
-      headers:['Канал','Визиты','Доля визитов','Доля отказов','Среднее время'],
+      headers:['Источник визита','Визиты','Доля всех визитов','Доля отказов','Среднее время'],
       rows:report.sources?.slice(0,7).map(row => [
-        row.name, number(row.visits), formatShare(row.visits, report.totals.visits), percent(row.bounceRate), duration(row.avgDuration)
+        channelLabels.get(row.name) ?? row.name, number(row.visits), formatShare(row.visits, report.totals.visits),
+        percent(row.bounceRate), duration(row.avgDuration)
       ]) ?? null
     },
     engines: {
@@ -223,12 +232,6 @@ function reportTables(report, formatShare) {
     phrases: {
       headers:['Фраза','Визиты'],
       rows:report.searchPhrases?.slice(0,5).map(row => [row.name, number(row.visits)]) ?? null
-    },
-    entrances: {
-      headers:['Страница','Визиты','Доля отказов','Среднее время'],
-      rows:report.organicEntrances?.slice(0,5).map(row => [
-        row.name === '/' ? 'Главная страница (/)' : row.name, number(row.visits), percent(row.bounceRate), duration(row.avgDuration)
-      ]) ?? null
     }
   };
 }
@@ -239,8 +242,8 @@ const metricExample = 'Пример. Один человек зашёл утро
 const sampledNote = 'Часть показателей рассчитана по выборке Метрики.';
 
 async function wordReport(report, cards, {period, source, visitors, organic, emblem}) {
-  const {exportWordBlocks} = await import('./dashboard-export.js?v=10');
-  const {sources, engines, phrases, entrances} = reportTables(report, (value, total) => shareText(shareRatio(value, total)));
+  const {exportWordBlocks} = await import('./dashboard-export.js?v=11');
+  const {sources, engines, phrases} = reportTables(report, (value, total) => shareText(shareRatio(value, total)));
   const heading = text => ({type:'section', text, compact:true});
   const chart = plot => plot.image ? {type:'chart', dataUrl:plot.image, width:chartWidth, height:chartHeight, compact:true}
     : {type:'note', text:plot.text};
@@ -248,17 +251,16 @@ async function wordReport(report, cards, {period, source, visitors, organic, emb
     ? {type:'table', compact:true, weights, ...tableData}
     : {type:'note', text:emptyTableText(tableData.rows)};
   return exportWordBlocks([
-    {type:'hero', text:title, period, generated:source, emblem},
+    {type:'hero', text:title, period, generated:source, emblem, compact:true},
     {type:'metrics', rows:cards},
     {type:'note', text:metricExample},
     heading('Посетители по дням'), chart(visitors),
-    heading('Откуда приходят на сайт'), dataTable(sources, [42,12,14,15,17]),
+    heading('Откуда приходят на сайт'), dataTable(sources, [46,11,14,14,15]),
     ...(report.sampled ? [{type:'note', text:sampledNote}] : []),
-    {type:'hero', text:'Переходы из поиска', period, generated:searchSubtitle, pageBreakBefore:true},
+    {type:'hero', text:'Переходы из поиска', period, generated:searchSubtitle, compact:true, pageBreakBefore:true},
     heading('Визиты из поиска по дням'), chart(organic),
     heading('Поисковые системы'), dataTable(engines, [50,20,30]),
-    heading('Поисковые фразы'), dataTable(phrases, [70,30]),
-    heading('Страницы входа из поиска'), dataTable(entrances, [58,12,14,16])
+    heading('Поисковые фразы'), dataTable(phrases, [70,30])
   ], title);
 }
 
@@ -280,14 +282,14 @@ export async function downloadAnalytics(report, metricHelp, format) {
     normal:'Roboto-Regular.ttf', bold:'Roboto-Medium.ttf',
     italics:'Roboto-Regular.ttf', bolditalics:'Roboto-Medium.ttf'
   }});
-  const {sources, engines, phrases, entrances} = reportTables(report, share);
+  const {sources, engines, phrases} = reportTables(report, share);
   const content = [
     hero(title, period, source, emblem),
     metricsGrid(cards),
     note(metricExample),
     compactSection('Посетители по дням'), visitors,
     compactSection('Откуда приходят на сайт'),
-    table(sources.headers, sources.rows, ['*',83,156,83,104], {...tableLayout,paddingTop:() => 2,paddingBottom:() => 2}),
+    table(sources.headers, sources.rows, ['*',75,145,78,94], {...tableLayout,paddingTop:() => 2,paddingBottom:() => 2}),
     ...(report.sampled ? [note(sampledNote)] : []),
     {pageBreak:'before', stack:[hero('Переходы из поиска', period, searchSubtitle)]},
     compactSection('Визиты из поиска по дням'), organic,
@@ -300,9 +302,7 @@ export async function downloadAnalytics(report, metricHelp, format) {
         compactSection('Поисковые фразы'),
         table(phrases.headers, phrases.rows, ['*',61], compactLayout)
       ]}
-    ], columnGap:14},
-    compactSection('Страницы входа из поиска'),
-    table(entrances.headers, entrances.rows, ['*',100,90,120], compactLayout)
+    ], columnGap:14}
   ];
   const document = pdfMake.createPdf({
     info:{title}, pageSize:'A4', pageOrientation:'landscape',

@@ -19,8 +19,8 @@ export function loadReportEmblem() {
   return emblem;
 }
 
-export function pdfHeadingContent(stack, emblem) {
+export function pdfHeadingContent(stack, emblem, width) {
   return emblem
-    ? {columns:[{image:emblem, width:48}, {stack}], columnGap:11}
+    ? {columns:[{image:emblem, width}, {stack}], columnGap:11}
     : {stack};
 }
