@@ -143,8 +143,9 @@ function lineChart(rows, metric, color, height) {
       ctx.fillStyle = ink;
       ctx.fillText(label, px, py - 8);
     }
-    ctx.font = '10px Arial';
-    ctx.fillStyle = muted;
+    const weekend = [0,6].includes(new Date(date + 'T12:00:00Z').getUTCDay());
+    ctx.font = weekend ? 'bold 10px Arial' : '10px Arial';
+    ctx.fillStyle = weekend ? '#a53337' : muted;
     ctx.fillText(date.slice(8, 10) + '.' + date.slice(5, 7), px, bottom + 12);
   }
   return {image:canvas.toDataURL('image/png'), width:pdfWidth};
@@ -188,18 +189,12 @@ export async function downloadAnalytics(report, metricHelp) {
     hero('Аналитика сайта катка «Лужники»', period, source),
     totalsBand(report, metricHelp),
     note('Пример. Один человек зашёл утром, открыл три страницы, вечером вернулся и открыл ещё одну. Это 1 посетитель, 2 визита и 4 просмотра.'),
-    ...(report.insights.length ? [
-      section('Главное за период'),
-      {columns:report.insights.map(({label,text}) => ({
-        stack:[{text:label,color:muted,fontSize:9},{text,bold:true,fontSize:10,margin:[0,2,0,0]}]
-      })), columnGap:12}
-    ] : []),
     section('Посетители по дням'), lineChart(report.rows, 'users', accent, 114),
     section('Откуда приходят на сайт'),
     table(['Канал','Визиты','Доля визитов','Доля отказов','Среднее время'],
       report.sources?.slice(0,7).map(row => [row.name,number(row.visits),share(row.visits,totals.visits),percent(row.bounceRate),duration(row.avgDuration)]) ?? null,
       ['*',83,156,83,104], {...tableLayout,paddingTop:() => 2,paddingBottom:() => 2}),
-    note('Посетители в сводке считаются за весь период. Доля источника показывает его вклад в общее число визитов.'
+    note('Посетители в сводке считаются за весь период.'
       + (report.sampled ? ' Часть показателей рассчитана по выборке Метрики.' : '')),
     {pageBreak:'before', stack:[hero('Переходы из поиска', period, 'Переходы по обычным результатам поиска. Поисковая реклама учитывается отдельно.')]},
     compactSection('Визиты из поиска по дням'), lineChart(report.rows, 'organic', organicColor, 114),
@@ -213,8 +208,7 @@ export async function downloadAnalytics(report, metricHelp) {
       {width:'*', stack:[
         compactSection('Поисковые фразы'),
         table(['Фраза','Визиты'],
-          report.searchPhrases?.slice(0,5).map(row => [row.name,number(row.visits)]) ?? null,['*',61], compactLayout),
-        note('Метрика показывает доступные ей фразы.')
+          report.searchPhrases?.slice(0,5).map(row => [row.name,number(row.visits)]) ?? null,['*',61], compactLayout)
       ]}
     ], columnGap:14},
     compactSection('Страницы входа из поиска'),

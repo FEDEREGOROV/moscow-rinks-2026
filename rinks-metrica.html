@@ -10,8 +10,8 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=16" defer></script>
   <link rel="stylesheet" href="styles.css?v=83">
-  <link rel="stylesheet" href="rinks-metrica.css?v=11">
-  <script src="rinks-metrica.js?v=14" defer></script>
+  <link rel="stylesheet" href="rinks-metrica.css?v=12">
+  <script src="rinks-metrica.js?v=15" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="rink-profiles.css?v=1">
   <script>
@@ -53,18 +53,6 @@
         <div><dt>Доля отказов</dt><dd id="metrica-bounce"></dd><dd class="metrica-metric-explanation" data-metrica-explains="bounceRate"></dd></div>
         <div hidden><dt>Глубина просмотра</dt><dd id="metrica-depth"></dd></div>
       </dl>
-      <section class="rink-analytics-highlights" id="metrica-highlights" aria-labelledby="metrica-highlights-title" hidden>
-        <h2 id="metrica-highlights-title">Главное за период</h2>
-        <ul id="metrica-highlights-list"></ul>
-      </section>
-      <details class="metrica-definitions">
-        <summary>Как читать показатели</summary>
-        <div>
-          <p>Если один человек зашёл утром, открыл три страницы, а вечером вернулся и открыл ещё одну, это <strong>1 посетитель, 2 визита и 4 просмотра</strong>.</p>
-          <p>За весь период Метрика учитывает каждого распознанного посетителя один раз. В дневном графике он учитывается в каждый день, когда заходил на сайт.</p>
-          <p><strong>Отказ</strong> — визит, который длился меньше заданного времени (обычно 15 секунд) и включал не больше одного просмотра. Сайт может передать Метрике дополнительный сигнал, который исключит такой визит из отказов. <a href="https://yandex.ru/support/metrica/ru/general/glossary" target="_blank" rel="noopener noreferrer">Справочник Яндекс Метрики</a>.</p>
-        </div>
-      </details>
       <p id="metrica-sampling" class="metrica-note" hidden></p>
       <section class="metrica-chart-panel" aria-labelledby="metrica-chart-heading">
         <div class="metrica-chart-heading">
@@ -72,13 +60,12 @@
           <label for="metrica-metric">На графике <select id="metrica-metric"><option value="users">Посетители</option><option value="visits">Визиты</option><option value="pageviews">Просмотры страниц</option><option value="avgDuration">Среднее время</option><option value="bounceRate">Доля отказов</option><option value="pageDepth">Страниц за визит</option></select></label>
         </div>
         <div class="metrica-chart-scroll" tabindex="-1">
-          <svg id="metrica-chart" class="metrica-chart" viewBox="0 0 900 260" role="img" aria-label="График показателей по дням" aria-describedby="metrica-chart-instructions" tabindex="0"></svg>
+          <svg id="metrica-chart" class="metrica-chart" viewBox="0 0 900 260" role="img" aria-label="График показателей по дням" aria-keyshortcuts="ArrowLeft ArrowRight Home End" tabindex="0"></svg>
         </div>
         <span class="metrica-chart-announcement" role="status" data-chart-announcement></span>
         <p class="metrica-chart-instructions" data-chart-scroll-hint hidden>Прокрутите график в сторону, чтобы увидеть все даты.</p>
-        <p class="metrica-chart-instructions" id="metrica-chart-instructions">Нажмите на дату или точку, чтобы выделить день. <span class="metrica-keyboard-hint">На клавиатуре используйте стрелки.</span></p>
       </section>
-      <section class="metrica-section" aria-labelledby="metrica-sources-title"><div class="metrica-section-heading"><div><h2 id="metrica-sources-title">Откуда приходят на сайт</h2><p>Каждый визит отнесён к одному источнику перехода. Доля показывает, сколько визитов он принёс из общего числа.</p></div></div><p class="metrica-empty" id="metrica-sources-empty" hidden></p><div class="table-scroll"><table class="metrica-table metrica-share-table" id="metrica-sources-table"><thead><tr><th scope="col">Источник</th><th scope="col">Визиты</th><th scope="col">Доля визитов</th><th scope="col">Доля отказов</th><th scope="col">Среднее время</th></tr></thead><tbody id="metrica-sources-rows"></tbody></table></div></section>
+      <section class="metrica-section" aria-labelledby="metrica-sources-title"><div class="metrica-section-heading"><div><h2 id="metrica-sources-title">Откуда приходят на сайт</h2></div></div><p class="metrica-empty" id="metrica-sources-empty" hidden></p><div class="table-scroll"><table class="metrica-table metrica-share-table" id="metrica-sources-table"><thead><tr><th scope="col">Источник</th><th scope="col">Визиты</th><th scope="col">Доля визитов</th><th scope="col">Доля отказов</th><th scope="col">Среднее время</th></tr></thead><tbody id="metrica-sources-rows"></tbody></table></div></section>
     </section>
     <section id="metrica-details" hidden aria-labelledby="metrica-search-title">
       <header class="rink-analytics-seo-heading">
@@ -88,7 +75,7 @@
       <section class="metrica-chart-panel" id="metrica-organic-panel" aria-labelledby="metrica-organic-title" hidden>
         <div class="metrica-chart-heading"><div><h2 id="metrica-organic-title">Визиты из поиска по дням</h2><p data-metrica-chart-help></p></div></div>
         <div class="metrica-chart-scroll" tabindex="-1">
-          <svg id="metrica-organic-trend" class="metrica-chart" role="img" aria-label="Визиты из поиска по дням" aria-describedby="metrica-chart-instructions" tabindex="0"></svg>
+          <svg id="metrica-organic-trend" class="metrica-chart" role="img" aria-label="Визиты из поиска по дням" aria-keyshortcuts="ArrowLeft ArrowRight Home End" tabindex="0"></svg>
         </div>
         <span class="metrica-chart-announcement" role="status" data-chart-announcement></span>
         <p class="metrica-chart-instructions" data-chart-scroll-hint hidden>Прокрутите график в сторону, чтобы увидеть все даты.</p>
@@ -109,7 +96,6 @@
             <thead><tr><th scope="col">Фраза</th><th scope="col">Визиты</th></tr></thead>
             <tbody id="metrica-phrases-rows"></tbody>
           </table></div>
-          <p class="metrica-section-intro">Запросы, доступные в Метрике</p>
         </section>
       </div>
       <section class="metrica-section" aria-labelledby="metrica-entrances-title"><div class="metrica-section-heading"><div><h2 id="metrica-entrances-title">Страницы входа из поиска</h2><p>Страницы, с которых начался визит после перехода из поисковой системы</p></div></div><p class="metrica-empty" id="metrica-entrances-empty" hidden></p><div class="table-scroll"><table class="metrica-table" id="metrica-entrances-table"><thead><tr><th scope="col">Путь страницы</th><th scope="col">Визиты</th><th scope="col">Отказы</th><th scope="col">Время на сайте</th></tr></thead><tbody id="metrica-entrances-rows"></tbody></table></div></section>

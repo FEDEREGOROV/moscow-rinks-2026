@@ -135,18 +135,6 @@
 }
 .rink-executive .metrica-totals .metrica-share { color:#1b6459; font-weight:700; }
 .rink-executive .metrica-share:empty { display:none; }
-.rink-analytics-highlights {
-  margin:0 0 12px;
-  padding:14px 16px;
-  border:1px solid #cfe1e8;
-  border-radius:10px;
-  background:#edf5f8;
-}
-.rink-analytics-highlights h2 { margin:0 0 8px; color:#173b4e; font-size:16px; }
-.rink-analytics-highlights ul { display:flex; flex-wrap:wrap; gap:9px 22px; margin:0; padding:0; list-style:none; }
-.rink-analytics-highlights li { flex:1 1 190px; }
-.rink-analytics-highlights li span { display:block; margin-bottom:3px; color:#4e6a79; font-size:12px; }
-.rink-analytics-highlights li strong { color:#173b4e; font-size:14px; }
 .rink-executive .metrica-chart-heading p { max-width:48ch; font-size:13px; color:#4d6978; }
 .metrica-chart-scroll { overflow-x:auto; margin:9px 0 0; scrollbar-color:#a8c4ce #edf4f6; }
 .rink-executive .metrica-chart { width:100%; min-height:0; margin:0; overflow:hidden; cursor:crosshair; }
@@ -175,10 +163,8 @@
 }
 .metrica-chart-value.is-active, .metrica-chart-date.is-active { fill:#075e74; font-weight:800; }
 .metrica-chart-date { fill:#4e6d7e; font-size:11px; }
+.metrica-chart-date.is-weekend { fill:#a53337; font-weight:700; }
 .metrica-chart-instructions { margin:6px 0 1px; color:#4d6978; font-size:12px; line-height:1.4; }
-@media (hover:none) {
-  .metrica-keyboard-hint { display:none; }
-}
 .rink-analytics-area { fill:#e1f2f1; }
 .rink-executive #metrica-organic-trend .chart-line { stroke:#3a7768; }
 .rink-executive #metrica-organic-trend .chart-point { fill:#3a7768; }
@@ -195,7 +181,6 @@
 .rink-search-tables h2 { font-size:16px; }
 .rink-search-tables .metrica-section > .table-scroll { margin-top:9px; }
 .rink-executive .rink-search-tables .metrica-section .metrica-table :is(th,td) { padding:7px 10px; }
-.rink-search-tables .metrica-section-intro { margin-top:8px; }
 .rink-executive .rink-search-tables .metrica-share-table :is(th,td):nth-child(3) { width:45%; }
 .metrica-share-cell { display:grid; grid-template-columns:minmax(45px,1fr) 8ch; align-items:center; gap:10px; }
 .metrica-share-value { color:#234f64; font-weight:700; }
@@ -207,7 +192,6 @@
 .rink-executive [hidden] { display:none; }
 @media (max-width:650px) {
   .rink-executive #metrica-report-range { width:100%; margin-left:0; }
-  .rink-analytics-highlights ul { gap:8px 15px; }
   .rink-executive .metrica-totals>div { padding:11px 12px; }
   .rink-executive .metrica-chart-heading { gap:8px; }
   .rink-executive .metrica-section .metrica-table :is(th,td) { padding:9px 10px; }

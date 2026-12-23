@@ -271,8 +271,10 @@
     for (const index of labelIndexes) {
       const date = dailyRows[index].date;
       const label = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date.slice(8,10)}.${date.slice(5,7)}` : date;
+      const weekend = executive && [0,6].includes(new Date(date + 'T12:00:00Z').getUTCDay());
       target.append(svgElement('text', {
-        x:x(index), y:bottom + 22, 'text-anchor':'middle', class:'chart-label metrica-chart-date',
+        x:x(index), y:bottom + 22, 'text-anchor':'middle',
+        class:weekend ? 'chart-label metrica-chart-date is-weekend' : 'chart-label metrica-chart-date',
         'data-day-index':index
       }, label));
     }
@@ -314,32 +316,6 @@
     }
   }
 
-  function highlights(data, organic) {
-    const insights = [];
-    const peak = dailyRows.reduce((highest, day) => !highest || day.visits > highest.visits ? day : highest, null);
-    if (peak?.visits > 0) insights.push({label:'Самый посещаемый день', text:`${prettyDate(peak.date)} · ${format(peak.visits)} визитов`});
-    if (dailyRows.length >= 14) {
-      const sum = group => group.reduce((total, day) => total + day.visits, 0);
-      const current = sum(dailyRows.slice(-7));
-      const previous = sum(dailyRows.slice(-14, -7));
-      if (previous > 0) {
-        const change = 100 * (current / previous - 1);
-        insights.push({
-          label:'Последние 7 дней к предыдущим 7',
-          text:`${change > 0 ? '+' : ''}${formatPercent(change)} по визитам`
-        });
-      }
-    }
-    if (Number.isFinite(organic) && data.totals.visits > 0) {
-      const engine = data.searchEngines?.find(item => item.visits > 0);
-      insights.push({
-        label:'Переходы из поиска',
-        text:`${formatPercent(100 * organic / data.totals.visits)} всех визитов${engine ? ' · лидирует ' + engine.name : ''}`
-      });
-    }
-    return insights;
-  }
-
   function shareCell(visits, total) {
     const share = total > 0 && Number.isFinite(visits) ? 100 * visits / total : null;
     const cell = utmElement('span', 'metrica-share-cell');
@@ -371,18 +347,11 @@
       document.getElementById('metrica-organic-share').textContent = Number.isFinite(organic) && data.totals.visits
         ? `${formatPercent(100 * organic / data.totals.visits)} всех визитов` : '';
       if (executive) {
-        const insights = highlights(data, organic);
-        document.getElementById('metrica-highlights').hidden = !insights.length;
-        document.getElementById('metrica-highlights-list').replaceChildren(...insights.map(({label, text}) => {
-          const item = utmElement('li');
-          item.append(utmElement('span', '', label), utmElement('strong', '', text));
-          return item;
-        }));
         document.getElementById('metrica-report-range').textContent = `${prettyDate(range.from)} — ${prettyDate(range.to)} ${range.to.slice(0, 4)} г.`;
         const organicPanel = document.getElementById('metrica-organic-panel');
         organicPanel.hidden = !dailyRows.some(row => Number.isFinite(row.organic));
         if (!organicPanel.hidden) renderChart(organicChart, 'organic');
-        activeReport = {...data, ...range, organicVisits:organic, rows:dailyRows, insights};
+        activeReport = {...data, ...range, organicVisits:organic, rows:dailyRows};
         exportButton.disabled = false;
       }
       renderReport('sources', data.sources, item => [
@@ -693,7 +662,7 @@
       exportStatus.hidden = false;
       exportStatus.textContent = 'Готовим PDF…';
       try {
-        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=4');
+        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=5');
         const pdf = await downloadAnalytics(report, metricHelp);
         if (activeReport !== report) return;
         const url = URL.createObjectURL(pdf);
