@@ -5,6 +5,8 @@ const accent = '#127f88';
 const organicColor = '#277860';
 const pale = '#eaf3f7';
 const pdfWidth = 756;
+const chartWidth = 1008;
+const chartHeight = 114;
 const integers = new Intl.NumberFormat('ru-RU');
 const decimal = new Intl.NumberFormat('ru-RU', {minimumFractionDigits:1, maximumFractionDigits:1});
 const fullDate = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC', dateStyle:'long'});
@@ -23,16 +25,18 @@ function loadScript(path) {
 
 const number = value => Number.isFinite(value) ? integers.format(value) : '—';
 const percent = value => Number.isFinite(value) ? decimal.format(value) + ' %' : '—';
+const shareRatio = (value, total) => Number.isFinite(value) && total > 0 ? Math.max(0, value / total) : null;
+const shareText = ratio => ratio === null ? '—' : ratio > 0 && ratio < .0005 ? '< 0,1 %' : percent(100 * ratio);
+
 function share(value, total) {
-  const ratio = Number.isFinite(value) && total > 0 ? Math.max(0, value / total) : null;
-  const text = ratio === null ? '—' : ratio > 0 && ratio < .0005 ? '< 0,1 %' : percent(100 * ratio);
+  const ratio = shareRatio(value, total);
   const barWidth = 94;
   return {columns:[
     {width:barWidth, margin:[0,3,0,0], canvas:[
       {type:'rect', x:0, y:0, w:barWidth, h:5, color:'#e4eef0'},
       {type:'rect', x:0, y:0, w:Math.min(1, ratio ?? 0) * barWidth, h:5, color:organicColor}
     ]},
-    {width:'*',text,alignment:'right'}
+    {width:'*',text:shareText(ratio),alignment:'right'}
   ], columnGap:5};
 }
 const duration = value => {
@@ -51,8 +55,10 @@ const tableLayout = {
 
 const compactLayout = {...tableLayout,paddingTop:() => 1,paddingBottom:() => 1};
 
+const emptyTableText = rows => rows === null ? 'Данные за период недоступны.' : 'Визитов за период нет.';
+
 function table(headers, rows, widths, layout = tableLayout) {
-  if (!rows?.length) return note(rows === null ? 'Данные за период недоступны.' : 'Визитов за период нет.');
+  if (!rows?.length) return note(emptyTableText(rows));
   return {
     layout,
     table:{
@@ -77,9 +83,9 @@ function hero(title, period, subtitle) {
   };
 }
 
-function lineChart(rows, metric, color, height) {
+function lineChart(rows, metric, color) {
   if (!rows.length || !rows.some(row => Number.isFinite(row[metric]))) return note('Динамика за период недоступна.');
-  const width = 1008;
+  const width = chartWidth, height = chartHeight;
   const left = 73, right = width - 24, top = 17, bottom = height - 20;
   const canvas = document.createElement('canvas');
   canvas.width = width * 2;
@@ -155,16 +161,19 @@ function lineChart(rows, metric, color, height) {
   return {image:canvas.toDataURL('image/png'), width:pdfWidth};
 }
 
-function totalsBand(report, help) {
+function totalCards(report, help) {
   const t = report.totals;
-  const cards = [
+  return [
     ['Посетители', number(t.users), help.users],
     ['Визиты', number(t.visits), help.visits],
     ['Визиты из поиска', number(report.organicVisits), help.organic],
-    ['Среднее время', duration(t.avgDuration), help.avgDuration],
+    ['Среднее время на сайте', duration(t.avgDuration), help.avgDuration],
     ['Просмотры страниц', number(t.pageviews), help.pageviews],
     ['Доля отказов', percent(t.bounceRate), help.bounceRate]
   ];
+}
+
+function totalsBand(cards) {
   return {
     margin:[0,8,0,2], layout:tableLayout, table:{widths:cards.map(() => '*'), body:[
       cards.map(([label, value, explanation]) => ({fillColor:pale, stack:[
@@ -176,7 +185,74 @@ function totalsBand(report, help) {
   };
 }
 
-export async function downloadAnalytics(report, metricHelp) {
+function reportTables(report, formatShare) {
+  return {
+    sources: {
+      headers:['Канал','Визиты','Доля визитов','Доля отказов','Среднее время'],
+      rows:report.sources?.slice(0,7).map(row => [
+        row.name, number(row.visits), formatShare(row.visits, report.totals.visits), percent(row.bounceRate), duration(row.avgDuration)
+      ]) ?? null
+    },
+    engines: {
+      headers:['Система','Визиты','Доля визитов из поиска'],
+      rows:report.searchEngines?.slice(0,5).map(row => [
+        row.name, number(row.visits), formatShare(row.visits, report.organicVisits)
+      ]) ?? null
+    },
+    phrases: {
+      headers:['Фраза','Визиты'],
+      rows:report.searchPhrases?.slice(0,5).map(row => [row.name, number(row.visits)]) ?? null
+    },
+    entrances: {
+      headers:['Страница','Визиты','Доля отказов','Среднее время'],
+      rows:report.organicEntrances?.slice(0,5).map(row => [
+        row.name === '/' ? 'Главная страница (/)' : row.name, number(row.visits), percent(row.bounceRate), duration(row.avgDuration)
+      ]) ?? null
+    }
+  };
+}
+
+const title = 'Аналитика сайта катка «Лужники»';
+const searchSubtitle = 'Визиты из обычной выдачи Яндекса, Google и других поисковиков.';
+const metricExample = 'Пример. Один человек зашёл утром, открыл три страницы, вечером вернулся и открыл ещё одну. Это 1 посетитель, 2 визита и 4 просмотра.';
+const sampledNote = 'Часть показателей рассчитана по выборке Метрики.';
+
+async function wordReport(report, cards, period, source, visitors, organic) {
+  const {exportWordBlocks} = await import('./dashboard-export.js?v=8');
+  const {sources, engines, phrases, entrances} = reportTables(report, (value, total) => shareText(shareRatio(value, total)));
+  const heading = text => ({type:'section', text, compact:true});
+  const chart = plot => plot.image ? {type:'chart', dataUrl:plot.image, width:chartWidth, height:chartHeight, compact:true}
+    : {type:'note', text:plot.text};
+  const dataTable = (tableData, weights) => tableData.rows?.length
+    ? {type:'table', compact:true, weights, ...tableData}
+    : {type:'note', text:emptyTableText(tableData.rows)};
+  return exportWordBlocks([
+    {type:'hero', text:title, period, generated:source},
+    heading('Показатели сайта'),
+    {
+      type:'table', compact:true, headers:['Показатель','Значение','Что означает'],
+      rows:cards, weights:[26,15,59], textColumns:[2]
+    },
+    {type:'note', text:metricExample},
+    heading('Посетители по дням'), chart(visitors),
+    heading('Откуда приходят на сайт'), dataTable(sources, [42,12,14,15,17]),
+    ...(report.sampled ? [{type:'note', text:sampledNote}] : []),
+    {type:'hero', text:'Переходы из поиска', period, generated:searchSubtitle, pageBreakBefore:true},
+    heading('Визиты из поиска по дням'), chart(organic),
+    heading('Поисковые системы'), dataTable(engines, [50,20,30]),
+    heading('Поисковые фразы'), dataTable(phrases, [70,30]),
+    heading('Страницы входа из поиска'), dataTable(entrances, [58,12,14,16])
+  ], title);
+}
+
+export async function downloadAnalytics(report, metricHelp, format) {
+  const period = fullDate.formatRange(new Date(report.from + 'T12:00:00Z'), new Date(report.to + 'T12:00:00Z'));
+  const source = `katok.luzhniki.ru · Яндекс Метрика · данные обновлены ${stamp.format(new Date(report.updatedAt))} МСК`;
+  const cards = totalCards(report, metricHelp);
+  const visitors = lineChart(report.rows, 'users', accent);
+  const organic = lineChart(report.rows, 'organic', organicColor);
+  if (format === 'docx') return wordReport(report, cards, period, source, visitors, organic);
+
   libraries ||= loadScript('vendor/report/pdfmake-0.2.20.min.js')
     .then(() => loadScript('vendor/report/roboto-vfs.js'))
     .catch(error => { libraries = null; throw error; });
@@ -186,42 +262,32 @@ export async function downloadAnalytics(report, metricHelp) {
     normal:'Roboto-Regular.ttf', bold:'Roboto-Medium.ttf',
     italics:'Roboto-Regular.ttf', bolditalics:'Roboto-Medium.ttf'
   }});
-  const period = fullDate.formatRange(new Date(report.from + 'T12:00:00Z'), new Date(report.to + 'T12:00:00Z'));
-  const source = `katok.luzhniki.ru · Яндекс Метрика · данные обновлены ${stamp.format(new Date(report.updatedAt))} МСК`;
-  const totals = report.totals;
+  const {sources, engines, phrases, entrances} = reportTables(report, share);
   const content = [
-    hero('Аналитика сайта катка «Лужники»', period, source),
-    totalsBand(report, metricHelp),
-    note('Пример. Один человек зашёл утром, открыл три страницы, вечером вернулся и открыл ещё одну. Это 1 посетитель, 2 визита и 4 просмотра.'),
-    section('Посетители по дням'), lineChart(report.rows, 'users', accent, 114),
+    hero(title, period, source),
+    totalsBand(cards),
+    note(metricExample),
+    section('Посетители по дням'), visitors,
     section('Откуда приходят на сайт'),
-    table(['Канал','Визиты','Доля визитов','Доля отказов','Среднее время'],
-      report.sources?.slice(0,7).map(row => [row.name,number(row.visits),share(row.visits,totals.visits),percent(row.bounceRate),duration(row.avgDuration)]) ?? null,
-      ['*',83,156,83,104], {...tableLayout,paddingTop:() => 2,paddingBottom:() => 2}),
-    ...(report.sampled ? [note('Часть показателей рассчитана по выборке Метрики.')] : []),
-    {pageBreak:'before', stack:[hero('Переходы из поиска', period, 'Переходы по обычным результатам поиска. Поисковая реклама учитывается отдельно.')]},
-    compactSection('Визиты из поиска по дням'), lineChart(report.rows, 'organic', organicColor, 114),
+    table(sources.headers, sources.rows, ['*',83,156,83,104], {...tableLayout,paddingTop:() => 2,paddingBottom:() => 2}),
+    ...(report.sampled ? [note(sampledNote)] : []),
+    {pageBreak:'before', stack:[hero('Переходы из поиска', period, searchSubtitle)]},
+    compactSection('Визиты из поиска по дням'), organic,
     {columns:[
       {width:'50%', stack:[
         compactSection('Поисковые системы'),
-        table(['Система','Визиты','Доля визитов из поиска'],
-          report.searchEngines?.slice(0,5).map(row => [row.name,number(row.visits),share(row.visits,report.organicVisits)]) ?? null,
-          ['*',61,156], compactLayout)
+        table(engines.headers, engines.rows, ['*',61,156], compactLayout)
       ]},
       {width:'*', stack:[
         compactSection('Поисковые фразы'),
-        table(['Фраза','Визиты'],
-          report.searchPhrases?.slice(0,5).map(row => [row.name,number(row.visits)]) ?? null,['*',61], compactLayout)
+        table(phrases.headers, phrases.rows, ['*',61], compactLayout)
       ]}
     ], columnGap:14},
     compactSection('Страницы входа из поиска'),
-    table(['Страница','Визиты','Доля отказов','Среднее время'],
-      report.organicEntrances?.slice(0,5).map(row => [
-        row.name === '/' ? 'Главная страница (/)' : row.name, number(row.visits), percent(row.bounceRate), duration(row.avgDuration)
-      ]) ?? null, ['*',100,90,120], compactLayout)
+    table(entrances.headers, entrances.rows, ['*',100,90,120], compactLayout)
   ];
   const document = pdfMake.createPdf({
-    info:{title:'Аналитика сайта катка «Лужники»'}, pageSize:'A4', pageOrientation:'landscape',
+    info:{title}, pageSize:'A4', pageOrientation:'landscape',
     pageMargins:[43,30,43,30], defaultStyle:{font:'Roboto',fontSize:9.5,color:ink},
     footer: page => ({text:String(page),alignment:'right',fontSize:8,color:muted,margin:[43,6,43,0]}),
     content

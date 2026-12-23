@@ -13,7 +13,6 @@
   const dateTo = document.getElementById('metrica-date-to');
   const refresh = document.getElementById('metrica-refresh');
   const exportButton = document.getElementById('metrica-export');
-  const exportStatus = document.getElementById('metrica-export-status');
   const organicChart = document.getElementById('metrica-organic-trend');
   const executive = Boolean(exportButton);
   const seasonStart = '2026-11-25';
@@ -69,12 +68,13 @@
   const chartDate = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC', dateStyle:'long'});
   const moscowDate = delta => new Date(Date.parse(dateFormatter.format(new Date())) + delta * dayMilliseconds).toISOString().slice(0, 10);
   const selectedPreset = () => period?.value || presets.find(input => input.checked)?.value || 'season';
-  function selectedDates() {
-    if (!executive) return null;
-    if (selectedRange) return selectedRange;
-    const preset = selectedPreset();
+  function presetRange(preset) {
     const from = preset === 'season' ? seasonStart : moscowDate(-Number(preset));
     return {from, to:moscowDate(-1)};
+  }
+
+  function selectedDates() {
+    return executive ? selectedRange || presetRange(selectedPreset()) : null;
   }
 
   function rangeLabel({from, to}) {
@@ -363,7 +363,6 @@
         organicPanel.hidden = !dailyRows.some(row => Number.isFinite(row.organic));
         if (!organicPanel.hidden) renderChart(organicChart, 'organic');
         activeReport = {...data, ...range, organicVisits:organic, rows:dailyRows};
-        exportButton.disabled = false;
       }
       renderReport('sources', data.sources, item => [
         item.name, format(item.visits),
@@ -513,6 +512,25 @@
       && (!range || (data.from === range.from && data.to === range.to));
   }
 
+  async function fetchReport(days, range, signal) {
+    const timeout = AbortSignal.timeout(24000);
+    const response = await fetch(reportUrl(days, range), {
+      headers:accessHeaders(),
+      cache:'no-store',
+      signal:signal ? AbortSignal.any([signal, timeout]) : timeout
+    });
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({}));
+      if (response.status === 503) throw new Error('Доступ к данным Яндекс Метрики ещё не подключён.');
+      if (response.status === 401) throw new Error('Сессия истекла. Обновите страницу и войдите снова.');
+      if (error.error === 'No access to Yandex Metrica counter') throw new Error('Нет доступа к счётчику Яндекс Метрики.');
+      throw new Error('Не удалось загрузить отчёт Яндекс Метрики.');
+    }
+    const data = await response.json();
+    if (!ready(data, range)) throw new Error('Сервер вернул неполный отчёт за выбранный период.');
+    return data;
+  }
+
   async function load() {
     const range = selectedDates();
     const currentRequest = ++requestId;
@@ -531,8 +549,6 @@
       updated.textContent = '';
       if (exportButton) {
         activeReport = null;
-        exportButton.disabled = true;
-        exportStatus.hidden = true;
         document.getElementById('metrica-report-range').textContent = '';
       }
     }
@@ -547,21 +563,8 @@
         cached = true;
         status.textContent = 'Показан сохранённый отчёт. Проверяем новые данные…';
       }
-      const response = await fetch(reportUrl(days, range), {
-        headers:accessHeaders(),
-        cache:'no-store',
-        signal:AbortSignal.timeout(24000)
-      });
-      if (!response.ok) {
-        const error = await response.json().catch(() => ({}));
-        if (response.status === 503) throw new Error('Доступ к данным Яндекс Метрики ещё не подключён.');
-        if (response.status === 401) throw new Error('Сессия истекла. Обновите страницу и войдите снова.');
-        if (error.error === 'No access to Yandex Metrica counter') throw new Error('Нет доступа к счётчику Яндекс Метрики.');
-        throw new Error('Не удалось загрузить отчёт Яндекс Метрики.');
-      }
-      const data = await response.json();
+      const data = await fetchReport(days, range);
       if (currentRequest !== requestId) return;
-      if (!ready(data, range)) throw new Error('Сервер вернул неполный отчёт за выбранный период.');
       renderData(range ? exactReport(data, range) : data, range, periodKey);
       if (executive) utmSection.hidden = false;
       status.hidden = true;
@@ -671,31 +674,31 @@
       renderChart();
       if (!document.getElementById('metrica-organic-panel').hidden) renderChart(organicChart, 'organic');
     });
-    exportButton.addEventListener('click', async () => {
-      const report = activeReport;
-      if (!report) return;
-      exportButton.disabled = true;
-      exportStatus.hidden = false;
-      exportStatus.textContent = 'Готовим PDF…';
-      try {
-        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=6');
-        const pdf = await downloadAnalytics(report, metricHelp);
-        if (activeReport !== report) return;
-        const url = URL.createObjectURL(pdf);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `Аналитика катка Лужники ${report.from} — ${report.to}.pdf`;
-        document.body.append(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 30000);
-        exportStatus.hidden = true;
-      } catch {
-        if (activeReport === report) exportStatus.textContent = 'Не удалось создать PDF. Попробуйте ещё раз.';
-      } finally {
-        if (activeReport === report) exportButton.disabled = false;
+    const useParentDialog = window.frameElement?.id === 'dashboard-analytics-frame';
+    const openReport = (useParentDialog && window.parent.openDashboardAnalyticsReport) || window.createReportDownload();
+    exportButton.addEventListener('click', () => openReport({
+      range: selectedDates(),
+      preset: selectedRange ? 'custom' : selectedPreset(),
+      minimumDate: dateFrom.min,
+      maximumDate: moscowDate(-1),
+      maxDays: 366,
+      presetRange,
+      rangeLabel,
+      restoreFocus: () => exportButton.focus(),
+      async prepare(range, signal) {
+        if (ready(activeReport, range)) return activeReport;
+        const data = await fetchReport('30', range, signal);
+        const organicVisits = data.organicVisits ?? data.sources?.find(item => item.id === 'organic')?.visits;
+        return exactReport({...data, organicVisits}, range);
+      },
+      async download(report, format) {
+        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=7');
+        return {
+          file: await downloadAnalytics(report, metricHelp, format),
+          filename: `Аналитика катка Лужники ${report.from} — ${report.to}.${format}`
+        };
       }
-    });
+    }));
   }
   refresh?.addEventListener('click', load);
   if (sessionStorage.getItem(passwordKey)) load();

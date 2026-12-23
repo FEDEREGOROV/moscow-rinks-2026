@@ -18,11 +18,13 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=41">
-  <link rel="stylesheet" href="dashboard.css?v=16">
+  <link rel="stylesheet" href="dashboard.css?v=17">
   <link rel="stylesheet" href="report-heading.css?v=1">
   <link rel="stylesheet" href="report-blocks.css?v=1">
+  <link rel="stylesheet" href="report-download.css?v=1">
   <script src="section-nav.js?v=16" defer></script>
-  <script src="dashboard.js?v=16" defer></script>
+  <script src="report-download.js?v=1" defer></script>
+  <script src="dashboard.js?v=17" defer></script>
 </head>
 <body>
   <a class="skip" href="#dashboard">К сводке</a>
@@ -95,42 +97,9 @@
     </div>
 
     <section id="dashboard-panel-analytics" role="tabpanel" aria-labelledby="dashboard-tab-analytics" tabindex="0" hidden>
-      <iframe id="dashboard-analytics-frame" class="dashboard-analytics-frame" title="Аналитика катка «Лужники»" data-src="rinks-metrica.html?embed=rink&amp;v=4"></iframe>
+      <iframe id="dashboard-analytics-frame" class="dashboard-analytics-frame" title="Аналитика катка «Лужники»" data-src="rinks-metrica.html?embed=rink&amp;v=5"></iframe>
     </section>
   </main>
-
-  <dialog id="dashboard-export" class="dashboard-export" aria-labelledby="dashboard-export-title">
-    <header class="dashboard-export-header">
-      <h2 id="dashboard-export-title">Скачать отчёт</h2>
-      <button type="button" id="dashboard-export-close" aria-label="Закрыть">×</button>
-    </header>
-    <form id="dashboard-export-form">
-      <fieldset>
-        <legend>Период отчёта</legend>
-        <div class="dashboard-export-periods">
-          <label><input type="radio" name="report-days" value="7" checked><span>7 дней</span></label>
-          <label><input type="radio" name="report-days" value="14"><span>14 дней</span></label>
-          <label><input type="radio" name="report-days" value="30"><span>30 дней</span></label>
-          <label><input type="radio" name="report-days" value="season"><span>С 25 ноября</span></label>
-          <label><input type="radio" name="report-days" value="custom"><span>Выбрать даты</span></label>
-        </div>
-      </fieldset>
-      <div class="dashboard-export-dates" id="dashboard-export-dates" hidden>
-        <label>С <input type="date" id="dashboard-export-from" aria-label="Начальная дата отчёта" required disabled></label>
-        <label>По <input type="date" id="dashboard-export-to" aria-label="Конечная дата отчёта" required disabled></label>
-      </div>
-      <footer class="dashboard-export-footer">
-        <p class="dashboard-export-status" id="dashboard-export-status" role="status"></p>
-        <div class="dashboard-export-actions">
-          <button type="submit" class="dashboard-export-apply" id="dashboard-export-apply">Применить</button>
-          <div class="dashboard-export-downloads">
-            <button type="button" data-report-format="docx" disabled>Скачать Word</button>
-            <button type="button" data-report-format="pdf" disabled>Скачать PDF</button>
-          </div>
-        </div>
-      </footer>
-    </form>
-  </dialog>
 
   <template id="dashboard-rink-template">
     <article class="dashboard-rink">

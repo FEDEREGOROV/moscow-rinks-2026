@@ -81,19 +81,19 @@
 html.rink-analytics-embedded body { min-width:0; background:#f4f7f9; }
 .rink-executive > .report-heading { margin-bottom:14px; }
 .rink-executive .metrica-totals {
-  gap:1px;
-  margin-bottom:14px;
-  overflow:hidden;
-  border:1px solid var(--report-border);
-  border-radius:12px;
-  background:var(--report-border);
+  gap:12px;
+  margin-bottom:16px;
 }
 .rink-executive .metrica-totals > div {
-  padding:12px 15px;
-  border:0;
-  border-radius:0;
-  background:var(--report-totals-surface);
+  padding:14px 16px;
+  border:1px solid var(--report-border);
+  border-radius:12px;
+  background:#fff;
   box-shadow:none;
+}
+.rink-executive .metrica-totals > div:nth-child(3) {
+  border-color:#c8dde5;
+  background:var(--report-highlight);
 }
 .rink-executive .metrica-totals dt { color:#35566a; font-weight:650; }
 .rink-executive .metrica-totals dd {

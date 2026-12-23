@@ -232,7 +232,7 @@ function makeReport({period, createdAt, traffic, rinks, comparisonSources}) {
   return blocks;
 }
 
-async function word(blocks) {
+export async function exportWordBlocks(blocks, documentTitle = title) {
   await loadScript('vendor/report/docx-9.5.1.js');
   const {Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, ImageRun, WidthType, AlignmentType,
     BorderStyle, Footer, PageNumber, HeadingLevel, PageOrientation, VerticalAlign, TableLayoutType} = globalThis.docx;
@@ -285,7 +285,8 @@ async function word(blocks) {
           size: block.totals && index ? totalSize : headerSize, bold: index === 0 || block.totals || column === 0,
           color: index ? theme.heading : theme.subtext
         })], {
-          alignment: !block.totals && column > 0 ? AlignmentType.RIGHT : AlignmentType.LEFT,
+          alignment: !block.totals && column > 0 && !block.textColumns?.includes(column)
+            ? AlignmentType.RIGHT : AlignmentType.LEFT,
           keepNext: index === 0, spacing: {after: 0}
         })]
       }))
@@ -362,10 +363,11 @@ async function word(blocks) {
   for (const block of blocks) {
     switch (block.type) {
       case 'hero':
-        children.push(banner(block));
-        break;
       case 'rink':
-        children.push(paragraph([], {pageBreakBefore: true, spacing: {line: 22, after: 0}, keepNext: true}), banner(block));
+        if (block.type === 'rink' || block.pageBreakBefore) {
+          children.push(paragraph([], {pageBreakBefore: true, spacing: {line: 22, after: 0}, keepNext: true}));
+        }
+        children.push(banner(block));
         break;
       case 'section': {
         const heading = paragraph([
@@ -396,7 +398,7 @@ async function word(blocks) {
     }
   }
   const doc = new Document({
-    title, creator: 'Лужники',
+    title: documentTitle, creator: 'Лужники',
     sections: [{
       properties: {page: {
         size: {width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE},
@@ -536,5 +538,5 @@ async function pdf(blocks) {
 
 export function exportReport(data, format) {
   const report = makeReport(data);
-  return format === 'docx' ? word(report) : pdf(report);
+  return format === 'docx' ? exportWordBlocks(report) : pdf(report);
 }

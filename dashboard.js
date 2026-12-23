@@ -528,121 +528,40 @@
     });
   }
   function setupReportExport() {
-    const dialog = $('dashboard-export');
-    const form = $('dashboard-export-form');
-    const apply = $('dashboard-export-apply');
-    const status = $('dashboard-export-status');
-    const dates = $('dashboard-export-dates');
-    const from = $('dashboard-export-from');
-    const to = $('dashboard-export-to');
-    const buttons = [...dialog.querySelectorAll('[data-report-format]')];
-    const periodInputs = [...dialog.querySelectorAll('[name="report-days"]')];
-    let request;
-    let prepared;
-
-    const disableDownloads = disabled => buttons.forEach(button => { button.disabled = disabled; });
-    const selection = () => periodInputs.find(input => input.checked).value;
-
-    function reset() {
-      request?.abort();
-      request = null;
-      prepared = null;
-      apply.disabled = false;
-      disableDownloads(true);
-      status.textContent = '';
-      from.setCustomValidity('');
-    }
-
-    function showCustomDateInputs() {
-      const custom = selection() === 'custom';
-      dates.hidden = !custom;
-      from.disabled = to.disabled = !custom;
-    }
-
-    $('dashboard-export-open').addEventListener('click', () => {
-      const range = getRange();
-      const value = customRange ? 'custom' : selectedPreset();
-      reset();
-      for (const input of periodInputs) input.checked = input.value === value;
-      from.max = to.max = day(Date.now());
-      from.value = range.from;
-      to.value = range.to;
-      showCustomDateInputs();
-      dialog.showModal();
-    });
-
-    $('dashboard-export-close').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', reset);
-    for (const input of periodInputs) input.addEventListener('change', () => {
-      reset();
-      showCustomDateInputs();
-    });
-    for (const input of [from, to]) input.addEventListener('input', reset);
-
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
-      const custom = selection() === 'custom';
-      if (custom && from.value > to.value) {
-        from.setCustomValidity('Начальная дата должна быть раньше конечной или совпадать с ней.');
-        from.reportValidity();
-        return;
+    const openReport = window.createReportDownload();
+    window.openDashboardAnalyticsReport = openReport;
+    $('dashboard-export-open').addEventListener('click', () => openReport({
+      range: getRange(),
+      preset: customRange ? 'custom' : selectedPreset(),
+      maximumDate: day(Date.now()),
+      presetRange,
+      rangeLabel,
+      async prepare(range, signal) {
+        const cached = state.visitors?.key === rangeKey(range) ? state.visitors.data : null;
+        const [traffic] = await Promise.all([
+          cached || fetchVisitors(range, signal).catch(() => null),
+          collectionLoad
+        ]);
+        if (signal.aborted) return null;
+        const reports = Object.entries(rinks).map(([scope, name]) => {
+          const news = newsSummary(scope, range);
+          const reviews = reviewSummary(scope, range);
+          return {scope, name, news, reviews, newsDays: chartSeries(news, range), reviewDays: chartSeries(reviews, range)};
+        });
+        if (!traffic && reports.every(report => !report.news && !report.reviews)) return null;
+        return {
+          range, traffic, rinks: reports, comparisonSources: comparisonSources(),
+          period: rangeLabel(range), createdAt: new Date().toISOString()
+        };
+      },
+      async download(report, format) {
+        const {exportReport} = await import('./dashboard-export.js?v=8');
+        return {
+          file: await exportReport(report, format),
+          filename: `Отчёт по каткам ${report.range.from} — ${report.range.to}.${format}`
+        };
       }
-      const range = custom ? {
-        from: from.value, to: to.value, days: (Date.parse(to.value) - Date.parse(from.value)) / dayMS + 1
-      } : presetRange(selection());
-      reset();
-      apply.disabled = true;
-      status.textContent = 'Готовим отчёт…';
-      const controller = new AbortController();
-      request = controller;
-      const cached = state.visitors?.key === rangeKey(range) ? state.visitors.data : null;
-      const [traffic] = await Promise.all([
-        cached || fetchVisitors(range, controller.signal).catch(() => null),
-        collectionLoad
-      ]);
-      if (request !== controller) return;
-      request = null;
-      apply.disabled = false;
-      const reports = Object.entries(rinks).map(([scope, name]) => {
-        const news = newsSummary(scope, range);
-        const reviews = reviewSummary(scope, range);
-        return {scope, name, news, reviews, newsDays: chartSeries(news, range), reviewDays: chartSeries(reviews, range)};
-      });
-      if (!traffic && reports.every(report => !report.news && !report.reviews)) {
-        status.textContent = 'За выбранный период нет данных для отчёта.';
-        return;
-      }
-      prepared = {
-        range, traffic, rinks: reports, comparisonSources: comparisonSources(),
-        period: rangeLabel(range), createdAt: new Date().toISOString()
-      };
-      status.textContent = rangeLabel(range);
-      disableDownloads(false);
-    });
-
-    for (const button of buttons) button.addEventListener('click', async () => {
-      const report = prepared;
-      if (!report) return;
-      disableDownloads(true);
-      const format = button.dataset.reportFormat;
-      status.textContent = format === 'docx' ? 'Готовим Word…' : 'Готовим PDF…';
-      try {
-        const {exportReport} = await import('./dashboard-export.js?v=7');
-        const file = await exportReport(report, format);
-        if (prepared !== report) return;
-        const url = URL.createObjectURL(file);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `Отчёт по каткам ${report.range.from} — ${report.range.to}.${format}`;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 20000);
-        status.textContent = rangeLabel(report.range);
-      } catch {
-        if (prepared === report) status.textContent = 'Не удалось создать файл. Попробуйте ещё раз.';
-      } finally {
-        if (prepared === report) disableDownloads(false);
-      }
-    });
+    }));
   }
 
   function setupHomeTabs() {
@@ -708,8 +627,8 @@
     selectFromUrl();
   }
 
-  setupHomeTabs();
   setupReportExport();
+  setupHomeTabs();
   document.addEventListener('access-unlocked', () => refreshVisitors(getRange()), {once: true});
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && Date.now() - refreshStartedAt >= refreshEvery) refresh();
