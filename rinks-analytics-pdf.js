@@ -23,7 +23,18 @@ function loadScript(path) {
 
 const number = value => Number.isFinite(value) ? integers.format(value) : '—';
 const percent = value => Number.isFinite(value) ? decimal.format(value) + ' %' : '—';
-const share = (value, total) => Number.isFinite(value) && total > 0 ? percent(100 * value / total) : '—';
+function share(value, total) {
+  const ratio = Number.isFinite(value) && total > 0 ? Math.max(0, value / total) : null;
+  const text = ratio === null ? '—' : ratio > 0 && ratio < .0005 ? '< 0,1 %' : percent(100 * ratio);
+  const barWidth = 94;
+  return {columns:[
+    {width:barWidth, margin:[0,3,0,0], canvas:[
+      {type:'rect', x:0, y:0, w:barWidth, h:5, color:'#e4eef0'},
+      {type:'rect', x:0, y:0, w:Math.min(1, ratio ?? 0) * barWidth, h:5, color:organicColor}
+    ]},
+    {width:'*',text,alignment:'right'}
+  ], columnGap:5};
+}
 const duration = value => {
   if (!Number.isFinite(value)) return '—';
   const seconds = Math.round(value);
@@ -31,11 +42,14 @@ const duration = value => {
 };
 
 const section = text => ({text, color:ink, bold:true, fontSize:14, margin:[0, 9, 0, 5]});
+const compactSection = text => ({...section(text), margin:[0,6,0,4], fontSize:12});
 const note = text => ({text, color:muted, fontSize:9, margin:[0, 2, 0, 4]});
 const tableLayout = {
   hLineWidth: () => 0.5, vLineWidth: () => 0, hLineColor: () => grid,
   paddingTop: () => 3, paddingBottom: () => 3, paddingLeft: () => 8, paddingRight: () => 8
 };
+
+const compactLayout = {...tableLayout,paddingTop:() => 1,paddingBottom:() => 1};
 
 function table(headers, rows, widths, layout = tableLayout) {
   if (!rows?.length) return note(rows === null ? 'Данные за период недоступны.' : 'Визитов за период нет.');
@@ -44,7 +58,7 @@ function table(headers, rows, widths, layout = tableLayout) {
     table:{
       headerRows:1, dontBreakRows:true, widths,
       body:[headers.map((text, index) => ({text, bold:true, fillColor:pale, color:muted, alignment:index ? 'right' : 'left'})),
-        ...rows.map(row => row.map((text, index) => ({text, alignment:index ? 'right' : 'left'})))]
+        ...rows.map(row => row.map((cell, index) => typeof cell === 'string' ? {text:cell, alignment:index ? 'right' : 'left'} : cell))]
     }
   };
 }
@@ -63,10 +77,10 @@ function hero(title, period, subtitle) {
   };
 }
 
-function lineChart(rows, metric, color, height = 146) {
+function lineChart(rows, metric, color, height) {
   if (!rows.length || !rows.some(row => Number.isFinite(row[metric]))) return note('Динамика за период недоступна.');
   const width = 1008;
-  const left = 63, right = width - 18, top = 13, bottom = height - 25;
+  const left = 73, right = width - 24, top = 17, bottom = height - 20;
   const canvas = document.createElement('canvas');
   canvas.width = width * 2;
   canvas.height = height * 2;
@@ -88,7 +102,7 @@ function lineChart(rows, metric, color, height = 146) {
     ctx.fillStyle = grid;
     ctx.fillRect(left, y(value), right - left, 1);
     ctx.fillStyle = muted;
-    ctx.fillText(number(value), left - 8, y(value));
+    ctx.fillText(number(value), left - 23, y(value));
   }
 
   const points = rows.map((row, index) => [x(index), y(row[metric] || 0)]);
@@ -107,19 +121,31 @@ function lineChart(rows, metric, color, height = 146) {
     ctx.lineJoin = 'round';
     ctx.stroke();
   }
-  ctx.fillStyle = color;
-  for (const [px, py] of rows.length <= 31 ? points : []) {
-    ctx.beginPath();
-    ctx.arc(px, py, 2.8, 0, 2 * Math.PI);
-    ctx.fill();
-  }
   ctx.textAlign = 'center';
-  ctx.fillStyle = muted;
-  const count = Math.min(rows.length, 7);
+  ctx.font = 'bold 10px Arial';
+  const widest = Math.max(26, ...rows.map(row => ctx.measureText(number(row[metric])).width));
+  const capacity = Math.floor((right - left) / (widest + 4)) + 1;
+  const count = Math.min(rows.length, capacity);
   for (let index = 0; index < count; index++) {
     const offset = Math.round(index * (rows.length - 1) / Math.max(1, count - 1));
-    const date = rows[offset].date;
-    ctx.fillText(date.slice(8, 10) + '.' + date.slice(5, 7), x(offset), bottom + 14);
+    const [px, py] = points[offset];
+    const {date} = rows[offset];
+    if (Number.isFinite(rows[offset][metric])) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(px, py, 2.5, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.font = 'bold 10px Arial';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ffffff';
+      const label = number(rows[offset][metric]);
+      ctx.strokeText(label, px, py - 8);
+      ctx.fillStyle = ink;
+      ctx.fillText(label, px, py - 8);
+    }
+    ctx.font = '10px Arial';
+    ctx.fillStyle = muted;
+    ctx.fillText(date.slice(8, 10) + '.' + date.slice(5, 7), px, bottom + 12);
   }
   return {image:canvas.toDataURL('image/png'), width:pdfWidth};
 }
@@ -172,25 +198,24 @@ export async function downloadAnalytics(report, metricHelp) {
     section('Откуда приходят на сайт'),
     table(['Канал','Визиты','Доля визитов','Доля отказов','Среднее время'],
       report.sources?.slice(0,7).map(row => [row.name,number(row.visits),share(row.visits,totals.visits),percent(row.bounceRate),duration(row.avgDuration)]) ?? null,
-      ['*',100,102,92,112], {...tableLayout,paddingTop:() => 2,paddingBottom:() => 2}),
+      ['*',83,156,83,104], {...tableLayout,paddingTop:() => 2,paddingBottom:() => 2}),
     note('Посетители в сводке считаются за весь период. Доля источника показывает его вклад в общее число визитов.'
       + (report.sampled ? ' Часть показателей рассчитана по выборке Метрики.' : '')),
     {pageBreak:'before', stack:[hero('Переходы из поиска', period, 'Переходы по обычным результатам поиска. Поисковая реклама учитывается отдельно.')]},
-    section('Визиты из поиска по дням'), lineChart(report.rows, 'organic', organicColor),
-    {columns:[
-      {width:'42%',stack:[section('Поисковые системы'),
-        table(['Система','Визиты','Доля поиска'],report.searchEngines?.slice(0,5).map(row => [
-          row.name, number(row.visits), share(row.visits,report.organicVisits)
-        ]) ?? null,['*',57,77])]},
-      {width:'*',stack:[section('Поисковые фразы'),
-        table(['Фраза','Визиты'],report.searchPhrases?.slice(0,5).map(row => [row.name,number(row.visits)]) ?? null,['*',80]),
-        note('Примеры запросов, по которым посетители нашли сайт. Метрика показывает доступные ей фразы.')]}
-    ], columnGap:18},
-    section('Страницы входа из поиска'),
+    compactSection('Визиты из поиска по дням'), lineChart(report.rows, 'organic', organicColor, 114),
+    compactSection('Поисковые системы'),
+    table(['Система','Визиты','Доля визитов из поиска'],
+      report.searchEngines?.slice(0,5).map(row => [row.name,number(row.visits),share(row.visits,report.organicVisits)]) ?? null,
+      ['*',100,156], compactLayout),
+    compactSection('Поисковые фразы'),
+    table(['Фраза','Визиты'],
+      report.searchPhrases?.slice(0,5).map(row => [row.name,number(row.visits)]) ?? null,['*',100], compactLayout),
+    note('Метрика показывает доступные ей фразы.'),
+    compactSection('Страницы входа из поиска'),
     table(['Страница','Визиты','Доля отказов','Среднее время'],
       report.organicEntrances?.slice(0,5).map(row => [
         row.name === '/' ? 'Главная страница (/)' : row.name, number(row.visits), percent(row.bounceRate), duration(row.avgDuration)
-      ]) ?? null, ['*',86,90,120])
+      ]) ?? null, ['*',100,90,120], compactLayout)
   ];
   const document = pdfMake.createPdf({
     info:{title:'Аналитика сайта катка «Лужники»'}, pageSize:'A4', pageOrientation:'landscape',

@@ -150,7 +150,7 @@
       const row = document.createElement('tr');
       for (const value of cells(item)) {
         const cell = document.createElement('td');
-        cell.textContent = value;
+        cell.append(value);
         row.append(cell);
       }
       body.append(row);
@@ -165,46 +165,38 @@
   }
 
   function inspectChartDays(target, key, plot) {
+    const viewport = target.parentElement;
     const panel = target.closest('.metrica-chart-panel');
-    const readout = panel.querySelector('[data-metrica-day-readout]');
-    const navigator = panel.querySelector('[data-metrica-day-navigation]');
-    const back = navigator.querySelector('[data-day-back]');
-    const next = navigator.querySelector('[data-day-next]');
-    const range = navigator.querySelector('input');
-    const label = readout.querySelector('[data-day-label]');
-    const value = readout.querySelector('[data-day-value]');
-    const previousLabel = readout.querySelector('[data-previous-label]');
-    const previousValue = readout.querySelector('[data-previous-value]');
+    const announcement = panel.querySelector('[data-chart-announcement]');
     panel.querySelector('[data-metrica-chart-help]').textContent = metricHelp[key];
+    panel.querySelector('[data-chart-scroll-hint]').hidden = plot.width <= viewport.clientWidth;
 
     const lastIndex = dailyRows.length - 1;
     const periodKey = dailyRows[0].date + '/' + dailyRows[lastIndex].date;
     const saved = daySelections.get(target);
-    const selection = saved?.periodKey === periodKey ? saved : {periodKey, index:lastIndex};
+    const selection = saved?.periodKey === periodKey ? saved : {periodKey, index:null};
+    if (selection !== saved) viewport.scrollLeft = 0;
     daySelections.set(target, selection);
-    range.max = String(lastIndex);
-    range.disabled = lastIndex === 0;
 
     const marker = svgElement('g', {'aria-hidden':'true', class:'metrica-chart-marker'});
     const line = svgElement('line', {y1:plot.top, y2:plot.bottom, class:'metrica-chart-crosshair'});
-    const dot = svgElement('circle', {r:6, class:'metrica-chart-selected-point'});
+    const dot = svgElement('circle', {r:5, class:'metrica-chart-selected-point'});
     marker.append(line, dot);
-    target.append(marker);
+    target.insertBefore(marker, target.querySelector('.metrica-chart-values'));
 
     let displayedIndex;
     function showDay(index) {
       if (displayedIndex === index) return;
+      target.querySelectorAll('.is-active').forEach(element => element.classList.remove('is-active'));
       displayedIndex = index;
+      marker.setAttribute('visibility', index === null ? 'hidden' : 'visible');
+      if (index === null) return;
+      target.querySelectorAll('[data-day-index="' + index + '"]').forEach(element => element.classList.add('is-active'));
       const day = dailyRows[index];
-      label.textContent = chartDate.format(new Date(day.date + 'T12:00:00Z'));
-      value.textContent = describeMetric(key, day[key]);
-      const previous = dailyRows[index - 1];
-      previousLabel.textContent = previous ? 'Днём ранее · ' + prettyDate(previous.date) : 'Днём ранее';
-      previousValue.textContent = previous ? describeMetric(key, previous[key]) : 'Вне периода';
       const px = plot.x(index);
       line.setAttribute('x1', px);
       line.setAttribute('x2', px);
-      dot.setAttribute('visibility', Number.isFinite(day[key]) ? 'visible' : 'hidden');
+      dot.setAttribute('visibility', Number.isFinite(day[key]) ? 'inherit' : 'hidden');
       dot.setAttribute('cx', px);
       dot.setAttribute('cy', plot.y(day[key]));
     }
@@ -212,27 +204,33 @@
     function selectDay(index) {
       selection.index = Math.min(lastIndex, Math.max(0, index));
       showDay(selection.index);
-      range.value = String(selection.index);
-      range.setAttribute('aria-valuetext', [label.textContent, metricNames[key], value.textContent].join(' · '));
-      back.disabled = selection.index === 0;
-      next.disabled = selection.index === lastIndex;
+      const day = dailyRows[selection.index];
+      const date = chartDate.format(new Date(day.date + 'T12:00:00Z'));
+      announcement.textContent = [date, metricNames[key], describeMetric(key,day[key])].join(' · ');
     }
 
-    function indexAt(event) {
-      const bounds = target.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) * plot.width / bounds.width;
+    function indexAt(x) {
       return Math.min(lastIndex, Math.max(0, Math.round((x - plot.left) * lastIndex / (plot.right - plot.left))));
     }
 
     target.onpointermove = event => {
-      if (event.pointerType === 'mouse') showDay(indexAt(event));
+      if (event.pointerType === 'mouse') showDay(indexAt(event.clientX - target.getBoundingClientRect().left));
     };
     target.onpointerleave = () => showDay(selection.index);
-    target.onclick = event => selectDay(indexAt(event));
-    range.oninput = () => selectDay(Number(range.value));
-    back.onclick = () => selectDay(selection.index - 1);
-    next.onclick = () => selectDay(selection.index + 1);
-    selectDay(selection.index);
+    target.onclick = event => selectDay(indexAt(event.clientX - target.getBoundingClientRect().left));
+    target.onkeydown = event => {
+      const current = selection.index ?? indexAt(viewport.scrollLeft + plot.left);
+      const choices = {ArrowLeft:current - 1, ArrowRight:current + 1, Home:0, End:lastIndex};
+      if (!Object.hasOwn(choices, event.key)) return;
+      event.preventDefault();
+      selectDay(choices[event.key]);
+      const px = plot.x(selection.index);
+      if (selection.index === 0) viewport.scrollLeft = 0;
+      else if (selection.index === lastIndex) viewport.scrollLeft = viewport.scrollWidth;
+      else if (px < viewport.scrollLeft + 25) viewport.scrollLeft = px - 25;
+      else if (px > viewport.scrollLeft + viewport.clientWidth - 25) viewport.scrollLeft = px - viewport.clientWidth + 25;
+    };
+    showDay(selection.index);
   }
 
   function renderChart(target = chart, key = metric.value) {
@@ -243,9 +241,17 @@
       return;
     }
 
-    const width = executive ? Math.max(290, Math.round(target.clientWidth || 900)) : 900;
-    const left = width < 500 ? 47 : 58, right = width - 18, top = 21, bottom = width < 500 ? 152 : 196;
-    target.setAttribute('viewBox', `0 0 ${width} ${bottom + 35}`);
+    const viewportWidth = executive ? target.parentElement.clientWidth || 900 : 900;
+    const dayValues = dailyRows.map(day => Number.isFinite(day[key]) ? formatMetric(key,day[key]) : '');
+    const widestLabel = Math.max(...dayValues.map(value => value.length), 5);
+    const axisGap = executive ? Math.max(19, Math.ceil(widestLabel * 3.5 + 2)) : 9;
+    const left = executive ? Math.max(viewportWidth < 500 ? 49 : 62, Math.ceil(widestLabel * 6.6 + axisGap + 2)) : 58;
+    const rightMargin = executive ? Math.max(30, Math.ceil(widestLabel * 3.5 + 6)) : 18;
+    const dayWidth = Math.max(42, Math.ceil(widestLabel * 6 + 7));
+    const width = executive ? Math.max(viewportWidth, left + rightMargin + (dailyRows.length - 1) * dayWidth) : 900;
+    const right = width - rightMargin, top = 28, bottom = viewportWidth < 500 ? 160 : 211;
+    if (executive) target.style.width = width + 'px';
+    target.setAttribute('viewBox', `0 0 ${width} ${bottom + 34}`);
     const highest = Math.max(...dailyRows.map(day => Number(day[key]) || 0), 1);
     const magnitude = 10 ** Math.floor(Math.log10(highest / 4));
     const interval = Math.max(1, [1, 2, 5, 10].map(number => number * magnitude).find(value => value >= highest / 4));
@@ -257,15 +263,18 @@
       const value = maximum * tick / 4;
       const position = y(value);
       target.append(svgElement('line', {x1:left, x2:right, y1:position, y2:position, class:'chart-grid'}));
-      target.append(svgElement('text', {x:left - 9, y:position + 5, 'text-anchor':'end', class:'chart-label'}, formatMetric(key,value)));
+      target.append(svgElement('text', {x:left - axisGap, y:position + 5, 'text-anchor':'end', class:'chart-label'}, formatMetric(key,value)));
     }
 
-    const labelCount = Math.min(width < 550 ? 4 : 7, dailyRows.length);
+    const labelCount = executive ? dailyRows.length : Math.min(7, dailyRows.length);
     const labelIndexes = new Set(Array.from({length:labelCount}, (_, index) => Math.round(index * (dailyRows.length - 1) / Math.max(labelCount - 1, 1))));
     for (const index of labelIndexes) {
       const date = dailyRows[index].date;
       const label = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date.slice(8,10)}.${date.slice(5,7)}` : date;
-      target.append(svgElement('text', {x:x(index), y:bottom + 24, 'text-anchor':'middle', class:'chart-label'}, label));
+      target.append(svgElement('text', {
+        x:x(index), y:bottom + 22, 'text-anchor':'middle', class:'chart-label metrica-chart-date',
+        'data-day-index':index
+      }, label));
     }
 
     const segments = [];
@@ -284,7 +293,7 @@
         target.append(svgElement('path', {d:`${path} L${points.at(-1).x} ${bottom} L${points[0].x} ${bottom} Z`, class:'rink-analytics-area'}));
       }
       target.append(svgElement('path', {d:path, class:'chart-line'}));
-      if (dailyRows.length <= 31 || points.length === 1) {
+      if (executive || dailyRows.length <= 31 || points.length === 1) {
         for (const point of points) {
           const dot = svgElement('circle', {cx:point.x, cy:point.y, r:executive ? 3 : 4, class:'chart-point'});
           if (!executive) dot.append(svgElement('title', {}, `${point.day.date}: ${formatMetric(key,point.day[key])}`));
@@ -292,7 +301,17 @@
         }
       }
     }
-    if (executive) inspectChartDays(target, key, {width, left, right, top, bottom, x, y});
+    if (executive) {
+      const values = svgElement('g', {class:'metrica-chart-values'});
+      dayValues.forEach((value,index) => {
+        if (value) values.append(svgElement('text', {
+          x:x(index), y:y(dailyRows[index][key]) - 9, 'text-anchor':'middle',
+          class:'metrica-chart-value', 'data-day-index':index
+        }, value));
+      });
+      target.append(values);
+      inspectChartDays(target, key, {width, left, right, top, bottom, x, y});
+    }
   }
 
   function highlights(data, organic) {
@@ -321,22 +340,17 @@
     return insights;
   }
 
-  function renderBars(id, entries, total) {
-    const host = document.getElementById(id);
-    if (!host) return;
-    const items = (entries || []).filter(item => item.visits > 0).slice(0, 5);
-    const largest = items[0]?.visits || 1;
-    host.replaceChildren(...items.map(item => {
-      const track = utmElement('span', 'rink-analytics-bar-track');
-      const fill = utmElement('span', 'rink-analytics-bar-fill');
-      fill.style.width = `${100 * item.visits / largest}%`;
-      track.append(fill);
-      track.setAttribute('aria-hidden', 'true');
-      const row = utmElement('div', 'rink-analytics-bar-row');
-      row.append(utmElement('span', '', item.name), track,
-        utmElement('strong', '', total > 0 ? formatPercent(100 * item.visits / total) : format(item.visits)));
-      return row;
-    }));
+  function shareCell(visits, total) {
+    const share = total > 0 && Number.isFinite(visits) ? 100 * visits / total : null;
+    const cell = utmElement('span', 'metrica-share-cell');
+    const track = utmElement('span', 'metrica-share-track');
+    track.setAttribute('aria-hidden', 'true');
+    const fill = utmElement('span', 'metrica-share-fill');
+    fill.style.width = Math.max(0, Math.min(100, share ?? 0)) + '%';
+    track.append(fill);
+    const value = share === null ? '—' : share > 0 && share < 0.05 ? '< 0,1 %' : formatPercent(share);
+    cell.append(track, utmElement('span', 'metrica-share-value', value));
+    return cell;
   }
 
   function renderData(data, range, periodKey) {
@@ -368,13 +382,17 @@
         const organicPanel = document.getElementById('metrica-organic-panel');
         organicPanel.hidden = !dailyRows.some(row => Number.isFinite(row.organic));
         if (!organicPanel.hidden) renderChart(organicChart, 'organic');
-        renderBars('metrica-source-chart', data.sources, data.totals.visits);
-        renderBars('metrica-engine-chart', data.searchEngines, organic);
         activeReport = {...data, ...range, organicVisits:organic, rows:dailyRows, insights};
         exportButton.disabled = false;
       }
-      renderReport('sources', data.sources, item => [item.name,format(item.visits),data.totals.visits ? formatPercent(100*item.visits/data.totals.visits) : '—',formatPercent(item.bounceRate),formatDuration(item.avgDuration)]);
-      renderReport('engines', data.searchEngines, item => [item.name,format(item.visits)]);
+      renderReport('sources', data.sources, item => [
+        item.name, format(item.visits),
+        executive ? shareCell(item.visits,data.totals.visits) : data.totals.visits ? formatPercent(100*item.visits/data.totals.visits) : '—',
+        formatPercent(item.bounceRate), formatDuration(item.avgDuration)
+      ]);
+      renderReport('engines', data.searchEngines, item => executive
+        ? [item.name,format(item.visits),shareCell(item.visits,organic)]
+        : [item.name,format(item.visits)]);
       renderReport('phrases', data.searchPhrases, item => [item.name,format(item.visits)]);
       renderReport('entrances', data.organicEntrances, item => [item.name,format(item.visits),formatPercent(item.bounceRate),formatDuration(item.avgDuration)]);
       rows.replaceChildren();
@@ -675,7 +693,7 @@
       exportStatus.hidden = false;
       exportStatus.textContent = 'Готовим PDF…';
       try {
-        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=2');
+        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=3');
         const pdf = await downloadAnalytics(report, metricHelp);
         if (activeReport !== report) return;
         const url = URL.createObjectURL(pdf);
