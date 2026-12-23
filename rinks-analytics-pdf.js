@@ -162,26 +162,44 @@ function lineChart(rows, metric, color) {
 }
 
 function totalCards(report, help) {
-  const t = report.totals;
+  const {totals} = report;
   return [
-    ['Посетители', number(t.users), help.users],
-    ['Визиты', number(t.visits), help.visits],
-    ['Визиты из поиска', number(report.organicVisits), help.organic],
-    ['Среднее время на сайте', duration(t.avgDuration), help.avgDuration],
-    ['Просмотры страниц', number(t.pageviews), help.pageviews],
-    ['Доля отказов', percent(t.bounceRate), help.bounceRate]
+    [
+      {label:'Посетители', value:number(totals.users), description:help.users},
+      {label:'Визиты', value:number(totals.visits), description:help.visits},
+      {label:'Визиты из поиска', value:number(report.organicVisits), description:help.organic, highlighted:true}
+    ],
+    [
+      {label:'Среднее время на сайте', value:duration(totals.avgDuration), description:help.avgDuration},
+      {label:'Просмотры страниц', value:number(totals.pageviews), description:help.pageviews},
+      {label:'Доля отказов', value:percent(totals.bounceRate), description:help.bounceRate}
+    ]
   ];
 }
 
-function totalsBand(cards) {
+function metricsGrid(rows) {
+  const layout = {
+    hLineWidth:() => .6, vLineWidth:() => .6,
+    hLineColor:() => grid, vLineColor:() => grid,
+    paddingTop:() => 5, paddingBottom:() => 5,
+    paddingLeft:index => index % 2 ? 0 : 8,
+    paddingRight:index => index % 2 ? 0 : 8
+  };
   return {
-    margin:[0,8,0,2], layout:tableLayout, table:{widths:cards.map(() => '*'), body:[
-      cards.map(([label, value, explanation]) => ({fillColor:pale, stack:[
-        {text:label,fontSize:9,color:muted},
-        {text:value,fontSize:16,bold:true,color:ink,margin:[0,2,0,0]},
-        {text:explanation,fontSize:8.5,color:muted,margin:[0,3,0,2]}
-      ]}))
-    ]}
+    margin:[0,7,0,3], stack:rows.map((row, index) => ({
+      layout, margin:index ? [0,6,0,0] : [0,0,0,0],
+      table:{
+        widths:['*',7,'*',7,'*'], dontBreakRows:true,
+        body:[row.flatMap(({label, value, description, highlighted}, column) => {
+          const card = {fillColor:highlighted ? '#eaf3f7' : '#f7fafb', stack:[
+            {text:label, fontSize:10.5, bold:true, color:ink},
+            {text:value, fontSize:18, bold:true, color:ink, margin:[0,1,0,1]},
+            {text:description, fontSize:9, color:muted}
+          ]};
+          return column ? [{text:'', border:[false,false,false,false]}, card] : [card];
+        })]
+      }
+    }))
   };
 }
 
@@ -218,7 +236,7 @@ const metricExample = 'Пример. Один человек зашёл утро
 const sampledNote = 'Часть показателей рассчитана по выборке Метрики.';
 
 async function wordReport(report, cards, period, source, visitors, organic) {
-  const {exportWordBlocks} = await import('./dashboard-export.js?v=8');
+  const {exportWordBlocks} = await import('./dashboard-export.js?v=9');
   const {sources, engines, phrases, entrances} = reportTables(report, (value, total) => shareText(shareRatio(value, total)));
   const heading = text => ({type:'section', text, compact:true});
   const chart = plot => plot.image ? {type:'chart', dataUrl:plot.image, width:chartWidth, height:chartHeight, compact:true}
@@ -228,11 +246,7 @@ async function wordReport(report, cards, period, source, visitors, organic) {
     : {type:'note', text:emptyTableText(tableData.rows)};
   return exportWordBlocks([
     {type:'hero', text:title, period, generated:source},
-    heading('Показатели сайта'),
-    {
-      type:'table', compact:true, headers:['Показатель','Значение','Что означает'],
-      rows:cards, weights:[26,15,59], textColumns:[2]
-    },
+    {type:'metrics', rows:cards},
     {type:'note', text:metricExample},
     heading('Посетители по дням'), chart(visitors),
     heading('Откуда приходят на сайт'), dataTable(sources, [42,12,14,15,17]),
@@ -265,10 +279,10 @@ export async function downloadAnalytics(report, metricHelp, format) {
   const {sources, engines, phrases, entrances} = reportTables(report, share);
   const content = [
     hero(title, period, source),
-    totalsBand(cards),
+    metricsGrid(cards),
     note(metricExample),
-    section('Посетители по дням'), visitors,
-    section('Откуда приходят на сайт'),
+    compactSection('Посетители по дням'), visitors,
+    compactSection('Откуда приходят на сайт'),
     table(sources.headers, sources.rows, ['*',83,156,83,104], {...tableLayout,paddingTop:() => 2,paddingBottom:() => 2}),
     ...(report.sampled ? [note(sampledNote)] : []),
     {pageBreak:'before', stack:[hero('Переходы из поиска', period, searchSubtitle)]},

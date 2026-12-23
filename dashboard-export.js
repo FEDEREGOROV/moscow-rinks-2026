@@ -235,7 +235,7 @@ function makeReport({period, createdAt, traffic, rinks, comparisonSources}) {
 export async function exportWordBlocks(blocks, documentTitle = title) {
   await loadScript('vendor/report/docx-9.5.1.js');
   const {Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, ImageRun, WidthType, AlignmentType,
-    BorderStyle, Footer, PageNumber, HeadingLevel, PageOrientation, VerticalAlign, TableLayoutType} = globalThis.docx;
+    BorderStyle, Footer, PageNumber, HeadingLevel, PageOrientation, VerticalAlign, TableLayoutType, HeightRule} = globalThis.docx;
   const fullWidth = 15200;
   const line = {style: BorderStyle.SINGLE, size: 4, color: theme.line};
   const noLine = {style: BorderStyle.NONE, size: 0};
@@ -285,8 +285,7 @@ export async function exportWordBlocks(blocks, documentTitle = title) {
           size: block.totals && index ? totalSize : headerSize, bold: index === 0 || block.totals || column === 0,
           color: index ? theme.heading : theme.subtext
         })], {
-          alignment: !block.totals && column > 0 && !block.textColumns?.includes(column)
-            ? AlignmentType.RIGHT : AlignmentType.LEFT,
+          alignment: !block.totals && column > 0 ? AlignmentType.RIGHT : AlignmentType.LEFT,
           keepNext: index === 0, spacing: {after: 0}
         })]
       }))
@@ -295,6 +294,42 @@ export async function exportWordBlocks(blocks, documentTitle = title) {
       width: {size: fullWidth, type: WidthType.DXA}, columnWidths: widths, rows,
       margins: {top: verticalPadding, bottom: verticalPadding, left: 115, right: 115},
       borders: borders(line)
+    });
+  }
+
+  function metricsTable(rows) {
+    const gap = 160;
+    const count = rows[0].length;
+    const cardWidth = (fullWidth - (count - 1) * gap) / count;
+    const columnWidths = rows[0].flatMap((_, index) => index ? [gap, cardWidth] : [cardWidth]);
+    const gapRow = () => new TableRow({
+      height: {value: 105, rule: HeightRule.EXACT},
+      children: [new TableCell({
+        columnSpan: columnWidths.length, children: [paragraph([])]
+      })]
+    });
+    const dataRows = rows.flatMap((metrics, rowIndex) => {
+      const cells = metrics.flatMap(({label, value, description, highlighted}, index) => {
+        const card = new TableCell({
+          width: {size: cardWidth, type: WidthType.DXA},
+          margins: {top: 95, bottom: 95, left: 165, right: 165},
+          shading: {fill: highlighted ? 'EAF3F7' : 'F7FAFB'},
+          verticalAlign: VerticalAlign.TOP, borders: borders(line),
+          children: [
+            paragraph([run(label, {size: 21, bold: true})], {spacing: {after: 30}}),
+            paragraph([run(value, {size: 36, bold: true})], {spacing: {after: 35}}),
+            paragraph([run(description, {size: 18, color: theme.subtext})], {spacing: {after: 0}})
+          ]
+        });
+        if (!index) return [card];
+        return [new TableCell({width: {size: gap, type: WidthType.DXA}, children: [paragraph([])]}), card];
+      });
+      const row = new TableRow({cantSplit: true, children: cells});
+      return rowIndex ? [gapRow(), row] : [row];
+    });
+    return new Table({
+      width: {size: fullWidth, type: WidthType.DXA}, columnWidths, layout: TableLayoutType.FIXED,
+      margins: {left: 0, right: 0}, borders: borders(noLine), rows: dataRows
     });
   }
 
@@ -381,6 +416,9 @@ export async function exportWordBlocks(blocks, documentTitle = title) {
         else children.push(heading);
         break;
       }
+      case 'metrics':
+        children.push(spacer(), metricsTable(block.rows));
+        break;
       case 'chart':
         children.push(paragraph([png(block.dataUrl, block.width, block.height)], {spacing: {after: block.compact ? 12 : 30}}));
         break;
