@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T02:24:20Z",
+  "updatedAt": "2026-12-23T04:03:49Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -15387,7 +15387,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeGZ2RFJmNkZPMzNKTXJTZWNPemVuci1pbm54b3JDOW5MOFJpNVgtRU9aVTVjczB5eWhfWUtnemNOLWFsd0FxMmhHTmdZdjY3eWlkc3V2QW84MERKM2l2UDVFQ3hUQUxwckRSNUgzX19yclUyMjBJeU5BYkV2Uk14QQ?oc=5",
           "date": "2026-11-25T11:00:00+03:00",
-          "source": "TIMEOUT.RU",
+          "source": "TimeOut Москва",
           "sentiment": "neutral",
           "id": "e1ae4488a08a93a8c722",
           "title": "Каток в «Лужниках» откроется 27 ноября | Город | Time Out",
@@ -21432,7 +21432,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTXVrTTk3elFsMFF1VlozenZmcnFFRXlQUEwxQ2VfN3JqVEgtN2lGVWs4NmlFNGc0TXlsb3RMRy1FTkNRTktvVGFIb2tEYkF1bHp3c1ZidUhyMTl5Q3A2YTAxS2dZNWVQZEszNHJWdjBtRUZnWUpZTGp2ZnJoQy02OVY1cnVBNDJpejR0QlBlbnZSY3paeWRUay0zWFRFanhhUndSV2IwOG95YXNtX2Uza2lfZ185ODQ?oc=5",
           "date": "2026-12-10T12:31:40+03:00",
-          "source": "Узнай Москву",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "e54c5d4a561c986ddb9a",
           "title": "Московская музейная неделя: «Скольжение вверх» к 95-летию катка в Парке Горького",
@@ -26462,7 +26462,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9RMlVJNzhoMmN2Y1lVR2U0WWNweFpSUFhmSUZrV2ZSV0ExT05kNlBSZFZtRmpuVk9LeTNkT05CNW12dW9qQlJVVUxLMHh3NkNrQnFF?oc=5",
           "date": "2026-12-04T11:00:00+03:00",
-          "source": "Mos.ru",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "4488e7f01b8b057aceb7",
           "title": "Сергей Собянин сообщил об открытии «Театрального катка» в Парке Горького / Новости города / Сайт Москвы",
@@ -26473,7 +26473,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9RSlpXbFpQWjFWNmdjNk1rb2hQV1padkhxeXBoZGxlSG1kM2ZTSnptcUNYa29xUWE3S2t2Rm5Odkh0ampnVXg1eF9DVWhiclE?oc=5",
           "date": "2026-12-04T11:00:00+03:00",
-          "source": "Mos.ru",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "61f4d5cf81ac294695e1",
           "title": "Открытие катка в Парке Горького / Фото / Общее / Сайт Москвы",
@@ -28019,7 +28019,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9XOTFOcDFnZTZEUlF4MHNBY016TlFkZmF6cHJHamo4dDItd1JYb01Cb2VVWnYzU2prS3ZfMXdkeVRYUQ?oc=5",
           "date": "2026-12-23T04:16:16+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "e678bada7f773808761d",
           "title": "День российского хоккея на Катке на ВДНХ",
@@ -28030,13 +28030,24 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1YSEJsTUt1M05Jdnp5NkFsRlRFMm9hRnRhcllKeU0xWnpwWWRFRF9ZUG5INUxOMHN0dUc3djRGTkx2UQ?oc=5",
           "date": "2026-12-23T04:16:14+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "1cba1d3694b0128cc6e3",
           "title": "«Найди звезду» на Катке ВДНХ",
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://vdnh.ru"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9ZUnY2R25LMnhFQ216ZmdIUnM2b2c2ejgyX3cyaDdueWMyRklmQ05Jcm10cmtVZF9VaTVyRkxIWV9NNFpfT1JkNlVQWTJITVo0SkhPSTRDeE4yVU16N0o0YUVCakNXUU0?oc=5",
+          "date": "2026-12-22T23:10:28+03:00",
+          "source": "FashionTime",
+          "sentiment": "neutral",
+          "id": "bef1d5d919553a6e45ca",
+          "title": "Зима мягче вместе с MOON: бренд открыл пространство комфорта на катке ВДНХ",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.fashiontime.ru"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaU9SV3ZkQWRuNHR2T0hWU1p4OHRmNkkybWVLakJuSDRKTElQQ0NTNFAtRC1zbU9XRHhkYjFKSUkwY2ZNWlhxd0x0SUVhMG1jcVo5eU1WdmlxV2k3bVdKdW94MDd2UmJXTXIwR3FzcVU4LWVrMlZzcndnMEZUNUNja2hBRzEydDR1TUprcWhsamh4MWNvakE?oc=5",
@@ -28070,17 +28081,6 @@
           "platform": "sites",
           "via": "Российская газета RSS",
           "sourceUrl": "https://rg.ru/"
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9ZUnY2R25LMnhFQ216ZmdIUnM2b2c2ejgyX3cyaDdueWMyRklmQ05Jcm10cmtVZF9VaTVyRkxIWV9NNFpfT1JkNlVQWTJITVo0SkhPSTRDeE4yVU16N0o0YUVCakNXUU0?oc=5",
-          "date": "2026-12-22T21:51:03+03:00",
-          "source": "FashionTime",
-          "sentiment": "neutral",
-          "id": "bef1d5d919553a6e45ca",
-          "title": "Зима мягче вместе с MOON: бренд открыл пространство комфорта на катке ВДНХ",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://www.fashiontime.ru"
         },
         {
           "url": "https://t.me/vdnh_moscow/24940",
@@ -29688,7 +29688,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE05VGU2ZmxIMXlpMFJXb29NX3JqUjVXWm81V1ZpV1JvU2wzSmQ5S1VDV1R3QjZqUjJFNm11X09lUQ?oc=5",
           "date": "2026-12-17T19:02:45+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "6cf5d4500aa207b80cd8",
           "title": "«Дорожное радио» познакомит слушателей с Чебурашкой на катке ВДНХ",
@@ -31991,7 +31991,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "18564d585bef63801475",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
@@ -33942,7 +33942,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
           "date": "2026-12-09T15:36:46+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "9e92cfbb06cffe5c824b",
           "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
@@ -34521,7 +34521,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "b99b95654f14dab4f860",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
@@ -35241,6 +35241,17 @@
           }
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeE5icjUxVEFjdXVfeTRxdHQ2Uk1nd2xmQTJDXy1LMERzOWxiRzZJYnFma2NOMHMtM0lveTZuZlN1QW0yWkRkV2dsVTVscldpUFlQT1IzaGl4ZEZGTzZPNnc3ZjBnSFNjWTZRRE1BMjRWV0V5cnQxVEV2eUZwREg1SnNQMjU2ZGpNYVdibzBNZDM?oc=5",
+          "date": "2026-12-08T11:00:00+03:00",
+          "source": "The World Inform",
+          "sentiment": "neutral",
+          "id": "8a5255ebc8f54c6b315b",
+          "title": "На катке ВДНХ можно покататься после полуночи",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://worldinform.ru"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1wTko5ODAxSWlTTURweW40UC12Rk9fRndyc3ltLS1wMnpYckRFOUlDRmRKU1dlU042RjZ4M2h2VmhzeWVLdm5hdzlBT21OZ2I0QjktYUp3MWxZd281WTRjRm9RSEpndw?oc=5",
           "date": "2026-12-08T11:00:00+03:00",
           "source": "Newsroom24",
@@ -35254,7 +35265,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5rYkhlZk5mZGpoZWg5dFBtSWpNeDlUQU1XZ1d3aklkejFQRVU1Ykxsb1VEaVhoMzRaclFielR0MDRkVXlLVUVBTjh3UDNqUG5o?oc=5",
           "date": "2026-12-08T11:00:00+03:00",
-          "source": "Mos.ru",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "6a30dc672aac2d36d1a3",
           "title": "Посетителей ВДНХ приглашают покататься на коньках после полуночи / Новости города / Сайт Москвы",
@@ -35302,17 +35313,6 @@
             "views": 1580,
             "reactions": 8
           }
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeE5icjUxVEFjdXVfeTRxdHQ2Uk1nd2xmQTJDXy1LMERzOWxiRzZJYnFma2NOMHMtM0lveTZuZlN1QW0yWkRkV2dsVTVscldpUFlQT1IzaGl4ZEZGTzZPNnc3ZjBnSFNjWTZRRE1BMjRWV0V5cnQxVEV2eUZwREg1SnNQMjU2ZGpNYVdibzBNZDM?oc=5",
-          "date": "2026-12-08T10:05:57+03:00",
-          "source": "The World Inform",
-          "sentiment": "neutral",
-          "id": "8a5255ebc8f54c6b315b",
-          "title": "На катке ВДНХ можно покататься после полуночи",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://worldinform.ru"
         },
         {
           "url": "https://t.me/msk_af/10520",
@@ -35536,7 +35536,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE42RU44MlBzMDMzNURIamRYQnZGNzQwWFNGanhUWDZpRXFKd0h3azlXNzJyWWdQc296VnEwcWRiLTVuQQ?oc=5",
           "date": "2026-12-07T20:10:18+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "41f8d9277ce8784fca10",
           "title": "Оздоровительная программа «Энергия звезд» на Катке ВДНХ",
@@ -37435,7 +37435,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1mNU5LMklTcGdjRTVkaGRtMzU3VlZvR0tCdEpRNnRPb0NYb3J2X0FqWGR0Z2ktS2laOU5nbGVxdThwMmRLOTVLSDlwbUJsaGs?oc=5",
           "date": "2026-11-28T11:00:00+03:00",
-          "source": "Mos.ru",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "ad4b28f3cb84c31d5dec",
           "title": "Открытие катка на ВДНХ / Фото / Общее / Сайт Москвы",
@@ -47799,7 +47799,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8yMzVMUklfQ21TMm5zVFlLT0FKRDlGc19BdXlWeGMxMHpnMEZWY1E4ODh4eDBsOF92cEVJYXBBMTlyWFkyQ09nZERQR1hDYVRnRDI3aC1FVE9uQi1CdDBLazlnU19od2RCSTByZWdkUEJnU0tTbWc?oc=5",
           "date": "2026-11-27T11:00:00+03:00",
-          "source": "TIMEOUT.RU",
+          "source": "TimeOut Москва",
           "sentiment": "neutral",
           "id": "2a0e8798a1f737d30747",
           "title": "ГУМ-Каток откроется 30 ноября | Главное | Time Out",
