@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T02:17:19Z",
+  "updatedAt": "2026-12-23T02:22:32Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -38092,6 +38092,23 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-99937016_167939",
+          "date": "2026-12-22T22:40:57+03:00",
+          "source": "Завтра в Москве | Афиша Москвы · VK @zavtra_v_moskve",
+          "sentiment": "positive",
+          "id": "6709f1746b4a63c79725",
+          "title": "В первые утренние сеансы с 09:00 до 14:30 на ГУМ-катке можно покататься бесплатно. Бесплатные билеты приобретаются в кассах катка в день посещения в порядке общей очереди.",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/zavtra_v_moskve",
+          "engagement": {
+            "views": 878,
+            "reactions": 8,
+            "forwards": 3,
+            "comments": 0
+          }
+        },
         {
           "url": "https://t.me/gumkatok/963",
           "date": "2026-12-22T21:34:11+03:00",
