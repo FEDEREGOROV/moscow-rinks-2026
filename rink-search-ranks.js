@@ -1,4 +1,4 @@
-const queries = ['катков', 'каток'];
+const queries = ['катков', 'каток', 'каток катков', 'катков парк'];
 const engines = [['yandex', 'Яндекс'], ['google', 'Google']];
 const rinks = [
   ['luzhniki', 'Каток «Лужники»'],
@@ -8,6 +8,9 @@ const rinks = [
 ];
 const timestamp = new Intl.DateTimeFormat('ru-RU', {
   timeZone:'Europe/Moscow', dateStyle:'short', timeStyle:'short'
+});
+const compactTimestamp = new Intl.DateTimeFormat('ru-RU', {
+  timeZone:'Europe/Moscow', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'
 });
 const scope = 'Москва · обычная выдача с компьютера';
 const local = new URL('./rink-search-ranks.json', import.meta.url);
@@ -41,10 +44,10 @@ function position(result, venue) {
   if (!measured(result)) return {text:'Нет данных'};
   const match = result.positions?.[venue];
   if (!Number.isInteger(match?.position) || match.position < 1 || match.position > result.checkedResults) {
-    return {text:'Вне первых ' + result.checkedResults};
+    return {text:'Вне первых ' + result.checkedResults, short:'>' + result.checkedResults};
   }
   const link = /^https?:\/\//i.test(match.url) ? match.url : undefined;
-  return {text:String(match.position), link};
+  return {text:String(match.position), place:match.position, link};
 }
 
 function asModel() {
@@ -55,14 +58,15 @@ function asModel() {
   if (!available.length) return null;
   const labels = new Set(available.map(column => measurementLabel(column.result)));
   const sharedDate = labels.size === 1 && available.length === columns.length;
+  const manual = available.every(column => column.result.method === 'manual');
+  const caption = sharedDate ? scope + ' · ' + [...labels][0] : scope + (manual ? ' · ручные замеры' : '');
   return {
-    caption: sharedDate ? scope + ' · ' + [...labels][0] : scope,
-    headers: ['Каток', ...columns.map(column => column.name + ' · «' + column.query + '»')],
+    caption,
+    queries,
     columns: columns.map(({result, ...column}) => ({
       ...column,
-      measurement: measured(result)
-        ? [sharedDate ? '' : measurementLabel(result), 'Ссылок ' + result.checkedResults].filter(Boolean).join(' · ')
-        : 'Нет замера',
+      depth: measured(result) ? 'Проверено ' + result.checkedResults : 'Нет замера',
+      date: !sharedDate && measured(result) ? compactTimestamp.format(new Date(result.checkedAt)) : '',
       note: !sharedDate && measured(result) ? measurementLabel(result) : ''
     })),
     rows: rinks.map(([id, name]) => ({
@@ -83,46 +87,109 @@ export async function loadSearchRanks() {
   return asModel();
 }
 
+function element(tag, text = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = className;
+  return node;
+}
+
 export function mountSearchRanks(section) {
   const status = section.querySelector('[data-rank-caption]');
+  const filters = section.querySelector('[data-rank-filter]');
   const table = section.querySelector('table');
   const body = table.tBodies[0];
+  const narrow = matchMedia('(max-width: 760px)');
+  let selected = narrow.matches ? queries[0] : '';
+  let selectedManually = false;
+  let model;
 
-  async function refresh() {
-    const model = await loadSearchRanks();
+  for (const [value, label] of [['', 'Все запросы'], ...queries.map(query => [query, '«' + query + '»'])]) {
+    const button = element('button', label);
+    button.type = 'button';
+    button.value = value;
+    button.addEventListener('click', () => {
+      selectedManually = true;
+      selected = value;
+      render();
+    });
+    filters.append(button);
+  }
+
+  function render() {
     if (!model) {
       status.textContent = 'Данные о позициях недоступны.';
-      table.hidden = true;
+      table.hidden = filters.hidden = true;
       return;
     }
+    const columns = model.columns
+      .map((column, index) => ({...column, index, grouped: column.engine === 'yandex'}))
+      .filter(column => !selected || column.query === selected);
+    const groups = selected ? [selected] : queries;
     status.textContent = model.caption;
-    const metadata = table.querySelectorAll('[data-rank-measurement]');
-    for (const [index, column] of model.columns.entries()) metadata[index].textContent = column.measurement;
+    for (const button of filters.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.value === selected));
+    }
+    table.classList.toggle('rink-ranks-all', !selected);
+    const venue = element('th', 'Каток', 'rink-ranks-venue');
+    venue.scope = 'col';
+    venue.rowSpan = 2;
+    const groupRow = element('tr');
+    groupRow.append(venue, ...groups.map(query => {
+      const header = element('th', '«' + query + '»', 'rink-ranks-group rink-ranks-divider');
+      header.colSpan = engines.length;
+      header.scope = 'colgroup';
+      return header;
+    }));
+    const engineRow = element('tr');
+    for (const {name, depth, date, note, grouped} of columns) {
+      const header = element('th', name, grouped ? 'rink-ranks-divider' : '');
+      header.scope = 'col';
+      const detail = element('small', depth);
+      if (date) {
+        const time = element('small', date);
+        time.title = note;
+        header.append(time);
+      }
+      header.append(detail);
+      engineRow.append(header);
+    }
+    table.tHead.replaceChildren(groupRow, engineRow);
     body.replaceChildren(...model.rows.map(({name, positions}) => {
-      const row = document.createElement('tr');
-      const heading = document.createElement('th');
+      const row = element('tr');
+      const heading = element('th', name);
       heading.scope = 'row';
-      heading.textContent = name;
       row.append(heading);
-      for (const {text, link} of positions) {
+      for (const column of columns) {
+        const {text, place, link} = positions[column.index];
         const cell = row.insertCell();
+        if (column.grouped) cell.classList.add('rink-ranks-divider');
+        const badge = element(link ? 'a' : 'span', place ? '№ ' + text : text,
+          place ? 'rink-rank-value' : 'rink-rank-missing');
+        if (place <= 10) badge.classList.add('rink-rank-top');
         if (link) {
-          const anchor = document.createElement('a');
-          anchor.href = link;
-          anchor.target = '_blank';
-          anchor.rel = 'noopener noreferrer';
-          anchor.textContent = text;
-          anchor.setAttribute('aria-label', name + ', место ' + text);
-          cell.append(anchor);
-        } else {
-          cell.textContent = text;
+          badge.href = link;
+          badge.target = '_blank';
+          badge.rel = 'noopener noreferrer';
+          badge.setAttribute('aria-label', name + ', ' + column.name + ', «' + column.query + '», место ' + text);
         }
+        cell.append(badge);
       }
       return row;
     }));
-    table.hidden = false;
+    table.hidden = filters.hidden = false;
   }
 
+  async function refresh() {
+    model = await loadSearchRanks();
+    render();
+  }
+
+  narrow.addEventListener('change', () => {
+    if (selectedManually || !model) return;
+    selected = narrow.matches ? queries[0] : '';
+    render();
+  });
   void refresh();
   setInterval(() => { if (!document.hidden) void refresh(); }, 5 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });

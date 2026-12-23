@@ -1,5 +1,5 @@
 import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=3';
-import {loadSearchRanks} from './rink-search-ranks.js?v=1';
+import {loadSearchRanks} from './rink-search-ranks.js?v=2';
 
 const ink = '#17364b';
 const muted = '#4d6979';
@@ -259,13 +259,23 @@ const sampledNote = 'Часть показателей рассчитана по
 
 function rankingsTable(model) {
   if (!model) return null;
+  const queries = model.queries.map(query => {
+    const columns = model.columns.map((column, index) => ({...column, index}))
+      .filter(column => column.query === query);
+    const dates = new Set(columns.map(column => column.date).filter(Boolean));
+    const date = dates.size === 1 ? [...dates][0] : '';
+    return {query, columns, date};
+  });
+  const separateDates = queries.flatMap(({query, columns, date}) => date ? [] : columns
+    .filter(column => column.date)
+    .map(column => '«' + query + '» · ' + column.name + ' · ' + column.date));
   return {
-    caption:model.caption,
-    headers:model.headers.map((header, index) => {
-      const date = model.columns[index - 1]?.note;
-      return date ? header + ' · ' + date : header;
-    }),
-    rows:model.rows.map(row => [row.name, ...row.positions.map(({text}) => text)])
+    caption:[model.caption, 'Знак > показывает глубину проверки для ненайденных сайтов.', ...separateDates].join(' · '),
+    headers:['Каток', ...queries.map(({query, date}) => '«' + query + '»' + (date ? ' · ' + date : ''))],
+    rows:model.rows.map(row => [row.name, ...queries.map(({columns}) => columns.map(({name, index}) => {
+      const position = row.positions[index];
+      return name + ' ' + (position.short || (position.place ? '№ ' + position.text : position.text));
+    }).join(' · '))])
   };
 }
 
@@ -283,7 +293,7 @@ async function wordReport(report, cards, {period, source, visitors, organic, emb
     ...(rankings ? [
       heading('Позиции катков в поиске'),
       {type:'note', text:rankings.caption, compact:true},
-      dataTable(rankings, [32,17,17,17,17])
+      dataTable(rankings, [22,19,19,20,20])
     ] : []),
     {type:'metrics', rows:cards},
     {type:'note', text:metricExample},

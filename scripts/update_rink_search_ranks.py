@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / "rink-search-ranks.json"
-QUERIES = ("катков", "каток")
+QUERIES = ("катков", "каток", "каток катков", "катков парк")
 ENGINES = ("yandex", "google")
 PAGES = 3
 RINK_PAGES = {
@@ -19,7 +19,7 @@ RINK_PAGES = {
         ("luzhniki.ru", "/objects/multimedijnyj-katok-v-luzhnikah"),
     ),
     "gorky": (("parkgorkogo.ru", "/rinks"),),
-    "vdnh": (("vdnh.ru", "/katok"),),
+    "vdnh": (("vdnh.ru", "/katok"), ("katok.vdnh.ru", "/")),
     "gum": (("gum-katok.ru", "/"),),
 }
 
