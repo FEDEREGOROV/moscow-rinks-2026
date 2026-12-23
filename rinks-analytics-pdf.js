@@ -125,10 +125,14 @@ function lineChart(rows, metric, color, height) {
   ctx.font = 'bold 10px Arial';
   const widest = Math.max(26, ...rows.map(row => ctx.measureText(number(row[metric])).width));
   const capacity = Math.floor((right - left) / (widest + 4)) + 1;
-  const count = Math.min(rows.length, capacity);
-  for (let index = 0; index < count; index++) {
-    const offset = Math.round(index * (rows.length - 1) / Math.max(1, count - 1));
+  const count = rows.length <= 31 ? rows.length : Math.min(rows.length, capacity);
+  const labeledDays = Array.from({length:count}, (_, index) =>
+    Math.round(index * (rows.length - 1) / Math.max(1, count - 1)));
+  for (const [index, offset] of labeledDays.entries()) {
     const [px, py] = points[offset];
+    const gapBefore = index > 0 ? px - x(labeledDays[index - 1]) : right - left;
+    const gapAfter = index + 1 < count ? x(labeledDays[index + 1]) - px : right - left;
+    const labelWidth = Math.min(gapBefore, gapAfter) - 3;
     const {date} = rows[offset];
     if (Number.isFinite(rows[offset][metric])) {
       ctx.fillStyle = color;
@@ -139,14 +143,14 @@ function lineChart(rows, metric, color, height) {
       ctx.lineWidth = 3;
       ctx.strokeStyle = '#ffffff';
       const label = number(rows[offset][metric]);
-      ctx.strokeText(label, px, py - 8);
+      ctx.strokeText(label, px, py - 8, labelWidth);
       ctx.fillStyle = ink;
-      ctx.fillText(label, px, py - 8);
+      ctx.fillText(label, px, py - 8, labelWidth);
     }
     const weekend = [0,6].includes(new Date(date + 'T12:00:00Z').getUTCDay());
     ctx.font = weekend ? 'bold 10px Arial' : '10px Arial';
     ctx.fillStyle = weekend ? '#a53337' : muted;
-    ctx.fillText(date.slice(8, 10) + '.' + date.slice(5, 7), px, bottom + 12);
+    ctx.fillText(date.slice(8, 10) + '.' + date.slice(5, 7), px, bottom + 12, labelWidth);
   }
   return {image:canvas.toDataURL('image/png'), width:pdfWidth};
 }
@@ -194,8 +198,7 @@ export async function downloadAnalytics(report, metricHelp) {
     table(['Канал','Визиты','Доля визитов','Доля отказов','Среднее время'],
       report.sources?.slice(0,7).map(row => [row.name,number(row.visits),share(row.visits,totals.visits),percent(row.bounceRate),duration(row.avgDuration)]) ?? null,
       ['*',83,156,83,104], {...tableLayout,paddingTop:() => 2,paddingBottom:() => 2}),
-    note('Посетители в сводке считаются за весь период.'
-      + (report.sampled ? ' Часть показателей рассчитана по выборке Метрики.' : '')),
+    ...(report.sampled ? [note('Часть показателей рассчитана по выборке Метрики.')] : []),
     {pageBreak:'before', stack:[hero('Переходы из поиска', period, 'Переходы по обычным результатам поиска. Поисковая реклама учитывается отдельно.')]},
     compactSection('Визиты из поиска по дням'), lineChart(report.rows, 'organic', organicColor, 114),
     {columns:[
