@@ -18,9 +18,10 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=41">
-  <link rel="stylesheet" href="dashboard.css?v=14">
+  <link rel="stylesheet" href="dashboard.css?v=15">
+  <link rel="stylesheet" href="report-heading.css?v=1">
   <script src="section-nav.js?v=16" defer></script>
-  <script src="dashboard.js?v=15" defer></script>
+  <script src="dashboard.js?v=16" defer></script>
 </head>
 <body>
   <a class="skip" href="#dashboard">К сводке</a>
@@ -31,27 +32,31 @@
       <button type="button" role="tab" id="dashboard-tab-analytics" aria-controls="dashboard-panel-analytics" aria-selected="false" tabindex="-1">Аналитика катка «Лужники»</button>
     </div>
     <div id="dashboard-panel-comparison" role="tabpanel" aria-labelledby="dashboard-tab-comparison" tabindex="0">
-    <header class="dashboard-intro">
-      <div>
+    <header class="report-heading">
+      <div class="report-heading-copy">
         <h1>Сводка по каткам</h1>
-        <p id="dashboard-range"></p>
-        <p id="dashboard-refresh-status" class="dashboard-compare" role="status">Загрузка данных…</p>
+        <p id="dashboard-range" class="report-heading-range"></p>
+        <p id="dashboard-refresh-status" class="report-heading-meta" role="status">Загрузка данных…</p>
       </div>
-      <div class="dashboard-controls">
-        <button type="button" class="dashboard-export-open" id="dashboard-export-open" aria-haspopup="dialog">Скачать отчёт</button>
+      <div class="report-heading-controls">
+        <div class="report-heading-actions">
+          <button type="button" class="report-heading-primary" id="dashboard-export-open" aria-haspopup="dialog">Скачать отчёт</button>
+        </div>
         <fieldset>
           <legend>Период</legend>
-          <div class="dashboard-segment dashboard-presets">
+          <div class="report-periods">
             <label><input type="radio" name="dashboard-days" value="7" checked><span>7 дней</span></label>
             <label><input type="radio" name="dashboard-days" value="14"><span>14 дней</span></label>
             <label><input type="radio" name="dashboard-days" value="30"><span>30 дней</span></label>
+            <label><input type="radio" name="dashboard-days" value="90"><span>90 дней</span></label>
+            <label><input type="radio" name="dashboard-days" value="season"><span>С 25 ноября</span></label>
             <button type="button" id="dashboard-custom" aria-controls="dashboard-dates" aria-expanded="false">Выбрать даты</button>
           </div>
         </fieldset>
-        <form class="dashboard-dates" id="dashboard-dates" hidden>
+        <form class="report-date-range" id="dashboard-dates" hidden>
           <label>С <input type="date" id="dashboard-from" aria-label="Начальная дата" required></label>
           <label>По <input type="date" id="dashboard-to" aria-label="Конечная дата" required></label>
-          <button type="submit">Показать</button>
+          <button type="submit" class="report-heading-primary">Показать</button>
         </form>
       </div>
     </header>
@@ -106,6 +111,8 @@
           <label><input type="radio" name="report-days" value="7" checked><span>7 дней</span></label>
           <label><input type="radio" name="report-days" value="14"><span>14 дней</span></label>
           <label><input type="radio" name="report-days" value="30"><span>30 дней</span></label>
+          <label><input type="radio" name="report-days" value="90"><span>90 дней</span></label>
+          <label><input type="radio" name="report-days" value="season"><span>С 25 ноября</span></label>
           <label><input type="radio" name="report-days" value="custom"><span>Выбрать даты</span></label>
         </div>
       </fieldset>

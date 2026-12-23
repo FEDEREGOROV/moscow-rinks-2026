@@ -6,6 +6,8 @@
   const passwordKey = 'luzhniki-market-password-v1';
   const cachePrefix = `luzhniki-metrica-cache-v1-${venue === 'rink' ? '' : `${venue}-`}`;
   const period = document.getElementById('metrica-period');
+  const presets = [...document.querySelectorAll('[name="metrica-days"]')];
+  const customButton = document.getElementById('metrica-custom');
   const dateRange = document.getElementById('metrica-date-range');
   const dateFrom = document.getElementById('metrica-date-from');
   const dateTo = document.getElementById('metrica-date-to');
@@ -62,15 +64,25 @@
     timeZone:'Europe/Moscow', year:'numeric', month:'2-digit', day:'2-digit'
   });
   const dayMilliseconds = 86400000;
-  const monthDay = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC', day:'numeric', month:'long'});
-  const prettyDate = value => monthDay.format(new Date(value + 'T12:00:00Z'));
+  const shortDate = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC', day:'numeric', month:'short'});
+  const longDate = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC', day:'numeric', month:'long', year:'numeric'});
   const chartDate = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC', dateStyle:'long'});
   const moscowDate = delta => new Date(Date.parse(dateFormatter.format(new Date())) + delta * dayMilliseconds).toISOString().slice(0, 10);
-  const selectedDates = () => {
-    if (period.value === 'custom') return selectedRange;
-    if (period.value === 'season') return {from:seasonStart, to:moscowDate(-1)};
-    return executive ? {from:moscowDate(-Number(period.value)), to:moscowDate(-1)} : null;
-  };
+  const selectedPreset = () => period?.value || presets.find(input => input.checked)?.value || 'season';
+  function selectedDates() {
+    if (!executive) return null;
+    if (selectedRange) return selectedRange;
+    const preset = selectedPreset();
+    const from = preset === 'season' ? seasonStart : moscowDate(-Number(preset));
+    return {from, to:moscowDate(-1)};
+  }
+
+  function rangeLabel({from, to}) {
+    const last = longDate.format(new Date(to + 'T12:00:00Z'));
+    if (from === to) return last;
+    const firstFormat = from.slice(0,4) === to.slice(0,4) ? shortDate : longDate;
+    return firstFormat.format(new Date(from + 'T12:00:00Z')) + ' — ' + last;
+  }
 
   function exactReport(data, range) {
     const count = (Date.parse(range.to) - Date.parse(range.from)) / dayMilliseconds + 1;
@@ -330,7 +342,6 @@
   }
 
   function renderData(data, range, periodKey) {
-      analytics.classList.toggle('metrica-custom', Boolean(range) && !executive);
       document.getElementById('metrica-visits').textContent = format(data.totals.visits);
       document.getElementById('metrica-users').textContent = format(data.totals.users);
       document.getElementById('metrica-pageviews').textContent = format(data.totals.pageviews);
@@ -347,7 +358,7 @@
       document.getElementById('metrica-organic-share').textContent = Number.isFinite(organic) && data.totals.visits
         ? `${formatPercent(100 * organic / data.totals.visits)} всех визитов` : '';
       if (executive) {
-        document.getElementById('metrica-report-range').textContent = `${prettyDate(range.from)} — ${prettyDate(range.to)} ${range.to.slice(0, 4)} г.`;
+        document.getElementById('metrica-report-range').textContent = rangeLabel(range);
         const organicPanel = document.getElementById('metrica-organic-panel');
         organicPanel.hidden = !dailyRows.some(row => Number.isFinite(row.organic));
         if (!organicPanel.hidden) renderChart(organicChart, 'organic');
@@ -379,7 +390,7 @@
       }
       sampling.hidden = !data.sampled;
       if (data.sampled) sampling.textContent = `Данные рассчитаны по выборке${data.sampleShare ? ` (${Math.round(data.sampleShare * 100)} %)` : ''}.`;
-      const updatedAt = new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'}).format(new Date(data.updatedAt));
+      const updatedAt = new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:executive ? 'short' : 'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'}).format(new Date(data.updatedAt));
       updated.textContent = `Обновлено ${updatedAt}`;
       visiblePeriod = periodKey;
   }
@@ -465,7 +476,7 @@
     utmReport.hidden = rows.length === 0;
   }
 
-  async function loadUtm(days = period.value, range) {
+  async function loadUtm(days = selectedPreset(), range) {
     utmRequest?.abort();
     const request = new AbortController();
     utmRequest = request;
@@ -504,9 +515,8 @@
 
   async function load() {
     const range = selectedDates();
-    if (period.value === 'custom' && !range) return;
     const currentRequest = ++requestId;
-    const days = range ? '30' : period.value;
+    const days = range ? '30' : selectedPreset();
     const periodKey = range ? `${range.from}/${range.to}` : days;
     if (executive) {
       utmRequest?.abort();
@@ -582,22 +592,39 @@
   }
 
   if (dateRange) {
-    const isoDay = moscowDate;
     dateFrom.min = dateTo.min = '2013-06-19';
-    dateFrom.max = dateTo.max = isoDay(-1);
-    const params = new URLSearchParams(location.search);
-    dateFrom.value = params.get('from') || isoDay(-2);
-    dateTo.value = params.get('to') || isoDay(-1);
-    if (dateFrom.validity.valid && dateTo.validity.valid && dateFrom.value <= dateTo.value
-      && Date.parse(dateTo.value) - Date.parse(dateFrom.value) < 366 * dayMilliseconds
-      && params.has('from') && params.has('to')) {
-      selectedRange = {from:dateFrom.value, to:dateTo.value};
-      dateRange.hidden = false;
-      period.value = 'custom';
-    } else {
-      dateFrom.value = isoDay(-2);
-      dateTo.value = isoDay(-1);
+    dateFrom.max = dateTo.max = moscowDate(-1);
+
+    function showDateForm(open, focus = false) {
+      dateRange.hidden = !open;
+      customButton.setAttribute('aria-expanded', String(open));
+      if (open) {
+        const {from, to} = selectedDates();
+        dateFrom.value = from;
+        dateTo.value = to;
+        dateTo.setCustomValidity('');
+        if (focus) dateFrom.focus();
+      }
     }
+
+    function chooseCustomRange() {
+      selectedRange = {from:dateFrom.value, to:dateTo.value};
+      for (const input of presets) input.checked = false;
+      customButton.classList.add('is-current');
+    }
+
+    const params = new URLSearchParams(location.search);
+    if (params.has('from') && params.has('to')) {
+      dateFrom.value = params.get('from');
+      dateTo.value = params.get('to');
+      if (dateFrom.validity.valid && dateTo.validity.valid && dateFrom.value <= dateTo.value
+          && Date.parse(dateTo.value) - Date.parse(dateFrom.value) < 366 * dayMilliseconds) {
+        chooseCustomRange();
+        showDateForm(true);
+      }
+    }
+
+    customButton.addEventListener('click', () => showDateForm(dateRange.hidden, true));
     dateRange.addEventListener('input', () => dateTo.setCustomValidity(''));
     dateRange.addEventListener('submit', event => {
       event.preventDefault();
@@ -611,36 +638,25 @@
         dateTo.reportValidity();
         return;
       }
-      selectedRange = {from:dateFrom.value, to:dateTo.value};
+      chooseCustomRange();
+      showDateForm(false);
+      customButton.focus();
       updateRangeUrl(selectedRange);
       void load();
     });
-  }
-  period.addEventListener('change', () => {
-    if (dateRange) {
-      dateRange.hidden = period.value !== 'custom';
-      if (!dateRange.hidden) {
-        ++requestId;
-        utmRequest?.abort();
-        showReports(false);
-        utmSection.hidden = true;
-        updated.textContent = '';
-        status.hidden = true;
-        if (exportButton) {
-          activeReport = null;
-          exportButton.disabled = true;
-          exportStatus.hidden = true;
-          document.getElementById('metrica-report-range').textContent = '';
-        }
-        refresh.disabled = true;
+
+    for (const input of presets) {
+      input.addEventListener('change', () => {
         selectedRange = null;
-        dateFrom.focus();
-        return;
-      }
-      updateRangeUrl(null);
+        customButton.classList.remove('is-current');
+        showDateForm(false);
+        updateRangeUrl(null);
+        void load();
+      });
     }
-    void load();
-  });
+  } else {
+    period.addEventListener('change', load);
+  }
   metric.addEventListener('change', () => renderChart());
   if (executive) {
     for (const explanation of analytics.querySelectorAll('[data-metrica-explains]')) {

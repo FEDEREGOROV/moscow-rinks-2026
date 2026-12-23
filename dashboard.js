@@ -20,6 +20,7 @@
   };
   const state = {reviews: {}};
   const refreshEvery = 5 * 60 * 1000;
+  const seasonStart = '2026-11-25';
   const dayMS = 86400000;
   const dateForm = $('dashboard-dates');
   const fromInput = $('dashboard-from');
@@ -356,13 +357,16 @@
     renderChart(chart, summary, range, reviews);
   }
 
-  function presetRange(days) {
+  function presetRange(preset) {
     const to = shift(day(Date.now()), -1);
-    return {from: shift(to, 1 - days), to, days};
+    const from = preset === 'season' ? seasonStart : shift(to, 1 - Number(preset));
+    return {from, to, days: (Date.parse(to) - Date.parse(from)) / dayMS + 1};
   }
 
+  const selectedPreset = () => presets.find(input => input.checked)?.value || '7';
+
   function getRange() {
-    return customRange || presetRange(Number(presets.find(input => input.checked)?.value || 7));
+    return customRange || presetRange(selectedPreset());
   }
 
   function rangeLabel(range) {
@@ -557,7 +561,7 @@
 
     $('dashboard-export-open').addEventListener('click', () => {
       const range = getRange();
-      const value = customRange ? 'custom' : String(range.days);
+      const value = customRange ? 'custom' : selectedPreset();
       reset();
       for (const input of periodInputs) input.checked = input.value === value;
       from.max = to.max = day(Date.now());
@@ -585,7 +589,7 @@
       }
       const range = custom ? {
         from: from.value, to: to.value, days: (Date.parse(to.value) - Date.parse(from.value)) / dayMS + 1
-      } : presetRange(Number(selection()));
+      } : presetRange(selection());
       reset();
       apply.disabled = true;
       status.textContent = 'Готовим отчёт…';

@@ -10,10 +10,11 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=16" defer></script>
   <link rel="stylesheet" href="styles.css?v=83">
-  <link rel="stylesheet" href="rinks-metrica.css?v=14">
-  <script src="rinks-metrica.js?v=17" defer></script>
+  <link rel="stylesheet" href="rinks-metrica.css?v=15">
+  <script src="rinks-metrica.js?v=18" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="rink-profiles.css?v=1">
+  <link rel="stylesheet" href="report-heading.css?v=1">
   <script>
     if (new URLSearchParams(location.search).get('embed') === 'rink') document.documentElement.classList.add('rink-analytics-embedded');
   </script>
@@ -22,25 +23,35 @@
   <a class="skip" href="#metrica">К аналитике</a>
   <header class="topbar wrap"><span class="site-title">Катки <span>2026/27</span></span><nav aria-label="Разделы"><a href="rinks.html">Каталог</a><a href="analysis.html">Сравнение</a><a href="map.html">На карте</a><a href="promotions.html">Акции</a><a href="reviews.html">Отзывы</a><a href="rinks-metrica.html" aria-current="page">Аналитика</a><a href="rink-voices.html">Что говорят люди</a></nav></header>
   <main class="wrap rink-executive" id="metrica">
-    <header class="rink-analytics-hero">
-      <div>
+    <header class="report-heading">
+      <div class="report-heading-copy">
         <h1>Аналитика катка «Лужники»</h1>
-        <p>Посещаемость и поисковый трафик · <a href="https://katok.luzhniki.ru/" target="_blank" rel="noopener noreferrer">katok.luzhniki.ru</a></p>
+        <p id="metrica-report-range" class="report-heading-range"></p>
+        <p class="report-heading-meta"><span id="metrica-updated"></span><a href="https://katok.luzhniki.ru/" target="_blank" rel="noopener noreferrer">katok.luzhniki.ru</a></p>
       </div>
-      <button type="button" class="rink-analytics-export" id="metrica-export" disabled>Скачать PDF</button>
+      <div class="report-heading-controls">
+        <div class="report-heading-actions">
+          <button type="button" class="report-heading-secondary" id="metrica-refresh">Обновить</button>
+          <button type="button" class="report-heading-primary" id="metrica-export" disabled>Скачать PDF</button>
+        </div>
+        <fieldset>
+          <legend>Период</legend>
+          <div class="report-periods">
+            <label><input type="radio" name="metrica-days" value="7"><span>7 дней</span></label>
+            <label><input type="radio" name="metrica-days" value="14"><span>14 дней</span></label>
+            <label><input type="radio" name="metrica-days" value="30"><span>30 дней</span></label>
+            <label><input type="radio" name="metrica-days" value="90"><span>90 дней</span></label>
+            <label><input type="radio" name="metrica-days" value="season" checked><span>С 25 ноября</span></label>
+            <button type="button" id="metrica-custom" aria-controls="metrica-date-range" aria-expanded="false">Выбрать даты</button>
+          </div>
+        </fieldset>
+        <form id="metrica-date-range" class="report-date-range" hidden>
+          <label>С <input type="date" id="metrica-date-from" required aria-label="Начальная дата"></label>
+          <label>По <input type="date" id="metrica-date-to" required aria-label="Конечная дата"></label>
+          <button type="submit" class="report-heading-primary">Показать</button>
+        </form>
+      </div>
     </header>
-    <div class="metrica-controls">
-      <label for="metrica-period">Период <select id="metrica-period"><option value="season" selected>С 25 ноября</option><option value="7">7 дней</option><option value="30">30 дней</option><option value="90">90 дней</option><option value="custom">Выбрать даты</option></select></label>
-      <button type="button" id="metrica-refresh">Обновить</button>
-      <span id="metrica-report-range"></span>
-      <span id="metrica-updated"></span>
-      <form id="metrica-date-range" class="metrica-date-range" hidden>
-        <label for="metrica-date-from">С <input type="date" id="metrica-date-from" required aria-label="Начальная дата"></label>
-        <label for="metrica-date-to">По <input type="date" id="metrica-date-to" required aria-label="Конечная дата"></label>
-        <button type="submit">Показать</button>
-        <small>До 366 дней, по Москве</small>
-      </form>
-    </div>
     <p id="metrica-export-status" class="metrica-status" role="status" hidden></p>
     <p id="metrica-status" class="metrica-status" role="status" aria-live="polite">Загрузка данных…</p>
     <section id="metrica-results" hidden aria-label="Показатели сайта катка">
