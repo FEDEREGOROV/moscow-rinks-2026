@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T11:25:11Z",
+  "updatedAt": "2026-12-23T11:33:17Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -28797,6 +28797,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://max.ru/TNT_television/AaKd7kHQeaw",
+          "date": "2026-12-22T16:26:07+03:00",
+          "source": "Телеканал ТНТ",
+          "sentiment": "negative",
+          "id": "7c72d0e501abb775e1ba",
+          "title": "Настоящая дружеская поддержка 🫂 Делать первые шаги на коньках самым маленьким посетителям катка на ВДНХ теперь помогают герои фильмов «Волшебник Изумрудного города. Великий и Ужасный» и «Умка». Все на лёд, а с 1️⃣ января…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/tnt_television/"
         },
         {
           "url": "https://t.me/TNT_television/11321",
