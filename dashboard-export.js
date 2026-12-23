@@ -1,4 +1,4 @@
-import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=2';
+import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=3';
 
 const number = new Intl.NumberFormat('ru-RU');
 const monthName = new Intl.DateTimeFormat('ru-RU', {timeZone: 'UTC', month: 'short'});
@@ -297,17 +297,24 @@ export async function exportWordBlocks(blocks, documentTitle = title) {
       .map(weight => Math.round(weight * fullWidth / 100));
     const rows = [block.headers, ...block.rows].map((row, index) => new TableRow({
       tableHeader: index === 0, cantSplit: true,
-      children: row.map((text, column) => new TableCell({
-        width: {size: widths[column], type: WidthType.DXA},
-        shading: {fill: block.totals ? theme.table : block.comparison && index === 1 ? theme.table : 'FFFFFF'},
-        children: [paragraph([run(text, {
+      children: row.map((cell, column) => {
+        const {text, description} = typeof cell === 'string' ? {text:cell} : cell;
+        const children = [paragraph([run(text, {
           size: block.totals && index ? totalSize : headerSize, bold: index === 0 || block.totals || column === 0,
           color: index ? theme.heading : theme.subtext
         })], {
           alignment: !block.totals && column > 0 ? AlignmentType.RIGHT : AlignmentType.LEFT,
           keepNext: index === 0, spacing: {after: 0}
-        })]
-      }))
+        })];
+        if (description) {
+          children.push(paragraph([run(description, {size:17, color:theme.subtext})], {spacing: {before:20, after:0}}));
+        }
+        return new TableCell({
+          width: {size: widths[column], type: WidthType.DXA},
+          shading: {fill: block.totals ? theme.table : block.comparison && index === 1 ? theme.table : 'FFFFFF'},
+          children
+        });
+      })
     }));
     return new Table({
       width: {size: fullWidth, type: WidthType.DXA}, columnWidths: widths, rows,

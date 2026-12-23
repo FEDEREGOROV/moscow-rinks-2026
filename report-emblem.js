@@ -1,7 +1,7 @@
 let emblem;
 
 export function loadReportEmblem() {
-  emblem ??= fetch(new URL('./parser-emblem.png', import.meta.url))
+  emblem ??= fetch(new URL('./report-portrait.png', import.meta.url))
     .then(response => {
       if (!response.ok) throw new Error('Не удалось загрузить эмблему сайта.');
       return response.blob();

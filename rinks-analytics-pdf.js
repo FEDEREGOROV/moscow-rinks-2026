@@ -1,4 +1,4 @@
-import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=2';
+import {loadReportEmblem, pdfHeadingContent} from './report-emblem.js?v=3';
 
 const ink = '#17364b';
 const muted = '#4d6979';
@@ -59,6 +59,15 @@ const compactLayout = {...tableLayout,paddingTop:() => 1,paddingBottom:() => 1};
 
 const emptyTableText = rows => rows === null ? 'Данные за период недоступны.' : 'Визитов за период нет.';
 
+function tableCell(cell, column) {
+  if (typeof cell === 'string') return {text:cell, alignment:column ? 'right' : 'left'};
+  if (!cell.description) return cell;
+  return {stack:[
+    {text:cell.text, bold:true},
+    {text:cell.description, color:muted, fontSize:8.5, margin:[0,1,0,0]}
+  ]};
+}
+
 function table(headers, rows, widths, layout = tableLayout) {
   if (!rows?.length) return note(emptyTableText(rows));
   return {
@@ -66,7 +75,7 @@ function table(headers, rows, widths, layout = tableLayout) {
     table:{
       headerRows:1, dontBreakRows:true, widths,
       body:[headers.map((text, index) => ({text, bold:true, fillColor:pale, color:muted, alignment:index ? 'right' : 'left'})),
-        ...rows.map(row => row.map((cell, index) => typeof cell === 'string' ? {text:cell, alignment:index ? 'right' : 'left'} : cell))]
+        ...rows.map(row => row.map(tableCell))]
     }
   };
 }
@@ -209,9 +218,15 @@ function metricsGrid(rows) {
 const channelLabels = new Map([
   ['Переходы из поисковых систем', 'Поиск (обычная выдача Яндекса, Google и др.)'],
   ['Переходы по рекламе', 'Реклама (платные объявления)'],
-  ['Прямые заходы', 'Прямые заходы (адрес, закладки или неизвестный источник)'],
+  ['Прямые заходы', {
+    text:'Прямые заходы',
+    description:'Ввели адрес сайта, открыли его из закладок или Метрика не смогла понять, откуда пришёл человек.'
+  }],
   ['Переходы по ссылкам на сайтах', 'Ссылки на других сайтах'],
-  ['Внутренние переходы', 'Внутренние переходы (возврат после паузы)']
+  ['Внутренние переходы', {
+    text:'Внутренние переходы',
+    description:'Посетитель оставил вкладку открытой. После долгой паузы он продолжил пользоваться сайтом, и Метрика засчитала новый визит.'
+  }]
 ]);
 
 function reportTables(report, formatShare) {
@@ -242,7 +257,7 @@ const metricExample = 'Пример. Один человек зашёл утро
 const sampledNote = 'Часть показателей рассчитана по выборке Метрики.';
 
 async function wordReport(report, cards, {period, source, visitors, organic, emblem}) {
-  const {exportWordBlocks} = await import('./dashboard-export.js?v=11');
+  const {exportWordBlocks} = await import('./dashboard-export.js?v=12');
   const {sources, engines, phrases} = reportTables(report, (value, total) => shareText(shareRatio(value, total)));
   const heading = text => ({type:'section', text, compact:true});
   const chart = plot => plot.image ? {type:'chart', dataUrl:plot.image, width:chartWidth, height:chartHeight, compact:true}
@@ -289,7 +304,7 @@ export async function downloadAnalytics(report, metricHelp, format) {
     note(metricExample),
     compactSection('Посетители по дням'), visitors,
     compactSection('Откуда приходят на сайт'),
-    table(sources.headers, sources.rows, ['*',75,145,78,94], {...tableLayout,paddingTop:() => 2,paddingBottom:() => 2}),
+    table(sources.headers, sources.rows, ['*',75,145,78,94], compactLayout),
     ...(report.sampled ? [note(sampledNote)] : []),
     {pageBreak:'before', stack:[hero('Переходы из поиска', period, searchSubtitle)]},
     compactSection('Визиты из поиска по дням'), organic,

@@ -692,7 +692,7 @@
         return exactReport({...data, organicVisits}, range);
       },
       async download(report, format) {
-        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=10');
+        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=11');
         return {
           file: await downloadAnalytics(report, metricHelp, format),
           filename: `Аналитика катка Лужники ${report.from} — ${report.to}.${format}`
