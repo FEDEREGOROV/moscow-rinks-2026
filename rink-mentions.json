@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T10:01:08Z",
+  "updatedAt": "2026-12-23T11:04:31Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -16044,6 +16044,17 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4waUhfZ2h2M0hOS05uWXhPQjBPNFlORXMwY0hiTVh3N1lCdmdIMFA5T3FxWmtQQWktM1cxaVBvQTFkMWc4blBZejRxblZ5UmNn?oc=5",
+          "date": "2026-12-23T14:01:01+03:00",
+          "source": "mos.ru",
+          "sentiment": "neutral",
+          "id": "5f177ef9350c7d415486",
+          "title": "Один день на льду: «Мосбилет» рассказал о работе катка в Парке Горького / Новости города / Сайт Москвы",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.mos.ru"
+        },
         {
           "url": "https://t.me/moskvasdetmi/2407",
           "date": "2026-12-23T12:02:22+03:00",
@@ -39282,6 +39293,17 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://otr-online.ru"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNTJlRTJWMWl5UVVYbkZVVENUa1l5TXVLT1V1UFVXWjFSMmp1dDVzbjdYYlloZGlhZHhjNjF6NHBHSHRfQVBlV1o1WUxRTFg3MHZ3aHRkUW1jMEsyS3h4TTh4WnlvQnlnbFhHZDFDN1dpVmMzZzdpTjNzRmZTVGJkZ0VGUkpBTnhrSnU1X0JKQTl3SUpsNEZ2amg0U1ZoOF9lYVBYOFNyaGJCb3NyY3FndldHeGdLZw?oc=5",
+          "date": "2026-12-21T09:50:11+03:00",
+          "source": "newizv.ru",
+          "sentiment": "neutral",
+          "id": "5cf63d48e2c292def8d2",
+          "title": "«Предприниматели Патриоты» и ХК «Предприниматель» провели встречу на ГУМ-катке",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://newizv.ru"
         },
         {
           "url": "https://max.ru/mskaafisha/AaKXQiacNHI",
