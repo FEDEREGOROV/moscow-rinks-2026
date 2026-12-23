@@ -2,6 +2,33 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "xBr0W1T886oOIK5qrJwINZWNrXZNOTR",
+      "rating": 2,
+      "date": "2026-12-23T11:22:38.340000+00:00",
+      "author": "Карина Новикова",
+      "text": "Очень красиво…\nХотела покататься по бесплатному сеансу\nВ итоге, не впустили, сказали по пригласительным \nВ итоге настроение испорчено, коньки покатались в портфеле \n\nВообщем, не приятненько, ехала долго (заранее смотрела сеансы), в итоге только полюбовалась ярмаркой и красной площадью",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "uLbulqAdZqxNlI5Z650-lZCgVWfCuOLVt",
+      "rating": 5,
+      "date": "2026-12-23T11:08:03.987000+00:00",
+      "author": "Ирина",
+      "text": "Все прекрасно. Лёд замечательный, вокруг красота.",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "BslfELD1VcR4h-Ne21YWpjfwVdpqD3m",
+      "rating": 1,
+      "date": "2026-12-23T01:35:03.278000+00:00",
+      "author": "Алина М.",
+      "text": "Билеты на новогоднюю ночь в первый же день продаж раскупили перекупы, всё Авито забито этими билетами в 2 и 3 раза дороже, чем в кассе. Зачем так делать я не понимаю, всё равно понесут в последний момент сдавать обратно, и не факт что в последний момент люди купят, зачем удерживать. Нужно сделать продажу таких дорогих билетов по паспорту, как в театре, чтобы пришли те, кто действительно хочет.",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "_FDDEnQ9EEGaah0Acosgyc_dxBkin2",
       "rating": 5,
       "date": "2026-12-22T17:43:53.996000+00:00",
@@ -381,18 +408,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-22T21:13:46+00:00"
+      "checkedAt": "2026-12-23T17:05:04+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-22T21:13:49+00:00"
+      "checkedAt": "2026-12-23T17:05:08+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 3883,
-    "checkedAt": "2026-12-22T21:13:49+00:00",
-    "change": 1
+    "reviewCount": 3886,
+    "checkedAt": "2026-12-23T17:05:08+00:00",
+    "change": 3
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 3,
+        "added": 3,
+        "checkedAt": "2026-12-23T17:05:04+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-23T17:05:08+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 3886,
+        "checkedAt": "2026-12-23T17:05:09+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

@@ -966,18 +966,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-22T21:13:35+00:00"
+      "checkedAt": "2026-12-23T17:04:53+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-22T21:13:39+00:00"
+      "checkedAt": "2026-12-23T17:04:57+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 8037,
-    "checkedAt": "2026-12-22T21:13:39+00:00",
-    "change": 0
+    "reviewCount": 8044,
+    "checkedAt": "2026-12-23T17:04:57+00:00",
+    "change": 7
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-23T17:04:53+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-23T17:04:57+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 8044,
+        "checkedAt": "2026-12-23T17:04:58+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
