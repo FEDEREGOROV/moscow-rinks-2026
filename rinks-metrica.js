@@ -32,9 +32,26 @@
   const formatDecimal = value => new Intl.NumberFormat('ru-RU', {minimumFractionDigits:1,maximumFractionDigits:1}).format(Number(value) || 0);
   const formatPercent = value => `${formatDecimal(value)} %`;
   const formatDuration = value => {const seconds=Math.max(0,Math.round(Number(value)||0));return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`};
-  const metricNames = {visits:'Визиты', users:'Посетители', pageviews:'Просмотры', avgDuration:'Время на сайте', bounceRate:'Отказы', pageDepth:'Глубина просмотра', organic:'Визиты из поиска'};
+  const metricNames = {visits:'Визиты', users:'Посетители', pageviews:'Просмотры страниц', avgDuration:'Среднее время на сайте', bounceRate:'Доля отказов', pageDepth:'Страниц за визит', organic:'Визиты из поиска'};
+  const metricHelp = {
+    users:'Сколько разных посетителей было на сайте.',
+    visits:'Сколько раз заходили на сайт, включая повторные визиты.',
+    organic:'Сколько визитов началось с обычных результатов поиска.',
+    avgDuration:'Сколько в среднем длился один визит.',
+    pageviews:'Сколько раз открывали страницы, включая повторные просмотры.',
+    bounceRate:'Доля коротких визитов без перехода на вторую страницу.',
+    pageDepth:'Сколько страниц в среднем просмотрели за один визит.'
+  };
   const formatMetric = (key,value) => key === 'avgDuration' ? formatDuration(value) : key === 'bounceRate' ? formatPercent(value) : key === 'pageDepth' ? formatDecimal(value) : format(value);
+  const describeMetric = (key, value) => {
+    if (!Number.isFinite(value)) return 'Нет данных';
+    if (key !== 'avgDuration') return formatMetric(key,value);
+    const seconds = Math.max(0, Math.round(value));
+    const minutes = Math.floor(seconds / 60);
+    return (minutes ? minutes + ' мин ' : '') + seconds % 60 + ' с';
+  };
   const svgNamespace = 'http://www.w3.org/2000/svg';
+  const daySelections = new WeakMap();
   let dailyRows = [];
   let requestId = 0;
   let visiblePeriod = null;
@@ -47,6 +64,7 @@
   const dayMilliseconds = 86400000;
   const monthDay = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC', day:'numeric', month:'long'});
   const prettyDate = value => monthDay.format(new Date(value + 'T12:00:00Z'));
+  const chartDate = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC', dateStyle:'long'});
   const moscowDate = delta => new Date(Date.parse(dateFormatter.format(new Date())) + delta * dayMilliseconds).toISOString().slice(0, 10);
   const selectedDates = () => {
     if (period.value === 'custom') return selectedRange;
@@ -146,6 +164,77 @@
     return element;
   }
 
+  function inspectChartDays(target, key, plot) {
+    const panel = target.closest('.metrica-chart-panel');
+    const readout = panel.querySelector('[data-metrica-day-readout]');
+    const navigator = panel.querySelector('[data-metrica-day-navigation]');
+    const back = navigator.querySelector('[data-day-back]');
+    const next = navigator.querySelector('[data-day-next]');
+    const range = navigator.querySelector('input');
+    const label = readout.querySelector('[data-day-label]');
+    const value = readout.querySelector('[data-day-value]');
+    const previousLabel = readout.querySelector('[data-previous-label]');
+    const previousValue = readout.querySelector('[data-previous-value]');
+    panel.querySelector('[data-metrica-chart-help]').textContent = metricHelp[key];
+
+    const lastIndex = dailyRows.length - 1;
+    const periodKey = dailyRows[0].date + '/' + dailyRows[lastIndex].date;
+    const saved = daySelections.get(target);
+    const selection = saved?.periodKey === periodKey ? saved : {periodKey, index:lastIndex};
+    daySelections.set(target, selection);
+    range.max = String(lastIndex);
+    range.disabled = lastIndex === 0;
+
+    const marker = svgElement('g', {'aria-hidden':'true', class:'metrica-chart-marker'});
+    const line = svgElement('line', {y1:plot.top, y2:plot.bottom, class:'metrica-chart-crosshair'});
+    const dot = svgElement('circle', {r:6, class:'metrica-chart-selected-point'});
+    marker.append(line, dot);
+    target.append(marker);
+
+    let displayedIndex;
+    function showDay(index) {
+      if (displayedIndex === index) return;
+      displayedIndex = index;
+      const day = dailyRows[index];
+      label.textContent = chartDate.format(new Date(day.date + 'T12:00:00Z'));
+      value.textContent = describeMetric(key, day[key]);
+      const previous = dailyRows[index - 1];
+      previousLabel.textContent = previous ? 'Днём ранее · ' + prettyDate(previous.date) : 'Днём ранее';
+      previousValue.textContent = previous ? describeMetric(key, previous[key]) : 'Вне периода';
+      const px = plot.x(index);
+      line.setAttribute('x1', px);
+      line.setAttribute('x2', px);
+      dot.setAttribute('visibility', Number.isFinite(day[key]) ? 'visible' : 'hidden');
+      dot.setAttribute('cx', px);
+      dot.setAttribute('cy', plot.y(day[key]));
+    }
+
+    function selectDay(index) {
+      selection.index = Math.min(lastIndex, Math.max(0, index));
+      showDay(selection.index);
+      range.value = String(selection.index);
+      range.setAttribute('aria-valuetext', [label.textContent, metricNames[key], value.textContent].join(' · '));
+      back.disabled = selection.index === 0;
+      next.disabled = selection.index === lastIndex;
+    }
+
+    function indexAt(event) {
+      const bounds = target.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) * plot.width / bounds.width;
+      return Math.min(lastIndex, Math.max(0, Math.round((x - plot.left) * lastIndex / (plot.right - plot.left))));
+    }
+
+    target.onpointermove = event => {
+      if (event.pointerType === 'mouse') showDay(indexAt(event));
+    };
+    target.onpointerleave = () => showDay(selection.index);
+    target.onclick = event => selectDay(indexAt(event));
+    range.oninput = () => selectDay(Number(range.value));
+    back.onclick = () => selectDay(selection.index - 1);
+    next.onclick = () => selectDay(selection.index + 1);
+    selectDay(selection.index);
+  }
+
   function renderChart(target = chart, key = metric.value) {
     target.replaceChildren();
     target.setAttribute('aria-label', `${metricNames[key]} по дням за выбранный период`);
@@ -179,18 +268,31 @@
       target.append(svgElement('text', {x:x(index), y:bottom + 24, 'text-anchor':'middle', class:'chart-label'}, label));
     }
 
-    const points = dailyRows.map((day, index) => `${index ? 'L' : 'M'}${x(index).toFixed(1)} ${y(day[key]).toFixed(1)}`).join(' ');
-    if (executive && dailyRows.length > 1) {
-      target.append(svgElement('path', {d:`${points} L${right} ${bottom} L${left} ${bottom} Z`, class:'rink-analytics-area'}));
+    const segments = [];
+    let segment = [];
+    for (const [index, day] of dailyRows.entries()) {
+      if (executive && !Number.isFinite(day[key])) {
+        segment = [];
+        continue;
+      }
+      if (!segment.length) segments.push(segment);
+      segment.push({x:x(index), y:y(day[key]), day});
     }
-    target.append(svgElement('path', {d:points, class:'chart-line'}));
-    if (dailyRows.length <= 31) {
-      for (const [index, day] of dailyRows.entries()) {
-        const point = svgElement('circle', {cx:x(index), cy:y(day[key]), r:4, class:'chart-point'});
-        point.append(svgElement('title', {}, `${day.date}: ${formatMetric(key,day[key])}`));
-        target.append(point);
+    for (const points of segments) {
+      const path = points.map((point,index) => `${index ? 'L' : 'M'}${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
+      if (executive && points.length > 1) {
+        target.append(svgElement('path', {d:`${path} L${points.at(-1).x} ${bottom} L${points[0].x} ${bottom} Z`, class:'rink-analytics-area'}));
+      }
+      target.append(svgElement('path', {d:path, class:'chart-line'}));
+      if (dailyRows.length <= 31 || points.length === 1) {
+        for (const point of points) {
+          const dot = svgElement('circle', {cx:point.x, cy:point.y, r:executive ? 3 : 4, class:'chart-point'});
+          if (!executive) dot.append(svgElement('title', {}, `${point.day.date}: ${formatMetric(key,point.day[key])}`));
+          target.append(dot);
+        }
       }
     }
+    if (executive) inspectChartDays(target, key, {width, left, right, top, bottom, x, y});
   }
 
   function highlights(data, organic) {
@@ -212,7 +314,7 @@
     if (Number.isFinite(organic) && data.totals.visits > 0) {
       const engine = data.searchEngines?.find(item => item.visits > 0);
       insights.push({
-        label:'Органический поиск',
+        label:'Переходы из поиска',
         text:`${formatPercent(100 * organic / data.totals.visits)} всех визитов${engine ? ' · лидирует ' + engine.name : ''}`
       });
     }
@@ -242,7 +344,9 @@
       document.getElementById('metrica-visits').textContent = format(data.totals.visits);
       document.getElementById('metrica-users').textContent = format(data.totals.users);
       document.getElementById('metrica-pageviews').textContent = format(data.totals.pageviews);
-      document.getElementById('metrica-duration').textContent = data.totals.avgDuration === null ? '—' : formatDuration(data.totals.avgDuration);
+      document.getElementById('metrica-duration').textContent = executive
+        ? describeMetric('avgDuration', data.totals.avgDuration)
+        : data.totals.avgDuration === null ? '—' : formatDuration(data.totals.avgDuration);
       document.getElementById('metrica-bounce').textContent = formatPercent(data.totals.bounceRate);
       document.getElementById('metrica-depth').textContent = formatDecimal(data.totals.pageDepth);
       dailyRows = [...data.rows].sort((a,b) => a.date.localeCompare(b.date));
@@ -552,6 +656,9 @@
   });
   metric.addEventListener('change', () => renderChart());
   if (executive) {
+    for (const explanation of analytics.querySelectorAll('[data-metrica-explains]')) {
+      explanation.textContent = metricHelp[explanation.dataset.metricaExplains];
+    }
     utmSection.addEventListener('toggle', () => {
       if (utmSection.open && activeReport) void loadUtm('30', {from:activeReport.from, to:activeReport.to});
       else utmRequest?.abort();
@@ -568,8 +675,8 @@
       exportStatus.hidden = false;
       exportStatus.textContent = 'Готовим PDF…';
       try {
-        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=1');
-        const pdf = await downloadAnalytics(report);
+        const {downloadAnalytics} = await import('./rinks-analytics-pdf.js?v=2');
+        const pdf = await downloadAnalytics(report, metricHelp);
         if (activeReport !== report) return;
         const url = URL.createObjectURL(pdf);
         const link = document.createElement('a');
