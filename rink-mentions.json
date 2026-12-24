@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T07:20:34Z",
+  "updatedAt": "2026-12-24T07:33:46Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -372,6 +372,17 @@
             "views": 9800,
             "reactions": 41
           }
+        },
+        {
+          "url": "https://max.ru/europaplus/AaKiMqkqF3I",
+          "date": "2026-12-23T12:19:18+03:00",
+          "source": "Европа Плюс",
+          "sentiment": "neutral",
+          "id": "1378abb13dfaa96bff2b",
+          "title": "⚡️ Больше хитов, больше музыки и больше праздничного настроения от Европы Плюс на льду Лужников в Москве! Каждую пятницу и субботу в 21:00 встречаемся на катке: 25.12 — DJ Dimixer и Yarik Step 26.12 — DJ Artur Gabidullin",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/europaplus/"
         },
         {
           "url": "https://t.me/europaplus_radio/23676",
