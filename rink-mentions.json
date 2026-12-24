@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T07:33:46Z",
+  "updatedAt": "2026-12-24T07:39:50Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -16717,6 +16717,51 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/kuskovo_museum/7765",
+          "date": "2026-12-24T10:03:19+03:00",
+          "source": "Усадьба Кусково · Telegram @kuskovo_museum",
+          "sentiment": "neutral",
+          "id": "53eebe53d191087d98f2",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/kuskovo_museum",
+          "engagement": {
+            "views": 29,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/kinopark_moscow/7898",
+          "date": "2026-12-24T09:57:51+03:00",
+          "source": "Кинопарк Москино · Telegram @kinopark_moscow",
+          "sentiment": "neutral",
+          "id": "11c04eb8881c5f3d4ef9",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/kinopark_moscow",
+          "engagement": {
+            "views": 80,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/usadba_vorontsovo/6844",
+          "date": "2026-12-24T09:50:33+03:00",
+          "source": "Усадьба Воронцово · Telegram @usadba_vorontsovo",
+          "sentiment": "neutral",
+          "id": "5291296f84d8ffc7b5c4",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/usadba_vorontsovo",
+          "engagement": {
+            "views": 113,
+            "reactions": 5
+          }
+        },
+        {
           "url": "https://vk.ru/wall-144866050_659547",
           "date": "2026-12-23T19:40:00+03:00",
           "source": "Рожденный в СССР · VK @club144866050",
@@ -29858,6 +29903,36 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/subsidii_msk/13237",
+          "date": "2026-12-24T10:03:01+03:00",
+          "source": "Предпринимай! · Telegram @subsidii_msk",
+          "sentiment": "positive",
+          "id": "b31cf5223991a1809aae",
+          "title": "⚡️ ПЕРВЫЙ БИЗНЕС, РАБОТА МЕЧТЫ И 500 СОБЕСЕДОВАНИЙ. ЧТО ГОТОВИТ СТУДФЕСТ 2027? Собрать робота, попробовать себя в роли предпринимателя, познакомиться с будущим работодателем или даже получить приглашение на работу? Всё э…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/subsidii_msk",
+          "engagement": {
+            "views": 65,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/moysportrayon/4419",
+          "date": "2026-12-24T09:04:58+03:00",
+          "source": "Мой спортивный район · Telegram @moysportrayon",
+          "sentiment": "neutral",
+          "id": "fa47a959522aa024596b",
+          "title": "🤩 16:15, 17:30, 18:00, 18:45, 19:00 — Катание на коньках (10+) 🤩 19:00 — Растяжка на ВДНХ (16+) 🤩 19:00 — Растяжка в «Место встречи \"София\"» (16+) 🤩 19:05, 19:30, 20:00, 20:30, 20:45 — Катание на коньках (18+) Записаться…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moysportrayon",
+          "engagement": {
+            "views": 627,
+            "reactions": 7
+          }
+        },
+        {
           "url": "https://t.me/chebatkov/3916",
           "date": "2026-12-23T21:57:16+03:00",
           "source": "CHBTKV · Telegram @chebatkov",
@@ -40597,6 +40672,21 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://t.me/msklives/9048",
+          "date": "2026-12-24T10:00:12+03:00",
+          "source": "Из Москвы | Недорого • Недалеко · Telegram @msklives",
+          "sentiment": "positive",
+          "id": "81139144ceaf679b926b",
+          "title": "⛸ ГУМ-Каток на Красной площади 📆 30 ноября Каток будет открыт ежедневно с 09:00 до 23:30. Традиционно по будням первые четыре утренних сеанса останутся бесплатными. 📍 Красная площадь, Москва 💸 первые четыре утренних сеан…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/msklives",
+          "engagement": {
+            "views": 22,
+            "reactions": 0
+          }
+        },
         {
           "url": "https://t.me/OlderMoscow/2085",
           "date": "2026-12-24T07:03:10+03:00",
