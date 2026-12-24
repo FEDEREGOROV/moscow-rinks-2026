@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T19:19:51Z",
+  "updatedAt": "2026-12-24T19:32:23Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -42723,6 +42723,17 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://www.mskagency.ru/materials/3580669",
+          "date": "2026-12-24T21:26:13+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "positive",
+          "id": "ce78a00bf09bb4ab620b",
+          "title": "Международный товарищеский матч прошел между командами чрезвычайных ведомств на ГУМ-катке",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
         {
           "url": "https://max.ru/stenyakinae/AaKotZS9Au0",
           "date": "2026-12-24T18:40:02+03:00",
