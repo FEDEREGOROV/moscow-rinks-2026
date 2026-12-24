@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T10:49:10Z",
+  "updatedAt": "2026-12-24T11:08:33Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -30086,6 +30086,17 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://rusamara.com/na-vdnh-naznachili-chetyre-nochnyh-seansa-kataniya-na-katke-s-dekabrya-po-fevral/",
+          "date": "2026-12-24T13:17:16+03:00",
+          "source": "RuSamara",
+          "sentiment": "neutral",
+          "id": "5327c3a540c897d79b46",
+          "title": "На ВДНХ назначили четыре ночных сеанса катания на катке с декабря по февраль",
+          "platform": "sites",
+          "via": "RuSamara RSS",
+          "sourceUrl": "https://rusamara.com/"
+        },
         {
           "url": "https://t.me/vdnh_moscow/24957",
           "date": "2026-12-24T12:02:09+03:00",
