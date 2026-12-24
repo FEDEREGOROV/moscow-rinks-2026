@@ -2,6 +2,24 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "WF-Q3xGoxbMsE2yV7zW8uqJqoFDNI3H",
+      "rating": 5,
+      "date": "2026-12-24T12:04:03.411000+00:00",
+      "author": "liny1985",
+      "text": "Всё отлично!Хороший сервис,горки,бани итд.Аквапарк со своими фишками.Экстремальной горкой со свободным падением,шоу-парная с проектором,выносом басейнов с гидромассажем на улицу.Один из лучших аквапарков в стране!",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "mBZZww2D1tj_SYSaDxRmna7j9GPXY4hf",
+      "rating": 4,
+      "date": "2026-12-24T06:21:37.026000+00:00",
+      "author": "Анастасия Рогачева",
+      "text": "В выходные посетили аквапарк, почувствовала детский восторг, так как давно в нем не была и всегда была летом на море.\n\n Горок казалось бы немного, но их хватает, очередей где-то не было, где-то стояли около 10 минут, для нас не критично.\n\nОсобенно понравились — бассейн с подогревом на улице и разные виды бань.\n\nИз нюансов — не понравилось, что раздевалка общая мужская и женская. Да, есть отдельные зоны для переодевания, но все равно доставляет дискомфорт после выхода из душа идти в общие зоны. Обычно они везде разделены.",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "JTTixeCLB3LdzfFEvUf5F7MdW1mPLsAA",
       "rating": 1,
       "date": "2026-12-23T17:13:42.612000+00:00",
@@ -20357,15 +20375,46 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-23T20:59:58+00:00"
+      "checkedAt": "2026-12-24T17:06:31+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 18319,
-    "checkedAt": "2026-12-23T20:59:58+00:00",
+    "checkedAt": "2026-12-24T17:06:31+00:00",
     "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 2,
+        "checkedAt": "2026-12-24T17:06:31+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "recovery",
+        "checkedAt": "2026-12-24T17:06:31+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 18319,
+        "checkedAt": "2026-12-24T17:06:32+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-24T17:06:49+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

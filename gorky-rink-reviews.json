@@ -2,6 +2,33 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "QZCiSctht42IP21UHI7SZqBOPEZ8teIV",
+      "rating": 5,
+      "date": "2026-12-24T13:56:04.247000+00:00",
+      "author": "Виктория Безденежных",
+      "text": "Хороший каток, удобное расположение, есть возможность оставить машину. Утром на буднях небольшое количество людей на льду.",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "HWeNYDSWZQnTKfVm4sXi24jMG1ihYM",
+      "rating": 5,
+      "date": "2026-12-24T11:30:01.842000+00:00",
+      "author": "Helga Zharun",
+      "text": "Потрясающе! Очень атмосферное место. Ребенок в восторге.",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "hYOJBqrfIwZZwcJ2DyrKZyeVJrAQEk",
+      "rating": 1,
+      "date": "2026-12-24T08:10:21.224000+00:00",
+      "author": "Vlad N.",
+      "text": "Грубые сотрудники проката, убитые коньки",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "OiH3BL-Juho0cuYiimomHVkUzBZnPaATV",
       "rating": 4,
       "date": "2026-12-23T13:11:19.153000+00:00",
@@ -1362,18 +1389,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-23T21:01:09+00:00"
+      "checkedAt": "2026-12-24T17:07:23+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-23T21:01:10+00:00"
+      "checkedAt": "2026-12-24T17:07:24+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 2671,
-    "checkedAt": "2026-12-23T21:01:10+00:00",
-    "change": 0
+    "reviewCount": 2673,
+    "checkedAt": "2026-12-24T17:07:24+00:00",
+    "change": 2
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 3,
+        "added": 3,
+        "checkedAt": "2026-12-24T17:07:23+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 0,
+        "checkedAt": "2026-12-24T17:07:24+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 2673,
+        "checkedAt": "2026-12-24T17:07:25+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
