@@ -1,8 +1,19 @@
 {
-  "updatedAt": "2026-12-24T11:08:33Z",
+  "updatedAt": "2026-12-24T11:16:17Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://max.ru/luzhniki_life/AaKnT5E1Hmk",
+          "date": "2026-12-24T12:08:59+03:00",
+          "source": "Лужники",
+          "sentiment": "positive",
+          "id": "82b5c5d2e74b9252879a",
+          "title": "Творческие мастер-классы для детей и взрослых на Катке «Лужники» 🎄 В этом сезоне на Катке «Лужники» пройдет серия творческих мастер-классов по созданию новогодних украшений и сувениров. На программе мастер-классов с 24 п…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/luzhniki_life/"
+        },
         {
           "url": "https://www.instagram.com/p/DhU19N-gMWs/",
           "date": "2026-12-24T12:06:59+03:00",
@@ -17442,6 +17453,17 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/kultmos/"
+        },
+        {
+          "url": "https://max.ru/gulyaem_s_germanom/AaKjG4wcLos",
+          "date": "2026-12-23T16:33:41+03:00",
+          "source": "Гуляем с Германом",
+          "sentiment": "neutral",
+          "id": "7d32802c039d91a7ed4b",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/gulyaem_s_germanom/"
         },
         {
           "url": "https://t.me/CulturMoscow/6344",
