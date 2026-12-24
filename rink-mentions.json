@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T19:33:13Z",
+  "updatedAt": "2026-12-24T19:37:47Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -16904,6 +16904,21 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://t.me/touch_Moskva/7710",
+          "date": "2026-12-24T20:49:01+03:00",
+          "source": "Касается Москвы · Telegram @touch_moskva",
+          "sentiment": "neutral",
+          "id": "3601318aeb9a27bf99ea",
+          "title": "На Театральном катке в парке Горького зазвучит «Народный плейлист» Плейлист с новогодними песнями будет звучать с 1 по 10 января 2027 года. Посетители могут предложить любимые композиции: для этого их нужно добавить на с…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/touch_moskva",
+          "engagement": {
+            "views": 13,
+            "reactions": 1
+          }
+        },
         {
           "url": "https://vk.ru/wall-152042352_34822",
           "date": "2026-12-24T19:23:07+03:00",
@@ -42757,6 +42772,21 @@
     "gum": {
       "news": [
         {
+          "url": "https://t.me/moscownewsagency/130616",
+          "date": "2026-12-24T21:54:56+03:00",
+          "source": "Агентство \"Москва\" · Telegram @moscownewsagency",
+          "sentiment": "neutral",
+          "id": "5f39516b5592914a5f8b",
+          "title": "Международный товарищеский матч прошел между командами чрезвычайных ведомств на ГУМ-катке. 😎 Агентство «Москва» в «Максе»",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscownewsagency",
+          "engagement": {
+            "views": 150,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://www.mskagency.ru/materials/3580669",
           "date": "2026-12-24T21:26:13+03:00",
           "source": "Агентство «Москва»",
@@ -42766,6 +42796,21 @@
           "platform": "sites",
           "via": "Агентство «Москва» RSS",
           "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://t.me/russiaonline/1100",
+          "date": "2026-12-24T19:57:06+03:00",
+          "source": "Россия Онлайн · Telegram @russiaonline",
+          "sentiment": "positive",
+          "id": "d9e1a6a2673996bed0f9",
+          "title": "❤️ ❤️ ❤️ ❤️ ❤️ Зимний ивент, компании и праздничная Москва на России Онлайн ❤️ Ивент «Волшебное Рождество» — узнайте свой факультет, изучайте заклинания и осваивайте полеты на метлах. ❤️ Компании — от небольшой команды д…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/russiaonline",
+          "engagement": {
+            "views": 11100,
+            "reactions": 80
+          }
         },
         {
           "url": "https://max.ru/stenyakinae/AaKotZS9Au0",
