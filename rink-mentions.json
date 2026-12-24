@@ -1,8 +1,25 @@
 {
-  "updatedAt": "2026-12-24T13:27:30Z",
+  "updatedAt": "2026-12-24T13:32:53Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-169812309_81315",
+          "date": "2026-12-24T15:00:01+03:00",
+          "source": "Горбилет Москва – билеты со скидкой · VK @gorbilet_moscow",
+          "sentiment": "neutral",
+          "id": "643c2fc9b623b6848a89",
+          "title": "В Лужниках пройдёт мастер-класс Аделии Петросян Уже в эту субботу на катке в Лужниках состоится мастер-класс по фигурному катанию от Аделии Петросян. Титулованная фигуристка поделится своим опытом, раскроет профессиональ…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/gorbilet_moscow",
+          "engagement": {
+            "views": 307,
+            "reactions": 2,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
         {
           "url": "https://t.me/realgoodmann/16054",
           "date": "2026-12-24T12:55:50+03:00",
@@ -16,6 +33,23 @@
           "engagement": {
             "views": 1370,
             "reactions": 129
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-29357706_18650",
+          "date": "2026-12-24T12:42:14+03:00",
+          "source": "Олимпийский комплекс «Лужники» · VK @luzhniki",
+          "sentiment": "positive",
+          "id": "e33d7519357e352ce81d",
+          "title": "Творческие мастер-классы для детей и взрослых на Катке «Лужники» 🎄 В этом сезоне на Катке «Лужники» пройдет серия творческих мастер-классов по созданию новогодних украшений и сувениров. На программе мастер-классов с 24 п…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/luzhniki",
+          "engagement": {
+            "views": 199,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
@@ -58,6 +92,23 @@
           "engagement": {
             "views": 310,
             "reactions": 1
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-73993392_150565",
+          "date": "2026-12-24T11:08:49+03:00",
+          "source": "Покровское-Стрешнево М125 · VK @club73993392",
+          "sentiment": "positive",
+          "id": "09055286010ba997917c",
+          "title": "«Пост прочитала про ностальгию, о том, как встречали Новый год, и стала вспоминать, как у нас в семье готовились к Новому году. Да, собственно, почти в каждой советской семье так было) Главная была ёлка. Она у нас всегда…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/club73993392",
+          "engagement": {
+            "views": 76,
+            "reactions": 2,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
@@ -16792,6 +16843,57 @@
     "gorky": {
       "news": [
         {
+          "url": "https://vk.ru/wall-40163301_23525",
+          "date": "2026-12-24T15:15:00+03:00",
+          "source": "Театр Олега Табакова · VK @ttabakova",
+          "sentiment": "neutral",
+          "id": "5f50e76a394c2ebf40e7",
+          "title": "🎄 Топ-3 места, куда отправиться в Москве на новогодних каникулах! 1. Красная площадь 2. Театральный каток в парке Горького 3. Театр Олега Табакова После прогулок и катания на коньках самое время отправиться за яркими эмо…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/ttabakova",
+          "engagement": {
+            "views": 74,
+            "reactions": 2,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-76210769_14573",
+          "date": "2026-12-24T14:51:12+03:00",
+          "source": "Ландшафтный парк Митино · VK @parkmitino",
+          "sentiment": "neutral",
+          "id": "75634f63a8dc03630fa1",
+          "title": "На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на Берлинале до судьбоносных «Курсантов», обсудили ночные репетиции с В…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/parkmitino",
+          "engagement": {
+            "views": 48,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-210115803_2640",
+          "date": "2026-12-24T13:49:03+03:00",
+          "source": "Музей сословий России · VK @museum_sosloviy_rossii",
+          "sentiment": "neutral",
+          "id": "949ed99f92d5bbf1c951",
+          "title": "На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на Берлинале до судьбоносных «Курсантов», обсудили ночные репетиции с В…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/museum_sosloviy_rossii",
+          "engagement": {
+            "views": 21,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/parklianozovo/5356",
           "date": "2026-12-24T13:11:33+03:00",
           "source": "Лианозовский парк · Telegram @parklianozovo",
@@ -16807,6 +16909,40 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-48975025_8089",
+          "date": "2026-12-24T13:07:07+03:00",
+          "source": "Галерея Александра Шилова · VK @shilov_gallery",
+          "sentiment": "neutral",
+          "id": "1a6b84bdb58a288633b0",
+          "title": "На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на Берлинале до судьбоносных «Курсантов», обсудили ночные репетиции с В…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/shilov_gallery",
+          "engagement": {
+            "views": 53,
+            "reactions": 7,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-211035359_2446",
+          "date": "2026-12-24T12:44:44+03:00",
+          "source": "Музей-квартира И.Д. Сытина · VK @club211035359",
+          "sentiment": "neutral",
+          "id": "290ee840418b709a388a",
+          "title": "На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на Берлинале до судьбоносных «Курсантов», обсудили ночные репетиции с В…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/club211035359",
+          "engagement": {
+            "views": 37,
+            "reactions": 10,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/sytin_museum/1991",
           "date": "2026-12-24T12:36:42+03:00",
           "source": "Музей-квартира И.Д.Сытина · Telegram @sytin_museum",
@@ -16819,6 +16955,23 @@
           "engagement": {
             "views": 6,
             "reactions": 10
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-30526355_6588",
+          "date": "2026-12-24T12:35:56+03:00",
+          "source": "Музей Скрябина · VK @scriabinmuseum",
+          "sentiment": "neutral",
+          "id": "5e7f351356e2dcedf215",
+          "title": "На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на Берлинале до судьбоносных «Курсантов», обсудили ночные репетиции с В…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/scriabinmuseum",
+          "engagement": {
+            "views": 61,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
@@ -16931,6 +17084,40 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-73180465_13655",
+          "date": "2026-12-24T11:09:20+03:00",
+          "source": "Усадьба Воронцово · VK @usadba.vorontsovo",
+          "sentiment": "neutral",
+          "id": "cbdc1154bfa61973778e",
+          "title": "На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на Берлинале до судьбоносных «Курсантов», обсудили ночные репетиции с В…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/usadba.vorontsovo",
+          "engagement": {
+            "views": 69,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-43211350_13543",
+          "date": "2026-12-24T11:03:10+03:00",
+          "source": "Парк Фили · VK @parkfili",
+          "sentiment": "neutral",
+          "id": "8be037a078808aa51190",
+          "title": "[#alias|vk.ru/wall-46171629_27245|https://vk.ru/wall-46171629_27245] На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/parkfili",
+          "engagement": {
+            "views": 59,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/CulturMoscow/6347",
           "date": "2026-12-24T11:00:17+03:00",
           "source": "Культура Москвы · Telegram @culturmoscow",
@@ -16943,6 +17130,40 @@
           "engagement": {
             "views": 296,
             "reactions": 5
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-42202486_10992",
+          "date": "2026-12-24T10:59:32+03:00",
+          "source": "Сад «Эрмитаж» · VK @mosgorsad",
+          "sentiment": "neutral",
+          "id": "223173aff2b430e89fd3",
+          "title": "На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на Берлинале до судьбоносных «Курсантов», обсудили ночные репетиции с В…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/mosgorsad",
+          "engagement": {
+            "views": 118,
+            "reactions": 5,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-176418420_4838",
+          "date": "2026-12-24T10:57:39+03:00",
+          "source": "Парк 50-летия Октября · VK @parkoctober",
+          "sentiment": "neutral",
+          "id": "ba64c5a499819a2227de",
+          "title": "На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на Берлинале до судьбоносных «Курсантов», обсудили ночные репетиции с В…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/parkoctober",
+          "engagement": {
+            "views": 45,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
@@ -41323,6 +41544,23 @@
     "gum": {
       "news": [
         {
+          "url": "https://vk.ru/wall-126205007_119140",
+          "date": "2026-12-24T14:58:00+03:00",
+          "source": "Москва: афиша, места, события · VK @bestplacesmoscow",
+          "sentiment": "positive",
+          "id": "888ab40de8d836fba528",
+          "title": "В первые утренние сеансы с 09:00 до 14:30 на ГУМ-катке можно покататься бесплатно. Бесплатные билеты приобретаются в кассах катка в день посещения в порядке общей очереди.",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/bestplacesmoscow",
+          "engagement": {
+            "views": 30,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://shnyagi.net/781769-navka-v-belom-kak-figuristka-posetila-kvn.html",
           "date": "2026-12-24T14:53:13+03:00",
           "source": "Шняги.Нет - Вселенная досуга. Приколы, Юмор. Развлекуха!",
@@ -41332,6 +41570,23 @@
           "platform": "sites",
           "via": "Шняги.Нет - Вселенная досуга. Приколы, Юмор. Развлекуха! RSS",
           "sourceUrl": "https://shnyagi.net/"
+        },
+        {
+          "url": "https://vk.ru/wall-42729652_3504",
+          "date": "2026-12-24T14:34:00+03:00",
+          "source": "ЦМТ Москвы - Центр Международной Торговли · VK @wtc.moscow",
+          "sentiment": "neutral",
+          "id": "962f1955e9f24d07e050",
+          "title": "С каждым годом зимние декорации в столице все интереснее. По всей Москве развернулись праздничные инсталляции, улицы укутались в гирлянды и сияют миллиардами огоньков. Только в рамках проекта «Зима в Москве» оформлено бо…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/wtc.moscow",
+          "engagement": {
+            "views": 19,
+            "reactions": 2,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://vk.ru/wall-162260077_124625",
@@ -41416,6 +41671,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-133811705_102422",
+          "date": "2026-12-24T11:58:00+03:00",
+          "source": "Красивые места Москвы и Московской области · VK @beatifulmoscowoblast",
+          "sentiment": "positive",
+          "id": "5a9b44f4fae5c9c1be4d",
+          "title": "В первые утренние сеансы с 09:00 до 14:30 на ГУМ-катке можно покататься бесплатно. Бесплатные билеты приобретаются в кассах катка в день посещения в порядке общей очереди.",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/beatifulmoscowoblast",
+          "engagement": {
+            "views": 48,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/riavrn36/70858",
           "date": "2026-12-24T11:27:20+03:00",
           "source": "РИА Воронеж · Telegram @riavrn36",
@@ -41442,6 +41714,23 @@
           "sourceUrl": "https://vk.ru/lsd_nnovgorod",
           "engagement": {
             "views": 23,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-163436069_12283",
+          "date": "2026-12-24T11:00:55+03:00",
+          "source": "\"Лучшее состязание детективов\" | ЛСД Москва · VK @lsdmoskva",
+          "sentiment": "neutral",
+          "id": "d9d4a35af905422695ed",
+          "title": "🔍 Кто убийца? Проверьте свои детективные навыки и попробуйте узнать, кто убийца по описанию его внешности. 🕵Итак, что известно: «В новогодние праздники в Москве, у катка на Красной площади, посетители заметили женщину, к…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/lsdmoskva",
+          "engagement": {
+            "views": 14,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
