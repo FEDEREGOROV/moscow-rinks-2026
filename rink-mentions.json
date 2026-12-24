@@ -1,8 +1,19 @@
 {
-  "updatedAt": "2026-12-24T09:07:58Z",
+  "updatedAt": "2026-12-24T09:26:22Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://se7en.ws/zimnij-marshrut-po-katkam-pri-podderzhk/",
+          "date": "2026-12-24T10:17:00+03:00",
+          "source": "SE7EN.ws",
+          "sentiment": "neutral",
+          "id": "3a0400ba8dc74237f90d",
+          "title": "Зимний маршрут по каткам при поддержке СМИ Rambler&Co: куда ехать за праздничным настроением?",
+          "platform": "sites",
+          "via": "SE7EN.ws RSS",
+          "sourceUrl": "https://se7en.ws/"
+        },
         {
           "url": "https://t.me/moscowinmyheart/42825",
           "date": "2026-12-23T22:50:09+03:00",
@@ -16716,6 +16727,17 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://se7en.ws/zimnij-marshrut-po-katkam-pri-podderzhk/",
+          "date": "2026-12-24T10:17:00+03:00",
+          "source": "SE7EN.ws",
+          "sentiment": "neutral",
+          "id": "3a0400ba8dc74237f90d",
+          "title": "Зимний маршрут по каткам при поддержке СМИ Rambler&Co: куда ехать за праздничным настроением?",
+          "platform": "sites",
+          "via": "SE7EN.ws RSS",
+          "sourceUrl": "https://se7en.ws/"
+        },
         {
           "url": "https://t.me/kuskovo_museum/7765",
           "date": "2026-12-24T10:03:19+03:00",
