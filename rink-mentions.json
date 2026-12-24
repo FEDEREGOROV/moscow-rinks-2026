@@ -1,8 +1,42 @@
 {
-  "updatedAt": "2026-12-24T21:26:51Z",
+  "updatedAt": "2026-12-24T21:32:05Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-114106351_95172",
+          "date": "2026-12-24T20:24:13+03:00",
+          "source": "Подслушано в Сафоново · VK @podclyxanovcafonovo",
+          "sentiment": "positive",
+          "id": "6ece3076a3787bfa5a94",
+          "title": "🎄СБОРНЫЕ ТУРЫ в ДЕКАБРЕ-ЯНВАРЕ 🎅🏻 с турфирмой «Любой Каприз» 27 ДЕКАБРЯ, большой автобус из Дорогобужа 🎅🏻БОЛЬШОЙ МОСКОВСКИЙ ЦИРК под руководством братьев Запашных🎪 Новогодняя премьера «ЛЕПОТА»❤и 🎅🏻зимний фестиваль в парк…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/podclyxanovcafonovo",
+          "engagement": {
+            "views": 235,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-111723352_150110",
+          "date": "2026-12-24T20:23:25+03:00",
+          "source": "Подслушано Вязьма · VK @vyzma",
+          "sentiment": "positive",
+          "id": "b36c3e5dc8ef7e3e71d2",
+          "title": "🎄СБОРНЫЕ ТУРЫ в ДЕКАБРЕ-ЯНВАРЕ 🎅🏻 с турфирмой «Любой Каприз» 27 ДЕКАБРЯ, большой автобус из Дорогобужа 🎅🏻БОЛЬШОЙ МОСКОВСКИЙ ЦИРК под руководством братьев Запашных🎪 Новогодняя премьера «ЛЕПОТА»❤и 🎅🏻зимний фестиваль в парк…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/vyzma",
+          "engagement": {
+            "views": 688,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
         {
           "url": "https://t.me/lentadnya/165888",
           "date": "2026-12-24T19:34:53+03:00",
@@ -16904,6 +16938,23 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-65328005_9543",
+          "date": "2026-12-24T21:30:00+03:00",
+          "source": "Сад им. Баумана · VK @sbaumana",
+          "sentiment": "neutral",
+          "id": "c3a3261c2a2cbc372c10",
+          "title": "На Культуре Москвы вышел восьмой выпуск шоу «Занавес»! Гость программы — актёр и режиссёр Иван Стебунов. Поговорили о его творческом пути от поездки на Берлинале до судьбоносных «Курсантов», обсудили ночные репетиции с В…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/sbaumana",
+          "engagement": {
+            "views": 139,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
         {
           "url": "https://t.me/touch_Moskva/7710",
           "date": "2026-12-24T20:49:01+03:00",
