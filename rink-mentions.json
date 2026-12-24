@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:13:54Z",
+  "updatedAt": "2026-12-24T13:15:51Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -17128,6 +17128,17 @@
           }
         },
         {
+          "url": "https://vestnik-yakimanka.ru/posts/4925",
+          "date": "2026-12-24T00:00:01+03:00",
+          "source": "Якиманка",
+          "sentiment": "neutral",
+          "id": "a2abd9ab35c98877ca43",
+          "title": "Каток в Парке Горького",
+          "platform": "sites",
+          "via": "Якиманка RSS",
+          "sourceUrl": "https://vestnik-yakimanka.ru/"
+        },
+        {
           "url": "https://vk.ru/wall-144866050_659547",
           "date": "2026-12-23T19:40:00+03:00",
           "source": "Рожденный в СССР · VK @club144866050",
@@ -18995,7 +19006,7 @@
           "date": "2026-12-22T00:00:01+03:00",
           "source": "Якиманка",
           "sentiment": "neutral",
-          "id": "a2abd9ab35c98877ca43",
+          "id": "49db85ff45b3f5caf23caf14faefddddda07340a5717c4f82d077785af6728fe",
           "title": "Каток в Парке Горького",
           "platform": "sites",
           "via": "Якиманка RSS",
