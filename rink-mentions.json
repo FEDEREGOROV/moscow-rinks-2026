@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:00:22Z",
+  "updatedAt": "2026-12-24T13:13:54Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -41301,6 +41301,17 @@
     "gum": {
       "news": [
         {
+          "url": "https://shnyagi.net/781769-navka-v-belom-kak-figuristka-posetila-kvn.html",
+          "date": "2026-12-24T14:53:13+03:00",
+          "source": "Шняги.Нет - Вселенная досуга. Приколы, Юмор. Развлекуха!",
+          "sentiment": "negative",
+          "id": "f112b42d3043589c50b9",
+          "title": "Навка в белом: как фигуристка посетила КВН",
+          "platform": "sites",
+          "via": "Шняги.Нет - Вселенная досуга. Приколы, Юмор. Развлекуха! RSS",
+          "sourceUrl": "https://shnyagi.net/"
+        },
+        {
           "url": "https://vk.ru/wall-162260077_124625",
           "date": "2026-12-24T13:47:39+03:00",
           "source": "Куда сходить в Москве? Афиша Москвы! · VK @moscgo",
@@ -41316,6 +41327,39 @@
             "forwards": 0,
             "comments": 1
           }
+        },
+        {
+          "url": "https://echonedeli.ru/show-business/117312-tatjana-navka-vyshla-v-svet-v-moskve.html",
+          "date": "2026-12-24T13:34:13+03:00",
+          "source": "СМИ портал с высоким трастом и трафиком",
+          "sentiment": "neutral",
+          "id": "dec470afdda02800d7ee",
+          "title": "Татьяна Навка вышла в свет в Москве",
+          "platform": "sites",
+          "via": "СМИ портал с высоким трастом и трафиком RSS",
+          "sourceUrl": "https://echonedeli.ru/"
+        },
+        {
+          "url": "https://triboona.ru/show-business/442660-tatjana-navka-vyshla-v-svet-v-moskve.html",
+          "date": "2026-12-24T13:28:44+03:00",
+          "source": "СМИ портал с высоким трастом и трафиком",
+          "sentiment": "neutral",
+          "id": "658fbf0b9c1ca4206b12",
+          "title": "Татьяна Навка вышла в свет в Москве",
+          "platform": "sites",
+          "via": "СМИ портал с высоким трастом и трафиком RSS",
+          "sourceUrl": "https://triboona.ru/"
+        },
+        {
+          "url": "https://edinstvo-news.ru/show-business/90592-tatjana-navka-vyshla-v-svet-v-moskve.html",
+          "date": "2026-12-24T12:49:33+03:00",
+          "source": "СМИ портал с высоким трастом и трафиком",
+          "sentiment": "neutral",
+          "id": "7bfff96de67f0ca5a8c4",
+          "title": "Татьяна Навка вышла в свет в Москве",
+          "platform": "sites",
+          "via": "СМИ портал с высоким трастом и трафиком RSS",
+          "sourceUrl": "https://edinstvo-news.ru/"
         },
         {
           "url": "https://vk.ru/wall-88411018_307764",
