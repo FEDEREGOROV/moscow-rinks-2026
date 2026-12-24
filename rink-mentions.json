@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-24T09:34:44Z",
+  "updatedAt": "2026-12-24T09:40:34Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/luzhniki_life/5400",
+          "date": "2026-12-24T12:05:10+03:00",
+          "source": "Лужники · Telegram @luzhniki_life",
+          "sentiment": "positive",
+          "id": "7c645366f946ad5b435e",
+          "title": "Творческие мастер-классы для детей и взрослых на Катке «Лужники» 🎄 В этом сезоне на Катке «Лужники» пройдет серия творческих мастер-классов по созданию новогодних украшений и сувениров. На программе мастер-классов с 24 п…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/luzhniki_life",
+          "engagement": {
+            "views": 310,
+            "reactions": 1
+          }
+        },
         {
           "url": "https://se7en.ws/zimnij-marshrut-po-katkam-pri-podderzhk/",
           "date": "2026-12-24T10:17:00+03:00",
@@ -16728,6 +16743,81 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/HeyMuseum/2678",
+          "date": "2026-12-24T11:35:37+03:00",
+          "source": "Смотри, музей! · Telegram @heymuseum",
+          "sentiment": "neutral",
+          "id": "3c008d45e1bb0f3f5f9e",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/heymuseum",
+          "engagement": {
+            "views": 14,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/parki_mos/9092",
+          "date": "2026-12-24T11:32:10+03:00",
+          "source": "Парки Москвы · Telegram @parki_mos",
+          "sentiment": "neutral",
+          "id": "ffaee5d79937beed2240",
+          "title": "💚 Всё, что вы любите, — в Парках Москвы и в новом номере нашего журнала! Гуляя в парках, мы вспоминаем детство, ловим тёплые моменты из прошлого и вместе строим планы на будущее. Радуемся, размышляем и всегда верим в луч…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/parki_mos",
+          "engagement": {
+            "views": 252,
+            "reactions": 17
+          }
+        },
+        {
+          "url": "https://t.me/msktoday_top/10916",
+          "date": "2026-12-24T11:31:41+03:00",
+          "source": "Это Москва | Куда сходить, скидки, акции, новости · Telegram @msktoday_top",
+          "sentiment": "neutral",
+          "id": "662f526a3ffbb4a480ca",
+          "title": "🎶 Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. И вы тоже може…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/msktoday_top",
+          "engagement": {
+            "views": 75,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/i_moskva/30112",
+          "date": "2026-12-24T11:30:31+03:00",
+          "source": "Москва | Куда сходить? · Telegram @i_moskva",
+          "sentiment": "neutral",
+          "id": "069dcae199a34d0ea8f4",
+          "title": "Какая новогодняя красота в Парке Горького ✨ Вокруг новогодней елки в центре катка курсирует сказочный паровозик. Очень красочное и волшебное место 🎄 🚂 ✨ Жаль только, что поближе можно подойти только тем, кто на коньках. …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/i_moskva",
+          "engagement": {
+            "views": 461,
+            "reactions": 4
+          }
+        },
+        {
+          "url": "https://t.me/CulturMoscow/6347",
+          "date": "2026-12-24T11:00:17+03:00",
+          "source": "Культура Москвы · Telegram @culturmoscow",
+          "sentiment": "neutral",
+          "id": "f7d59040688c42bfdfcc",
+          "title": "Актёр Леон Кемстач открыл сезон катания в Парке Горького: оценил простор « Театрального катка », красивые декорации и мгновенное ощущение праздника. Самое время проверить это на себе! Собирайте друзей, выходите на лёд и …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/culturmoscow",
+          "engagement": {
+            "views": 296,
+            "reactions": 5
+          }
+        },
+        {
           "url": "https://se7en.ws/zimnij-marshrut-po-katkam-pri-podderzhk/",
           "date": "2026-12-24T10:17:00+03:00",
           "source": "SE7EN.ws",
@@ -16798,6 +16888,21 @@
           "engagement": {
             "views": 113,
             "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/biomuseum/7278",
+          "date": "2026-12-24T09:46:54+03:00",
+          "source": "Биологический музей им. К. А. Тимирязева · Telegram @biomuseum",
+          "sentiment": "neutral",
+          "id": "30fffff4daed8055cf5b",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/biomuseum",
+          "engagement": {
+            "views": 42,
+            "reactions": 0
           }
         },
         {
@@ -29942,6 +30047,36 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/vdnh_moscow/24957",
+          "date": "2026-12-24T12:02:09+03:00",
+          "source": "ВДНХ · Telegram @vdnh_moscow",
+          "sentiment": "positive",
+          "id": "72ee3c3d575bccf6774f",
+          "title": "⛸ Гастрономическая карта катка ВДНХ. Часть 2 Продолжаем знакомить вас с вкусными остановками на Звездном катке ! После нескольких кругов по льду самое время согреться ароматным напитком или побаловать себя чем-нибудь вку…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vdnh_moscow",
+          "engagement": {
+            "views": 307,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/glazurmag/15918",
+          "date": "2026-12-24T11:50:09+03:00",
+          "source": "ГЛАЗУРЬ l Сделано в России · Telegram @glazurmag",
+          "sentiment": "neutral",
+          "id": "57275145f302db968a98",
+          "title": "🌨️ Нравится, когда бренды участвуют в оформлении городской среды. Так ZARINA оформил не просто витрину, а целый каток! Каток на ВДНХ в этом году про звёзды: сезон называется «Звёздная зима», ледовые дорожки тянутся вдоль…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/glazurmag",
+          "engagement": {
+            "views": 143,
+            "reactions": 5
+          }
+        },
+        {
           "url": "https://t.me/subsidii_msk/13237",
           "date": "2026-12-24T10:03:01+03:00",
           "source": "Предпринимай! · Telegram @subsidii_msk",
@@ -40711,6 +40846,36 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://t.me/moscowafishniy/28912",
+          "date": "2026-12-24T12:20:16+03:00",
+          "source": "Афиша Москвы · Telegram @moscowafishniy",
+          "sentiment": "positive",
+          "id": "141e6e55cbd10a1dc047",
+          "title": "В первые утренние сеансы с 09:00 до 14:30 в будни на ГУМ-катке можно покататься бесплатно. Бесплатные билеты приобретаются в кассах катка в день посещения в порядке общей очереди. Подписаться | Афиша Москвы",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowafishniy",
+          "engagement": {
+            "views": 102,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/riavrn36/70858",
+          "date": "2026-12-24T11:27:20+03:00",
+          "source": "РИА Воронеж · Telegram @riavrn36",
+          "sentiment": "positive",
+          "id": "5494cf9fa98871ed0985",
+          "title": "🎅 Почти 500 воронежских детей отправились на праздничную елку в Москву В поездку пригласили ребят из многодетных и малоимущих семей, а также семей участников специальной военной операции. Кроме того, к праздничной програ…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/riavrn36",
+          "engagement": {
+            "views": 111,
+            "reactions": 0
+          }
+        },
         {
           "url": "https://t.me/msklives/9048",
           "date": "2026-12-24T10:00:12+03:00",
