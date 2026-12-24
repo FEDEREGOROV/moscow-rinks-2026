@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "9Bt07pf-HQH-PtzbwFT4wLWbK11TvB",
+      "rating": 1,
+      "date": "2026-12-24T16:45:27.372000+00:00",
+      "author": "Alya Van",
+      "text": "Не вернули деньги за несостоявшийся прокат Коньков, сославшись на правила. При наличии уважительной причины, чуть нос не разбили на их входе и было явно не до Коньков. Клиентоориентированность- 0, работа на поток с подтаявшим льдом - 100.",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "w2GmjwUz_r5cn2nBEa99qF0a97TML3U",
       "rating": 2,
       "date": "2026-12-24T13:07:12.583000+00:00",
@@ -5985,18 +5994,43 @@
   ],
   "yandexWidget": {
     "reviewCount": 631,
-    "checkedAt": "2026-12-24T17:06:26+00:00",
-    "change": 3
+    "checkedAt": "2026-12-24T20:58:10+00:00",
+    "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-24T17:06:24+00:00"
+      "checkedAt": "2026-12-24T20:58:08+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-24T17:06:26+00:00"
+      "checkedAt": "2026-12-24T20:58:10+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-24T20:58:08+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 5,
+        "added": 0,
+        "checkedAt": "2026-12-24T20:58:10+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 631,
+        "checkedAt": "2026-12-24T20:58:10+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

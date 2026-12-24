@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "L1tPapw8CFeU07GYdHUIsOTL2OAR38",
+      "rating": 2,
+      "date": "2026-12-24T17:08:59.697000+00:00",
+      "author": "Родион К.",
+      "text": "Сам каток нормальный, всё красиво. Качество льда на 3 из 5. \nНо самое ужасное это арендные коньки, качество самих коньков ужасное, возможно проблемы с отливкой, коньки косолапят из-за этого невозможно нормально кататься. Если хотите нормально кататься, то берите свои и тогда это место пригодно для посещения.",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "QZCiSctht42IP21UHI7SZqBOPEZ8teIV",
       "rating": 5,
       "date": "2026-12-24T13:56:04.247000+00:00",
@@ -1389,18 +1398,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-24T17:07:23+00:00"
+      "checkedAt": "2026-12-24T20:59:03+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-24T17:07:24+00:00"
+      "checkedAt": "2026-12-24T20:59:05+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 2673,
-    "checkedAt": "2026-12-24T17:07:24+00:00",
-    "change": 2
+    "reviewCount": 2674,
+    "checkedAt": "2026-12-24T20:59:05+00:00",
+    "change": 1
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-24T20:59:03+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 2,
+        "added": 0,
+        "checkedAt": "2026-12-24T20:59:05+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 2674,
+        "checkedAt": "2026-12-24T20:59:06+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

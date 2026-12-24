@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "Ulzi0MSbClMyjdsguROLP6BwiOBO4Cr8",
+      "rating": 2,
+      "date": "2026-12-24T19:05:20.094000+00:00",
+      "author": "Дмитрий Зотеев",
+      "text": "Коньки узкие (в прокате) только зря приходили",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "SiTgHME4nK0NZLqgItEc0VUgFqF_LKJH9",
       "rating": 4,
       "date": "2026-12-24T11:12:11.240000+00:00",
@@ -975,18 +984,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-24T17:07:30+00:00"
+      "checkedAt": "2026-12-24T20:59:10+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-24T17:07:33+00:00"
+      "checkedAt": "2026-12-24T20:59:13+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 8045,
-    "checkedAt": "2026-12-24T17:07:33+00:00",
-    "change": 1
+    "checkedAt": "2026-12-24T20:59:13+00:00",
+    "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-24T20:59:10+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-24T20:59:13+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 8045,
+        "checkedAt": "2026-12-24T20:59:14+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
