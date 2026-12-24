@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-24T11:18:54Z",
+  "updatedAt": "2026-12-24T11:21:59Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/realgoodmann/16054",
+          "date": "2026-12-24T12:55:50+03:00",
+          "source": "Король Артур · Telegram @realgoodmann",
+          "sentiment": "neutral",
+          "id": "3592030785053f68fbbb",
+          "title": "В Лужниках залили каток размером с Эстонию",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/realgoodmann",
+          "engagement": {
+            "views": 1370,
+            "reactions": 129
+          }
+        },
         {
           "url": "https://max.ru/luzhniki_life/AaKnT5E1Hmk",
           "date": "2026-12-24T12:08:59+03:00",
@@ -16777,6 +16792,51 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/parklianozovo/5356",
+          "date": "2026-12-24T13:11:33+03:00",
+          "source": "Лианозовский парк · Telegram @parklianozovo",
+          "sentiment": "neutral",
+          "id": "372ea9a456f51c13cfc8",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/parklianozovo",
+          "engagement": {
+            "views": 65,
+            "reactions": 4
+          }
+        },
+        {
+          "url": "https://t.me/sytin_museum/1991",
+          "date": "2026-12-24T12:36:42+03:00",
+          "source": "Музей-квартира И.Д.Сытина · Telegram @sytin_museum",
+          "sentiment": "neutral",
+          "id": "cf1e92f500f593367308",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/sytin_museum",
+          "engagement": {
+            "views": 6,
+            "reactions": 10
+          }
+        },
+        {
+          "url": "https://t.me/domrz/7715",
+          "date": "2026-12-24T12:20:35+03:00",
+          "source": "Дом русского зарубежья им. А. Солженицына · Telegram @domrz",
+          "sentiment": "neutral",
+          "id": "eb476a8130ae8f492db7",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/domrz",
+          "engagement": {
+            "views": 79,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://t.me/HeyMuseum/2678",
           "date": "2026-12-24T11:35:37+03:00",
           "source": "Смотри, музей! · Telegram @heymuseum",
@@ -16849,6 +16909,66 @@
           "engagement": {
             "views": 296,
             "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/mosgorsad/4539",
+          "date": "2026-12-24T10:51:30+03:00",
+          "source": "Сад «Эрмитаж» · Telegram @mosgorsad",
+          "sentiment": "neutral",
+          "id": "184a81dd5a5996b4732e",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mosgorsad",
+          "engagement": {
+            "views": 105,
+            "reactions": 6
+          }
+        },
+        {
+          "url": "https://t.me/parkoctober/4333",
+          "date": "2026-12-24T10:43:18+03:00",
+          "source": "ПАРК ИМ. 50-ЛЕТИЯ ОКТЯБРЯ · Telegram @parkoctober",
+          "sentiment": "neutral",
+          "id": "91d68ab61c4f69297292",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/parkoctober",
+          "engagement": {
+            "views": 236,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/park_fili/6981",
+          "date": "2026-12-24T10:43:18+03:00",
+          "source": "ПАРК «Фили» · Telegram @park_fili",
+          "sentiment": "neutral",
+          "id": "02705f9ec8aafc072b8b",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/park_fili",
+          "engagement": {
+            "views": 190,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/severnie_parki/9091",
+          "date": "2026-12-24T10:40:56+03:00",
+          "source": "Северные парки · Telegram @severnie_parki",
+          "sentiment": "neutral",
+          "id": "e256c316d436ff0cc356",
+          "title": "Открываем новый «Занавес» вместе с Иваном Стебуновым В восьмом выпуске шоу говорим о творческом пути актёра — от международных кинофестивалей до «Курсантов», перевернувших жизнь, о первой встрече с Галиной Волчек и репет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/severnie_parki",
+          "engagement": {
+            "views": 60,
+            "reactions": 0
           }
         },
         {
@@ -30109,6 +30229,21 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/school1862/17704",
+          "date": "2026-12-24T13:36:10+03:00",
+          "source": "Школа 1862. Москва. ЮАО · Telegram @school1862",
+          "sentiment": "positive",
+          "id": "2fe6a4c4d8501628abd1",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/school1862",
+          "engagement": {
+            "views": 44,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://rusamara.com/na-vdnh-naznachili-chetyre-nochnyh-seansa-kataniya-na-katke-s-dekabrya-po-fevral/",
           "date": "2026-12-24T13:17:16+03:00",
           "source": "RuSamara",
@@ -30118,6 +30253,156 @@
           "platform": "sites",
           "via": "RuSamara RSS",
           "sourceUrl": "https://rusamara.com/"
+        },
+        {
+          "url": "https://t.me/school_1537/14503",
+          "date": "2026-12-24T13:00:18+03:00",
+          "source": "Школа_1537 · Telegram @school_1537",
+          "sentiment": "positive",
+          "id": "8c8a21668679eedaf5cd",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/school_1537",
+          "engagement": {
+            "views": 41,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/gbou508sch/10172",
+          "date": "2026-12-24T12:49:27+03:00",
+          "source": "Школа 508 (Москва) · Telegram @gbou508sch",
+          "sentiment": "positive",
+          "id": "69ebd94d26934c88af58",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gbou508sch",
+          "engagement": {
+            "views": 52,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/school_integral/10222",
+          "date": "2026-12-24T12:44:17+03:00",
+          "source": "Школа «Интеграл». Москва. ЗАО · Telegram @school_integral",
+          "sentiment": "positive",
+          "id": "29269d4d26eeb3dbbdeb",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/school_integral",
+          "engagement": {
+            "views": 125,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/school_626/16154",
+          "date": "2026-12-24T12:35:08+03:00",
+          "source": "Школа № 626 имени Н.И.Сац · Telegram @school_626",
+          "sentiment": "positive",
+          "id": "828b1799de800b82fcec",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/school_626",
+          "engagement": {
+            "views": 31,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/school_1504/15173",
+          "date": "2026-12-24T12:34:22+03:00",
+          "source": "ГБОУ Школа №1504 · Telegram @school_1504",
+          "sentiment": "positive",
+          "id": "592123481e234664e87b",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/school_1504",
+          "engagement": {
+            "views": 69,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/school338official/30802",
+          "date": "2026-12-24T12:24:32+03:00",
+          "source": "Школа338.Москва · Telegram @school338official",
+          "sentiment": "positive",
+          "id": "d47864476399b06e142f",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/school338official",
+          "engagement": {
+            "views": 96,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/school_444_msk/20389",
+          "date": "2026-12-24T12:23:12+03:00",
+          "source": "Школа 444 Москва · Telegram @school_444_msk",
+          "sentiment": "positive",
+          "id": "6e6d131c09c16d4ed42b",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/school_444_msk",
+          "engagement": {
+            "views": 201,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/school1741_moscow/15165",
+          "date": "2026-12-24T12:19:45+03:00",
+          "source": "Школа №1741 МОСКВА · Telegram @school1741_moscow",
+          "sentiment": "positive",
+          "id": "abe0b30bc053a2610067",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/school1741_moscow",
+          "engagement": {
+            "views": 87,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/schoolChuykova/18946",
+          "date": "2026-12-24T12:18:16+03:00",
+          "source": "Школа имени Маршала В.И. Чуйкова · Telegram @schoolchuykova",
+          "sentiment": "positive",
+          "id": "cdf178ad47f473bd0518",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/schoolchuykova",
+          "engagement": {
+            "views": 79,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/sch1500/14952",
+          "date": "2026-12-24T12:17:56+03:00",
+          "source": "«Пушкинская школа №1500» · Telegram @sch1500",
+          "sentiment": "positive",
+          "id": "d28b689905f3ba0ec19b",
+          "title": "🎄 Звездный каток, выставка шедевров и подарки под елку! Чтобы новогодние каникулы стали еще ярче, мы подготовили для вас приятные сюрпризы! Чем вы сможете порадовать себя и своих близких: 🎁 5 пар комбо-билетов от ВДНХ на…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/sch1500",
+          "engagement": {
+            "views": 78,
+            "reactions": 0
+          }
         },
         {
           "url": "https://t.me/vdnh_moscow/24957",
