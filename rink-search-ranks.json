@@ -2,29 +2,24 @@
   "queryResults": {
     "катков": {
       "yandex": {
-        "checkedAt": "2026-12-25T07:11:25Z",
+        "checkedAt": "2026-12-25T07:48:07+00:00",
         "checkedResults": 30,
-        "method": "manual",
+        "method": "automatic",
         "positions": {},
         "previous": {
-          "checkedAt": "2026-12-23T10:23:00Z",
+          "checkedAt": "2026-12-25T07:11:25Z",
           "checkedResults": 30,
           "method": "manual",
-          "positions": {
-            "vdnh": {
-              "position": 29,
-              "url": "https://vdnh.ru/katok/"
-            }
-          }
+          "positions": {}
         }
       },
       "google": {
-        "checkedAt": "2026-12-25T06:50:00Z",
-        "checkedResults": 27,
-        "method": "manual",
+        "checkedAt": "2026-12-25T07:48:17+00:00",
+        "checkedResults": 28,
+        "method": "automatic",
         "positions": {},
         "previous": {
-          "checkedAt": "2026-12-23T10:23:00Z",
+          "checkedAt": "2026-12-25T06:50:00Z",
           "checkedResults": 27,
           "method": "manual",
           "positions": {}
@@ -33,89 +28,72 @@
     },
     "каток": {
       "yandex": {
-        "checkedAt": "2026-12-25T07:10:50Z",
-        "checkedResults": 29,
-        "method": "manual",
+        "checkedAt": "2026-12-25T07:48:19+00:00",
+        "checkedResults": 30,
+        "method": "automatic",
         "positions": {
           "vdnh": {
-            "position": 3,
+            "position": 4,
             "url": "https://vdnh.ru/katok/"
           },
           "gorky": {
-            "position": 5,
+            "position": 8,
             "url": "https://parkgorkogo.ru/rinks/"
           },
           "gum": {
-            "position": 7,
-            "url": "https://gum-katok.ru/"
+            "position": 10,
+            "url": "https://gum-katok.ru/?lang=ru%2F%3Futm_type%3Diceskating&amp%3Bysclid=m4n7wyj1o1847923904"
           },
           "luzhniki": {
-            "position": 13,
+            "position": 15,
             "url": "https://katok.luzhniki.ru/"
           }
         },
         "previous": {
-          "checkedAt": "2026-12-23T10:23:00Z",
+          "checkedAt": "2026-12-25T07:10:50Z",
           "checkedResults": 29,
           "method": "manual",
           "positions": {
-            "luzhniki": {
-              "position": 24,
-              "url": "https://katok.luzhniki.ru/"
-            },
-            "gorky": {
-              "position": 13,
-              "url": "https://parkgorkogo.ru/rinks/"
-            },
             "vdnh": {
-              "position": 5,
+              "position": 3,
               "url": "https://vdnh.ru/katok/"
             },
+            "gorky": {
+              "position": 5,
+              "url": "https://parkgorkogo.ru/rinks/"
+            },
             "gum": {
-              "position": 15,
+              "position": 7,
               "url": "https://gum-katok.ru/"
+            },
+            "luzhniki": {
+              "position": 13,
+              "url": "https://katok.luzhniki.ru/"
             }
           }
         }
       },
       "google": {
-        "checkedAt": "2026-12-25T06:50:00Z",
-        "checkedResults": 24,
-        "method": "manual",
-        "positions": {
-          "vdnh": {
-            "position": 2,
-            "url": "https://vdnh.ru/katok/"
-          },
-          "gum": {
-            "position": 3,
-            "url": "https://gum-katok.ru/"
-          },
-          "luzhniki": {
-            "position": 4,
-            "url": "https://katok.luzhniki.ru/"
-          }
-        },
+        "checkedAt": "2026-12-25T07:48:38+00:00",
+        "checkedResults": 25,
+        "method": "automatic",
+        "positions": {},
         "previous": {
-          "checkedAt": "2026-12-23T10:23:00Z",
-          "checkedResults": 28,
+          "checkedAt": "2026-12-25T06:50:00Z",
+          "checkedResults": 24,
           "method": "manual",
           "positions": {
-            "luzhniki": {
-              "position": 25,
-              "url": "https://www.luzhniki.ru/objects/multimedijnyj-katok-v-luzhnikah/"
-            },
-            "gorky": {
-              "position": 5,
-              "url": "https://parkgorkogo.ru/rinks/"
-            },
             "vdnh": {
               "position": 2,
               "url": "https://vdnh.ru/katok/"
             },
             "gum": {
-              "position": 4,
+              "position": 3,
               "url": "https://gum-katok.ru/"
+            },
+            "luzhniki": {
+              "position": 4,
+              "url": "https://katok.luzhniki.ru/"
             }
           }
         }
@@ -123,136 +101,135 @@
     },
     "каток катков": {
       "yandex": {
-        "checkedAt": "2026-12-25T07:11:38Z",
+        "checkedAt": "2026-12-25T07:48:40+00:00",
         "checkedResults": 32,
-        "method": "manual",
+        "method": "automatic",
         "positions": {
           "gum": {
-            "position": 4,
-            "url": "https://gum-katok.ru/"
+            "position": 3,
+            "url": "https://gum-katok.ru/?lang=ru%2F%3Futm_type%3Diceskating&amp%3Bysclid=m4n7wyj1o1847923904"
           },
           "vdnh": {
-            "position": 6,
+            "position": 4,
             "url": "https://vdnh.ru/katok/"
           },
           "gorky": {
-            "position": 12,
+            "position": 7,
             "url": "https://parkgorkogo.ru/rinks/"
+          },
+          "luzhniki": {
+            "position": 19,
+            "url": "https://katok.luzhniki.ru/"
           }
         },
         "previous": {
-          "checkedAt": "2026-12-23T10:32:00Z",
-          "checkedResults": 31,
-          "method": "manual",
-          "positions": {
-            "vdnh": {
-              "position": 5,
-              "url": "https://katok.vdnh.ru/"
-            },
-            "gorky": {
-              "position": 18,
-              "url": "https://parkgorkogo.ru/rinks/"
-            }
-          }
-        }
-      },
-      "google": {
-        "checkedAt": "2026-12-25T06:50:00Z",
-        "checkedResults": 25,
-        "method": "manual",
-        "positions": {},
-        "previous": {
-          "checkedAt": "2026-12-23T10:32:00Z",
-          "checkedResults": 26,
+          "checkedAt": "2026-12-25T07:11:38Z",
+          "checkedResults": 32,
           "method": "manual",
           "positions": {
             "gum": {
               "position": 4,
               "url": "https://gum-katok.ru/"
             },
-            "gorky": {
-              "position": 7,
-              "url": "https://parkgorkogo.ru/rinks/"
-            },
             "vdnh": {
-              "position": 10,
+              "position": 6,
               "url": "https://vdnh.ru/katok/"
+            },
+            "gorky": {
+              "position": 12,
+              "url": "https://parkgorkogo.ru/rinks/"
             }
           }
+        }
+      },
+      "google": {
+        "checkedAt": "2026-12-25T07:48:48+00:00",
+        "checkedResults": 26,
+        "method": "automatic",
+        "positions": {},
+        "previous": {
+          "checkedAt": "2026-12-25T06:50:00Z",
+          "checkedResults": 25,
+          "method": "manual",
+          "positions": {}
         }
       }
     },
     "катков парк": {
       "yandex": {
-        "checkedAt": "2026-12-25T07:11:51Z",
-        "checkedResults": 31,
-        "method": "manual",
+        "checkedAt": "2026-12-25T07:48:50+00:00",
+        "checkedResults": 32,
+        "method": "automatic",
         "positions": {
+          "gorky": {
+            "position": 11,
+            "url": "https://parkgorkogo.ru/rinks/"
+          },
           "vdnh": {
-            "position": 29,
+            "position": 17,
             "url": "https://katok.vdnh.ru/"
           }
         },
         "previous": {
-          "checkedAt": "2026-12-23T10:32:00Z",
+          "checkedAt": "2026-12-25T07:11:51Z",
           "checkedResults": 31,
           "method": "manual",
           "positions": {
-            "gorky": {
-              "position": 14,
-              "url": "https://parkgorkogo.ru/rinks/"
-            },
             "vdnh": {
-              "position": 16,
+              "position": 29,
               "url": "https://katok.vdnh.ru/"
             }
           }
         }
       },
       "google": {
-        "checkedAt": "2026-12-25T06:50:00Z",
-        "checkedResults": 26,
-        "method": "manual",
-        "positions": {},
-        "previous": {
-          "checkedAt": "2026-12-23T10:32:00Z",
-          "checkedResults": 27,
-          "method": "manual",
-          "positions": {
-            "gorky": {
-              "position": 2,
-              "url": "https://parkgorkogo.ru/rinks/"
-            }
+        "checkedAt": "2026-12-25T07:49:05+00:00",
+        "checkedResults": 27,
+        "method": "automatic",
+        "positions": {
+          "gorky": {
+            "position": 1,
+            "url": "https://parkgorkogo.ru/rinks/"
           }
+        },
+        "previous": {
+          "checkedAt": "2026-12-25T06:50:00Z",
+          "checkedResults": 26,
+          "method": "manual",
+          "positions": {}
         }
       }
     },
     "каток москва": {
       "yandex": {
-        "checkedAt": "2026-12-25T06:43:00Z",
-        "checkedResults": 28,
-        "method": "manual",
+        "checkedAt": "2026-12-25T07:49:08+00:00",
+        "checkedResults": 30,
+        "method": "automatic",
         "positions": {
           "vdnh": {
-            "position": 9,
+            "position": 5,
             "url": "https://vdnh.ru/katok/"
           },
           "gum": {
-            "position": 18,
-            "url": "https://gum-katok.ru/"
+            "position": 14,
+            "url": "https://gum-katok.ru/?lang=ru%2F%3Futm_type%3Diceskating&amp%3Bysclid=m4n7wyj1o1847923904"
+          },
+          "luzhniki": {
+            "position": 20,
+            "url": "http://katok.luzhniki.ru/"
           },
           "gorky": {
-            "position": 20,
+            "position": 22,
             "url": "https://parkgorkogo.ru/rinks/"
           }
         },
         "previous": {
-          "checkedAt": "2026-12-23T11:52:00Z",
-          "checkedResults": 39,
+          "checkedAt": "2026-12-25T06:43:00Z",
+          "checkedResults": 28,
           "method": "manual",
           "positions": {
             "vdnh": {
-              "position": 17,
+              "position": 9,
               "url": "https://vdnh.ru/katok/"
             },
             "gum": {
@@ -267,46 +244,29 @@
         }
       },
       "google": {
-        "checkedAt": "2026-12-25T06:50:00Z",
-        "checkedResults": 29,
-        "method": "manual",
-        "positions": {
-          "gum": {
-            "position": 6,
-            "url": "https://gum-katok.ru/"
-          },
-          "vdnh": {
-            "position": 7,
-            "url": "https://vdnh.ru/katok/"
-          },
-          "luzhniki": {
-            "position": 12,
-            "url": "https://katok.luzhniki.ru/"
-          },
-          "gorky": {
-            "position": 19,
-            "url": "https://parkgorkogo.ru/"
-          }
-        },
+        "checkedAt": "2026-12-25T07:49:21+00:00",
+        "checkedResults": 28,
+        "method": "automatic",
+        "positions": {},
         "previous": {
-          "checkedAt": "2026-12-23T11:52:00Z",
-          "checkedResults": 17,
+          "checkedAt": "2026-12-25T06:50:00Z",
+          "checkedResults": 29,
           "method": "manual",
           "positions": {
-            "vdnh": {
-              "position": 5,
-              "url": "https://vdnh.ru/katok/"
-            },
             "gum": {
               "position": 6,
               "url": "https://gum-katok.ru/"
             },
+            "vdnh": {
+              "position": 7,
+              "url": "https://vdnh.ru/katok/"
+            },
             "luzhniki": {
-              "position": 14,
+              "position": 12,
               "url": "https://katok.luzhniki.ru/"
             },
             "gorky": {
-              "position": 17,
+              "position": 19,
               "url": "https://parkgorkogo.ru/"
             }
           }
