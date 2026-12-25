@@ -3,16 +3,19 @@ import json
 import os
 import sys
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 from urllib.error import URLError
 from urllib.parse import urlencode, urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / "rink-search-ranks.json"
 QUERIES = ("катков", "каток", "каток катков", "катков парк", "каток москва")
 ENGINES = ("yandex", "google")
 PAGES = 3
+JSONSEO_PAGE_COST = Decimal("0.01")
+JSONSEO_REGIONS = {"yandex": 213, "google": 1011969}
 RINK_PAGES = {
     "luzhniki": (
         ("katok.luzhniki.ru", "/"),
@@ -48,6 +51,28 @@ def searches_left(api_key):
     return remaining
 
 
+def jsonseo_get(api_key, endpoint, parameters=None):
+    query_string = "?" + urlencode(parameters) if parameters else ""
+    request = Request("https://jsonseo.ru/api/" + endpoint + query_string)
+    request.add_unredirected_header("Authorization", "Bearer " + api_key)
+    with urlopen(request, timeout=35) as response:
+        payload = json.load(response, parse_float=Decimal)
+    if not isinstance(payload, dict) or payload.get("error"):
+        raise ValueError("JSON SEO вернул ошибку.")
+    return payload
+
+
+def jsonseo_pages_left(api_key):
+    payload = jsonseo_get(api_key, "balance")
+    balance = payload.get("balance")
+    if payload.get("currency") != "RUB" or type(balance) not in (int, Decimal):
+        raise ValueError("Не удалось прочитать баланс JSON SEO.")
+    balance = Decimal(balance)
+    if not balance.is_finite() or balance < 0:
+        raise ValueError("Не удалось прочитать баланс JSON SEO.")
+    return int(balance // JSONSEO_PAGE_COST)
+
+
 def search_page(api_key, query, engine, page):
     if engine == "yandex":
         parameters = dict(text=query, lang="ru", yandex_domain="yandex.ru", lr=213, p=page)
@@ -62,52 +87,81 @@ def search_page(api_key, query, engine, page):
     displayed_query = payload.get("search_information", {}).get("query_displayed")
     if displayed_query and displayed_query.strip().casefold() != query.casefold():
         raise ValueError("Поисковик подменил текст запроса.")
-    results = payload.get("organic_results")
-    if not results or not isinstance(results, list):
+    return organic_links(payload.get("organic_results"), "link")
+
+
+def organic_links(results, url_field):
+    if not isinstance(results, list) or not results:
         raise ValueError("В ответе нет обычных ссылок для замера.")
     links = []
     for result in results:
-        link = result.get("link")
-        if not isinstance(link, str):
-            continue
-        address = urlsplit(link)
-        if address.scheme in ("https", "http") and address.hostname:
-            links.append(link)
+        url = result.get(url_field)
+        if isinstance(url, str):
+            address = urlsplit(url)
+            if address.scheme in ("https", "http") and address.hostname:
+                links.append(url)
     if not links:
         raise ValueError("В выдаче нет адресов результатов.")
     return links
 
 
 def scan(api_key, query, engine):
+    links = [url for page in range(PAGES) for url in search_page(api_key, query, engine, page)]
+    return record_positions(links, query)
+
+
+def scan_jsonseo(api_key, query, engine):
+    parameters = dict(text=query, region=JSONSEO_REGIONS[engine], pages=PAGES, device="desktop")
+    if engine == "google":
+        parameters.update(hl="ru", gl="ru", nfpr=1)
+    else:
+        parameters.update(noreask=1)
+    payload = jsonseo_get(api_key, engine, parameters)
+    displayed_query = payload.get("query")
+    if not isinstance(displayed_query, str) or displayed_query.strip().casefold() != query.casefold():
+        raise ValueError("Поисковик подменил текст запроса.")
+    pages = payload.get("pages")
+    if (type(pages) is not int or not 1 <= pages <= PAGES
+            or payload.get("exhausted_reason") == "next_unresolvable"
+            or (pages < PAGES and payload.get("exhausted") is not True)):
+        raise ValueError("JSON SEO не вернул все доступные страницы.")
+    return record_positions(organic_links(payload.get("results"), "url"), query)
+
+
+def record_positions(links, query):
     positions = {}
-    checked = 0
-    for page in range(PAGES):
-        for url in search_page(api_key, query, engine, page):
-            checked += 1
-            rink = rink_for_url(url, query)
-            if rink and rink not in positions:
-                positions[rink] = {"position": checked, "url": url}
+    for position, url in enumerate(links, start=1):
+        rink = rink_for_url(url, query)
+        if rink and rink not in positions:
+            positions[rink] = {"position": position, "url": url}
     return {
         "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "checkedResults": checked,
+        "checkedResults": len(links),
         "method": "automatic",
         "positions": positions,
     }
 
 
 def main():
-    key = os.environ.get("RINK_SERPAPI_KEY")
-    if not key:
-        print("Для автоматического замера подключите ключ SerpApi в RINK_SERPAPI_KEY.", file=sys.stderr)
+    jsonseo_key = os.environ.get("RINK_JSONSEO_KEY")
+    serpapi_key = os.environ.get("RINK_SERPAPI_KEY")
+    if jsonseo_key:
+        provider, key = "JSON SEO", jsonseo_key
+        get_remaining, measure = jsonseo_pages_left, scan_jsonseo
+    elif serpapi_key:
+        provider, key = "SerpApi", serpapi_key
+        get_remaining, measure = searches_left, scan
+    else:
+        print("Для автоматического замера подключите RINK_JSONSEO_KEY или RINK_SERPAPI_KEY.", file=sys.stderr)
         return 2
     try:
-        remaining = searches_left(key)
+        remaining = get_remaining(key)
     except (URLError, TimeoutError, ValueError, AttributeError) as error:
-        print(f"Не удалось проверить лимит SerpApi ({type(error).__name__}).", file=sys.stderr)
+        print(f"Не удалось проверить лимит {provider} ({type(error).__name__}).", file=sys.stderr)
         return 2
     required = len(QUERIES) * len(ENGINES) * PAGES
     if remaining < required:
-        print(f"Замер пропущен. В SerpApi осталось {remaining} из {required} нужных запросов.")
+        print(f"Замер пропущен. В {provider} осталось {remaining} из {required} нужных страниц.")
         return 0
 
     snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
@@ -116,7 +170,7 @@ def main():
     for query in QUERIES:
         for engine in ENGINES:
             try:
-                result = scan(key, query, engine)
+                result = measure(key, query, engine)
                 measurements = queries.setdefault(query, {})
                 previous = measurements.get(engine)
                 if previous:

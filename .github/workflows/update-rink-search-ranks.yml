@@ -23,6 +23,7 @@ jobs:
       - name: Measure organic positions
         id: measure
         env:
+          RINK_JSONSEO_KEY: ${{ secrets.RINK_JSONSEO_KEY }}
           RINK_SERPAPI_KEY: ${{ secrets.RINK_SERPAPI_KEY }}
         run: python3 scripts/update_rink_search_ranks.py
       - name: Publish successful measurements
