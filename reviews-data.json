@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "azTHBgQopKe1EMRR6goaQrznt-Ym7G",
+      "rating": 5,
+      "date": "2026-12-25T13:32:32.140000+00:00",
+      "author": "konovanatalya1",
+      "text": "Пушка! 🤭",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "9Bt07pf-HQH-PtzbwFT4wLWbK11TvB",
       "rating": 1,
       "date": "2026-12-24T16:45:27.372000+00:00",
@@ -5993,19 +6002,44 @@
     }
   ],
   "yandexWidget": {
-    "reviewCount": 631,
-    "checkedAt": "2026-12-24T20:58:10+00:00",
-    "change": 0
+    "reviewCount": 633,
+    "checkedAt": "2026-12-25T17:53:28+00:00",
+    "change": 2
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-24T20:58:08+00:00"
+      "checkedAt": "2026-12-25T17:53:26+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-24T20:58:10+00:00"
+      "checkedAt": "2026-12-25T17:53:28+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-25T17:53:26+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 5,
+        "added": 0,
+        "checkedAt": "2026-12-25T17:53:28+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 633,
+        "checkedAt": "2026-12-25T17:53:29+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

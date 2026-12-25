@@ -2,6 +2,33 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "4SUDjZnYLSutKRAO_jfV6LqaF9_BOOjX",
+      "rating": 5,
+      "date": "2026-12-25T14:46:34.215000+00:00",
+      "author": "karatelb77777",
+      "text": "Красивое месте каждый год мы там но в этом там народу море",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "d0kPVPR9JlbxbvTeww9RsiHUzkn-odvu",
+      "rating": 4,
+      "date": "2026-12-24T19:51:03.249000+00:00",
+      "author": "Арина Юрисовна",
+      "text": "Хороший лёд, красивые виды на этом все плюсы закончились! Мы были на утреннем сеансе , людей было очень много, что мешало комфортному катанию. Небольшая коробка, покататься разочек можно.",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "dJS08FO1f0PoZOysz-Nn1HpXRchNax",
+      "rating": 5,
+      "date": "2026-12-24T19:34:33.081000+00:00",
+      "author": "Сергей Скворцов",
+      "text": "Шедеврально‼️‼️\nЕсли не покатался на катке на Красной площади - годовое упущение❗\nСоздаётся торжественное и праздничное настроение, необычайно радостно и весело.\n\nРекомендую внимательнее выбирать коньки в прокате, стало много расшатанных с безразмерными шнурками пар - трут и неудобны.",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "xBr0W1T886oOIK5qrJwINZWNrXZNOTR",
       "rating": 2,
       "date": "2026-12-23T11:22:38.340000+00:00",
@@ -408,18 +435,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-24T20:59:18+00:00"
+      "checkedAt": "2026-12-25T17:54:50+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-24T20:59:21+00:00"
+      "checkedAt": "2026-12-25T17:54:54+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 3887,
-    "checkedAt": "2026-12-24T20:59:21+00:00",
-    "change": 0
+    "reviewCount": 3889,
+    "checkedAt": "2026-12-25T17:54:54+00:00",
+    "change": 2
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 3,
+        "added": 3,
+        "checkedAt": "2026-12-25T17:54:50+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-25T17:54:54+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 3889,
+        "checkedAt": "2026-12-25T17:54:54+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

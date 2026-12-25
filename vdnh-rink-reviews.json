@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "F79Iu2gemJX8SF2KkeIUfFf7iYhtih",
+      "rating": 1,
+      "date": "2026-12-24T23:32:39.863000+00:00",
+      "author": "e",
+      "text": "Пока администрация зарабатывает на катке,  другой рукой вызывает полицию на детей играющих в футбол в парке. Позор! Нет застройке общественного  футбольного поля!",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "Ulzi0MSbClMyjdsguROLP6BwiOBO4Cr8",
       "rating": 2,
       "date": "2026-12-24T19:05:20.094000+00:00",
@@ -984,18 +993,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-24T20:59:10+00:00"
+      "checkedAt": "2026-12-25T17:54:41+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-24T20:59:13+00:00"
+      "checkedAt": "2026-12-25T17:54:44+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 8045,
-    "checkedAt": "2026-12-24T20:59:13+00:00",
-    "change": 0
+    "reviewCount": 8048,
+    "checkedAt": "2026-12-25T17:54:44+00:00",
+    "change": 3
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-25T17:54:41+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-25T17:54:44+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 8048,
+        "checkedAt": "2026-12-25T17:54:45+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

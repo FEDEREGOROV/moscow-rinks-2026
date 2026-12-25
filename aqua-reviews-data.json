@@ -2,6 +2,42 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "6IGG6kRlUXMkMgs61vYsjYMYi_gLZT",
+      "rating": 5,
+      "date": "2026-12-25T13:10:51.008000+00:00",
+      "author": "Леонтьев Дмитрий",
+      "text": "Самый лучший аквапар в мире!",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "SyaX-XtDV1eBajhHWtq_UPkhRatVCU",
+      "rating": 5,
+      "date": "2026-12-25T13:03:06.295000+00:00",
+      "author": "Светлана",
+      "text": "Отличное место для активного отдыха с друзьями или семьей. Есть термо зона, очень нравилось после бассейнов ходить греться в разные бани. Отдельно про горки, комфортно тем что когда поездка завершается не плюхаешься в бассейн с высоты а проезжаешь по горизонтальной поверхности горки до остановки. Из удобств есть душ, переодевалки, камеры хранения, зона выдачи полотенец. Также есть ресторанная зона , где можно подкрепиться . Впечатления остались самые положительные.",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "TolxvYsD-Sdd-NVNnWfS8Yhz_C1WqLY",
+      "rating": 5,
+      "date": "2026-12-24T23:05:40.337000+00:00",
+      "author": "Алексей Синюков",
+      "text": "Детям понравиться",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "BHO8UIVqIxOSdWnIV9lTLpIU6kwNCFdWg",
+      "rating": 1,
+      "date": "2026-12-24T22:17:05.422000+00:00",
+      "author": "Мария Штурмина",
+      "text": "Здравствуйте, хочу пожаловаться на женщину-инструктора, представляться она отказалась, под номером 14. Отвратительное, непрофессиональное поведение.  Довела ребёнка до истерики. Прежде чем допускать таких женщин к работе, нужно проводить инструктаж по общению с людьми!!!! Спасибо большое за испорченный отдых за немалые деньги!!!",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "QjGdYBnatSnD1mBkKWaFuCT2EEqdfN-d",
       "rating": 5,
       "date": "2026-12-24T16:59:50.071000+00:00",
@@ -20384,15 +20420,46 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-24T20:58:15+00:00"
+      "checkedAt": "2026-12-25T17:53:34+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 18320,
-    "checkedAt": "2026-12-24T20:58:15+00:00",
-    "change": 1
+    "reviewCount": 18323,
+    "checkedAt": "2026-12-25T17:53:34+00:00",
+    "change": 3
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 4,
+        "added": 4,
+        "checkedAt": "2026-12-25T17:53:34+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "recovery",
+        "checkedAt": "2026-12-25T17:53:34+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 18323,
+        "checkedAt": "2026-12-25T17:53:35+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-25T17:53:55+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

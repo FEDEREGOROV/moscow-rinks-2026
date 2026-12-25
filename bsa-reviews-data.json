@@ -2,6 +2,24 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "C1vQomuB9OjkPIv_0w1RIxMIdjddnp2jN",
+      "rating": 5,
+      "date": "2026-12-24T20:36:59.632000+00:00",
+      "author": "Никита Никитич",
+      "text": "Ходили на закрытую экскурсию, очень интересно было",
+      "url": "https://yandex.ru/maps/org/bolshaya_sportivnaya_arena_luzhniki/1008544971/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "5DQratgd_0cCGfy9dD0JENr9Hg2MnF",
+      "rating": 5,
+      "date": "2026-12-24T16:23:35.319000+00:00",
+      "author": "Oleg 357",
+      "text": "Красивое и восхитительное место!",
+      "url": "https://yandex.ru/maps/org/bolshaya_sportivnaya_arena_luzhniki/1008544971/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "gFJazJ18YHIOmWEmzkqkACLyeGI0AB6T",
       "rating": 5,
       "date": "2026-12-20T10:53:48.320000+00:00",
@@ -13588,19 +13606,50 @@
     }
   ],
   "yandexWidget": {
-    "reviewCount": 3555,
-    "checkedAt": "2026-12-24T20:58:36+00:00",
-    "change": 0
+    "reviewCount": 3557,
+    "checkedAt": "2026-12-25T17:54:00+00:00",
+    "change": 2
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-24T20:58:36+00:00"
+      "checkedAt": "2026-12-25T17:54:00+00:00"
     },
     "2gis": {
       "checkedAt": "2026-12-15T10:39:36+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 2,
+        "checkedAt": "2026-12-25T17:54:00+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "recovery",
+        "checkedAt": "2026-12-25T17:54:00+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 3557,
+        "checkedAt": "2026-12-25T17:54:01+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-25T17:54:18+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
