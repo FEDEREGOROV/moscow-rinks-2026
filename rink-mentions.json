@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:38:58Z",
+  "updatedAt": "2026-12-25T08:02:26Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -206,6 +206,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE80cVdKOGN2SEI0Vk1sNm1JNjkwcGJvWGFhR3dQOTIyNDl4eHJOUHowRXp1bGk0VWZibHVoSWdqS09TR3NkQkNlSTUwc2tCUTlS?oc=5",
+          "date": "2026-12-24T13:40:08+03:00",
+          "source": "Официальный сайт Мэра Москвы",
+          "sentiment": "neutral",
+          "id": "1f9170c831532b752e67",
+          "title": "На мультимедийном катке «Лужники» пройдут творческие мастер-классы для детей и взрослых",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.mos.ru"
         },
         {
           "url": "https://t.me/realgoodmann/16054",
