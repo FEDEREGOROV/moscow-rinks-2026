@@ -51,18 +51,18 @@ def searches_left(api_key):
     return remaining
 
 
-def jsonseo_get(api_key, endpoint, parameters=None):
+def jsonseo_get(api_key, endpoint, parameters=None, *, timeout=35):
     query_string = "?" + urlencode(parameters) if parameters else ""
     request = Request("https://jsonseo.ru/api/" + endpoint + query_string)
     request.add_unredirected_header("Authorization", "Bearer " + api_key)
-    with urlopen(request, timeout=35) as response:
+    with urlopen(request, timeout=timeout) as response:
         payload = json.load(response, parse_float=Decimal)
     if not isinstance(payload, dict) or payload.get("error"):
         raise ValueError("JSON SEO вернул ошибку.")
     return payload
 
 
-def jsonseo_pages_left(api_key):
+def jsonseo_balance(api_key):
     payload = jsonseo_get(api_key, "balance")
     balance = payload.get("balance")
     if payload.get("currency") != "RUB" or type(balance) not in (int, Decimal):
@@ -70,7 +70,11 @@ def jsonseo_pages_left(api_key):
     balance = Decimal(balance)
     if not balance.is_finite() or balance < 0:
         raise ValueError("Не удалось прочитать баланс JSON SEO.")
-    return int(balance // JSONSEO_PAGE_COST)
+    return balance
+
+
+def jsonseo_pages_left(api_key):
+    return int(jsonseo_balance(api_key) // JSONSEO_PAGE_COST)
 
 
 def search_page(api_key, query, engine, page):
