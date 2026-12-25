@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T08:38:26Z",
+  "updatedAt": "2026-12-25T09:41:56Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -349,6 +349,17 @@
           "platform": "sites",
           "via": "SE7EN.ws RSS",
           "sourceUrl": "https://se7en.ws/"
+        },
+        {
+          "url": "https://www.luzhniki.ru/news/na-katke-luzhniki-prohodyat-tvorcheskie-master-klassy/",
+          "date": "2026-12-24T03:00:00+03:00",
+          "source": "Лужники",
+          "sentiment": "neutral",
+          "id": "b89ec1248a2cddef91d6",
+          "title": "На катке «Лужники» проходят творческие мастер-классы",
+          "platform": "sites",
+          "via": "Лужники sitemap",
+          "sourceUrl": "https://www.luzhniki.ru/"
         },
         {
           "url": "https://t.me/moscowinmyheart/42825",
