@@ -1,18 +1,29 @@
 {
-  "updatedAt": "2026-12-25T12:34:11Z",
+  "updatedAt": "2026-12-25T12:35:44Z",
   "rinks": {
     "luzhniki": {
       "news": [
         {
           "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPX0ViSHc2ZFhVNjMzRm5uMDlOLU9fX0UzcjJ0bGVxVlRIUnB5ZzF2SlNVYjFHUlFucVEzRGRpWHNvMG5DVmdjT2hIWEN1Zk1Fam5wckFhQlRiWnlST2ZwVklRb1JWdm44N2ExZlNSanpZWHFUM1VIdEZtNzQ3dnBzSi11YWFfdlFkU1JLSk9QNA?oc=5",
           "date": "2026-12-25T13:15:55+03:00",
-          "source": "TimeOut Москва",
+          "source": "TIMEOUT.RU",
           "sentiment": "neutral",
           "id": "302dc60491e8c88c5ae1",
           "title": "На катке «Лужники» пройдут творческие мастер-классы | Главное | Time Out",
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://www.timeout.ru"
+        },
+        {
+          "url": "https://dzen.ru/a/ay49lCFpR2ZlqGlD",
+          "date": "2026-12-25T12:52:01+03:00",
+          "source": "НОВОСТИ",
+          "sentiment": "positive",
+          "id": "9e1ed041fc47754e29f6",
+          "title": "Мосбилет запустил скидки в ресторанах по билетам в театр и на каток",
+          "platform": "sites",
+          "via": "Дзен",
+          "sourceUrl": "https://dzen.ru/id/61ee3a48b04ae350a2616ec8"
         },
         {
           "url": "https://www.instagram.com/p/DhXcyTcMHhS/",
