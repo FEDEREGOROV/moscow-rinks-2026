@@ -1,4 +1,4 @@
-import {mountRankHistory} from './rink-rank-history.js?v=1';
+import {mountRankHistory} from './rink-rank-history.js?v=2';
 
 const queries = ['катков', 'каток', 'каток катков', 'катков парк', 'каток москва'];
 const engines = [['yandex', 'Яндекс'], ['google', 'Google']];
@@ -158,7 +158,7 @@ export function mountSearchRanks(section) {
     button.addEventListener('click', () => {
       selectedManually = true;
       selected = value;
-      render(value || undefined);
+      render();
     });
     filters.append(button);
   }
@@ -166,10 +166,10 @@ export function mountSearchRanks(section) {
   function toggleHistory() {
     historyPanel.hidden = !historyPanel.hidden;
     historyButton.setAttribute('aria-expanded', String(!historyPanel.hidden));
-    if (!historyPanel.hidden) setHistory(model.history, selectedManually ? selected : undefined);
+    if (!historyPanel.hidden) setHistory(model.history);
   }
 
-  function render(preferredQuery) {
+  function render() {
     if (!model) {
       status.textContent = 'Данные о позициях недоступны.';
       table.hidden = filters.hidden = true;
@@ -250,7 +250,7 @@ export function mountSearchRanks(section) {
     }));
     table.hidden = filters.hidden = false;
     if (restoreFocus) historyButton.focus({preventScroll:true});
-    if (!historyPanel.hidden) setHistory(model.history, preferredQuery);
+    if (!historyPanel.hidden) setHistory(model.history);
   }
 
   async function refresh() {

@@ -16,19 +16,17 @@ function placeLabel(sample) {
   return sample.position === null ? 'Вне первых ' + sample.checkedResults : String(sample.position);
 }
 
-export function mountRankHistory(panel, queries, engines) {
-  const select = panel.querySelector('[data-rank-history-query]');
-  const plot = panel.querySelector('[data-rank-history-plot]');
-  const readout = panel.querySelector('[data-rank-history-readout]');
-  const rows = panel.querySelector('[data-rank-history-rows]');
-  let history = {};
+function mountChart(card, engines) {
+  const plot = card.querySelector('[data-rank-history-plot]');
+  const readout = card.querySelector('[data-rank-history-readout]');
+  const rows = card.querySelector('[data-rank-history-rows]');
+  const details = card.querySelector('.rink-rank-history-details');
   let samples = [];
   let active;
   let width = 0;
-  let currentQuery;
+  let max = 10;
   let renderedSamples;
 
-  for (const query of queries) select.add(new Option('«' + query + '»', query, false, query === 'каток москва'));
   const names = Object.fromEntries(engines);
 
   function showReading(point) {
@@ -48,7 +46,7 @@ export function mountRankHistory(panel, queries, engines) {
 
   function draw() {
     width = Math.floor(plot.clientWidth);
-    if (panel.hidden || !width) return;
+    if (!width) return;
     plot.replaceChildren();
     if (!samples.length) {
       readout.textContent = 'По этому запросу пока нет сохранённых замеров.';
@@ -62,15 +60,9 @@ export function mountRankHistory(panel, queries, engines) {
       'aria-label':'Позиции по порядку замеров. Первая позиция вверху.'
     });
     const left = 31, right = width - 18, top = 19, bottom = 145, outside = 178;
-    const highest = Math.max(10, ...points.map(point => point.position ?? 0));
-    const max = Math.ceil(highest / 5) * 5;
-    const step = max > 20 ? 10 : 5;
+    const step = max > 10 ? 10 : 5;
     const levels = [1];
     for (let rank = step; rank <= max; rank += step) levels.push(rank);
-    if (levels.at(-1) !== max) {
-      if (max - levels.at(-1) < step) levels.pop();
-      levels.push(max);
-    }
 
     const y = rank => top + (rank - 1) / (max - 1) * (bottom - top);
     const x = index => points.length === 1 ? (left + right) / 2
@@ -100,14 +92,17 @@ export function mountRankHistory(panel, queries, engines) {
 
     const labels = Math.min(points.length, Math.max(2, Math.floor((right - left) / 58)));
     let previousDay;
+    let previousLabel;
     for (let i = 0; i < labels; i++) {
       const index = labels === 1 ? 0 : Math.round(i * (points.length - 1) / (labels - 1));
       const {at} = points[index];
       const day = dayLabel.format(at);
+      const label = previousDay === day ? timeLabel.format(at) : day;
+      if (previousDay === day && previousLabel === label) continue;
       const align = i === 0 && labels > 1 ? 'start' : i === labels - 1 && labels > 1 ? 'end' : 'middle';
-      chart.append(svg('text', {x:x(index), y:212, class:'rank-history-axis', 'text-anchor':align},
-        previousDay === day ? timeLabel.format(at) : day));
+      chart.append(svg('text', {x:x(index), y:212, class:'rank-history-axis', 'text-anchor':align}, label));
       previousDay = day;
+      previousLabel = label;
     }
 
     points.forEach((point, index) => {
@@ -133,14 +128,17 @@ export function mountRankHistory(panel, queries, engines) {
     showReading(active);
   }
 
-  function update() {
-    const query = select.value;
-    const incoming = history[query] ?? [];
-    if (query === currentQuery && JSON.stringify(incoming) === renderedSamples && plot.childElementCount) return;
-    active = undefined;
-    currentQuery = query;
+  new ResizeObserver(() => {
+    if (Math.floor(plot.clientWidth) !== width) draw();
+  }).observe(plot);
+
+  return function update(incoming, scale) {
+    const signature = JSON.stringify(incoming);
+    if (signature === renderedSamples && scale === max) return;
+    active = incoming.find(point => point.id === active?.id);
     samples = incoming;
-    renderedSamples = JSON.stringify(samples);
+    max = scale;
+    renderedSamples = signature;
     rows.replaceChildren(...[...samples].reverse().map(point => {
       const row = document.createElement('tr');
       for (const value of [timestamp.format(point.at), names[point.engine], placeLabel(point)]) {
@@ -148,17 +146,29 @@ export function mountRankHistory(panel, queries, engines) {
       }
       return row;
     }));
-    panel.querySelector('.rink-rank-history-details').hidden = !samples.length;
+    details.hidden = !samples.length;
     draw();
-  }
+  };
+}
 
-  select.addEventListener('change', update);
-  new ResizeObserver(() => {
-    if (!panel.hidden && Math.floor(plot.clientWidth) !== width) draw();
-  }).observe(plot);
-  return function setHistory(records, preferredQuery) {
-    history = records;
-    if (preferredQuery) select.value = preferredQuery;
-    update();
+export function mountRankHistory(panel, queries, engines) {
+  const grid = panel.querySelector('[data-rank-history-grid]');
+  const template = panel.querySelector('[data-rank-history-template]');
+  const charts = queries.map((query, index) => {
+    const card = template.content.firstElementChild.cloneNode(true);
+    const heading = card.querySelector('h4');
+    heading.textContent = '«' + query + '»';
+    heading.id = panel.id + '-query-' + (index + 1);
+    card.setAttribute('aria-labelledby', heading.id);
+    card.querySelector('.report-table-scroll').setAttribute('aria-label', 'Замеры по запросу ' + heading.textContent);
+    grid.append(card);
+    return mountChart(card, engines);
+  });
+
+  return function setHistory(records) {
+    const highest = Math.max(10, ...queries.flatMap(query =>
+      (records[query] ?? []).slice(-chartLimit).map(point => point.position ?? 0)));
+    const scale = Math.ceil(highest / 10) * 10;
+    queries.forEach((query, index) => charts[index](records[query] ?? [], scale));
   };
 }
