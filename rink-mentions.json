@@ -1,8 +1,38 @@
 {
-  "updatedAt": "2026-12-25T12:35:44Z",
+  "updatedAt": "2026-12-25T12:40:10Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/meropriatia/2980",
+          "date": "2026-12-25T15:21:52+03:00",
+          "source": "Мероприятия Москва · Telegram @meropriatia",
+          "sentiment": "positive",
+          "id": "d8b8f40c3b9b7cb1979b",
+          "title": "🎄 Фестиваль «Первый старт»: Новый год с забегом, лыжами и катком В «Лужниках» пройдёт новогодний спортивный фестиваль. Можно встретить Новый год на беговой дистанции, лыжной трассе или катке. Забеги: семейный на 1 км и н…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/meropriatia",
+          "engagement": {
+            "views": 189,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/TEFI_Russia/42960",
+          "date": "2026-12-25T15:02:41+03:00",
+          "source": "TEFI_Russia · Telegram @tefi_russia",
+          "sentiment": "neutral",
+          "id": "871f99783d0ea34474dc",
+          "title": "В новогодние каникулы встретиться с телеканалом Москва 24 можно будет не только в телевизионном эфире, но и на улицах города и в социальных сетях ➡️ С 30 декабря по 11 января вновь начнет работать мини-приложение Москвы …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/tefi_russia",
+          "engagement": {
+            "views": 41,
+            "reactions": 0
+          }
+        },
         {
           "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPX0ViSHc2ZFhVNjMzRm5uMDlOLU9fX0UzcjJ0bGVxVlRIUnB5ZzF2SlNVYjFHUlFucVEzRGRpWHNvMG5DVmdjT2hIWEN1Zk1Fam5wckFhQlRiWnlST2ZwVklRb1JWdm44N2ExZlNSanpZWHFUM1VIdEZtNzQ3dnBzSi11YWFfdlFkU1JLSk9QNA?oc=5",
           "date": "2026-12-25T13:15:55+03:00",
@@ -67,6 +97,21 @@
             "reactions": 0,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/dzdmos/24811",
+          "date": "2026-12-25T12:20:02+03:00",
+          "source": "Московская медицина · Telegram @dzdmos",
+          "sentiment": "neutral",
+          "id": "ca0a44c1fe36c1e76708",
+          "title": "Вышли на каток и постоянно падаете? Возможно, дело не в вашей технике, а в холоде Китайские учёные выяснили : при низких температурах ухудшается проприоцепция — мышечное чувство, которое помогает мозгу понимать положение…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dzdmos",
+          "engagement": {
+            "views": 1760,
+            "reactions": 14
           }
         },
         {
@@ -17313,6 +17358,66 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/anna_perelmut/14107",
+          "date": "2026-12-25T15:14:03+03:00",
+          "source": "Перельмут Анна · Telegram @anna_perelmut",
+          "sentiment": "positive",
+          "id": "a5483e408371928b6944",
+          "title": "Вчера у меня был просто сумасшедший день. Я напланировала себе свиданий с подружками на весь декабрь, и в какой-то момент муж мне говорит: — Ты такая интересная, ты со всеми на свидания сходила, а со мной? Блин, точно! У…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/anna_perelmut",
+          "engagement": {
+            "views": 44,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/zuzino_news/7188",
+          "date": "2026-12-25T15:08:22+03:00",
+          "source": "Зюзино 24/7 • ЮЗАО · Telegram @zuzino_news",
+          "sentiment": "neutral",
+          "id": "78c280eedb550f3695ee",
+          "title": "🎨 В Парке Горького запустили сбор новогоднего плейлиста С 1 по 10 января на Театральном катке будет звучать праздничный плейлист, который составят посетители. Песни, что ассоциируются с зимними праздниками, предлагают че…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/zuzino_news",
+          "engagement": {
+            "views": 70,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/zagsmoscow/8326",
+          "date": "2026-12-25T13:13:27+03:00",
+          "source": "ЗАГС.Москва · Telegram @zagsmoscow",
+          "sentiment": "positive",
+          "id": "bbcb5d5a45b477f8c153",
+          "title": "Столичные ЗАГСы провели «Елку Наоборот» Столичные ЗАГСы совместно с Департаментом добрых дел провели социальную акцию «Елка Наоборот» для воспитанников центров содействия семейному воспитанию Москвы. « Для нас участие в …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/zagsmoscow",
+          "engagement": {
+            "views": 859,
+            "reactions": 17
+          }
+        },
+        {
+          "url": "https://t.me/moscowplan/14424",
+          "date": "2026-12-25T13:08:47+03:00",
+          "source": "Москва как на ладони | места, афиша 💔 · Telegram @moscowplan",
+          "sentiment": "positive",
+          "id": "99e7acec9a3f11fc5915",
+          "title": "🔮 Встречи с Ольгой Кузьминой и Кириллом Зайцевым на московских катках Очень классную программу последних выходных декабря анонсировали катки. Тут и ледовые шоу, и звездные встречи, и вечеринки: 📍 Северный речной вокзал (…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowplan",
+          "engagement": {
+            "views": 514,
+            "reactions": 10
+          }
+        },
+        {
           "url": "https://t.me/calendar_kids/32157",
           "date": "2026-12-25T11:03:33+03:00",
           "source": "Календарь КИДС - клуб идей для досуга семьи · Telegram @calendar_kids",
@@ -32716,6 +32821,51 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/dorognoe_radio/13596",
+          "date": "2026-12-25T15:03:45+03:00",
+          "source": "Дорожное радио · Telegram @dorognoe_radio",
+          "sentiment": "neutral",
+          "id": "bb15076c9efe54ccab07",
+          "title": "Ольга Кузьмина встретится с радиослушателями на Катке ВДНХ ⛸️ 26 декабря с 15:00 до 16:00 приглашаем вас к скамейке «Дорожного радио» на Катке ВДНХ. Здесь пройдёт встреча с актрисой Ольгой Кузьминой, которая подарила гол…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dorognoe_radio",
+          "engagement": {
+            "views": 39,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/zagsmoscow/8326",
+          "date": "2026-12-25T13:13:27+03:00",
+          "source": "ЗАГС.Москва · Telegram @zagsmoscow",
+          "sentiment": "positive",
+          "id": "bbcb5d5a45b477f8c153",
+          "title": "Столичные ЗАГСы провели «Елку Наоборот» Столичные ЗАГСы совместно с Департаментом добрых дел провели социальную акцию «Елка Наоборот» для воспитанников центров содействия семейному воспитанию Москвы. « Для нас участие в …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/zagsmoscow",
+          "engagement": {
+            "views": 859,
+            "reactions": 17
+          }
+        },
+        {
+          "url": "https://t.me/moscowplan/14424",
+          "date": "2026-12-25T13:08:47+03:00",
+          "source": "Москва как на ладони | места, афиша 💔 · Telegram @moscowplan",
+          "sentiment": "positive",
+          "id": "99e7acec9a3f11fc5915",
+          "title": "🔮 Встречи с Ольгой Кузьминой и Кириллом Зайцевым на московских катках Очень классную программу последних выходных декабря анонсировали катки. Тут и ледовые шоу, и звездные встречи, и вечеринки: 📍 Северный речной вокзал (…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowplan",
+          "engagement": {
+            "views": 514,
+            "reactions": 10
+          }
+        },
+        {
           "url": "https://t.me/mskeventjob/135654",
           "date": "2026-12-25T11:09:11+03:00",
           "source": "Event hunter Москва - вся творческая работа · Telegram @mskeventjob",
@@ -44129,6 +44279,21 @@
     "gum": {
       "news": [
         {
+          "url": "https://t.me/sncmag/86525",
+          "date": "2026-12-25T14:21:16+03:00",
+          "source": "Антиглянец · Telegram @sncmag",
+          "sentiment": "neutral",
+          "id": "3378335e5adbe6311c13",
+          "title": "Итоги года в героях от #светскойПош 🥂 Прорыв года. Модную карту Антиглянца уже прозвали «Вита Клац против всех» (как бы Ольга Карпуть ни примеряла на себя образ «главной злодейки»). Мы понимаем, как тяжело тем, кто десят…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/sncmag",
+          "engagement": {
+            "views": 6190,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://t.me/cao_news24/14796",
           "date": "2026-12-25T13:04:04+03:00",
           "source": "ЦАО 24/7 • Москва · Telegram @cao_news24",
@@ -44144,6 +44309,21 @@
           }
         },
         {
+          "url": "https://t.me/cao_ms/8616",
+          "date": "2026-12-25T13:04:04+03:00",
+          "source": "ЦАО • Москвы · Telegram @cao_ms",
+          "sentiment": "neutral",
+          "id": "1a4a2755f70822ac570a",
+          "title": "🏆 Команды чрезвычайных ведомств сыграли на ГУМ-катке Товарищеский матч был международным.",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/cao_ms",
+          "engagement": {
+            "views": 120,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://t.me/aagainsaaashaaa/28343",
           "date": "2026-12-25T12:44:38+03:00",
           "source": "AGAINWITHSASHA ⚡️ · Telegram @aagainsaaashaaa",
@@ -44156,6 +44336,21 @@
           "engagement": {
             "views": 348,
             "reactions": 28
+          }
+        },
+        {
+          "url": "https://t.me/moscowafishi/18540",
+          "date": "2026-12-25T12:09:08+03:00",
+          "source": "Бесплатная Москва · Telegram @moscowafishi",
+          "sentiment": "positive",
+          "id": "25943596628a116aa29c",
+          "title": "С 26 декабря на ГУМ-катке временно прекращаются бесплатные сеансы в будние дни. Они возобновятся 11 января. Фото kary_noss #катки Бесплатная Москва | Подписаться",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowafishi",
+          "engagement": {
+            "views": 3860,
+            "reactions": 18
           }
         },
         {
