@@ -1,0 +1,3324 @@
+{
+  "reports": [
+    {
+      "group": "web",
+      "engine": "yandex",
+      "query": "каток москва",
+      "checkedAt": "2026-12-25T08:24:47+00:00",
+      "collectedFor": "2026-12-21",
+      "data": {
+        "organic": [
+          {
+            "url": "https://bilet.mos.ru/katki/",
+            "title": "Катки в Москве: где покататься и купить билет на сеанс...",
+            "domain": "bilet.mos.ru",
+            "snippet": "Катки в Москве - купить билет на сеанс катания. Где покататься на коньках? На Мосбилет вы найдете адреса, цены и афишу ледовых мероприятий на...",
+            "rink": null,
+            "verified": [
+              "official"
+            ],
+            "breadcrumbs": "bilet.mos.ru›katki/"
+          },
+          {
+            "url": "https://afisha.yandex.ru/moscow/rinks",
+            "title": "Катки в Москве 2026–2027 – цены и сеансы катания...",
+            "domain": "afisha.yandex.ru",
+            "snippet": "Где покататься на коньках в Москве? Выбирайте дату и время катания на зимний сезон 2026–2027. Узнавайте цены и покупайте билеты на сеансы...",
+            "rink": null,
+            "breadcrumbs": "afisha.yandex.ru›Москва›Катки"
+          },
+          {
+            "url": "https://yandex.ru/maps/213/moscow/search/%D0%9A%D0%B0%D1%82%D0%BA%D0%B8/",
+            "title": "Катки в Москве на карте рядом со мной: цены, адреса...",
+            "domain": "yandex.ru",
+            "snippet": "Катки в Москве: выбрать место по ценам, рейтингу, отзывам, фото, узнать режим работы, контакты и как проехать или пройти пешком — в Яндекс Картах.",
+            "rink": null,
+            "breadcrumbs": "yandex.ru›Москва›Катки"
+          },
+          {
+            "url": "https://t-j.ru/list/ice-ice-moscow/",
+            "title": "Катки в Москве в 2026 году: 14 мест с адресами на карте...",
+            "domain": "t-j.ru",
+            "snippet": "Каток в парке Горького — один из старейших в Москве: ему больше 90 лет. В этом сезоне на льду установили сияющую новогоднюю елку, а крутить...",
+            "rink": null,
+            "breadcrumbs": "t-j.ru›Город"
+          },
+          {
+            "url": "https://vdnh.ru/katok/",
+            "title": "Официальный сайт Катка на ВДНХ",
+            "domain": "vdnh.ru",
+            "snippet": "Для всех гостей Катка на ВДНХ доступны шесть павильонов. В каждом из них есть: Wi-Fi, туалет, прокат коньков и защитной экипировки...",
+            "rink": "vdnh",
+            "breadcrumbs": "vdnh.ru›katok/"
+          },
+          {
+            "url": "https://2gis.ru/moscow/search/%D0%9A%D0%B0%D1%82%D0%BA%D0%B8%20%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B5",
+            "title": "Катки ледовые в Москве на карте: телефоны, отзывы...",
+            "domain": "2gis.ru",
+            "snippet": "Катки ледовые: адреса на карте, телефоны, сайты, часы работы, отзывы, фото, поиск проезда на городском транспорте и авто.",
+            "rink": null,
+            "breadcrumbs": "2gis.ru›Москва›Организации и места"
+          },
+          {
+            "url": "https://russpass.ru/moscowseasons/katki2027",
+            "title": "Катки в Москве 2026-2027: адреса, карта, расписание...",
+            "domain": "russpass.ru",
+            "snippet": "Где покататься на коньках в Москве в 2026-2027 году: адреса катков, расписание в выходные и будние дни, цены и регистрация на RUSSPASS.",
+            "rink": null,
+            "verified": [
+              "official"
+            ],
+            "breadcrumbs": "russpass.ru›moscowseasons/katki2027"
+          },
+          {
+            "url": "https://www.tbank.ru/gorod/blog/katki-v-moskve/",
+            "title": "Катки в Москве: где покататься на коньках, адреса, цены...",
+            "domain": "www.tbank.ru",
+            "snippet": "Ледовый дворец «Крылатское». Каток на Болотной площади. Мероприятия и развлечения на катках. Москва открыла сезон катания на коньках...",
+            "rink": null,
+            "verified": [
+              "cbrf"
+            ],
+            "breadcrumbs": "tbank.ru›Блог Т-Банка›О Городе"
+          },
+          {
+            "url": "https://msk.kassir.ru/bilety-na-sportivnye-meropriyatiya/katki",
+            "title": "Катки Москва | Ледовые катки афиша , купить билеты 2026",
+            "domain": "msk.kassir.ru",
+            "snippet": "Катки Москвы — популярный вариант зимнего отдыха для взрослых и детей. На странице собраны ледовые площадки столицы...",
+            "rink": null,
+            "breadcrumbs": "msk.kassir.ru›Спорт"
+          },
+          {
+            "url": "https://daily.afisha.ru/cities/28356-kuda-my-katimsya-20-luchshih-katkov-v-moskve/",
+            "title": "Лучшие катки Москвы 2026: 20 открытых катков с ценами...",
+            "domain": "daily.afisha.ru",
+            "snippet": "Ежегодно каток на ВДНХ становится самым большим в Москве: площадь ледового покрытия здесь составляет более 20 000 квадратных метров и...",
+            "rink": null,
+            "breadcrumbs": "daily.afisha.ru›cities/28356-kuda-my-katimsya-20-…"
+          }
+        ],
+        "layout": [
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "ai",
+            "name": "neuro_answer"
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "block",
+            "name": "request_extensions"
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          }
+        ],
+        "ads": [
+          {
+            "url": "https://bilet.mos.ru/event/746456257/",
+            "title": "Билеты на каток — на Мосбилете",
+            "domain": "bilet.mos.ru",
+            "snippet": "Планируйте зимнюю прогулку. Билеты на каток — на Мосбилете.",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://russpass.ru/ice-rinks/ru/moscow",
+            "title": "Большой выбор катков в Москве. Билеты онлайн на RUSSPASS",
+            "domain": "russpass.ru",
+            "snippet": "ВДНХ, Парк Горького, «Коломенское», Сад им. Баумана, парк «Сказка» и другие катки. · Билеты онлайн. RUSSPASS. Катки Москвы",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://arenachampion.ru/park-gorkovo?yabizcmpgn=52099873",
+            "title": "Ледовый каток для взрослых. в Москве",
+            "domain": "arenachampion.ru",
+            "snippet": "Катки в Москве для взрослых. Уютные залы. Широкий выбор развлечений.",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://bilet.mos.ru/event/746456257/",
+            "title": "Билеты на каток — на Мосбилете",
+            "domain": "bilet.mos.ru",
+            "snippet": "Планируйте зимнюю прогулку. Билеты на каток — на Мосбилете.",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://katokarenaplaysever.ru/",
+            "title": "Массовые катания на катке всю ночь в Москве на АренаПлей",
+            "domain": "katokarenaplaysever.ru",
+            "snippet": "Ночная тусовка до 5 утра с DJ, ведущим, прокатом коньков, мастер-классами! Звони! · Топовые треки и DJ. Каждую сб 22:00-05:00. Бесплатная парковка. Ведущий",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://yauzasharks.ru/?yabizcmpgn=38022208",
+            "title": "Ледовый центр в Москве",
+            "domain": "yauzasharks.ru",
+            "snippet": "Подберём свободный слот. Работаем по гибкому графику. Катайтесь когда удобно.",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://afisha.yandex.ru/moscow/rinks/katok-park-gorkogo",
+            "title": "Каток в Парке Горького — Билеты на Яндекс Афише!",
+            "domain": "afisha.yandex.ru",
+            "snippet": "Покупайте билеты на каток онлайн. Без очереди. Кешбэк до 15% баллами Плюса. · Без очередей. Сразу после оплаты. Оплата онлайн. Удобный выбор времени",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://sportvsegda.ru/mass_skating/",
+            "title": "Массовое катание в комплексах Спорт Всегда в Москве",
+            "domain": "sportvsegda.ru",
+            "snippet": "Ледовые катки м.Коньково, Пражская, Отрадное и Косино. Приобретайте билеты на сайте! · Уютное кафе. Прокат коньков. Музыка. Работаем круглый год",
+            "rink": null,
+            "label": "Промо"
+          }
+        ],
+        "ai": {
+          "excerpt": "В Москве зимой 2026–2027 работает много катков — и больших открытых, и уютных районных. Я подобрала несколько вариантов под разные настроения и цели. 6\n\nНесколько вариантов\n\n ВДНХ. Один из самых масштабных: площадь более 20 000 кв. м, ледовые дорожки вдоль Главной аллеи. Есть отдельные зоны: детская огороженная, ВИП-павильон и экспресс-павильон для тех, кто пришёл со своими коньками. Проходят ледовые шоу, мастер-классы, зарядки со спортсменами. Расписание: со вторника по пятницу 11:00–15:00 и 17:00–23:00 (технический перерыв 15:00–17:00), в выходные и праздники — три сеанса с 10:00 до 23:00. Понедельник — технический день. Сайт: katok.vdnh.ru. 5\n Парк Горького. Здесь получился один из самых длинных катков в России — около 2,3 км: дорожки вокруг Фигурного фонтана, по аллеям и Пушкинской набережной. Тема сезона — «Театральный каток»: пространство разделили на девять тематических зон, по выходным проходят театрализованные программы с артистами. Есть тёплые павильоны для переодевания и стилизованные костровые для отдыха. \n ГУМ-каток на Красной площади. Открытая площадка с искусственным льдом между зданием ГУМа, Историческим музеем и Кремлёвской стеной. Здесь тоже бывает развлекательная",
+          "truncated": true,
+          "mentions": [
+            "luzhniki",
+            "gorky",
+            "vdnh",
+            "gum"
+          ],
+          "sources": [
+            {
+              "url": "https://lenta.ru/articles/2026/12/04/luchshie-katki-moskvy-2026-2027/",
+              "title": "Лучшие катки Москвы зимой 2026-2027: бесплатные и платные, цены, адреса, график работы: Россия: Путешествия: Lenta.ru",
+              "domain": "lenta.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 5
+            },
+            {
+              "url": "https://yandex.ru/maps/213/moscow/search/%D0%9A%D0%B0%D1%82%D0%BA%D0%B8/",
+              "title": "Катки в Москве на карте рядом со мной: цены, адреса, время работы, отзывы — Яндекс Карты",
+              "domain": "maps.yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://afisha.yandex.ru/moscow/rinks",
+              "title": "Билеты на катки 2026–2027 — расписание и цены — в Москве",
+              "domain": "afisha.yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 0
+            },
+            {
+              "url": "https://gorbilet.ru/blog/news/gde-pokatatsja-na-konkah-v-moskve",
+              "title": "Катки Москвы 2026-2027: цены, расписание и бесплатные места",
+              "domain": "gorbilet.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 2
+            },
+            {
+              "url": "https://ria.ru/turizm/katki-moskvy-gde-pokatatsya-na-konkakh/",
+              "title": "Катки в Москве 2026-2027: топ-10 лучших мест с адресами, ценами и расписанием",
+              "domain": "ria.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 2
+            },
+            {
+              "url": "https://openkitchen.eda.yandex/article/places/guides/gde-pokatatsya-na-konkah-v-moskve",
+              "title": "Где покататься на коньках в Москве зимой 2026–2027: 8 лучших катков — Открытая кухня",
+              "domain": "openkitchen.eda.yandex",
+              "snippet": "",
+              "rink": null,
+              "citations": 5
+            },
+            {
+              "url": "https://yandex.ru/maps/213/moscow/category/ice_rink/184107311/",
+              "title": "Катки в Москве, катки рядом со мной на карте — Яндекс Карты",
+              "domain": "maps.yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://mag.russpass.ru/rubric/zima-v-moskve/katki-moskvy-2026-2027",
+              "title": "Катки Москвы 2026–2027: цены, расписание и лучшие локации — RUSSPASS Журнал",
+              "domain": "mag.russpass.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 4
+            },
+            {
+              "url": "https://2gis.ru/moscow/search/%D0%9A%D0%B0%D1%82%D0%BE%D0%BA",
+              "title": "Каток в Москве на карте: ☎ телефоны, ★ отзывы — 2ГИС",
+              "domain": "2gis.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 0
+            },
+            {
+              "url": "https://www.kp.ru/afisha/msk/obzory/moj-gorod/besplatnye-ledovye-katki-v-moskve/",
+              "title": "Бесплатные ледовые катки 2026-2027 в Москве ⛸️: адреса, расписание площадок",
+              "domain": "kp.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 3
+            },
+            {
+              "url": "https://www.rbc.ru/society/29/11/2026/6b084b3aaa12b323db8f1f36",
+              "title": "Катки в Москве в сезоне 2026/27: даты открытия, карта и адреса — РБК",
+              "domain": "rbc.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://yandex.ru/maps/213/moscow/search/%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D0%B5%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%B0%D1%82%D0%BA%D0%B8/",
+              "title": "Большие бесплатные катки в Москве на карте рядом со мной: адреса, время работы, отзывы — Яндекс Карты",
+              "domain": "maps.yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 0
+            },
+            {
+              "url": "https://msk.kassir.ru/article/besplatnyie-katki-v-moskve",
+              "title": "Бесплатные катки в Москве",
+              "domain": "msk.kassir.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://2gis.ru/moscow/search/%D0%9F%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%B0%D1%82%D0%BA%D0%B8",
+              "title": "Платные катки в Москве на карте: ☎ телефоны, ★ отзывы — 2ГИС",
+              "domain": "2gis.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 0
+            },
+            {
+              "url": "https://yandex.ru/maps/213/moscow/search/%D0%9A%D1%80%D1%8B%D1%82%D1%8B%D0%B5%20%D0%BA%D0%B0%D1%82%D0%BA%D0%B8/",
+              "title": "Крытые катки в Москве на карте рядом со мной: цены, адреса, время работы, отзывы — Яндекс Карты",
+              "domain": "maps.yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 0
+            },
+            {
+              "url": "https://bilet.mos.ru/katki/",
+              "title": "Катки в Москве: где покататься и купить билет на сеанс зимой 2026-2027 года | Мосбилет",
+              "domain": "bilet.mos.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 2
+            }
+          ],
+          "followUps": [
+            "Какие катки в Москве подходят для детей?",
+            "Как добраться до катка на ВДНХ?",
+            "Какие цены на посещение катка в Москве?"
+          ]
+        },
+        "displayedQuery": "каток москва",
+        "region": 213
+      }
+    },
+    {
+      "group": "web",
+      "engine": "google",
+      "query": "каток москва",
+      "checkedAt": "2026-12-25T08:25:28+00:00",
+      "collectedFor": "2026-12-21",
+      "data": {
+        "organic": [
+          {
+            "url": "https://bilet.mos.ru/katki/",
+            "title": "Катки в Москве: где покататься и купить билет ...",
+            "domain": "bilet.mos.ru",
+            "snippet": "Катки Москвы · Каток в Парке Горького · Каток на Царской набережной · Каток «Льдинка» · Каток в хоккейной коробке «Северное сияние» · «Лайв! Каток» с ...",
+            "rink": null,
+            "breadcrumbs": "bilet.mos.ru › katki"
+          },
+          {
+            "url": "https://afisha.yandex.ru/moscow/rinks",
+            "title": "Катки в Москве 2026–2027 – цены и сеансы катания, ...",
+            "domain": "afisha.yandex.ru",
+            "snippet": "Каток «Льдинка» в ландшафтном парке Митино · Каток · декабрь — март · Льдинка · от 200 ₽. до. 22%. Каток «Лёд» в парке Сокольники. Каток; декабрь, январь ...",
+            "rink": null,
+            "breadcrumbs": "afisha.yandex.ru › moscow › rinks"
+          },
+          {
+            "url": "https://focusmoda.ru/lifestyle/places/katki-v-moskve-10-mest-gde-pokatatsya-na-konkah-ceny-i-adresa",
+            "title": "10 катков Москвы и Подмосковья с праздничной ...",
+            "domain": "focusmoda.ru",
+            "snippet": "ГУМ-Каток на Красной площади · Каток в Парке Горького · Открытый каток на ВДНХ · The Rink в Сколково · Каток на Царской набережной в «Коломенском».",
+            "rink": null,
+            "breadcrumbs": "focusmoda.ru › Стиль Жизни › Места"
+          },
+          {
+            "url": "https://a-a-ah.ru/city/moscow/active/skating-rinks",
+            "title": "Все катки в Москве | Адреса, фото, отзывы",
+            "domain": "a-a-ah.ru",
+            "snippet": "Катки в Москве · Локолед · Каток в хоккейном комплексе \"ГРАД\" · Каток у Белого Дома · ГУМ-каток на Красной площади · Вымпел · Ледо на Каширском шоссе · На ...",
+            "rink": null,
+            "breadcrumbs": "a-a-ah.ru › city › moscow › active › skating-rinks"
+          },
+          {
+            "url": "https://kudago.com/msk/list/katki-v-moskve/",
+            "title": "Лучшие катки в Москве",
+            "domain": "kudago.com",
+            "snippet": "Общая площадь ледового покрытия на ВДНХ составляет около 20 500 м² — один из самых больших катков в столице! Гостей ждут ледовая площадка и детский каток, ...",
+            "rink": null,
+            "breadcrumbs": "kudago.com › ... › Лучшее › Новый год"
+          },
+          {
+            "url": "https://ria.ru/turizm/katki-moskvy-gde-pokatatsya-na-konkakh/",
+            "title": "Катки в Москве 2026-2027: бесплатные и платные ...",
+            "domain": "ria.ru",
+            "snippet": "Топ-10 лучших катков Москвы · Каток на ВДНХ · \"Каток культуры и отдыха\" в парке Горького · ГУМ-Каток на Красной площади · Каток на Центральной ( ...",
+            "rink": null,
+            "breadcrumbs": "ria.ru › Туризм"
+          },
+          {
+            "url": "https://www.aviasales.ru/psgr/article/msk-skating-rinks",
+            "title": "6 открытых катков Москвы, где стоит покататься этой ...",
+            "domain": "www.aviasales.ru",
+            "snippet": "Каток на ВДНХ · ГУМ-Каток · Каток в парке Горького · Каток в саду «Эрмитаж» · Каток в парке «Сокольники» · Каток «Лужники».",
+            "rink": null,
+            "breadcrumbs": "www.aviasales.ru › article › msk-skating-rinks"
+          },
+          {
+            "url": "https://russpass.ru/moscowseasons/katki2027",
+            "title": "Катки в Москве 2026-2027: адреса, карта, расписание и ...",
+            "domain": "russpass.ru",
+            "snippet": "11 декабря 2026 года в столице откроются 28 катков цикла «Московские сезоны». Всю зиму взрослые и дети от 3 лет смогут активно проводить время с родными и ...",
+            "rink": null,
+            "breadcrumbs": "russpass.ru › moscowseasons › katki2027"
+          },
+          {
+            "url": "https://www.kp.ru/afisha/msk/obzory/moj-gorod/otkritie-ledovie-katki-v-moskve/",
+            "title": "Открытые ледовые катки ⛸️ 2026-2027 в Москве",
+            "domain": "www.kp.ru",
+            "snippet": "В сквере на улице Хачатуряна в Москве работает каток под открытым небом. По будням он открыт с 11:00 до 22:00, по выходным — с 10:00 до 22:00.",
+            "rink": null,
+            "breadcrumbs": "www.kp.ru › Афиша › Обзоры › Мой город"
+          }
+        ],
+        "layout": [
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "ai",
+            "name": ""
+          },
+          {
+            "type": "block",
+            "name": "places"
+          },
+          {
+            "type": "block",
+            "name": "related_questions"
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "block",
+            "name": "related_searches"
+          }
+        ],
+        "ads": [],
+        "ai": {
+          "excerpt": "В Москве в сезоне 2026–2027 работают крупные парковые площадки, катки в центре и крытые арены — от «Театрального катка» в Парке Горького до ГУМ-катка и «Крылатского». 57```\n\nГлавные катки города\n\nКаток В Парке Горького\n\nКаток\n\nМосква\n\n18 000+ м² и 2,3 км ледовых дорожек вдоль аллей и набережной, отдельная детская зона и очаги. Взрослые билеты в будни — от 600–850 ₽, в выходные — 900–1 300 ₽; прокат — 800 ₽; расписание: вт–чт 10:00–15:00 и 17:00–23:00, пт–вс 10:00–15:00 и 17:00–00:00. 6```\n\nГУМ-каток\n\nПарк\n\nМосква\n\nКрасная площадь, 3; часовые сеансы с 10:00 до 23:30. Базово от 350 до 900–1 000 ₽, но с 26 декабря 2026 по 10 января 2027 действует праздничный тариф (взрослые от 800 до 1 100 ₽, детские от 450 до 550 ₽). 4```\n\nКаток на ВДНХ\n\nКаток\n\nМосква\n\nпроспект Мира, 119; вт–пт 11:00–23:00, сб–вс 10:00–23:00 (пн — выходной). Вход от 500 ₽ (детский от 300 ₽), прокат — 800 ₽\n\n. \n\nКаток в Лужниках\n\nКаток\n\nМосква\n\n16 500 м² со световыми инсталляциями и проекциями на БСА; пн 15:00–23:00, вт–пт 12:00–23:00, сб–вс 09:00–23:00; ориентировочно от 300 до 700 ₽. \n\nПарк Сокольники\n\nПарк\n\nМосква\n\nискусственный каток «Лёд» (5 000+ м², от 250 до 900 ₽, сеансы с 10:00 до 23:00) и природный «Гигант» ",
+          "truncated": true,
+          "mentions": [
+            "luzhniki",
+            "gorky",
+            "vdnh",
+            "gum"
+          ],
+          "sources": [
+            {
+              "url": "https://bilet.mos.ru/katki/",
+              "title": "Катки в Москве: где покататься и купить билет",
+              "domain": "bilet.mos.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://afisha.yandex.ru/moscow/rinks",
+              "title": "Катки в Москве 2026–2027 – цены и сеансы катания, купить билеты на Яндекс Афише",
+              "domain": "afisha.yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://focusmoda.ru/lifestyle/places/katki-v-moskve-10-mest-gde-pokatatsya-na-konkah-ceny-i-adresa",
+              "title": "10 катков Москвы и Подмосковья с праздничной атмосферой",
+              "domain": "focusmoda.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 2
+            },
+            {
+              "url": "https://kudago.com/msk/list/katki-v-moskve/",
+              "title": "Лучшие катки в Москве",
+              "domain": "kudago.com",
+              "snippet": "",
+              "rink": null,
+              "citations": 5
+            },
+            {
+              "url": "https://molniya.ru/russia/afisha/gde-pokatatsya-na-konkah-v-moskve-i-skolko-eto-budet-stoit-est-katki-kak-s-iskusstvennym-tak-i-s-estestvennym-ldom-2110545",
+              "title": "Где покататься на коньках в Москве и сколько это будет стоить. Есть катки как с искусственным, так и с естественным льдом",
+              "domain": "molniya.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 2
+            },
+            {
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWM2cHA5dmw3GAo",
+              "title": "Каток В Парке Горького",
+              "domain": "google.com",
+              "snippet": "",
+              "rink": null,
+              "citations": 3
+            },
+            {
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xMjBxd2d4bRgK",
+              "title": "Ледовый дворец \"КРЫЛАТСКОЕ\"",
+              "domain": "google.com",
+              "snippet": "",
+              "rink": null,
+              "citations": 2
+            },
+            {
+              "url": "https://www.aviasales.ru/psgr/article/msk-skating-rinks",
+              "title": "Лучшие катки Москвы: бесплатные и платные, цены, адреса, график работы",
+              "domain": "aviasales.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 3
+            },
+            {
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSDioMCgovbS8wMjZ4cDVmGAo",
+              "title": "Парк Сокольники",
+              "domain": "google.com",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://russpass.ru/moscowseasons/katki2027",
+              "title": "Катки в Москве 2026-2027: адреса, карта, расписание и цены на RUSSPASS",
+              "domain": "russpass.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            }
+          ],
+          "followUps": []
+        },
+        "displayedQuery": "каток москва",
+        "region": "Москва"
+      }
+    },
+    {
+      "group": "web",
+      "engine": "bing",
+      "query": "каток москва",
+      "checkedAt": "2026-12-25T08:24:47+00:00",
+      "collectedFor": "2026-12-21",
+      "data": {
+        "organic": [
+          {
+            "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%BE%D0%BA",
+            "title": "Каток — Википедия",
+            "domain": "ru.wikipedia.org",
+            "snippet": "Самый старый каток в Москве — каток на Петровке, д. 26/9, существующий с середины XIX века (в 1812 году на этом месте …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://ru.wikipedia.org › wiki › Каток"
+          },
+          {
+            "url": "https://vdnh.ru/katok/",
+            "title": "Официальный сайт Катка на ВДНХ",
+            "domain": "vdnh.ru",
+            "snippet": "14 дек. 2026 г. · При этом вход в павильон проката и получение коньков осуществляются в соответствии с павильоном, …Подробнее",
+            "rink": "vdnh",
+            "breadcrumbs": "https://vdnh.ru › katok"
+          },
+          {
+            "url": "https://travel2moscow.com/attractions/katki-moskva-sezon-2026-2027/",
+            "title": "Катки в Москве 2026/2027: ГУМ, ВДНХ, Парк Горького, бесплатные",
+            "domain": "travel2moscow.com",
+            "snippet": "23 нояб. 2026 г. · Что взять с собой на каток? Возьмите перчатки, тёплые носки и воду. На больших катках бывают очереди в …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://travel2moscow.com › attractions"
+          },
+          {
+            "url": "https://bilet.mos.ru/katki/",
+            "title": "Катки в Москве: где покататься и купить билет на сеанс зимой 2026 …",
+            "domain": "bilet.mos.ru",
+            "snippet": "Как вернуть деньги за билет на каток? Чтобы вернуть деньги за билет на каток, купленный в «Мосбилете», подайте заявку …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://bilet.mos.ru › katki"
+          },
+          {
+            "url": "https://www.tourister.ru/publications/1769",
+            "title": "Катки в Москве 2026-2027: открытые, крытые, где можно …",
+            "domain": "www.tourister.ru",
+            "snippet": "16 дек. 2026 г. · Вокруг катка разместились зоны отдыха и точки питания. Посетить каток можно в ходе утреннего или …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://www.tourister.ru › publications"
+          },
+          {
+            "url": "https://flagshtock.ru/katok",
+            "title": "Каток у Флагштока – самый большой каток в мире с …",
+            "domain": "flagshtock.ru",
+            "snippet": "Для того, чтобы попасть на мастер-класс достаточно оформить билет на каток. Предварительная запись не требуется.",
+            "rink": null,
+            "breadcrumbs": "https://flagshtock.ru › katok"
+          },
+          {
+            "url": "https://gum-katok.ru/",
+            "title": "ГУМ-Каток",
+            "domain": "gum-katok.ru",
+            "snippet": "Недоступно для посещения 22:30 - 23:30 Недоступно для посещения Купить билет на каток",
+            "rink": "gum",
+            "breadcrumbs": "https://gum-katok.ru"
+          },
+          {
+            "url": "http://katok.luzhniki.ru/",
+            "title": "Каток в Лужниках 2026–2027: билеты, цены, расписание",
+            "domain": "katok.luzhniki.ru",
+            "snippet": "На какие зоны делится каток и где можно перекусить? На катке есть основная ледовая площадка, отдельная детская зона, а …Подробнее",
+            "rink": "luzhniki",
+            "breadcrumbs": "http://katok.luzhniki.ru"
+          },
+          {
+            "url": "https://www.mgomz.ru/ru/pages/katok-2022",
+            "title": "Катки в Коломенском",
+            "domain": "www.mgomz.ru",
+            "snippet": "Актуальную информацию по вопросам режима работы катков можно уточнить по телефонам справочных служб: +7 (499) 394 …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://www.mgomz.ru › ru › pages"
+          },
+          {
+            "url": "https://afisha.yandex.ru/moscow/rinks",
+            "title": "Катки в Москве 2026–2027 – цены и сеансы катания, купить билеты …",
+            "domain": "afisha.yandex.ru",
+            "snippet": "Каток в Парке Горького «Театральный каток» в Парке Горького • декабрь до 22% от 300 ₽",
+            "rink": null,
+            "breadcrumbs": "https://afisha.yandex.ru › moscow › rinks"
+          }
+        ],
+        "layout": [
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          }
+        ],
+        "ads": [],
+        "ai": null,
+        "displayedQuery": "каток москва",
+        "region": null
+      }
+    },
+    {
+      "group": "web",
+      "engine": "yandex",
+      "query": "где покататься на коньках в москве",
+      "checkedAt": "2026-12-25T08:24:50+00:00",
+      "collectedFor": "2026-12-21",
+      "data": {
+        "organic": [
+          {
+            "url": "https://lenta.ru/articles/2026/12/04/luchshie-katki-moskvy-2026-2027/",
+            "title": "Лучшие катки Москвы зимой 2026-2027: бесплатные...",
+            "domain": "lenta.ru",
+            "snippet": "«Лента.ру» рассказывает, где можно покататься на коньках в Москве в зимний сезон 2026-2027, какие катки самые красивые и зрелищные, какие там цены, расписание сеансов и дополнительные услуги.",
+            "rink": null,
+            "breadcrumbs": "lenta.ru›articles/2026/12/04/luchshie-katki-…"
+          },
+          {
+            "url": "https://t-j.ru/list/ice-ice-moscow/",
+            "title": "Катки в Москве в 2026 году: 14 мест с адресами на карте...",
+            "domain": "t-j.ru",
+            "snippet": "Где в Москве покататься на коньках. Катки Москвы на карте. Время работы и условия проката в парке Горького, на ВДНХ, в Лужниках и Измайловском парке.",
+            "rink": null,
+            "breadcrumbs": "t-j.ru›Город"
+          },
+          {
+            "url": "https://bilet.mos.ru/katki/",
+            "title": "Катки в Москве: где покататься и купить билет на сеанс...",
+            "domain": "bilet.mos.ru",
+            "snippet": "Катки в Москве - купить билет на сеанс катания. Где покататься на коньках? На Мосбилет вы найдете адреса, цены и афишу ледовых мероприятий на 2026-2027 год.",
+            "rink": null,
+            "verified": [
+              "official"
+            ],
+            "breadcrumbs": "bilet.mos.ru›katki/"
+          },
+          {
+            "url": "https://afisha.yandex.ru/moscow/rinks",
+            "title": "Катки в Москве 2026–2027 – цены и сеансы катания...",
+            "domain": "afisha.yandex.ru",
+            "snippet": "Где покататься на коньках в Москве? Выбирайте дату и время катания на зимний сезон 2026–2027. Узнавайте цены и покупайте билеты на сеансы катания онлайн на Яндекс Афише.",
+            "rink": null,
+            "breadcrumbs": "afisha.yandex.ru›Москва›Катки"
+          },
+          {
+            "url": "https://www.tbank.ru/gorod/blog/katki-v-moskve/",
+            "title": "Катки в Москве: где покататься на коньках, адреса...",
+            "domain": "www.tbank.ru",
+            "snippet": "Где можно бесплатно покататься на коньках в Москве. Сколько стоит сеанс катания на популярных площадках. Какие мероприятия пройдут на катках Москвы в 2027 году.",
+            "rink": null,
+            "verified": [
+              "cbrf"
+            ],
+            "breadcrumbs": "tbank.ru›Блог Т-Банка›О Городе"
+          },
+          {
+            "url": "https://yandex.ru/maps/213/moscow/search/%D0%9A%D1%80%D1%8B%D1%82%D1%8B%D0%B5%20%D0%BA%D0%B0%D1%82%D0%BA%D0%B8/",
+            "title": "Крытые катки в Москве на карте рядом со мной: цены...",
+            "domain": "yandex.ru",
+            "snippet": "Где в Москве покататься на коньках: подборка открытых катков. ... Каток, спортивная школа. ул. Авиаконструктора Микояна, 10. Комментарий«Красивый каток, где готовят профессионалов фигурного катания.» Фото.",
+            "rink": null,
+            "breadcrumbs": "yandex.ru›Москва›Крытые катки"
+          },
+          {
+            "url": "https://russpass.ru/ice-rinks/ru/moscow",
+            "title": "Катки в Москве 2026-2027: адреса рядом с вами, цены...",
+            "domain": "russpass.ru",
+            "snippet": "Где покататься на коньках в Москве в 2026-2027 году: адреса платных и бесплатных катков, расписание и регистрация на RUSSPASS. Лучшие ледовые площадки с прокатом коньков...",
+            "rink": null,
+            "verified": [
+              "official"
+            ],
+            "breadcrumbs": "russpass.ru›ice-rinks/ru/moscow"
+          },
+          {
+            "url": "https://gorbilet.ru/blog/news/gde-pokatatsja-na-konkah-v-moskve",
+            "title": "Катки Москвы 2026-2027: цены, расписание и бесплатные...",
+            "domain": "gorbilet.ru",
+            "snippet": "Катки Москвы: где покататься на коньках в сезоне 2026–2027. Пора затачивать коньки — начался сезон катков! В Москве один за другим открываются главные ледовые площадки. Рассказываем, что готовят на катках этой зимой...",
+            "rink": null,
+            "rating": {
+              "value": 4.7,
+              "max": 5,
+              "reviews": 1300,
+              "of": "shop"
+            },
+            "breadcrumbs": "gorbilet.ru›blog/news/gde-pokatatsja-na-konkah-v-…"
+          },
+          {
+            "url": "https://accor.ru/blog/gde-pokatatsya-na-konkakh-v-moskve-zimoy-2026-2027/",
+            "title": "Бесплатные катки в Москве 2026–2027: где покататься...",
+            "domain": "accor.ru",
+            "snippet": "На Красной площади и в Парке Горького кататься можно до 28 февраля 2027 года. Где покататься на коньках в Москве бесплатно? Полностью бесплатные катки работают в парке «Пыхтино» и в Коммунарке за Конторским прудом.",
+            "rink": null,
+            "breadcrumbs": "accor.ru›blog/gde-pokatatsya-na-konkakh-v-moskve-…"
+          },
+          {
+            "url": "https://blog.ostrovok.ru/gde-katatsya-na-konkax-v-moskve/",
+            "title": "Где кататься на коньках в Москве: 12 лучших мест...",
+            "domain": "blog.ostrovok.ru",
+            "snippet": "Раздумываешь, где остановиться в Москве, чтобы вдоволь накататься на коньках и охватить все интересующие тебя ярмарки, театры, кино и магазины? Определиться с выбором поможет наш гид по районам.",
+            "rink": null,
+            "breadcrumbs": "blog.ostrovok.ru›gde-katatsya-na-konkax-v-moskve/"
+          }
+        ],
+        "layout": [
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "ai",
+            "name": "neuro_answer"
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "block",
+            "name": "request_extensions"
+          },
+          {
+            "type": "ad",
+            "name": "ArrowTop"
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          },
+          {
+            "type": "ad",
+            "name": "Промо"
+          }
+        ],
+        "ads": [
+          {
+            "url": "https://www.boardsklad.ru/konki-cat/brand/Speed/",
+            "title": "Коньки Speed. Комфортное катание и безопасность",
+            "domain": "boardsklad.ru",
+            "snippet": "Характеристики, цены, отзывы, скидки, доставка по России и Москве",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://yandex.ru/web-maps/org/243292448561?no-interstitial=1&search_show_online_orgs=both&yabizcmpgn=1292594",
+            "title": "Речные маршруты в Москве: аренда теплоходов",
+            "domain": "Арго Трэвел",
+            "snippet": "Речной транспорт в Москве. Речной транспорт в круизы. Без выходных!",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://www.nashaigra.ru/catalog/konki/walk/",
+            "title": "Прогулочные коньки для катания на городском катке",
+            "domain": "nashaigra.ru",
+            "snippet": "Мягкие и удобные — идеально для семейного катания на городском катке.",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://www.boardsklad.ru/konki-cat/brand/Speed/",
+            "title": "Коньки Speed. Комфортное катание и безопасность",
+            "domain": "boardsklad.ru",
+            "snippet": "Характеристики, цены, отзывы, скидки, доставка по России и Москве",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "",
+            "title": "Где покататься на коньках в Москве зимой 2026–2027...",
+            "domain": "ticketland.ru",
+            "snippet": "Гид по 16 каткам Москвы и Подмосковья: ГУМ-каток, ВДНХ, парк Горького и другие площадки. Адреса, расписание, цены, прокат коньков и бесплатные сеансы.",
+            "rink": null,
+            "label": "ArrowTop"
+          },
+          {
+            "url": "https://xn--80ajazgehlok0ie.com/msk/?yabizcmpgn=49646653",
+            "title": "Развлекательный центр с аттракционами",
+            "domain": "нереальность.com",
+            "snippet": "Квесты, аттракционы, игровые залы. Выбирайте на сайте!",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://yauzasharks.ru/?yabizcmpgn=38022208",
+            "title": "Ледовый центр в Москве. Катание на катке",
+            "domain": "yauzasharks.ru",
+            "snippet": "Наб. Ак. Туполева. Не нужно ничего везти с собой. Полный комплект. Любой размер.",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://bilet.mos.ru/katki/",
+            "title": "Катки в Москве: билеты на каток",
+            "domain": "bilet.mos.ru",
+            "snippet": "Планируйте зимнюю прогулку. Билеты на каток — на Мосбилете.",
+            "rink": null,
+            "label": "Промо"
+          },
+          {
+            "url": "https://thepike.ru/articles/gornolyzhnye-sklony-vokrug-moskvy",
+            "title": "Где кататься на лыжах и сноуборде в Москве и вокруг нее",
+            "domain": "thepike.ru",
+            "snippet": "9 склонов, где можно насладиться зимой. Выбирай и наслаждайся!",
+            "rink": null,
+            "label": "Промо"
+          }
+        ],
+        "ai": {
+          "excerpt": "В Москве много катков — и под открытым небом, и крытые. Я подобрала несколько вариантов под разные настроения: от массовых до более камерных. Выбирайте, что ближе!\n\nОткрытые катки\n\n ВДНХ. Один из крупнейших: ледовые дорожки проходят по центральным аллеям, огибают исторические павильоны и фонтан «Дружба народов». Есть несколько отапливаемых павильонов проката (в том числе отдельный детский), можно взять коньки напрокат и заточить свои, оставить вещи в камере хранения. Иногда устраивают ночные сеансы. 5```\n Парк Горького («Театральный каток»). Ледовые дорожки протяжённостью около 2,3 км проложены по аллеям, вокруг Фигурного фонтана и вдоль Пушкинской набережной. В этом сезоне пространство разделили на тематические зоны. 3```\n ГУМ-Каток на Красной площади. Классический вариант в центре города. 5```\n Царская набережная в музее-заповеднике «Коломенское». Ледовая трасса длиной около 1,7 км вдоль Москвы-реки. Для новичков и детей есть «помощник фигуриста». 5```\n Сад «Эрмитаж» (Каретный Ряд, 3). Прямо у ледовой зоны работают лавки и кафе с горячим чаем и глинтвейном. \n Катки проекта «Московские сезоны». По всему городу развёрнуто много площадок (например, на площади Революции, в Тёплом Ста",
+          "truncated": true,
+          "mentions": [
+            "gorky",
+            "vdnh",
+            "gum"
+          ],
+          "sources": [
+            {
+              "url": "https://www.ticketland.ru/journal/articles/reviews/gid-po-katkam-moskvi/",
+              "title": "Где покататься на коньках в Москве зимой 2026–2027 года? | журнал Ticketland",
+              "domain": "ticketland.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 8
+            },
+            {
+              "url": "https://russpass.ru/ice-rinks/ru/moscow",
+              "title": "Катки в Москве 2026-2027: адреса рядом с вами, цены, прокат коньков, расписание платных и бесплатных площадок на RUSSPASS",
+              "domain": "russpass.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 2
+            },
+            {
+              "url": "https://lenta.ru/articles/2026/12/04/luchshie-katki-moskvy-2026-2027/",
+              "title": "Лучшие катки Москвы зимой 2026-2027: бесплатные и платные, цены, адреса, график работы: Россия: Путешествия: Lenta.ru",
+              "domain": "lenta.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 2
+            },
+            {
+              "url": "https://yandex.ru/maps/213/moscow/search/%D0%9A%D1%80%D1%8B%D1%82%D1%8B%D0%B5%20%D0%BA%D0%B0%D1%82%D0%BA%D0%B8/",
+              "title": "Крытые катки в Москве на карте рядом со мной: цены, адреса, время работы, отзывы — Яндекс Карты",
+              "domain": "maps.yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 0
+            },
+            {
+              "url": "https://accor.ru/blog/gde-pokatatsya-na-konkakh-v-moskve-zimoy-2026-2027/",
+              "title": "Бесплатные катки в Москве 2026–2027: где покататься на коньках",
+              "domain": "accor.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 5
+            },
+            {
+              "url": "https://yandex.ru/maps/213/moscow/category/ice_rink/184107311/",
+              "title": "Катки в Москве, катки рядом со мной на карте — Яндекс Карты",
+              "domain": "maps.yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 0
+            },
+            {
+              "url": "https://2gis.ru/moscow/search/%D0%9A%D0%B0%D1%82%D0%BA%D0%B8%20%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B5",
+              "title": "Катки ледовые в Москве на карте: ☎ телефоны, ★ отзывы — 2ГИС",
+              "domain": "2gis.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://msk.kassir.ru/bilety-na-sportivnye-meropriyatiya/katki",
+              "title": "Катки Москва | Ледовые катки афиша , купить билеты 2026",
+              "domain": "msk.kassir.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://afisha.yandex.ru/moscow/rinks",
+              "title": "Катки в Москве 2026–2027 – цены и сеансы катания, купить билеты на Яндекс Афише",
+              "domain": "afisha.yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 2
+            },
+            {
+              "url": "https://thecity.m24.ru/articles/14234",
+              "title": "Бесплатные катки в Москве: 10 площадок в центре и спальных районах – Сити",
+              "domain": "thecity.m24.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 0
+            },
+            {
+              "url": "https://msk.kassir.ru/article/besplatnyie-katki-v-moskve",
+              "title": "",
+              "domain": "msk.kassir.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://yandex.ru/maps/discovery/podborka_dosug_besplatnyj-katok_moskva-213/",
+              "title": "Бесплатные катки в Москве — Яндекс Карты",
+              "domain": "maps.yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://2gis.ru/moscow/search/%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BA%D0%B0%D1%82%D0%BA%D0%B8%20%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D0%B5",
+              "title": "Ледовые катки крытые в Москве на карте: ☎ телефоны, ★ отзывы — 2ГИС",
+              "domain": "2gis.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://www.kp.ru/afisha/msk/obzory/moj-gorod/krytye-ledovye-katki-v-moskve/",
+              "title": "Крытые ледовые катки 2026-2027 в Москве: адреса, расписание площадок",
+              "domain": "kp.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 0
+            },
+            {
+              "url": "https://yandex.ru/maps/213/moscow/search/%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D0%B5%20%D0%BA%D0%B0%D1%82%D0%BA%D0%B8/",
+              "title": "Крытые катки в Москве на карте рядом со мной: цены, адреса, время работы, отзывы — Яндекс Карты",
+              "domain": "maps.yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 0
+            }
+          ],
+          "followUps": [
+            "Какие катки в Москве подходят для начинающих?",
+            "Как добраться до катка на ВДНХ?",
+            "Какие цены на билеты на катки в Москве?"
+          ]
+        },
+        "displayedQuery": "где покататься на коньках в москве",
+        "region": 213
+      }
+    },
+    {
+      "group": "web",
+      "engine": "google",
+      "query": "где покататься на коньках в москве",
+      "checkedAt": "2026-12-25T08:24:56+00:00",
+      "collectedFor": "2026-12-21",
+      "data": {
+        "organic": [
+          {
+            "url": "https://bilet.mos.ru/katki/",
+            "title": "Катки в Москве: где покататься и купить билет ... - Мосбилет",
+            "domain": "bilet.mos.ru",
+            "snippet": "Каток в Парке Горького · Каток на Царской набережной · Каток «Льдинка» · Каток в хоккейной коробке «Северное сияние» · «Лайв! Каток» с искусственным льдом в усадьбе ...",
+            "rink": null,
+            "breadcrumbs": "bilet.mos.ru › katki"
+          },
+          {
+            "url": "https://yandex.ru/maps/213/moscow/search/%D0%9A%D0%B0%D1%82%D0%BA%D0%B8%20%D1%81%20%D0%BF%D1%80%D0%BE%D0%BA%D0%B0%D1%82%D0%BE%D0%BC%20%D0%BA%D0%BE%D0%BD%D1%8C%D0%BA%D0%BE%D0%B2/",
+            "title": "Катки с прокатом коньков в Москве на карте рядом со ...",
+            "domain": "yandex.ru",
+            "snippet": "Яуза Шаркс · 149 оценок ; ГУМ-Каток · 11435 оценок ; Каток на Болотной площади · 539 оценок ; Каток на фестивальной площадке на площади Революции · 673 оценки ; Mega ...",
+            "rink": null,
+            "breadcrumbs": "yandex.ru › Карты › Москва"
+          },
+          {
+            "url": "https://t-j.ru/list/ice-ice-moscow/",
+            "title": "Где кататься на коньках в Москве: катки с красивым ...",
+            "domain": "t-j.ru",
+            "snippet": "Где кататься на коньках в Москве: катки с красивым декором, хорошим льдом и сказочной атмосферой · Каток на ВДНХ · Каток в парке Горького · «ГУМ ...",
+            "rink": null,
+            "breadcrumbs": "t-j.ru › 💎 Город"
+          },
+          {
+            "url": "https://www.kp.ru/afisha/msk/obzory/moj-gorod/gde-mozhno-pokatatsya-na-konkah-v-moskve/",
+            "title": "Где можно покататься на коньках в Москве и ...",
+            "domain": "www.kp.ru",
+            "snippet": "Катки с искусственным льдом · 1. Парк Горького · 2. ВДНХ · 3. ГУМ-каток · 4. Лужники · 5. Эрмитаж · 6. Сад Баумана · 7. Бабушкинский парк · 8. Измайловский парк.",
+            "rink": null,
+            "breadcrumbs": "www.kp.ru › Афиша › Обзоры › Мой город"
+          },
+          {
+            "url": "https://parkgorkogo.ru/rinks/",
+            "title": "Каток",
+            "domain": "parkgorkogo.ru",
+            "snippet": "В зимнем сезоне 2026–2027 каток Парка Горького превращается в большую театральную сцену, где главные роли достаются гостям. Ледовое пространство площадью более ...",
+            "rink": "gorky",
+            "breadcrumbs": "parkgorkogo.ru › rinks"
+          },
+          {
+            "url": "https://gum-katok.ru/",
+            "title": "ГУМ-Каток",
+            "domain": "gum-katok.ru",
+            "snippet": "Каток на Красной площади работает с 29 ноября 2026 по 28 февраля 2027. Посмотреть на картеБилеты можно приобрести онлайн и кассах катка.",
+            "rink": "gum",
+            "breadcrumbs": "gum-katok.ru"
+          },
+          {
+            "url": "https://vdnh.ru/katok/",
+            "title": "Официальный сайт Катка на ВДНХ",
+            "domain": "vdnh.ru",
+            "snippet": "Прокат коньков — 800 руб. Прокат комплекта защиты — 400 руб. Заточка коньков — 500 руб. Льготные билеты.",
+            "rink": "vdnh",
+            "breadcrumbs": "vdnh.ru › katok"
+          },
+          {
+            "url": "https://yandex.ru/maps/discovery/podborka_katok_moskva-213/",
+            "title": "Где покататься на коньках в Москве: 13 мест",
+            "domain": "yandex.ru",
+            "snippet": "Где покататься на коньках в Москве: 13 мест · Серебряный лёд · Каток Лёд в парке Сокольники · Остров · Красная Машина · Маяк · Ледовый комплекс Юрловский · Ледо.",
+            "rink": null,
+            "breadcrumbs": "yandex.ru › ... › Подборки › Спорткомплексы"
+          },
+          {
+            "url": "https://msk.kassir.ru/bilety-na-sportivnye-meropriyatiya/katki",
+            "title": "Катки Москва | Ледовые катки афиша , купить билеты 2026",
+            "domain": "msk.kassir.ru",
+            "snippet": "Катки в Москве ... На странице собраны ледовые площадки столицы, где можно покататься на коньках, провести время с друзьями или устроить семейный выходной.",
+            "rink": null,
+            "breadcrumbs": "msk.kassir.ru › Спорт"
+          }
+        ],
+        "layout": [
+          {
+            "type": "ai",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "block",
+            "name": "places"
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "block",
+            "name": "related_questions"
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "block",
+            "name": "related_searches"
+          }
+        ],
+        "ads": [],
+        "ai": {
+          "excerpt": "В Москве зимой работают десятки открытых и крытых катков — от огромных парковых площадок до камерных дворовых коробок, почти везде есть прокат и сеансовое расписание. 4\n\nГлавные открытые катки и маршруты\n\nКаток на ВДНХ\n\nКаток\n\nМосква\n\nодин из самых больших катков в Европе. По отзывам, цены адекватные, есть защита в аренду, но в пиковые часы бывает тесно и качество льда оценивают неоднозначно. Подробнее о декоре и атмосфере можно посмотреть в обзоре Т-Ж.\n\nГУМ-каток\n\nПарк\n\nМосква\n\nмаксимально праздничный вариант в центре с видом на Кремль, бывают утренние бесплатные слоты в будни.\n\nКаток в Парке Горького (Крымский Вал, 9)\n\nклассика с аллеями и подсветкой; билеты обычно от 850–900 ₽ в зависимости от дня.\n\nКаток на Царской набережной в «Коломенском»\n\nдлинная линейная трасса около 1,7 км вдоль Москвы-реки с подсветкой и двумя большими сеансами в день\n\n.\n\nКаток в саду Эрмитаж\n\nКаток\n\nМосква\n\nуютный, но компактный вариант, хорошо подходит для спокойного катания с детьми. 638```\n\nПарковые и районные площадки\n\n «Серебряный лёд» в Измайловском парке — крупная площадка с сочетанием искусственного и натурального льда.\n Катки в Воронцовском парке («Live!» и «Усадебный») — удобно, если хочется в",
+          "truncated": true,
+          "mentions": [
+            "gorky",
+            "vdnh",
+            "gum"
+          ],
+          "sources": [
+            {
+              "url": "https://bilet.mos.ru/katki/",
+              "title": "Катки в Москве: где покататься и купить билет на сеанс зимой 2026",
+              "domain": "bilet.mos.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 3
+            },
+            {
+              "url": "https://yandex.ru/maps/discovery/podborka_katok_moskva-213/",
+              "title": "Где покататься на коньках в Москве: 13 мест — Яндекс Карты",
+              "domain": "yandex.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 2
+            },
+            {
+              "url": "https://t-j.ru/list/ice-ice-moscow/",
+              "title": "Где кататься на коньках в Москве: катки с красивым декором",
+              "domain": "t-j.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://otello.ru/nomer/15-katkov-moskvy",
+              "title": "Где покататься на коньках: 15 лучших катков Москвы",
+              "domain": "otello.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWI3Nzc3NWNmGAo",
+              "title": "Каток на ВДНХ",
+              "domain": "google.com",
+              "snippet": "",
+              "rink": null,
+              "citations": 5
+            },
+            {
+              "url": "https://www.mhockey.ru/katki-v-moskve/",
+              "title": "Катки в Москве, где можно покататься",
+              "domain": "mhockey.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://focusmoda.ru/lifestyle/places/katki-v-moskve-10-mest-gde-pokatatsya-na-konkah-ceny-i-adresa",
+              "title": "10 катков Москвы и Подмосковья с праздничной атмосферой",
+              "domain": "focusmoda.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 2
+            },
+            {
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXBmMW5qdGpfGAo",
+              "title": "Гум каток",
+              "domain": "google.com",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://palmira-garden.com/katki-moskvy/",
+              "title": "Лучшие катки Москвы: большой гид сезона 2026/2027",
+              "domain": "palmira-garden.com",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://russpass.ru/moscowseasons/katki2027",
+              "title": "Катки в Москве 2026-2027: адреса, карта, расписание и цены на ...",
+              "domain": "russpass.ru",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            },
+            {
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSDSoLCgkvbS8wY21jbm0YCg",
+              "title": "Ледовый дворец \"Сокольники\"",
+              "domain": "google.com",
+              "snippet": "",
+              "rink": null,
+              "citations": 1
+            }
+          ],
+          "followUps": []
+        },
+        "displayedQuery": "где покататься на коньках в москве",
+        "region": "Москва"
+      }
+    },
+    {
+      "group": "web",
+      "engine": "bing",
+      "query": "где покататься на коньках в москве",
+      "checkedAt": "2026-12-25T08:24:51+00:00",
+      "collectedFor": "2026-12-21",
+      "data": {
+        "organic": [
+          {
+            "url": "https://www.odnoklassniki.ru/cdk/st.cmd/login",
+            "title": "Социальная сеть Одноклассники. Общение с друзьями в ОК. Ваше …",
+            "domain": "www.odnoklassniki.ru",
+            "snippet": "Мы хотели бы показать здесь описание, но сайт, который вы просматриваете, этого не позволяет.",
+            "rink": null,
+            "breadcrumbs": "https://www.odnoklassniki.ru › cdk › st.cmd › login"
+          },
+          {
+            "url": "https://vhod.ru/odnoklassniki/moya-stranitsa/",
+            "title": "Одноклассники: моя страница. Вход и основные возможности",
+            "domain": "vhod.ru",
+            "snippet": "«Моя страница» в Одноклассниках — это ваш профиль: страница, где находится информация о вас, ваши фото, видео, …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://vhod.ru › odnoklassniki › moya-stranitsa"
+          },
+          {
+            "url": "https://yandex.kz/video/preview/11205574671599048394",
+            "title": "Одноклассники: моя страница. Как войти на свою страницу",
+            "domain": "yandex.kz",
+            "snippet": "Источник видео: Rutube · Смотреть - Одноклассники: моя страница. Как войти на свою страницу Всё просто и без воды — …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://yandex.kz › video › preview"
+          },
+          {
+            "url": "https://desktop.yandex.com/search/?lr=21206&rq=1&text=%D0%BE%D0%B4%D0%BD%D0%BE%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BD%D0%B8%D0%BA%D0%B8+%D0%BC%D0%BE%D1%8F+%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0+%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C+%D0%BF%D1%80%D1%8F%D0%BC%D0%BE+%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81&src=rec&serp-reload-from=rec_bottom",
+            "title": "одноклассники моя страница открыть прямо сейчас",
+            "domain": "desktop.yandex.com",
+            "snippet": "Но для новичков это может быть не очевидным. Как раз для таких «зеленых» мы и написали простую пошаговую …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://desktop.yandex.com › search"
+          },
+          {
+            "url": "https://www.iguides.ru/blogs/narodnyy-bloger/kak-popast-na-svoyu-stranitsu-v-odnoklassnikakh-v-2025-godu-podrobnoe-/",
+            "title": "Как попасть на свою страницу в Одноклассниках в 2025 году — …",
+            "domain": "www.iguides.ru",
+            "snippet": "23 окт. 2025 г. · В данном руководстве подробно описаны все актуальные способы входа в аккаунт, восстановление доступа …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://www.iguides.ru › blogs › narodnyy-bloger › kak-popast-na-svoyu..."
+          },
+          {
+            "url": "https://local.yandex.com/search?lr=87&rq=1&text=%D0%B7%D0%B0%D0%B9%D1%82%D0%B8+%D0%B2+%D0%BE%D0%B4%D0%BD%D0%BE%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BD%D0%B8%D0%BA%D0%B8+%D0%BD%D0%B0+%D1%81%D0%B2%D0%BE%D1%8E+%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%83&src=rec&serp-reload-from=rec_bottom",
+            "title": "зайти в одноклассники на свою страницу — Yandex: found 586 …",
+            "domain": "local.yandex.com",
+            "snippet": "Вы можете продолжать входить в профиль по логину и паролю. Для этого: На странице входа в ОК введите логин (телефон …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://local.yandex.com › search"
+          },
+          {
+            "url": "https://local.yandex.com/search?lr=87&rq=1&text=%D0%BE%D0%B4%D0%BD%D0%BE%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BD%D0%B8%D0%BA%D0%B8+%D0%B2%D1%85%D0%BE%D0%B4+%D0%BC%D0%BE%D1%8F+%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0+%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C+%D0%BC%D0%BE%D1%8E+%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%83&src=rec&serp-reload-from=rec_bottom",
+            "title": "одноклассники вход моя страница открыть мою страницу",
+            "domain": "local.yandex.com",
+            "snippet": "Можно ли войти на страницу профиля в ОК вообще без пароля. 5 способов открыть «Мою страницу» без пароля в …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://local.yandex.com › search"
+          },
+          {
+            "url": "https://wap.yandex.com/search?lr=21206&rq=1&text=%D0%BE%D0%B4%D0%BD%D0%BE%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BD%D0%B8%D0%BA%D0%B8+%D0%BC%D0%BE%D1%8F+%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0+%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0+%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C+%D0%BC%D0%BE%D1%8E+%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%83&src=rec&serp-reload-from=rec_bottom",
+            "title": "одноклассники моя страница страница открыть мою страницу",
+            "domain": "wap.yandex.com",
+            "snippet": "Одноклассники \"Моя страница\": открыть без пароля... Как раз для таких «зеленых» мы и написали простую пошаговую …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://wap.yandex.com › search"
+          },
+          {
+            "url": "https://lumpics.ru/how-to-get-to-your-page-in-odnoklassniki/",
+            "title": "Как попасть на свою страницу в Одноклассниках",
+            "domain": "lumpics.ru",
+            "snippet": "В данной статье рассказывается, как зайти на свою страницу в Одноклассниках через телефон или компьютер в браузере, а …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://lumpics.ru › how-to-get-to-your-page-in-odnoklassniki"
+          },
+          {
+            "url": "https://www.seonews.ru/glossary/odnoklassniki/",
+            "title": "Одноклассники - социальная сеть от Mail ru: вход на сайт, …",
+            "domain": "www.seonews.ru",
+            "snippet": "Можно ли открыть мою страницу на чужом ПК? Да. Для этого также нужно зайти на сайт ok.ru и авторизоваться. Если, …Подробнее",
+            "rink": null,
+            "breadcrumbs": "https://www.seonews.ru › glossary › odnoklassniki"
+          }
+        ],
+        "layout": [
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "organic",
+            "name": ""
+          },
+          {
+            "type": "block",
+            "name": ""
+          }
+        ],
+        "ads": [],
+        "ai": null,
+        "displayedQuery": "где покататься на коньках в москве",
+        "region": null
+      }
+    },
+    {
+      "group": "trend",
+      "engine": "yandex",
+      "query": "каток москва",
+      "checkedAt": "2026-12-25T08:24:51+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        {
+          "week": "2025-10-20",
+          "impressions": 3418
+        },
+        {
+          "week": "2025-10-27",
+          "impressions": 3913
+        },
+        {
+          "week": "2025-11-03",
+          "impressions": 5320
+        },
+        {
+          "week": "2025-11-10",
+          "impressions": 8533
+        },
+        {
+          "week": "2025-11-17",
+          "impressions": 13455
+        },
+        {
+          "week": "2025-11-24",
+          "impressions": 21763
+        },
+        {
+          "week": "2025-12-01",
+          "impressions": 42704
+        },
+        {
+          "week": "2025-12-08",
+          "impressions": 45469
+        },
+        {
+          "week": "2025-12-15",
+          "impressions": 44772
+        },
+        {
+          "week": "2025-12-22",
+          "impressions": 52328
+        },
+        {
+          "week": "2025-12-29",
+          "impressions": 101733
+        },
+        {
+          "week": "2026-01-05",
+          "impressions": 98799
+        },
+        {
+          "week": "2026-01-12",
+          "impressions": 35249
+        },
+        {
+          "week": "2026-01-19",
+          "impressions": 24771
+        },
+        {
+          "week": "2026-01-26",
+          "impressions": 17441
+        },
+        {
+          "week": "2026-02-02",
+          "impressions": 15583
+        },
+        {
+          "week": "2026-02-09",
+          "impressions": 14769
+        },
+        {
+          "week": "2026-02-16",
+          "impressions": 14499
+        },
+        {
+          "week": "2026-02-23",
+          "impressions": 20546
+        },
+        {
+          "week": "2026-03-02",
+          "impressions": 9231
+        },
+        {
+          "week": "2026-03-09",
+          "impressions": 5746
+        },
+        {
+          "week": "2026-03-16",
+          "impressions": 1864
+        },
+        {
+          "week": "2026-03-23",
+          "impressions": 1267
+        },
+        {
+          "week": "2026-03-30",
+          "impressions": 1220
+        },
+        {
+          "week": "2026-04-06",
+          "impressions": 970
+        },
+        {
+          "week": "2026-04-13",
+          "impressions": 958
+        },
+        {
+          "week": "2026-04-20",
+          "impressions": 956
+        },
+        {
+          "week": "2026-04-27",
+          "impressions": 1144
+        },
+        {
+          "week": "2026-05-04",
+          "impressions": 716
+        },
+        {
+          "week": "2026-05-11",
+          "impressions": 687
+        },
+        {
+          "week": "2026-05-18",
+          "impressions": 690
+        },
+        {
+          "week": "2026-05-25",
+          "impressions": 875
+        },
+        {
+          "week": "2026-06-01",
+          "impressions": 864
+        },
+        {
+          "week": "2026-06-08",
+          "impressions": 664
+        },
+        {
+          "week": "2026-06-15",
+          "impressions": 715
+        },
+        {
+          "week": "2026-06-22",
+          "impressions": 707
+        },
+        {
+          "week": "2026-06-29",
+          "impressions": 711
+        },
+        {
+          "week": "2026-07-06",
+          "impressions": 913
+        },
+        {
+          "week": "2026-07-13",
+          "impressions": 840
+        },
+        {
+          "week": "2026-07-20",
+          "impressions": 832
+        },
+        {
+          "week": "2026-07-27",
+          "impressions": 901
+        },
+        {
+          "week": "2026-08-03",
+          "impressions": 955
+        },
+        {
+          "week": "2026-08-10",
+          "impressions": 775
+        },
+        {
+          "week": "2026-08-17",
+          "impressions": 929
+        },
+        {
+          "week": "2026-08-24",
+          "impressions": 941
+        },
+        {
+          "week": "2026-08-31",
+          "impressions": 807
+        },
+        {
+          "week": "2026-09-07",
+          "impressions": 1039
+        },
+        {
+          "week": "2026-09-14",
+          "impressions": 1231
+        },
+        {
+          "week": "2026-09-21",
+          "impressions": 1215
+        },
+        {
+          "week": "2026-09-28",
+          "impressions": 1359
+        },
+        {
+          "week": "2026-10-05",
+          "impressions": 1621
+        },
+        {
+          "week": "2026-10-12",
+          "impressions": 2027
+        },
+        {
+          "week": "2026-10-19",
+          "impressions": 2178
+        },
+        {
+          "week": "2026-10-26",
+          "impressions": 2720
+        },
+        {
+          "week": "2026-11-02",
+          "impressions": 5699
+        },
+        {
+          "week": "2026-11-09",
+          "impressions": 7019
+        },
+        {
+          "week": "2026-11-16",
+          "impressions": 15122
+        },
+        {
+          "week": "2026-11-23",
+          "impressions": 43262
+        },
+        {
+          "week": "2026-11-30",
+          "impressions": 57272
+        },
+        {
+          "week": "2026-12-07",
+          "impressions": 45357
+        }
+      ]
+    },
+    {
+      "group": "related",
+      "engine": "yandex",
+      "query": "каток москва",
+      "checkedAt": "2026-12-25T08:24:52+00:00",
+      "collectedFor": "2026-12-21",
+      "data": {
+        "popular": [
+          {
+            "text": "катков москва",
+            "value": 184894
+          },
+          {
+            "text": "катков каток москва",
+            "value": 184826
+          },
+          {
+            "text": "катки в москве",
+            "value": 114558
+          },
+          {
+            "text": "бесплатные катки в москве",
+            "value": 16991
+          },
+          {
+            "text": "зима в москве каток",
+            "value": 11566
+          },
+          {
+            "text": "катки в парках москвы",
+            "value": 8885
+          },
+          {
+            "text": "парк горького москва каток",
+            "value": 8381
+          },
+          {
+            "text": "открытые катки в москве",
+            "value": 7279
+          },
+          {
+            "text": "катки москвы 2026",
+            "value": 6923
+          },
+          {
+            "text": "самый каток москвы",
+            "value": 6557
+          },
+          {
+            "text": "гум каток москва",
+            "value": 5403
+          },
+          {
+            "text": "каток вднх москва",
+            "value": 4849
+          }
+        ],
+        "associations": [
+          {
+            "text": "хоккей москвы",
+            "value": 58102
+          },
+          {
+            "text": "мэр москвы",
+            "value": 49164
+          },
+          {
+            "text": "снег в москве",
+            "value": 36310
+          },
+          {
+            "text": "цирк москва",
+            "value": 32123
+          },
+          {
+            "text": "ледовая москва",
+            "value": 18330
+          },
+          {
+            "text": "торги москвы",
+            "value": 15608
+          },
+          {
+            "text": "картинг в москве",
+            "value": 13162
+          },
+          {
+            "text": "развлечения в москве",
+            "value": 9227
+          },
+          {
+            "text": "охотный ряд москва",
+            "value": 6614
+          },
+          {
+            "text": "каток мск",
+            "value": 3431
+          },
+          {
+            "text": "лазертаг в москве",
+            "value": 2445
+          },
+          {
+            "text": "кабаре в москве",
+            "value": 2293
+          }
+        ]
+      }
+    },
+    {
+      "group": "regions",
+      "engine": "yandex",
+      "query": "каток лужники",
+      "checkedAt": "2026-12-25T08:24:53+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        {
+          "type": "regions",
+          "text": "Россия",
+          "absolute": 154107,
+          "popularity": 107.02,
+          "relative": 0.0015751,
+          "region_id": 225
+        },
+        {
+          "type": "regions",
+          "text": "Центр",
+          "absolute": 150085,
+          "popularity": 298.68,
+          "relative": 0.0043937,
+          "region_id": null
+        },
+        {
+          "type": "regions",
+          "text": "Москва и область",
+          "absolute": 147274,
+          "popularity": 471.98,
+          "relative": 0.0069431,
+          "region_id": 1
+        },
+        {
+          "type": "regions",
+          "text": "Одинцовский район",
+          "absolute": 2661,
+          "popularity": 397.56,
+          "relative": 0.0058483,
+          "region_id": 98599
+        },
+        {
+          "type": "regions",
+          "text": "Люберцы (городской округ)",
+          "absolute": 2401,
+          "popularity": 362.27,
+          "relative": 0.0053292,
+          "region_id": null
+        },
+        {
+          "type": "regions",
+          "text": "Ленинский район",
+          "absolute": 2004,
+          "popularity": 434.12,
+          "relative": 0.0063862,
+          "region_id": null
+        },
+        {
+          "type": "regions",
+          "text": "Красногорск (городской округ)",
+          "absolute": 1528,
+          "popularity": 314.32,
+          "relative": 0.0046238,
+          "region_id": null
+        },
+        {
+          "type": "regions",
+          "text": "Поволжье",
+          "absolute": 1330,
+          "popularity": 4.97,
+          "relative": 7.31e-05,
+          "region_id": null
+        },
+        {
+          "type": "regions",
+          "text": "Мытищи (городской округ)",
+          "absolute": 1265,
+          "popularity": 241.01,
+          "relative": 0.0035453,
+          "region_id": null
+        },
+        {
+          "type": "regions",
+          "text": "Европа",
+          "absolute": 958,
+          "popularity": 107.82,
+          "relative": 0.0015364,
+          "region_id": 111
+        },
+        {
+          "type": "regions",
+          "text": "Северо-Запад",
+          "absolute": 923,
+          "popularity": 5.68,
+          "relative": 8.34e-05,
+          "region_id": null
+        },
+        {
+          "type": "regions",
+          "text": "Истра (городской округ)",
+          "absolute": 834,
+          "popularity": 281.48,
+          "relative": 0.0041407,
+          "region_id": null
+        }
+      ]
+    },
+    {
+      "group": "direct",
+      "engine": "yandex",
+      "query": "",
+      "checkedAt": "2026-12-25T08:24:53+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        {
+          "phrase": "каток лужники",
+          "shows": 117145,
+          "positions": {
+            "first_place": {
+              "bid": 134.0,
+              "budget": 4641.3,
+              "clicks": 243,
+              "ctr": 28.95,
+              "shows": 83940
+            },
+            "first_premium": {
+              "bid": 121.0,
+              "budget": 376837.5,
+              "clicks": 19325,
+              "ctr": 1791.92,
+              "shows": 107845
+            },
+            "fourth_place": {
+              "bid": 131.5,
+              "budget": 4598.0,
+              "clicks": 242,
+              "ctr": 28.86,
+              "shows": 83852
+            },
+            "fourth_premium": {
+              "bid": 72.7,
+              "budget": 284816.7,
+              "clicks": 17913,
+              "ctr": 1705.69,
+              "shows": 105019
+            },
+            "premium": {
+              "bid": 72.7,
+              "budget": 284816.7,
+              "clicks": 17913,
+              "ctr": 1705.69,
+              "shows": 105019
+            },
+            "second_premium": {
+              "bid": 76.0,
+              "budget": 292620.6,
+              "clicks": 18063,
+              "ctr": 1715.4,
+              "shows": 105299
+            },
+            "std": {
+              "bid": 131.5,
+              "budget": 4598.0,
+              "clicks": 242,
+              "ctr": 28.86,
+              "shows": 83852
+            },
+            "third_premium": {
+              "bid": 72.7,
+              "budget": 284816.7,
+              "clicks": 17913,
+              "ctr": 1705.69,
+              "shows": 105019
+            }
+          }
+        },
+        {
+          "phrase": "каток москва",
+          "shows": 184861,
+          "positions": {
+            "first_place": {
+              "bid": 77.5,
+              "budget": 4727.8,
+              "clicks": 307,
+              "ctr": 25.39,
+              "shows": 120897
+            },
+            "first_premium": {
+              "bid": 120.8,
+              "budget": 368047.8,
+              "clicks": 22719,
+              "ctr": 1376.74,
+              "shows": 165020
+            },
+            "fourth_place": {
+              "bid": 75.9,
+              "budget": 4681.8,
+              "clicks": 306,
+              "ctr": 25.35,
+              "shows": 120715
+            },
+            "fourth_premium": {
+              "bid": 44.6,
+              "budget": 224519.7,
+              "clicks": 20227,
+              "ctr": 1279.53,
+              "shows": 158082
+            },
+            "premium": {
+              "bid": 44.6,
+              "budget": 224519.7,
+              "clicks": 20227,
+              "ctr": 1279.53,
+              "shows": 158082
+            },
+            "second_premium": {
+              "bid": 52.1,
+              "budget": 249792.0,
+              "clicks": 20816,
+              "ctr": 1302.29,
+              "shows": 159842
+            },
+            "std": {
+              "bid": 75.9,
+              "budget": 4681.8,
+              "clicks": 306,
+              "ctr": 25.35,
+              "shows": 120715
+            },
+            "third_premium": {
+              "bid": 44.6,
+              "budget": 224519.7,
+              "clicks": 20227,
+              "ctr": 1279.53,
+              "shows": 158082
+            }
+          }
+        },
+        {
+          "phrase": "каток рядом",
+          "shows": 5962,
+          "positions": {
+            "first_place": {
+              "bid": 96.2,
+              "budget": 105.0,
+              "clicks": 6,
+              "ctr": 14.61,
+              "shows": 4106
+            },
+            "first_premium": {
+              "bid": 84.1,
+              "budget": 4352.0,
+              "clicks": 272,
+              "ctr": 540.33,
+              "shows": 5034
+            },
+            "fourth_place": {
+              "bid": 95.5,
+              "budget": 103.2,
+              "clicks": 6,
+              "ctr": 14.62,
+              "shows": 4104
+            },
+            "fourth_premium": {
+              "bid": 43.6,
+              "budget": 3012.9,
+              "clicks": 249,
+              "ctr": 526.2,
+              "shows": 4732
+            },
+            "premium": {
+              "bid": 43.6,
+              "budget": 3012.9,
+              "clicks": 249,
+              "ctr": 526.2,
+              "shows": 4732
+            },
+            "second_premium": {
+              "bid": 52.4,
+              "budget": 3315.3,
+              "clicks": 257,
+              "ctr": 531.21,
+              "shows": 4838
+            },
+            "std": {
+              "bid": 95.5,
+              "budget": 103.2,
+              "clicks": 6,
+              "ctr": 14.62,
+              "shows": 4104
+            },
+            "third_premium": {
+              "bid": 43.6,
+              "budget": 3012.9,
+              "clicks": 249,
+              "ctr": 526.2,
+              "shows": 4732
+            }
+          }
+        },
+        {
+          "phrase": "каток цена",
+          "shows": 39216,
+          "positions": {
+            "first_place": {
+              "bid": 48.5,
+              "budget": 836.6,
+              "clicks": 89,
+              "ctr": 34.76,
+              "shows": 25601
+            },
+            "first_premium": {
+              "bid": 56.1,
+              "budget": 52978.8,
+              "clicks": 5194,
+              "ctr": 1588.91,
+              "shows": 32689
+            },
+            "fourth_place": {
+              "bid": 48.1,
+              "budget": 827.7,
+              "clicks": 89,
+              "ctr": 34.79,
+              "shows": 25581
+            },
+            "fourth_premium": {
+              "bid": 28.9,
+              "budget": 37003.6,
+              "clicks": 4684,
+              "ctr": 1498.3,
+              "shows": 31262
+            },
+            "premium": {
+              "bid": 28.9,
+              "budget": 37003.6,
+              "clicks": 4684,
+              "ctr": 1498.3,
+              "shows": 31262
+            },
+            "second_premium": {
+              "bid": 31.3,
+              "budget": 39740.4,
+              "clicks": 4788,
+              "ctr": 1519.66,
+              "shows": 31507
+            },
+            "std": {
+              "bid": 48.1,
+              "budget": 827.7,
+              "clicks": 89,
+              "ctr": 34.79,
+              "shows": 25581
+            },
+            "third_premium": {
+              "bid": 28.9,
+              "budget": 37003.6,
+              "clicks": 4684,
+              "ctr": 1498.3,
+              "shows": 31262
+            }
+          }
+        },
+        {
+          "phrase": "расписание катков",
+          "shows": 36147,
+          "positions": {
+            "first_place": {
+              "bid": 52.2,
+              "budget": 517.5,
+              "clicks": 45,
+              "ctr": 16.07,
+              "shows": 28003
+            },
+            "first_premium": {
+              "bid": 60.8,
+              "budget": 36319.2,
+              "clicks": 3272,
+              "ctr": 957.79,
+              "shows": 34162
+            },
+            "fourth_place": {
+              "bid": 51.5,
+              "budget": 513.0,
+              "clicks": 45,
+              "ctr": 16.08,
+              "shows": 27979
+            },
+            "fourth_premium": {
+              "bid": 39.0,
+              "budget": 28726.4,
+              "clicks": 3056,
+              "ctr": 919.84,
+              "shows": 33223
+            },
+            "premium": {
+              "bid": 39.0,
+              "budget": 28726.4,
+              "clicks": 3056,
+              "ctr": 919.84,
+              "shows": 33223
+            },
+            "second_premium": {
+              "bid": 40.4,
+              "budget": 29250.5,
+              "clicks": 3079,
+              "ctr": 924.21,
+              "shows": 33315
+            },
+            "std": {
+              "bid": 51.5,
+              "budget": 513.0,
+              "clicks": 45,
+              "ctr": 16.08,
+              "shows": 27979
+            },
+            "third_premium": {
+              "bid": 39.0,
+              "budget": 28726.4,
+              "clicks": 3056,
+              "ctr": 919.84,
+              "shows": 33223
+            }
+          }
+        },
+        {
+          "phrase": "билеты на каток",
+          "shows": 76662,
+          "positions": {
+            "first_place": {
+              "bid": 138.6,
+              "budget": 4744.3,
+              "clicks": 209,
+              "ctr": 46.77,
+              "shows": 44690
+            },
+            "first_premium": {
+              "bid": 219.4,
+              "budget": 426918.6,
+              "clicks": 12483,
+              "ctr": 2043.51,
+              "shows": 61086
+            },
+            "fourth_place": {
+              "bid": 137.7,
+              "budget": 4723.4,
+              "clicks": 209,
+              "ctr": 46.78,
+              "shows": 44674
+            },
+            "fourth_premium": {
+              "bid": 121.8,
+              "budget": 314714.4,
+              "clicks": 11528,
+              "ctr": 1925.79,
+              "shows": 59861
+            },
+            "premium": {
+              "bid": 121.8,
+              "budget": 314714.4,
+              "clicks": 11528,
+              "ctr": 1925.79,
+              "shows": 59861
+            },
+            "second_premium": {
+              "bid": 130.8,
+              "budget": 329601.6,
+              "clicks": 11688,
+              "ctr": 1945.83,
+              "shows": 60067
+            },
+            "std": {
+              "bid": 137.7,
+              "budget": 4723.4,
+              "clicks": 209,
+              "ctr": 46.78,
+              "shows": 44674
+            },
+            "third_premium": {
+              "bid": 121.8,
+              "budget": 314714.4,
+              "clicks": 11528,
+              "ctr": 1925.79,
+              "shows": 59861
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "suggest",
+      "engine": "yandex",
+      "query": "каток москва",
+      "checkedAt": "2026-12-25T08:24:53+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        "каток москва крытый",
+        "каток москва летом",
+        "каток москва сити",
+        "каток москва массовое катание",
+        "каток москва закрытый",
+        "каток москва бесплатно",
+        "каток москва вднх",
+        "каток москва красная площадь",
+        "каток москва крытый с прокатом",
+        "каток москва с прокатом коньков",
+        "каток москва красная",
+        "каток москва массовое"
+      ]
+    },
+    {
+      "group": "suggest",
+      "engine": "google",
+      "query": "каток москва",
+      "checkedAt": "2026-12-25T08:24:54+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        "каток москва сейчас",
+        "каток москва крытый",
+        "каток москва цены",
+        "каток москва массовое катание",
+        "каток москва бесплатно",
+        "каток москва сити",
+        "каток москва 2026-2027",
+        "каток москва билеты",
+        "каток москва красная площадь",
+        "каток москва 2026",
+        "каток москва когда откроют",
+        "каток москва с прокатом коньков"
+      ]
+    },
+    {
+      "group": "suggest",
+      "engine": "bing",
+      "query": "каток москва",
+      "checkedAt": "2026-12-25T08:24:54+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        "катки москвы",
+        "каток москва сити",
+        "каток закрытый москва",
+        "москва",
+        "москва погода",
+        "москва 24",
+        "москва слезам",
+        "москва третий",
+        "москва-сити",
+        "москвариум",
+        "москва время",
+        "москва 3"
+      ]
+    },
+    {
+      "group": "frequency",
+      "engine": "phone",
+      "query": "каток москва",
+      "checkedAt": "2026-12-25T08:24:55+00:00",
+      "collectedFor": "2026-12-21",
+      "data": 6465
+    },
+    {
+      "group": "frequency",
+      "engine": "desktop",
+      "query": "каток москва",
+      "checkedAt": "2026-12-25T08:24:56+00:00",
+      "collectedFor": "2026-12-21",
+      "data": 1008
+    },
+    {
+      "group": "frequency",
+      "engine": "tablet",
+      "query": "каток москва",
+      "checkedAt": "2026-12-25T08:24:56+00:00",
+      "collectedFor": "2026-12-21",
+      "data": 33
+    },
+    {
+      "group": "related",
+      "engine": "yandex",
+      "query": "каток лужники",
+      "checkedAt": "2026-12-25T08:24:57+00:00",
+      "collectedFor": "2026-12-21",
+      "data": {
+        "popular": [
+          {
+            "text": "каток лужники",
+            "value": 117145
+          },
+          {
+            "text": "лужники каток билеты",
+            "value": 19576
+          },
+          {
+            "text": "лужники каток купить",
+            "value": 9772
+          },
+          {
+            "text": "каток лужники купить билеты",
+            "value": 9457
+          },
+          {
+            "text": "каток лужники 2026",
+            "value": 9361
+          },
+          {
+            "text": "каток лужники сайт",
+            "value": 3345
+          },
+          {
+            "text": "лужники каток официальный",
+            "value": 3229
+          },
+          {
+            "text": "каток лужники официальный сайт",
+            "value": 3149
+          },
+          {
+            "text": "каток лужники москва",
+            "value": 2826
+          },
+          {
+            "text": "павильоны лужники каток",
+            "value": 2613
+          },
+          {
+            "text": "каток лужники цена",
+            "value": 2099
+          },
+          {
+            "text": "каток лужники льготные",
+            "value": 1226
+          }
+        ],
+        "associations": [
+          {
+            "text": "сокольники каток лед",
+            "value": 4674
+          },
+          {
+            "text": "сокольники каток билеты",
+            "value": 4166
+          },
+          {
+            "text": "лужники фото",
+            "value": 3887
+          },
+          {
+            "text": "лужники коньки",
+            "value": 2136
+          },
+          {
+            "text": "лужники арена",
+            "value": 1799
+          },
+          {
+            "text": "наташинский каток",
+            "value": 1406
+          },
+          {
+            "text": "прокат коньков в лужниках",
+            "value": 814
+          },
+          {
+            "text": "дворец спорта лужники",
+            "value": 506
+          },
+          {
+            "text": "h2o лужники",
+            "value": 350
+          },
+          {
+            "text": "баня в лужниках",
+            "value": 158
+          },
+          {
+            "text": "каток калуга дворец спорта",
+            "value": 142
+          },
+          {
+            "text": "давка в лужниках",
+            "value": 113
+          }
+        ]
+      }
+    },
+    {
+      "group": "images",
+      "engine": "yandex",
+      "query": "каток лужники",
+      "checkedAt": "2026-12-25T08:24:58+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        {
+          "url": "https://katok.luzhniki.ru/?utm_source=main&utm_medium=header",
+          "title": "Каток \"Лужники\"",
+          "domain": "katok.luzhniki.ru",
+          "snippet": "",
+          "rink": "luzhniki",
+          "published": "",
+          "duration": "",
+          "size": "2048 × 1152"
+        },
+        {
+          "url": "https://kudamoscow.ru/event/katok-luzhniki-2024-2025/",
+          "title": "Каток \"Лужники\" 2024-2025",
+          "domain": "kudamoscow.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1200 × 800"
+        },
+        {
+          "url": "https://yandex.ru/maps/org/yuzhny_katok/138779092445/?ll=37.555728%2C55.718816&z=14",
+          "title": "Южный каток, каток, Москва, Лужники - Яндекс Карты",
+          "domain": "maps.yandex.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "7616 × 5712"
+        },
+        {
+          "url": "https://www.championat.com/lifestyle/article-6297340-katok-v-luzhnikah-2025-2026-ceny-na-bilety-raspisanie-foto-otzyvy.html?amp",
+          "title": "Каток в Лужниках 2025/2026: цены на билеты, расписание, фото, отзывы - Чемпионат",
+          "domain": "championat.com",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1350 × 900"
+        },
+        {
+          "url": "https://katok.luzhniki.ru/?roistat=direct3_search_17484489488_---autotargeting&roistat_referrer=none&roistat_pos=premium_1&utm_source=yandex&utm_medium=cpc&utm_campaign=705717101&utm_content=17484489488&utm_term=---autotargeting&etext=2202.9BfQWHATkzo1Kwx6M8Yxtwb0m_VNhg3yu3psGbzjYz5ocmV0dXh2aHR3cm50em14.55dfca0406112887528d76b539505de5ecbb6f4b&yclid=167081257227255807",
+          "title": "Каток \"Лужники\"",
+          "domain": "katok.luzhniki.ru",
+          "snippet": "",
+          "rink": "luzhniki",
+          "published": "",
+          "duration": "",
+          "size": "1730 × 866"
+        },
+        {
+          "url": "https://kgh.moscow/news/sergey-sobyanin-otkryl-unikalnyy-katok-v-luzhnikakh",
+          "title": "Сергей Собянин открыл уникальный каток в \"Лужниках\"",
+          "domain": "kgh.moscow",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1280 × 853"
+        },
+        {
+          "url": "https://katok.luzhniki.ru/?roistat=direct3_search_17484489488_---autotargeting&roistat_referrer=none&roistat_pos=premium_1&utm_source=yandex&utm_medium=cpc&utm_campaign=705717101&utm_content=17484489488&utm_term=---autotargeting&etext=2202.9BfQWHATkzo1Kwx6M8Yxtwb0m_VNhg3yu3psGbzjYz5ocmV0dXh2aHR3cm50em14.55dfca0406112887528d76b539505de5ecbb6f4b&yclid=167081257227255807",
+          "title": "Каток \"Лужники\"",
+          "domain": "katok.luzhniki.ru",
+          "snippet": "",
+          "rink": "luzhniki",
+          "published": "",
+          "duration": "",
+          "size": "1530 × 1020"
+        },
+        {
+          "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/",
+          "title": "Временно не работает: Каток Лужники, каток, Москва, Лужники - Яндекс Карты",
+          "domain": "maps.yandex.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "4032 × 3024"
+        },
+        {
+          "url": "https://www.luzhniki.ru/objects/multimedijnyj-katok-v-luzhnikah/",
+          "title": "Мультимедийный Каток в \"Лужниках\" Лужники",
+          "domain": "luzhniki.ru",
+          "snippet": "",
+          "rink": "luzhniki",
+          "published": "",
+          "duration": "",
+          "size": "1920 × 1011"
+        },
+        {
+          "url": "https://mperspektiva.ru/topics/v-luzhnikakh-otkrylsya-unikalnyy-katok/",
+          "title": "В \"Лужниках\" открылся уникальный каток - Московская перспектива",
+          "domain": "mperspektiva.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1024 × 839"
+        },
+        {
+          "url": "https://rutube.ru/shorts/bdf05d8bee14cfc99f66d994e8d9cb07/",
+          "title": "На днях открыли каток в Лужниках! Небольшой, уютный и с потрясающими видами! 😍",
+          "domain": "rutube.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1080 × 1920"
+        },
+        {
+          "url": "https://katok.luzhniki.ru/?roistat=direct3_search_17484489488_---autotargeting&roistat_referrer=none&roistat_pos=premium_1&utm_source=yandex&utm_medium=cpc&utm_campaign=705717101&utm_content=17484489488&utm_term=---autotargeting&etext=2202.9BfQWHATkzo1Kwx6M8Yxtwb0m_VNhg3yu3psGbzjYz5ocmV0dXh2aHR3cm50em14.55dfca0406112887528d76b539505de5ecbb6f4b&yclid=167081257227255807",
+          "title": "Каток \"Лужники\"",
+          "domain": "katok.luzhniki.ru",
+          "snippet": "",
+          "rink": "luzhniki",
+          "published": "",
+          "duration": "",
+          "size": "2160 × 1080"
+        }
+      ]
+    },
+    {
+      "group": "images",
+      "engine": "google",
+      "query": "каток лужники",
+      "checkedAt": "2026-12-25T08:25:19+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        {
+          "url": "https://katok.luzhniki.ru/",
+          "title": "Каток «Лужники» в Москве: расписание сеансов и билеты на сезон 2026–2027",
+          "domain": "katok.luzhniki.ru",
+          "snippet": "",
+          "rink": "luzhniki",
+          "published": "",
+          "duration": "",
+          "size": "960 × 706"
+        },
+        {
+          "url": "https://www.luzhniki.ru/objects/multimedijnyj-katok-v-luzhnikah/",
+          "title": "Мультимедийный каток в Лужниках | Лужники",
+          "domain": "www.luzhniki.ru",
+          "snippet": "",
+          "rink": "luzhniki",
+          "published": "",
+          "duration": "",
+          "size": "1920 × 1011"
+        },
+        {
+          "url": "https://matchtv.ru/sobytija/matchtvnews_NI2389455_Multimedijnyj_Katok_Luzhniki_otkryvajet_novyj_sezon",
+          "title": "Мультимедийный Каток «Лужники» открывает новый сезон",
+          "domain": "matchtv.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "2000 × 1125"
+        },
+        {
+          "url": "https://www.afisha.ru/sport/katok-luzhniki-200693/",
+          "title": "Каток «Лужники», купить билеты на Фигурное катание в Москве| Афиша",
+          "domain": "www.afisha.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1920 × 1280"
+        },
+        {
+          "url": "https://www.instagram.com/reel/DSKUgLOAA2C/",
+          "title": "Каток «Лужники» открыт!, Сверкающий лёд, артисты, музыка и первые гости — зимний сезон начался красиво 😍, Вчера в Лужниках царила невероятная атмосфера! Мы открыли обновлённую Центральную площадь с ...",
+          "domain": "www.instagram.com",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "640 × 1136"
+        },
+        {
+          "url": "https://www.luzhniki.ru/news/katok-luzhniki-zavershil-sezon/",
+          "title": "Каток «Лужники» завершил сезон! | Лужники",
+          "domain": "www.luzhniki.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "824 × 489"
+        },
+        {
+          "url": "https://style.rbc.ru/impressions/693fe1d29a794715d4373aab",
+          "title": "Сказка наяву: как устроен обновленный каток в «Лужниках» | РБК Стиль",
+          "domain": "style.rbc.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1500 × 968"
+        },
+        {
+          "url": "https://kudamoscow.ru/event/katok-luzhniki-2024-2025/",
+          "title": "Каток «Лужники» 2024-2025",
+          "domain": "kudamoscow.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1200 × 800"
+        },
+        {
+          "url": "https://www.instagram.com/p/DTAqvcdjPoC/",
+          "title": "Если вы не знали, как сделать первый шаг — мы сделали его за вас! Теперь — ваша очередь! Отправляйте тому, с кем хотите сходить на Каток «Лужники» 🫶🏻",
+          "domain": "www.instagram.com",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1440 × 1227"
+        },
+        {
+          "url": "https://www.mos.ru/mayor/themes/13846050/",
+          "title": "Сергей Собянин открыл уникальный каток в «Лужниках» / Новости города / Сайт Москвы",
+          "domain": "www.mos.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1600 × 1311"
+        },
+        {
+          "url": "https://www.championat.com/lifestyle/article-6297340-katok-v-luzhnikah-2025-2026-ceny-na-bilety-raspisanie-foto-otzyvy.html",
+          "title": "Каток в Лужниках 2025/2026: цены на билеты, расписание, фото, отзывы - Чемпионат",
+          "domain": "www.championat.com",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1350 × 900"
+        },
+        {
+          "url": "https://den-goroda.moscow/katok-luzhniki/",
+          "title": "Каток \"Лужники\" | Зима 2026-2027",
+          "domain": "den-goroda.moscow",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "788 × 465"
+        }
+      ]
+    },
+    {
+      "group": "images",
+      "engine": "bing",
+      "query": "каток лужники",
+      "checkedAt": "2026-12-25T08:24:59+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        {
+          "url": "https://kudamoscow.ru/event/katok-juzhnyj-poljus-v-luzhnikax-2022-2023/",
+          "title": "Каток «Южный полюс» в Лужниках 2022-2023",
+          "domain": "kudamoscow.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1200 × 600"
+        },
+        {
+          "url": "https://foto.mos.ru/tag/katok-v-luzhnikakh/90996",
+          "title": "Скачать фото Каток в «Лужниках» 90996 | «МосФото»",
+          "domain": "foto.mos.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1200 × 800"
+        },
+        {
+          "url": "https://moskvichmag.ru/gorod/s-24-po-26-yanvarya-katok-v-luzhnikah-budet-puskat-vseh-studentov-besplatno/",
+          "title": "С 24 по 26 января каток в «Лужниках» будет пускать всех студентов ...",
+          "domain": "moskvichmag.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1162 × 610"
+        },
+        {
+          "url": "https://www.luzhniki.ru/news/edinstvennyj-v-rossii-multimedijnyj-katok-otkrylsya-v-luzhnikah/",
+          "title": "Единственный в России мультимедийный каток открылся в Лужниках | Лужники",
+          "domain": "www.luzhniki.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "824 × 489"
+        },
+        {
+          "url": "https://style.rbc.ru/impressions/693fe1d29a794715d4373aab",
+          "title": "Сказка наяву: как устроен обновленный каток в «Лужниках» | РБК Стиль",
+          "domain": "style.rbc.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1500 × 968"
+        },
+        {
+          "url": "https://www.parents.ru/article/5-samykh-krasivykh-katkov-moskvy-2-iz-nikh-vpervye-otkryli-etoi-zimoi/",
+          "title": "7 самых красивых катков Москвы — 2 из них впервые открыли этой зимой ...",
+          "domain": "www.parents.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "700 × 455"
+        },
+        {
+          "url": "https://www.luzhniki.ru/news/katok-luzhniki-sezon-otkryt/",
+          "title": "Каток «Лужники»– сезон открыт! | Лужники",
+          "domain": "www.luzhniki.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1180 × 700"
+        },
+        {
+          "url": "https://vse-na-katok.ru/moskva/otkrytyj-katok-juzhnyj-poljus-luzhniki-raspisanie-i-ceny/",
+          "title": "Каток Лужники (Южный Полюс) в Москве 2025: цены и режим работы, обзор с ...",
+          "domain": "vse-na-katok.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "2560 × 1441"
+        },
+        {
+          "url": "https://kudamoscow.ru/event/katok-v-luzhnikax-2025-2026/",
+          "title": "Каток в «Лужниках» 2025-2026",
+          "domain": "kudamoscow.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1200 × 733"
+        },
+        {
+          "url": "https://kudamoscow.ru/event/katok-luzhniki-2024-2025/",
+          "title": "Каток «Лужники» 2024-2025",
+          "domain": "kudamoscow.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "860 × 560"
+        },
+        {
+          "url": "https://moscow.travel.t2.ru/activity/katok-luzhniki",
+          "title": "Путешествуйте по всей России с Т2",
+          "domain": "moscow.travel.t2.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "1530 × 800"
+        },
+        {
+          "url": "https://www.championat.com/lifestyle/news-5359334-katok-v-luzhnikah-podgotovil-razvlekatelnuyu-programmu-na-sezon.html",
+          "title": "Каток в «Лужниках» подготовил развлекательную программу на сезон ...",
+          "domain": "www.championat.com",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "",
+          "size": "732 × 488"
+        }
+      ]
+    },
+    {
+      "group": "video",
+      "engine": "yandex",
+      "query": "каток лужники",
+      "checkedAt": "2026-12-25T08:24:59+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        {
+          "url": "http://vk.com/video-242300335_456239025",
+          "title": "Каток в Лужниках 2026",
+          "domain": "vk.com",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "11:57"
+        },
+        {
+          "url": "http://vk.com/video-49388814_456326260",
+          "title": "Мультимедийный каток в «Лужниках» ждет гостей — Видео от Новости Первого канала",
+          "domain": "vk.com",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "3:29"
+        },
+        {
+          "url": "http://rutube.ru/video/bdf05d8bee14cfc99f66d994e8d9cb07/",
+          "title": "На днях открыли каток в Лужниках!  Небольшой, уютный и с потрясающими видами!",
+          "domain": "rutube.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "00:11"
+        },
+        {
+          "url": "http://vk.com/video-17862264_456274756",
+          "title": "Звездный лед!  Евгения Медведева открыла зимний сезон в «Лужниках» — Видео от Аргументы и Факты / aif.ru",
+          "domain": "vk.com",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "00:58"
+        },
+        {
+          "url": "http://rutube.ru/video/7d2f7da3c5a62a859f56431f2fb5ebc1/",
+          "title": "Интерактивные инсталляции и тематические шоу: необычный каток в Лужниках",
+          "domain": "rutube.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "2:47"
+        },
+        {
+          "url": "http://dzen.ru/video/watch/693b15445c89e2445f3db7bc?f=video",
+          "title": "В \"Лужниках\" открылся мультимедийный каток",
+          "domain": "dzen.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "2:23"
+        },
+        {
+          "url": "http://vk.com/video-49673019_456258515",
+          "title": "Праздничное открытие мультимедийного катка в «Лужниках» – Москва FM — Видео от Москва FM",
+          "domain": "vk.com",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "59:41"
+        },
+        {
+          "url": "http://vk.com/video-17862264_456268667",
+          "title": "Самый большой в Москве: мэр столицы открыл мультимедийный каток в «Лужниках» — Видео от Аргументы и Факты / aif.ru",
+          "domain": "vk.com",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "1:15"
+        },
+        {
+          "url": "http://dzen.ru/video/watch/693bdb5d90b2c05fca0ae2c4?f=video",
+          "title": "Самый большой в Москве: мэр столицы открыл мультимедийный каток в «Лужниках» | Аргументы и факты – aif.ru | Дзен",
+          "domain": "dzen.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "1:15"
+        },
+        {
+          "url": "http://vk.com/video-45287269_456241318",
+          "title": "Открытие мультимедийного катка в \"Лужниках\" — Видео от Москва онлайн",
+          "domain": "vk.com",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "59:41"
+        },
+        {
+          "url": "http://rutube.ru/video/ef08bb10389e374dd8ab2e5c0a68fc8b/",
+          "title": "Каток в \"Лужниках\" стал новой достопримечательностью столицы - Москва 24",
+          "domain": "rutube.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "4:43"
+        },
+        {
+          "url": "http://dzen.ru/video/watch/693bc79a90b2c05fcaef8cc6?f=video",
+          "title": "Новый ледовый каток в «Лужниках» и причал для регулярных электросудов на Москве-реке",
+          "domain": "dzen.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "",
+          "duration": "2:10"
+        }
+      ]
+    },
+    {
+      "group": "video",
+      "engine": "google",
+      "query": "каток лужники",
+      "checkedAt": "2026-12-25T08:25:04+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        {
+          "url": "https://vk.ru/wall-34274053_855626",
+          "title": "А вы видели какой каток открылся в Лужниках? Его площадь ...",
+          "domain": "vk.ru",
+          "snippet": "",
+          "rink": null,
+          "breadcrumbs": "vk.ru › wall-34274053_855626",
+          "published": "5 дней назад",
+          "duration": "0:35"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/wocrXcov9lA",
+          "title": "Полный круг по катку в Лужниках 2027 #москва# ...",
+          "domain": "www.youtube.com",
+          "snippet": "",
+          "rink": null,
+          "breadcrumbs": "www.youtube.com › shorts",
+          "published": "15 часов назад",
+          "duration": "2:56"
+        },
+        {
+          "url": "https://looky.com/post/b52b49db-ea8c-4d3f-ae8d-7a4e9ee4688c",
+          "title": "Мультимедийный каток «Лужники» в Москве",
+          "domain": "looky.com",
+          "snippet": "",
+          "rink": null,
+          "breadcrumbs": "looky.com › post",
+          "published": "2 недели назад",
+          "duration": "0:20"
+        },
+        {
+          "url": "https://vk.ru/wall-54576903_310818",
+          "title": "КАТОК ЛУЖНИКИ: ВЕЧЕРНЯЯ ИЛЛЮМИНАЦИЯ. ЗИМА В ...",
+          "domain": "vk.ru",
+          "snippet": "",
+          "rink": null,
+          "breadcrumbs": "vk.ru › wall-54576903_310818",
+          "published": "2 недели назад",
+          "duration": "12:58"
+        },
+        {
+          "url": "https://vk.ru/wall-29357706_16182",
+          "title": "С 1 января каток «Лужники» зазвучит в абсолютно новом ...",
+          "domain": "vk.ru",
+          "snippet": "",
+          "rink": null,
+          "breadcrumbs": "vk.ru › wall-29357706_16182",
+          "published": "31 дек. 2024 г.",
+          "duration": "1:16"
+        },
+        {
+          "url": "https://looky.com/post/3930043d-d28d-486e-ba9a-7b751f5a85e5",
+          "title": "открыли мультимедийное пространство с 24 инсталляциями",
+          "domain": "looky.com",
+          "snippet": "",
+          "rink": null,
+          "breadcrumbs": "looky.com › post",
+          "published": "3 недели назад",
+          "duration": "0:12"
+        },
+        {
+          "url": "https://vk.ru/wall-54576903_309943",
+          "title": "КАТОК ЛУЖНИКИ: ВЕЧЕРНЯЯ ИЛЛЮМИНАЦИЯ. ЗИМА В ...",
+          "domain": "vk.ru",
+          "snippet": "",
+          "rink": null,
+          "breadcrumbs": "vk.ru › wall-54576903_309943",
+          "published": "1 месяц назад",
+          "duration": "12:58"
+        },
+        {
+          "url": "https://vk.ru/wall-35068738_6847941",
+          "title": "12 декабря в Москве состоится праздничное открытие ...",
+          "domain": "vk.ru",
+          "snippet": "",
+          "rink": null,
+          "breadcrumbs": "vk.ru › wall-35068738_6847941",
+          "published": "2 недели назад",
+          "duration": "51:54"
+        },
+        {
+          "url": "https://vk.ru/wall-54576903_310387",
+          "title": "КАТОК ЛУЖНИКИ: ВЕЧЕРНЯЯ ИЛЛЮМИНАЦИЯ. ЗИМА В ...",
+          "domain": "vk.ru",
+          "snippet": "",
+          "rink": null,
+          "breadcrumbs": "vk.ru › wall-54576903_310387",
+          "published": "1 месяц назад",
+          "duration": "12:58"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/I_4GXfOQBIU",
+          "title": "Каток в Лужниках 2026 #новыйгод #зима #каток #москва ...",
+          "domain": "www.youtube.com",
+          "snippet": "",
+          "rink": null,
+          "breadcrumbs": "www.youtube.com › shorts",
+          "published": "4 дня назад",
+          "duration": "0:59"
+        }
+      ]
+    },
+    {
+      "group": "video",
+      "engine": "bing",
+      "query": "каток лужники",
+      "checkedAt": "2026-12-25T08:25:01+00:00",
+      "collectedFor": "2026-12-21",
+      "data": [
+        {
+          "url": "https://www.tiktok.com/@mos_reporter/video/7719937831346425108",
+          "title": "Каток в Лужниках 2026 — большой ледовый комплекс с 3D‑шоу и дорожками в лесу",
+          "domain": "www.tiktok.com",
+          "snippet": "",
+          "rink": null,
+          "published": "1 неделю назад",
+          "duration": "0:35"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=GG5hwx5Vuxg",
+          "title": "Самый крутой каток Москвы. Красивый и технологичный каток в Лужниках.",
+          "domain": "www.youtube.com",
+          "snippet": "",
+          "rink": null,
+          "published": "11 мес. назад",
+          "duration": "1:00"
+        },
+        {
+          "url": "https://www.tiktok.com/@anastasia.levanova/video/7588834443352214792",
+          "title": "Любимый каток в Москве❤️✨☃️ Единственный в России мультимедийный каток в Лужниках ✨ 📍каток «Лужники» ул. Лужники, 24, стр. 4В. м.Воробьевы горы/м. Лужники/м. Спортивная. #лужники#гумярмарка #лужникикаток #каток #москва",
+          "domain": "www.tiktok.com",
+          "snippet": "",
+          "rink": null,
+          "published": "1 год назад",
+          "duration": "0:37"
+        },
+        {
+          "url": "https://www.tiktok.com/@nikita...shulgin/video/7586325155413085447",
+          "title": "Открытие катка в Лужниках: волшебный зимний праздник",
+          "domain": "www.tiktok.com",
+          "snippet": "",
+          "rink": null,
+          "published": "21 дек. 2025 г.",
+          "duration": "0:20"
+        },
+        {
+          "url": "https://ok.ru/video/10380373199498",
+          "title": "Сергей Собянин открыл уникальный каток в «Лужниках» — Москва 24",
+          "domain": "ok.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "11 дек. 2025 г.",
+          "duration": ""
+        },
+        {
+          "url": "https://www.ntv.ru/novosti/2954964",
+          "title": "Первый этап благоустройства «Лужников» завершили открытием уникального катка // Новости НТВ",
+          "domain": "www.ntv.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "11 дек. 2025 г.",
+          "duration": "4:05"
+        },
+        {
+          "url": "https://ria.ru/20260115/luzhniki-2068159596.html",
+          "title": "Мультимедийный каток в \"Лужниках\"",
+          "domain": "ria.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "11 мес. назад",
+          "duration": "2:46"
+        },
+        {
+          "url": "https://lenta.ru/news/2026/01/27/katok-v-luzhnikah-stal-mestom-prityazhenia-dlya-lubitelei-aktivnogo-otdyha/",
+          "title": "Каток в «Лужниках» стал местом притяжения для любителей активного отдыха",
+          "domain": "lenta.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "11 мес. назад",
+          "duration": ""
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=LAe5CRNNy20",
+          "title": "Лучший каток Москвы «Лужники»",
+          "domain": "www.youtube.com",
+          "snippet": "",
+          "rink": null,
+          "published": "10 мес. назад",
+          "duration": "0:20"
+        },
+        {
+          "url": "https://www.ntv.ru/novosti/2954911/",
+          "title": "Собянин открыл каток с иммерсивными инсталляциями в «Лужниках» // Новости НТВ",
+          "domain": "www.ntv.ru",
+          "snippet": "",
+          "rink": null,
+          "published": "11 дек. 2025 г.",
+          "duration": "1:21"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-cwswla25WQ",
+          "title": "Анар на катке в Лужниках — «Я в коньках застрял, помогите!» | Полный стрим",
+          "domain": "www.youtube.com",
+          "snippet": "",
+          "rink": null,
+          "published": "4 дн. назад",
+          "duration": ""
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ZKf6GTPDrBI",
+          "title": "были на открытии мультимедийного катка в Лужниках⭐️ понравился!большое пространство, хороший лед",
+          "domain": "www.youtube.com",
+          "snippet": "",
+          "rink": null,
+          "published": "6 дн. назад",
+          "duration": "0:14"
+        }
+      ]
+    }
+  ]
+}
