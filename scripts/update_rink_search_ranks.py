@@ -39,6 +39,15 @@ def rink_for_url(url, query):
     return None
 
 
+def searches_left(api_key):
+    address = "https://serpapi.com/account.json?" + urlencode({"api_key": api_key})
+    with urlopen(address, timeout=18) as response:
+        remaining = json.load(response).get("total_searches_left")
+    if type(remaining) is not int or remaining < 0:
+        raise ValueError("Не удалось прочитать остаток запросов.")
+    return remaining
+
+
 def search_page(api_key, query, engine, page):
     if engine == "yandex":
         parameters = dict(text=query, lang="ru", yandex_domain="yandex.ru", lr=213, p=page)
@@ -91,13 +100,28 @@ def main():
     if not key:
         print("Для автоматического замера подключите ключ SerpApi в RINK_SERPAPI_KEY.", file=sys.stderr)
         return 2
+    try:
+        remaining = searches_left(key)
+    except (URLError, TimeoutError, ValueError, AttributeError) as error:
+        print(f"Не удалось проверить лимит SerpApi ({type(error).__name__}).", file=sys.stderr)
+        return 2
+    required = len(QUERIES) * len(ENGINES) * PAGES
+    if remaining < required:
+        print(f"Замер пропущен. В SerpApi осталось {remaining} из {required} нужных запросов.")
+        return 0
+
     snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     queries = snapshot.setdefault("queryResults", {})
     failures = 0
     for query in QUERIES:
         for engine in ENGINES:
             try:
-                queries.setdefault(query, {})[engine] = scan(key, query, engine)
+                result = scan(key, query, engine)
+                measurements = queries.setdefault(query, {})
+                previous = measurements.get(engine)
+                if previous:
+                    result["previous"] = {field: value for field, value in previous.items() if field != "previous"}
+                measurements[engine] = result
             except (URLError, TimeoutError, ValueError, AttributeError) as error:
                 # The request URL contains the credential. Never log the exception message.
                 print(f"{engine}, «{query}»: замер не выполнен ({type(error).__name__}).", file=sys.stderr)

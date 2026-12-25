@@ -137,6 +137,24 @@ html.rink-analytics-embedded body { min-width:0; background:#f4f7f9; }
 .rink-search-positions a.rink-rank-value:hover { text-decoration:underline; }
 .rink-search-positions .rink-rank-top { background:#e1f3eb; color:#155940; }
 .rink-search-positions .rink-rank-missing { color:#536b7b; font-size:12px; }
+.rink-search-positions .rink-rank-cell {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:3px 4px;
+}
+.rink-search-positions .rink-rank-trend {
+  padding:2px 4px;
+  border-radius:4px;
+  font-size:11px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  line-height:1.3;
+  white-space:nowrap;
+}
+.rink-search-positions .rink-rank-trend[data-direction="up"] { color:#155940; background:#e1f3eb; }
+.rink-search-positions .rink-rank-trend[data-direction="down"] { color:#9d1929; background:#fcebed; }
 @media (max-width: 430px) {
   .rink-search-positions .report-table:not(.rink-ranks-all) .rink-ranks-venue { width:39%; }
   .rink-search-positions .report-table tbody th { font-size:12px; }

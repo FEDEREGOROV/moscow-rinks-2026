@@ -24,12 +24,7 @@ jobs:
         id: measure
         env:
           RINK_SERPAPI_KEY: ${{ secrets.RINK_SERPAPI_KEY }}
-        run: |
-          if [ -z "$RINK_SERPAPI_KEY" ]; then
-            echo "::notice::Search measurements are waiting for the RINK_SERPAPI_KEY secret."
-            exit 0
-          fi
-          python3 scripts/update_rink_search_ranks.py
+        run: python3 scripts/update_rink_search_ranks.py
       - name: Publish successful measurements
         if: ${{ !cancelled() && (steps.measure.outcome == 'success' || steps.measure.outcome == 'failure') }}
         run: |

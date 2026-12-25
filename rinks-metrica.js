@@ -663,7 +663,7 @@
   metric.addEventListener('change', () => renderChart());
   if (executive) {
     const searchPositions = document.getElementById('rink-search-positions');
-    import('./rink-search-ranks.js?v=4')
+    import('./rink-search-ranks.js?v=5')
       .then(({mountSearchRanks}) => mountSearchRanks(searchPositions))
       .catch(() => { searchPositions.querySelector('[data-rank-caption]').textContent = 'Данные о позициях недоступны.'; });
     for (const explanation of analytics.querySelectorAll('[data-metrica-explains]')) {

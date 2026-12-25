@@ -40,14 +40,51 @@ function measurementCaption(columns) {
   return scope + ' · ' + label + ' ' + when;
 }
 
+function rankAt(result, venue) {
+  const rank = result.positions?.[venue]?.position;
+  return Number.isInteger(rank) && rank >= 1 && rank <= result.checkedResults ? rank : undefined;
+}
+
+function positionTrend(result, venue, rank) {
+  const previous = result.previous;
+  if (!measured(previous) || Date.parse(previous.checkedAt) >= Date.parse(result.checkedAt)) return;
+  const previousRank = rankAt(previous, venue);
+  const when = timestamp.format(new Date(previous.checkedAt));
+  if (rank && previousRank && rank !== previousRank) {
+    const difference = previousRank - rank;
+    const up = difference > 0;
+    return {
+      direction:up ? 'up' : 'down',
+      text:(up ? '↑ ' : '↓ ') + Math.abs(difference),
+      description:(up ? 'Рост' : 'Падение') + ' на ' + Math.abs(difference)
+        + ' · предыдущее место ' + previousRank + ' · ' + when
+    };
+  }
+  if (rank && !previousRank && rank <= previous.checkedResults) {
+    return {
+      direction:'up',
+      text:'↑ Вошёл',
+      description:'Вошёл в первые ' + previous.checkedResults + ' · предыдущий замер ' + when
+    };
+  }
+  if (!rank && previousRank && previousRank <= result.checkedResults) {
+    return {
+      direction:'down',
+      text:'↓ Выбыл',
+      description:'Выбыл из первых ' + result.checkedResults
+        + ' · предыдущее место ' + previousRank + ' · ' + when
+    };
+  }
+}
+
 function position(result, venue) {
   if (!measured(result)) return {text:'Нет данных'};
-  const match = result.positions?.[venue];
-  if (!Number.isInteger(match?.position) || match.position < 1 || match.position > result.checkedResults) {
-    return {text:'Вне первых ' + result.checkedResults};
-  }
-  const link = /^https?:\/\//i.test(match.url) ? match.url : undefined;
-  return {text:String(match.position), place:match.position, link};
+  const place = rankAt(result, venue);
+  const trend = positionTrend(result, venue, place);
+  if (!place) return {text:'Вне первых ' + result.checkedResults, trend};
+  const url = result.positions[venue].url;
+  const link = /^https?:\/\//i.test(url) ? url : undefined;
+  return {text:String(place), place, link, trend};
 }
 
 function asModel() {
@@ -142,7 +179,7 @@ export function mountSearchRanks(section) {
       heading.scope = 'row';
       row.append(heading);
       for (const column of columns) {
-        const {text, place, link} = positions[column.index];
+        const {text, place, link, trend} = positions[column.index];
         const cell = row.insertCell();
         if (column.grouped) cell.classList.add('rink-ranks-divider');
         const badge = element(link ? 'a' : 'span', text,
@@ -154,7 +191,17 @@ export function mountSearchRanks(section) {
           badge.rel = 'noopener noreferrer';
           badge.setAttribute('aria-label', name + ', ' + column.name + ', «' + column.query + '», место ' + text);
         }
-        cell.append(badge);
+        const content = element('div', '', 'rink-rank-cell');
+        content.append(badge);
+        if (trend) {
+          const marker = element('span', trend.text, 'rink-rank-trend');
+          marker.dataset.direction = trend.direction;
+          marker.title = trend.description;
+          marker.setAttribute('role', 'img');
+          marker.setAttribute('aria-label', trend.description);
+          content.append(marker);
+        }
+        cell.append(content);
       }
       return row;
     }));
