@@ -96,11 +96,11 @@
     },
     "каток москва": {
       "yandex": {
-        "checkedAt": "2026-12-23T11:52:00Z",
-        "checkedResults": 39,
+        "checkedAt": "2026-12-25T06:43:00Z",
+        "checkedResults": 28,
         "method": "manual",
         "positions": {
-          "vdnh": {"position": 17, "url": "https://vdnh.ru/katok/"},
+          "vdnh": {"position": 9, "url": "https://vdnh.ru/katok/"},
           "gum": {"position": 18, "url": "https://gum-katok.ru/"},
           "gorky": {"position": 20, "url": "https://parkgorkogo.ru/rinks/"}
         }
