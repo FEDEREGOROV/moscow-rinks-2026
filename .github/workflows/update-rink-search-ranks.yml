@@ -1,4 +1,4 @@
-name: Update rink positions in search
+name: Update rink search positions and demand
 
 on:
   schedule:
@@ -21,19 +21,26 @@ jobs:
         with:
           ref: main
       - name: Measure organic positions
-        id: measure
         env:
           RINK_JSONSEO_KEY: ${{ secrets.RINK_JSONSEO_KEY }}
           RINK_SERPAPI_KEY: ${{ secrets.RINK_SERPAPI_KEY }}
         run: python3 scripts/update_rink_search_ranks.py
+      - name: Measure weekly search demand
+        if: ${{ !cancelled() }}
+        env:
+          RINK_JSONSEO_KEY: ${{ secrets.RINK_JSONSEO_KEY }}
+        run: python3 scripts/update_rink_seo_demand.py
       - name: Publish successful measurements
-        if: ${{ !cancelled() && (steps.measure.outcome == 'success' || steps.measure.outcome == 'failure') }}
+        if: ${{ !cancelled() }}
         run: |
-          if git diff --quiet -- rink-search-ranks.json; then
+          if [ -z "$(git status --porcelain -- rink-search-ranks.json rink-seo-demand.json)" ]; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- rink-search-ranks.json
-          git commit -m 'Update rink search positions'
+          if [ -f rink-seo-demand.json ]; then
+            git add -- rink-seo-demand.json
+          fi
+          git commit -m 'Refresh rink search positions and demand'
           git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }

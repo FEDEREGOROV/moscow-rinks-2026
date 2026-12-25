@@ -87,27 +87,31 @@ def search_page(api_key, query, engine, page):
     displayed_query = payload.get("search_information", {}).get("query_displayed")
     if displayed_query and displayed_query.strip().casefold() != query.casefold():
         raise ValueError("Поисковик подменил текст запроса.")
-    return organic_links(payload.get("organic_results"), "link")
+    return organic_results(payload.get("organic_results"), "link", "snippet")
 
 
-def organic_links(results, url_field):
+def organic_results(results, url_field, snippet_field):
     if not isinstance(results, list) or not results:
         raise ValueError("В ответе нет обычных ссылок для замера.")
-    links = []
+    entries = []
     for result in results:
         url = result.get(url_field)
         if isinstance(url, str):
             address = urlsplit(url)
             if address.scheme in ("https", "http") and address.hostname:
-                links.append(url)
-    if not links:
+                entries.append({
+                    "url": url,
+                    "title": str(result.get("title") or "")[:250],
+                    "snippet": str(result.get(snippet_field) or "")[:400],
+                })
+    if not entries:
         raise ValueError("В выдаче нет адресов результатов.")
-    return links
+    return entries
 
 
 def scan(api_key, query, engine):
-    links = [url for page in range(PAGES) for url in search_page(api_key, query, engine, page)]
-    return record_positions(links, query)
+    entries = [entry for page in range(PAGES) for entry in search_page(api_key, query, engine, page)]
+    return record_positions(entries, query)
 
 
 def scan_jsonseo(api_key, query, engine):
@@ -125,20 +129,22 @@ def scan_jsonseo(api_key, query, engine):
             or payload.get("exhausted_reason") == "next_unresolvable"
             or (pages < PAGES and payload.get("exhausted") is not True)):
         raise ValueError("JSON SEO не вернул все доступные страницы.")
-    return record_positions(organic_links(payload.get("results"), "url"), query)
+    return record_positions(organic_results(payload.get("results"), "url", "passage"), query)
 
 
-def record_positions(links, query):
+def record_positions(entries, query):
     positions = {}
-    for position, url in enumerate(links, start=1):
+    for position, entry in enumerate(entries, start=1):
+        url = entry["url"]
         rink = rink_for_url(url, query)
         if rink and rink not in positions:
             positions[rink] = {"position": position, "url": url}
     return {
         "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "checkedResults": len(links),
+        "checkedResults": len(entries),
         "method": "automatic",
         "positions": positions,
+        "topResults": entries[:10],
     }
 
 
@@ -174,10 +180,13 @@ def main():
                 measurements = queries.setdefault(query, {})
                 previous = measurements.get(engine)
                 if previous:
-                    result["previous"] = {field: value for field, value in previous.items() if field != "previous"}
+                    result["previous"] = {
+                        field: value for field, value in previous.items()
+                        if field not in ("previous", "topResults")
+                    }
                 measurements[engine] = result
             except (URLError, TimeoutError, ValueError, AttributeError) as error:
-                # The request URL contains the credential. Never log the exception message.
+                # Provider errors may include a URL containing the credential.
                 print(f"{engine}, «{query}»: замер не выполнен ({type(error).__name__}).", file=sys.stderr)
                 failures += 1
     if failures < len(QUERIES) * len(ENGINES):
