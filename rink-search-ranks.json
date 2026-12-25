@@ -2,12 +2,10 @@
   "queryResults": {
     "катков": {
       "yandex": {
-        "checkedAt": "2026-12-23T10:23:00Z",
+        "checkedAt": "2026-12-25T07:11:25Z",
         "checkedResults": 30,
         "method": "manual",
-        "positions": {
-          "vdnh": {"position": 29, "url": "https://vdnh.ru/katok/"}
-        }
+        "positions": {}
       },
       "google": {
         "checkedAt": "2026-12-25T06:50:00Z",
@@ -18,14 +16,26 @@
     },
     "каток": {
       "yandex": {
-        "checkedAt": "2026-12-23T10:23:00Z",
+        "checkedAt": "2026-12-25T07:10:50Z",
         "checkedResults": 29,
         "method": "manual",
         "positions": {
-          "luzhniki": {"position": 24, "url": "https://katok.luzhniki.ru/"},
-          "gorky": {"position": 13, "url": "https://parkgorkogo.ru/rinks/"},
-          "vdnh": {"position": 5, "url": "https://vdnh.ru/katok/"},
-          "gum": {"position": 15, "url": "https://gum-katok.ru/"}
+          "vdnh": {
+            "position": 3,
+            "url": "https://vdnh.ru/katok/"
+          },
+          "gorky": {
+            "position": 5,
+            "url": "https://parkgorkogo.ru/rinks/"
+          },
+          "gum": {
+            "position": 7,
+            "url": "https://gum-katok.ru/"
+          },
+          "luzhniki": {
+            "position": 13,
+            "url": "https://katok.luzhniki.ru/"
+          }
         }
       },
       "google": {
@@ -50,16 +60,20 @@
     },
     "каток катков": {
       "yandex": {
-        "checkedAt": "2026-12-23T10:32:00Z",
-        "checkedResults": 31,
+        "checkedAt": "2026-12-25T07:11:38Z",
+        "checkedResults": 32,
         "method": "manual",
         "positions": {
+          "gum": {
+            "position": 4,
+            "url": "https://gum-katok.ru/"
+          },
           "vdnh": {
-            "position": 5,
-            "url": "https://katok.vdnh.ru/"
+            "position": 6,
+            "url": "https://vdnh.ru/katok/"
           },
           "gorky": {
-            "position": 18,
+            "position": 12,
             "url": "https://parkgorkogo.ru/rinks/"
           }
         }
@@ -73,16 +87,12 @@
     },
     "катков парк": {
       "yandex": {
-        "checkedAt": "2026-12-23T10:32:00Z",
+        "checkedAt": "2026-12-25T07:11:51Z",
         "checkedResults": 31,
         "method": "manual",
         "positions": {
-          "gorky": {
-            "position": 14,
-            "url": "https://parkgorkogo.ru/rinks/"
-          },
           "vdnh": {
-            "position": 16,
+            "position": 29,
             "url": "https://katok.vdnh.ru/"
           }
         }
