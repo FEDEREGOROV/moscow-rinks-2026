@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-25T06:36:41Z",
+  "updatedAt": "2026-12-25T06:38:14Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/moysportrayon/4427",
+          "date": "2026-12-25T09:04:20+03:00",
+          "source": "Мой спортивный район · Telegram @moysportrayon",
+          "sentiment": "neutral",
+          "id": "182275968279d51a013b",
+          "title": "🤩 16:15, 17:30, 18:45 — Катание на коньках (10+) 🤩 19:30 — Зимний бег в ОК «Лужники» (18+) 🤩 19:30, 20:00, 20:45 — Катание на коньках (18+) Записаться на тренировки на площадках София и ВДНХ можно будет только по новой с…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moysportrayon",
+          "engagement": {
+            "views": 385,
+            "reactions": 5
+          }
+        },
         {
           "url": "https://vk.ru/wall-211658089_6214",
           "date": "2026-12-25T09:00:00+03:00",
@@ -17121,6 +17136,111 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/zyablici/21127",
+          "date": "2026-12-25T09:07:09+03:00",
+          "source": "Зябликово Москва М125 · Telegram @zyablici",
+          "sentiment": "neutral",
+          "id": "4a1e61cad7d9d91ce09f",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/zyablici",
+          "engagement": {
+            "views": 2,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/otradnoesvao/17356",
+          "date": "2026-12-25T09:06:32+03:00",
+          "source": "Отрадное Москва М125 · Telegram @otradnoesvao",
+          "sentiment": "neutral",
+          "id": "476d9a272bb730aaea8e",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/otradnoesvao",
+          "engagement": {
+            "views": 12,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/basmanni/19056",
+          "date": "2026-12-25T09:06:18+03:00",
+          "source": "Басманный район Москвы М125 · Telegram @basmanni",
+          "sentiment": "neutral",
+          "id": "f235a0d9f6c5b372ef55",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/basmanni",
+          "engagement": {
+            "views": 2,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/troytsk/32838",
+          "date": "2026-12-25T09:06:15+03:00",
+          "source": "Троицк и Десеновское | Новая Москва | М125 · Telegram @troytsk",
+          "sentiment": "neutral",
+          "id": "9b1999b58640b6cb7536",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/troytsk",
+          "engagement": {
+            "views": 9,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/swiblovo/18695",
+          "date": "2026-12-25T09:06:05+03:00",
+          "source": "Свиблово Москва М125 · Telegram @swiblovo",
+          "sentiment": "neutral",
+          "id": "60895d3fd538112879de",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/swiblovo",
+          "engagement": {
+            "views": 4,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/butovobest/27153",
+          "date": "2026-12-25T09:05:38+03:00",
+          "source": "Бутово Москва ❤️ М125 · Telegram @butovobest",
+          "sentiment": "neutral",
+          "id": "588a0b0d1f2638807e4f",
+          "title": "Парк Горького собирает «Народный плейлист» для Театрального катка С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. До 28 декабря ка…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/butovobest",
+          "engagement": {
+            "views": 4,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/kudago/46304",
+          "date": "2026-12-25T09:05:21+03:00",
+          "source": "KudaGo: Москва · Telegram @kudago",
+          "sentiment": "neutral",
+          "id": "f53de544aebddd82537a",
+          "title": "⚡️ В Парке Горького собирают «Народный плейлист» для катка! С 1 по 10 января на Театральном катке будут звучать любимые новогодние песни, выбранные самими посетителями. До 28 декабря каждый желающий может предложить комп…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/kudago",
+          "engagement": {
+            "views": 356,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-76437178_167497",
           "date": "2026-12-25T09:04:52+03:00",
           "source": "Войковский ❘ САО Войка | М125 · VK @public76437178",
@@ -32076,6 +32196,21 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/moysportrayon/4427",
+          "date": "2026-12-25T09:04:20+03:00",
+          "source": "Мой спортивный район · Telegram @moysportrayon",
+          "sentiment": "neutral",
+          "id": "182275968279d51a013b",
+          "title": "🤩 16:15, 17:30, 18:45 — Катание на коньках (10+) 🤩 19:30 — Зимний бег в ОК «Лужники» (18+) 🤩 19:30, 20:00, 20:45 — Катание на коньках (18+) Записаться на тренировки на площадках София и ВДНХ можно будет только по новой с…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moysportrayon",
+          "engagement": {
+            "views": 385,
+            "reactions": 5
+          }
+        },
+        {
           "url": "https://vk.ru/wall-211658089_6214",
           "date": "2026-12-25T09:00:00+03:00",
           "source": "Мой Спортивный Район · VK @moysportrayon",
@@ -43360,6 +43495,21 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://t.me/besplat_moscow/5894",
+          "date": "2026-12-25T09:00:37+03:00",
+          "source": "Бесплатные мероприятия для детей в Москве. · Telegram @besplat_moscow",
+          "sentiment": "positive",
+          "id": "eb8e9d6b6bc60914a3c1",
+          "title": "ГУМ каток бесплатно ❄️ Первые 4 сеанса по будням бесплатно. Можно прийти со своими коньками или взять напрокат. Расписание сеансов : ⏰ 9:00 - 10:00 ⏰ 10:30 - 11:30 ⏰ 12:00 - 13:00 ⏰ 13:30 - 14:30 ✅ Подписывайтесь Бесплат…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/besplat_moscow",
+          "engagement": {
+            "views": 13,
+            "reactions": 2
+          }
+        },
         {
           "url": "https://t.me/soyuznymedia/22716",
           "date": "2026-12-24T22:33:55+03:00",
