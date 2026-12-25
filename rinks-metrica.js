@@ -628,7 +628,7 @@
       if (focus) tabs[index].focus();
       if (panels[index] === seoPanel) {
         if (!loadingSeo) {
-          loadingSeo = import('./rink-seo.js?v=1')
+          loadingSeo = import('./rink-seo.js?v=2')
             .then(({mountSeo}) => mountSeo(seoPanel))
             .catch(() => {
               loadingSeo = null;
@@ -636,6 +636,7 @@
               for (const selector of ['demand', 'opportunities', 'serp']) {
                 seoPanel.querySelector('[data-seo-' + selector + '-caption]').textContent = 'Данные пока недоступны.';
               }
+              seoPanel.querySelector('[data-seo-extras-status]').textContent = 'Данные JSON SEO пока недоступны.';
             });
         } else {
           void loadingSeo.then(refreshSeo => refreshSeo?.());

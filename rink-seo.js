@@ -1,4 +1,5 @@
 import {mountSearchRanks} from './rink-search-ranks.js?v=6';
+import {mountSeoExtras} from './rink-seo-extras.js?v=1';
 
 const integer = new Intl.NumberFormat('ru-RU');
 const change = new Intl.NumberFormat('ru-RU', {
@@ -192,10 +193,15 @@ export function mountSeo(panel) {
   querySelect.addEventListener('change', renderSerp);
   engineSelect.addEventListener('change', renderSerp);
   mountSearchRanks(find('#rink-search-positions'), updateRanks);
-  void refreshDemand();
-  setInterval(() => { if (!document.hidden && !panel.hidden) void refreshDemand(); }, 5 * 60 * 1000);
+  const refreshExtras = mountSeoExtras(find('.rink-seo-extras'));
+  function refresh() {
+    void refreshDemand();
+    void refreshExtras();
+  }
+  refresh();
+  setInterval(() => { if (!document.hidden && !panel.hidden) refresh(); }, 5 * 60 * 1000);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !panel.hidden) void refreshDemand();
+    if (!document.hidden && !panel.hidden) refresh();
   });
-  return refreshDemand;
+  return refresh;
 }

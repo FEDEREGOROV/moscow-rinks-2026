@@ -10,10 +10,10 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=16" defer></script>
   <link rel="stylesheet" href="styles.css?v=83">
-  <link rel="stylesheet" href="rinks-metrica.css?v=24">
+  <link rel="stylesheet" href="rinks-metrica.css?v=25">
   <link rel="stylesheet" href="report-download.css?v=1">
   <script src="report-download.js?v=1" defer></script>
-  <script src="rinks-metrica.js?v=32" defer></script>
+  <script src="rinks-metrica.js?v=33" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="rink-profiles.css?v=1">
   <link rel="stylesheet" href="report-heading.css?v=1">
@@ -112,6 +112,42 @@
       <p class="rink-seo-caption" data-seo-serp-caption role="status">Загрузка выдачи…</p>
       <ol class="rink-seo-serp" data-seo-serp-results hidden></ol>
     </details>
+    <section class="rink-seo-extras" aria-labelledby="rink-seo-extras-title">
+      <h2 id="rink-seo-extras-title">Расширенная аналитика поиска</h2>
+      <p class="rink-seo-caption" data-seo-extras-status role="status">Загрузка данных JSON SEO…</p>
+      <details class="report-card rink-seo-card rink-analytics-details" open>
+        <summary class="report-card-title">Ответы нейросетей</summary>
+        <div data-seo-report="ai"></div>
+      </details>
+      <details class="report-card rink-seo-card rink-analytics-details">
+        <summary class="report-card-title">Первая страница, реклама и блоки выдачи</summary>
+        <div data-seo-report="web"></div>
+      </details>
+      <details class="report-card rink-seo-card rink-analytics-details">
+        <summary class="report-card-title">Сезонность спроса</summary>
+        <div data-seo-report="trend"></div>
+      </details>
+      <details class="report-card rink-seo-card rink-analytics-details">
+        <summary class="report-card-title">Популярные и похожие запросы</summary>
+        <div data-seo-report="related"></div>
+      </details>
+      <details class="report-card rink-seo-card rink-analytics-details">
+        <summary class="report-card-title">Поисковые подсказки</summary>
+        <div data-seo-report="suggest"></div>
+      </details>
+      <details class="report-card rink-seo-card rink-analytics-details">
+        <summary class="report-card-title">Регионы и устройства</summary>
+        <div data-seo-report="devices-regions"></div>
+      </details>
+      <details class="report-card rink-seo-card rink-analytics-details">
+        <summary class="report-card-title">Картинки и видео</summary>
+        <div data-seo-report="media"></div>
+      </details>
+      <details class="report-card rink-seo-card rink-analytics-details">
+        <summary class="report-card-title">Прогноз Яндекс Директа</summary>
+        <div data-seo-report="direct"></div>
+      </details>
+    </section>
     </div>
     <div class="rink-analytics-view" id="rink-view-metrica" role="tabpanel" aria-labelledby="rink-tab-metrica" tabindex="0">
     <p id="metrica-status" class="metrica-status" role="status" aria-live="polite">Загрузка данных…</p>
