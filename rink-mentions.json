@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T09:58:32Z",
+  "updatedAt": "2026-12-25T10:10:51Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -252,6 +252,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://max.ru/MoscowSport/AaKntTvJT7w",
+          "date": "2026-12-24T14:00:02+03:00",
+          "source": "Московский спорт",
+          "sentiment": "neutral",
+          "id": "5d18487478be0ba4c27b",
+          "title": "🎄 Новый год — время для первого старта Еще не решили, как встретить Новый год? Предлагаем начать 2027-й со спорта и ярких эмоций всей семьей! В ночь с 31 декабря на 1 января в Олимпийском комплексе «Лужники» пройдет фест…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/moscowsport/"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE80cVdKOGN2SEI0Vk1sNm1JNjkwcGJvWGFhR3dQOTIyNDl4eHJOUHowRXp1bGk0VWZibHVoSWdqS09TR3NkQkNlSTUwc2tCUTlS?oc=5",
