@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T08:18:45Z",
+  "updatedAt": "2026-12-25T08:31:17Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -18567,6 +18567,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://max.ru/mosbilet/AaKnYtlKZoo",
+          "date": "2026-12-24T12:30:02+03:00",
+          "source": "Мосбилет",
+          "sentiment": "neutral",
+          "id": "daf818341ac31eb03099",
+          "title": "❄ Кажется, мы засиделись — самое время размяться на катке! Выбирайте, где проведете свою кардио- и силовую ледовую тренировку: ⛸️ «Театральный каток» в Парке Горького ⛸️ каток на Болотной площади: ⛸️ каток на территории …",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/mosbilet/"
         },
         {
           "url": "https://t.me/domrz/7715",
