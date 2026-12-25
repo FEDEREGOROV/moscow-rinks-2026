@@ -1,17 +1,9 @@
-name: Update rink search positions and demand
+name: Update rink positions in search
 
 on:
   schedule:
     - cron: '21 6 * * 1,4'
   workflow_dispatch:
-    inputs:
-      mode:
-        description: Which SEO data to refresh
-        type: choice
-        options:
-          - all
-          - extended
-        default: all
 
 permissions:
   contents: write
@@ -23,39 +15,25 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
       - name: Measure organic positions
-        if: ${{ inputs.mode != 'extended' }}
+        id: measure
         env:
           RINK_JSONSEO_KEY: ${{ secrets.RINK_JSONSEO_KEY }}
           RINK_SERPAPI_KEY: ${{ secrets.RINK_SERPAPI_KEY }}
         run: python3 scripts/update_rink_search_ranks.py
-      - name: Measure weekly search demand
-        if: ${{ !cancelled() && inputs.mode != 'extended' }}
-        env:
-          RINK_JSONSEO_KEY: ${{ secrets.RINK_JSONSEO_KEY }}
-        run: python3 scripts/update_rink_seo_demand.py
-      - name: Measure AI answers and additional SEO data
-        if: ${{ !cancelled() }}
-        timeout-minutes: 12
-        env:
-          RINK_JSONSEO_KEY: ${{ secrets.RINK_JSONSEO_KEY }}
-          RINK_SEO_MANUAL: ${{ inputs.mode == 'extended' && '1' || '0' }}
-        run: python3 scripts/update_rink_seo_extras.py
       - name: Publish successful measurements
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && (steps.measure.outcome == 'success' || steps.measure.outcome == 'failure') }}
         run: |
-          if [ -z "$(git status --porcelain -- rink-search-ranks.json rink-seo-demand.json rink-seo-extras.json)" ]; then
+          if git diff --quiet -- rink-search-ranks.json; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for file in rink-search-ranks.json rink-seo-demand.json rink-seo-extras.json; do
-            if [ -f "$file" ]; then git add -- "$file"; fi
-          done
-          git commit -m 'Refresh rink search and SEO data'
+          git add -- rink-search-ranks.json
+          git commit -m 'Update rink search positions'
           git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }

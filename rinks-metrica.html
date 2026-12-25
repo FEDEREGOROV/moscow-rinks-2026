@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f8">
-  <meta name="description" content="Посещаемость сайта катка «Лужники» и позиции в поиске.">
-  <title>Аналитика катка «Лужники»</title>
+  <meta name="description" content="Показатели Яндекс Метрики официального сайта катка Лужники.">
+  <title>Аналитика катка Лужники — Яндекс Метрика</title>
   <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=16" defer></script>
   <link rel="stylesheet" href="styles.css?v=83">
-  <link rel="stylesheet" href="rinks-metrica.css?v=25">
+  <link rel="stylesheet" href="rinks-metrica.css?v=26">
   <link rel="stylesheet" href="report-download.css?v=1">
   <script src="report-download.js?v=1" defer></script>
-  <script src="rinks-metrica.js?v=33" defer></script>
+  <script src="rinks-metrica.js?v=34" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="rink-profiles.css?v=1">
   <link rel="stylesheet" href="report-heading.css?v=1">
@@ -55,18 +55,9 @@
         </form>
       </div>
     </header>
-    <div class="rink-analytics-tabs" role="tablist" aria-label="Разделы аналитики">
-      <button type="button" id="rink-tab-metrica" role="tab" aria-controls="rink-view-metrica" aria-selected="true">Метрика</button>
-      <button type="button" id="rink-tab-seo" role="tab" aria-controls="rink-view-seo" aria-selected="false" tabindex="-1">SEO</button>
-    </div>
-    <div class="rink-analytics-view" id="rink-view-seo" role="tabpanel" aria-labelledby="rink-tab-seo" tabindex="0" hidden>
     <section class="metrica-section report-card rink-search-positions" id="rink-search-positions" aria-labelledby="rink-search-positions-title">
       <h2 class="report-card-title" id="rink-search-positions-title">Позиции катков в поиске</h2>
       <p data-rank-caption role="status">Загрузка позиций…</p>
-      <dl class="rink-seo-visibility" aria-label="Запросы «Лужников» в первой десятке" hidden>
-        <div><dt>«Лужники» в топ-10 Яндекса</dt><dd data-seo-visibility="yandex">—</dd></div>
-        <div><dt>«Лужники» в топ-10 Google</dt><dd data-seo-visibility="google">—</dd></div>
-      </dl>
       <div data-rank-filter role="group" aria-label="Поисковые запросы" hidden></div>
       <div class="report-table-scroll" role="region" aria-label="Таблица позиций катков" tabindex="0">
         <table class="report-table report-table-highlight" hidden>
@@ -75,81 +66,6 @@
         </table>
       </div>
     </section>
-    <section class="report-card rink-seo-card" aria-labelledby="rink-seo-demand-title">
-      <h2 class="report-card-title" id="rink-seo-demand-title">Спрос на катки в Москве</h2>
-      <p class="rink-seo-caption" data-seo-demand-caption role="status">Загрузка данных Вордстата…</p>
-      <div class="report-table-scroll" role="region" aria-label="Спрос на катки в Москве" tabindex="0" hidden>
-        <table class="report-table rink-seo-demand">
-          <thead><tr><th scope="col">Что ищут</th><th scope="col">Показы за неделю</th><th scope="col">К прошлой неделе</th><th scope="col">К тому же периоду год назад</th></tr></thead>
-          <tbody data-seo-demand-rows></tbody>
-        </table>
-      </div>
-    </section>
-    <section class="report-card rink-seo-card" aria-labelledby="rink-seo-opportunities-title">
-      <h2 class="report-card-title" id="rink-seo-opportunities-title">Возможности для роста</h2>
-      <p class="rink-seo-caption" data-seo-opportunities-caption>Проверяем запросы, по которым «Лужники» близки к топ-10…</p>
-      <div class="report-table-scroll" role="region" aria-label="Запросы с потенциалом роста" tabindex="0" hidden>
-        <table class="report-table rink-seo-opportunities">
-          <thead><tr><th scope="col">Запрос и поисковик</th><th scope="col">Позиция</th><th scope="col">Показы в Яндексе</th><th scope="col">Страница</th><th scope="col">Что проверить</th></tr></thead>
-          <tbody data-seo-opportunities-rows></tbody>
-        </table>
-      </div>
-    </section>
-    <section class="report-card rink-seo-card" aria-labelledby="rink-seo-traffic-title">
-      <h2 class="report-card-title" id="rink-seo-traffic-title">Визиты и покупки из поиска</h2>
-      <p class="rink-seo-caption" data-seo-traffic-caption>Загрузка данных Метрики…</p>
-      <dl class="rink-seo-traffic">
-        <div><dt>Визиты из поиска</dt><dd data-seo-visits>—</dd><dd class="rink-seo-detail" data-seo-visit-share></dd></div>
-        <div><dt>Покупки билетов</dt><dd data-seo-purchases>—</dd><dd class="rink-seo-detail" data-seo-purchase-note></dd></div>
-      </dl>
-    </section>
-    <details class="report-card rink-seo-card rink-analytics-details">
-      <summary class="report-card-title">Первые 10 результатов поиска</summary>
-      <div class="rink-seo-filters">
-        <label>Запрос <select data-seo-serp-query></select></label>
-        <label>Поисковик <select data-seo-serp-engine></select></label>
-      </div>
-      <p class="rink-seo-caption" data-seo-serp-caption role="status">Загрузка выдачи…</p>
-      <ol class="rink-seo-serp" data-seo-serp-results hidden></ol>
-    </details>
-    <section class="rink-seo-extras" aria-labelledby="rink-seo-extras-title">
-      <h2 id="rink-seo-extras-title">Расширенная аналитика поиска</h2>
-      <p class="rink-seo-caption" data-seo-extras-status role="status">Загрузка данных JSON SEO…</p>
-      <details class="report-card rink-seo-card rink-analytics-details" open>
-        <summary class="report-card-title">Ответы нейросетей</summary>
-        <div data-seo-report="ai"></div>
-      </details>
-      <details class="report-card rink-seo-card rink-analytics-details">
-        <summary class="report-card-title">Первая страница, реклама и блоки выдачи</summary>
-        <div data-seo-report="web"></div>
-      </details>
-      <details class="report-card rink-seo-card rink-analytics-details">
-        <summary class="report-card-title">Сезонность спроса</summary>
-        <div data-seo-report="trend"></div>
-      </details>
-      <details class="report-card rink-seo-card rink-analytics-details">
-        <summary class="report-card-title">Популярные и похожие запросы</summary>
-        <div data-seo-report="related"></div>
-      </details>
-      <details class="report-card rink-seo-card rink-analytics-details">
-        <summary class="report-card-title">Поисковые подсказки</summary>
-        <div data-seo-report="suggest"></div>
-      </details>
-      <details class="report-card rink-seo-card rink-analytics-details">
-        <summary class="report-card-title">Регионы и устройства</summary>
-        <div data-seo-report="devices-regions"></div>
-      </details>
-      <details class="report-card rink-seo-card rink-analytics-details">
-        <summary class="report-card-title">Картинки и видео</summary>
-        <div data-seo-report="media"></div>
-      </details>
-      <details class="report-card rink-seo-card rink-analytics-details">
-        <summary class="report-card-title">Прогноз Яндекс Директа</summary>
-        <div data-seo-report="direct"></div>
-      </details>
-    </section>
-    </div>
-    <div class="rink-analytics-view" id="rink-view-metrica" role="tabpanel" aria-labelledby="rink-tab-metrica" tabindex="0">
     <p id="metrica-status" class="metrica-status" role="status" aria-live="polite">Загрузка данных…</p>
     <section id="metrica-results" hidden aria-label="Показатели сайта катка">
       <dl class="metrica-totals">
@@ -218,7 +134,6 @@
         <div id="utm-source-list" class="utm-source-list"></div>
       </div>
     </details>
-    </div>
   </main>
 </body>
 </html>

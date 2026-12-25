@@ -15,7 +15,6 @@
   const exportButton = document.getElementById('metrica-export');
   const organicChart = document.getElementById('metrica-organic-trend');
   const executive = Boolean(exportButton);
-  const seoPanel = document.getElementById('rink-view-seo');
   const seasonStart = '2026-11-25';
   let activeReport;
   const status = document.getElementById('metrica-status');
@@ -364,7 +363,6 @@
         organicPanel.hidden = !dailyRows.some(row => Number.isFinite(row.organic));
         if (!organicPanel.hidden) renderChart(organicChart, 'organic');
         activeReport = {...data, ...range, organicVisits:organic, rows:dailyRows};
-        renderSeoTraffic(activeReport, range);
       }
       renderReport('sources', data.sources, item => [
         item.name, format(item.visits),
@@ -394,23 +392,6 @@
       const updatedAt = new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:executive ? 'short' : 'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'}).format(new Date(data.updatedAt));
       updated.textContent = `Обновлено ${updatedAt}`;
       visiblePeriod = periodKey;
-  }
-
-  function renderSeoTraffic(report, range, loading = false) {
-    if (!seoPanel) return;
-    const show = (name, value) => {
-      seoPanel.querySelector('[data-seo-' + name + ']').textContent = value;
-    };
-    const visits = report?.organicVisits;
-    const total = report?.totals.visits;
-    const purchases = report?.organicPurchases;
-    const period = rangeLabel(range);
-    show('traffic-caption', loading ? 'Загрузка данных Метрики · ' + period
-      : report ? 'Яндекс Метрика · ' + period : 'Данные Метрики недоступны · ' + period);
-    show('visits', Number.isFinite(visits) ? format(visits) : '—');
-    show('visit-share', Number.isFinite(visits) && total > 0 ? formatPercent(100 * visits / total) + ' всех визитов' : '');
-    show('purchases', Number.isInteger(purchases) && purchases >= 0 ? format(purchases) : '—');
-    show('purchase-note', report && !Number.isInteger(purchases) ? 'Нет данных о покупках из поиска за этот период.' : '');
   }
 
   function utmElement(tag, className = '', value = '') {
@@ -569,7 +550,6 @@
       if (exportButton) {
         activeReport = null;
         document.getElementById('metrica-report-range').textContent = '';
-        renderSeoTraffic(null, range, true);
       }
     }
     status.hidden = false;
@@ -595,7 +575,6 @@
         status.textContent = 'Нет связи с сервером аналитики. Показан последний сохранённый отчёт.';
       } else {
         showReports(false);
-        renderSeoTraffic(null, range);
         status.textContent = error.name === 'TimeoutError' || error.name === 'TypeError'
           ? 'Нет связи с сервером аналитики. Попробуйте обновить данные.' : error.message;
       }
@@ -613,63 +592,6 @@
       url.searchParams.delete('to');
     }
     if (url.href !== location.href) history.replaceState(null, '', url);
-  }
-
-  function setupAnalyticsTabs() {
-    const tabs = [...analytics.querySelectorAll('.rink-analytics-tabs [role="tab"]')];
-    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-    let loadingSeo;
-    function select(index, focus = false) {
-      tabs.forEach((tab, position) => {
-        tab.setAttribute('aria-selected', String(position === index));
-        tab.tabIndex = position === index ? 0 : -1;
-        panels[position].hidden = position !== index;
-      });
-      if (focus) tabs[index].focus();
-      if (panels[index] === seoPanel) {
-        if (!loadingSeo) {
-          loadingSeo = import('./rink-seo.js?v=2')
-            .then(({mountSeo}) => mountSeo(seoPanel))
-            .catch(() => {
-              loadingSeo = null;
-              seoPanel.querySelector('[data-rank-caption]').textContent = 'Данные о позициях недоступны.';
-              for (const selector of ['demand', 'opportunities', 'serp']) {
-                seoPanel.querySelector('[data-seo-' + selector + '-caption]').textContent = 'Данные пока недоступны.';
-              }
-              seoPanel.querySelector('[data-seo-extras-status]').textContent = 'Данные JSON SEO пока недоступны.';
-            });
-        } else {
-          void loadingSeo.then(refreshSeo => refreshSeo?.());
-        }
-      } else if (!results.hidden) {
-        renderChart();
-        if (!document.getElementById('metrica-organic-panel').hidden) renderChart(organicChart, 'organic');
-      }
-    }
-
-    function activate(index, focus) {
-      const url = new URL(location.href);
-      if (panels[index] === seoPanel) {
-        url.searchParams.set('view', 'seo');
-      } else {
-        url.searchParams.delete('view');
-        if (url.hash === '#rink-search-positions') url.hash = '';
-      }
-      history.replaceState(null, '', url);
-      select(index, focus);
-    }
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => activate(index, false));
-      tab.addEventListener('keydown', event => {
-        const next = {ArrowLeft:1 - index, ArrowRight:1 - index, Home:0, End:1}[event.key];
-        if (next === undefined) return;
-        event.preventDefault();
-        activate(next, true);
-      });
-    });
-    const params = new URLSearchParams(location.search);
-    select(Number(params.get('view') === 'seo' || location.hash === '#rink-search-positions'));
   }
 
   if (dateRange) {
@@ -740,7 +662,10 @@
   }
   metric.addEventListener('change', () => renderChart());
   if (executive) {
-    if (seoPanel) setupAnalyticsTabs();
+    const searchPositions = document.getElementById('rink-search-positions');
+    import('./rink-search-ranks.js?v=7')
+      .then(({mountSearchRanks}) => mountSearchRanks(searchPositions))
+      .catch(() => { searchPositions.querySelector('[data-rank-caption]').textContent = 'Данные о позициях недоступны.'; });
     for (const explanation of analytics.querySelectorAll('[data-metrica-explains]')) {
       explanation.textContent = metricHelp[explanation.dataset.metricaExplains];
     }

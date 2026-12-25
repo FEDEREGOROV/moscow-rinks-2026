@@ -51,18 +51,18 @@ def searches_left(api_key):
     return remaining
 
 
-def jsonseo_get(api_key, endpoint, parameters=None, *, timeout=35):
+def jsonseo_get(api_key, endpoint, parameters=None):
     query_string = "?" + urlencode(parameters) if parameters else ""
     request = Request("https://jsonseo.ru/api/" + endpoint + query_string)
     request.add_unredirected_header("Authorization", "Bearer " + api_key)
-    with urlopen(request, timeout=timeout) as response:
+    with urlopen(request, timeout=35) as response:
         payload = json.load(response, parse_float=Decimal)
     if not isinstance(payload, dict) or payload.get("error"):
         raise ValueError("JSON SEO вернул ошибку.")
     return payload
 
 
-def jsonseo_balance(api_key):
+def jsonseo_pages_left(api_key):
     payload = jsonseo_get(api_key, "balance")
     balance = payload.get("balance")
     if payload.get("currency") != "RUB" or type(balance) not in (int, Decimal):
@@ -70,11 +70,7 @@ def jsonseo_balance(api_key):
     balance = Decimal(balance)
     if not balance.is_finite() or balance < 0:
         raise ValueError("Не удалось прочитать баланс JSON SEO.")
-    return balance
-
-
-def jsonseo_pages_left(api_key):
-    return int(jsonseo_balance(api_key) // JSONSEO_PAGE_COST)
+    return int(balance // JSONSEO_PAGE_COST)
 
 
 def search_page(api_key, query, engine, page):
@@ -91,31 +87,27 @@ def search_page(api_key, query, engine, page):
     displayed_query = payload.get("search_information", {}).get("query_displayed")
     if displayed_query and displayed_query.strip().casefold() != query.casefold():
         raise ValueError("Поисковик подменил текст запроса.")
-    return organic_results(payload.get("organic_results"), "link", "snippet")
+    return organic_links(payload.get("organic_results"), "link")
 
 
-def organic_results(results, url_field, snippet_field):
+def organic_links(results, url_field):
     if not isinstance(results, list) or not results:
         raise ValueError("В ответе нет обычных ссылок для замера.")
-    entries = []
+    links = []
     for result in results:
         url = result.get(url_field)
         if isinstance(url, str):
             address = urlsplit(url)
             if address.scheme in ("https", "http") and address.hostname:
-                entries.append({
-                    "url": url,
-                    "title": str(result.get("title") or "")[:250],
-                    "snippet": str(result.get(snippet_field) or "")[:400],
-                })
-    if not entries:
+                links.append(url)
+    if not links:
         raise ValueError("В выдаче нет адресов результатов.")
-    return entries
+    return links
 
 
 def scan(api_key, query, engine):
-    entries = [entry for page in range(PAGES) for entry in search_page(api_key, query, engine, page)]
-    return record_positions(entries, query)
+    links = [url for page in range(PAGES) for url in search_page(api_key, query, engine, page)]
+    return record_positions(links, query)
 
 
 def scan_jsonseo(api_key, query, engine):
@@ -133,22 +125,20 @@ def scan_jsonseo(api_key, query, engine):
             or payload.get("exhausted_reason") == "next_unresolvable"
             or (pages < PAGES and payload.get("exhausted") is not True)):
         raise ValueError("JSON SEO не вернул все доступные страницы.")
-    return record_positions(organic_results(payload.get("results"), "url", "passage"), query)
+    return record_positions(organic_links(payload.get("results"), "url"), query)
 
 
-def record_positions(entries, query):
+def record_positions(links, query):
     positions = {}
-    for position, entry in enumerate(entries, start=1):
-        url = entry["url"]
+    for position, url in enumerate(links, start=1):
         rink = rink_for_url(url, query)
         if rink and rink not in positions:
             positions[rink] = {"position": position, "url": url}
     return {
         "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "checkedResults": len(entries),
+        "checkedResults": len(links),
         "method": "automatic",
         "positions": positions,
-        "topResults": entries[:10],
     }
 
 
@@ -184,13 +174,10 @@ def main():
                 measurements = queries.setdefault(query, {})
                 previous = measurements.get(engine)
                 if previous:
-                    result["previous"] = {
-                        field: value for field, value in previous.items()
-                        if field not in ("previous", "topResults")
-                    }
+                    result["previous"] = {field: value for field, value in previous.items() if field != "previous"}
                 measurements[engine] = result
             except (URLError, TimeoutError, ValueError, AttributeError) as error:
-                # Provider errors may include a URL containing the credential.
+                # The request URL contains the credential. Never log the exception message.
                 print(f"{engine}, «{query}»: замер не выполнен ({type(error).__name__}).", file=sys.stderr)
                 failures += 1
     if failures < len(QUERIES) * len(ENGINES):

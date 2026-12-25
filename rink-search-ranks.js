@@ -95,7 +95,7 @@ function asModel() {
   return {
     columns,
     rows: rinks.map(([id, name]) => ({
-      id, name, positions: columns.map(({result}) => position(result, id))
+      name, positions: columns.map(({result}) => position(result, id))
     }))
   };
 }
@@ -119,7 +119,7 @@ function element(tag, text = '', className = '') {
   return node;
 }
 
-export function mountSearchRanks(section, onUpdate) {
+export function mountSearchRanks(section) {
   const status = section.querySelector('[data-rank-caption]');
   const filters = section.querySelector('[data-rank-filter]');
   const table = section.querySelector('table');
@@ -211,7 +211,6 @@ export function mountSearchRanks(section, onUpdate) {
   async function refresh() {
     model = await loadSearchRanks();
     render();
-    onUpdate?.(model);
   }
 
   narrow.addEventListener('change', () => {
