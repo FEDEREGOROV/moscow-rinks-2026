@@ -14,6 +14,7 @@ SNAPSHOT = Path(__file__).resolve().parents[1] / "rink-search-ranks.json"
 QUERIES = ("катков", "каток", "каток катков", "катков парк", "каток москва")
 ENGINES = ("yandex", "google")
 PAGES = 3
+HISTORY_LIMIT = 120
 JSONSEO_PAGE_COST = Decimal("0.01")
 JSONSEO_REGIONS = {"yandex": 213, "google": 1011969}
 RINK_PAGES = {
@@ -142,6 +143,29 @@ def record_positions(links, query):
     }
 
 
+def archive_measurements(snapshot, query, engine, *measurements):
+    history = snapshot.setdefault("history", {}).setdefault(query, {})
+    records = {record["checkedAt"]: record for record in history.get(engine, [])}
+    for measurement in measurements:
+        if not measurement:
+            continue
+        depth = measurement.get("checkedResults")
+        if type(depth) is not int or depth < 1:
+            continue
+        try:
+            checked_at = datetime.fromisoformat(measurement["checkedAt"].replace("Z", "+00:00"))
+        except (KeyError, ValueError, AttributeError):
+            continue
+        checked_at = checked_at.astimezone(timezone.utc).isoformat(timespec="seconds")
+        position = measurement.get("positions", {}).get("luzhniki", {}).get("position")
+        records[checked_at] = {
+            "checkedAt": checked_at,
+            "checkedResults": depth,
+            "position": position if type(position) is int and 1 <= position <= depth else None,
+        }
+    history[engine] = [records[when] for when in sorted(records)[-HISTORY_LIMIT:]]
+
+
 def main():
     jsonseo_key = os.environ.get("RINK_JSONSEO_KEY")
     serpapi_key = os.environ.get("RINK_SERPAPI_KEY")
@@ -173,8 +197,11 @@ def main():
                 result = measure(key, query, engine)
                 measurements = queries.setdefault(query, {})
                 previous = measurements.get(engine)
+                archive_measurements(snapshot, query, engine, (previous or {}).get("previous"), previous, result)
                 if previous:
-                    result["previous"] = {field: value for field, value in previous.items() if field != "previous"}
+                    result["previous"] = {
+                        field: value for field, value in previous.items() if field not in ("previous", "topResults")
+                    }
                 measurements[engine] = result
             except (URLError, TimeoutError, ValueError, AttributeError) as error:
                 # The request URL contains the credential. Never log the exception message.

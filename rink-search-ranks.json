@@ -772,5 +772,237 @@
         }
       }
     }
+  },
+  "history": {
+    "катков": {
+      "yandex": [
+        {
+          "checkedAt": "2026-12-23T10:23:00+00:00",
+          "checkedResults": 30,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T07:11:25+00:00",
+          "checkedResults": 30,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T07:48:07+00:00",
+          "checkedResults": 30,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T08:04:55+00:00",
+          "checkedResults": 30,
+          "position": null
+        }
+      ],
+      "google": [
+        {
+          "checkedAt": "2026-12-23T10:23:00+00:00",
+          "checkedResults": 27,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T06:50:00+00:00",
+          "checkedResults": 27,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T07:48:17+00:00",
+          "checkedResults": 28,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T08:05:03+00:00",
+          "checkedResults": 28,
+          "position": null
+        }
+      ]
+    },
+    "каток": {
+      "yandex": [
+        {
+          "checkedAt": "2026-12-23T10:23:00+00:00",
+          "checkedResults": 29,
+          "position": 24
+        },
+        {
+          "checkedAt": "2026-12-25T07:10:50+00:00",
+          "checkedResults": 29,
+          "position": 13
+        },
+        {
+          "checkedAt": "2026-12-25T07:48:19+00:00",
+          "checkedResults": 30,
+          "position": 15
+        },
+        {
+          "checkedAt": "2026-12-25T08:05:05+00:00",
+          "checkedResults": 30,
+          "position": null
+        }
+      ],
+      "google": [
+        {
+          "checkedAt": "2026-12-23T10:23:00+00:00",
+          "checkedResults": 28,
+          "position": 25
+        },
+        {
+          "checkedAt": "2026-12-25T06:50:00+00:00",
+          "checkedResults": 24,
+          "position": 4
+        },
+        {
+          "checkedAt": "2026-12-25T07:48:38+00:00",
+          "checkedResults": 25,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T08:05:12+00:00",
+          "checkedResults": 25,
+          "position": null
+        }
+      ]
+    },
+    "каток катков": {
+      "yandex": [
+        {
+          "checkedAt": "2026-12-23T10:32:00+00:00",
+          "checkedResults": 31,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T07:11:38+00:00",
+          "checkedResults": 32,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T07:48:40+00:00",
+          "checkedResults": 32,
+          "position": 19
+        },
+        {
+          "checkedAt": "2026-12-25T08:05:14+00:00",
+          "checkedResults": 31,
+          "position": null
+        }
+      ],
+      "google": [
+        {
+          "checkedAt": "2026-12-23T10:32:00+00:00",
+          "checkedResults": 26,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T06:50:00+00:00",
+          "checkedResults": 25,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T07:48:48+00:00",
+          "checkedResults": 26,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T08:05:22+00:00",
+          "checkedResults": 26,
+          "position": null
+        }
+      ]
+    },
+    "катков парк": {
+      "yandex": [
+        {
+          "checkedAt": "2026-12-23T10:32:00+00:00",
+          "checkedResults": 31,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T07:11:51+00:00",
+          "checkedResults": 31,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T07:48:50+00:00",
+          "checkedResults": 32,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T08:05:24+00:00",
+          "checkedResults": 32,
+          "position": null
+        }
+      ],
+      "google": [
+        {
+          "checkedAt": "2026-12-23T10:32:00+00:00",
+          "checkedResults": 27,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T06:50:00+00:00",
+          "checkedResults": 26,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T07:49:05+00:00",
+          "checkedResults": 27,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T08:05:30+00:00",
+          "checkedResults": 27,
+          "position": null
+        }
+      ]
+    },
+    "каток москва": {
+      "yandex": [
+        {
+          "checkedAt": "2026-12-23T11:52:00+00:00",
+          "checkedResults": 39,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T06:43:00+00:00",
+          "checkedResults": 28,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T07:49:08+00:00",
+          "checkedResults": 30,
+          "position": 20
+        },
+        {
+          "checkedAt": "2026-12-25T08:05:33+00:00",
+          "checkedResults": 30,
+          "position": 14
+        }
+      ],
+      "google": [
+        {
+          "checkedAt": "2026-12-23T11:52:00+00:00",
+          "checkedResults": 17,
+          "position": 14
+        },
+        {
+          "checkedAt": "2026-12-25T06:50:00+00:00",
+          "checkedResults": 29,
+          "position": 12
+        },
+        {
+          "checkedAt": "2026-12-25T07:49:21+00:00",
+          "checkedResults": 28,
+          "position": null
+        },
+        {
+          "checkedAt": "2026-12-25T08:05:44+00:00",
+          "checkedResults": 27,
+          "position": null
+        }
+      ]
+    }
   }
 }

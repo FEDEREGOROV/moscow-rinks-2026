@@ -1,3 +1,5 @@
+import {mountRankHistory} from './rink-rank-history.js?v=1';
+
 const queries = ['катков', 'каток', 'каток катков', 'катков парк', 'каток москва'];
 const engines = [['yandex', 'Яндекс'], ['google', 'Google']];
 const rinks = [
@@ -23,7 +25,7 @@ async function read(url) {
   if (!data.queryResults || typeof data.queryResults !== 'object') {
     throw new Error('Не удалось прочитать замер.');
   }
-  return data.queryResults;
+  return data;
 }
 
 function measured(result) {
@@ -89,13 +91,30 @@ function position(result, venue) {
 
 function asModel() {
   const columns = queries.flatMap(query => engines.map(([engine, name]) => ({
-    query, engine, name, result:latest?.[query]?.[engine]
+    query, engine, name, result:latest?.queryResults?.[query]?.[engine]
   })));
   if (!columns.some(column => measured(column.result))) return null;
   return {
     columns,
     rows: rinks.map(([id, name]) => ({
-      name, positions: columns.map(({result}) => position(result, id))
+      id, name, positions: columns.map(({result}) => position(result, id))
+    })),
+    history: Object.fromEntries(queries.map(query => {
+      const points = columns.filter(column => column.query === query).flatMap(({engine, result}) => {
+        const archive = latest.history?.[query]?.[engine] ?? [];
+        const previous = [result?.previous, result].filter(measured).map(scan => ({
+          checkedAt:scan.checkedAt, checkedResults:scan.checkedResults, position:rankAt(scan, 'luzhniki') ?? null
+        }));
+        const unique = new Map();
+        for (const scan of [...archive, ...previous].filter(measured)) {
+          const at = Date.parse(scan.checkedAt);
+          const position = Number.isInteger(scan.position) && scan.position >= 1 && scan.position <= scan.checkedResults
+            ? scan.position : null;
+          unique.set(at, {id:engine + '-' + at, engine, at, checkedResults:scan.checkedResults, position});
+        }
+        return [...unique.values()];
+      });
+      return [query, points.sort((a, b) => a.at - b.at)];
     }))
   };
 }
@@ -124,9 +143,12 @@ export function mountSearchRanks(section) {
   const filters = section.querySelector('[data-rank-filter]');
   const table = section.querySelector('table');
   const body = table.tBodies[0];
+  const historyPanel = section.querySelector('#rink-rank-history');
+  const setHistory = mountRankHistory(historyPanel, queries, engines);
   const narrow = matchMedia('(max-width: 760px)');
   let selected = narrow.matches ? queries[0] : '';
   let selectedManually = false;
+  let historyButton;
   let model;
 
   for (const [value, label] of [['', 'Все запросы'], ...queries.map(query => [query, '«' + query + '»'])]) {
@@ -136,12 +158,18 @@ export function mountSearchRanks(section) {
     button.addEventListener('click', () => {
       selectedManually = true;
       selected = value;
-      render();
+      render(value || undefined);
     });
     filters.append(button);
   }
 
-  function render() {
+  function toggleHistory() {
+    historyPanel.hidden = !historyPanel.hidden;
+    historyButton.setAttribute('aria-expanded', String(!historyPanel.hidden));
+    if (!historyPanel.hidden) setHistory(model.history, selectedManually ? selected : undefined);
+  }
+
+  function render(preferredQuery) {
     if (!model) {
       status.textContent = 'Данные о позициях недоступны.';
       table.hidden = filters.hidden = true;
@@ -173,10 +201,25 @@ export function mountSearchRanks(section) {
       engineRow.append(header);
     }
     table.tHead.replaceChildren(groupRow, engineRow);
-    body.replaceChildren(...model.rows.map(({name, positions}) => {
+    const restoreFocus = document.activeElement === historyButton;
+    body.replaceChildren(...model.rows.map(({id, name, positions}) => {
       const row = element('tr');
-      const heading = element('th', name);
+      const heading = element('th');
       heading.scope = 'row';
+      if (id === 'luzhniki') {
+        historyButton = element('button', name, 'rink-rank-history-toggle');
+        historyButton.type = 'button';
+        historyButton.setAttribute('aria-controls', historyPanel.id);
+        historyButton.setAttribute('aria-expanded', String(!historyPanel.hidden));
+        historyButton.addEventListener('click', toggleHistory);
+        heading.append(historyButton);
+        row.classList.add('rink-rank-history-trigger');
+        row.addEventListener('click', event => {
+          if (!event.target.closest('button, a')) toggleHistory();
+        });
+      } else {
+        heading.textContent = name;
+      }
       row.append(heading);
       for (const column of columns) {
         const {text, place, link, trend} = positions[column.index];
@@ -206,6 +249,8 @@ export function mountSearchRanks(section) {
       return row;
     }));
     table.hidden = filters.hidden = false;
+    if (restoreFocus) historyButton.focus({preventScroll:true});
+    if (!historyPanel.hidden) setHistory(model.history, preferredQuery);
   }
 
   async function refresh() {

@@ -10,10 +10,10 @@
   <script src="access.js?v=6"></script>
   <script src="section-nav.js?v=16" defer></script>
   <link rel="stylesheet" href="styles.css?v=83">
-  <link rel="stylesheet" href="rinks-metrica.css?v=26">
+  <link rel="stylesheet" href="rinks-metrica.css?v=27">
   <link rel="stylesheet" href="report-download.css?v=1">
   <script src="report-download.js?v=1" defer></script>
-  <script src="rinks-metrica.js?v=34" defer></script>
+  <script src="rinks-metrica.js?v=35" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="rink-profiles.css?v=1">
   <link rel="stylesheet" href="report-heading.css?v=1">
@@ -65,6 +65,29 @@
           <tbody></tbody>
         </table>
       </div>
+      <section id="rink-rank-history" class="rink-rank-history" aria-labelledby="rink-rank-history-title" hidden>
+        <div class="rink-rank-history-heading">
+          <div>
+            <h3 id="rink-rank-history-title">Динамика позиций катка «Лужники»</h3>
+            <div class="rink-rank-history-legend" aria-label="Обозначения">
+              <span data-rank-engine="yandex">Яндекс</span>
+              <span data-rank-engine="google">Google</span>
+            </div>
+          </div>
+          <label>Запрос <select data-rank-history-query></select></label>
+        </div>
+        <div class="rink-rank-history-plot" data-rank-history-plot></div>
+        <p class="rink-rank-history-readout" data-rank-history-readout role="status"></p>
+        <details class="rink-rank-history-details">
+          <summary>Все сохранённые замеры</summary>
+          <div class="report-table-scroll" tabindex="0" role="region" aria-label="История позиций катка «Лужники»">
+            <table class="report-table rink-rank-history-table">
+              <thead><tr><th scope="col">Дата и время</th><th scope="col">Поисковик</th><th scope="col">Позиция</th></tr></thead>
+              <tbody data-rank-history-rows></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
     </section>
     <p id="metrica-status" class="metrica-status" role="status" aria-live="polite">Загрузка данных…</p>
     <section id="metrica-results" hidden aria-label="Показатели сайта катка">
