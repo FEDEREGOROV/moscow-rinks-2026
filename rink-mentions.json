@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T00:40:07Z",
+  "updatedAt": "2026-12-25T00:41:11Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -43093,6 +43093,23 @@
           "engagement": {
             "views": 22,
             "reactions": 1
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-32123991_174491",
+          "date": "2026-12-24T22:04:00+03:00",
+          "source": "МЧС России · VK @mchs__russia",
+          "sentiment": "positive",
+          "id": "b8ab7a9b4329950f6f28",
+          "title": "На Красной площади состоялся традиционный хоккейный матч между спасательными ведомствами России и Беларуси 24 декабря, в преддверии Дня спасателя Российской Федерации, на Красной площади состоялся традиционный хоккейный …",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/mchs__russia",
+          "engagement": {
+            "views": 7773,
+            "reactions": 28,
+            "forwards": 7,
+            "comments": 0
           }
         },
         {
