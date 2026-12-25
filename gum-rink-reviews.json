@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "D3DlrF7yGtQFeKYoNfmTbn3E8xEsTFIp",
+      "rating": 5,
+      "date": "2026-12-25T17:35:07.244000+00:00",
+      "author": "Мария Родевальд",
+      "text": "Всё шикарно",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "4SUDjZnYLSutKRAO_jfV6LqaF9_BOOjX",
       "rating": 5,
       "date": "2026-12-25T14:46:34.215000+00:00",
@@ -435,18 +444,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-25T17:54:50+00:00"
+      "checkedAt": "2026-12-25T21:02:50+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-25T17:54:54+00:00"
+      "checkedAt": "2026-12-25T21:02:53+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 3889,
-    "checkedAt": "2026-12-25T17:54:54+00:00",
-    "change": 2
+    "checkedAt": "2026-12-25T21:02:53+00:00",
+    "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-25T21:02:50+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-25T21:02:53+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 3889,
+        "checkedAt": "2026-12-25T21:02:54+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

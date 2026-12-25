@@ -2,6 +2,24 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "TF1H_Bamw6ZXzUS1G4Nud0oXzK0EIC",
+      "rating": 3,
+      "date": "2026-12-25T19:01:05.001000+00:00",
+      "author": "Христина Трофимова",
+      "text": "Три звёзды за лёд. Подруге попались в прокат коньки, которые были плохо заточены. \n\nСам по себе каток большой и в хорошем месте, павильоны сделали удобные и со всеми условиями. Но лёд мог бы быть и получше.",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "Nk1gTncSPMTdtKOk6HuOgri-X06u_YLa",
+      "rating": 3,
+      "date": "2026-12-25T18:01:37.023000+00:00",
+      "author": "Дарья Д.",
+      "text": "Прекрасные ощущения от атмосферы и украшений, НО!\n- коньки действительно атас: жесткие, при этом стопу не держат, большемерят на 1/2, ноги жутко болели \n- лед…. Бугры, рытвины, глубокие порезы… везде:(",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "YJ7YEMMgc98l2UD-nRWnNISYO0Gqgxk",
       "rating": 4,
       "date": "2026-12-24T21:55:33.768000+00:00",
@@ -1407,18 +1425,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-25T17:54:33+00:00"
+      "checkedAt": "2026-12-25T21:02:33+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-25T17:54:35+00:00"
+      "checkedAt": "2026-12-25T21:02:36+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 2678,
-    "checkedAt": "2026-12-25T17:54:35+00:00",
-    "change": 4
+    "checkedAt": "2026-12-25T21:02:36+00:00",
+    "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 2,
+        "added": 2,
+        "checkedAt": "2026-12-25T21:02:33+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 2,
+        "added": 0,
+        "checkedAt": "2026-12-25T21:02:36+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 2678,
+        "checkedAt": "2026-12-25T21:02:36+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

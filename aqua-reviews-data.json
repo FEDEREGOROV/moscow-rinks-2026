@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "0BBgT-liqJhBqmrdJGUinkY8ox0uiUJ",
+      "rating": 5,
+      "date": "2026-12-25T16:21:34.074000+00:00",
+      "author": "Анна С.",
+      "text": "Впечатления: самые позитивные\nБыли утром в будний день поначалу почти и не было людей, потлм среднее количество, к 14ч появились заметные очереди на горках.  \nТемпература воды в бассейнах комфортная, температура воздуха комфортная. \nБани отличные, очень понравились бассейны с выходом на улицу ( у них разная температура воды). \n4часа было впритык, хотелось ещё там почилить 😍\nПойдем ещё, но только в будни утром.",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "6IGG6kRlUXMkMgs61vYsjYMYi_gLZT",
       "rating": 5,
       "date": "2026-12-25T13:10:51.008000+00:00",
@@ -20420,15 +20429,46 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-25T17:53:34+00:00"
+      "checkedAt": "2026-12-25T21:01:36+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 18323,
-    "checkedAt": "2026-12-25T17:53:34+00:00",
-    "change": 3
+    "checkedAt": "2026-12-25T21:01:36+00:00",
+    "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-25T21:01:36+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "schedule",
+        "checkedAt": "2026-12-25T21:01:36+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 18323,
+        "checkedAt": "2026-12-25T21:01:37+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-25T21:01:56+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
