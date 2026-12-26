@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "cWPTJTnL9v3HKFaR_GED0zI1OaNvf7",
+      "rating": 5,
+      "date": "2026-12-26T17:03:53.425000+00:00",
+      "author": "Александр Александр",
+      "text": "Отличное место",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "5nj9-vZhgomfoDuSidSfH2bzLlqPG2",
       "rating": 5,
       "date": "2026-12-26T02:24:52.980000+00:00",
@@ -453,18 +462,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-26T17:05:03+00:00"
+      "checkedAt": "2026-12-26T19:51:57+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-26T17:05:06+00:00"
+      "checkedAt": "2026-12-26T19:52:01+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 3891,
-    "checkedAt": "2026-12-26T17:05:06+00:00",
-    "change": 2
+    "checkedAt": "2026-12-26T19:52:01+00:00",
+    "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-26T19:51:57+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 8,
+        "added": 0,
+        "checkedAt": "2026-12-26T19:52:01+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 3891,
+        "checkedAt": "2026-12-26T19:52:01+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

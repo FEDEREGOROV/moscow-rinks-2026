@@ -6,7 +6,7 @@
       "rating": 5,
       "date": "2026-12-26T04:35:14.441871+00:00",
       "author": "Andy Gorsia",
-      "text": "Лучший каток в Москве имхо\n💜💙🔥",
+      "text": "Лучший! Билеты от 300₽, удобные камеры хранения, море уникальных точек интереса (арт-объектов 15 насчитал), огромная площадь и множество маленьких дорожек, супер обзор на вороб горы, 3 туалета для всех 🧍‍♂️🧍‍♀️👨‍🦽, кафе+фастфуд, пункт чекапа",
       "url": "https://2gis.ru/moscow/firm/70000001109847197/tab/reviews"
     },
     {
@@ -6021,18 +6021,43 @@
   ],
   "yandexWidget": {
     "reviewCount": 634,
-    "checkedAt": "2026-12-26T17:03:42+00:00",
-    "change": 1
+    "checkedAt": "2026-12-26T19:50:25+00:00",
+    "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-26T17:03:39+00:00"
+      "checkedAt": "2026-12-26T19:50:22+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-26T17:03:42+00:00"
+      "checkedAt": "2026-12-26T19:50:25+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-26T19:50:22+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 6,
+        "added": 0,
+        "checkedAt": "2026-12-26T19:50:25+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 634,
+        "checkedAt": "2026-12-26T19:50:26+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
