@@ -1,6 +1,24 @@
 {
   "reviews": [
     {
+      "provider": "2gis",
+      "review_id": "333794285",
+      "rating": 5,
+      "date": "2026-12-26T04:35:14.441871+00:00",
+      "author": "Andy Gorsia",
+      "text": "Лучший каток в Москве имхо\n💜💙🔥",
+      "url": "https://2gis.ru/moscow/firm/70000001109847197/tab/reviews"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "E2DYsl5tzRXROPuQCol069WLllbmle-",
+      "rating": 3,
+      "date": "2026-12-25T19:05:03.282000+00:00",
+      "author": "Александр Соломатин",
+      "text": "Красивое световое шоу, музыка, \n———  большой минус коньки не точенные , лавочек где посидеть попить глинтвейн только одна. Охрана не контролирует нарушителей который едут навстречу. В будни кафе на катке не работают .",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
       "provider": "yandex",
       "review_id": "azTHBgQopKe1EMRR6goaQrznt-Ym7G",
       "rating": 5,
@@ -6002,19 +6020,44 @@
     }
   ],
   "yandexWidget": {
-    "reviewCount": 633,
-    "checkedAt": "2026-12-25T21:01:30+00:00",
-    "change": 0
+    "reviewCount": 634,
+    "checkedAt": "2026-12-26T17:03:42+00:00",
+    "change": 1
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-25T21:01:28+00:00"
+      "checkedAt": "2026-12-26T17:03:39+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-25T21:01:30+00:00"
+      "checkedAt": "2026-12-26T17:03:42+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-26T17:03:39+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 6,
+        "added": 1,
+        "checkedAt": "2026-12-26T17:03:42+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 634,
+        "checkedAt": "2026-12-26T17:03:43+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

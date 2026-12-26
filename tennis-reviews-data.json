@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "0e-AI2t6vcCe5KaQKBJX14P8R7O7C2",
+      "rating": 5,
+      "date": "2026-12-26T08:28:41.370000+00:00",
+      "author": "Марат Набиуллин",
+      "text": "Стильно",
+      "url": "https://yandex.ru/maps/org/dvorets_tennisa_luzhniki/2495166648/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "hhkNPcO_Qak7ucj8_0T64g6n0qVSh-C1",
       "rating": 1,
       "date": "2026-12-22T19:05:47.952000+00:00",
@@ -5337,18 +5346,41 @@
   ],
   "yandexWidget": {
     "reviewCount": 513,
-    "checkedAt": "2026-12-25T21:02:23+00:00",
+    "checkedAt": "2026-12-26T17:04:34+00:00",
     "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-25T21:02:23+00:00"
+      "checkedAt": "2026-12-26T17:04:34+00:00"
     },
     "2gis": {
       "checkedAt": "2026-12-15T10:39:36+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-26T17:04:34+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "recovery",
+        "checkedAt": "2026-12-26T17:04:34+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 513,
+        "checkedAt": "2026-12-26T17:04:35+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

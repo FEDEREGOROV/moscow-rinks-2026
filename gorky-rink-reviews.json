@@ -2,6 +2,24 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "1PbUmNj4yxCt2OEqtk0284D5_88je_gY",
+      "rating": 1,
+      "date": "2026-12-26T13:02:09.243000+00:00",
+      "author": "Евдокимова Лидия",
+      "text": "Хочу сказать, что на котке очень красиво, довольно тепло чем с улицы, но приходите со своими коньками потслу что если вы чувствительны то коньки на прокат вам точно не подойдут и день испортится из-за ужасной боли в ногах, коньки сделаны полностью из тяжёлого пластика и с ними неудобно кататься вообще",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "UEH_s1a_swYdAKrFFjDkFU6dWpyUS-m-",
+      "rating": 1,
+      "date": "2026-12-25T19:16:14.429000+00:00",
+      "author": "Макс Беликов",
+      "text": "Качество льда ужасное, но если на своих коньках еще терпимо, то на прокатных ты себе только больше вреда нанесешь, заплатив за билет 1600 и еще за коньки 800. Еще в качестве жирного минуса отмечу, что в женском туалете нет крючков для сумок и их некуда деть, на ручку тоже не вариант. В общем жалею, что потратила деньги, а на сайте даже не указано, как выполнить возврат билетов. Больше сюда не будем ходить.",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "TF1H_Bamw6ZXzUS1G4Nud0oXzK0EIC",
       "rating": 3,
       "date": "2026-12-25T19:01:05.001000+00:00",
@@ -1425,18 +1443,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-25T21:02:33+00:00"
+      "checkedAt": "2026-12-26T17:04:45+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-25T21:02:36+00:00"
+      "checkedAt": "2026-12-26T17:04:47+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 2678,
-    "checkedAt": "2026-12-25T21:02:36+00:00",
-    "change": 0
+    "reviewCount": 2681,
+    "checkedAt": "2026-12-26T17:04:47+00:00",
+    "change": 3
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 2,
+        "checkedAt": "2026-12-26T17:04:45+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 0,
+        "checkedAt": "2026-12-26T17:04:47+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 2681,
+        "checkedAt": "2026-12-26T17:04:48+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
