@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "TlYO44w2A58ax12QMzhpuE97iuF-xo",
+      "rating": 2,
+      "date": "2026-12-27T16:32:25.630000+00:00",
+      "author": "никита т.",
+      "text": "В этом году не очень интересный",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "KBUAnaX8gDiOZoKgnzGN2RKTM4ENGyGQm",
       "rating": 1,
       "date": "2026-12-27T15:20:25.124000+00:00",
@@ -1497,18 +1506,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-27T17:06:01+00:00"
+      "checkedAt": "2026-12-27T20:18:23+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-27T17:06:03+00:00"
+      "checkedAt": "2026-12-27T20:18:25+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 2685,
-    "checkedAt": "2026-12-27T17:06:03+00:00",
-    "change": 4
+    "reviewCount": 2686,
+    "checkedAt": "2026-12-27T20:18:25+00:00",
+    "change": 1
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-27T20:18:23+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 2,
+        "added": 0,
+        "checkedAt": "2026-12-27T20:18:25+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 2686,
+        "checkedAt": "2026-12-27T20:18:26+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

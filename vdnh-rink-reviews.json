@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "07tOehCpG6WQ5ukqXpjkjRmhr3lgrWi",
+      "rating": 5,
+      "date": "2026-12-27T15:58:20.291000+00:00",
+      "author": "Ilona Malysheva",
+      "text": "Замечательный каток, море эмоций, 3 часа пролетели незаметно 💫💛",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "NS9unY9k_FkP9hFIs0cAjPR7ivEYp1S",
       "rating": 5,
       "date": "2026-12-27T13:54:35.744000+00:00",
@@ -1083,18 +1092,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-27T17:06:10+00:00"
+      "checkedAt": "2026-12-27T20:18:31+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-27T17:06:13+00:00"
+      "checkedAt": "2026-12-27T20:18:35+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 8058,
-    "checkedAt": "2026-12-27T17:06:13+00:00",
-    "change": 6
+    "checkedAt": "2026-12-27T20:18:35+00:00",
+    "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-27T20:18:31+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-27T20:18:35+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 8058,
+        "checkedAt": "2026-12-27T20:18:36+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

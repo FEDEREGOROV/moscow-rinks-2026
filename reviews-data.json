@@ -6030,18 +6030,43 @@
   ],
   "yandexWidget": {
     "reviewCount": 634,
-    "checkedAt": "2026-12-27T17:04:46+00:00",
+    "checkedAt": "2026-12-27T20:17:17+00:00",
     "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-27T17:04:43+00:00"
+      "checkedAt": "2026-12-27T20:17:15+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-27T17:04:46+00:00"
+      "checkedAt": "2026-12-27T20:17:17+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-27T20:17:15+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-27T20:17:17+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 634,
+        "checkedAt": "2026-12-27T20:17:18+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
