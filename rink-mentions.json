@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T11:26:40Z",
+  "updatedAt": "2026-12-27T13:16:16Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -17784,6 +17784,17 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5SejI3TndsTk16UGNXZG1memQyZ045ck5FOFNrT1l6QWRadDgwYmgtX3VzblV1eEtnM1FDTGJia0s1bDkwY0tsRGJvOERmN2E1UG9HMW52d1o0RGk3M1pwQ2xzTkNGUGdfVkIw?oc=5",
+          "date": "2026-12-27T14:07:56+03:00",
+          "source": "Newsroom24",
+          "sentiment": "neutral",
+          "id": "59a3ad3a545cd5023189",
+          "title": "В Москве на катке Парка Горького пять актёров играют аудиоспектакль",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://newsroom24.ru"
+        },
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9lT2RGSlVVMUhueFlGNm1KX2ZEd1VsV0lYV2Q5LS1fbUdadno0akNnVTJ1RHVxM0M1RHZZejlTcy1MMWRHeGFxZHFCcXNDYlFr?oc=5",
           "date": "2026-12-27T14:01:03+03:00",
@@ -45069,6 +45080,17 @@
           }
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE02NFNQMXAtMlFuaTZrSE9zTHB1Q2NQc1BFXzFpNWtSYnY5QTN5RVp2Qm5qN0hWajhtYy1HdXRwY2h1OThVb1p3emwtdzh6ek9jMTNKalZuQmFjTEdaa18yZHhzY1F1azQ?oc=5",
+          "date": "2026-11-29T18:22:05+03:00",
+          "source": "Независимая газета",
+          "sentiment": "neutral",
+          "id": "881f9005b44855b5c617",
+          "title": "Три футбольных поля льда: на ВДНХ открылся самый большой каток Москвы",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.ng.ru"
+        },
+        {
           "url": "https://t.me/vdnh_moscow/24542",
           "date": "2026-11-29T16:31:38+03:00",
           "source": "ВДНХ · Telegram",
@@ -45136,17 +45158,6 @@
             "forwards": 1,
             "comments": 0
           }
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE02NFNQMXAtMlFuaTZrSE9zTHB1Q2NQc1BFXzFpNWtSYnY5QTN5RVp2Qm5qN0hWajhtYy1HdXRwY2h1OThVb1p3emwtdzh6ek9jMTNKalZuQmFjTEdaa18yZHhzY1F1azQ?oc=5",
-          "date": "2026-11-29T11:00:00+03:00",
-          "source": "Независимая газета",
-          "sentiment": "neutral",
-          "id": "881f9005b44855b5c617",
-          "title": "Три футбольных поля льда: на ВДНХ открылся самый большой каток Москвы",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://www.ng.ru"
         },
         {
           "url": "https://t.me/vdnh_moscow/24535",
