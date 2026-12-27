@@ -1,6 +1,20 @@
 {
   "searches": [
     {
+      "checkedAt": "2026-12-27T23:05:51+00:00",
+      "from": "2026-12-22",
+      "date": "2026-12-28",
+      "keywords": 55,
+      "profilesChecked": 40,
+      "profilesSelected": 40,
+      "matchedNewPosts": 10,
+      "addedPosts": 6,
+      "hashtagRunStatus": "SUCCEEDED",
+      "keywordRunStatus": "SUCCEEDED",
+      "reelsRunStatus": "SUCCEEDED",
+      "limitedCoverage": true
+    },
+    {
       "checkedAt": "2026-12-26T22:02:17+00:00",
       "from": "2026-12-21",
       "date": "2026-12-27",
@@ -180,17 +194,6 @@
       "hashtagRunStatus": "SUCCEEDED",
       "keywordRunStatus": "SUCCEEDED",
       "reelsRunStatus": "SUCCEEDED",
-      "limitedCoverage": true
-    },
-    {
-      "checkedAt": "2026-12-16T12:03:43+00:00",
-      "from": "2026-12-10",
-      "date": "2026-12-16",
-      "keywords": 49,
-      "matchedNewPosts": 3,
-      "addedPosts": 3,
-      "hashtagRunStatus": "SUCCEEDED",
-      "keywordRunStatus": "SUCCEEDED",
       "limitedCoverage": true
     }
   ]
