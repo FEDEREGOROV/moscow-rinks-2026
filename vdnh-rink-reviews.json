@@ -2,6 +2,24 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "NS9unY9k_FkP9hFIs0cAjPR7ivEYp1S",
+      "rating": 5,
+      "date": "2026-12-27T13:54:35.744000+00:00",
+      "author": "Ihtiyar4ik",
+      "text": "Лучший каток",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "o7blpxuXBhFiVwQ4EUkuE3lzo8aaQoBP",
+      "rating": 5,
+      "date": "2026-12-26T22:24:59.888000+00:00",
+      "author": "Георгий",
+      "text": "Думал, куда можно сходить, прогуляться с подругой, по итогу выбрал каток на ВДНХ и знаете что, остался полностью доволен этим решением, замечательное место невероятный вид, когда катаешься, сделали много классных фоток, всем рекомендую!",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "EA8TOH0nkRHWBE3BpoOjU0wOuTn4Nc",
       "rating": 5,
       "date": "2026-12-26T17:33:45.216000+00:00",
@@ -1065,18 +1083,43 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-26T19:51:46+00:00"
+      "checkedAt": "2026-12-27T17:06:10+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-26T19:51:50+00:00"
+      "checkedAt": "2026-12-27T17:06:13+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 8052,
-    "checkedAt": "2026-12-26T19:51:50+00:00",
-    "change": 0
+    "reviewCount": 8058,
+    "checkedAt": "2026-12-27T17:06:13+00:00",
+    "change": 6
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 2,
+        "checkedAt": "2026-12-27T17:06:10+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-27T17:06:13+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 8058,
+        "checkedAt": "2026-12-27T17:06:14+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
