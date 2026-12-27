@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T16:24:55Z",
+  "updatedAt": "2026-12-27T19:00:00Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -777,7 +777,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE80cVdKOGN2SEI0Vk1sNm1JNjkwcGJvWGFhR3dQOTIyNDl4eHJOUHowRXp1bGk0VWZibHVoSWdqS09TR3NkQkNlSTUwc2tCUTlS?oc=5",
           "date": "2026-12-24T13:40:08+03:00",
-          "source": "Официальный сайт Мэра Москвы",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "1f9170c831532b752e67",
           "title": "На мультимедийном катке «Лужники» пройдут творческие мастер-классы для детей и взрослых",
@@ -43091,7 +43091,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5rYkhlZk5mZGpoZWg5dFBtSWpNeDlUQU1XZ1d3aklkejFQRVU1Ykxsb1VEaVhoMzRaclFielR0MDRkVXlLVUVBTjh3UDNqUG5o?oc=5",
           "date": "2026-12-08T11:00:00+03:00",
-          "source": "Официальный сайт Мэра Москвы",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "6a30dc672aac2d36d1a3",
           "title": "Посетителей ВДНХ приглашают покататься на коньках после полуночи / Новости города / Сайт Москвы",
@@ -45080,17 +45080,6 @@
           }
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE02NFNQMXAtMlFuaTZrSE9zTHB1Q2NQc1BFXzFpNWtSYnY5QTN5RVp2Qm5qN0hWajhtYy1HdXRwY2h1OThVb1p3emwtdzh6ek9jMTNKalZuQmFjTEdaa18yZHhzY1F1azQ?oc=5",
-          "date": "2026-11-29T18:22:05+03:00",
-          "source": "Независимая газета",
-          "sentiment": "neutral",
-          "id": "881f9005b44855b5c617",
-          "title": "Три футбольных поля льда: на ВДНХ открылся самый большой каток Москвы",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://www.ng.ru"
-        },
-        {
           "url": "https://t.me/vdnh_moscow/24542",
           "date": "2026-11-29T16:31:38+03:00",
           "source": "ВДНХ · Telegram",
@@ -45158,6 +45147,17 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://checheninfo.ru"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE02NFNQMXAtMlFuaTZrSE9zTHB1Q2NQc1BFXzFpNWtSYnY5QTN5RVp2Qm5qN0hWajhtYy1HdXRwY2h1OThVb1p3emwtdzh6ek9jMTNKalZuQmFjTEdaa18yZHhzY1F1azQ?oc=5",
+          "date": "2026-11-29T11:00:00+03:00",
+          "source": "Независимая газета",
+          "sentiment": "neutral",
+          "id": "881f9005b44855b5c617",
+          "title": "Три футбольных поля льда: на ВДНХ открылся самый большой каток Москвы",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.ng.ru"
         },
         {
           "url": "https://t.me/vdnh_moscow/24535",
@@ -45925,6 +45925,17 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9yLXRGSTQwWkNDVjRaTjhFYUpiQ0pQOEk0ek16a2pmNUQ3OXVHUGo1SkNpVld2bkJlNFVIOVRlQ05uWkF2UnRJeVU4RlVRUmhSVVgzT3dmQmNvMG5FN2N3SjlfeFNiYW8?oc=5",
+          "date": "2026-12-27T13:27:47+03:00",
+          "source": "MSK1.RU",
+          "sentiment": "neutral",
+          "id": "94970af7a2730711f0d1",
+          "title": "ГУМ-каток на Красной площади отменил бесплатные сеансы",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://msk1.ru"
+        },
         {
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBOMEkyUTAyRmpHVnFkWkZyVldXUnJGbGV3TEJXUy1sTUZuRGNONXlVTlJqZlNpMkpSaEVOdjh0ZDJTNWx0cXBQOUIwTUlaRTFoLU9xVWRSSmk1SVk?oc=5",
           "date": "2026-12-27T13:27:47+03:00",
