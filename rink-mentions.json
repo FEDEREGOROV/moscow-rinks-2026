@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T13:34:47Z",
+  "updatedAt": "2026-12-27T16:07:22Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -32633,7 +32633,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9RSlpXbFpQWjFWNmdjNk1rb2hQV1padkhxeXBoZGxlSG1kM2ZTSnptcUNYa29xUWE3S2t2Rm5Odkh0ampnVXg1eF9DVWhiclE?oc=5",
           "date": "2026-12-04T11:00:00+03:00",
-          "source": "Официальный сайт Мэра Москвы",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "61f4d5cf81ac294695e1",
           "title": "Открытие катка в Парке Горького / Фото / Общее / Сайт Москвы",
@@ -41854,17 +41854,6 @@
           }
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FX2drVkRiMjRETUROUXdIYW1KNHlxSEtyYi1RNlVTVFBJazIxekRQZjBhaHhUaV9pd1hqM0RNalJUQWwtS1FnS0pjOGtHYlhK?oc=5",
-          "date": "2026-12-09T12:02:02+03:00",
-          "source": "Официальный сайт Мэра Москвы",
-          "sentiment": "neutral",
-          "id": "99a9e97f55aa46347836",
-          "title": "«Зима в Москве» на катке ВДНХ: что нового подготовили для посетителей",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://www.mos.ru"
-        },
-        {
           "url": "https://t.me/kudaty_moscow/3659",
           "date": "2026-12-09T12:00:58+03:00",
           "source": "Куда ты, Москва? · Telegram @kudaty_moscow",
@@ -41878,6 +41867,17 @@
             "views": 5160,
             "reactions": 14
           }
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FX2drVkRiMjRETUROUXdIYW1KNHlxSEtyYi1RNlVTVFBJazIxekRQZjBhaHhUaV9pd1hqM0RNalJUQWwtS1FnS0pjOGtHYlhK?oc=5",
+          "date": "2026-12-09T11:00:00+03:00",
+          "source": "mos.ru",
+          "sentiment": "neutral",
+          "id": "99a9e97f55aa46347836",
+          "title": "«Зима в Москве» на катке ВДНХ: что нового подготовили для посетителей",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.mos.ru"
         },
         {
           "url": "https://t.me/msc360/8017",
@@ -45117,17 +45117,6 @@
           "sourceUrl": "https://vk.ru"
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQV2NkeTdCV01NamN2ZzNkem92TFlpYmpuVkxxRk1rRkh3NGVnU3pIcHdjQzJDXzZGZEs2VkJRS2FKcWs2S3R5c3VvTG43Wmk5V0hQTEV6Z3Zvcml1ZVppaWNELVlpc3B0ckoxLUMxdWpVeHVRSjRkeUZLZ3FTeEJoX0s3ektwb3h4UDZjWFNLS1VuZlJiSHhBaV9RbXRtRG8?oc=5",
-          "date": "2026-11-29T12:00:28+03:00",
-          "source": "ИА Чеченинфо",
-          "sentiment": "neutral",
-          "id": "bdb7849bb6ffa7563c06",
-          "title": "Открытие катка на ВДНХ: как прошло одно из главных событий зимы?",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://checheninfo.ru"
-        },
-        {
           "url": "https://t.me/moscowlova/11329",
           "date": "2026-11-29T11:37:33+03:00",
           "source": "Москва.лова · Telegram @moscowlova",
@@ -45158,6 +45147,17 @@
             "forwards": 1,
             "comments": 0
           }
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQV2NkeTdCV01NamN2ZzNkem92TFlpYmpuVkxxRk1rRkh3NGVnU3pIcHdjQzJDXzZGZEs2VkJRS2FKcWs2S3R5c3VvTG43Wmk5V0hQTEV6Z3Zvcml1ZVppaWNELVlpc3B0ckoxLUMxdWpVeHVRSjRkeUZLZ3FTeEJoX0s3ektwb3h4UDZjWFNLS1VuZlJiSHhBaV9RbXRtRG8?oc=5",
+          "date": "2026-11-29T11:00:00+03:00",
+          "source": "ИА Чеченинфо",
+          "sentiment": "neutral",
+          "id": "bdb7849bb6ffa7563c06",
+          "title": "Открытие катка на ВДНХ: как прошло одно из главных событий зимы?",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://checheninfo.ru"
         },
         {
           "url": "https://t.me/vdnh_moscow/24535",
