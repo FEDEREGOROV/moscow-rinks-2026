@@ -1399,6 +1399,19 @@
     return body.data;
   }
 
+  async function getPublishedSnapshot(address) {
+    const snapshot = await getJson(address, {}, 10000);
+    if (snapshot?.sourcesFile !== 'news-data-sources.json') return snapshot;
+    const dataUrl = new URL(address, location.href);
+    const sourceUrl = new URL(snapshot.sourcesFile, dataUrl);
+    sourceUrl.search = dataUrl.search;
+    const statuses = await getJson(sourceUrl, {}, 10000);
+    if (statuses?.updatedAt !== snapshot.updatedAt || !Array.isArray(statuses.sources)) {
+      throw new Error('Выгрузки новостей и источников относятся к разным сборам');
+    }
+    return {...snapshot, sources: statuses.sources};
+  }
+
   async function getPublished() {
     const now = Date.now();
     const versionUrl = new URL(remoteVersion);
@@ -1410,12 +1423,12 @@
     const local = `news-data.json?t=${version}`;
 
     if (Number.isFinite(versionTime)) {
-      const snapshot = await getJson(`${remote}?t=${version}`, {}, 10000).catch(() => null);
+      const snapshot = await getPublishedSnapshot(`${remote}?t=${version}`).catch(() => null);
       if (isNewsSnapshot(snapshot) && Date.parse(snapshot.updatedAt) >= versionTime) return snapshot;
     }
     const results = await Promise.allSettled([
-      getJson(local, {}, 10000),
-      getJson(`${remote}?t=${version}`, {}, 10000)
+      getPublishedSnapshot(local),
+      getPublishedSnapshot(`${remote}?t=${version}`)
     ]);
     let latest = null;
     for (const result of results) {

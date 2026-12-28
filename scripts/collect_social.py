@@ -270,7 +270,11 @@ def seed_vk_history(accounts):
             continue
         days.add(day)
         snapshot = json.loads(subprocess.check_output(["git", "show", f"{sha}:news-data.json"], cwd=ROOT))
-        for source in snapshot.get("sources", []):
+        source_snapshot = snapshot
+        if snapshot.get("sourcesFile") == "news-data-sources.json":
+            source_snapshot = json.loads(subprocess.check_output(
+                ["git", "show", f"{sha}:news-data-sources.json"], cwd=ROOT))
+        for source in source_snapshot.get("sources", []):
             if source.get("url") not in by_url or not source.get("ok"):
                 continue
             audience = source.get("audience", {})

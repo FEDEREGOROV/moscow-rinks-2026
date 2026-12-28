@@ -5,12 +5,13 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+import zlib
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS collection_run (
     started_at TEXT PRIMARY KEY,
@@ -64,9 +65,17 @@ CREATE TABLE IF NOT EXISTS source (
 SOURCE_CORE = {"url", "name", "type", "checkedAt", "ok", "count"}
 
 
+def pack_title(title: str) -> str | bytes:
+    encoded = title.encode("utf-8")
+    if len(encoded) < 256:
+        return title
+    compressed = zlib.compress(encoded)
+    return compressed if len(compressed) < len(encoded) else title
+
+
 def open_readonly(path: Path) -> sqlite3.Connection:
     connection = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
-    if connection.execute("PRAGMA user_version").fetchone()[0] not in (1, 2, 3, SCHEMA_VERSION):
+    if connection.execute("PRAGMA user_version").fetchone()[0] not in (1, 2, 3, 4, SCHEMA_VERSION):
         connection.close()
         raise ValueError("Неизвестная версия базы новостей")
     return connection
@@ -84,6 +93,8 @@ def read_snapshot(connection: sqlite3.Connection) -> dict:
     publications = {}
     for row in connection.execute("SELECT * FROM publication ORDER BY published_at DESC, id"):
         article_id, url, title, publisher, publisher_url, published, via, tone, engagement, modified = row
+        if isinstance(title, bytes):
+            title = zlib.decompress(title).decode("utf-8")
         article = {"id": article_id, "title": title, "url": url, "source": publisher, "sourceUrl": publisher_url,
                    "publishedAt": published, "via": via, "sentiment": tone}
         if engagement is not None:
@@ -120,7 +131,15 @@ def load_snapshot(database: Path, export: Path) -> dict:
         with closing(open_readonly(database)) as connection:
             return read_snapshot(connection)
     if export.exists():
-        return json.loads(export.read_text(encoding="utf-8"))
+        snapshot = json.loads(export.read_text(encoding="utf-8"))
+        sources = export.with_name(export.stem + "-sources.json")
+        if snapshot.get("sourcesFile") == sources.name:
+            statuses = json.loads(sources.read_text(encoding="utf-8"))
+            if statuses["updatedAt"] != snapshot["updatedAt"]:
+                raise ValueError("Выгрузки новостей и источников относятся к разным сборам")
+            snapshot["sources"] = statuses["sources"]
+            snapshot.pop("sourcesFile")
+        return snapshot
     return {"feeds": {}, "sources": []}
 
 
@@ -143,7 +162,7 @@ def replace_snapshot(connection: sqlite3.Connection, snapshot: dict, finished_at
     connection.executemany("INSERT INTO topic VALUES (?, ?)",
                            ((topic, index) for index, topic in enumerate(feeds)))
     connection.executemany("INSERT INTO publication VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (
-        (article["id"], article["url"], article["title"], article["source"], article.get("sourceUrl"),
+        (article["id"], article["url"], pack_title(article["title"]), article["source"], article.get("sourceUrl"),
          article["publishedAt"], article["via"], article["sentiment"],
          json.dumps(article["engagement"], ensure_ascii=False) if "engagement" in article else None,
          article.get("sourceModifiedAt"))
@@ -180,11 +199,13 @@ def replace_snapshot(connection: sqlite3.Connection, snapshot: dict, finished_at
     ))
 
 
-def save_snapshot(database: Path, export: Path, snapshot: dict, finished_at: str) -> None:
+def save_snapshot(database: Path, export: Path, snapshot: dict, finished_at: str, *, split_sources: bool = False) -> None:
     database.parent.mkdir(parents=True, exist_ok=True)
+    source_export = export.with_name(export.stem + "-sources.json")
     with TemporaryDirectory(dir=database.parent) as directory:
         staged_database = Path(directory) / database.name
         staged_export = Path(directory) / export.name
+        staged_sources = Path(directory) / source_export.name
         with closing(sqlite3.connect(staged_database)) as connection:
             connection.execute("PRAGMA foreign_keys = ON")
             if database.exists():
@@ -196,11 +217,20 @@ def save_snapshot(database: Path, export: Path, snapshot: dict, finished_at: str
             connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
             with connection:
                 replace_snapshot(connection, snapshot, finished_at)
+            if staged_database.stat().st_size >= 95 * 1024 * 1024:
+                connection.execute("VACUUM")
             if connection.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
                 raise ValueError("Проверка целостности SQLite не пройдена")
             if connection.execute("PRAGMA foreign_key_check").fetchone() is not None:
                 raise ValueError("В базе есть разорванные связи")
             data = read_snapshot(connection)
+            if split_sources:
+                statuses = {"updatedAt": data["updatedAt"], "sources": data.pop("sources")}
+                staged_sources.write_text(json.dumps(statuses, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                          encoding="utf-8")
+                data["sourcesFile"] = source_export.name
             staged_export.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         os.replace(staged_database, database)
+        if split_sources:
+            os.replace(staged_sources, source_export)
         os.replace(staged_export, export)

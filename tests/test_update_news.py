@@ -3,7 +3,7 @@ import json
 import sqlite3
 import sys
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from http.client import IncompleteRead
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -150,7 +150,7 @@ class NewsFeedTest(unittest.TestCase):
                 return batch, [telegram, vk]
 
             with (
-                patch.multiple(news, DATABASE=db, OUTPUT=export, MAX_CATALOG=[], PUBLISHER_FEEDS=(),
+                patch.multiple(news, DATABASE=db, OUTPUT=export, MAX_CATALOG=[], TELEGRAM_CATALOG=[], VK_CATALOG=[], PUBLISHER_FEEDS=(),
                                ADDITIONAL_PUBLISHERS=(), TELEGRAM_CHANNELS=(("Канал", "first"),),
                                VK_COMMUNITIES=(("VK", "other"),)),
                 patch.object(news, "collect", side_effect=collect),
@@ -313,11 +313,12 @@ class NewsFeedTest(unittest.TestCase):
         for channels in catalogs:
             self.assertTrue(channels)
             self.assertEqual(len({handle.casefold() for _, handle in channels}), len(channels))
-        telegram = news.TELEGRAM_CATALOG
+        telegram = [row for row in news.TELEGRAM_CATALOG if "verifiedAt" in row]
+        vk = [row for row in news.VK_CATALOG if "verifiedAt" in row]
         self.assertEqual(len({row["channelId"] for row in telegram}), len(telegram))
         self.assertTrue(all(row["channelId"] > 0 and row["verifiedAt"] for row in telegram))
-        self.assertEqual(len(set(news.VK_GROUP_IDS.values())), len(news.VK_CATALOG))
-        self.assertTrue(all(row["groupId"] > 0 and row["verifiedAt"] for row in news.VK_CATALOG))
+        self.assertEqual(len(set(news.VK_GROUP_IDS.values())), len(news.VK_GROUP_IDS))
+        self.assertTrue(all(row["groupId"] > 0 and row["verifiedAt"] for row in vk))
         instagram = news.INSTAGRAM_CATALOG
         self.assertTrue(instagram)
         self.assertEqual(len(news.INSTAGRAM_PAGE_IDS), len(instagram))
@@ -327,12 +328,27 @@ class NewsFeedTest(unittest.TestCase):
             and row["evidence"] in {"officialWebsite", "organizationRecord", "organizationPage", "editorialTitle"}
             for row in instagram
         ))
-        self.assertTrue(all(row["country"] == "RU" for row in [*telegram, *news.VK_CATALOG, *instagram]))
-        for catalog in (telegram, news.VK_CATALOG):
+        self.assertTrue(all(row["country"] == "RU" for row in [*telegram, *vk, *instagram]))
+        for catalog in (telegram, vk):
             audiences = [row["subscribers"] for row in catalog]
             self.assertTrue(all(type(count) is int and count >= 1000 for count in audiences))
             self.assertEqual(audiences, sorted(audiences, reverse=True))
             self.assertTrue(all(row["countryEvidence"] for row in catalog))
+        for catalog in (news.TELEGRAM_CATALOG, news.VK_CATALOG):
+            self.assertTrue(all(
+                row["listedAt"].startswith("https://") and date.fromisoformat(row["catalogueDate"])
+                for row in catalog if "verifiedAt" not in row
+            ))
+
+    def test_listed_social_source_is_pending_until_checked(self):
+        listed = {"name": "Афиша", "handle": "cityguide", "catalogueDate": "2026-12-27"}
+        with patch.multiple(news, TELEGRAM_CATALOG=[listed], VK_CATALOG=[listed]):
+            telegram_url = "https://t.me/s/cityguide"
+            pending = news.pending_social_sources({telegram_url: {"ok": True}})
+            self.assertEqual([(source["type"], source["url"]) for source in pending],
+                             [("VK", "https://vk.ru/cityguide")])
+            self.assertTrue(pending[0]["deferred"])
+            self.assertFalse(pending[0]["ok"])
 
     def test_new_publisher_feeds_use_distinct_domains(self):
         from urllib.parse import urlparse
@@ -350,6 +366,22 @@ class NewsFeedTest(unittest.TestCase):
         self.assertTrue(directory)
         self.assertEqual(len(set(directory)), len(directory))
         self.assertTrue({"dzen", "forum"} <= {row[3] for row in news.ADDITIONAL_PUBLISHERS})
+
+    def test_split_export_keeps_source_status_and_posts_available(self):
+        at = "2026-12-27T09:00:00Z"
+        article = {"id": "1", "title": "Каток открыт. " * 80, "url": "https://t.me/feed/1",
+                   "source": "Новости", "sourceUrl": None, "publishedAt": at, "via": "Telegram", "sentiment": "neutral"}
+        source = {"url": "https://t.me/s/feed", "name": "Новости", "type": "Telegram",
+                  "checkedAt": at, "ok": True, "count": 1}
+        snapshot = {"schemaVersion": 1, "updatedAt": at, "feeds": {"rinks": [article]}, "sources": [source]}
+        with TemporaryDirectory() as directory:
+            db = Path(directory) / "news.sqlite3"
+            export = Path(directory) / "news-data.json"
+            news_store.save_snapshot(db, export, snapshot, at, split_sources=True)
+            self.assertEqual(news_store.load_snapshot(db, export), snapshot)
+            self.assertEqual(news_store.load_snapshot(db.with_name("missing.sqlite"), export), snapshot)
+            with news_store.open_readonly(db) as connection:
+                self.assertEqual(connection.execute("SELECT typeof(title) FROM publication").fetchone()[0], "blob")
 
     def test_removed_publishers_do_not_return_from_archive_or_search(self):
         accepted = {"sourceUrl": "https://www.example.ru/", "title": "Каток открыт"}

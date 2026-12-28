@@ -1085,6 +1085,29 @@ def configured_catalogs() -> dict:
     }
 
 
+def pending_social_sources(existing: dict) -> list[dict]:
+    sources = []
+    for entries, platform, base in (
+        (TELEGRAM_CATALOG, "Telegram", "https://t.me/s/"),
+        (VK_CATALOG, "VK", "https://vk.ru/"),
+    ):
+        for entry in entries:
+            url = base + entry["handle"]
+            if url in existing or "verifiedAt" in entry:
+                continue
+            sources.append({
+                "name": f'{entry["name"]} · {platform} @{entry["handle"]}',
+                "url": url,
+                "type": platform,
+                "checkedAt": entry["catalogueDate"] + "T00:00:00Z",
+                "ok": False,
+                "count": 0,
+                "deferred": True,
+                "error": f"Ожидает первой проверки в {platform}",
+            })
+    return sources
+
+
 def select_sources(platform: str, source_url: str) -> dict[str, tuple]:
     catalogs = configured_catalogs()
     if (platform and platform not in catalogs) or (source_url and not platform):
@@ -1581,7 +1604,7 @@ def main() -> None:
             parser.error("Миграция выполняется отдельно от сбора")
         updated = existing["updatedAt"]
         existing["feeds"] = reclassify_archive(existing["feeds"])
-        save_snapshot(DATABASE, OUTPUT, existing, updated)
+        save_snapshot(DATABASE, OUTPUT, existing, updated, split_sources=True)
         print("Темы и тональность архива обновлены без изменения времени сбора")
         return
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -1609,7 +1632,7 @@ def main() -> None:
             "sources": catalog,
             "feeds": feeds,
             "sourceRefreshes": receipts,
-        }, updated)
+        }, updated, split_sources=True)
         last_written = finished
         if args.publish_with:
             subprocess.run(["bash", str(args.publish_with), label, *map(str, staged_files)], check=True)
@@ -1623,7 +1646,8 @@ def main() -> None:
             publish(checkpoints, list(combined.values()), f"News: {label}")
 
     if not args.platform and args.publish_with:
-        new_sources = [source for entry in MAX_CATALOG if (source := max_news.initial_status(entry))["url"] not in combined]
+        new_sources = pending_social_sources(combined)
+        new_sources.extend(source for entry in MAX_CATALOG if (source := max_news.initial_status(entry))["url"] not in combined)
         new_sources.extend(pending_publisher(row) for row in configured_catalogs()["media"][0] if row[2] not in combined)
         recovery_file = DATABASE.with_name("max-status-recovery.json")
         pending_files = ()
@@ -1635,7 +1659,7 @@ def main() -> None:
             pending_files = (recovery_file,)
         combined.update((source["url"], source) for source in new_sources)
         if new_sources or pending_files:
-            label = "Register MAX and media sources" if new_sources else "Restore last MAX checks"
+            label = "Register news sources" if new_sources else "Restore last MAX checks"
             publish(checkpoints, list(combined.values()), label, staged_files=pending_files)
             existing["sources"] = list(combined.values())
 
