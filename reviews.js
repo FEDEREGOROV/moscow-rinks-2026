@@ -45,7 +45,12 @@
       archive: venueArchive(option.value),
       card: option.dataset
     }));
-  const providers = { yandex: 'Яндекс Карты', '2gis': '2ГИС' };
+  const providers = { yandex: 'Яндекс Карты', '2gis': '2ГИС', afisha: 'Яндекс Афиша', otzovik: 'Отзовик' };
+  const linkedProviders = ['afisha', 'otzovik'];
+  const providerHosts = {
+    yandex: ['yandex.ru', 'www.yandex.ru'], '2gis': ['2gis.ru', 'www.2gis.ru'],
+    afisha: ['afisha.yandex.ru'], otzovik: ['otzovik.com', 'www.otzovik.com']
+  };
   const liveSnapshot = `https://raw.githubusercontent.com/FEDEREGOROV/moscow-rinks-2026/main/${snapshotFile}`;
   const liveBranch = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/git/ref/heads/main';
   const reviewCheckEndpoint = location.hostname === 'federegorov.github.io'
@@ -167,7 +172,7 @@
       const id = field(row, ['review_id', 'id']);
       const reply = field(row, ['business_reply', 'reply', 'ответ организации']);
       const unconfirmed = provider === '2gis' && row.unconfirmed === true;
-      if (!author || !text || (!date && !unconfirmed)) {
+      if (!author || (!text && !(linkedProviders.includes(provider) && url)) || (!date && !unconfirmed)) {
         throw new Error(`Отзыв ${index + 1}: нужны автор, текст и дата.`);
       }
       if (rating !== null && (!Number.isInteger(rating) || rating < 1 || rating > 5)) {
@@ -176,8 +181,7 @@
       let safeUrl = '';
       if (url) {
         const parsed = new URL(url);
-        const allowed = provider === '2gis' ? ['2gis.ru', 'www.2gis.ru'] : ['yandex.ru', 'www.yandex.ru'];
-        if (parsed.protocol !== 'https:' || !allowed.includes(parsed.hostname)) {
+        if (parsed.protocol !== 'https:' || !providerHosts[provider]?.includes(parsed.hostname)) {
           throw new Error(`Отзыв ${index + 1}: ссылка не соответствует источнику.`);
         }
         safeUrl = parsed.href;
@@ -197,7 +201,7 @@
       yandexArchiveCount.hidden = false;
     }
     const available = sourceFilter === 'all' ? reviews : reviews.filter(review => review.provider === sourceFilter);
-    const hasWidget = widgetView && sourceFilter !== '2gis' && !reviews.some(review => review.provider === 'yandex');
+    const hasWidget = widgetView && ['all', 'yandex'].includes(sourceFilter) && !reviews.some(review => review.provider === 'yandex');
     dataView.hidden = available.length === 0;
     if (widgetView) widgetView.hidden = !hasWidget;
     empty.hidden = available.length > 0 || hasWidget;
@@ -411,10 +415,13 @@
     if (showDate) meta.append(` · ${review.date === null ? 'Без даты' : dateFormatter.format(review.date)}`);
     if (!feed && !sourceName) meta.append(` · ${providers[review.provider]}`);
     head.append(author, meta);
-    const body = document.createElement('p');
-    body.className = 'review-item-text';
-    body.textContent = review.text;
-    item.append(head, body);
+    item.append(head);
+    if (review.text) {
+      const body = document.createElement('p');
+      body.className = 'review-item-text';
+      body.textContent = review.text;
+      item.append(body);
+    }
     if (review.reply) {
       const reply = document.createElement('div');
       reply.className = 'review-item-reply';
@@ -431,7 +438,9 @@
       link.href = review.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = `Открыть в ${sourceName || (review.provider === '2gis' ? '2ГИС' : 'Яндекс Картах')}`;
+      link.textContent = review.provider === 'afisha' ? 'Отзывы на Яндекс Афише'
+        : review.provider === 'otzovik' ? 'Читать отзыв на Отзовике'
+        : `Открыть в ${sourceName || (review.provider === '2gis' ? '2ГИС' : 'Яндекс Картах')}`;
       item.append(link);
     }
     return item;
@@ -768,7 +777,7 @@
           saveOverviewObject(object, snapshot);
           for (const check of checks) {
             if (Number.isInteger(check.added)) added += check.added;
-            if (check.status === 'error') partial = true;
+            if (['error', 'partial'].includes(check.status)) partial = true;
           }
           waiting.delete(object);
         }));
@@ -806,10 +815,21 @@
     if (overview) void refreshOverview();
     else void refreshPublished();
   }, 5 * 60_000);
-  overview?.addEventListener('change', () => {
-    page = 0;
-    render();
-  });
+  function updateOverviewSourceButtons() {
+    const show = Boolean(overviewRink) || ['all', 'rink'].includes(overview.value);
+    for (const provider of linkedProviders) {
+      sourceButtons.querySelector(`[data-provider="${provider}"]`).hidden = !show;
+    }
+    if (!show && linkedProviders.includes(sourceFilter)) chooseSource('all');
+  }
+  if (overview) {
+    updateOverviewSourceButtons();
+    overview.addEventListener('change', () => {
+      page = 0;
+      updateOverviewSourceButtons();
+      render();
+    });
+  }
   chartPeriods.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || (filterByPeriod && !selectedDay && chartPeriod === Number(button.value))) return;

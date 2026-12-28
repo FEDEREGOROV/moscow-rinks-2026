@@ -18,14 +18,20 @@ from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 from zoneinfo import ZoneInfo
 
 if __package__:
+    from . import rink_extra_reviews
     from .update_yandex_ratings import read_rating
 else:
+    import rink_extra_reviews
     from update_yandex_ratings import read_rating
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {"yandex": "YANDEX_REVIEWS_FEED", "2gis": "2GIS_REVIEWS_FEED"}
-HOSTS = {"yandex": {"yandex.ru", "www.yandex.ru"}, "2gis": {"2gis.ru", "www.2gis.ru"}}
+HOSTS = {
+    "yandex": {"yandex.ru", "www.yandex.ru"},
+    "2gis": {"2gis.ru", "www.2gis.ru"},
+    **rink_extra_reviews.HOSTS,
+}
 MAX_FEED_BYTES = 20 * 1024 * 1024
 YANDEX_RINK_ID = "213700526687"
 TWO_GIS_RINK_ID = "70000001109847197"
@@ -121,8 +127,9 @@ def validated_reviews(payload, provider, listing=RINK):
         clean = {"provider": provider, "review_id": review_id, "rating": rating, "date": date}
         if unconfirmed:
             clean["unconfirmed"] = True
+        linked_review = provider in rink_extra_reviews.HOSTS and bool(row.get("url"))
         for field in ("author", "text"):
-            if not isinstance(row[field], str) or not row[field].strip():
+            if not isinstance(row[field], str) or (not row[field].strip() and not (linked_review and field == "text")):
                 raise ValueError("Missing review content")
             clean[field] = row[field].strip()
         if row.get("url"):
@@ -366,7 +373,7 @@ def import_2gis_archive(archive, path=ROOT / "reviews-data.json", listing=RINK):
 
 
 def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yandex_reviews=False, with_2gis_reviews=False,
-         listing=RINK):
+         with_extra_rink_reviews=False, listing=RINK):
     snapshot = json.loads(path.read_text(encoding="utf-8")) if path.exists() or not listing.window_days else {"reviews": []}
     changed = False
     failed = False
@@ -388,7 +395,8 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
         since = midnight - timedelta(days=(listing.window_days or 30) - 1)
     if listing.window_days:
         yandex_options["since"] = since
-    for provider, variable in sources.items():
+    extras_only = with_extra_rink_reviews and not (with_yandex_counter or with_yandex_reviews or with_2gis_reviews)
+    for provider, variable in ({} if extras_only else sources).items():
         url = os.environ.get(variable)
         from_yandex = provider == "yandex" and with_yandex_reviews and not url
         from_2gis = provider == "2gis" and with_2gis_reviews and listing.two_gis_id and not url
@@ -440,8 +448,40 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
                 record("yandexBackfill", "error")
                 print(f"yandex default order: check failed ({type(error).__name__})", file=sys.stderr)
                 failed = True
-    if changed and listing.window_days:
-        snapshot["reviews"] = [row for row in snapshot["reviews"] if review_time(row) >= since]
+    if with_extra_rink_reviews:
+        moscow = rink_extra_reviews.MOSCOW
+        today = datetime.now(moscow).date()
+        for provider, interval in rink_extra_reviews.UPDATE_INTERVAL_DAYS.items():
+            previous = snapshot.get("sources", {}).get(provider, {})
+            last_attempt = previous.get("attemptedAt") or previous.get("checkedAt")
+            days_between_checks = 1 if previous.get("attemptedAt") else interval
+            if trigger in ("schedule", "recovery") and last_attempt:
+                last_day = iso_date(last_attempt).astimezone(moscow).date()
+                if (today - last_day).days < days_between_checks:
+                    continue
+            checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            try:
+                incoming, expected = rink_extra_reviews.collect_reviews(listing.feed_prefix.lower(), provider)
+                rows = validated_reviews({"reviews": incoming}, provider, listing)
+            except (OSError, ValueError, TypeError, KeyError) as error:
+                record(provider, "error")
+                print(f"{provider}: update failed ({error})", file=sys.stderr)
+                failed = True
+                continue
+            previous_count = len(snapshot["reviews"])
+            snapshot = merge(snapshot, provider, rows, checked_at)
+            complete = len(rows) >= expected
+            if not complete:
+                snapshot["sources"][provider] = {**previous, "attemptedAt": checked_at}
+                failed = True
+            changed = True
+            record(provider, "ok" if complete else "partial", received=len(rows),
+                   added=len(snapshot["reviews"]) - previous_count, total=expected)
+            print(f"{provider}: received {len(rows)} of {expected} reviews")
+
+    if changed and listing.window_days and not extras_only:
+        snapshot["reviews"] = [row for row in snapshot["reviews"]
+                               if row.get("provider") in rink_extra_reviews.HOSTS or review_time(row) >= since]
     if changed or (path.exists() and any(row["status"] == "error" for row in checks)):
         snapshot["updateHistory"] = [checks, *snapshot.get("updateHistory", [])][:25]
         save(path, snapshot)
@@ -455,13 +495,16 @@ if __name__ == "__main__":
     parser.add_argument("--with-yandex-counter", action="store_true")
     parser.add_argument("--with-yandex-reviews", action="store_true")
     parser.add_argument("--with-2gis-reviews", action="store_true")
+    parser.add_argument("--with-extra-rink-reviews", action="store_true")
     parser.add_argument("--import-2gis", type=Path, metavar="ARCHIVE", help="Import a JSON or UTF-8 CSV archive of 2GIS reviews")
     parser.add_argument("--venue", choices=LISTINGS, default="rink")
     args = parser.parse_args()
     listing = LISTINGS[args.venue]
+    if args.with_extra_rink_reviews and args.venue not in rink_extra_reviews.AFISHA_LISTINGS:
+        parser.error("--with-extra-rink-reviews requires a comparison rink")
     snapshot_path = ROOT / listing.file
     if args.import_2gis is not None:
-        if args.with_yandex_counter or args.with_yandex_reviews or args.with_2gis_reviews:
+        if args.with_yandex_counter or args.with_yandex_reviews or args.with_2gis_reviews or args.with_extra_rink_reviews:
             parser.error("--import-2gis is a standalone local import")
         try:
             count = import_2gis_archive(args.import_2gis, snapshot_path, listing)
@@ -470,4 +513,4 @@ if __name__ == "__main__":
         print(f"2gis: imported {count} reviews")
         sys.exit(0)
     sys.exit(main(snapshot_path, with_yandex_counter=args.with_yandex_counter, with_yandex_reviews=args.with_yandex_reviews,
-                  with_2gis_reviews=args.with_2gis_reviews, listing=listing))
+                  with_2gis_reviews=args.with_2gis_reviews, with_extra_rink_reviews=args.with_extra_rink_reviews, listing=listing))

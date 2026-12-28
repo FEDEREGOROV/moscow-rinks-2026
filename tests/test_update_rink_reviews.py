@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import Mock, call, patch
 
-from scripts import recover_collections
+from scripts import recover_collections, rink_extra_reviews
 from scripts.update_rink_reviews import AQUA, GORKY, RINK, TWO_GIS_RINK_ID, import_2gis_archive, main, merge, update_yandex_counter, validated_reviews
 
 
@@ -177,6 +177,35 @@ class UpdateReviewsTest(unittest.TestCase):
             actual = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(actual["yandexWidget"]["reviewCount"], 2666)
             self.assertEqual([row["review_id"] for row in actual["reviews"]], ["42"])
+
+    def test_linked_reviews_need_a_source_url_and_keep_their_history(self):
+        older = review(text="", date="2022-12-15", url="https://otzovik.com/review_42.html")
+        rows = validated_reviews({"reviews": [older]}, "otzovik", GORKY)
+        with self.assertRaisesRegex(ValueError, "Missing review content"):
+            validated_reviews({"reviews": [dict(older, url="")]}, "otzovik", GORKY)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / GORKY.file
+            snapshot = merge({"reviews": []}, "otzovik", rows, datetime.now(timezone.utc).isoformat())
+            path.write_text(json.dumps(snapshot), encoding="utf-8")
+            with patch.dict("os.environ", {"REVIEW_UPDATE_TRIGGER": "schedule"}, clear=True):
+                with patch.object(rink_extra_reviews, "collect_reviews", return_value=([], 0)) as collect:
+                    with patch("scripts.update_rink_reviews.read_yandex_reviews", return_value={"reviews": []}):
+                        self.assertEqual(main(path, with_yandex_reviews=True, with_extra_rink_reviews=True, listing=GORKY), 0)
+                    collect.assert_called_once_with("gorky", "afisha")
+            result = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(result["reviews"], rows)
+
+    def test_partial_linked_archive_saves_reviews_without_marking_it_complete(self):
+        entry = review(text="", url="https://otzovik.com/review_42.html")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / GORKY.file
+            with patch.dict("os.environ", {}, clear=True):
+                with patch.object(rink_extra_reviews, "collect_reviews", side_effect=[([], 0), ([entry], 2)]):
+                    self.assertEqual(main(path, with_extra_rink_reviews=True, listing=GORKY), 1)
+            result = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(result["reviews"][0]["review_id"], "42")
+            self.assertNotIn("checkedAt", result["sources"]["otzovik"])
+            self.assertEqual(result["updateHistory"][0][-1]["status"], "partial")
 
     def test_bad_feed_keeps_previous_records_and_other_source_can_update(self):
         with tempfile.TemporaryDirectory() as directory:

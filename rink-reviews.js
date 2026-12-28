@@ -3,6 +3,12 @@
   const luzhniki = rinks.find(rink => rink.name === 'Каток «Лужники»');
   const otherRinks = rinks.map((rink, index) => ({ rink, index })).filter(({ rink }) => rink !== luzhniki);
   const stored = new Map();
+  const linkedProviders = {afisha: 'Яндекс Афиша', otzovik: 'Отзовик'};
+  const comparisonArchives = new Map([
+    ['Каток Парка Горького', 'gorky-rink-reviews.json'],
+    ['Каток на ВДНХ', 'vdnh-rink-reviews.json'],
+    ['ГУМ-каток', 'gum-rink-reviews.json']
+  ]);
   let ratings = {};
   const directory = document.getElementById('rink-reviews-list');
   const search = document.getElementById('rink-reviews-search');
@@ -24,7 +30,7 @@
   let activeProvider = 'yandex';
 
   const key = (rinkName, provider) => `${rinkName}\u0000${provider}`;
-  const sourceName = provider => provider === '2gis' ? '2ГИС' : 'Яндекс Картах';
+  const sourceName = provider => linkedProviders[provider] || (provider === '2gis' ? '2ГИС' : 'Яндекс Картах');
 
   function setReviews(rinkName, provider, rows) {
     const parsed = tools.normalize(rows, provider);
@@ -54,10 +60,11 @@
     title.textContent = activeRink.name;
     address.textContent = `${activeRink.area} · ${activeRink.address}`;
     dialog.querySelectorAll('[data-review-provider]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.reviewProvider === activeProvider));
+      const provider = button.dataset.reviewProvider;
+      button.setAttribute('aria-pressed', String(provider === activeProvider));
+      button.hidden = Object.hasOwn(linkedProviders, provider) && !comparisonArchives.has(activeRink.name);
     });
-    const source = activeProvider === '2gis' ? '2ГИС' : 'Яндекс Карт';
-    modalEmpty.textContent = `Данные отзывов ${source} для этой площадки не загружены.`;
+    modalEmpty.textContent = 'В списке пока нет отзывов из этого источника.';
     const items = stored.get(key(activeRink.name, activeProvider));
     draw(modalView, modalEmpty, modalCount, modalList, modalSort, items, activeProvider);
     const yandexId = activeProvider === 'yandex' && !items?.length ? YANDEX_REVIEW_WIDGET_IDS[activeRink.name] : null;
@@ -175,6 +182,16 @@
     }
     renderDirectory();
   }).catch(() => {});
+
+  for (const [rinkName, archive] of comparisonArchives) {
+    fetch(archive).then(response => response.ok ? response.json() : null).then(data => {
+      if (!Array.isArray(data?.reviews)) return;
+      for (const provider of Object.keys(linkedProviders)) {
+        setReviews(rinkName, provider, data.reviews.filter(row => row.provider === provider));
+      }
+      if (activeRink?.name === rinkName) renderModal();
+    }).catch(() => {});
+  }
 
   fetch('rink-reviews-data.json').then(response => response.ok ? response.json() : null).then(data => {
     if (!Array.isArray(data?.reviews)) return;

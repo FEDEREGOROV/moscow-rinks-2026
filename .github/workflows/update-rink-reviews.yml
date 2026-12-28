@@ -28,6 +28,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Install review parser
+        run: python3 -m pip install beautifulsoup4
       - name: Validate the review importer
         run: python3 -m unittest discover -s tests -p test_update_rink_reviews.py
       - name: Update the review snapshots
@@ -46,12 +48,12 @@ jobs:
           EXCURSIONS_2GIS_REVIEWS_FEED: ${{ secrets.EXCURSIONS_2GIS_REVIEWS_FEED }}
         run: |
           status=0
-          python3 scripts/update_rink_reviews.py --venue rink --with-yandex-counter --with-yandex-reviews --with-2gis-reviews || status=1
+          python3 scripts/update_rink_reviews.py --venue rink --with-yandex-counter --with-yandex-reviews --with-2gis-reviews --with-extra-rink-reviews || status=1
           for venue in aqua bsa tennis excursions; do
             python3 scripts/update_rink_reviews.py --venue "$venue" --with-yandex-counter --with-yandex-reviews || status=1
           done
           for venue in gorky vdnh gum; do
-            python3 scripts/update_rink_reviews.py --venue "$venue" --with-yandex-counter --with-yandex-reviews --with-2gis-reviews || status=1
+            python3 scripts/update_rink_reviews.py --venue "$venue" --with-yandex-counter --with-yandex-reviews --with-2gis-reviews --with-extra-rink-reviews || status=1
           done
           exit "$status"
       - name: Publish successful updates

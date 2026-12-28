@@ -34,7 +34,7 @@
   let visitorRequest;
   const emptyRow = {total: 0, negative: 0, neutral: 0, positive: 0, views: 0, withViews: 0};
   const publisherCollator = new Intl.Collator('ru');
-  const reviewProviders = {yandex: 'Яндекс Карты', '2gis': '2ГИС'};
+  const reviewProviders = {yandex: 'Яндекс Карты', '2gis': '2ГИС', afisha: 'Яндекс Афиша', otzovik: 'Отзовик'};
 
   function element(tag, value = '', className = '') {
     const node = document.createElement(tag);

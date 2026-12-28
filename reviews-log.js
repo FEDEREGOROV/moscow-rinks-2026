@@ -10,10 +10,11 @@
   const numbers = new Intl.NumberFormat('ru-RU');
   const sources = {
     yandex:'Яндекс Карты · тексты отзывов', '2gis':'2ГИС · тексты отзывов',
+    afisha:'Яндекс Афиша', otzovik:'Отзовик',
     yandexCounter:'Яндекс Карты · счётчик', yandexBackfill:'Яндекс Карты · дополнительная выборка'
   };
   const labels = {
-    ok:'Успешно', error:'Ошибка проверки', not_configured:'Источник не подключён',
+    ok:'Успешно', partial:'Загружена часть архива', error:'Ошибка проверки', not_configured:'Источник не подключён',
     success:'Успешно', failure:'Завершён с ошибкой', cancelled:'Отменён', timed_out:'Истекло время',
     queued:'В очереди', requested:'В очереди', waiting:'Ожидает', pending:'Ожидает',
     in_progress:'Выполняется', completed:'Завершён'
@@ -80,6 +81,9 @@
           yandex:snapshot?.sources?.yandex?.checkedAt, '2gis':snapshot?.sources?.['2gis']?.checkedAt,
           yandexCounter:snapshot?.yandexWidget?.checkedAt
         };
+        for (const source of ['afisha', 'otzovik']) {
+          if (snapshot?.sources?.[source]) checks[source] = snapshot.sources[source].checkedAt;
+        }
         for (const [source, checkedAt] of Object.entries(checks)) {
           last.push(item(`${label} · ${sources[source]}`, checkedAt, checkedAt ? '' : 'Данных пока нет'));
         }
@@ -96,7 +100,7 @@
         let detail = [trigger, labels[row.status] || 'Статус неизвестен'].filter(Boolean).join(' · ');
         if (Number.isInteger(row.received)) detail += ' · получено отзывов: ' + numbers.format(row.received);
         if (Number.isInteger(row.added)) detail += ' · добавлено: ' + numbers.format(row.added);
-        if (Number.isInteger(row.total)) detail += ' · всего отзывов в Яндексе: ' + numbers.format(row.total);
+        if (Number.isInteger(row.total)) detail += ' · всего отзывов в источнике: ' + numbers.format(row.total);
         return item(`${row.label} · ${sources[row.source]}`, row.checkedAt, detail, row.status === 'error');
       }));
       const ids = new Set(targets.map(({id}) => id));

@@ -10,6 +10,8 @@
         <button type="button" data-provider="all" aria-pressed="true">Все</button>
         <button type="button" data-provider="yandex" aria-pressed="false">Яндекс Карты</button>
         <button type="button" data-provider="2gis" aria-pressed="false">2ГИС</button>
+        ${overview ? `<button type="button" data-provider="afisha" aria-pressed="false">Яндекс Афиша</button>
+        <button type="button" data-provider="otzovik" aria-pressed="false">Отзовик</button>` : ''}
       </div>
       <div class="news-update-actions">
         <button type="button" id="reviews-refresh" class="news-button news-button-primary">${overview ? 'Проверить отзывы' : 'Обновить'}</button>
