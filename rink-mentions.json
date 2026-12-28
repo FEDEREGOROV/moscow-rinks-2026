@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T17:29:33Z",
+  "updatedAt": "2026-12-28T17:55:14Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -1837,7 +1837,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPX0ViSHc2ZFhVNjMzRm5uMDlOLU9fX0UzcjJ0bGVxVlRIUnB5ZzF2SlNVYjFHUlFucVEzRGRpWHNvMG5DVmdjT2hIWEN1Zk1Fam5wckFhQlRiWnlST2ZwVklRb1JWdm44N2ExZlNSanpZWHFUM1VIdEZtNzQ3dnBzSi11YWFfdlFkU1JLSk9QNA?oc=5",
           "date": "2026-12-25T13:15:31+03:00",
-          "source": "TimeOut Москва",
+          "source": "TIMEOUT.RU",
           "sentiment": "neutral",
           "id": "302dc60491e8c88c5ae1",
           "title": "На катке «Лужники» пройдут творческие мастер-классы | Главное | Time Out",
@@ -19356,6 +19356,17 @@
     "gorky": {
       "news": [
         {
+          "url": "https://ru24.net/moscow/430986121/",
+          "date": "2026-12-28T18:30:25+03:00",
+          "source": "Москва. Все новости",
+          "sentiment": "neutral",
+          "id": "087f79b791bf019f3d04",
+          "title": "Парк Горького устроит шоу в новогоднюю ночь на Театральном катке",
+          "platform": "sites",
+          "via": "Москва. Все новости RSS",
+          "sourceUrl": "https://ru24.net/"
+        },
+        {
           "url": "https://vk.ru/wall-71464455_119671",
           "date": "2026-12-28T17:30:23+03:00",
           "source": "Текстильщики ЮВАО М125 · VK @club71464455",
@@ -19378,7 +19389,7 @@
           "source": "Типичная Москва",
           "sentiment": "neutral",
           "id": "91ad6462ac78e8b10bf0",
-          "title": "В Мосфото» появился спецпроект об активном зимнем отдыхе",
+          "title": "В «Мосфото» появился спецпроект об активном зимнем отдыхе",
           "platform": "sites",
           "via": "Типичная Москва RSS",
           "sourceUrl": "https://typical-moscow.ru/"
@@ -19431,7 +19442,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5hM1l2RWNrNklVZjR0eDRDRkFGT0lNMm13Rll2ZE85MjlSRklzSjBzUjJVSU13NEs2ZlB0SjRjQ3ZtRHhod0hESzRJRzEyWWVwcG9XRlVsM3JXaV9lVnc?oc=5",
           "date": "2026-12-28T08:21:42+03:00",
-          "source": "mos.ru",
+          "source": "Узнай Москву",
           "sentiment": "neutral",
           "id": "1dade5a252c9f495afd6",
           "title": "Каток в Парке Горького",
@@ -37268,6 +37279,50 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://msknews77.ru/official/2026/12/28/265058.html",
+          "date": "2026-12-28T17:36:59+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "9268b8182f6502eb8794",
+          "title": "Как Новый год встретят на катке ВДНХ? В ночь на 1 января на главной сцене перед павильоном № 1 «Центральный» развернется шоу со световыми эффектами и яркой видеографикой на множестве экранов",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://msk-news.net/official/2026/12/28/944379.html",
+          "date": "2026-12-28T17:35:41+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "18d9363eaebea37d4542",
+          "title": "Как Новый год встретят на катке ВДНХ? В ночь на 1 января на главной сцене перед павильоном № 1 «Центральный» развернется шоу со световыми эффектами и яркой видеографикой на множестве экранов",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://moskva-news.ru/official/2026/12/28/143667.html",
+          "date": "2026-12-28T17:35:03+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "1e7f12fa7fc5f5a20ded",
+          "title": "Как Новый год встретят на катке ВДНХ? В ночь на 1 января на главной сцене перед павильоном № 1 «Центральный» развернется шоу со световыми эффектами и яркой видеографикой на множестве экранов",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOT2JYdzlic3pGOVA5R3J6bEhPdUFzQjlNV2I4ai13cEtjeGE4eTRUc2hpUTQxaE9HVnI4YlZmbVIzdU5LOENZSWVDTGZtQ3hHdlFXUldZZ0hwb3ZzZkRQRUxmYVM0aWIxVTBqWHdDTk5panh6SThQbGlnUHl0NU5qdk5sdkdwUQ?oc=5",
+          "date": "2026-12-28T17:10:59+03:00",
+          "source": "Управа · Москворечье-Сабурово",
+          "sentiment": "neutral",
+          "id": "67714bde2848f5be946f",
+          "title": "Более 160 тыс. человек посетили каток ВДНХ с момента открытия",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://moskvoreche-saburovo.mos.ru"
+        },
+        {
           "url": "https://vk.ru/wall-162260077_124722",
           "date": "2026-12-28T16:53:38+03:00",
           "source": "Куда сходить в Москве? Афиша Москвы! · VK @moscgo",
@@ -37349,7 +37404,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wZFI4a3dOR0N0MjZ1dXoyVVA2a1lEVVV0bWp2dWdxZWFOWnhNa1QxcHhoUFB1TS1ocWRDM1NuWQ?oc=5",
           "date": "2026-12-28T13:57:55+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "19ffc7d7cad475965945",
           "title": "Более 160 тыс. человек посетили каток ВДНХ с момента открытия",
@@ -40315,7 +40370,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9XOTFOcDFnZTZEUlF4MHNBY016TlFkZmF6cHJHamo4dDItd1JYb01Cb2VVWnYzU2prS3ZfMXdkeVRYUQ?oc=5",
           "date": "2026-12-23T04:16:16+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "e678bada7f773808761d",
           "title": "День российского хоккея на Катке на ВДНХ",
@@ -44474,7 +44529,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "18564d585bef63801475",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
@@ -46425,7 +46480,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
           "date": "2026-12-09T15:36:46+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "9e92cfbb06cffe5c824b",
           "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
@@ -47004,7 +47059,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "b99b95654f14dab4f860",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
@@ -50597,6 +50652,39 @@
             "comments": 0
           },
           "description": "Новогодняя Москва за 1 день: готовый маршрут 🎄✨\n\nНачинаем у метро «Трубная» и гуляем по праздничному центру Москвы:\n📍 Центральный рынок — согреваемся бесплатным чаем из большого самовара у входа.\n📍 Рождественка — идём по украшенной улице в сторону Кузнецкого Моста.\n📍 Кузнецкий Мост, 7 — заглядываем в ретропоезд «Московский экспресс». В одном из вагонов показывают бесплатный иммерсивный спектакль о московских усадьбах 🚂\n📍 ЦУМ — фотографируем фасад с гигантским красным бантом.\n📍 Театральная площадь — смотрим новогоднее оформление у Большого театра.\n📍 Площадь Революции — ищем рождественский экспресс и праздничную ярмарку.\n📍 Никольская улица — гуляем под световыми гирляндами.\n📍 Красная площадь — заходим на ГУМ-ярмарку и любуемся катком.\n📍 Манежная площадь — завершаем прогулку у большой ёлки и ярмарочных домиков.\n\nЕсли хочется продолжения, от Красной площади можно дойти до «Снежной фабрики» на Болотной площади, а затем — до «Фабрики мороженого» в арт-павильоне «Музеоне». Но это уже маршрут для тех, кто готов гулять почти весь день ❄️\n\nСохраняйте план и отправляйте тому, с кем хотите увидеть новогоднюю Москву 🤍 Какая точка у вас любимая?"
+        },
+        {
+          "url": "https://msknews77.ru/smi/2026/12/28/265119.html",
+          "date": "2026-12-28T19:46:20+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "negative",
+          "id": "9e18924f8a5ab698e845",
+          "title": "Красную площадь вновь откроют для посещения 1 января в 10 утра",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://msk-news.net/smi/2026/12/28/944447.html",
+          "date": "2026-12-28T19:46:17+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "negative",
+          "id": "64921a7e7241298bf12b",
+          "title": "Красную площадь вновь откроют для посещения 1 января в 10 утра",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://moskva-news.ru/smi/2026/12/28/143728.html",
+          "date": "2026-12-28T19:43:30+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "negative",
+          "id": "06db1584defb3694f898",
+          "title": "Красную площадь вновь откроют для посещения 1 января в 10 утра",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
         },
         {
           "url": "https://serovglobus.ru/novosti/serovskiy-pozharnyy-sygral-v-khokkey-na-krasnoy-ploshchadi-v-sostave-sbornoy-mchs-rossii/",
