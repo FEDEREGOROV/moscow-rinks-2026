@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T14:40:10Z",
+  "updatedAt": "2026-12-28T14:41:08Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -34,6 +34,17 @@
             "views": 667,
             "reactions": 21
           }
+        },
+        {
+          "url": "https://kommunarka-smi.ru/?p=7979",
+          "date": "2026-12-28T15:08:53+03:00",
+          "source": "Коммунарка",
+          "sentiment": "positive",
+          "id": "f7f68e9f2ba8892d246a",
+          "title": "Мастер-класс от олимпийских звёзд пройдет в «Лужниках»",
+          "platform": "sites",
+          "via": "Коммунарка RSS",
+          "sourceUrl": "https://kommunarka-smi.ru/"
         },
         {
           "url": "https://t.me/politmoskva/8424",
@@ -19349,6 +19360,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://typical-moscow.ru/v-mosfoto-poyavilsya-speczproekt-ob-aktivnom-zimnem-otdyhe/",
+          "date": "2026-12-28T15:27:27+03:00",
+          "source": "Типичная Москва",
+          "sentiment": "neutral",
+          "id": "91ad6462ac78e8b10bf0",
+          "title": "В Мосфото» появился спецпроект об активном зимнем отдыхе",
+          "platform": "sites",
+          "via": "Типичная Москва RSS",
+          "sourceUrl": "https://typical-moscow.ru/"
         },
         {
           "url": "https://t.me/yakimanca/18541",
@@ -50550,6 +50572,17 @@
     "gum": {
       "news": [
         {
+          "url": "https://serovglobus.ru/novosti/serovskiy-pozharnyy-sygral-v-khokkey-na-krasnoy-ploshchadi-v-sostave-sbornoy-mchs-rossii/",
+          "date": "2026-12-28T16:00:00+03:00",
+          "source": "Газета Глобус",
+          "sentiment": "positive",
+          "id": "9485fa827fddb07716cc",
+          "title": "Серовский пожарный сыграл в хоккей на Красной площади в составе сборной МЧС России",
+          "platform": "sites",
+          "via": "Газета Глобус RSS",
+          "sourceUrl": "https://serovglobus.ru/"
+        },
+        {
           "url": "https://vk.ru/wall-45049727_1460906",
           "date": "2026-12-28T14:52:06+03:00",
           "source": "Общественное телевидение России — ОТР · VK @otrussia",
@@ -51405,6 +51438,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://moscow-i-ya.livejournal.com/1148962.html",
+          "date": "2026-12-26T18:39:09+03:00",
+          "source": "Москва, Химки, далее везде",
+          "sentiment": "negative",
+          "id": "fedb0b1bf315871f548c",
+          "title": "ГУМ: от базара к главному новогоднему аттракциону страны",
+          "platform": "sites",
+          "via": "Блог",
+          "sourceUrl": "https://moscow-i-ya.livejournal.com/"
         },
         {
           "url": "https://vk.ru/wall-179401715_102068",
