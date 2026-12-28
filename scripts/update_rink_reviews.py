@@ -450,29 +450,42 @@ def main(path=ROOT / "reviews-data.json", *, with_yandex_counter=False, with_yan
                 failed = True
     if with_extra_rink_reviews:
         moscow = rink_extra_reviews.MOSCOW
-        today = datetime.now(moscow).date()
+        now = datetime.now(timezone.utc)
         for provider, interval in rink_extra_reviews.UPDATE_INTERVAL_DAYS.items():
             previous = snapshot.get("sources", {}).get(provider, {})
-            last_attempt = previous.get("attemptedAt") or previous.get("checkedAt")
-            days_between_checks = 1 if previous.get("attemptedAt") else interval
-            if trigger in ("schedule", "recovery") and last_attempt:
-                last_day = iso_date(last_attempt).astimezone(moscow).date()
-                if (today - last_day).days < days_between_checks:
-                    continue
-            checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            retry_at = rink_extra_reviews.retry_after.get(provider)
+            saved_retry = previous.get("retryAt")
+            if (retry_at and now < retry_at) or (saved_retry and now < iso_date(saved_retry)):
+                continue
+            if trigger in ("schedule", "recovery"):
+                if previous.get("attemptedAt"):
+                    if now - iso_date(previous["attemptedAt"]) < timedelta(hours=4):
+                        continue
+                elif previous.get("checkedAt"):
+                    last_day = iso_date(previous["checkedAt"]).astimezone(moscow).date()
+                    if (now.astimezone(moscow).date() - last_day).days < interval:
+                        continue
+            checked_at = now.isoformat(timespec="seconds")
             try:
                 incoming, expected = rink_extra_reviews.collect_reviews(listing.feed_prefix.lower(), provider)
                 rows = validated_reviews({"reviews": incoming}, provider, listing)
             except (OSError, ValueError, TypeError, KeyError) as error:
                 record(provider, "error")
                 print(f"{provider}: update failed ({error})", file=sys.stderr)
+                retry_at = rink_extra_reviews.retry_after.get(provider)
+                if retry_at:
+                    snapshot.setdefault("sources", {})[provider] = {**previous, "retryAt": retry_at.isoformat()}
                 failed = True
                 continue
             previous_count = len(snapshot["reviews"])
             snapshot = merge(snapshot, provider, rows, checked_at)
             complete = len(rows) >= expected
             if not complete:
-                snapshot["sources"][provider] = {**previous, "attemptedAt": checked_at}
+                source = {**previous, "attemptedAt": checked_at}
+                retry_at = rink_extra_reviews.retry_after.get(provider)
+                if retry_at:
+                    source["retryAt"] = retry_at.isoformat()
+                snapshot["sources"][provider] = source
                 failed = True
             changed = True
             record(provider, "ok" if complete else "partial", received=len(rows),
@@ -497,8 +510,20 @@ if __name__ == "__main__":
     parser.add_argument("--with-2gis-reviews", action="store_true")
     parser.add_argument("--with-extra-rink-reviews", action="store_true")
     parser.add_argument("--import-2gis", type=Path, metavar="ARCHIVE", help="Import a JSON or UTF-8 CSV archive of 2GIS reviews")
-    parser.add_argument("--venue", choices=LISTINGS, default="rink")
+    parser.add_argument("--venue", choices=[*LISTINGS, "comparison-rinks"], default="rink")
     args = parser.parse_args()
+    def update_venue(listing):
+        return main(ROOT / listing.file, with_yandex_counter=args.with_yandex_counter,
+                    with_yandex_reviews=args.with_yandex_reviews, with_2gis_reviews=args.with_2gis_reviews,
+                    with_extra_rink_reviews=args.with_extra_rink_reviews, listing=listing)
+
+    if args.venue == "comparison-rinks":
+        if not args.with_extra_rink_reviews or args.import_2gis:
+            parser.error("--venue comparison-rinks requires --with-extra-rink-reviews")
+        status = 0
+        for venue in rink_extra_reviews.AFISHA_LISTINGS:
+            status |= update_venue(LISTINGS[venue])
+        sys.exit(status)
     listing = LISTINGS[args.venue]
     if args.with_extra_rink_reviews and args.venue not in rink_extra_reviews.AFISHA_LISTINGS:
         parser.error("--with-extra-rink-reviews requires a comparison rink")
@@ -512,5 +537,4 @@ if __name__ == "__main__":
             parser.exit(1, f"2gis: import failed ({type(error).__name__})\n")
         print(f"2gis: imported {count} reviews")
         sys.exit(0)
-    sys.exit(main(snapshot_path, with_yandex_counter=args.with_yandex_counter, with_yandex_reviews=args.with_yandex_reviews,
-                  with_2gis_reviews=args.with_2gis_reviews, with_extra_rink_reviews=args.with_extra_rink_reviews, listing=listing))
+    sys.exit(update_venue(listing))

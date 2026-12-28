@@ -2,7 +2,8 @@
 
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from time import sleep
 from urllib.error import HTTPError
@@ -28,6 +29,7 @@ UPDATE_INTERVAL_DAYS = {"afisha": 1, "otzovik": 7}
 MOSCOW = ZoneInfo("Europe/Moscow")
 MAX_PAGE_BYTES = 5 * 1024 * 1024
 MAX_PAGES = 30
+retry_after = {}
 
 
 def read_page(url, provider):
@@ -38,11 +40,27 @@ def read_page(url, provider):
         "Accept": "text/html",
         "Accept-Language": "ru-RU,ru;q=0.9",
     })
-    with urlopen(request, timeout=15) as response:
-        original, final = urlsplit(url), urlsplit(response.geturl())
-        if final.scheme != "https" or final.netloc not in HOSTS[provider] or final.path != original.path:
-            raise ValueError("Unexpected review listing")
-        data = response.read(MAX_PAGE_BYTES + 1)
+    try:
+        with urlopen(request, timeout=15) as response:
+            original, final = urlsplit(url), urlsplit(response.geturl())
+            if final.scheme != "https" or final.netloc not in HOSTS[provider] or final.path != original.path:
+                raise ValueError("Unexpected review listing")
+            data = response.read(MAX_PAGE_BYTES + 1)
+    except HTTPError as error:
+        value = error.headers.get("Retry-After")
+        if value or error.code == 429:
+            now = datetime.now(timezone.utc)
+            try:
+                if value and value.isdigit():
+                    resume = now + timedelta(seconds=int(value))
+                else:
+                    resume = parsedate_to_datetime(value)
+                    if resume.tzinfo is None:
+                        resume = resume.replace(tzinfo=timezone.utc)
+            except (TypeError, ValueError, OverflowError):
+                resume = now + timedelta(minutes=5)
+            retry_after[provider] = resume
+        raise
     if len(data) > MAX_PAGE_BYTES:
         raise ValueError("Review page exceeds size limit")
     return BeautifulSoup(data, "html.parser")
@@ -130,7 +148,7 @@ def collect_reviews(venue, provider):
             page_rows, _, more = read(url)
         except (OSError, ValueError, TypeError, KeyError) as error:
             print(f"{provider}: {url} ({error})")
-            if isinstance(error, HTTPError) and (error.code == 429 or error.headers.get("Retry-After")):
+            if provider in retry_after:
                 break
             continue
         rows.update((row["review_id"], row) for row in page_rows)

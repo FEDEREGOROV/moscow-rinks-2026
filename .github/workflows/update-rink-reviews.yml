@@ -48,12 +48,9 @@ jobs:
           EXCURSIONS_2GIS_REVIEWS_FEED: ${{ secrets.EXCURSIONS_2GIS_REVIEWS_FEED }}
         run: |
           status=0
-          python3 scripts/update_rink_reviews.py --venue rink --with-yandex-counter --with-yandex-reviews --with-2gis-reviews --with-extra-rink-reviews || status=1
+          python3 scripts/update_rink_reviews.py --venue comparison-rinks --with-yandex-counter --with-yandex-reviews --with-2gis-reviews --with-extra-rink-reviews || status=1
           for venue in aqua bsa tennis excursions; do
             python3 scripts/update_rink_reviews.py --venue "$venue" --with-yandex-counter --with-yandex-reviews || status=1
-          done
-          for venue in gorky vdnh gum; do
-            python3 scripts/update_rink_reviews.py --venue "$venue" --with-yandex-counter --with-yandex-reviews --with-2gis-reviews --with-extra-rink-reviews || status=1
           done
           exit "$status"
       - name: Publish successful updates
