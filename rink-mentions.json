@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-28T14:33:44Z",
+  "updatedAt": "2026-12-28T14:39:18Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/figure_skaitingg/3906",
+          "date": "2026-12-28T16:00:56+03:00",
+          "source": "Евтушенко live | Фигурное катание ⛸ · Telegram @figure_skaitingg",
+          "sentiment": "neutral",
+          "id": "979757abb56315212142",
+          "title": "❤️ На мультимедийном Катке «Лужники» прошёл мастер‑класс Станиславы Константиновой от ДоброFON Стася показала всем желающим базовые элементы катания на коньках — и благодаря этому каждый участник смог почувствовать себя …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/figure_skaitingg",
+          "engagement": {
+            "views": 667,
+            "reactions": 21
+          }
+        },
         {
           "url": "https://t.me/politmoskva/8424",
           "date": "2026-12-28T14:21:31+03:00",
@@ -37201,6 +37216,21 @@
           }
         },
         {
+          "url": "https://t.me/school_626/16188",
+          "date": "2026-12-28T14:40:32+03:00",
+          "source": "Школа № 626 имени Н.И.Сац · Telegram @school_626",
+          "sentiment": "positive",
+          "id": "614254ee5e4a26889928",
+          "title": "🎁 Подготовили подарки для вас заранее 🎓 5 пар комбо-билетов от ВДНХ на каток и выставку «Искусство сцены. Академическая живопись»; ♥ Детская футболка, конструктор и пенал от «Московского образования»; ♥ Новогодние открыт…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/school_626",
+          "engagement": {
+            "views": 44,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-129633996_3111",
           "date": "2026-12-28T14:01:24+03:00",
           "source": "Останкино и ВДНХ · VK @vdnh_online",
@@ -50483,6 +50513,21 @@
             "reactions": 0,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/forbesrussia/104861",
+          "date": "2026-12-28T14:44:07+03:00",
+          "source": "Forbes Russia · Telegram @forbesrussia",
+          "sentiment": "negative",
+          "id": "618b4f22f39ade1eef05",
+          "title": "Вход на Красную площадь в Москве будет закрыт с 18:00 мск 31 декабря 2026 года до 10:00 мск 1 января 2027 года, сообщили в управлении столичного МВД. Такая мера стала ежегодной с 2022 года. ГУМ-каток продолжит работать в…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/forbesrussia",
+          "engagement": {
+            "views": 6460,
+            "reactions": 50
           }
         },
         {
