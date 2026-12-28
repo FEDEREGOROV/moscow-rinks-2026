@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T20:16:20Z",
+  "updatedAt": "2026-12-28T20:41:01Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -107,12 +107,12 @@
         {
           "url": "https://www.mskagency.ru/materials/3581078",
           "date": "2026-12-28T13:17:08+03:00",
-          "source": "Агентство «Москва»",
+          "source": "Агентство «Москва»: общество",
           "sentiment": "positive",
           "id": "171bb2c5b5645132184c",
           "title": "Мастер-класс фигуристки Анны Щербаковой пройдет в «Лужниках» 9 января",
           "platform": "sites",
-          "via": "Агентство «Москва» RSS",
+          "via": "Агентство «Москва»: общество RSS",
           "sourceUrl": "https://www.mskagency.ru/"
         },
         {
@@ -1837,7 +1837,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPX0ViSHc2ZFhVNjMzRm5uMDlOLU9fX0UzcjJ0bGVxVlRIUnB5ZzF2SlNVYjFHUlFucVEzRGRpWHNvMG5DVmdjT2hIWEN1Zk1Fam5wckFhQlRiWnlST2ZwVklRb1JWdm44N2ExZlNSanpZWHFUM1VIdEZtNzQ3dnBzSi11YWFfdlFkU1JLSk9QNA?oc=5",
           "date": "2026-12-25T13:15:31+03:00",
-          "source": "TimeOut Москва",
+          "source": "TIMEOUT.RU",
           "sentiment": "neutral",
           "id": "302dc60491e8c88c5ae1",
           "title": "На катке «Лужники» пройдут творческие мастер-классы | Главное | Time Out",
@@ -19384,6 +19384,17 @@
           }
         },
         {
+          "url": "https://www.mskagency.ru/materials/3581117",
+          "date": "2026-12-28T17:17:44+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "neutral",
+          "id": "8edb1962017cdf860381",
+          "title": "Группа «Браво», хор-караоке и барабанщики выступят в Парке Горького в новогоднюю ночь",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
           "url": "https://typical-moscow.ru/v-mosfoto-poyavilsya-speczproekt-ob-aktivnom-zimnem-otdyhe/",
           "date": "2026-12-28T15:27:27+03:00",
           "source": "Типичная Москва",
@@ -19442,7 +19453,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5hM1l2RWNrNklVZjR0eDRDRkFGT0lNMm13Rll2ZE85MjlSRklzSjBzUjJVSU13NEs2ZlB0SjRjQ3ZtRHhod0hESzRJRzEyWWVwcG9XRlVsM3JXaV9lVnc?oc=5",
           "date": "2026-12-28T08:21:42+03:00",
-          "source": "mos.ru",
+          "source": "Узнай Москву",
           "sentiment": "neutral",
           "id": "1dade5a252c9f495afd6",
           "title": "Каток в Парке Горького",
@@ -37404,7 +37415,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wZFI4a3dOR0N0MjZ1dXoyVVA2a1lEVVV0bWp2dWdxZWFOWnhNa1QxcHhoUFB1TS1ocWRDM1NuWQ?oc=5",
           "date": "2026-12-28T13:57:55+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "19ffc7d7cad475965945",
           "title": "Более 160 тыс. человек посетили каток ВДНХ с момента открытия",
@@ -37853,7 +37864,7 @@
           "source": "Москва Like",
           "sentiment": "neutral",
           "id": "9b77f94ed20423ee65ab",
-          "title": "Каток на ВДНХ: лёд, огни и звёзды. Атмосфера зимней сказки, цены и расписание 2026–2027",
+          "title": "Каток на ВДНХ Москва: лёд, огни и звёзды. Атмосфера зимней сказки, цены и расписание 2026–2027",
           "platform": "sites",
           "via": "Дзен",
           "sourceUrl": "https://dzen.ru/id/64f2187709bb0574c6feb6f7"
@@ -40370,7 +40381,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9XOTFOcDFnZTZEUlF4MHNBY016TlFkZmF6cHJHamo4dDItd1JYb01Cb2VVWnYzU2prS3ZfMXdkeVRYUQ?oc=5",
           "date": "2026-12-23T04:16:16+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "e678bada7f773808761d",
           "title": "День российского хоккея на Катке на ВДНХ",
@@ -40381,7 +40392,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1YSEJsTUt1M05Jdnp5NkFsRlRFMm9hRnRhcllKeU0xWnpwWWRFRF9ZUG5INUxOMHN0dUc3djRGTkx2UQ?oc=5",
           "date": "2026-12-23T04:16:14+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "1cba1d3694b0128cc6e3",
           "title": "«Найди звезду» на Катке ВДНХ",
@@ -44529,7 +44540,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "18564d585bef63801475",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
@@ -46480,7 +46491,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
           "date": "2026-12-09T15:36:46+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "9e92cfbb06cffe5c824b",
           "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
@@ -47059,7 +47070,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "b99b95654f14dab4f860",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
@@ -50638,15 +50649,26 @@
     "gum": {
       "news": [
         {
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBaOVI5VUpUMWZaZ3F2ajEzVjZRR2NvZUVJczV2eTEwTHdSc1daLU5PenpZVDdaclpaRVl0REx0VFZBRWlwaHJkdE02cnNhaUVZRW5KVEFtUmVDWlhhVS1ERldaSzV3UHhoSm5xTA?oc=5",
+          "url": "https://digital-report.ru/krasnaya-ploshchad-novyj-god-2027/",
           "date": "2026-12-28T21:44:22+03:00",
-          "source": "digital-report.ru",
+          "source": "Digital Report",
           "sentiment": "negative",
           "id": "f85ff8caa077367f9717",
           "title": "Красную площадь закроют в новогоднюю ночь, но каток продолжит работать",
           "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://digital-report.ru"
+          "via": "Digital Report RSS",
+          "sourceUrl": "https://digital-report.ru/"
+        },
+        {
+          "url": "https://news67.ru/society/2026/12/28/19647.html",
+          "date": "2026-12-28T21:15:13+03:00",
+          "source": "Лента новостей Смоленска",
+          "sentiment": "neutral",
+          "id": "dcb5ffe3e46c23feee35",
+          "title": "Новогодняя сказка на льду и огни Москвы: обучающиеся Вяземской школы-интерната посетили «Щелкунчика» и каток на Красной площади",
+          "platform": "sites",
+          "via": "Лента новостей Смоленска RSS",
+          "sourceUrl": "https://news67.ru/"
         },
         {
           "url": "https://www.instagram.com/p/Dhf_dmdh7Bx/",
