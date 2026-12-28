@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T06:19:04Z",
+  "updatedAt": "2026-12-28T08:05:56Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -17905,6 +17905,17 @@
     "gorky": {
       "news": [
         {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5hM1l2RWNrNklVZjR0eDRDRkFGT0lNMm13Rll2ZE85MjlSRklzSjBzUjJVSU13NEs2ZlB0SjRjQ3ZtRHhod0hESzRJRzEyWWVwcG9XRlVsM3JXaV9lVnc?oc=5",
+          "date": "2026-12-28T08:21:42+03:00",
+          "source": "mos.ru",
+          "sentiment": "neutral",
+          "id": "1dade5a252c9f495afd6",
+          "title": "Каток в Парке Горького",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://um.mos.ru"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5SejI3TndsTk16UGNXZG1memQyZ045ck5FOFNrT1l6QWRadDgwYmgtX3VzblV1eEtnM1FDTGJia0s1bDkwY0tsRGJvOERmN2E1UG9HMW52d1o0RGk3M1pwQ2xzTkNGUGdfVkIw?oc=5",
           "date": "2026-12-27T14:07:56+03:00",
           "source": "Newsroom24",
@@ -22963,17 +22974,6 @@
             "views": 142,
             "reactions": 0
           }
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5hM1l2RWNrNklVZjR0eDRDRkFGT0lNMm13Rll2ZE85MjlSRklzSjBzUjJVSU13NEs2ZlB0SjRjQ3ZtRHhod0hESzRJRzEyWWVwcG9XRlVsM3JXaV9lVnc?oc=5",
-          "date": "2026-12-22T01:35:35+03:00",
-          "source": "Узнай Москву",
-          "sentiment": "neutral",
-          "id": "1dade5a252c9f495afd6",
-          "title": "Каток в Парке Горького",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://um.mos.ru"
         },
         {
           "url": "https://vestnik-yakimanka.ru/posts/4905",
