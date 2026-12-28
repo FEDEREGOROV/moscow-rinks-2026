@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T08:24:59Z",
+  "updatedAt": "2026-12-28T10:06:26Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -34328,6 +34328,28 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1mZ1NVblBZWHl2T1Q1ZU1odTE0aFNkZGNScWczQzFVTzZQUUVPLUQxSnBadmc3TFJ5eWQwTklGV0VnMmlOTUFOZ2Jtd190Um5y?oc=5",
+          "date": "2026-12-28T12:01:02+03:00",
+          "source": "mos.ru",
+          "sentiment": "neutral",
+          "id": "6a57d65bc0f4248a81dd",
+          "title": "Встреча Нового года и благотворительный день: какую программу подготовили для гостей катка на ВДНХ",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.mos.ru"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5xTXp6TnFrTmUxdE1fNjZzMDRRU2VJaThORnJOTW5kNWhDTXdvOGxyNl9SaENpZW40X3J0TjN1TVh5NU5NX2lLdDJ4dUxiSVk?oc=5",
+          "date": "2026-12-28T12:01:02+03:00",
+          "source": "mos.ru",
+          "sentiment": "neutral",
+          "id": "cbc18909e140cd36138a8bfd2d7222f6fb656b275d7217244c3c29196a7c51ea",
+          "title": "Встреча Нового года и благотворительный день: какую программу подготовили для гостей катка на ВДНХ",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.mos.ru"
+        },
         {
           "url": "https://t.me/kudamos/22949",
           "date": "2026-12-26T00:32:02+03:00",
