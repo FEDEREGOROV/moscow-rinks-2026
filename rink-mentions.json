@@ -1,8 +1,25 @@
 {
-  "updatedAt": "2026-12-28T14:39:18Z",
+  "updatedAt": "2026-12-28T14:40:10Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-162260077_124722",
+          "date": "2026-12-28T16:53:38+03:00",
+          "source": "Куда сходить в Москве? Афиша Москвы! · VK @moscgo",
+          "sentiment": "positive",
+          "id": "605f31d53aac31d01552",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/moscgo",
+          "engagement": {
+            "views": 207,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
         {
           "url": "https://t.me/figure_skaitingg/3906",
           "date": "2026-12-28T16:00:56+03:00",
@@ -19317,6 +19334,23 @@
     "gorky": {
       "news": [
         {
+          "url": "https://vk.ru/wall-71464455_119671",
+          "date": "2026-12-28T17:30:23+03:00",
+          "source": "Текстильщики ЮВАО М125 · VK @club71464455",
+          "sentiment": "neutral",
+          "id": "7ab86e577cbd578e0383",
+          "title": "«Театральный каток» в Парке Горького — один из самых больших в Москве. С открытия в начале декабря его посетили более 30 актёров и режиссёров, включая Алексея Франдетти, Полину Гагарину, Марию Янковскую и Лину Кудрявцеву…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/club71464455",
+          "engagement": {
+            "views": null,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/yakimanca/18541",
           "date": "2026-12-28T13:05:20+03:00",
           "source": "Соседи. Якиманка-Замоскворечье · Telegram @yakimanca",
@@ -37200,6 +37234,23 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-162260077_124722",
+          "date": "2026-12-28T16:53:38+03:00",
+          "source": "Куда сходить в Москве? Афиша Москвы! · VK @moscgo",
+          "sentiment": "positive",
+          "id": "605f31d53aac31d01552",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/moscgo",
+          "engagement": {
+            "views": 207,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
         {
           "url": "https://t.me/school806/13236",
           "date": "2026-12-28T15:01:04+03:00",
