@@ -1,8 +1,41 @@
 {
-  "updatedAt": "2026-12-28T10:41:50Z",
+  "updatedAt": "2026-12-28T11:00:17Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://www.mskagency.ru/materials/3581078",
+          "date": "2026-12-28T13:17:08+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "positive",
+          "id": "171bb2c5b5645132184c",
+          "title": "Мастер-класс фигуристки Анны Щербаковой пройдет в «Лужниках» 9 января",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://dzen.ru/a/azIrDc-rWCRY3A3H",
+          "date": "2026-12-28T12:24:01+03:00",
+          "source": "НОВОСТИ",
+          "sentiment": "positive",
+          "id": "595266e3dbe68aca613f",
+          "title": "Щербакова и Глейхенгауз проведут мастер-классы на катке «Южный» в «Лужниках»",
+          "platform": "sites",
+          "via": "Дзен",
+          "sourceUrl": "https://dzen.ru/id/61ee3a48b04ae350a2616ec8"
+        },
+        {
+          "url": "https://msk-news.net/society/2026/12/28/944121.html",
+          "date": "2026-12-28T12:11:56+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "positive",
+          "id": "e45609090d5a7632bd28",
+          "title": "«Зима в Москве»: в «Лужниках» пройдут мастер-классы звезд фигурного катания",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
         {
           "url": "https://t.me/pro_finansy_kids/4837",
           "date": "2026-12-28T10:34:07+03:00",
@@ -17,6 +50,17 @@
             "views": 318,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://vestnik-khamovniki.ru/posts/5115",
+          "date": "2026-12-28T00:00:01+03:00",
+          "source": "Хамовники",
+          "sentiment": "neutral",
+          "id": "a68805f37e7c925b9946",
+          "title": "Экспресс-диагностика в Хамовниках",
+          "platform": "sites",
+          "via": "Хамовники RSS",
+          "sourceUrl": "https://vestnik-khamovniki.ru/"
         },
         {
           "url": "https://www.instagram.com/p/DhdsMdxtVKI/",
@@ -219,6 +263,17 @@
           }
         },
         {
+          "url": "https://aif.ru/moscow/sport/troynoy-tulup-so-zvezdoy-adeliya-petrosyan-provela-master-klass-v-luzhnikah",
+          "date": "2026-12-27T08:25:00+03:00",
+          "source": "Аргументы и факты",
+          "sentiment": "neutral",
+          "id": "6db26d2f4ea1893291cb",
+          "title": "Тройной тулуп со звездой. Аделия Петросян провела мастер-класс в «Лужниках»",
+          "platform": "sites",
+          "via": "Аргументы и факты RSS",
+          "sourceUrl": "https://aif.ru/"
+        },
+        {
           "url": "https://www.instagram.com/reel/DhbQqIiI3-B/",
           "date": "2026-12-26T23:56:47+03:00",
           "source": "@mos_tour_",
@@ -283,6 +338,17 @@
             "comments": 1
           },
           "description": "Каток в Лужниках 2027 ⛸️❄️🎄\n#москва#лужники#зима#кудасходитьвмоскве#москвасегодня"
+        },
+        {
+          "url": "https://www.ng.ru/news/853689.html",
+          "date": "2026-12-26T18:57:00+03:00",
+          "source": "Независимая газета",
+          "sentiment": "neutral",
+          "id": "e02c472218141248172c",
+          "title": "Мастер-классы фигуристов помогают развивать массовый спорт – заммэра Москвы Горбенко",
+          "platform": "sites",
+          "via": "Независимая газета RSS",
+          "sourceUrl": "https://www.ng.ru/"
         },
         {
           "url": "https://t.me/h1ghl1ghts/14268",
@@ -1949,7 +2015,7 @@
           "date": "2026-12-23T00:00:01+03:00",
           "source": "Хамовники",
           "sentiment": "neutral",
-          "id": "a68805f37e7c925b9946",
+          "id": "ac03ef10e4877881669bbffad11411e3d376c8210e228508b94220474670d7c5",
           "title": "Экспресс-диагностика в Хамовниках",
           "platform": "sites",
           "via": "Хамовники RSS",
@@ -4422,6 +4488,17 @@
             "comments": 4
           },
           "description": "скоро Новый год ✨🎄🎅🏻\n\n#фигурноекатание #лужники #новыйгод #катоклужники #2027"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOLWR1dUkxQkNwYTJRMlZNRnJRTF9aVWd5UkhTSjhQRDNmTEZKWEh4bDh4ZDZMWDh3SnR2TGpXOWRhaXRmZ1dTZGpvajgtOWM0b3VVU2xic1dqMXVfNTJ6S3NwVHFzOHp0RGtBRTRjX1A5THZhREZVTnNoVHZtMS1fYnVwM1BhZzQxdFh4NlhvTTN5MGcyU0xSTUt0OERJczktOHUyVEE5c1BtMENTWVAtRXN0S1FoUkoyZ2FFdnlqLTZ4WERFZ0dzSQ?oc=5",
+          "date": "2026-12-18T20:26:04+03:00",
+          "source": "Спорт в Москве",
+          "sentiment": "neutral",
+          "id": "4cf0ac692b3e3a034e55",
+          "title": "Встретить 2027-й под бой курантов москвичи смогут на катке олимпийского комплекса «Лужники",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://sportvmoskve.ru"
         },
         {
           "url": "https://vk.ru/wall-84375310_26553",
@@ -18271,6 +18348,28 @@
           "sourceUrl": "https://um.mos.ru"
         },
         {
+          "url": "https://msknews77.ru/tg/2026/12/28/264686.html",
+          "date": "2026-12-28T06:49:56+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "4ca655f07f7262cda36f",
+          "title": "1234567. В Москве: — АТМОСФЕРА: Снег и гололедица ожидаются в Москве 28 декабря — Власти Москвы рассказали, какие льготы положены многодетным семьям — Свыше 30 известных артистов и режиссеров посетили каток в Парке...",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://moskva-news.ru/tg/2026/12/28/143291.html",
+          "date": "2026-12-28T06:42:15+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "bb8a30d02ffc7d7dbcf3",
+          "title": "1234567. В Москве: — АТМОСФЕРА: Снег и гололедица ожидаются в Москве 28 декабря — Власти Москвы рассказали, какие льготы положены многодетным семьям — Свыше 30 известных артистов и режиссеров посетили каток в Парке...",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
           "url": "https://vk.ru/wall-38834885_386420",
           "date": "2026-12-27T22:27:27+03:00",
           "source": "Интересная Москва | События, Места, Афиша · VK @bestmoscow",
@@ -18286,6 +18385,28 @@
             "forwards": 2,
             "comments": 0
           }
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3580988",
+          "date": "2026-12-27T21:09:21+03:00",
+          "source": "Агентство «Москва»: культура",
+          "sentiment": "neutral",
+          "id": "986fe61195489e67df33",
+          "title": "Звeзды московских театров вышли на лeд «Театрального катка» в Парке Горького",
+          "platform": "sites",
+          "via": "Агентство «Москва»: культура RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBVbjhyczFNOURXR0ZSRjc5TnEzOWUxNFlaUjBoa2NsVUpITFRIbVVFamlTQXBRdWQ4Nkt2emh4bGlJY29lRXRzTWd0TzhIWWs?oc=5",
+          "date": "2026-12-27T19:05:22+03:00",
+          "source": "Москва Медиа",
+          "sentiment": "neutral",
+          "id": "15ce7b4a1471be97c02f",
+          "title": "Звезды московских театров вышли на лед «Театрального катка» в Парке Горького",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://moscow.media"
         },
         {
           "url": "https://t.me/starsdustpro/80098",
@@ -18316,6 +18437,17 @@
             "views": 181,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3580955",
+          "date": "2026-12-27T14:19:21+03:00",
+          "source": "Агентство «Москва»: общество",
+          "sentiment": "neutral",
+          "id": "85016f693881541ff9aa",
+          "title": "Известные актеры и режиссеры посетили «Театральный каток» в Парке Горького",
+          "platform": "sites",
+          "via": "Агентство «Москва»: общество RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5SejI3TndsTk16UGNXZG1memQyZ045ck5FOFNrT1l6QWRadDgwYmgtX3VzblV1eEtnM1FDTGJia0s1bDkwY0tsRGJvOERmN2E1UG9HMW52d1o0RGk3M1pwQ2xzTkNGUGdfVkIw?oc=5",
@@ -35431,6 +35563,17 @@
           }
         },
         {
+          "url": "https://news.mail.ru/society/64048383/",
+          "date": "2026-12-28T12:54:13+03:00",
+          "source": "Новости Mail",
+          "sentiment": "neutral",
+          "id": "ce260a9a3d2b2f3a25a7",
+          "title": "Новый год 2026—2027 на ВДНХ: как пройдет, ледовые шоу, визит Деда Мороза и концерты",
+          "platform": "sites",
+          "via": "Новости Mail RSS",
+          "sourceUrl": "https://news.mail.ru/"
+        },
+        {
           "url": "https://t.me/kp11mos/8322",
           "date": "2026-12-28T12:41:58+03:00",
           "source": "Колледж предпринимательства №11 · Telegram @kp11mos",
@@ -35461,6 +35604,17 @@
           }
         },
         {
+          "url": "https://dzen.ru/a/azIrDhU2Vkj6TlPy",
+          "date": "2026-12-28T12:25:01+03:00",
+          "source": "НОВОСТИ",
+          "sentiment": "neutral",
+          "id": "444da1b542c4a1b564f5",
+          "title": "На катке ВДНХ встретят Новый год и проведут благотворительный день",
+          "platform": "sites",
+          "via": "Дзен",
+          "sourceUrl": "https://dzen.ru/id/61ee3a48b04ae350a2616ec8"
+        },
+        {
           "url": "https://t.me/gapou_tk_24/13369",
           "date": "2026-12-28T12:16:45+03:00",
           "source": "ГАПОУ ТК № 24 · Telegram @gapou_tk_24",
@@ -35474,6 +35628,50 @@
             "views": 92,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://msk-news.net/official/2026/12/28/944129.html",
+          "date": "2026-12-28T12:15:55+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "positive",
+          "id": "78601352b227ded09612",
+          "title": "Подготовили подарки для вас заранее",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://msknews77.ru/official/2026/12/28/264821.html",
+          "date": "2026-12-28T12:13:42+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "positive",
+          "id": "87c061f3c27d4d65ae9e",
+          "title": "Подготовили подарки для вас заранее",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://moskva-news.ru/official/2026/12/28/143429.html",
+          "date": "2026-12-28T12:13:01+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "positive",
+          "id": "b836011ec09605bbb23a",
+          "title": "Подготовили подарки для вас заранее",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
+          "url": "https://msk-news.net/society/2026/12/28/944119.html",
+          "date": "2026-12-28T12:11:19+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "c356f2f50f676785cae9",
+          "title": "Встреча Нового года и благотворительный день: какую программу подготовили для гостей катка на ВДНХ",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1mZ1NVblBZWHl2T1Q1ZU1odTE0aFNkZGNScWczQzFVTzZQUUVPLUQxSnBadmc3TFJ5eWQwTklGV0VnMmlOTUFOZ2Jtd190Um5y?oc=5",
@@ -35541,6 +35739,17 @@
             "views": 642,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://dzen.ru/a/azGHb3GPV3CdxcKl",
+          "date": "2026-12-28T00:51:39+03:00",
+          "source": "Москва Like",
+          "sentiment": "neutral",
+          "id": "9b77f94ed20423ee65ab",
+          "title": "Каток на ВДНХ: лёд, огни и звёзды. Атмосфера зимней сказки, цены и расписание 2026–2027",
+          "platform": "sites",
+          "via": "Дзен",
+          "sourceUrl": "https://dzen.ru/id/64f2187709bb0574c6feb6f7"
         },
         {
           "url": "https://vk.ru/wall-115718282_210943",
@@ -47606,6 +47815,17 @@
     "gum": {
       "news": [
         {
+          "url": "https://www.dp.ru/a/2026/12/28/krasnuju-ploshhad-v-moskve-zakrojut",
+          "date": "2026-12-28T12:59:03+03:00",
+          "source": "Деловой Петербург",
+          "sentiment": "negative",
+          "id": "3b71bc390d201a1ed205",
+          "title": "Красную площадь в Москве закроют для посетителей в новогоднюю ночь",
+          "platform": "sites",
+          "via": "Деловой Петербург RSS",
+          "sourceUrl": "https://dp.ru/"
+        },
+        {
           "url": "https://vk.ru/wall-24432306_127925",
           "date": "2026-12-28T12:35:06+03:00",
           "source": "BFM · VK @bfm",
@@ -47636,6 +47856,39 @@
             "views": 123,
             "reactions": 2
           }
+        },
+        {
+          "url": "https://dnrnews.ru/society/2026/12/28/1587920.html",
+          "date": "2026-12-28T12:27:55+03:00",
+          "source": "Лента новостей ДНР",
+          "sentiment": "negative",
+          "id": "e6c99f89f14b1ec663eb",
+          "title": "Красную площадь закроют на новогоднюю ночь",
+          "platform": "sites",
+          "via": "Лента новостей ДНР RSS",
+          "sourceUrl": "https://dnrnews.ru/"
+        },
+        {
+          "url": "https://dnr-news.ru/society/2026/12/28/1587920.html",
+          "date": "2026-12-28T12:27:55+03:00",
+          "source": "Лента новостей ДНР",
+          "sentiment": "negative",
+          "id": "22b3c88bb897869a4a53",
+          "title": "Красную площадь закроют на новогоднюю ночь",
+          "platform": "sites",
+          "via": "Лента новостей ДНР RSS",
+          "sourceUrl": "https://dnr-news.ru/"
+        },
+        {
+          "url": "https://newsdonetsk.ru/society/2026/12/28/539642.html",
+          "date": "2026-12-28T12:27:22+03:00",
+          "source": "Лента новостей ДНР",
+          "sentiment": "negative",
+          "id": "9a0cf7ab4c4634ffb474",
+          "title": "Красную площадь закроют на новогоднюю ночь",
+          "platform": "sites",
+          "via": "Лента новостей ДНР RSS",
+          "sourceUrl": "https://newsdonetsk.ru/"
         },
         {
           "url": "https://t.me/avto_belgorod31/54539",
@@ -47866,15 +48119,15 @@
           "sourceUrl": "https://msk1.ru"
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBOMEkyUTAyRmpHVnFkWkZyVldXUnJGbGV3TEJXUy1sTUZuRGNONXlVTlJqZlNpMkpSaEVOdjh0ZDJTNWx0cXBQOUIwTUlaRTFoLU9xVWRSSmk1SVk?oc=5",
+          "url": "https://msk1.ru/text/gorod/2026/12/27/76861819/",
           "date": "2026-12-27T13:27:47+03:00",
-          "source": "MSK1.RU",
+          "source": "Москва онлайн",
           "sentiment": "neutral",
           "id": "398bd943fc364aabe68c",
           "title": "ГУМ-каток на Красной площади отменил бесплатные сеансы: когда их вернут и сколько стоят билеты в новогодние праздники",
           "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://msk1.ru"
+          "via": "Москва онлайн RSS",
+          "sourceUrl": "https://msk1.ru/"
         },
         {
           "url": "https://t.me/mosocwmaps/3565",
@@ -47890,6 +48143,28 @@
             "views": 185,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://pskov-news.ru/society/2026/12/27/75142.html",
+          "date": "2026-12-27T12:49:15+03:00",
+          "source": "Лента новостей Пскова",
+          "sentiment": "neutral",
+          "id": "cc65782237951fb600c1",
+          "title": "Праздник для своих: семьи защитников на главном катке страны",
+          "platform": "sites",
+          "via": "Лента новостей Пскова RSS",
+          "sourceUrl": "https://pskov-news.ru/"
+        },
+        {
+          "url": "https://news-pskov.ru/society/2026/12/27/41743.html",
+          "date": "2026-12-27T12:49:01+03:00",
+          "source": "Лента новостей Пскова",
+          "sentiment": "neutral",
+          "id": "9990741e90eb2aea2688",
+          "title": "Праздник для своих: семьи защитников на главном катке страны",
+          "platform": "sites",
+          "via": "Лента новостей Пскова RSS",
+          "sourceUrl": "https://news-pskov.ru/"
         },
         {
           "url": "https://t.me/vestipskov/82928",
@@ -48006,6 +48281,17 @@
             "views": 151,
             "reactions": 3
           }
+        },
+        {
+          "url": "https://www.vedomosti.ru/society/news/2026/12/26/1424216-organizovali-novogodnii-prazdnik",
+          "date": "2026-12-26T16:50:55+03:00",
+          "source": "Ведомости",
+          "sentiment": "neutral",
+          "id": "faeed170f9d273019b4f",
+          "title": "На ГУМ-катке организовали новогодний праздник для семей участников спецоперации",
+          "platform": "sites",
+          "via": "Ведомости RSS",
+          "sourceUrl": "https://www.vedomosti.ru/"
         },
         {
           "url": "https://t.me/Mskmeet/7914",
