@@ -16,6 +16,7 @@
   const yandexTotal = document.getElementById('reviews-yandex-total');
   const yandexArchiveCount = document.getElementById('reviews-yandex-archive-count');
   const chart = document.getElementById('reviews-chart');
+  const chartViewport = chart.parentElement;
   const chartPeriods = document.getElementById('reviews-chart-period');
   const chartRange = document.getElementById('reviews-chart-range');
   const chartDay = document.getElementById('reviews-chart-day');
@@ -207,7 +208,8 @@
     empty.hidden = available.length > 0 || hasWidget;
     const period = available.length ? renderChart(available) : null;
     const filterByCategory = selectedCategory !== 'total';
-    const limitToChart = filterByPeriod || filterByCategory;
+    const showArchive = period?.showArchive === true;
+    const limitToChart = !showArchive && (filterByPeriod || filterByCategory);
     const from = selectedDay || (limitToChart && period?.first);
     const to = selectedDay || (limitToChart && period?.last);
     const visible = from ? available.filter(review => {
@@ -216,7 +218,7 @@
     }) : available;
     const sorted = sortReviews(visible, sortInput.value);
     const total = sorted.length;
-    count.textContent = reviewCount(total);
+    count.textContent = showArchive ? `В архиве · ${reviewCount(total)}` : reviewCount(total);
     const pages = Math.ceil(total / pageSize);
     page = Math.max(0, Math.min(page, pages - 1));
     filteredEmpty.hidden = !from || total > 0;
@@ -280,10 +282,19 @@
     chartRange.textContent = selectedDay
       ? dateFormatter.format(new Date(selectedDay))
       : `${dateFormatter.format(new Date(first))} — ${dateFormatter.format(new Date(last))}`;
-    chartReset.hidden = !selectedDay && !filterByPeriod;
+    const showArchive = linkedProviders.includes(sourceFilter) && totals.total === 0
+      && !selectedDay && selectedCategory === 'total';
+    const chartWasHidden = chartViewport.hidden;
+    chartViewport.hidden = showArchive;
+    chartReset.hidden = showArchive || (!selectedDay && !filterByPeriod);
     chartReset.textContent = selectedDay ? 'Все даты' : 'Весь архив';
     const summary = selectedDay ? daily.get(selectedDay) : totals;
     for (const [key, total] of Object.entries(summary)) chartTotals[key].textContent = numberFormat.format(total);
+    if (showArchive) {
+      chart.replaceChildren();
+      chartDay.textContent = 'За выбранный период отзывов нет. Ниже показан архив.';
+      return { first, last, showArchive };
+    }
 
     const peak = Math.max(...[...daily.values()].map(counts => counts.total));
     const step = Math.max(1, Math.ceil(peak / 4));
@@ -325,7 +336,7 @@
     chart.replaceChildren(axis, plot);
     const detailDay = selectedDay || days.findLast(day => daily.get(day).total > 0) || last;
     chartDay.textContent = describeChartDay(detailDay, daily.get(detailDay));
-    if (periodChanged) chart.parentElement.scrollLeft = chart.scrollWidth;
+    if (periodChanged || chartWasHidden) chartViewport.scrollLeft = chart.scrollWidth;
     focusedColumn?.focus({ preventScroll: true });
     return { first, last };
   }
