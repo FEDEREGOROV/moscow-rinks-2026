@@ -2,6 +2,24 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "01TSoAAH-S2LxlJsQ2LYGXNH0JSVLE",
+      "rating": 3,
+      "date": "2026-12-28T10:54:06.136000+00:00",
+      "author": "Виктория Позняк",
+      "text": "Лед хороший. Сотрудники нет.",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "Vo2AuFuFVaMT1iNpaOjMxRyXyd0GEht",
+      "rating": 5,
+      "date": "2026-12-27T23:21:06.085000+00:00",
+      "author": "Влада Боровикова",
+      "text": "Отличный каток, лёд хороший, всегда любила это место. Вход там по qr коду, возможно из-за этого бывают большие очереди, цены конечно тоже высокие, но это ожидаемо, особенно с прокатом",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "07tOehCpG6WQ5ukqXpjkjRmhr3lgrWi",
       "rating": 5,
       "date": "2026-12-27T15:58:20.291000+00:00",
@@ -1081,42 +1099,6 @@
       "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
     },
     {
-      "provider": "yandex",
-      "review_id": "KxwvtUdd7gk1WvbI58mXsdbGYjrRlMn3",
-      "rating": 5,
-      "date": "2026-11-28T20:31:05.702000+00:00",
-      "author": "Влад Никонов",
-      "text": "Огромный каток , вечерние сеансы народу максимально много",
-      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
-    },
-    {
-      "provider": "yandex",
-      "review_id": "gqUa5X5oSPXL6N_dZRan6N1N2hYgnQ",
-      "rating": 3,
-      "date": "2026-11-28T15:30:35.975000+00:00",
-      "author": "Dari",
-      "text": "Много ямок и чистят редко. В том году не понравилось",
-      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
-    },
-    {
-      "provider": "yandex",
-      "review_id": "va2wvMJPW9ObWA1AgevrfcT-ihj_9d",
-      "rating": 1,
-      "date": "2026-11-28T14:50:37.196000+00:00",
-      "author": "Анастасия В.",
-      "text": "Отвратительная организация. С новой системой сеансов появились гигантские очереди. Пришли на сеанс 14:30-17:30 к ~15:15, очередь на вход на час-полтора, всех шмонают так, будто очередь на прием в Кремль. Покататься не удалось, учитывая, что за полчаса до конца сеанса всех начинают выгонять. День рождения испорчен, больше на этот каток ни ногой.",
-      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
-    },
-    {
-      "provider": "yandex",
-      "review_id": "JIONob6LZhclzsHlc3Em_2vIsii9ZCO40",
-      "rating": 5,
-      "date": "2026-11-28T07:25:22.214000+00:00",
-      "author": "Алёна Елина парфюмер, который пробует жизнь на вкус",
-      "text": "Наконец-то мне удалось покататься на коньках на ВДНХ. Празднично, снежно. Каток огромный. Вчера была праздничная программа в честь открытия. Выступали артисты, хоккеисты, певцы и так далее. Каток посвежее множеством огней, даже лед с подсветкой. Атмосфера поистине добра, волшебная, словно в зимнюю сказку попали)\n\nБыло бы здорово, если бы удавалось выбираться кататься хотя бы раз в неделю)",
-      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
-    },
-    {
       "provider": "otzovik",
       "review_id": "18152031",
       "rating": 3,
@@ -1208,6 +1190,24 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "15750885",
+      "rating": 1,
+      "date": "2024-02-03T09:44:48+00:00",
+      "author": "Janeivanova",
+      "text": "",
+      "url": "https://otzovik.com/review_15750885.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "15728029",
+      "rating": 2,
+      "date": "2024-01-28T19:20:04+00:00",
+      "author": "Marina01967",
+      "text": "",
+      "url": "https://otzovik.com/review_15728029.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "15724692",
       "rating": 1,
       "date": "2024-01-27T21:52:15+00:00",
@@ -1235,12 +1235,39 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "15617077",
+      "rating": 1,
+      "date": "2024-01-01T00:56:13+00:00",
+      "author": "Поездкавмоскву",
+      "text": "",
+      "url": "https://otzovik.com/review_15617077.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "15613527",
+      "rating": 1,
+      "date": "2023-12-30T10:05:14+00:00",
+      "author": "Ulyanatrif1",
+      "text": "",
+      "url": "https://otzovik.com/review_15613527.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "15607083",
       "rating": 4,
       "date": "2023-12-28T13:07:04+00:00",
       "author": "Samira1291",
       "text": "",
       "url": "https://otzovik.com/review_15607083.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "15592553",
+      "rating": 2,
+      "date": "2023-12-24T19:50:43+00:00",
+      "author": "Linavera2010",
+      "text": "",
+      "url": "https://otzovik.com/review_15592553.html"
     },
     {
       "provider": "otzovik",
@@ -1280,12 +1307,57 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "15512798",
+      "rating": 1,
+      "date": "2023-12-04T17:30:52+00:00",
+      "author": "SergeyVoly",
+      "text": "",
+      "url": "https://otzovik.com/review_15512798.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "15505647",
       "rating": 1,
       "date": "2023-12-02T20:46:26+00:00",
       "author": "Алекса0305",
       "text": "",
       "url": "https://otzovik.com/review_15505647.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14383151",
+      "rating": 1,
+      "date": "2023-02-28T09:07:48+00:00",
+      "author": "Татьяна9205",
+      "text": "",
+      "url": "https://otzovik.com/review_14383151.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14364149",
+      "rating": 3,
+      "date": "2023-02-23T09:54:29+00:00",
+      "author": "Nevil1",
+      "text": "",
+      "url": "https://otzovik.com/review_14364149.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14315836",
+      "rating": 1,
+      "date": "2023-02-11T09:25:59+00:00",
+      "author": "Глосус",
+      "text": "",
+      "url": "https://otzovik.com/review_14315836.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14281897",
+      "rating": 1,
+      "date": "2023-02-02T23:35:40+00:00",
+      "author": "Аноним5153004",
+      "text": "",
+      "url": "https://otzovik.com/review_14281897.html"
     },
     {
       "provider": "otzovik",
@@ -1298,12 +1370,57 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "14226423",
+      "rating": 1,
+      "date": "2023-01-20T08:45:04+00:00",
+      "author": "Мария2684",
+      "text": "",
+      "url": "https://otzovik.com/review_14226423.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14215253",
+      "rating": 3,
+      "date": "2023-01-17T13:24:09+00:00",
+      "author": "Sergboch",
+      "text": "",
+      "url": "https://otzovik.com/review_14215253.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "14213007",
       "rating": 3,
       "date": "2023-01-16T20:59:21+00:00",
       "author": "Petrowski82",
       "text": "",
       "url": "https://otzovik.com/review_14213007.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14207294",
+      "rating": 3,
+      "date": "2023-01-15T11:30:03+00:00",
+      "author": "Posetitel23",
+      "text": "",
+      "url": "https://otzovik.com/review_14207294.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14205717",
+      "rating": 4,
+      "date": "2023-01-14T20:19:04+00:00",
+      "author": "worker smirnova",
+      "text": "",
+      "url": "https://otzovik.com/review_14205717.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14193980",
+      "rating": 1,
+      "date": "2023-01-11T16:04:59+00:00",
+      "author": "alisin",
+      "text": "",
+      "url": "https://otzovik.com/review_14193980.html"
     },
     {
       "provider": "otzovik",
@@ -1325,6 +1442,42 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "14172567",
+      "rating": 1,
+      "date": "2023-01-06T06:39:56+00:00",
+      "author": "Evgeniy 007",
+      "text": "",
+      "url": "https://otzovik.com/review_14172567.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14167417",
+      "rating": 1,
+      "date": "2023-01-04T17:00:15+00:00",
+      "author": "Nika7601717",
+      "text": "",
+      "url": "https://otzovik.com/review_14167417.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14165056",
+      "rating": 1,
+      "date": "2023-01-03T22:06:43+00:00",
+      "author": "Галинка777",
+      "text": "",
+      "url": "https://otzovik.com/review_14165056.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14164512",
+      "rating": 1,
+      "date": "2023-01-03T18:38:23+00:00",
+      "author": "Valentina-82",
+      "text": "",
+      "url": "https://otzovik.com/review_14164512.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "14163952",
       "rating": 1,
       "date": "2023-01-03T15:42:02+00:00",
@@ -1343,12 +1496,93 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "14158488",
+      "rating": 1,
+      "date": "2023-01-01T16:37:40+00:00",
+      "author": "Paroman2000",
+      "text": "",
+      "url": "https://otzovik.com/review_14158488.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14149021",
+      "rating": 1,
+      "date": "2022-12-28T19:17:24+00:00",
+      "author": "ОльгаТ35674",
+      "text": "",
+      "url": "https://otzovik.com/review_14149021.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "14144509",
       "rating": 4,
       "date": "2022-12-27T14:37:36+00:00",
       "author": "тцРМ",
       "text": "",
       "url": "https://otzovik.com/review_14144509.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14135654",
+      "rating": 2,
+      "date": "2022-12-25T04:51:45+00:00",
+      "author": "Manuxina",
+      "text": "",
+      "url": "https://otzovik.com/review_14135654.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14111322",
+      "rating": 1,
+      "date": "2022-12-17T19:55:11+00:00",
+      "author": "Аноним5066379",
+      "text": "",
+      "url": "https://otzovik.com/review_14111322.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14096024",
+      "rating": 3,
+      "date": "2022-12-13T11:35:52+00:00",
+      "author": "OlgaTTTT",
+      "text": "",
+      "url": "https://otzovik.com/review_14096024.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14088856",
+      "rating": 4,
+      "date": "2022-12-11T11:27:14+00:00",
+      "author": "Alina Malina1",
+      "text": "",
+      "url": "https://otzovik.com/review_14088856.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "14040989",
+      "rating": 1,
+      "date": "2022-11-27T16:10:24+00:00",
+      "author": "Аноним5029341",
+      "text": "",
+      "url": "https://otzovik.com/review_14040989.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "13057829",
+      "rating": 1,
+      "date": "2022-02-10T19:31:04+00:00",
+      "author": "fiyyk",
+      "text": "",
+      "url": "https://otzovik.com/review_13057829.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "12965221",
+      "rating": 2,
+      "date": "2022-01-22T14:56:06+00:00",
+      "author": "vostrilkina",
+      "text": "",
+      "url": "https://otzovik.com/review_12965221.html"
     },
     {
       "provider": "otzovik",
@@ -1361,12 +1595,93 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "12912911",
+      "rating": 5,
+      "date": "2022-01-11T00:49:53+00:00",
+      "author": "Варюша Кравченко",
+      "text": "",
+      "url": "https://otzovik.com/review_12912911.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "12891231",
       "rating": 5,
       "date": "2022-01-05T20:21:25+00:00",
       "author": "the expert",
       "text": "",
       "url": "https://otzovik.com/review_12891231.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "12881255",
+      "rating": 5,
+      "date": "2022-01-03T13:47:32+00:00",
+      "author": "Nochka2014",
+      "text": "",
+      "url": "https://otzovik.com/review_12881255.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "12879641",
+      "rating": 1,
+      "date": "2022-01-03T06:18:57+00:00",
+      "author": "Lirika210780",
+      "text": "",
+      "url": "https://otzovik.com/review_12879641.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "12851850",
+      "rating": 5,
+      "date": "2021-12-25T16:22:05+00:00",
+      "author": "Тамара-61",
+      "text": "",
+      "url": "https://otzovik.com/review_12851850.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "12812067",
+      "rating": 1,
+      "date": "2021-12-16T08:11:01+00:00",
+      "author": "Ekater1n",
+      "text": "",
+      "url": "https://otzovik.com/review_12812067.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "12771583",
+      "rating": 4,
+      "date": "2021-12-07T07:45:33+00:00",
+      "author": "Омниа Меа",
+      "text": "",
+      "url": "https://otzovik.com/review_12771583.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "12764533",
+      "rating": 1,
+      "date": "2021-12-05T16:04:49+00:00",
+      "author": "Elena1264",
+      "text": "",
+      "url": "https://otzovik.com/review_12764533.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11873085",
+      "rating": 5,
+      "date": "2021-05-02T09:13:29+00:00",
+      "author": "Madisha1",
+      "text": "",
+      "url": "https://otzovik.com/review_11873085.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11492718",
+      "rating": 2,
+      "date": "2021-02-18T08:06:01+00:00",
+      "author": "Елена Дообрая",
+      "text": "",
+      "url": "https://otzovik.com/review_11492718.html"
     },
     {
       "provider": "otzovik",
@@ -1379,12 +1694,129 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "11407915",
+      "rating": 2,
+      "date": "2021-02-03T18:12:18+00:00",
+      "author": "Sniper7",
+      "text": "",
+      "url": "https://otzovik.com/review_11407915.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11406885",
+      "rating": 4,
+      "date": "2021-02-03T15:17:04+00:00",
+      "author": "NatalyPtichka",
+      "text": "",
+      "url": "https://otzovik.com/review_11406885.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11358849",
+      "rating": 5,
+      "date": "2021-01-26T13:00:02+00:00",
+      "author": "alexnolekova",
+      "text": "",
+      "url": "https://otzovik.com/review_11358849.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11315261",
+      "rating": 1,
+      "date": "2021-01-19T09:47:15+00:00",
+      "author": "Арина1959",
+      "text": "",
+      "url": "https://otzovik.com/review_11315261.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11289008",
+      "rating": 1,
+      "date": "2021-01-15T13:27:05+00:00",
+      "author": "Аноним3709351",
+      "text": "",
+      "url": "https://otzovik.com/review_11289008.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "11251849",
       "rating": 5,
       "date": "2021-01-09T16:07:24+00:00",
       "author": "Svetlana2410",
       "text": "",
       "url": "https://otzovik.com/review_11251849.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11222707",
+      "rating": 3,
+      "date": "2021-01-04T11:29:12+00:00",
+      "author": "Giokonda",
+      "text": "",
+      "url": "https://otzovik.com/review_11222707.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11220176",
+      "rating": 1,
+      "date": "2021-01-03T20:53:48+00:00",
+      "author": "Stegi",
+      "text": "",
+      "url": "https://otzovik.com/review_11220176.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11218574",
+      "rating": 3,
+      "date": "2021-01-03T16:01:45+00:00",
+      "author": "Рогачкова",
+      "text": "",
+      "url": "https://otzovik.com/review_11218574.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11213531",
+      "rating": 1,
+      "date": "2021-01-02T15:02:35+00:00",
+      "author": "Аноним3679301",
+      "text": "",
+      "url": "https://otzovik.com/review_11213531.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11213337",
+      "rating": 1,
+      "date": "2021-01-02T14:12:08+00:00",
+      "author": "Аноним3679228",
+      "text": "",
+      "url": "https://otzovik.com/review_11213337.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11200448",
+      "rating": 5,
+      "date": "2020-12-29T16:30:24+00:00",
+      "author": "12tatiana34",
+      "text": "",
+      "url": "https://otzovik.com/review_11200448.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11164205",
+      "rating": 1,
+      "date": "2020-12-22T14:34:40+00:00",
+      "author": "Фрунзевика",
+      "text": "",
+      "url": "https://otzovik.com/review_11164205.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "11113583",
+      "rating": 2,
+      "date": "2020-12-14T06:28:01+00:00",
+      "author": "Аноним3634957",
+      "text": "",
+      "url": "https://otzovik.com/review_11113583.html"
     },
     {
       "provider": "otzovik",
@@ -1397,12 +1829,48 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "9532136",
+      "rating": 2,
+      "date": "2020-02-23T16:07:49+00:00",
+      "author": "Анна1395056",
+      "text": "",
+      "url": "https://otzovik.com/review_9532136.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9492894",
+      "rating": 5,
+      "date": "2020-02-16T08:00:19+00:00",
+      "author": "Nastaсья",
+      "text": "",
+      "url": "https://otzovik.com/review_9492894.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "9408539",
       "rating": 5,
       "date": "2020-01-31T18:55:03+00:00",
       "author": "iris5000",
       "text": "",
       "url": "https://otzovik.com/review_9408539.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9364302",
+      "rating": 1,
+      "date": "2020-01-23T20:06:49+00:00",
+      "author": "Дима ил",
+      "text": "",
+      "url": "https://otzovik.com/review_9364302.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9344851",
+      "rating": 4,
+      "date": "2020-01-20T13:34:15+00:00",
+      "author": "nikitCa",
+      "text": "",
+      "url": "https://otzovik.com/review_9344851.html"
     },
     {
       "provider": "otzovik",
@@ -1415,12 +1883,1020 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "9311825",
+      "rating": 5,
+      "date": "2020-01-14T10:36:28+00:00",
+      "author": "Dianalanim",
+      "text": "",
+      "url": "https://otzovik.com/review_9311825.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9308221",
+      "rating": 1,
+      "date": "2020-01-13T15:47:29+00:00",
+      "author": "Cheshirchik",
+      "text": "",
+      "url": "https://otzovik.com/review_9308221.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9298912",
+      "rating": 1,
+      "date": "2020-01-11T21:13:31+00:00",
+      "author": "Shusha1977",
+      "text": "",
+      "url": "https://otzovik.com/review_9298912.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9284193",
+      "rating": 2,
+      "date": "2020-01-09T09:54:49+00:00",
+      "author": "mlilitv",
+      "text": "",
+      "url": "https://otzovik.com/review_9284193.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9276174",
+      "rating": 2,
+      "date": "2020-01-07T19:00:01+00:00",
+      "author": "shitenkova07",
+      "text": "",
+      "url": "https://otzovik.com/review_9276174.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9275114",
+      "rating": 1,
+      "date": "2020-01-07T15:43:32+00:00",
+      "author": "TheKreeg20",
+      "text": "",
+      "url": "https://otzovik.com/review_9275114.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9265834",
+      "rating": 5,
+      "date": "2020-01-05T17:44:44+00:00",
+      "author": "Алинка23",
+      "text": "",
+      "url": "https://otzovik.com/review_9265834.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9264702",
+      "rating": 1,
+      "date": "2020-01-05T13:57:37+00:00",
+      "author": "Разведенный",
+      "text": "",
+      "url": "https://otzovik.com/review_9264702.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9258046",
+      "rating": 1,
+      "date": "2020-01-04T09:03:51+00:00",
+      "author": "Tsakh1971",
+      "text": "",
+      "url": "https://otzovik.com/review_9258046.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9257015",
+      "rating": 1,
+      "date": "2020-01-03T22:15:21+00:00",
+      "author": "TTN08",
+      "text": "",
+      "url": "https://otzovik.com/review_9257015.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9256836",
+      "rating": 2,
+      "date": "2020-01-03T21:21:05+00:00",
+      "author": "samoed03",
+      "text": "",
+      "url": "https://otzovik.com/review_9256836.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9254730",
+      "rating": 2,
+      "date": "2020-01-03T13:57:00+00:00",
+      "author": "fidel07",
+      "text": "",
+      "url": "https://otzovik.com/review_9254730.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9252428",
+      "rating": 2,
+      "date": "2020-01-02T23:10:54+00:00",
+      "author": "Sahka5",
+      "text": "",
+      "url": "https://otzovik.com/review_9252428.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9251811",
+      "rating": 1,
+      "date": "2020-01-02T19:46:12+00:00",
+      "author": "Аноним2839031",
+      "text": "",
+      "url": "https://otzovik.com/review_9251811.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9248984",
+      "rating": 2,
+      "date": "2020-01-02T07:59:36+00:00",
+      "author": "Ksu20200102",
+      "text": "",
+      "url": "https://otzovik.com/review_9248984.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "9105766",
       "rating": 4,
       "date": "2019-12-02T10:45:27+00:00",
       "author": "WildKrolik",
       "text": "",
       "url": "https://otzovik.com/review_9105766.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "9062134",
+      "rating": 4,
+      "date": "2019-11-24T16:33:20+00:00",
+      "author": "Assiya12210",
+      "text": "",
+      "url": "https://otzovik.com/review_9062134.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "8135134",
+      "rating": 4,
+      "date": "2019-05-02T03:36:13+00:00",
+      "author": "olg-kim-93",
+      "text": "",
+      "url": "https://otzovik.com/review_8135134.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7900491",
+      "rating": 5,
+      "date": "2019-03-17T19:51:50+00:00",
+      "author": "lucky3333",
+      "text": "",
+      "url": "https://otzovik.com/review_7900491.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7807169",
+      "rating": 5,
+      "date": "2019-02-28T14:53:30+00:00",
+      "author": "Irina Suslova",
+      "text": "",
+      "url": "https://otzovik.com/review_7807169.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7666386",
+      "rating": 3,
+      "date": "2019-02-03T21:27:43+00:00",
+      "author": "Flokush",
+      "text": "",
+      "url": "https://otzovik.com/review_7666386.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7566865",
+      "rating": 5,
+      "date": "2019-01-17T18:21:53+00:00",
+      "author": "Ladyao",
+      "text": "",
+      "url": "https://otzovik.com/review_7566865.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7552541",
+      "rating": 2,
+      "date": "2019-01-15T09:41:06+00:00",
+      "author": "Аноним1317248",
+      "text": "",
+      "url": "https://otzovik.com/review_7552541.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7540406",
+      "rating": 2,
+      "date": "2019-01-12T21:49:45+00:00",
+      "author": "chainka1",
+      "text": "",
+      "url": "https://otzovik.com/review_7540406.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7537398",
+      "rating": 1,
+      "date": "2019-01-12T11:40:52+00:00",
+      "author": "PriZrakF2D",
+      "text": "",
+      "url": "https://otzovik.com/review_7537398.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7532754",
+      "rating": 1,
+      "date": "2019-01-11T13:09:05+00:00",
+      "author": "ziger79",
+      "text": "",
+      "url": "https://otzovik.com/review_7532754.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7526969",
+      "rating": 4,
+      "date": "2019-01-10T12:44:43+00:00",
+      "author": "Fix612",
+      "text": "",
+      "url": "https://otzovik.com/review_7526969.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7510090",
+      "rating": 2,
+      "date": "2019-01-07T13:14:46+00:00",
+      "author": "Аноним2157442",
+      "text": "",
+      "url": "https://otzovik.com/review_7510090.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7498875",
+      "rating": 1,
+      "date": "2019-01-05T11:56:40+00:00",
+      "author": "Аноним2153853",
+      "text": "",
+      "url": "https://otzovik.com/review_7498875.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7497634",
+      "rating": 1,
+      "date": "2019-01-05T07:09:31+00:00",
+      "author": "Чючик",
+      "text": "",
+      "url": "https://otzovik.com/review_7497634.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7491563",
+      "rating": 1,
+      "date": "2019-01-03T21:31:12+00:00",
+      "author": "julIA peris",
+      "text": "",
+      "url": "https://otzovik.com/review_7491563.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7491271",
+      "rating": 1,
+      "date": "2019-01-03T20:16:02+00:00",
+      "author": "Юлия3555",
+      "text": "",
+      "url": "https://otzovik.com/review_7491271.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7490377",
+      "rating": 5,
+      "date": "2019-01-03T17:24:30+00:00",
+      "author": "123456соея",
+      "text": "",
+      "url": "https://otzovik.com/review_7490377.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7488446",
+      "rating": 1,
+      "date": "2019-01-03T10:42:10+00:00",
+      "author": "Djo 21",
+      "text": "",
+      "url": "https://otzovik.com/review_7488446.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7488276",
+      "rating": 4,
+      "date": "2019-01-03T10:02:14+00:00",
+      "author": "Саня121",
+      "text": "",
+      "url": "https://otzovik.com/review_7488276.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7486182",
+      "rating": 1,
+      "date": "2019-01-02T18:41:03+00:00",
+      "author": "milochka-7",
+      "text": "",
+      "url": "https://otzovik.com/review_7486182.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7439685",
+      "rating": 4,
+      "date": "2018-12-22T19:57:28+00:00",
+      "author": "DolceFil",
+      "text": "",
+      "url": "https://otzovik.com/review_7439685.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7439616",
+      "rating": 5,
+      "date": "2018-12-22T19:42:46+00:00",
+      "author": "yana davydova",
+      "text": "",
+      "url": "https://otzovik.com/review_7439616.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7408662",
+      "rating": 5,
+      "date": "2018-12-16T22:06:15+00:00",
+      "author": "koshka253",
+      "text": "",
+      "url": "https://otzovik.com/review_7408662.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7350428",
+      "rating": 3,
+      "date": "2018-12-05T07:44:52+00:00",
+      "author": "Евгения Солопчук",
+      "text": "",
+      "url": "https://otzovik.com/review_7350428.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "7296769",
+      "rating": 4,
+      "date": "2018-11-25T06:41:09+00:00",
+      "author": "Ностардамус",
+      "text": "",
+      "url": "https://otzovik.com/review_7296769.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "6186924",
+      "rating": 2,
+      "date": "2018-03-12T13:24:07+00:00",
+      "author": "Аноним1674650",
+      "text": "",
+      "url": "https://otzovik.com/review_6186924.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "6116032",
+      "rating": 1,
+      "date": "2018-02-26T16:36:04+00:00",
+      "author": "puzobilder",
+      "text": "",
+      "url": "https://otzovik.com/review_6116032.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5983164",
+      "rating": 5,
+      "date": "2018-01-31T06:03:04+00:00",
+      "author": "AlinaOnufrieva",
+      "text": "",
+      "url": "https://otzovik.com/review_5983164.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5931946",
+      "rating": 2,
+      "date": "2018-01-21T08:06:03+00:00",
+      "author": "Аноним1595565",
+      "text": "",
+      "url": "https://otzovik.com/review_5931946.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5931350",
+      "rating": 4,
+      "date": "2018-01-21T07:03:02+00:00",
+      "author": "Annella24",
+      "text": "",
+      "url": "https://otzovik.com/review_5931350.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5913640",
+      "rating": 4,
+      "date": "2018-01-17T11:33:04+00:00",
+      "author": "filnatali11",
+      "text": "",
+      "url": "https://otzovik.com/review_5913640.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5898429",
+      "rating": 5,
+      "date": "2018-01-15T13:45:52+00:00",
+      "author": "durrus",
+      "text": "",
+      "url": "https://otzovik.com/review_5898429.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5891381",
+      "rating": 5,
+      "date": "2018-01-15T07:14:13+00:00",
+      "author": "Anxin",
+      "text": "",
+      "url": "https://otzovik.com/review_5891381.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5862283",
+      "rating": 2,
+      "date": "2018-01-09T11:07:28+00:00",
+      "author": "Anna Sergeeva",
+      "text": "",
+      "url": "https://otzovik.com/review_5862283.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5861089",
+      "rating": 1,
+      "date": "2018-01-09T10:31:13+00:00",
+      "author": "lana19792005",
+      "text": "",
+      "url": "https://otzovik.com/review_5861089.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5860721",
+      "rating": 4,
+      "date": "2018-01-09T09:29:40+00:00",
+      "author": "Norma68",
+      "text": "",
+      "url": "https://otzovik.com/review_5860721.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5857576",
+      "rating": 1,
+      "date": "2018-01-09T07:12:40+00:00",
+      "author": "dikliza",
+      "text": "",
+      "url": "https://otzovik.com/review_5857576.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5853184",
+      "rating": 2,
+      "date": "2018-01-06T10:30:56+00:00",
+      "author": "obukhov-a",
+      "text": "",
+      "url": "https://otzovik.com/review_5853184.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5846611",
+      "rating": 1,
+      "date": "2018-01-06T09:07:10+00:00",
+      "author": "Milaperova",
+      "text": "",
+      "url": "https://otzovik.com/review_5846611.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5766946",
+      "rating": 4,
+      "date": "2017-12-14T10:21:15+00:00",
+      "author": "dididi777",
+      "text": "",
+      "url": "https://otzovik.com/review_5766946.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5746250",
+      "rating": 3,
+      "date": "2017-12-12T12:53:10+00:00",
+      "author": "stim644",
+      "text": "",
+      "url": "https://otzovik.com/review_5746250.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "5016307",
+      "rating": 4,
+      "date": "2017-06-15T09:35:47+00:00",
+      "author": "AnettKiri",
+      "text": "",
+      "url": "https://otzovik.com/review_5016307.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4553606",
+      "rating": 5,
+      "date": "2017-02-23T16:51:10+00:00",
+      "author": "Mr NS",
+      "text": "",
+      "url": "https://otzovik.com/review_4553606.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4531665",
+      "rating": 4,
+      "date": "2017-02-19T09:51:06+00:00",
+      "author": "Katy1982",
+      "text": "",
+      "url": "https://otzovik.com/review_4531665.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4515344",
+      "rating": 4,
+      "date": "2017-02-15T23:09:01+00:00",
+      "author": "SunFl",
+      "text": "",
+      "url": "https://otzovik.com/review_4515344.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4464708",
+      "rating": 2,
+      "date": "2017-02-06T14:30:56+00:00",
+      "author": "ferma110",
+      "text": "",
+      "url": "https://otzovik.com/review_4464708.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4426401",
+      "rating": 3,
+      "date": "2017-01-30T10:03:01+00:00",
+      "author": "Елена Капитанова",
+      "text": "",
+      "url": "https://otzovik.com/review_4426401.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4398089",
+      "rating": 3,
+      "date": "2017-01-24T17:27:33+00:00",
+      "author": "kondratik",
+      "text": "",
+      "url": "https://otzovik.com/review_4398089.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4369109",
+      "rating": 1,
+      "date": "2017-01-18T22:03:08+00:00",
+      "author": "nezuga",
+      "text": "",
+      "url": "https://otzovik.com/review_4369109.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4345066",
+      "rating": 1,
+      "date": "2017-01-13T20:15:11+00:00",
+      "author": "Ronny-Ron",
+      "text": "",
+      "url": "https://otzovik.com/review_4345066.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4344384",
+      "rating": 1,
+      "date": "2017-01-13T17:48:09+00:00",
+      "author": "Kate-68",
+      "text": "",
+      "url": "https://otzovik.com/review_4344384.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4343062",
+      "rating": 1,
+      "date": "2017-01-13T12:48:22+00:00",
+      "author": "4гевара",
+      "text": "",
+      "url": "https://otzovik.com/review_4343062.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4303074",
+      "rating": 4,
+      "date": "2017-01-09T10:41:08+00:00",
+      "author": "Екатерина111777",
+      "text": "",
+      "url": "https://otzovik.com/review_4303074.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4319813",
+      "rating": 5,
+      "date": "2017-01-09T07:00:16+00:00",
+      "author": "Аноним1095804",
+      "text": "",
+      "url": "https://otzovik.com/review_4319813.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4313402",
+      "rating": 5,
+      "date": "2017-01-07T18:39:11+00:00",
+      "author": "Redlittlehat",
+      "text": "",
+      "url": "https://otzovik.com/review_4313402.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4312233",
+      "rating": 5,
+      "date": "2017-01-07T14:45:13+00:00",
+      "author": "Тверичанка",
+      "text": "",
+      "url": "https://otzovik.com/review_4312233.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4310610",
+      "rating": 1,
+      "date": "2017-01-07T07:51:05+00:00",
+      "author": "B0rder",
+      "text": "",
+      "url": "https://otzovik.com/review_4310610.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4307843",
+      "rating": 1,
+      "date": "2017-01-06T14:15:10+00:00",
+      "author": "Pestimeja",
+      "text": "",
+      "url": "https://otzovik.com/review_4307843.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4306532",
+      "rating": 5,
+      "date": "2017-01-06T09:33:05+00:00",
+      "author": "vellfenix",
+      "text": "",
+      "url": "https://otzovik.com/review_4306532.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4306404",
+      "rating": 1,
+      "date": "2017-01-06T09:00:22+00:00",
+      "author": "Werty67",
+      "text": "",
+      "url": "https://otzovik.com/review_4306404.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4306374",
+      "rating": 1,
+      "date": "2017-01-06T08:51:14+00:00",
+      "author": "Gramus",
+      "text": "",
+      "url": "https://otzovik.com/review_4306374.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4305517",
+      "rating": 1,
+      "date": "2017-01-05T22:57:01+00:00",
+      "author": "AnutkaL",
+      "text": "",
+      "url": "https://otzovik.com/review_4305517.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4305163",
+      "rating": 2,
+      "date": "2017-01-05T21:12:18+00:00",
+      "author": "Аноним1091641",
+      "text": "",
+      "url": "https://otzovik.com/review_4305163.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4301699",
+      "rating": 5,
+      "date": "2017-01-05T09:45:11+00:00",
+      "author": "opu",
+      "text": "",
+      "url": "https://otzovik.com/review_4301699.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4300446",
+      "rating": 1,
+      "date": "2017-01-04T22:18:11+00:00",
+      "author": "Lady-x80",
+      "text": "",
+      "url": "https://otzovik.com/review_4300446.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4299836",
+      "rating": 1,
+      "date": "2017-01-04T19:39:10+00:00",
+      "author": "filina07",
+      "text": "",
+      "url": "https://otzovik.com/review_4299836.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4299772",
+      "rating": 1,
+      "date": "2017-01-04T19:24:18+00:00",
+      "author": "ferrari2525",
+      "text": "",
+      "url": "https://otzovik.com/review_4299772.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4298540",
+      "rating": 1,
+      "date": "2017-01-04T15:09:06+00:00",
+      "author": "Axell2",
+      "text": "",
+      "url": "https://otzovik.com/review_4298540.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4298042",
+      "rating": 1,
+      "date": "2017-01-04T13:33:01+00:00",
+      "author": "Jujalana",
+      "text": "",
+      "url": "https://otzovik.com/review_4298042.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4297747",
+      "rating": 4,
+      "date": "2017-01-04T12:21:09+00:00",
+      "author": "aav239",
+      "text": "",
+      "url": "https://otzovik.com/review_4297747.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4296578",
+      "rating": 1,
+      "date": "2017-01-04T07:36:01+00:00",
+      "author": "Аноним1089079",
+      "text": "",
+      "url": "https://otzovik.com/review_4296578.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4295821",
+      "rating": 1,
+      "date": "2017-01-03T21:33:07+00:00",
+      "author": "Lesha0312",
+      "text": "",
+      "url": "https://otzovik.com/review_4295821.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4295146",
+      "rating": 2,
+      "date": "2017-01-03T19:09:18+00:00",
+      "author": "munochka17",
+      "text": "",
+      "url": "https://otzovik.com/review_4295146.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4294809",
+      "rating": 1,
+      "date": "2017-01-03T18:00:24+00:00",
+      "author": "Обалденная",
+      "text": "",
+      "url": "https://otzovik.com/review_4294809.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4292117",
+      "rating": 1,
+      "date": "2017-01-03T07:33:04+00:00",
+      "author": "О2017",
+      "text": "",
+      "url": "https://otzovik.com/review_4292117.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4287393",
+      "rating": 5,
+      "date": "2017-01-01T17:51:02+00:00",
+      "author": "aleksej1982",
+      "text": "",
+      "url": "https://otzovik.com/review_4287393.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4287114",
+      "rating": 1,
+      "date": "2017-01-01T16:12:03+00:00",
+      "author": "coolbkc2808",
+      "text": "",
+      "url": "https://otzovik.com/review_4287114.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4210452",
+      "rating": 2,
+      "date": "2016-12-13T14:15:06+00:00",
+      "author": "Сладость",
+      "text": "",
+      "url": "https://otzovik.com/review_4210452.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4204445",
+      "rating": 3,
+      "date": "2016-12-12T11:39:56+00:00",
+      "author": "Аноним1061292",
+      "text": "",
+      "url": "https://otzovik.com/review_4204445.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4202886",
+      "rating": 1,
+      "date": "2016-12-12T06:48:26+00:00",
+      "author": "2-b",
+      "text": "",
+      "url": "https://otzovik.com/review_4202886.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4189215",
+      "rating": 4,
+      "date": "2016-12-09T09:09:35+00:00",
+      "author": "Мария Никитина",
+      "text": "",
+      "url": "https://otzovik.com/review_4189215.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4178665",
+      "rating": 5,
+      "date": "2016-12-07T07:42:26+00:00",
+      "author": "San4es S",
+      "text": "",
+      "url": "https://otzovik.com/review_4178665.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4162330",
+      "rating": 1,
+      "date": "2016-12-03T22:45:25+00:00",
+      "author": "plim",
+      "text": "",
+      "url": "https://otzovik.com/review_4162330.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4155767",
+      "rating": 5,
+      "date": "2016-12-02T14:24:31+00:00",
+      "author": "Mambata",
+      "text": "",
+      "url": "https://otzovik.com/review_4155767.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4133423",
+      "rating": 3,
+      "date": "2016-11-29T07:39:40+00:00",
+      "author": "roxy68",
+      "text": "",
+      "url": "https://otzovik.com/review_4133423.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4138518",
+      "rating": 3,
+      "date": "2016-11-29T07:09:18+00:00",
+      "author": "barabashka23",
+      "text": "",
+      "url": "https://otzovik.com/review_4138518.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4131894",
+      "rating": 4,
+      "date": "2016-11-27T19:45:41+00:00",
+      "author": "Flikka",
+      "text": "",
+      "url": "https://otzovik.com/review_4131894.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4128737",
+      "rating": 4,
+      "date": "2016-11-27T10:27:24+00:00",
+      "author": "PerSinka",
+      "text": "",
+      "url": "https://otzovik.com/review_4128737.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4124312",
+      "rating": 2,
+      "date": "2016-11-26T11:57:34+00:00",
+      "author": "Аноним1027152",
+      "text": "",
+      "url": "https://otzovik.com/review_4124312.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "4111609",
+      "rating": 5,
+      "date": "2016-11-23T18:12:28+00:00",
+      "author": "ToryCapuccino",
+      "text": "",
+      "url": "https://otzovik.com/review_4111609.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "3879192",
+      "rating": 5,
+      "date": "2016-10-08T15:48:33+00:00",
+      "author": "dashabed170590",
+      "text": "",
+      "url": "https://otzovik.com/review_3879192.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "3135945",
+      "rating": 4,
+      "date": "2016-03-22T12:42:20+00:00",
+      "author": "Katrin1234567",
+      "text": "",
+      "url": "https://otzovik.com/review_3135945.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "3012469",
+      "rating": 4,
+      "date": "2016-02-23T14:27:11+00:00",
+      "author": "Аноним722661",
+      "text": "",
+      "url": "https://otzovik.com/review_3012469.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "3000287",
+      "rating": 4,
+      "date": "2016-02-20T19:15:06+00:00",
+      "author": "ol4а",
+      "text": "",
+      "url": "https://otzovik.com/review_3000287.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2973437",
+      "rating": 3,
+      "date": "2016-02-15T10:39:10+00:00",
+      "author": "Аноним713751",
+      "text": "",
+      "url": "https://otzovik.com/review_2973437.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2894907",
+      "rating": 2,
+      "date": "2016-01-30T12:06:19+00:00",
+      "author": "Аноним696777",
+      "text": "",
+      "url": "https://otzovik.com/review_2894907.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2866974",
+      "rating": 3,
+      "date": "2016-01-24T15:30:21+00:00",
+      "author": "volga48",
+      "text": "",
+      "url": "https://otzovik.com/review_2866974.html"
     },
     {
       "provider": "otzovik",
@@ -1433,6 +2909,69 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "2840989",
+      "rating": 4,
+      "date": "2016-01-18T14:03:19+00:00",
+      "author": "aricarika",
+      "text": "",
+      "url": "https://otzovik.com/review_2840989.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2840795",
+      "rating": 5,
+      "date": "2016-01-18T13:18:23+00:00",
+      "author": "Candy2889",
+      "text": "",
+      "url": "https://otzovik.com/review_2840795.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2838710",
+      "rating": 3,
+      "date": "2016-01-17T22:21:15+00:00",
+      "author": "drimbuln",
+      "text": "",
+      "url": "https://otzovik.com/review_2838710.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2806682",
+      "rating": 4,
+      "date": "2016-01-11T00:54:43+00:00",
+      "author": "Shaman200285",
+      "text": "",
+      "url": "https://otzovik.com/review_2806682.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2802471",
+      "rating": 2,
+      "date": "2016-01-09T10:21:27+00:00",
+      "author": "ochagi",
+      "text": "",
+      "url": "https://otzovik.com/review_2802471.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2794186",
+      "rating": 3,
+      "date": "2016-01-06T23:33:12+00:00",
+      "author": "cat16",
+      "text": "",
+      "url": "https://otzovik.com/review_2794186.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2793466",
+      "rating": 2,
+      "date": "2016-01-06T18:51:19+00:00",
+      "author": "потребитель 14",
+      "text": "",
+      "url": "https://otzovik.com/review_2793466.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "2790622",
       "rating": 5,
       "date": "2016-01-05T21:24:12+00:00",
@@ -1442,34 +2981,383 @@
     },
     {
       "provider": "otzovik",
+      "review_id": "2788906",
+      "rating": 1,
+      "date": "2016-01-05T13:30:28+00:00",
+      "author": "sergeymit74",
+      "text": "",
+      "url": "https://otzovik.com/review_2788906.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2788169",
+      "rating": 1,
+      "date": "2016-01-05T10:15:25+00:00",
+      "author": "Энтон",
+      "text": "",
+      "url": "https://otzovik.com/review_2788169.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2788097",
+      "rating": 1,
+      "date": "2016-01-05T09:57:12+00:00",
+      "author": "Денис Можаев",
+      "text": "",
+      "url": "https://otzovik.com/review_2788097.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2778468",
+      "rating": 5,
+      "date": "2016-01-02T11:42:08+00:00",
+      "author": "Дездемоша",
+      "text": "",
+      "url": "https://otzovik.com/review_2778468.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2733145",
+      "rating": 1,
+      "date": "2015-12-18T09:36:20+00:00",
+      "author": "Аноним660894",
+      "text": "",
+      "url": "https://otzovik.com/review_2733145.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2726909",
+      "rating": 4,
+      "date": "2015-12-16T15:51:15+00:00",
+      "author": "esya",
+      "text": "",
+      "url": "https://otzovik.com/review_2726909.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2713178",
+      "rating": 1,
+      "date": "2015-12-12T22:54:08+00:00",
+      "author": "Аноним656424",
+      "text": "",
+      "url": "https://otzovik.com/review_2713178.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2683888",
+      "rating": 1,
+      "date": "2015-12-05T07:30:12+00:00",
+      "author": "Аноним649855",
+      "text": "",
+      "url": "https://otzovik.com/review_2683888.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2663136",
+      "rating": 1,
+      "date": "2015-11-29T20:15:21+00:00",
+      "author": "Аноним645160",
+      "text": "",
+      "url": "https://otzovik.com/review_2663136.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "2392635",
+      "rating": 5,
+      "date": "2015-09-05T11:24:14+00:00",
+      "author": "MargoKu",
+      "text": "",
+      "url": "https://otzovik.com/review_2392635.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1878190",
+      "rating": 5,
+      "date": "2015-03-10T20:06:05+00:00",
+      "author": "ashkaashechka",
+      "text": "",
+      "url": "https://otzovik.com/review_1878190.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1849248",
+      "rating": 2,
+      "date": "2015-03-02T15:03:26+00:00",
+      "author": "Krolik2016",
+      "text": "",
+      "url": "https://otzovik.com/review_1849248.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1847521",
+      "rating": 5,
+      "date": "2015-03-02T08:42:06+00:00",
+      "author": "veggi",
+      "text": "",
+      "url": "https://otzovik.com/review_1847521.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1824382",
+      "rating": 2,
+      "date": "2015-02-24T11:21:25+00:00",
+      "author": "Аноним462132",
+      "text": "",
+      "url": "https://otzovik.com/review_1824382.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1823572",
+      "rating": 2,
+      "date": "2015-02-24T08:15:18+00:00",
+      "author": "Аноним461969",
+      "text": "",
+      "url": "https://otzovik.com/review_1823572.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1816931",
+      "rating": 5,
+      "date": "2015-02-22T08:57:05+00:00",
+      "author": "Lenochka255",
+      "text": "",
+      "url": "https://otzovik.com/review_1816931.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1726819",
+      "rating": 4,
+      "date": "2015-01-28T11:30:38+00:00",
+      "author": "lera-smile",
+      "text": "",
+      "url": "https://otzovik.com/review_1726819.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1718915",
+      "rating": 5,
+      "date": "2015-01-26T10:21:09+00:00",
+      "author": "neu-antonina",
+      "text": "",
+      "url": "https://otzovik.com/review_1718915.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1699120",
+      "rating": 4,
+      "date": "2015-01-20T14:21:25+00:00",
+      "author": "I-Hammer",
+      "text": "",
+      "url": "https://otzovik.com/review_1699120.html"
+    },
+    {
+      "provider": "otzovik",
       "review_id": "1693110",
       "rating": 5,
       "date": "2015-01-18T19:54:15+00:00",
       "author": "tatuasal",
       "text": "",
       "url": "https://otzovik.com/review_1693110.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1675305",
+      "rating": 4,
+      "date": "2015-01-13T14:03:12+00:00",
+      "author": "Reggie",
+      "text": "",
+      "url": "https://otzovik.com/review_1675305.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1659154",
+      "rating": 4,
+      "date": "2015-01-08T15:36:09+00:00",
+      "author": "Li-na",
+      "text": "",
+      "url": "https://otzovik.com/review_1659154.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1652730",
+      "rating": 1,
+      "date": "2015-01-06T10:27:17+00:00",
+      "author": "Аноним428709",
+      "text": "",
+      "url": "https://otzovik.com/review_1652730.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1642997",
+      "rating": 3,
+      "date": "2015-01-02T19:06:12+00:00",
+      "author": "Аноним426798",
+      "text": "",
+      "url": "https://otzovik.com/review_1642997.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1640421",
+      "rating": 1,
+      "date": "2015-01-01T13:03:01+00:00",
+      "author": "Аноним426211",
+      "text": "",
+      "url": "https://otzovik.com/review_1640421.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1639752",
+      "rating": 2,
+      "date": "2014-12-31T14:21:07+00:00",
+      "author": "varvarvarvarra",
+      "text": "",
+      "url": "https://otzovik.com/review_1639752.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1638952",
+      "rating": 3,
+      "date": "2014-12-30T19:42:05+00:00",
+      "author": "Татнюшка",
+      "text": "",
+      "url": "https://otzovik.com/review_1638952.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1595358",
+      "rating": 1,
+      "date": "2014-12-15T10:39:19+00:00",
+      "author": "Иоанн12",
+      "text": "",
+      "url": "https://otzovik.com/review_1595358.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1583804",
+      "rating": 2,
+      "date": "2014-12-10T21:00:00+00:00",
+      "author": "MOL-KA",
+      "text": "",
+      "url": "https://otzovik.com/review_1583804.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1573263",
+      "rating": 5,
+      "date": "2014-12-08T13:57:06+00:00",
+      "author": "belka696",
+      "text": "",
+      "url": "https://otzovik.com/review_1573263.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1572825",
+      "rating": 2,
+      "date": "2014-12-08T12:15:22+00:00",
+      "author": "vasekkk",
+      "text": "",
+      "url": "https://otzovik.com/review_1572825.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1571151",
+      "rating": 1,
+      "date": "2014-12-07T21:33:06+00:00",
+      "author": "Voldemart",
+      "text": "",
+      "url": "https://otzovik.com/review_1571151.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1561483",
+      "rating": 5,
+      "date": "2014-12-04T23:39:08+00:00",
+      "author": "pospelovayana",
+      "text": "",
+      "url": "https://otzovik.com/review_1561483.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1549478",
+      "rating": 5,
+      "date": "2014-12-01T14:30:16+00:00",
+      "author": "lusha28",
+      "text": "",
+      "url": "https://otzovik.com/review_1549478.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1547882",
+      "rating": 5,
+      "date": "2014-12-01T07:27:01+00:00",
+      "author": "ksushilda",
+      "text": "",
+      "url": "https://otzovik.com/review_1547882.html"
+    },
+    {
+      "provider": "otzovik",
+      "review_id": "1545691",
+      "rating": 2,
+      "date": "2014-11-30T13:42:12+00:00",
+      "author": "fhctybq2121",
+      "text": "",
+      "url": "https://otzovik.com/review_1545691.html"
     }
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-27T20:18:31+00:00"
+      "checkedAt": "2026-12-28T17:06:55+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-27T20:18:35+00:00"
+      "checkedAt": "2026-12-28T17:06:58+00:00"
     },
     "afisha": {
       "checkedAt": "2026-12-28T11:48:00+00:00"
     },
     "otzovik": {
-      "attemptedAt": "2026-12-28T11:44:14+00:00"
+      "checkedAt": "2026-12-28T17:06:59+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 8058,
-    "checkedAt": "2026-12-27T20:18:35+00:00",
-    "change": 0
+    "reviewCount": 8060,
+    "checkedAt": "2026-12-28T17:06:58+00:00",
+    "change": 2
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 2,
+        "checkedAt": "2026-12-28T17:06:55+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-28T17:06:58+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 8060,
+        "checkedAt": "2026-12-28T17:06:59+00:00"
+      },
+      {
+        "source": "otzovik",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 248,
+        "added": 208,
+        "total": 248,
+        "checkedAt": "2026-12-28T17:07:22+00:00"
+      }
+    ],
     [
       {
         "source": "afisha",

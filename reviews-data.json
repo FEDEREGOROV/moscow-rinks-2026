@@ -1,6 +1,15 @@
 {
   "reviews": [
     {
+      "provider": "yandex",
+      "review_id": "8V8B5oAJ6PFlWFgDaNrVvBm9yRaEUJTq",
+      "rating": 3,
+      "date": "2026-12-28T06:52:58.820000+00:00",
+      "author": "Tatiana Polorotova",
+      "text": "Хорошее оформление красивые дорожки \n\nЛед быстро приходит в негодность. \nЕду (хот доги) не рекомендую брать, потому что вы отстоите за ней очередь 45 минут (из 2-х часов сеанса катания), так как там работает очень медленный сотрудник.",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
       "provider": "2gis",
       "review_id": "334069287",
       "rating": 2,
@@ -6156,15 +6165,15 @@
   ],
   "yandexWidget": {
     "reviewCount": 634,
-    "checkedAt": "2026-12-27T20:17:17+00:00",
+    "checkedAt": "2026-12-28T17:06:30+00:00",
     "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-27T20:17:15+00:00"
+      "checkedAt": "2026-12-28T17:06:28+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-27T20:17:17+00:00"
+      "checkedAt": "2026-12-28T17:06:30+00:00"
     },
     "afisha": {
       "checkedAt": "2026-12-28T11:48:00+00:00"
@@ -6174,6 +6183,31 @@
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-28T17:06:28+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-28T17:06:30+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 634,
+        "checkedAt": "2026-12-28T17:06:31+00:00"
+      }
+    ],
     [
       {
         "source": "afisha",

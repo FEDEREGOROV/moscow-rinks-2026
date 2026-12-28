@@ -2,6 +2,24 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "5qVouiP_CByJPvScawfmOihr-G9-Z0p3V",
+      "rating": 5,
+      "date": "2026-12-28T13:26:16.837000+00:00",
+      "author": "Диана Тюрюбекова",
+      "text": "Хороший аквапарк много разных горок,есть куда сходить,а еще есть всякие разные бани,мне очень понравилось советую сходить",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "7PC9eFF8aZGJL5CeuAoKKF7W18GKzj",
+      "rating": 3,
+      "date": "2026-12-28T13:08:24.895000+00:00",
+      "author": "елена попова",
+      "text": "За достаточно высокую стоимость билета все как-то несуразно.\nТапочек и полотенец нету. Раздевалки общие, при этом выжать мокрый купальник негде. Термозона вообще издевательство, все как в бочке, душей нет, мужики потные прутся прямо в сауну и воняют. Вроде все и современно, но нет релакса.\nНа каждом шагу собирают деньги. Лежаков нет. Плавательный бассейн отдельно.\nВ общем, какие-то 90-е",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "0HoSeZngVq0rF3cEJB3q477L7G2M-mVY",
       "rating": 2,
       "date": "2026-12-27T16:24:07.511000+00:00",
@@ -20510,15 +20528,46 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-27T20:17:24+00:00"
+      "checkedAt": "2026-12-28T17:07:40+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 18328,
-    "checkedAt": "2026-12-27T20:17:24+00:00",
-    "change": 1
+    "reviewCount": 18331,
+    "checkedAt": "2026-12-28T17:07:40+00:00",
+    "change": 3
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 2,
+        "checkedAt": "2026-12-28T17:07:40+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "recovery",
+        "checkedAt": "2026-12-28T17:07:40+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 18331,
+        "checkedAt": "2026-12-28T17:07:40+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-28T17:08:03+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

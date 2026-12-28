@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "oyPGxsFRUpTmZy14um3bm5VaOIZp9Xxz",
+      "rating": 5,
+      "date": "2026-12-28T06:41:02.757000+00:00",
+      "author": "Гали Bairami",
+      "text": "Отличная атмосфера и вид. Музыка приятная. Удобное место для переобувания. Быстрое обслуживание.\nЛюдей было не мало и сначала думала что будет тесно и сложно пробовать кататься. Но зря переживала. Вместе, как говорится, еще веселее))\nА еще круто наблюдать когда кто-то красиво катается.",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "yEH91aYtnlhV0YzOOOAqcAqjZT6XeV",
       "rating": 4,
       "date": "2026-12-27T14:45:46.044000+00:00",
@@ -867,24 +876,56 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-27T20:18:41+00:00"
+      "checkedAt": "2026-12-28T17:07:28+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-27T20:18:45+00:00"
+      "checkedAt": "2026-12-28T17:07:31+00:00"
     },
     "afisha": {
       "checkedAt": "2026-12-28T11:48:00+00:00"
     },
     "otzovik": {
-      "attemptedAt": "2026-12-28T11:44:14+00:00"
+      "attemptedAt": "2026-12-28T11:44:14+00:00",
+      "retryAt": "2026-12-28T18:07:33.855356+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 3896,
-    "checkedAt": "2026-12-27T20:18:45+00:00",
-    "change": 3
+    "reviewCount": 3897,
+    "checkedAt": "2026-12-28T17:07:31+00:00",
+    "change": 1
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-28T17:07:28+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 8,
+        "added": 0,
+        "checkedAt": "2026-12-28T17:07:31+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 3897,
+        "checkedAt": "2026-12-28T17:07:32+00:00"
+      },
+      {
+        "source": "otzovik",
+        "status": "error",
+        "trigger": "recovery",
+        "checkedAt": "2026-12-28T17:07:33+00:00"
+      }
+    ],
     [
       {
         "source": "afisha",
