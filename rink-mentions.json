@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T11:00:57Z",
+  "updatedAt": "2026-12-28T11:03:40Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -35472,6 +35472,17 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wZFI4a3dOR0N0MjZ1dXoyVVA2a1lEVVV0bWp2dWdxZWFOWnhNa1QxcHhoUFB1TS1ocWRDM1NuWQ?oc=5",
+          "date": "2026-12-28T13:57:55+03:00",
+          "source": "Официальный сайт ВДНХ",
+          "sentiment": "neutral",
+          "id": "19ffc7d7cad475965945",
+          "title": "Более 160 тыс. человек посетили каток ВДНХ с момента открытия",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://vdnh.ru"
+        },
         {
           "url": "https://t.me/school_integral/10226",
           "date": "2026-12-28T13:30:06+03:00",
