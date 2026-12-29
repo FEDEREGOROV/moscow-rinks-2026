@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-29T11:23:25Z",
+  "updatedAt": "2026-12-29T11:29:28Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/moscowsee/19813",
+          "date": "2026-12-29T13:49:29+03:00",
+          "source": "Москва | афиша, досуг · Telegram @moscowsee",
+          "sentiment": "positive",
+          "id": "52e28f502d8c1cb0e859",
+          "title": "“Мой спортивный район”: бесплатные тренировки без подвоха Физкульт-привет! Мы коротко и по делу - зимний сезон проекта в самом разгаре. Зимой проводятся тренировки по фитнесу, бегу, катанию на коньках. Все под руководств…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowsee",
+          "engagement": {
+            "views": 446,
+            "reactions": 3
+          }
+        },
         {
           "url": "https://t.me/vkazani/72581",
           "date": "2026-12-29T12:15:03+03:00",
@@ -221,6 +236,21 @@
           }
         },
         {
+          "url": "https://t.me/mscculture/39526",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Куда сходить в Москве · Telegram @mscculture",
+          "sentiment": "positive",
+          "id": "5467e9ad89ca210ec2b1",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscculture",
+          "engagement": {
+            "views": 2440,
+            "reactions": 14
+          }
+        },
+        {
           "url": "https://t.me/mostrips/48200",
           "date": "2026-12-28T20:16:35+03:00",
           "source": "MosTrips 🔸Афиша Москва🔸Интересные места Москвы и Подмосковья · Telegram @mostrips",
@@ -353,6 +383,21 @@
           "engagement": {
             "views": 512,
             "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/moscowafishi/18593",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Бесплатная Москва · Telegram @moscowafishi",
+          "sentiment": "positive",
+          "id": "dcf2592ec9e99c3f7372",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowafishi",
+          "engagement": {
+            "views": 5450,
+            "reactions": 26
           }
         },
         {
@@ -20822,6 +20867,21 @@
           }
         },
         {
+          "url": "https://t.me/moscowtop/77665",
+          "date": "2026-12-28T19:01:01+03:00",
+          "source": "Москва с огоньком · Telegram @moscowtop",
+          "sentiment": "positive",
+          "id": "e10f655a34e5092ed93e",
+          "title": "Зимний сезон в Парке Горького в этом году особенно красив: праздничный каток, тематические зоны, 30-метровая елка — и даже оформление в стиле сервиса «Приоритетный маршрут» от ВТБ в городе . Клиенты ВТБ Private Banking и…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowtop",
+          "engagement": {
+            "views": 22100,
+            "reactions": 45
+          }
+        },
+        {
           "url": "https://t.me/CulturMoscow/6396",
           "date": "2026-12-28T18:59:41+03:00",
           "source": "Культура Москвы · Telegram @culturmoscow",
@@ -20954,6 +21014,21 @@
             "reactions": 0,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/moscowtripps/4585",
+          "date": "2026-12-28T18:13:30+03:00",
+          "source": "Moscow Trip · Telegram @moscowtripps",
+          "sentiment": "neutral",
+          "id": "230c9a8bd05436c8daf2",
+          "title": "Хотите попробовать себя на льду? На детском катке в парке Горького устроят открытую тренировку по фигурному катанию. Участники потренируют равновесие, разгон и скольжение, а затем освоят «ласточку», «змейку» и «ёлочку». …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowtripps",
+          "engagement": {
+            "views": 3,
+            "reactions": 0
           }
         },
         {
@@ -39163,6 +39238,36 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/gazetazaryakubani/79632",
+          "date": "2026-12-29T14:12:02+03:00",
+          "source": "Заря Кубани · Telegram @gazetazaryakubani",
+          "sentiment": "positive",
+          "id": "9e48b614b57f82e661fd",
+          "title": "❄️ От зимнего Сочи до новогодней Москвы! А вот и первая участница нашего январского конкурса «Зимние каникулы со смыслом» проекта «Учимся. Творим. Растём!» 📸 В номинации «Каникулы в кадре» своими праздничными воспоминани…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gazetazaryakubani",
+          "engagement": {
+            "views": 3,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/h1ghl1ghts/14290",
+          "date": "2026-12-29T14:00:23+03:00",
+          "source": "Хайлайт | Новости · Telegram @h1ghl1ghts",
+          "sentiment": "positive",
+          "id": "d617cb3d3d3d474280a4",
+          "title": "Москва продолжает принимать заявки от предпринимателей для участия в проекте \"Зима в Москве\". Компании могут создавать собственные бренд-зоны, оформлять городские площадки в фирменном стиле, устанавливать арт-объекты, пр…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/h1ghl1ghts",
+          "engagement": {
+            "views": 1110,
+            "reactions": 17
+          }
+        },
+        {
           "url": "https://msknovosti.ru/news/culture/na-vdnh-podgotovili-programmu-meropriyatiy-na-novogodnie-kanikuly/",
           "date": "2026-12-29T13:12:10+03:00",
           "source": "Московские новости",
@@ -39468,6 +39573,21 @@
           }
         },
         {
+          "url": "https://t.me/mscculture/39526",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Куда сходить в Москве · Telegram @mscculture",
+          "sentiment": "positive",
+          "id": "5467e9ad89ca210ec2b1",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscculture",
+          "engagement": {
+            "views": 2440,
+            "reactions": 14
+          }
+        },
+        {
           "url": "https://t.me/mostrips/48200",
           "date": "2026-12-28T20:16:35+03:00",
           "source": "MosTrips 🔸Афиша Москва🔸Интересные места Москвы и Подмосковья · Telegram @mostrips",
@@ -39600,6 +39720,21 @@
           "engagement": {
             "views": 512,
             "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/moscowafishi/18593",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Бесплатная Москва · Telegram @moscowafishi",
+          "sentiment": "positive",
+          "id": "dcf2592ec9e99c3f7372",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowafishi",
+          "engagement": {
+            "views": 5450,
+            "reactions": 26
           }
         },
         {
@@ -41795,6 +41930,21 @@
           }
         },
         {
+          "url": "https://t.me/DYNAMORUNNERS/3383",
+          "date": "2026-12-25T11:40:18+03:00",
+          "source": "ДИНАМО БЕЖИТ · Telegram @dynamorunners",
+          "sentiment": "positive",
+          "id": "3155477fe1aa4a874704",
+          "title": "26 декабря участвуем в предновогодней пробежке на ВДНХ вместе с «Лигой Героев» 🎄 ❄️ В планах 4-5 км в спокойном темпе. После финиша согреемся горячим чаем и разыграем подарки. Среди них — билеты на каток ВДНХ ⛸ 💙 📍 ВДНХ …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dynamorunners",
+          "engagement": {
+            "views": 416,
+            "reactions": 10
+          }
+        },
+        {
           "url": "https://t.me/mskeventjob/135654",
           "date": "2026-12-25T11:09:11+03:00",
           "source": "Event hunter Москва - вся творческая работа · Telegram @mskeventjob",
@@ -41901,6 +42051,21 @@
           "engagement": {
             "views": 2170,
             "reactions": 23
+          }
+        },
+        {
+          "url": "https://t.me/dgmoskva/1381",
+          "date": "2026-12-24T18:37:58+03:00",
+          "source": "День города Москва · Telegram @dgmoskva",
+          "sentiment": "neutral",
+          "id": "59675b912feb57359de8",
+          "title": "⛸ «Звёздная ночь» на катке ВДНХ: встречаем Новый 2027 год с музыкой В новогоднюю ночь, с 31 декабря на 1 января, на ВДНХ пройдёт торжественная праздничная программа «Звёздная ночь». ✨ Гостей ждут: • выступления фигуристо…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dgmoskva",
+          "engagement": {
+            "views": 230,
+            "reactions": 0
           }
         },
         {
@@ -42777,6 +42942,21 @@
           "sourceUrl": "https://gazeta-ostankino.ru/"
         },
         {
+          "url": "https://t.me/DYNAMORUNNERS/3381",
+          "date": "2026-12-23T13:45:28+03:00",
+          "source": "ДИНАМО БЕЖИТ · Telegram @dynamorunners",
+          "sentiment": "positive",
+          "id": "359134af4c9e6b8de90c",
+          "title": "26 декабря участвуем в предновогодней пробежке на ВДНХ вместе с « Лигой Героев» 🎄 ❄️ В планах 4-5 км в спокойном темпе. После финиша согреемся горячим чаем и разыграем подарки. Среди них — билеты на каток ВДНХ ⛸ 💙 📍 ВДНХ…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dynamorunners",
+          "engagement": {
+            "views": 456,
+            "reactions": 28
+          }
+        },
+        {
           "url": "https://max.ru/ksenia_finance/AaKicjP_NvA",
           "date": "2026-12-23T13:28:43+03:00",
           "source": "Ksenia_finance",
@@ -43216,6 +43396,21 @@
           "engagement": {
             "views": 40100,
             "reactions": 1362
+          }
+        },
+        {
+          "url": "https://t.me/moscowrunning/2495",
+          "date": "2026-12-22T18:30:24+03:00",
+          "source": "Москва Беговая · Telegram @moscowrunning",
+          "sentiment": "positive",
+          "id": "0b23beb4487de949fbf2",
+          "title": "Новогодняя пробежка ВДНХ 26.12.2026 Разминка, пробежка 4-5 км в разговорном темпе по территории ВДНХ. Место встречи На пробежке приветствуются костюмы После тренировки: • розыгрыш подарков от организаторов: мерч, бесплат…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowrunning",
+          "engagement": {
+            "views": 2670,
+            "reactions": 34
           }
         },
         {
@@ -53368,6 +53563,51 @@
     "gum": {
       "news": [
         {
+          "url": "https://t.me/gazetazaryakubani/79632",
+          "date": "2026-12-29T14:12:02+03:00",
+          "source": "Заря Кубани · Telegram @gazetazaryakubani",
+          "sentiment": "positive",
+          "id": "9e48b614b57f82e661fd",
+          "title": "❄️ От зимнего Сочи до новогодней Москвы! А вот и первая участница нашего январского конкурса «Зимние каникулы со смыслом» проекта «Учимся. Творим. Растём!» 📸 В номинации «Каникулы в кадре» своими праздничными воспоминани…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gazetazaryakubani",
+          "engagement": {
+            "views": 3,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/ermoscow/38166",
+          "date": "2026-12-29T13:45:33+03:00",
+          "source": "ЕРМосква · Telegram @ermoscow",
+          "sentiment": "neutral",
+          "id": "ff4a2ac3b313a5b94567",
+          "title": "⭐️ Каток на Красной площади для семей участников СВО. 💙 Накануне Нового года «Женское движение Единой России» пригласило на ГУМ-каток на Красной площади участников и ветеранов СВО вместе с семьями. Для жён и детей военно…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/ermoscow",
+          "engagement": {
+            "views": 332,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/krispotupchik/17539",
+          "date": "2026-12-29T13:30:59+03:00",
+          "source": "Кристина Потупчик · Telegram @krispotupchik",
+          "sentiment": "neutral",
+          "id": "698f8d8d600cbcd0348c",
+          "title": "Как насчет подвести итоги года? Луис Иванович рад поделиться своим ежегодным рейтингом «Сделано в медиа» — проектами, которые вышли за пределы привычной ленты и стали крутыми брендами, пространствами, продуктами и событи…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/krispotupchik",
+          "engagement": {
+            "views": 2780,
+            "reactions": 12
+          }
+        },
+        {
           "url": "https://t.me/poorichgirl/38273",
           "date": "2026-12-29T13:30:28+03:00",
           "source": "Бедная Богатая девочка 💸 · Telegram @poorichgirl",
@@ -53379,6 +53619,21 @@
           "sourceUrl": "https://t.me/poorichgirl",
           "engagement": {
             "views": 39,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/LIVfashionmag/144536",
+          "date": "2026-12-29T13:29:01+03:00",
+          "source": "Луис Иванович · Telegram @livfashionmag",
+          "sentiment": "neutral",
+          "id": "d95c1aa2930ad1fc060a",
+          "title": "Как насчет подвести итоги года? Луис Иванович рад поделиться своим ежегодным рейтингом «Сделано в медиа» — проектами, которые вышли за пределы привычной ленты и стали крутыми брендами, пространствами, продуктами и событи…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/livfashionmag",
+          "engagement": {
+            "views": 5330,
             "reactions": 0
           }
         },
