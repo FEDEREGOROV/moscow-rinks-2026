@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-29T12:02:54Z",
+  "updatedAt": "2026-12-29T12:09:01Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/teleg_Hamovniki/20183",
+          "date": "2026-12-29T14:48:34+03:00",
+          "source": "Хамовники · Telegram @teleg_hamovniki",
+          "sentiment": "neutral",
+          "id": "62a1bcd11eb31bf94d7e",
+          "title": "✨ 16 января на катке «Южный» в «Лужниках» пройдет «День фигурного катания». С 13:00 до 18:15 можно будет поучиться у тренеров, воспитавших олимпийских чемпионов, и потренироваться вместе с Ягудиным, Щербаковой, Медведево…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/teleg_hamovniki",
+          "engagement": {
+            "views": 26,
+            "reactions": 0
+          }
+        },
         {
           "url": "https://t.me/moscowsee/19813",
           "date": "2026-12-29T13:49:29+03:00",
@@ -20644,6 +20659,36 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/kate_pro_dosugNEW/129961",
+          "date": "2026-12-29T14:50:32+03:00",
+          "source": "🎏Kate_pro_dosug🎏 I Кейт_про_досуг| Афиша, дети и Москва · Telegram @kate_pro_dosugnew",
+          "sentiment": "neutral",
+          "id": "2b3239d82527516291d8",
+          "title": "«Театральный каток» в Парке Горького - вести с полей от нашей подписчицы В этом году в центре катка — особенно сказочная инсталляция: большая ель, карусель, колесо обозрения, сказочные домики и новогодний поезд, который …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/kate_pro_dosugnew",
+          "engagement": {
+            "views": 312,
+            "reactions": 20
+          }
+        },
+        {
+          "url": "https://t.me/aifonline/206306",
+          "date": "2026-12-29T14:02:38+03:00",
+          "source": "Аргументы и Факты — АиФ.ru · Telegram @aifonline",
+          "sentiment": "neutral",
+          "id": "d56599ae37294cf41746",
+          "title": "Как сестры Бекрицкие придумывают театральные образы Снегурочка в фиолетовом, Русалочка с зеркальными плавниками и Леший, похожий на ожившее растение. Сестры Елена и Ольга Бекрицкие создали костюмы для Театрального катка …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/aifonline",
+          "engagement": {
+            "views": 848,
+            "reactions": 2
+          }
+        },
+        {
           "url": "https://t.me/gorkyparkmsk/15169",
           "date": "2026-12-29T12:02:14+03:00",
           "source": "Парк Горького · Telegram @gorkyparkmsk",
@@ -39329,6 +39374,21 @@
           "engagement": {
             "views": 3,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/vdnh_moscow/25050",
+          "date": "2026-12-29T14:01:06+03:00",
+          "source": "ВДНХ · Telegram @vdnh_moscow",
+          "sentiment": "positive",
+          "id": "21f07f86464fd2124d68",
+          "title": "В рамках «Зимы в Москве» на ВДНХ подготовили программу на новогодние каникулы ❄️ На ВДНХ подготовили культурные, познавательные и спортивные программы на новогодние каникулы. «Москвичей и туристов приглашают на экскурсии…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vdnh_moscow",
+          "engagement": {
+            "views": 713,
+            "reactions": 5
           }
         },
         {
