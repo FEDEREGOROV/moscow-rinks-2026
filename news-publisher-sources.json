@@ -82672,5 +82672,41 @@
     "country": "RU",
     "listedAt": "https://moskvichka.ru/article/events/katok-stendap-i-mnogo-krasoty-kulturnye-otkrytiya-dekabrya",
     "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Интерьер+Дизайн",
+    "site": "https://www.interior.ru/",
+    "url": "https://www.interior.ru/feed-zen.rss",
+    "kind": "rss",
+    "listedAt": "https://www.interior.ru/art/22586-luzhniki-esti-mesto-istorii-vistavka-v-mmoma.html",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Мел",
+    "site": "https://mel.fm/",
+    "url": "https://mel.fm/rss/default-news",
+    "kind": "rss",
+    "listedAt": "https://mel.fm/zhizn/knigi/6037258-chem-zanyatsya-v-luzhnikakh-zimoy-8-idey-dlya-sportivnykh-vykhodnykh",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Российская Дрифт Серия",
+    "site": "https://rdsopen.ru/",
+    "url": "https://rdsopen.ru/rss/",
+    "kind": "rss",
+    "listedAt": "https://rdsopen.ru/news/383/",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Mercora",
+    "site": "https://mercora.ru/",
+    "url": "https://mercora.ru/rss.xml",
+    "kind": "rss",
+    "listedAt": "https://mercora.ru/news/na-sport-biznes-kongresse-v-luzhnikakh-2026-11-26",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
   }
 ]

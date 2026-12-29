@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-29T07:26:38Z",
+  "updatedAt": "2026-12-29T07:43:03Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/mscafisha/10864",
+          "date": "2026-12-28T20:29:41+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
+          "sentiment": "positive",
+          "id": "4b1748548b1041fd0d09",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscafisha",
+          "engagement": {
+            "views": 61,
+            "reactions": 0
+          }
+        },
         {
           "url": "https://shnyagi.net/782368-elka-skvoz-epohi-kak-prazdnovali-novyy-god-v-rossii.html",
           "date": "2026-12-28T17:31:49+03:00",
@@ -114,6 +129,21 @@
           "platform": "sites",
           "via": "Агентство «Москва»: общество RSS",
           "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://t.me/teleg_Hamovniki/20164",
+          "date": "2026-12-28T13:03:15+03:00",
+          "source": "Хамовники · Telegram @teleg_hamovniki",
+          "sentiment": "positive",
+          "id": "c3b60986d1c8f9fb0f52",
+          "title": "✨ В « Лужниках » на катке «Южный» 9 и 10 января пройдут бесплатные мастер-классы по фигурному катанию. 9 января занятие проведет Анна Щербакова, олимпийская чемпионка, чемпионка мира и Европы, трехкратная чемпионка Росси…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/teleg_hamovniki",
+          "engagement": {
+            "views": 181,
+            "reactions": 4
+          }
         },
         {
           "url": "https://dzen.ru/a/azIrDc-rWCRY3A3H",
@@ -1617,6 +1647,21 @@
           "engagement": {
             "views": 2430,
             "reactions": 20
+          }
+        },
+        {
+          "url": "https://t.me/mscafisha/10821",
+          "date": "2026-12-25T20:12:12+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
+          "sentiment": "positive",
+          "id": "a5ef72dda2ddccbca8f6",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscafisha",
+          "engagement": {
+            "views": 79,
+            "reactions": 0
           }
         },
         {
@@ -4402,6 +4447,36 @@
           "sourceUrl": "https://max.ru/voronczova1970/"
         },
         {
+          "url": "https://t.me/teleg_Hamovniki/20040",
+          "date": "2026-12-20T17:39:31+03:00",
+          "source": "Хамовники · Telegram @teleg_hamovniki",
+          "sentiment": "neutral",
+          "id": "d98809708df66ca3b91e",
+          "title": "❄ Более 10 тысяч человек пришли на «День хоккея» в « Лужниках ». Фестиваль прошел на катке Южного спортивного центра. Организатор — Департамент спорта в рамках проекта «Зима в Москве». Главным событием стал турнир 3 на 3…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/teleg_hamovniki",
+          "engagement": {
+            "views": 283,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/dgmoskva/1379",
+          "date": "2026-12-20T16:09:58+03:00",
+          "source": "День города Москва · Telegram @dgmoskva",
+          "sentiment": "positive",
+          "id": "98b1fb25d9fc1fa59c1a",
+          "title": "В ночь с 31 декабря на 1 января «Лужники» станут центром спортивного новогоднего праздника. Встретить Новый год здесь можно на беговой дистанции, на лыжной трассе и на катке! ✨ Что ждёт гостей: • Семейный забег на 1 км —…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dgmoskva",
+          "engagement": {
+            "views": 333,
+            "reactions": 3
+          }
+        },
+        {
           "url": "https://max.ru/mosnovosti/AaKTdnKebdI",
           "date": "2026-12-20T15:39:03+03:00",
           "source": "Новости Москвы",
@@ -4594,6 +4669,21 @@
           "platform": "sites",
           "via": "Независимая газета RSS",
           "sourceUrl": "https://www.ng.ru/"
+        },
+        {
+          "url": "https://t.me/cst_moskomsport/1914",
+          "date": "2026-12-20T12:15:21+03:00",
+          "source": "Центр спортивных технологий Москомспорта · Telegram @cst_moskomsport",
+          "sentiment": "neutral",
+          "id": "799d6834be758864bea6",
+          "title": "Москва на спорте: что обустроим и реконструируем в 2027 году Возможность отдыхать, гулять и заниматься спортом рядом с домом не должна зависеть от времени года. В рамках программы \"Мой район\" мы создаём инфраструктуру, к…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/cst_moskomsport",
+          "engagement": {
+            "views": 133,
+            "reactions": 1
+          }
         },
         {
           "url": "https://rg.ru/2026/12/20/reg-cfo/zammera-gorbenko-rasskazal-o-znachenii-festivalia-den-hokkeia-dlia-moskvichej.html",
@@ -6151,6 +6241,21 @@
           }
         },
         {
+          "url": "https://t.me/ugskpm/7310",
+          "date": "2026-12-18T15:49:06+03:00",
+          "source": "Работа в Команде Москвы · Telegram @ugskpm",
+          "sentiment": "positive",
+          "id": "a762ae4e87b9d6c3059a",
+          "title": "❤️ Современная медицина в Москве умеет удивлять — и этой зимой ты можешь убедиться в этом лично! В московских поликлиниках применяются самые современные технологии… А прямо сейчас здравоохранение столицы выходит за привы…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/ugskpm",
+          "engagement": {
+            "views": 1230,
+            "reactions": 10
+          }
+        },
+        {
           "url": "https://vk.ru/wall-37527521_39308",
           "date": "2026-12-18T15:37:59+03:00",
           "source": "Горячие Новости Москва · VK @novostimoskow",
@@ -6887,6 +6992,21 @@
           }
         },
         {
+          "url": "https://t.me/mscafisha/10744",
+          "date": "2026-12-18T11:09:06+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
+          "sentiment": "positive",
+          "id": "294a0d46827a0be46efa",
+          "title": "19 декабря в Лужниках состоятся бесплатные выступления артистов XOLIDAYBOY и Akmal‘ Концерт пройдет на катке «Южный» в рамках фестиваля «День хоккея». У посетителей также будет шанс не только увидеть игру лучших команд в…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscafisha",
+          "engagement": {
+            "views": 66,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://t.me/boulevard_ring/113420",
           "date": "2026-12-18T11:07:37+03:00",
           "source": "Бульварное кольцо · Telegram @boulevard_ring",
@@ -7358,6 +7478,17 @@
             "views": 2320,
             "reactions": 11
           }
+        },
+        {
+          "url": "https://mel.fm/zhizn/knigi/6037258-chem-zanyatsya-v-luzhnikakh-zimoy-8-idey-dlya-sportivnykh-vykhodnykh",
+          "date": "2026-12-17T15:44:00+03:00",
+          "source": "Мел",
+          "sentiment": "neutral",
+          "id": "b5680a3cdd15fdfc9069",
+          "title": "Чем заняться в «Лужниках» зимой: 8 идей для спортивных выходных",
+          "platform": "sites",
+          "via": "СМИ / сайт",
+          "sourceUrl": "https://mel.fm/"
         },
         {
           "url": "https://vk.ru/wall-34274053_855473",
@@ -8706,6 +8837,21 @@
           "description": "мама, я опять на льду🙈#figureskating #лужникикаток #icerink #lifestyle #figure"
         },
         {
+          "url": "https://t.me/moskva_besplatnaia/138",
+          "date": "2026-12-15T07:40:51+03:00",
+          "source": "Мероприятия Москвы · Telegram @moskva_besplatnaia",
+          "sentiment": "neutral",
+          "id": "5a6cd381e7d79e6cdf75",
+          "title": "День хоккея в Лужниках Турниры 3×3, встречи со звёздами хоккея и концерты Toxis и Akmal'. 📍 Лужники , Южный спортивный центр (каток), Москва 🕒 19 декабря 2026, 11:00–17:00 🎟 Вход на площадку фестиваля свободный. На турни…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moskva_besplatnaia",
+          "engagement": {
+            "views": 24,
+            "reactions": 1
+          }
+        },
+        {
           "url": "https://t.me/touch_Moskva/7457",
           "date": "2026-12-15T07:36:01+03:00",
           "source": "Касается Москвы · Telegram @touch_moskva",
@@ -9405,6 +9551,21 @@
             "reactions": 6,
             "forwards": 1,
             "comments": 1
+          }
+        },
+        {
+          "url": "https://t.me/ncs_community/548",
+          "date": "2026-12-14T11:57:46+03:00",
+          "source": "NCS | Нетворкинг-сообщество для студентов · Telegram @ncs_community",
+          "sentiment": "positive",
+          "id": "a9d6bb17e6ca16b29f9f",
+          "title": "⛸ INNOVATION HUB × NCS | ICE EDITION Давно не виделись. Время растопить лед! Innovation Hub возвращается и совместно с NCS собирает на катке людей из разных профессиональных сфер, которые не боятся знакомиться, мыслить м…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/ncs_community",
+          "engagement": {
+            "views": 600,
+            "reactions": 8
           }
         },
         {
@@ -10997,6 +11158,21 @@
           }
         },
         {
+          "url": "https://t.me/mscafisha/10686",
+          "date": "2026-12-12T13:03:36+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
+          "sentiment": "positive",
+          "id": "fbe3d4979b6de3f88876",
+          "title": "Сегодня на Центральной площади Олимпийского комплекса « Лужники » состоится открытие мультимедийного катка площадью более 16 тыс кв м Для гостей катка подготовили развлекательную программу: мастер-класс по фигурному ката…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscafisha",
+          "engagement": {
+            "views": 91,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://t.me/moscowafishi/18360",
           "date": "2026-12-12T12:57:01+03:00",
           "source": "Бесплатная Москва · Telegram @moscowafishi",
@@ -11009,6 +11185,21 @@
           "engagement": {
             "views": 10400,
             "reactions": 22
+          }
+        },
+        {
+          "url": "https://t.me/teleg_Hamovniki/19922",
+          "date": "2026-12-12T12:54:36+03:00",
+          "source": "Хамовники · Telegram @teleg_hamovniki",
+          "sentiment": "neutral",
+          "id": "e5e99699810f6a1d61bd",
+          "title": "Пошли первые отзывы с катка в « Лужниках » ⛸ Красиво + прикольно + можно сразу же сделать чекап ❄ #Тг @teleg_Hamovniki",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/teleg_hamovniki",
+          "engagement": {
+            "views": 325,
+            "reactions": 4
           }
         },
         {
@@ -11200,6 +11391,21 @@
           "platform": "sites",
           "via": "Агентство «Москва» RSS",
           "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://t.me/mscafisha/10684",
+          "date": "2026-12-12T09:07:03+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
+          "sentiment": "positive",
+          "id": "2961b2c94ac6cf8ab52a",
+          "title": "Самые интересные мероприятия этих выходных (12-13 декабря) в Москве и самые красивые зимние декорации нового зимнего сезона ❄️ Фестиваль «Путешествие в Рождество» стартовал в столице https://t.me/mscculture/39222 Площадк…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscafisha",
+          "engagement": {
+            "views": 82,
+            "reactions": 0
+          }
         },
         {
           "url": "https://t.me/AroundMos/11300",
@@ -12360,6 +12566,21 @@
           }
         },
         {
+          "url": "https://t.me/teleg_Hamovniki/19911",
+          "date": "2026-12-11T15:42:28+03:00",
+          "source": "Хамовники · Telegram @teleg_hamovniki",
+          "sentiment": "positive",
+          "id": "d312fa57a5894011e3b4",
+          "title": "Если собираетесь на каток в Лужники , можно заодно проверить здоровье. В специальных павильонах бесплатно проверят основные показатели, на всё уйдёт 15–20 минут. Можно узнать состав тела (например, сколько в нём мышечной…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/teleg_hamovniki",
+          "engagement": {
+            "views": 284,
+            "reactions": 3
+          }
+        },
+        {
           "url": "https://vk.ru/wall-15722194_14265094",
           "date": "2026-12-11T15:40:24+03:00",
           "source": "Комсомольская правда - KP.RU · VK @public15722194",
@@ -13032,6 +13253,21 @@
           "sourceUrl": "https://t.me/moscow98",
           "engagement": {
             "views": 622,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/cst_moskomsport/1911",
+          "date": "2026-12-11T11:26:21+03:00",
+          "source": "Центр спортивных технологий Москомспорта · Telegram @cst_moskomsport",
+          "sentiment": "neutral",
+          "id": "930a51ec30bfae831d2e",
+          "title": "Зима в Москве — это активный отдых 🎿 В детстве я серьёзно занимался биатлоном и беговыми лыжами. До сих пор люблю зимние виды спорта и очень хочу, чтобы возможность покорять лыжню или пойти с детьми и друзьями на каток б…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/cst_moskomsport",
+          "engagement": {
+            "views": 169,
             "reactions": 0
           }
         },
@@ -13955,6 +14191,21 @@
           }
         },
         {
+          "url": "https://t.me/ugskpm/7287",
+          "date": "2026-12-10T17:37:19+03:00",
+          "source": "Работа в Команде Москвы · Telegram @ugskpm",
+          "sentiment": "positive",
+          "id": "a6a24e26d50d2441bb9f",
+          "title": "🏟 Масштаб и атмосфера, которые впечатляют в любое время года: сегодня в праздничном календаре «Месяц тепла с Командой Москвы» — Олимпийский комплекс « Лужники » ❤️ ⏩ Здесь проводят главные матчи, концерты и зимние праздн…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/ugskpm",
+          "engagement": {
+            "views": 1180,
+            "reactions": 9
+          }
+        },
+        {
           "url": "https://t.me/afishamska/16839",
           "date": "2026-12-10T17:33:35+03:00",
           "source": "Столица Мира | Афиша Москвы · Telegram @afishamska",
@@ -14586,6 +14837,21 @@
           "sourceUrl": "https://t.me/moscow_tass",
           "engagement": {
             "views": 830,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/dgmoskva/1364",
+          "date": "2026-12-09T18:19:58+03:00",
+          "source": "День города Москва · Telegram @dgmoskva",
+          "sentiment": "positive",
+          "id": "41330d0eb7230d0c2199",
+          "title": "«День хоккея» в Лужниках 19 декабря с 11:00 до 17:00 на катке Южного спортивного центра « Лужники » 🏆 Масштабный турнир по хоккею 3×3: более 100 команд и не менее двух тысяч игроков, игры одновременно на 20 площадках. 🏒 …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dgmoskva",
+          "engagement": {
+            "views": 233,
             "reactions": 0
           }
         },
@@ -15296,6 +15562,21 @@
             "reactions": 0,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/teleg_Hamovniki/19875",
+          "date": "2026-12-08T15:45:40+03:00",
+          "source": "Хамовники · Telegram @teleg_hamovniki",
+          "sentiment": "neutral",
+          "id": "082958ecd25a60a50381",
+          "title": "В субботу, 12 декабря, в « Лужниках » устроят праздничное открытие катка! В 17:00 начнётся вечерний сеанс, в 18:15 Евгения Медведева проведёт мастер-класс, а после на фасаде Большой спортивной арены покажут 3D-шоу. #мг #…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/teleg_hamovniki",
+          "engagement": {
+            "views": 299,
+            "reactions": 1
           }
         },
         {
@@ -18252,6 +18533,21 @@
           }
         },
         {
+          "url": "https://t.me/mscafisha/10501",
+          "date": "2026-11-28T16:04:46+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
+          "sentiment": "positive",
+          "id": "318357812cf0f2d1ad2c",
+          "title": "27 ноября на Центральной площади Лужников открылся мультимедийный каток. Гостей ждут 16 500 кв.м ледового покрытия, новогодняя 16-метровая медиаёлка, световые инсталляции и обновлённые рестораны Гастропарка. По вечерам ф…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscafisha",
+          "engagement": {
+            "views": 93,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://t.me/afisha_mskv/6137",
           "date": "2026-11-28T16:01:12+03:00",
           "source": "Афиша бесплатной Москвы. Мероприятия столицы: спектакли, концерты, выставки, мюз · Telegram @afisha_mskv",
@@ -18465,6 +18761,21 @@
             "reactions": 84,
             "forwards": 18,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/dgmoskva/1351",
+          "date": "2026-11-27T11:09:01+03:00",
+          "source": "День города Москва · Telegram @dgmoskva",
+          "sentiment": "positive",
+          "id": "2122f2cb188339b45dc9",
+          "title": "⛸ В Москве открыт сезон катания на коньках! Уже принимают гостей: -Каток в парке Северного речного вокзала -Каток на ВДНХ С сегодняшнего дня начинают работу: -Каток в Лужниках -Каток «Метелица» (Бабушкинский парк) -Каток…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dgmoskva",
+          "engagement": {
+            "views": 304,
+            "reactions": 0
           }
         },
         {
@@ -27336,6 +27647,21 @@
           }
         },
         {
+          "url": "https://t.me/ugskpm/7310",
+          "date": "2026-12-18T15:49:06+03:00",
+          "source": "Работа в Команде Москвы · Telegram @ugskpm",
+          "sentiment": "positive",
+          "id": "a762ae4e87b9d6c3059a",
+          "title": "❤️ Современная медицина в Москве умеет удивлять — и этой зимой ты можешь убедиться в этом лично! В московских поликлиниках применяются самые современные технологии… А прямо сейчас здравоохранение столицы выходит за привы…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/ugskpm",
+          "engagement": {
+            "views": 1230,
+            "reactions": 10
+          }
+        },
+        {
           "url": "https://t.me/ks_pm/3679",
           "date": "2026-12-18T15:35:31+03:00",
           "source": "Команда Москвы · Telegram @ks_pm",
@@ -29820,6 +30146,21 @@
           "sourceUrl": "https://t.me/stormdaily",
           "engagement": {
             "views": 10800,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/mscafisha/10684",
+          "date": "2026-12-12T09:07:03+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
+          "sentiment": "positive",
+          "id": "2961b2c94ac6cf8ab52a",
+          "title": "Самые интересные мероприятия этих выходных (12-13 декабря) в Москве и самые красивые зимние декорации нового зимнего сезона ❄️ Фестиваль «Путешествие в Рождество» стартовал в столице https://t.me/mscculture/39222 Площадк…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscafisha",
+          "engagement": {
+            "views": 82,
             "reactions": 0
           }
         },
@@ -38932,6 +39273,21 @@
           }
         },
         {
+          "url": "https://t.me/mscafisha/10821",
+          "date": "2026-12-25T20:12:12+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
+          "sentiment": "positive",
+          "id": "a5ef72dda2ddccbca8f6",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscafisha",
+          "engagement": {
+            "views": 79,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://t.me/afishamoscva/3520",
           "date": "2026-12-25T20:03:58+03:00",
           "source": "Мероприятия Москва - Афиша · Telegram @afishamoscva",
@@ -42106,6 +42462,21 @@
           }
         },
         {
+          "url": "https://t.me/ugskpm/7310",
+          "date": "2026-12-18T15:49:06+03:00",
+          "source": "Работа в Команде Москвы · Telegram @ugskpm",
+          "sentiment": "positive",
+          "id": "a762ae4e87b9d6c3059a",
+          "title": "❤️ Современная медицина в Москве умеет удивлять — и этой зимой ты можешь убедиться в этом лично! В московских поликлиниках применяются самые современные технологии… А прямо сейчас здравоохранение столицы выходит за привы…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/ugskpm",
+          "engagement": {
+            "views": 1230,
+            "reactions": 10
+          }
+        },
+        {
           "url": "https://t.me/ks_pm/3679",
           "date": "2026-12-18T15:35:31+03:00",
           "source": "Команда Москвы · Telegram @ks_pm",
@@ -44110,6 +44481,21 @@
           "sourceUrl": "https://t.me/stormdaily",
           "engagement": {
             "views": 10800,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/mscafisha/10684",
+          "date": "2026-12-12T09:07:03+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
+          "sentiment": "positive",
+          "id": "2961b2c94ac6cf8ab52a",
+          "title": "Самые интересные мероприятия этих выходных (12-13 декабря) в Москве и самые красивые зимние декорации нового зимнего сезона ❄️ Фестиваль «Путешествие в Рождество» стартовал в столице https://t.me/mscculture/39222 Площадк…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscafisha",
+          "engagement": {
+            "views": 82,
             "reactions": 0
           }
         },
@@ -50141,6 +50527,21 @@
             "reactions": 5,
             "forwards": 1,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/dgmoskva/1351",
+          "date": "2026-11-27T11:09:01+03:00",
+          "source": "День города Москва · Telegram @dgmoskva",
+          "sentiment": "positive",
+          "id": "2122f2cb188339b45dc9",
+          "title": "⛸ В Москве открыт сезон катания на коньках! Уже принимают гостей: -Каток в парке Северного речного вокзала -Каток на ВДНХ С сегодняшнего дня начинают работу: -Каток в Лужниках -Каток «Метелица» (Бабушкинский парк) -Каток…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dgmoskva",
+          "engagement": {
+            "views": 304,
+            "reactions": 0
           }
         },
         {
