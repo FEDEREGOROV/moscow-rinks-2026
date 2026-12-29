@@ -82627,5 +82627,50 @@
     "country": "RU",
     "listedAt": "https://dzen.ru/sitemaps/channels_v2/channels-sitemap-1h.xml",
     "catalogueDate": "2026-12-22"
+  },
+  {
+    "name": "Т—Ж",
+    "site": "https://t-j.ru/",
+    "url": "https://t-j.ru/feed/",
+    "kind": "rss",
+    "country": "RU",
+    "listedAt": "https://t-j.ru/news/katok-luzhniki-msk-2027/",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Square News",
+    "site": "https://squarenews.ru/",
+    "url": "https://squarenews.ru/rss/",
+    "kind": "rss",
+    "country": "RU",
+    "listedAt": "https://squarenews.ru/news/obschestvo/v-luzhnikah-torzhestvenno-otkryli-multimediynyy-katok/",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Афиша",
+    "site": "https://www.afisha.ru/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Aafisha.ru+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "country": "RU",
+    "listedAt": "https://www.afisha.ru/sport/katok-luzhniki-200693/",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Горбилет",
+    "site": "https://gorbilet.ru/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Agorbilet.ru+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "country": "RU",
+    "listedAt": "https://gorbilet.ru/blog/news/luzhniki-ekskursii-po-kryshe",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Москвичка",
+    "site": "https://moskvichka.ru/",
+    "url": "https://moskvichka.ru/rss.xml",
+    "kind": "rss",
+    "country": "RU",
+    "listedAt": "https://moskvichka.ru/article/events/katok-stendap-i-mnogo-krasoty-kulturnye-otkrytiya-dekabrya",
+    "catalogueDate": "2026-12-29"
   }
 ]
