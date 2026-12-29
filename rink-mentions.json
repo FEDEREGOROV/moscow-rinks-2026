@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T10:43:58Z",
+  "updatedAt": "2026-12-29T10:49:07Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -401,6 +401,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-85351689_123703",
+          "date": "2026-12-28T19:02:03+03:00",
+          "source": "Детская Москва · VK @kidsmsk",
+          "sentiment": "positive",
+          "id": "cc31c50ad94bcf335eaa",
+          "title": "⛸️ 8 мест в Москве, где можно бесплатно покататься на коньках Зимний сезон в самом разгаре, а значит, самое время доставать коньки и отправляться на лёд! Причём тратить деньги на входной билет совсем необязательно. 📍 Кат…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/kidsmsk",
+          "engagement": {
+            "views": 765,
+            "reactions": 10,
+            "forwards": 10,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/kidsmsk/9661",
           "date": "2026-12-28T19:01:01+03:00",
           "source": "Детская Москва · Telegram @kidsmsk",
@@ -442,6 +459,40 @@
           "sourceUrl": "https://shnyagi.net/"
         },
         {
+          "url": "https://vk.ru/wall-126205007_119197",
+          "date": "2026-12-28T17:11:03+03:00",
+          "source": "Москва: афиша, места, события · VK @bestplacesmoscow",
+          "sentiment": "positive",
+          "id": "9ffa92e69090b757ab3d",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/bestplacesmoscow",
+          "engagement": {
+            "views": 116,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-133811705_102484",
+          "date": "2026-12-28T17:08:58+03:00",
+          "source": "Красивые места Москвы и Московской области · VK @beatifulmoscowoblast",
+          "sentiment": "positive",
+          "id": "5012aebd01ae98dfb504",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/beatifulmoscowoblast",
+          "engagement": {
+            "views": 96,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-172959188_112238",
           "date": "2026-12-28T17:06:54+03:00",
           "source": "Esthétique Moscow (Интересные места Москвы) · VK @esthtique_moscow",
@@ -454,6 +505,23 @@
           "engagement": {
             "views": 92,
             "reactions": 0,
+            "forwards": 1,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-112509484_90303",
+          "date": "2026-12-28T16:54:22+03:00",
+          "source": "Москва - это мой город! · VK @o_moscow.city",
+          "sentiment": "positive",
+          "id": "9231dbcc95758cfabe04",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/o_moscow.city",
+          "engagement": {
+            "views": 371,
+            "reactions": 5,
             "forwards": 1,
             "comments": 0
           }
@@ -20602,6 +20670,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-40163301_23565",
+          "date": "2026-12-28T19:46:01+03:00",
+          "source": "Театр Олега Табакова · VK @ttabakova",
+          "sentiment": "positive",
+          "id": "9972571b70183bbd15c5",
+          "title": "Тройной аксель пока не тренировали, но лёд уже протестировали! ⛸ Вчера мы собрались большой компанией на «Театральном катке» в Парке Горького! Вместе с министром культуры города Москвы Алексеем Фурсиным, художественным р…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/ttabakova",
+          "engagement": {
+            "views": 66,
+            "reactions": 25,
+            "forwards": 0,
+            "comments": 2
+          }
+        },
+        {
           "url": "https://t.me/TeatrOlegaTabakova/6487",
           "date": "2026-12-28T19:42:57+03:00",
           "source": "Театр Олега Табакова · Telegram @teatrolegatabakova",
@@ -20881,6 +20966,23 @@
           "platform": "sites",
           "via": "Типичная Москва RSS",
           "sourceUrl": "https://typical-moscow.ru/"
+        },
+        {
+          "url": "https://vk.ru/wall-68442213_168512",
+          "date": "2026-12-28T15:21:45+03:00",
+          "source": "Новокосино М125 · VK @club68442213",
+          "sentiment": "neutral",
+          "id": "84e25c629bbe18e45a3f",
+          "title": "Заглянем сегодня в центр Москвы! На Театральном катке в Парке Горького можно не только покататься на коньках, но и встретить известных артистов и режиссёров. С момента открытия каток посетили режиссёр Алексей Франдетти, …",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/club68442213",
+          "engagement": {
+            "views": 365,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://t.me/kudakid/4680",
@@ -39081,6 +39183,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-84375310_26647",
+          "date": "2026-12-28T23:10:58+03:00",
+          "source": "МСК - Москва и Подмосковье · VK @msk3rim",
+          "sentiment": "neutral",
+          "id": "0f5f66d949acf177f84d",
+          "title": "⛸ Как Новый год встретят на катке ВДНХ? В ночь на 1 января на главной сцене перед павильоном № 1 «Центральный» развернется шоу со световыми эффектами и яркой видеографикой на множестве экранов. Для посетителей подготовил…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/msk3rim",
+          "engagement": {
+            "views": 15,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-50134525_34252",
           "date": "2026-12-28T23:10:05+03:00",
           "source": "Афиша МСК | Москва и Подмосковье | Мероприятия · VK @afisha777",
@@ -39474,6 +39593,23 @@
           "sourceUrl": "https://moskva-news.ru/"
         },
         {
+          "url": "https://vk.ru/wall-126205007_119197",
+          "date": "2026-12-28T17:11:03+03:00",
+          "source": "Москва: афиша, места, события · VK @bestplacesmoscow",
+          "sentiment": "positive",
+          "id": "9ffa92e69090b757ab3d",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/bestplacesmoscow",
+          "engagement": {
+            "views": 116,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOT2JYdzlic3pGOVA5R3J6bEhPdUFzQjlNV2I4ai13cEtjeGE4eTRUc2hpUTQxaE9HVnI4YlZmbVIzdU5LOENZSWVDTGZtQ3hHdlFXUldZZ0hwb3ZzZkRQRUxmYVM0aWIxVTBqWHdDTk5panh6SThQbGlnUHl0NU5qdk5sdkdwUQ?oc=5",
           "date": "2026-12-28T17:10:59+03:00",
           "source": "Управа · Москворечье-Сабурово",
@@ -39483,6 +39619,23 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://moskvoreche-saburovo.mos.ru"
+        },
+        {
+          "url": "https://vk.ru/wall-133811705_102484",
+          "date": "2026-12-28T17:08:58+03:00",
+          "source": "Красивые места Москвы и Московской области · VK @beatifulmoscowoblast",
+          "sentiment": "positive",
+          "id": "5012aebd01ae98dfb504",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/beatifulmoscowoblast",
+          "engagement": {
+            "views": 96,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://vk.ru/wall-172959188_112238",
@@ -39497,6 +39650,23 @@
           "engagement": {
             "views": 92,
             "reactions": 0,
+            "forwards": 1,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-112509484_90303",
+          "date": "2026-12-28T16:54:22+03:00",
+          "source": "Москва - это мой город! · VK @o_moscow.city",
+          "sentiment": "positive",
+          "id": "9231dbcc95758cfabe04",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/o_moscow.city",
+          "engagement": {
+            "views": 371,
+            "reactions": 5,
             "forwards": 1,
             "comments": 0
           }
@@ -52994,6 +53164,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-16451090_20693",
+          "date": "2026-12-29T10:46:49+03:00",
+          "source": "Правда-Путешествия · VK @pravda_tourism",
+          "sentiment": "neutral",
+          "id": "975db7173fca4680f44c",
+          "title": "Главная площадь страны в новогоднюю ночь вновь останется закрытой для прогулок и праздничных толп. Как сообщили в пресс-службе ГУ МВД России по Москве, доступ на Красную площадь будет полностью ограничен с 18:00 31 декаб…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/pravda_tourism",
+          "engagement": {
+            "views": 2,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/calendar_kids/32215",
           "date": "2026-12-29T08:05:09+03:00",
           "source": "Календарь КИДС - клуб идей для досуга семьи · Telegram @calendar_kids",
@@ -53138,6 +53325,23 @@
           "platform": "sites",
           "via": "Лента новостей Москвы RSS",
           "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
+          "url": "https://vk.ru/wall-85351689_123703",
+          "date": "2026-12-28T19:02:03+03:00",
+          "source": "Детская Москва · VK @kidsmsk",
+          "sentiment": "positive",
+          "id": "cc31c50ad94bcf335eaa",
+          "title": "⛸️ 8 мест в Москве, где можно бесплатно покататься на коньках Зимний сезон в самом разгаре, а значит, самое время доставать коньки и отправляться на лёд! Причём тратить деньги на входной билет совсем необязательно. 📍 Кат…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/kidsmsk",
+          "engagement": {
+            "views": 765,
+            "reactions": 10,
+            "forwards": 10,
+            "comments": 0
+          }
         },
         {
           "url": "https://t.me/kidsmsk/9661",
