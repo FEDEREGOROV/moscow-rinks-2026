@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T12:49:33Z",
+  "updatedAt": "2026-12-29T12:50:29Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -40475,6 +40475,23 @@
           "engagement": {
             "views": 127,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-226977241_2921",
+          "date": "2026-12-28T16:12:43+03:00",
+          "source": "Голос спорта · VK @sportvoice",
+          "sentiment": "positive",
+          "id": "c59c40bbf8e931ccd517",
+          "title": "Бесплатный проезд для детей на каникулах пока только предложили. А вот автобус до воронежского катка будет ходить каждый день с 31 декабря по 10 января. Заместитель секретаря Общественной палаты России Владислав Гриб пре…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/sportvoice",
+          "engagement": {
+            "views": 149,
+            "reactions": 4,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
