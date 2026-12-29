@@ -1317,6 +1317,14 @@ def collect(
             observed_id = profile.get("profileId")
             if expected_id and observed_id and observed_id != expected_id:
                 return social_result(label, url, [], {}, "Адрес VK теперь принадлежит другому сообществу")
+            if type(observed_id) is int and observed_id > 0 and not any(
+                entry.get("method") == "wall.get" for entry in cache
+            ):
+                if vk_limited.is_set():
+                    return social_result(label, url, [], profile, "Проверка отложена: VK ограничил запросы", deferred=True)
+                if time.monotonic() >= deadline:
+                    return social_result(label, url, [], profile, "Проверка отложена: истекло время сбора VK", deferred=True)
+                cache = vk_prefetch(fetch(f"https://vk.ru/wall-{observed_id}"))
             found = vk_posts(cache, label, community, expected_id or observed_id)
             if found and expected_id:
                 profile["profileId"] = expected_id

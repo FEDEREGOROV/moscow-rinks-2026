@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T08:08:55Z",
+  "updatedAt": "2026-12-29T08:17:33Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -3991,6 +3991,17 @@
           }
         },
         {
+          "url": "https://max.ru/msklives/AaKcTMZnDV0",
+          "date": "2026-12-22T08:50:06+03:00",
+          "source": "Афиша Москва | Куда сходить в Москве сегодня и на выходные",
+          "sentiment": "positive",
+          "id": "bba9689ef1613cadd7c3",
+          "title": "🏃🏻‍♀ Новогодний спортивный праздник в «Лужниках» 🗓31 декабря — 1 января В новогоднюю ночь в «Лужниках» пройдут забеги, лыжная программа и катание на коньках у праздничной ёлки. Также запланированы выступления фигуристов …",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/msklives/"
+        },
+        {
           "url": "https://vk.ru/wall-40246859_394504",
           "date": "2026-12-21T22:00:00+03:00",
           "source": "Куда сходить в Москве? Москва! · VK @kuda_go_msk",
@@ -4783,6 +4794,17 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/moskvanasporte24/"
+        },
+        {
+          "url": "https://max.ru/msklives/AaKSgRt3NgU",
+          "date": "2026-12-20T11:11:04+03:00",
+          "source": "Афиша Москва | Куда сходить в Москве сегодня и на выходные",
+          "sentiment": "positive",
+          "id": "4212ac975306ec0d2ff8",
+          "title": "🏃Фестиваль «Первый старт» в «Лужниках» 🗓ночь с 31 декабря 2026 года на 1 января 2027 года; семейный забег — в 23:00, дистанция 5 км — в 00:00 Новогодний фестиваль объединит более 7 000 бегунов. Родители с детьми от 1 год…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/msklives/"
         },
         {
           "url": "https://t.me/go_here_moscow/19765",
@@ -7498,6 +7520,21 @@
           }
         },
         {
+          "url": "https://t.me/themovementofmoscow/8686",
+          "date": "2026-12-17T17:34:27+03:00",
+          "source": "🔥 Moscow DVlZH 2026 🔥 · Telegram @themovementofmoscow",
+          "sentiment": "positive",
+          "id": "aac3fb3fc08efb701549",
+          "title": "😲 Снова на льду с чемпионкой 26 декабря в Лужниках пройдет бесплатный мастер-класс по фигурному катанию трехкратной чемпионки России Аделии Петросян . Все желающие смогут впервые встать на коньки и узнать секреты успешно…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/themovementofmoscow",
+          "engagement": {
+            "views": 344,
+            "reactions": 1
+          }
+        },
+        {
           "url": "https://max.ru/luzhniki_life/AaKES0r0aWs",
           "date": "2026-12-17T16:57:36+03:00",
           "source": "Лужники",
@@ -8159,6 +8196,21 @@
           }
         },
         {
+          "url": "https://t.me/moscowtripps/4526",
+          "date": "2026-12-16T13:06:03+03:00",
+          "source": "Moscow Trip · Telegram @moscowtripps",
+          "sentiment": "positive",
+          "id": "06e6fead735aabf877ff",
+          "title": "19 декабря в « Лужниках » команды выйдут на лёд Южного катка. Причина веская: там пройдёт турнир 3×3 сразу на 20 площадках. Участникам на выбор три категории: «Студент», «Любитель» и «Мастер». А зрителям скучать не дадут…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowtripps",
+          "engagement": {
+            "views": 8,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://t.me/sberboost/1621",
           "date": "2026-12-16T12:42:03+03:00",
           "source": "СБЕРБУСТ · Telegram @sberboost",
@@ -8668,6 +8720,21 @@
           "engagement": {
             "views": 15400,
             "reactions": 33
+          }
+        },
+        {
+          "url": "https://t.me/DYashankin/1683",
+          "date": "2026-12-15T13:58:35+03:00",
+          "source": "ЯШАНЬКИН · Telegram @dyashankin",
+          "sentiment": "positive",
+          "id": "91e82a2e68cee01563ca",
+          "title": "🎄 Встречаем Новый год в движении! Приглашаем детей и родителей на фестиваль «Первый старт» в Лужниках ! Выбирайте свой забег и начинайте новый год ярко и активно. ❄️ 👨‍👩‍👧 Семейный забег с детьми от 1 года 31 декабря в 2…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/dyashankin",
+          "engagement": {
+            "views": 708,
+            "reactions": 9
           }
         },
         {
@@ -9641,6 +9708,21 @@
           "engagement": {
             "views": 314000,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/top_for_children/28568",
+          "date": "2026-12-14T12:37:25+03:00",
+          "source": "Лучшее детям · Telegram @top_for_children",
+          "sentiment": "positive",
+          "id": "bf6804074da6efa0f223",
+          "title": "Мультимедийный каток «Лужники» Вчера состоялось официальное открытие одного из моих любимых катков ❤ В этом сезоне особенно хочется отметить новинки: ✨ Световое шоу на фасаде Большой спортивной арены! По всему фасаду бег…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/top_for_children",
+          "engagement": {
+            "views": 731,
+            "reactions": 22
           }
         },
         {
@@ -15219,6 +15301,21 @@
           }
         },
         {
+          "url": "https://t.me/themovementofmoscow/8670",
+          "date": "2026-12-09T14:53:12+03:00",
+          "source": "🔥 Moscow DVlZH 2026 🔥 · Telegram @themovementofmoscow",
+          "sentiment": "neutral",
+          "id": "62d0786bb8619914f0d3",
+          "title": "⛸ ⛸ Фигурное катание, музыка и 3D-шоу — в «Лужниках» готовят яркое открытие катка! На Центральной площади олимпийского комплекса состоится праздничная программа. 🐶 Тебя ждет мастер-класс по фигурному катанию Евгении Медв…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/themovementofmoscow",
+          "engagement": {
+            "views": 533,
+            "reactions": 5
+          }
+        },
+        {
           "url": "https://t.me/odsosedi_svao/21172",
           "date": "2026-12-09T14:22:46+03:00",
           "source": "СОСЕДИ СВАО · Telegram @odsosedi_svao",
@@ -15822,6 +15919,21 @@
           "engagement": {
             "views": 1510,
             "reactions": 30
+          }
+        },
+        {
+          "url": "https://t.me/themovementofmoscow/8669",
+          "date": "2026-12-08T15:12:05+03:00",
+          "source": "🔥 Moscow DVlZH 2026 🔥 · Telegram @themovementofmoscow",
+          "sentiment": "positive",
+          "id": "e8fdbbd25846a8df259a",
+          "title": "🏒 Вы заявлены в состав! 19 декабря на катке Южного спортивного центра ОК « Лужники » пройдет День хоккея . Турнир по хоккею 3×3 соберет более 100 команд , а играть будут сразу на 20 площадках . Игроков распределят по тре…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/themovementofmoscow",
+          "engagement": {
+            "views": 538,
+            "reactions": 1
           }
         },
         {
@@ -19883,6 +19995,23 @@
           "platform": "sites",
           "via": "Москва. Все новости RSS",
           "sourceUrl": "https://ru24.net/"
+        },
+        {
+          "url": "https://vk.ru/wall-145068926_48934",
+          "date": "2026-12-28T18:13:44+03:00",
+          "source": "Moscow DVlZH 2027 · VK @themovementofmoscow",
+          "sentiment": "neutral",
+          "id": "0e76d52c7a3ebbe695c6",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/themovementofmoscow",
+          "engagement": {
+            "views": 180,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://vk.ru/wall-71464455_119671",
@@ -37912,6 +38041,34 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://max.ru/detskiydosugmoskva/AaK9mdPYJGk",
+          "date": "2026-12-28T20:01:44+03:00",
+          "source": "ДЕТСКИЙ ДОСУГ МОСКВА",
+          "sentiment": "neutral",
+          "id": "b5f7089fd14cd29d2c5c",
+          "title": "⛸️ 🎄Как Новый год встретят на катке ВДНХ? В ночь на 1 января на главной сцене перед павильоном № 1 «Центральный» развернется шоу со световыми эффектами и яркой видеографикой на множестве экранов. Для посетителей подготов…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/detskiydosugmoskva/"
+        },
+        {
+          "url": "https://vk.ru/wall-145068926_48934",
+          "date": "2026-12-28T18:13:44+03:00",
+          "source": "Moscow DVlZH 2027 · VK @themovementofmoscow",
+          "sentiment": "neutral",
+          "id": "0e76d52c7a3ebbe695c6",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/themovementofmoscow",
+          "engagement": {
+            "views": 180,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://msknews77.ru/official/2026/12/28/265058.html",
           "date": "2026-12-28T17:36:59+03:00",
           "source": "Лента новостей Москвы",
@@ -51452,6 +51609,23 @@
           "platform": "sites",
           "via": "Лента новостей Москвы RSS",
           "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
+          "url": "https://vk.ru/wall-145068926_48934",
+          "date": "2026-12-28T18:13:44+03:00",
+          "source": "Moscow DVlZH 2027 · VK @themovementofmoscow",
+          "sentiment": "neutral",
+          "id": "0e76d52c7a3ebbe695c6",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/themovementofmoscow",
+          "engagement": {
+            "views": 180,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://serovglobus.ru/novosti/serovskiy-pozharnyy-sygral-v-khokkey-na-krasnoy-ploshchadi-v-sostave-sbornoy-mchs-rossii/",

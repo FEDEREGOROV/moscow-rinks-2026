@@ -188,6 +188,30 @@ class NewsFeedTest(unittest.TestCase):
         articles = news.vk_posts(cache, "Сообщество", "testcommunity", group_id=12345)
         self.assertEqual([article["url"] for article in articles], ["https://vk.ru/wall-12345_8"])
 
+    def test_vk_collect_reads_public_wall_when_missing_from_profile(self):
+        community = "testcommunity"
+        group_id = 12345
+        now = datetime.now(timezone.utc)
+        profile = [{"method": "utils.resolveScreenName", "response": {"type": "group", "object_id": group_id}}]
+        wall = [{"method": "wall.get", "response": {"items": [
+            {"text": "Каток в Лужниках открыт", "id": 8, "owner_id": -group_id, "date": int(now.timestamp())},
+        ]}}]
+
+        def page(cache):
+            return ("window.cur.apiPrefetchCache = " + json.dumps(cache)).encode()
+
+        with (
+            patch.object(news, "VK_COMMUNITIES", (("Сообщество", community),)),
+            patch.object(news, "VK_GROUP_IDS", {community: group_id}),
+            patch.object(news, "fetch", side_effect=[page(profile), page(wall)]) as fetch,
+        ):
+            feeds, statuses = news.collect(now, {}, "vk")
+
+        self.assertEqual(fetch.call_args_list[-1].args, ("https://vk.ru/wall-12345",))
+        self.assertTrue(statuses[0]["ok"])
+        self.assertEqual(statuses[0]["audience"]["profileId"], group_id)
+        self.assertEqual([article["url"] for article in feeds["luzhniki"]], ["https://vk.ru/wall-12345_8"])
+
     def test_vk_rate_limit_defers_unchecked_communities(self):
         communities = (("Первое", "firstvk"), ("Второе", "secondvk"))
         limited = HTTPError("https://vk.ru/firstvk", 429, "Too Many Requests", {}, None)
