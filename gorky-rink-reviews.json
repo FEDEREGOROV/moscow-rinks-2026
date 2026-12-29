@@ -2,6 +2,51 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "ilCrR8cBsmiv53kGMj29eXdHxS4dJO",
+      "rating": 1,
+      "date": "2026-12-28T19:27:31.584000+00:00",
+      "author": "татьяна я.",
+      "text": "Очень плохой лёд. Система не работала, шкафчик не могли закрыть, выдавал ошибку. Никто не смотрит на знаки, едут против движения, работников нет, чтобы это контролировать. Качество катания очень низкое. Из хорошего красивые инсталляции",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "6bJp30dbbOY4GUoGAt5LeZkR-dkX8OT",
+      "rating": 4,
+      "date": "2026-12-28T19:00:28.888000+00:00",
+      "author": "Евгения",
+      "text": "Цены высокие, людей очень много. Каток чистят не достаточно часто. У меня временная зона была с 13 до 15, приехала к 13 и уже куча народа. Коньки довольно быстро получаешь, затем очередь на место для переобувания. С ящиками хранения заминки не было. Сам каток очень ребристый в час дня, едешь и подпрыгиваешь, велик шанс попасть в ямки. Многие люди не смотрят на указатели направления движения и едут по встречке. Толпы. Довольно сложно передвигаться. Во многих местах есть стоянки с туалетами и кафе. Красивая ёлка, декорации. Сам каток большой и извилистый. 1.5 часа пролетели незаметно. Вход и выход через турникеты по коду.",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "3XOgMashypmTvQyxuGwkC2FN282D4PP-",
+      "rating": 1,
+      "date": "2026-12-28T18:56:44.477000+00:00",
+      "author": "Диана",
+      "text": "Плохой лед, ужасные коньки в прокате, персонал в каком то ауте, все медленно. Красивые декорации и это единственное, что там нормальное. В прокате выдают коньки в которых просто опасно выходить на лед!! Примите меры.",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "8hcS19wYVVdsb6QBlFgb6WtoMRQbr3B9",
+      "rating": 5,
+      "date": "2026-12-28T17:38:18.211000+00:00",
+      "author": "Матвей Денисов",
+      "text": "Замечательно",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "iaCgoQzSCF0XiAxBavHXaSHK8OolCB2",
+      "rating": 1,
+      "date": "2026-12-28T15:46:56.544000+00:00",
+      "author": "Vladislav",
+      "text": "Все красиво сделали, НО! Заливают каток только вначале. То есть люди начали кататься в 17 часов на классном катке, а к 18 он уже был в ужасно состоянии. И ОТДЕЛЬНО ХОЧУ ОТМЕТИТЬ АРЕНДОВАННЫЕ КОНЬКИ — худшее, что я встречал за последние 10 лет.",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "ovWkHfysSZuVF3e29ZY9THP5xejJjErg9",
       "rating": 4,
       "date": "2026-12-28T07:07:42.127000+00:00",
@@ -26,6 +71,15 @@
       "author": "Диана Давыдова",
       "text": "Очень не понравился сервис. Мне подарили билеты без Коньков, а чтобы забронировать коньки целая история, я полтора часа пыталась их забронировать и НИКТО ИЗ ПЕРСОНАЛА МНЕ НЕ ПОМОГ! Просто говорили что «вон там куар код все по куар коду» потом я позвонила в службу поддержки, в службе поддержки сказали, что для уточнения информации подождать на линии и просто бросили мне трубку. Ужасно. Больше никогда не пойду",
       "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "afisha",
+      "review_id": "bcebfa23f539ee919aa8d4c4",
+      "rating": 5,
+      "date": "2026-12-27T21:11:27+00:00",
+      "author": "Оксана Ф",
+      "text": "",
+      "url": "https://afisha.yandex.ru/moscow/rinks/katok-park-gorkogo/reviews"
     },
     {
       "provider": "yandex",
@@ -1339,7 +1393,7 @@
       "date": "2026-12-06T15:38:47+00:00",
       "author": "Елена Орлова",
       "text": "",
-      "url": "https://afisha.yandex.ru/moscow/rinks/katok-park-gorkogo/reviews"
+      "url": "https://afisha.yandex.ru/moscow/rinks/katok-park-gorkogo/reviews?page=2"
     },
     {
       "provider": "yandex",
@@ -2685,24 +2739,58 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-28T17:06:37+00:00"
+      "checkedAt": "2026-12-29T00:24:00+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-28T17:06:39+00:00"
+      "checkedAt": "2026-12-29T00:24:03+00:00"
     },
     "afisha": {
-      "checkedAt": "2026-12-28T11:48:00+00:00"
+      "checkedAt": "2026-12-29T00:24:04+00:00"
     },
     "otzovik": {
       "checkedAt": "2026-12-28T17:06:40+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 2691,
-    "checkedAt": "2026-12-28T17:06:39+00:00",
-    "change": 5
+    "reviewCount": 2693,
+    "checkedAt": "2026-12-29T00:24:03+00:00",
+    "change": 2
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 5,
+        "added": 5,
+        "checkedAt": "2026-12-29T00:24:00+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 2,
+        "added": 0,
+        "checkedAt": "2026-12-29T00:24:03+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 2693,
+        "checkedAt": "2026-12-29T00:24:04+00:00"
+      },
+      {
+        "source": "afisha",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 17,
+        "added": 1,
+        "total": 17,
+        "checkedAt": "2026-12-29T00:24:10+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
