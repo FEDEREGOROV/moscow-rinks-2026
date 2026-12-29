@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T12:31:08Z",
+  "updatedAt": "2026-12-29T12:39:08Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -39480,6 +39480,17 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://mr.moscow/natalya-sergunina-na-vdnh-v-yanvarskie-kanikuly-projdut-ledovye-shou-spektakli-i-nauchnye-zanyatiya/",
+          "date": "2026-12-29T15:13:21+03:00",
+          "source": "Мой район",
+          "sentiment": "neutral",
+          "id": "82bf1042cf023338b9f4",
+          "title": "Наталья Сергунина: На ВДНХ в январские каникулы пройдут ледовые шоу, спектакли и научные занятия",
+          "platform": "sites",
+          "via": "Мой район RSS",
+          "sourceUrl": "https://mr.moscow/"
+        },
         {
           "url": "https://t.me/gazetazaryakubani/79632",
           "date": "2026-12-29T14:12:02+03:00",
