@@ -1,8 +1,52 @@
 {
-  "updatedAt": "2026-12-29T19:23:26Z",
+  "updatedAt": "2026-12-29T20:00:27Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://arenora.ru/news/den-figurnogo-kataniya-16-yanvarya-v-2026-12-29",
+          "date": "2026-12-29T20:11:22+03:00",
+          "source": "Arenora",
+          "sentiment": "neutral",
+          "id": "50d66e9f7d308cae8c64",
+          "title": "День фигурного катания 16 января в «Лужниках»: Ягудин, Щербакова, Медведева",
+          "platform": "sites",
+          "via": "Arenora RSS",
+          "sourceUrl": "https://arenora.ru/"
+        },
+        {
+          "url": "https://msknews77.ru/official/2026/12/29/265653.html",
+          "date": "2026-12-29T19:32:54+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "48c40a4ac615acc7f17c",
+          "title": "Тренировки со звездными фигуристами, выступления артистов, мастер-классы — все это ждет гостей в «Лужниках» 16 января",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://msk-news.net/official/2026/12/29/945046.html",
+          "date": "2026-12-29T19:32:30+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "fced95d71034446a25a0",
+          "title": "Тренировки со звездными фигуристами, выступления артистов, мастер-классы — все это ждет гостей в «Лужниках» 16 января",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://moskva-news.ru/official/2026/12/29/144268.html",
+          "date": "2026-12-29T19:32:23+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "6774f9db1c78b10a389f",
+          "title": "Тренировки со звездными фигуристами, выступления артистов, мастер-классы — все это ждет гостей в «Лужниках» 16 января",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
         {
           "url": "https://proactions.ru/actions/zhivotnye-rasteniya/whiskas/murr-novyj-god-v-magnit.html",
           "date": "2026-12-29T16:02:32+03:00",
@@ -10007,7 +10051,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE80N3p1VDlWWDR2X2oyeXpaZlZsVWRuSUVCM2hMWnZ1VVpYbk9vWWRxbkk2eVVIMk5VZGx0UW9jOVpEdUU1UWRUd3dMeVJxVnEwOGhVV3pPZXQ4Z2U4dmY4bU5n?oc=5",
           "date": "2026-12-14T18:45:00+03:00",
-          "source": "n1media.ru",
+          "source": "N1 Media",
           "sentiment": "neutral",
           "id": "67f456d1a263b8fb57ce",
           "title": "Седокова, Водонаева, Азамасова и другие звёзды вышли на лёд: как прошло открытие катка «Лужники» - https://n1media.ru/",
@@ -21496,12 +21540,12 @@
         {
           "url": "https://www.mskagency.ru/materials/3581117",
           "date": "2026-12-28T17:17:44+03:00",
-          "source": "Агентство «Москва»: общество",
+          "source": "Агентство «Москва»: культура",
           "sentiment": "neutral",
           "id": "8edb1962017cdf860381",
           "title": "Группа «Браво», хор-караоке и барабанщики выступят в Парке Горького в новогоднюю ночь",
           "platform": "sites",
-          "via": "Агентство «Москва»: общество RSS",
+          "via": "Агентство «Москва»: культура RSS",
           "sourceUrl": "https://www.mskagency.ru/"
         },
         {
@@ -39627,6 +39671,17 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://russianteleweek.ru/stars/vstrecha-s-olgoj-kuzminoj-na-katke-vdnh-i-predpremernyj-pokaz-filma-cheburashka-3/",
+          "date": "2026-12-29T21:11:52+03:00",
+          "source": "Russian teleweek",
+          "sentiment": "neutral",
+          "id": "cf78b423fce23c668797",
+          "title": "Встреча с Ольгой Кузьминой на катке ВДНХ и предпремьерный показ фильма «Чебурашка 3»",
+          "platform": "sites",
+          "via": "Russian teleweek RSS",
+          "sourceUrl": "https://russianteleweek.ru/"
+        },
+        {
           "url": "https://mukola.net/olga-kuzmina-primerila-rol-zlodeyki-v-novom-cheburashke/",
           "date": "2026-12-29T20:33:13+03:00",
           "source": "Интернет Газета Mukola.net",
@@ -39776,12 +39831,12 @@
         {
           "url": "https://www.mskagency.ru/materials/3581228",
           "date": "2026-12-29T13:08:02+03:00",
-          "source": "Агентство «Москва»",
+          "source": "Агентство «Москва»: общество",
           "sentiment": "positive",
           "id": "b2e818d5b3f8340d5f50",
           "title": "Сергунина: В рамках «Зимы в Москве» на ВДНХ подготовили программу на новогодние каникулы",
           "platform": "sites",
-          "via": "Агентство «Москва» RSS",
+          "via": "Агентство «Москва»: общество RSS",
           "sourceUrl": "https://www.mskagency.ru/"
         },
         {
@@ -40749,7 +40804,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wZFI4a3dOR0N0MjZ1dXoyVVA2a1lEVVV0bWp2dWdxZWFOWnhNa1QxcHhoUFB1TS1ocWRDM1NuWQ?oc=5",
           "date": "2026-12-28T13:57:55+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "19ffc7d7cad475965945",
           "title": "Более 160 тыс. человек посетили каток ВДНХ с момента открытия",
@@ -48027,7 +48082,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "18564d585bef63801475",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
@@ -49989,7 +50044,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
           "date": "2026-12-09T15:36:46+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "9e92cfbb06cffe5c824b",
           "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
@@ -50579,7 +50634,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "b99b95654f14dab4f860",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
