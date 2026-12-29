@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T10:31:06Z",
+  "updatedAt": "2026-12-29T10:32:54Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -38918,6 +38918,39 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://msknovosti.ru/news/culture/na-vdnh-podgotovili-programmu-meropriyatiy-na-novogodnie-kanikuly/",
+          "date": "2026-12-29T13:12:10+03:00",
+          "source": "Московские новости",
+          "sentiment": "neutral",
+          "id": "48727e3bbca98da37e4e",
+          "title": "На ВДНХ подготовили программу мероприятий на новогодние каникулы",
+          "platform": "sites",
+          "via": "Московские новости RSS",
+          "sourceUrl": "https://msknovosti.ru/"
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3581228",
+          "date": "2026-12-29T13:08:02+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "positive",
+          "id": "b2e818d5b3f8340d5f50",
+          "title": "Сергунина: В рамках «Зимы в Москве» на ВДНХ подготовили программу на новогодние каникулы",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://dzen.ru/a/azOGQc-rWCRY4JuU",
+          "date": "2026-12-29T13:05:02+03:00",
+          "source": "НОВОСТИ",
+          "sentiment": "neutral",
+          "id": "c50a7cb0029936b95b49",
+          "title": "На ВДНХ в каникулы пройдут экскурсии, спектакли и ледовые шоу",
+          "platform": "sites",
+          "via": "Дзен",
+          "sourceUrl": "https://dzen.ru/id/61ee3a48b04ae350a2616ec8"
+        },
         {
           "url": "https://t.me/XAH345345/199644",
           "date": "2026-12-29T12:25:06+03:00",
