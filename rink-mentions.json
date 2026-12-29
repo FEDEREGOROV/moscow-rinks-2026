@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T07:43:03Z",
+  "updatedAt": "2026-12-29T07:53:45Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -192,6 +192,17 @@
             "views": 368,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://onair.ru/2026/12/28/evropa-plyus-vstretit-novyj-god-vmeste-s-gostyami-luzhnikov/",
+          "date": "2026-12-28T00:03:46+03:00",
+          "source": "OnAir.ru",
+          "sentiment": "neutral",
+          "id": "809406912c334efe8a3e",
+          "title": "«Европа Плюс» встретит Новый год вместе с гостями «Лужников»",
+          "platform": "sites",
+          "via": "OnAir.ru RSS",
+          "sourceUrl": "https://onair.ru/"
         },
         {
           "url": "https://vestnik-khamovniki.ru/posts/5115",
@@ -1004,6 +1015,17 @@
             "views": 816,
             "reactions": 15
           }
+        },
+        {
+          "url": "https://max.ru/id615016514444_biz4/AaKyrDa6AfI",
+          "date": "2026-12-26T17:06:00+03:00",
+          "source": "Москва. Мероприятия. Я местный!",
+          "sentiment": "positive",
+          "id": "d158d21861ed2df124b4",
+          "title": "Расписание новогодних событий Праздничная программа объединяет уличные площадки фестиваля «Зима в Москве», ледовые сказки, цирковые и театральные ёлки, катки, выставки и новогодние концерты. Городские фестивали и прогулк…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/id615016514444_biz4/"
         },
         {
           "url": "https://t.me/h1ghl1ghts/14268",
@@ -2444,6 +2466,17 @@
           "platform": "sites",
           "via": "Лужники sitemap",
           "sourceUrl": "https://www.luzhniki.ru/"
+        },
+        {
+          "url": "https://ru.tv/press/RUnews/v-luzhnikakh-31-dekabria-proidiot-novogodnii-festival-pervyi-start",
+          "date": "2026-12-23T23:00:00+03:00",
+          "source": "РУ.ТВ",
+          "sentiment": "positive",
+          "id": "41c41a82fc40e1603235",
+          "title": "В «Лужниках» 31 декабря пройдёт новогодний фестиваль «Первый старт»",
+          "platform": "sites",
+          "via": "РУ.ТВ RSS",
+          "sourceUrl": "https://ru.tv/"
         },
         {
           "url": "https://t.me/moscowinmyheart/42825",
@@ -4055,6 +4088,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://ru.tv/press/RUnews/v-moskve-rabotaiut-chetyre-pavilona-zdorovogo-dolgoletiia-s-besplatnoi-ekspress-diagnostikoi",
+          "date": "2026-12-21T16:30:00+03:00",
+          "source": "РУ.ТВ",
+          "sentiment": "positive",
+          "id": "8e30dcf59e3663d0f5ef",
+          "title": "В Москве работают четыре павильона здорового долголетия с бесплатной экспресс-диагностикой",
+          "platform": "sites",
+          "via": "РУ.ТВ RSS",
+          "sourceUrl": "https://ru.tv/"
         },
         {
           "url": "https://vm.ru/society/1383757-za-klyushki-vzyalis-nastoyashie-muzhchiny-kak-den-hokkeya-obuedinil-professionalov-lyubitelej-i-bolelshikov",
@@ -6992,6 +7036,21 @@
           }
         },
         {
+          "url": "https://t.me/gbumso/2873",
+          "date": "2026-12-18T11:10:45+03:00",
+          "source": "МосСпортОбъект · Telegram @gbumso",
+          "sentiment": "neutral",
+          "id": "24a787d9cc11d7ed4f91",
+          "title": "Москва на спорте: что обустроим и реконструируем в 2027 году Возможность отдыхать, гулять и заниматься спортом рядом с домом не должна зависеть от времени года. В рамках программы \"Мой район\" мы создаём инфраструктуру, к…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gbumso",
+          "engagement": {
+            "views": 418,
+            "reactions": 7
+          }
+        },
+        {
           "url": "https://t.me/mscafisha/10744",
           "date": "2026-12-18T11:09:06+03:00",
           "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
@@ -7603,6 +7662,17 @@
           }
         },
         {
+          "url": "https://max.ru/channel_festmos/AaKDqM4vcBA",
+          "date": "2026-12-17T14:00:07+03:00",
+          "source": "Фестивали в Москве|FESTMOS",
+          "sentiment": "positive",
+          "id": "f120be9bcd41e8a8442a",
+          "title": "🏒 День хоккея — большой зимний спортивный фестиваль 19 декабря 2026 📎Программа мероприятия 🥅 Турниры 3×3 Соревнования среди любителей, студентов и опытных хоккеистов. Матчи пройдут на 16 ледовых площадках. 🏒 Мастер-класс…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/channel_festmos/"
+        },
+        {
           "url": "https://filimonkovsky-smi.ru/posts/7980",
           "date": "2026-12-17T14:00:00+03:00",
           "source": "Наш Филимонковский сегодня",
@@ -8018,6 +8088,21 @@
           }
         },
         {
+          "url": "https://t.me/gbumso/2862",
+          "date": "2026-12-16T17:00:03+03:00",
+          "source": "МосСпортОбъект · Telegram @gbumso",
+          "sentiment": "neutral",
+          "id": "42183056a04c3ef24391",
+          "title": "🏃‍♂️ Зимой – лыжи и коньки, в тёплое время года – забеги и сапы. Кажется, здесь найдётся место практически для любого вида активности! Участница № 17 – Светлана В своём сообщении она призналась: Сложно выбрать какое-то о…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gbumso",
+          "engagement": {
+            "views": 568,
+            "reactions": 152
+          }
+        },
+        {
           "url": "https://t.me/moysportrayon/4376",
           "date": "2026-12-16T16:11:09+03:00",
           "source": "Мой спортивный район · Telegram @moysportrayon",
@@ -8369,6 +8454,17 @@
             "views": 556,
             "reactions": 12
           }
+        },
+        {
+          "url": "https://onair.ru/2026/12/16/evropa-plyus-stala-muzykalnym-partnyorom-katka-luzhniki/",
+          "date": "2026-12-16T02:01:51+03:00",
+          "source": "OnAir.ru",
+          "sentiment": "neutral",
+          "id": "3a2076f456dd9cbb92a6",
+          "title": "«Европа Плюс» стала музыкальным партнёром катка «Лужники»",
+          "platform": "sites",
+          "via": "СМИ / сайт",
+          "sourceUrl": "https://onair.ru/"
         },
         {
           "url": "https://max.ru/voronczova1970/AaJ7s2pUZ84",
@@ -8996,6 +9092,17 @@
           }
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE80N3p1VDlWWDR2X2oyeXpaZlZsVWRuSUVCM2hMWnZ1VVpYbk9vWWRxbkk2eVVIMk5VZGx0UW9jOVpEdUU1UWRUd3dMeVJxVnEwOGhVV3pPZXQ4Z2U4dmY4bU5n?oc=5",
+          "date": "2026-12-14T18:45:00+03:00",
+          "source": "N1 Media",
+          "sentiment": "neutral",
+          "id": "67f456d1a263b8fb57ce",
+          "title": "Седокова, Водонаева, Азамасова и другие звёзды вышли на лёд: как прошло открытие катка «Лужники» - https://n1media.ru/",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://n1media.ru"
+        },
+        {
           "url": "https://max.ru/shkola_ostankino/AaJ1M1VmLPw",
           "date": "2026-12-14T18:37:08+03:00",
           "source": "Высшая Школа «Останкино»",
@@ -9237,6 +9344,17 @@
             "views": 1130,
             "reactions": 1
           }
+        },
+        {
+          "url": "https://spletnik.ru/anna-sedokova-s-synom-sasha-saveleva-yelizaveta-arzamasova-i-yevgeniya-medvedeva-posetili-otkrytiye-katka-v-luzhnikakh-347024",
+          "date": "2026-12-14T15:49:57+03:00",
+          "source": "Spletnik",
+          "sentiment": "neutral",
+          "id": "40902e966615819c2249",
+          "title": "Анна Седокова с сыном, Саша Савельева, Елизавета Арзамасова, Евгения Медведева на открытии катка в \"Лужниках\"",
+          "platform": "sites",
+          "via": "СМИ / сайт",
+          "sourceUrl": "https://spletnik.ru/"
         },
         {
           "url": "https://t.me/MoscowHeel/4758",
@@ -10263,6 +10381,21 @@
             "comments": 49
           },
           "description": "Weekend vibes: вьюга, каток, теннис, лужники, свитера, какао, глинтвейн, елки, подарки, пух, фрея"
+        },
+        {
+          "url": "https://t.me/MosChasovoyNews/137220",
+          "date": "2026-12-13T15:00:45+03:00",
+          "source": "Московский часовой · Telegram @moschasovoynews",
+          "sentiment": "neutral",
+          "id": "d1d98d57aef9ec53d7e2",
+          "title": "⛷ Около 30 крупных спортивных мероприятий проведут в Москве этой зимой В рамках проекта “Зима в Москве” запланировали фестивали, соревнования, катания на лыжах и коньках, а также мастер-классы. Организаторы ожидают, что …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moschasovoynews",
+          "engagement": {
+            "views": 1230,
+            "reactions": 0
+          }
         },
         {
           "url": "https://t.me/estcontact/11116",
@@ -13511,6 +13644,21 @@
           }
         },
         {
+          "url": "https://t.me/gbumso/2830",
+          "date": "2026-12-11T10:26:49+03:00",
+          "source": "МосСпортОбъект · Telegram @gbumso",
+          "sentiment": "neutral",
+          "id": "88b7a698cc219961f040",
+          "title": "Зима в Москве — это активный отдых 🎿 В детстве я серьёзно занимался биатлоном и беговыми лыжами. До сих пор люблю зимние виды спорта и очень хочу, чтобы возможность покорять лыжню или пойти с детьми и друзьями на каток б…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gbumso",
+          "engagement": {
+            "views": 569,
+            "reactions": 15
+          }
+        },
+        {
           "url": "https://t.me/youthmoscow_mossport/11208",
           "date": "2026-12-11T10:25:48+03:00",
           "source": "ГБУ ДО «ФСО «Юность Москвы» · Telegram @youthmoscow_mossport",
@@ -16245,6 +16393,17 @@
           }
         },
         {
+          "url": "https://moschas.ru/46735",
+          "date": "2026-12-07T13:50:00+03:00",
+          "source": "Московский часовой",
+          "sentiment": "neutral",
+          "id": "5aa5771f68fa86c9581b",
+          "title": "Евгения Медведева проведет мастер-класс на открытии мультимедийного катка в \"Лужниках\" - Московский часовой",
+          "platform": "sites",
+          "via": "СМИ / сайт",
+          "sourceUrl": "https://moschas.ru/"
+        },
+        {
           "url": "https://t.me/moscow_on_air/64168",
           "date": "2026-12-07T13:28:01+03:00",
           "source": "Говорит и показывает Москва · Telegram @moscow_on_air",
@@ -17236,6 +17395,17 @@
           }
         },
         {
+          "url": "https://news.sportbox.ru/Vidy_sporta/Figurnoe_katanie/spbnews_NI2392756_Zvezdy_figurnogo_katanija_provedut_besplatnyje_master_klassy_na_katke_v_Luzhnikah",
+          "date": "2026-12-04T13:25:27+03:00",
+          "source": "Sportbox",
+          "sentiment": "positive",
+          "id": "1ff6ae11a3c126b54c41",
+          "title": "Звезды фигурного катания проведут бесплатные мастер-классы на катке в Лужниках",
+          "platform": "sites",
+          "via": "СМИ / сайт",
+          "sourceUrl": "https://news.sportbox.ru/"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQWU1YdF9LdGloQ0VhZTJISG1VZ2hzU1FYRUp5LXdGRmJmbVVzUkJ4NVJBMkU1S1RuY01jZXYtYjJzdjczVlBka3hkT0QwNE1NcG5ndUVYRXhyNThvWEszQXRxRzBuR1E1U1pBeFpoeXZlS3RBOXdRZWZNQThpV0ZCNTRhMFRqc215YVZkQmFZU19fWHdrbEIxV055Ykl0MXhXWFlLMC1xY21MX0tvdVF3NjNaeHIzZlhQZVlOTzZUWUhBZkx2U0s0WGpQTU92T1pKQzBfM3I4MlU1MFhMVXFVUkl0WmFvNXMw?oc=5",
           "date": "2026-12-04T13:25:27+03:00",
           "source": "Sportbox",
@@ -17692,6 +17862,17 @@
             "comments": 0
           },
           "description": "Время вставать на коньки 💫\n\nГлавный мультимедийный каток страны ждет вас! Делимся актуальным расписанием сеансов, выбирайте удобное время и приезжайте кататься.\n\n⛸ Что важно:\n▫️работаем ежедневно\n▫️каждый сеанс длится 2 часа\n▫️в павильон можно зайти за 30 минут до начала, закрывается вход в павильон за 45 минут до конца сеанса. При опоздании время катания не продлевается\n▫️прокат и заточка коньков на катке работают согласно сеансам катания\n\nСохраняйте пост, чтобы не потерять расписание, и делитесь с теми, с кем планируете выйти на лед! Билеты — на сайте по ссылке в шапке профиля 🖇️"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdlUwa01tN2xzRTFKaXlCeFJub0d5b2RqTnM4SHFQYk92cTJ1SG5mYzJyTUEtNXpnZ0Z3bEt2ci1SNF9xUThyMU1EVXNnQnpzWDgtNkU4bG5ObFR5ZlJ3Z3paNEZlTTVoSmtBVzJqdnlUODRXdkh5TlRCTlNQM0JOYkJ5bGhPUTJxQTZfVGVhUkEtUVlmY2dlTy1jaG9SM3ZpU2VGcnVKMVRGMVlNWXNuMWtaVVc2SVF6Nk1hNVlqSXd5YTQ2ZDB1cVdCdmF0TTA3VHZDU3dleVBTRnc?oc=5",
+          "date": "2026-12-03T11:00:00+03:00",
+          "source": "Sportbox",
+          "sentiment": "neutral",
+          "id": "8f898407a802b070d113",
+          "title": "Мультфестиваль с Алиной Загитовой и Миланой Хаметовой пройдет на катке в «Лужниках»",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://news.sportbox.ru"
         },
         {
           "url": "https://t.me/lightMoscow/10825",
@@ -20766,6 +20947,17 @@
             "views": 802,
             "reactions": 7
           }
+        },
+        {
+          "url": "https://max.ru/id615016514444_biz4/AaKyrDa6AfI",
+          "date": "2026-12-26T17:06:00+03:00",
+          "source": "Москва. Мероприятия. Я местный!",
+          "sentiment": "positive",
+          "id": "d158d21861ed2df124b4",
+          "title": "Расписание новогодних событий Праздничная программа объединяет уличные площадки фестиваля «Зима в Москве», ледовые сказки, цирковые и театральные ёлки, катки, выставки и новогодние концерты. Городские фестивали и прогулк…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/id615016514444_biz4/"
         },
         {
           "url": "https://vk.ru/wall-2377201_213815",
@@ -25146,6 +25338,17 @@
           }
         },
         {
+          "url": "https://ru.tv/press/RUnews/v-parke-gorkogo-interaktivnye-spektakli-na-teatralnom-katke-budut-idti-ezhednevno-s-31-dekabria-po-10-ianvaria",
+          "date": "2026-12-23T13:00:00+03:00",
+          "source": "РУ.ТВ",
+          "sentiment": "positive",
+          "id": "fc54c10dd78e6b1e50f2",
+          "title": "В Парке Горького интерактивные спектакли на «Театральном катке» будут идти ежедневно с 31 декабря по 10 января",
+          "platform": "sites",
+          "via": "РУ.ТВ RSS",
+          "sourceUrl": "https://ru.tv/"
+        },
+        {
           "url": "https://hitfm.ru/news/21778-v-parke-gorkogo-interaktiwnye-spektakli-na-teatralnom-katke-budut-idti-ezhednewno-s-31-dekabrq-po-10-qnwarq",
           "date": "2026-12-23T13:00:00+03:00",
           "source": "Радиостанция ХИТ-ФМ",
@@ -25213,6 +25416,17 @@
             "forwards": 0,
             "comments": 0
           }
+        },
+        {
+          "url": "https://ru.tv/press/RUnews/zima-v-moskve-predstavila-afishu-na-21-25-dekabria-i-anonsirovala-kataniia-na-vdnkh-v-vykhodnye",
+          "date": "2026-12-23T12:00:00+03:00",
+          "source": "РУ.ТВ",
+          "sentiment": "positive",
+          "id": "4c5eaca030f89956667f",
+          "title": "«Зима в Москве» представила афишу на 21–25 декабря и анонсировала катания на ВДНХ в выходные",
+          "platform": "sites",
+          "via": "РУ.ТВ RSS",
+          "sourceUrl": "https://ru.tv/"
         },
         {
           "url": "https://hitfm.ru/news/21777-zima-w-moskwe-predstawila-afishu-na-21-25-dekabrq-i-anonsirowala-kataniq-na-vdnh-w-wyhodnye",
@@ -26350,6 +26564,17 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/moscowfests/"
+        },
+        {
+          "url": "https://ru.tv/press/RUnews/v-moskve-rabotaiut-chetyre-pavilona-zdorovogo-dolgoletiia-s-besplatnoi-ekspress-diagnostikoi",
+          "date": "2026-12-21T16:30:00+03:00",
+          "source": "РУ.ТВ",
+          "sentiment": "positive",
+          "id": "8e30dcf59e3663d0f5ef",
+          "title": "В Москве работают четыре павильона здорового долголетия с бесплатной экспресс-диагностикой",
+          "platform": "sites",
+          "via": "РУ.ТВ RSS",
+          "sourceUrl": "https://ru.tv/"
         },
         {
           "url": "https://max.ru/kultmos/AaKYi5ufVJ4",
@@ -40611,6 +40836,17 @@
           "sourceUrl": "https://voronovo-smi.ru/"
         },
         {
+          "url": "https://ru.tv/press/RUnews/zima-v-moskve-predstavila-afishu-na-21-25-dekabria-i-anonsirovala-kataniia-na-vdnkh-v-vykhodnye",
+          "date": "2026-12-23T12:00:00+03:00",
+          "source": "РУ.ТВ",
+          "sentiment": "positive",
+          "id": "4c5eaca030f89956667f",
+          "title": "«Зима в Москве» представила афишу на 21–25 декабря и анонсировала катания на ВДНХ в выходные",
+          "platform": "sites",
+          "via": "РУ.ТВ RSS",
+          "sourceUrl": "https://ru.tv/"
+        },
+        {
           "url": "https://voronovo-smi.ru/posts/6688",
           "date": "2026-12-23T11:10:09+03:00",
           "source": "Вороновский вестникъ",
@@ -41470,6 +41706,17 @@
             "forwards": 0,
             "comments": 1
           }
+        },
+        {
+          "url": "https://ru.tv/press/RUnews/v-moskve-rabotaiut-chetyre-pavilona-zdorovogo-dolgoletiia-s-besplatnoi-ekspress-diagnostikoi",
+          "date": "2026-12-21T16:30:00+03:00",
+          "source": "РУ.ТВ",
+          "sentiment": "positive",
+          "id": "8e30dcf59e3663d0f5ef",
+          "title": "В Москве работают четыре павильона здорового долголетия с бесплатной экспресс-диагностикой",
+          "platform": "sites",
+          "via": "РУ.ТВ RSS",
+          "sourceUrl": "https://ru.tv/"
         },
         {
           "url": "https://www.m24.ru/news/21122026/978402",
@@ -50639,6 +50886,21 @@
             "comments": 0
           },
           "description": "Встречаем зиму ярко!⁣⁣⠀\nПраздничное открытие катка на ВДНХ 27 и 28 ноября.⁣⁣⠀\n ⁣⁣⠀\nВ программе:⁣⁣⠀\n❄️выступление кавер-группы⁣⁣⠀\n❄️барабанное шоу⁣⁣⠀\n❄️шоу-балет на льду и мастер-шоу по хоккею и многое другое. ⁣⁣⠀\n ⁣⁣⠀\nА после активного досуга можно отдохнуть в номерах отеля Cosmos Москва ВДНХ с невероятными видами на зимнюю Москву!⁣⁣⠀\n⁣⁣⠀\nЗабронировать номер можно по ссылке в шапке профиля или по телефону 8(800)707-77-64⁣⁣⠀\n⁣⁣⠀"
+        },
+        {
+          "url": "https://t.me/MosChasovoyNews/136942",
+          "date": "2026-11-26T12:04:45+03:00",
+          "source": "Московский часовой · Telegram @moschasovoynews",
+          "sentiment": "neutral",
+          "id": "736a3603603c0ac78090",
+          "title": "Какие возможности для досуга есть в Москве зимой? 🧤 Условия для активного и спокойного отдыха зимой создали по всей столице — в парках, скверах, на природных территориях и в жилых кварталах: 🔵 1280 катко в с искусственны…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moschasovoynews",
+          "engagement": {
+            "views": 1170,
+            "reactions": 8
+          }
         },
         {
           "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1wWERndlhUa2VraWVRR0ZER1NnZXdSLWFEN1RIeGhhNWlQWVFBZ1F2bXVuT1NVWktrLUhoOGdmSnhSZw?oc=5",

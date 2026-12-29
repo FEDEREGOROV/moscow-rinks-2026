@@ -82708,5 +82708,140 @@
     "listedAt": "https://mercora.ru/news/na-sport-biznes-kongresse-v-luzhnikakh-2026-11-26",
     "country": "RU",
     "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Всероссийская федерация самбо",
+    "site": "https://sambo.ru/",
+    "url": "https://sambo.ru/feed/",
+    "kind": "rss",
+    "listedAt": "https://sambo.ru/luzhniki-70-let-legendarnoj-istorii-sporta/",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Arenora",
+    "site": "https://arenora.ru/",
+    "url": "https://arenora.ru/rss.xml",
+    "kind": "rss",
+    "listedAt": "https://arenora.ru/news/glavnyy-turnir-vserossiyskogo-dnya-sambo-proshel-2026-11-19",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Roqeta",
+    "site": "https://roqeta.com/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Aroqeta.com+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "listedAt": "https://roqeta.com/rg/competitions/2026/kubok-luzhnikov",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Russialoppet",
+    "site": "https://www.russialoppet.ru/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Arussialoppet.ru+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "listedAt": "https://www.russialoppet.ru/events/award-2026.html",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Журнал Ticketland",
+    "site": "https://www.ticketland.ru/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Aticketland.ru+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "listedAt": "https://www.ticketland.ru/journal/articles/reviews/kak-luzhniki-stali-gorodskoi-ploschadkoi-dlya-kontsertov/",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "МосИнформ",
+    "site": "https://xn--h1ahbddcoe3a.xn--p1ai/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Axn--h1ahbddcoe3a.xn--p1ai+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "listedAt": "https://xn--h1ahbddcoe3a.xn--p1ai/news/vosem-komand-iz-rossii-i-kitaya-primut-uchastie-v-festivale-videomeppinga-v-luzhnikah",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Sostav",
+    "site": "https://www.sostav.ru/",
+    "url": "https://www.sostav.ru/rss",
+    "kind": "rss",
+    "listedAt": "https://www.sostav.ru/publication/luzhniki-87288.html",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Московский часовой",
+    "site": "https://moschas.ru/",
+    "url": "https://moschas.ru/rss/",
+    "kind": "rss",
+    "listedAt": "https://moschas.ru/46735",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "OnAir.ru",
+    "site": "https://onair.ru/",
+    "url": "https://onair.ru/feed/",
+    "kind": "rss",
+    "listedAt": "https://onair.ru/2026/12/16/evropa-plyus-stala-muzykalnym-partnyorom-katka-luzhniki/",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Spletnik",
+    "site": "https://spletnik.ru/",
+    "url": "https://spletnik.ru/rss",
+    "kind": "rss",
+    "listedAt": "https://spletnik.ru/anna-sedokova-s-synom-sasha-saveleva-yelizaveta-arzamasova-i-yevgeniya-medvedeva-posetili-otkrytiye-katka-v-luzhnikakh-347024",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "РУ.ТВ",
+    "site": "https://ru.tv/",
+    "url": "https://ru.tv/rss.xml",
+    "kind": "rss",
+    "listedAt": "https://ru.tv/press/RUnews/v-luzhnikah-sostoyalos-prazdnichnoe-otkrytie-multimedijnogo-katka",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Sportbox",
+    "site": "https://news.sportbox.ru/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Anews.sportbox.ru+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "listedAt": "https://news.sportbox.ru/Vidy_sporta/Figurnoe_katanie/spbnews_NI2392756_Zvezdy_figurnogo_katanija_provedut_besplatnyje_master_klassy_na_katke_v_Luzhnikah",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "ТВ Mail",
+    "site": "https://tv.mail.ru/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Atv.mail.ru+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "listedAt": "https://tv.mail.ru/news/141609-zivert-zagovorila-o-strahe-pered-shou-v-moskve-na-fone-skandalnogo-koncerta-v-peterburge/",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "N1 Media",
+    "site": "https://n1media.ru/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3An1media.ru+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "listedAt": "https://n1media.ru/news/sny-pushkina-luzhniki",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Спортивный комплекс «Воробьёвы горы»",
+    "site": "https://srkvg.ru/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Asrkvg.ru+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "listedAt": "https://srkvg.ru/media/novosti/v-luzhnikah-otkrylsya-dom-dlya-begunov-sportivnyy-kompleks-vorobevy-gory-i-uralhim-run-factory-zapuskayut-novoe-prostranstvo-dlya-sporta-i-rekordov/",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
   }
 ]
