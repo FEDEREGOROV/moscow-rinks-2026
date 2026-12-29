@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T10:05:53Z",
+  "updatedAt": "2026-12-29T10:10:16Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -50,6 +50,23 @@
           "platform": "sites",
           "via": "Шняги.Нет - Вселенная досуга. Приколы, Юмор. Развлекуха! RSS",
           "sourceUrl": "https://shnyagi.net/"
+        },
+        {
+          "url": "https://vk.ru/wall-172959188_112238",
+          "date": "2026-12-28T17:06:54+03:00",
+          "source": "Esthétique Moscow (Интересные места Москвы) · VK @esthtique_moscow",
+          "sentiment": "positive",
+          "id": "094e52b0453cdb9dd07b",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/esthtique_moscow",
+          "engagement": {
+            "views": 92,
+            "reactions": 0,
+            "forwards": 1,
+            "comments": 0
+          }
         },
         {
           "url": "https://vk.ru/wall-162260077_124722",
@@ -20019,6 +20036,40 @@
     "gorky": {
       "news": [
         {
+          "url": "https://vk.ru/wall-134114712_50995",
+          "date": "2026-12-29T12:00:40+03:00",
+          "source": "Москва|Интересные места Москвы · VK @int_moscow",
+          "sentiment": "neutral",
+          "id": "38c4c53bbd7c5e190123",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/int_moscow",
+          "engagement": {
+            "views": 58,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-172959188_112249",
+          "date": "2026-12-29T11:58:00+03:00",
+          "source": "Esthétique Moscow (Интересные места Москвы) · VK @esthtique_moscow",
+          "sentiment": "neutral",
+          "id": "cae1dcca02d21e55bda7",
+          "title": "Чем заняться на новогодних праздниках в Парке Горького: интересные события ✔Каток: 31 декабря-3 января 12:30-13:00, 13:30-14:00, 14:30-15:00, 17:30-18:00, 19:00-19:30, 20:30-21:00 — Интерактивная театральная программа с …",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/esthtique_moscow",
+          "engagement": {
+            "views": 10,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQU2hzYmF3VlhmckN0RHMtX1V3VFR2NEhvYmRGMzFhMGh1QTdaVHh3VmJLMzFmc3lNal9FTTZjdlZ2RmtOUkNvdlMzUG9velNIdXFLOFJXbmNmOHNTbTlCc2RMVzluZW1nY1NRbEN5ekhjTURvUWxzQ3ZwRk9vd2ExdTZnNEotN2FLSFd0dXJJVXJzU2FFTlhobDNSRmVzZURTUFZZXy1xV2NWN3g2?oc=5",
           "date": "2026-12-29T05:30:32+03:00",
           "source": "prospect.com.ru",
@@ -20052,6 +20103,23 @@
           "sourceUrl": "https://ru24.net/"
         },
         {
+          "url": "https://vk.ru/wall-75172316_101287",
+          "date": "2026-12-28T18:23:02+03:00",
+          "source": "Замоскворечье и Якиманка | М125 · VK @public75172316",
+          "sentiment": "neutral",
+          "id": "b0f2314372a8fa535749",
+          "title": "✨ Напомним, что в Парке Горького работает «Театральный каток» — один из самых больших в Москве. За первые дни его уже посетили более 30 звезд, включая Полину Гагарину, Марию Янковскую, Алексея Франдетти и Лину Кудрявцеву…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/public75172316",
+          "engagement": {
+            "views": 57,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-145068926_48934",
           "date": "2026-12-28T18:13:44+03:00",
           "source": "Moscow DVlZH 2027 · VK @themovementofmoscow",
@@ -20063,6 +20131,23 @@
           "sourceUrl": "https://vk.ru/themovementofmoscow",
           "engagement": {
             "views": 180,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-172959188_112239",
+          "date": "2026-12-28T17:58:00+03:00",
+          "source": "Esthétique Moscow (Интересные места Москвы) · VK @esthtique_moscow",
+          "sentiment": "neutral",
+          "id": "d87fab9b5d83ac335bed",
+          "title": "Театральный каток в Парке Горького ⛸ В этом сезоне каток превратился в огромную театральную сцену под открытым небом. Ледовое пространство площадью более 18 000 м² объединило Фигурный фонтан, парковые аллеи и Пушкинскую …",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/esthtique_moscow",
+          "engagement": {
+            "views": 52,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -38129,6 +38214,23 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://vk.ru/wall-134114712_50995",
+          "date": "2026-12-29T12:00:40+03:00",
+          "source": "Москва|Интересные места Москвы · VK @int_moscow",
+          "sentiment": "neutral",
+          "id": "38c4c53bbd7c5e190123",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/int_moscow",
+          "engagement": {
+            "views": 58,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://mel.fm/novosti/9431562-na-vdnkh-v-novogodnyuyu-noch-provedut-prazdnik-zvezdnaya-noch-s-kontsertami-i-shou-figuristov",
           "date": "2026-12-29T12:00:00+03:00",
           "source": "Мел",
@@ -38138,6 +38240,23 @@
           "platform": "sites",
           "via": "Мел RSS",
           "sourceUrl": "https://mel.fm/"
+        },
+        {
+          "url": "https://vk.ru/wall-50134525_34252",
+          "date": "2026-12-28T23:10:05+03:00",
+          "source": "Афиша МСК | Москва и Подмосковье | Мероприятия · VK @afisha777",
+          "sentiment": "neutral",
+          "id": "7a75328b6669b6041978",
+          "title": "⛸ Как Новый год встретят на катке ВДНХ? В ночь на 1 января на главной сцене перед павильоном № 1 «Центральный» развернется шоу со световыми эффектами и яркой видеографикой на множестве экранов. Для посетителей подготовил…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/afisha777",
+          "engagement": {
+            "views": 24,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://max.ru/detskiydosugmoskva/AaK9mdPYJGk",
@@ -38210,6 +38329,23 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://moskvoreche-saburovo.mos.ru"
+        },
+        {
+          "url": "https://vk.ru/wall-172959188_112238",
+          "date": "2026-12-28T17:06:54+03:00",
+          "source": "Esthétique Moscow (Интересные места Москвы) · VK @esthtique_moscow",
+          "sentiment": "positive",
+          "id": "094e52b0453cdb9dd07b",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/esthtique_moscow",
+          "engagement": {
+            "views": 92,
+            "reactions": 0,
+            "forwards": 1,
+            "comments": 0
+          }
         },
         {
           "url": "https://vk.ru/wall-162260077_124722",
@@ -51661,6 +51797,23 @@
     "gum": {
       "news": [
         {
+          "url": "https://vk.ru/wall-134114712_50995",
+          "date": "2026-12-29T12:00:40+03:00",
+          "source": "Москва|Интересные места Москвы · VK @int_moscow",
+          "sentiment": "neutral",
+          "id": "38c4c53bbd7c5e190123",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/int_moscow",
+          "engagement": {
+            "views": 58,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://digital-report.ru/krasnaya-ploshchad-novyj-god-2027/",
           "date": "2026-12-28T21:44:22+03:00",
           "source": "Digital Report",
@@ -51730,6 +51883,23 @@
           "platform": "sites",
           "via": "Лента новостей Москвы RSS",
           "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
+          "url": "https://vk.ru/wall-75172316_101290",
+          "date": "2026-12-28T18:53:14+03:00",
+          "source": "Замоскворечье и Якиманка | М125 · VK @public75172316",
+          "sentiment": "positive",
+          "id": "c1f18656896b736fb0a6",
+          "title": "⛸ На ГУМ-катке изменились условия посещения на новогодние праздники С 26 декабря по 10 января включительно бесплатные дневные сеансы по будням отменены. Бесплатный вход в этот период сохраняется для детей до 6 лет. 📍 Кра…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/public75172316",
+          "engagement": {
+            "views": 72,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://vk.ru/wall-145068926_48934",
