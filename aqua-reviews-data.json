@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "qFifyp9O2VVTKbQrMwClib0xLm0hfPh_",
+      "rating": 5,
+      "date": "2026-12-29T13:42:05.991000+00:00",
+      "author": "Tifochka",
+      "text": "Прекрасный аквапарк, были впервые и очень понравилось. Множество горок, ребенок был в восторге, бассейн на улицу отдельное удовольствие.",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "fO0vTbkyx2W2VNotYTJ5wB6oMCluBw1L",
       "rating": 5,
       "date": "2026-12-28T16:19:26.416000+00:00",
@@ -20546,15 +20555,46 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-29T00:24:36+00:00"
+      "checkedAt": "2026-12-29T17:17:01+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 18331,
-    "checkedAt": "2026-12-29T00:24:36+00:00",
-    "change": 0
+    "reviewCount": 18335,
+    "checkedAt": "2026-12-29T17:17:01+00:00",
+    "change": 4
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-29T17:17:01+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "recovery",
+        "checkedAt": "2026-12-29T17:17:01+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 18335,
+        "checkedAt": "2026-12-29T17:17:02+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-29T17:17:24+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

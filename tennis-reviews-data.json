@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "SKgMfr8TkRIo_MXGfAMH-5ciSj3kCs1",
+      "rating": 5,
+      "date": "2026-12-29T06:48:46.808000+00:00",
+      "author": "Никита С.",
+      "text": "Удалил старый отзыв за бахилы!\nМолодцы и спасибо что постелили ковры грязезащитные. Стало чище и экологичнее!",
+      "url": "https://yandex.ru/maps/org/dvorets_tennisa_luzhniki/2495166648/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "0e-AI2t6vcCe5KaQKBJX14P8R7O7C2",
       "rating": 5,
       "date": "2026-12-26T08:28:41.370000+00:00",
@@ -5346,18 +5355,41 @@
   ],
   "yandexWidget": {
     "reviewCount": 514,
-    "checkedAt": "2026-12-29T00:25:07+00:00",
+    "checkedAt": "2026-12-29T17:17:55+00:00",
     "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-29T00:25:07+00:00"
+      "checkedAt": "2026-12-29T17:17:55+00:00"
     },
     "2gis": {
       "checkedAt": "2026-12-15T10:39:36+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-29T17:17:55+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "recovery",
+        "checkedAt": "2026-12-29T17:17:55+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 514,
+        "checkedAt": "2026-12-29T17:17:56+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

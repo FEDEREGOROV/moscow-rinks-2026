@@ -2,6 +2,33 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "KRTw5QTn8OeFT-KS5fVxGMFfPdZrvP",
+      "rating": 2,
+      "date": "2026-12-29T13:56:01.300000+00:00",
+      "author": "Julia Smirnova",
+      "text": "Лёд хорошего качества, также неплохая площадь катка. Персонал очень грубый, стоимость без учета аренды Коньков очень высокая, сеанс в 2 часа крайне мало.",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "SMsYQll2w_SaloNhV0UxHDogxF9ufzE",
+      "rating": 1,
+      "date": "2026-12-29T12:29:50.770000+00:00",
+      "author": "Даша",
+      "text": "Первый сеанс,лед отвратительный с огромным слоем снега,много где бугристый…Полное неуважение к посетителям…",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "ElxRioxX-3C5l8o9SR-_l241s2SRKN",
+      "rating": 1,
+      "date": "2026-12-28T15:41:30.027000+00:00",
+      "author": "ФВЬ",
+      "text": "Ужасное место",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "8V8B5oAJ6PFlWFgDaNrVvBm9yRaEUJTq",
       "rating": 3,
       "date": "2026-12-28T06:52:58.820000+00:00",
@@ -6164,16 +6191,16 @@
     }
   ],
   "yandexWidget": {
-    "reviewCount": 635,
-    "checkedAt": "2026-12-29T00:23:51+00:00",
+    "reviewCount": 636,
+    "checkedAt": "2026-12-29T17:16:19+00:00",
     "change": 1
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-28T17:06:28+00:00"
+      "checkedAt": "2026-12-29T17:16:16+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-29T00:23:51+00:00"
+      "checkedAt": "2026-12-29T17:16:19+00:00"
     },
     "afisha": {
       "checkedAt": "2026-12-29T00:23:52+00:00"
@@ -6183,6 +6210,31 @@
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 3,
+        "added": 3,
+        "checkedAt": "2026-12-29T17:16:16+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 7,
+        "added": 0,
+        "checkedAt": "2026-12-29T17:16:19+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 636,
+        "checkedAt": "2026-12-29T17:16:19+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
