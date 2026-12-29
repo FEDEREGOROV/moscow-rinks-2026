@@ -1,8 +1,30 @@
 {
-  "updatedAt": "2026-12-29T09:55:25Z",
+  "updatedAt": "2026-12-29T10:04:59Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://msk-news.net/society/2026/12/29/944720.html",
+          "date": "2026-12-29T12:07:41+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "396dfcd6b988fd2e2385",
+          "title": "Звезды фигурного катания проведут мастер-классы для гостей «Лужников»",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://dzen.ru/a/azN4wt9wAQzKGs8s",
+          "date": "2026-12-29T12:07:01+03:00",
+          "source": "НОВОСТИ",
+          "sentiment": "neutral",
+          "id": "4e0c786a1ea7c71430ae",
+          "title": "Ягудин, Щербакова и Медведева выйдут на лед в «Лужниках» 16 января",
+          "platform": "sites",
+          "via": "Дзен",
+          "sourceUrl": "https://dzen.ru/id/61ee3a48b04ae350a2616ec8"
+        },
         {
           "url": "https://t.me/mscafisha/10864",
           "date": "2026-12-28T20:29:41+03:00",
@@ -20008,6 +20030,17 @@
           "sourceUrl": "https://prospect.com.ru"
         },
         {
+          "url": "https://www.muzklondike.ru/news/13847",
+          "date": "2026-12-29T00:00:00+03:00",
+          "source": "Газета \"Музыкальный Клондайк\"",
+          "sentiment": "neutral",
+          "id": "bb29c73619167635020f",
+          "title": "Звёзды московских театров вышли на лёд «Театрального катка» в Парке Горького",
+          "platform": "sites",
+          "via": "Газета \"Музыкальный Клондайк\" RSS",
+          "sourceUrl": "https://muzklondike.ru/"
+        },
+        {
           "url": "https://ru24.net/moscow/430986121/",
           "date": "2026-12-28T18:30:25+03:00",
           "source": "Москва. Все новости",
@@ -38095,6 +38128,17 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://mel.fm/novosti/9431562-na-vdnkh-v-novogodnyuyu-noch-provedut-prazdnik-zvezdnaya-noch-s-kontsertami-i-shou-figuristov",
+          "date": "2026-12-29T12:00:00+03:00",
+          "source": "Мел",
+          "sentiment": "positive",
+          "id": "fb31f042041c02b01442",
+          "title": "На катке ВДНХ в новогоднюю ночь проведут праздник «Звёздная ночь» с концертами и шоу фигуристов. Программа рассчитана на гостей с самыми разными интересами",
+          "platform": "sites",
+          "via": "Мел RSS",
+          "sourceUrl": "https://mel.fm/"
+        },
         {
           "url": "https://max.ru/detskiydosugmoskva/AaK9mdPYJGk",
           "date": "2026-12-28T20:01:44+03:00",
