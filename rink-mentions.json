@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-29T10:10:16Z",
+  "updatedAt": "2026-12-29T10:11:53Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/vkazani/72581",
+          "date": "2026-12-29T12:15:03+03:00",
+          "source": "ВТП | В Татарстане Поймут · Telegram @vkazani",
+          "sentiment": "negative",
+          "id": "a7f6acff9f9cff74a97f",
+          "title": "Тысяча за час на льду? Казанцы раскритиковали стоимость катка «Шугалак» Посетительница купила билет за 550 рублей, думая, что прокат коньков уже включён. На месте выяснилось: аренда стоит ещё 450 рублей. Итого - тысяча з…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vkazani",
+          "engagement": {
+            "views": 290,
+            "reactions": 6
+          }
+        },
         {
           "url": "https://msk-news.net/society/2026/12/29/944720.html",
           "date": "2026-12-29T12:07:41+03:00",
@@ -26,6 +41,81 @@
           "sourceUrl": "https://dzen.ru/id/61ee3a48b04ae350a2616ec8"
         },
         {
+          "url": "https://t.me/inkazanischa/42420",
+          "date": "2026-12-29T11:01:02+03:00",
+          "source": "Inkazan | Казань и Татарстан · Telegram @inkazanischa",
+          "sentiment": "neutral",
+          "id": "f774878c600af9b3a204",
+          "title": "Казанцы раскритиковали каток «Шугалак» из-за высоких цен. Входной билет на лед стоит 550 рублей, прокат коньков - 450 рублей. Один сеанс длится час, после - 45 минут перерыва для чистки льда. Каждый сеанс оплачивается от…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/inkazanischa",
+          "engagement": {
+            "views": 703,
+            "reactions": 12
+          }
+        },
+        {
+          "url": "https://t.me/mama_vykhino/22023",
+          "date": "2026-12-29T09:40:27+03:00",
+          "source": "Мама Выхино | Досуг в Москве · Telegram @mama_vykhino",
+          "sentiment": "positive",
+          "id": "4e0401ffc392944271e4",
+          "title": "🎄 Новый год в парках Москвы: 18 мест с праздничной программой Если не хочется всю новогоднюю ночь сидеть за праздничным столом, отправляйтесь в один из столичных парков! Собрала для вас места, где можно встретить Новый г…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mama_vykhino",
+          "engagement": {
+            "views": 75,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/calendar_kids/32215",
+          "date": "2026-12-29T08:05:09+03:00",
+          "source": "Календарь КИДС - клуб идей для досуга семьи · Telegram @calendar_kids",
+          "sentiment": "neutral",
+          "id": "7b95c569c84b0e77c1ef",
+          "title": "Подборка стильных катков Москвы 1️⃣ ГУМ-Каток 📍 Красная пл., 3 2️⃣ Каток Crystal Garden 📍 ул. Яузская, 10/2, стр. 4 3️⃣ La Raquette by Pinskiy&Co 📍 ул. Лужники 24, стр. 21 4️⃣ The Rink в Сколково 📍 ул. Новая, 100, уч. 4 …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/calendar_kids",
+          "engagement": {
+            "views": 227,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/rtumirea_official/27411",
+          "date": "2026-12-29T08:01:22+03:00",
+          "source": "РТУ МИРЭА · Telegram @rtumirea_official",
+          "sentiment": "neutral",
+          "id": "1c6dec0d4e9df965569e",
+          "title": "Что интересного проходит в Москве на новогодних каникулах? В праздничные дни в столице пройдёт более 3 300 мероприятий, среди которых выставки, концерты, фестивали, экскурсии, научно-популярные занятия и спортивные сорев…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/rtumirea_official",
+          "engagement": {
+            "views": 1640,
+            "reactions": 8
+          }
+        },
+        {
+          "url": "https://t.me/tatyilina/15357",
+          "date": "2026-12-28T21:53:30+03:00",
+          "source": "Taty Ilina · Telegram @tatyilina",
+          "sentiment": "positive",
+          "id": "65732ea5624bbad32b35",
+          "title": "Моё любимое время чудес от Pinskiy & Co и AVA Team До 10 января уже пятый год подряд в десяти ресторанах проходит ежегодная акция «Новогоднее чудо»! При заказе фирменный десерт за 2027 рублей и гарантированный подарок Ср…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/tatyilina",
+          "engagement": {
+            "views": 7340,
+            "reactions": 16
+          }
+        },
+        {
           "url": "https://t.me/mscafisha/10864",
           "date": "2026-12-28T20:29:41+03:00",
           "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
@@ -38,6 +128,306 @@
           "engagement": {
             "views": 61,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/wondermoscow/47379",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Красивые места Москвы и Подмосковья · Telegram @wondermoscow",
+          "sentiment": "positive",
+          "id": "dd5f47241d3d808e6772",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/wondermoscow",
+          "engagement": {
+            "views": 981,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/topmoscowvideo/28886",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Подсмотрено в Москве: ЧП, ДТП, московские новости · Telegram @topmoscowvideo",
+          "sentiment": "positive",
+          "id": "501a8be9d1db31ca5c22",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/topmoscowvideo",
+          "engagement": {
+            "views": 302,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/novostimskv/16690",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Происшествия и новости Москвы · Telegram @novostimskv",
+          "sentiment": "positive",
+          "id": "07b73d8ba31ba5cc361c",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/novostimskv",
+          "engagement": {
+            "views": 760,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/news_of_moscow/30088",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Москва News · Telegram @news_of_moscow",
+          "sentiment": "positive",
+          "id": "974ab52f17416dd70732",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/news_of_moscow",
+          "engagement": {
+            "views": 1490,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/msk_top1/15975",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Москва сегодня · Telegram @msk_top1",
+          "sentiment": "positive",
+          "id": "dd86f3a50774aede2d38",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/msk_top1",
+          "engagement": {
+            "views": 1500,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/mostrips/48200",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "MosTrips 🔸Афиша Москва🔸Интересные места Москвы и Подмосковья · Telegram @mostrips",
+          "sentiment": "positive",
+          "id": "21552bfb465e5750d5bc",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mostrips",
+          "engagement": {
+            "views": 1370,
+            "reactions": 8
+          }
+        },
+        {
+          "url": "https://t.me/mospressa/10468",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Московская пресса · Telegram @mospressa",
+          "sentiment": "positive",
+          "id": "1bfb679dee4b802ce0d0",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mospressa",
+          "engagement": {
+            "views": 2490,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/mosnovost/51974",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Москва сегодня · Telegram @mosnovost",
+          "sentiment": "positive",
+          "id": "358208cd1592c93e6da7",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mosnovost",
+          "engagement": {
+            "views": 501,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/moskva_tretiy_rim/41224",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Москва - новостная · Telegram @moskva_tretiy_rim",
+          "sentiment": "positive",
+          "id": "4d059dbb9ae6978c6c07",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moskva_tretiy_rim",
+          "engagement": {
+            "views": 3300,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/moshistory/16156",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "История Москвы · Telegram @moshistory",
+          "sentiment": "positive",
+          "id": "144a58c5085a8a9007dc",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moshistory",
+          "engagement": {
+            "views": 2150,
+            "reactions": 14
+          }
+        },
+        {
+          "url": "https://t.me/moscowtoplive/43033",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Москва с огоньком Live · Telegram @moscowtoplive",
+          "sentiment": "positive",
+          "id": "a32870cbdf061f8fb3de",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowtoplive",
+          "engagement": {
+            "views": 3730,
+            "reactions": 8
+          }
+        },
+        {
+          "url": "https://t.me/moscowtopafisha/27112",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Московская афиша · Telegram @moscowtopafisha",
+          "sentiment": "positive",
+          "id": "d41928e68ba0a4a73779",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowtopafisha",
+          "engagement": {
+            "views": 949,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/moscowinmyheart/42933",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Интересная Москва · Telegram @moscowinmyheart",
+          "sentiment": "positive",
+          "id": "bef49ea3a505c8ec6c28",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowinmyheart",
+          "engagement": {
+            "views": 1050,
+            "reactions": 4
+          }
+        },
+        {
+          "url": "https://t.me/moscowafishniy/28997",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Афиша Москвы · Telegram @moscowafishniy",
+          "sentiment": "positive",
+          "id": "9cc7ee81d8fd1fd891a0",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowafishniy",
+          "engagement": {
+            "views": 512,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/mosafishka/33193",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mosafishka",
+          "sentiment": "positive",
+          "id": "636215c0ee7abb7772b8",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mosafishka",
+          "engagement": {
+            "views": 2090,
+            "reactions": 6
+          }
+        },
+        {
+          "url": "https://t.me/afishamoskvy/13982",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Куда сходить в Москве? Афиша города · Telegram @afishamoskvy",
+          "sentiment": "positive",
+          "id": "06cf979ab9946be65dd7",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/afishamoskvy",
+          "engagement": {
+            "views": 310,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/AroundMos/11427",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Around Moscow · Telegram @aroundmos",
+          "sentiment": "positive",
+          "id": "e9156d416d13d2eeb25d",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/aroundmos",
+          "engagement": {
+            "views": 1170,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/aifonline/206251",
+          "date": "2026-12-28T19:14:52+03:00",
+          "source": "Аргументы и Факты — АиФ.ru · Telegram @aifonline",
+          "sentiment": "positive",
+          "id": "d64ae34d848949ecbc2e",
+          "title": "На лед с чемпионкой. Аделия Петросян провела мастер-класс в Лужниках На катке «Южный» в Лужниках трехкратная чемпионка России Аделия Петросян провела бесплатный мастер-класс. Вместе с фигуристкой участники повторяли базо…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/aifonline",
+          "engagement": {
+            "views": 2820,
+            "reactions": 25
+          }
+        },
+        {
+          "url": "https://t.me/kidsmsk/9661",
+          "date": "2026-12-28T19:01:01+03:00",
+          "source": "Детская Москва · Telegram @kidsmsk",
+          "sentiment": "positive",
+          "id": "64e9814647165a592875",
+          "title": "⛸️ 8 мест в Москве, где можно бесплатно покататься на коньках Зимний сезон в самом разгаре, а значит, самое время доставать коньки и отправляться на лёд! Причём тратить деньги на входной билет совсем необязательно. 📍 Кат…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/kidsmsk",
+          "engagement": {
+            "views": 217,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/calendar_kids/32201",
+          "date": "2026-12-28T18:15:25+03:00",
+          "source": "Календарь КИДС - клуб идей для досуга семьи · Telegram @calendar_kids",
+          "sentiment": "positive",
+          "id": "3540bb148403ce96d30e",
+          "title": "🎄 Встретить Новый год на беговой дорожке, на лыжах или на катке? Почему бы и да! В ночь с 31 декабря на 1 января в «Лужниках» пройдёт спортивный фестиваль «Первый старт». Можно начать 2027 год с движения, ярких эмоций и …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/calendar_kids",
+          "engagement": {
+            "views": 302,
+            "reactions": 1
           }
         },
         {
@@ -86,6 +476,21 @@
           }
         },
         {
+          "url": "https://t.me/moslentaru/50511",
+          "date": "2026-12-28T16:45:24+03:00",
+          "source": "Мослента · Telegram @moslentaru",
+          "sentiment": "neutral",
+          "id": "52bdcce4538b78c4755f",
+          "title": "Встречаем последнюю неделю уходящего года! Работать осталось совсем немного, а новогоднее настроение всё сильнее ощущается в городе. Самое время отвлечься от предпраздничных хлопот и выбрать, чем заняться в последние дни…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moslentaru",
+          "engagement": {
+            "views": 1730,
+            "reactions": 9
+          }
+        },
+        {
           "url": "https://t.me/figure_skaitingg/3906",
           "date": "2026-12-28T16:00:56+03:00",
           "source": "Евтушенко live | Фигурное катание ⛸ · Telegram @figure_skaitingg",
@@ -98,6 +503,21 @@
           "engagement": {
             "views": 667,
             "reactions": 21
+          }
+        },
+        {
+          "url": "https://t.me/afishadailynews/105246",
+          "date": "2026-12-28T15:09:49+03:00",
+          "source": "Афиша Daily News · Telegram @afishadailynews",
+          "sentiment": "positive",
+          "id": "7e6f057967a453202706",
+          "title": "«Афиша» стала информационным и билетным партнером пяти катков в Москве, Петербурге и Казани. В «Лужниках» при участии компании заработала «Почта чудес», откуда можно отправить новогоднюю открытку себе или близким. А в пе…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/afishadailynews",
+          "engagement": {
+            "views": 398,
+            "reactions": 4
           }
         },
         {
@@ -20036,6 +20456,21 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/gorkyparkmsk/15169",
+          "date": "2026-12-29T12:02:14+03:00",
+          "source": "Парк Горького · Telegram @gorkyparkmsk",
+          "sentiment": "positive",
+          "id": "5c51f2b6bc76dca2d79d",
+          "title": "Новый год уже через неделю — время готовить подарки 🎁 «Парк Горького» и «Москва как на ладони» дарят три парных билета на «Театральный каток»! «Театральный каток» — это больше 18 тыс. квадратных метров льда и 2 километро…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gorkyparkmsk",
+          "engagement": {
+            "views": 295,
+            "reactions": 2
+          }
+        },
+        {
           "url": "https://vk.ru/wall-134114712_50995",
           "date": "2026-12-29T12:00:40+03:00",
           "source": "Москва|Интересные места Москвы · VK @int_moscow",
@@ -20070,6 +20505,51 @@
           }
         },
         {
+          "url": "https://t.me/citymsc/13563",
+          "date": "2026-12-29T09:54:01+03:00",
+          "source": "Москва online · Telegram @citymsc",
+          "sentiment": "neutral",
+          "id": "ee8c97faf41395bfe1ef",
+          "title": "⛸ Открытая тренировка по фигурному катанию На детском катке можно будет освоить базовые навыки катания, научиться держать равновесие, набирать скорость и уверенно скользить по льду Заодно познакомиться с такими элементам…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/citymsc",
+          "engagement": {
+            "views": 2030,
+            "reactions": 8
+          }
+        },
+        {
+          "url": "https://t.me/poidem_moscow/15031",
+          "date": "2026-12-29T09:01:54+03:00",
+          "source": "ПОЙДЕМ! МОСКВА · Telegram @poidem_moscow",
+          "sentiment": "neutral",
+          "id": "2cba0c3db03d8119c34b",
+          "title": "Встретить Новый год в Парке Горького ✨ В ночь с 31 декабря на 1 января в Парке Горького подготовили праздничную программу. На сцене на Ленинской площади выступит «Хор на весь двор» , а главным музыкальным гостем станет г…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/poidem_moscow",
+          "engagement": {
+            "views": 1210,
+            "reactions": 20
+          }
+        },
+        {
+          "url": "https://t.me/testiruemigrushki/104724",
+          "date": "2026-12-29T07:02:01+03:00",
+          "source": "Тестируем Игрушки | Досуг в Москве · Telegram @testiruemigrushki",
+          "sentiment": "positive",
+          "id": "50b175d2251b2452eeae",
+          "title": "⛸ Новогодняя ночь на катках города: наша подборка Если Вам хочется встретить Новый год не за столом у телевизора, а активно рассекая лед, предлагаем обратить внимание на катки города. На некоторых пройдет праздничная про…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/testiruemigrushki",
+          "engagement": {
+            "views": 620,
+            "reactions": 21
+          }
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQU2hzYmF3VlhmckN0RHMtX1V3VFR2NEhvYmRGMzFhMGh1QTdaVHh3VmJLMzFmc3lNal9FTTZjdlZ2RmtOUkNvdlMzUG9velNIdXFLOFJXbmNmOHNTbTlCc2RMVzluZW1nY1NRbEN5ekhjTURvUWxzQ3ZwRk9vd2ExdTZnNEotN2FLSFd0dXJJVXJzU2FFTlhobDNSRmVzZURTUFZZXy1xV2NWN3g2?oc=5",
           "date": "2026-12-29T05:30:32+03:00",
           "source": "prospect.com.ru",
@@ -20090,6 +20570,141 @@
           "platform": "sites",
           "via": "Газета \"Музыкальный Клондайк\" RSS",
           "sourceUrl": "https://muzklondike.ru/"
+        },
+        {
+          "url": "https://t.me/TeatrOlegaTabakova/6488",
+          "date": "2026-12-28T22:09:15+03:00",
+          "source": "Театр Олега Табакова · Telegram @teatrolegatabakova",
+          "sentiment": "neutral",
+          "id": "c7d2e7d9500371a118c8",
+          "title": "Встретили актрису Яну Сексте в образе из «Гарри Поттера» на катке в Парке Горького. Звезда уверенно держится на коньках, хотя, признается, что научилась кататься на коньках всего год назад. «Обычно в Новый год я играю сп…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/teatrolegatabakova",
+          "engagement": {
+            "views": 633,
+            "reactions": 28
+          }
+        },
+        {
+          "url": "https://t.me/starhitru/39296",
+          "date": "2026-12-28T21:54:47+03:00",
+          "source": "Starhit.ru · Telegram @starhitru",
+          "sentiment": "neutral",
+          "id": "093478c8978ac6513948",
+          "title": "Встретили актрису Яну Сексте в образе из «Гарри Поттера» на катке в Парке Горького. Звезда уверенно держится на коньках, хотя, признается, что научилась кататься на коньках всего год назад. «Обычно в Новый год я играю сп…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/starhitru",
+          "engagement": {
+            "views": 9970,
+            "reactions": 67
+          }
+        },
+        {
+          "url": "https://t.me/TeatrOlegaTabakova/6487",
+          "date": "2026-12-28T19:42:57+03:00",
+          "source": "Театр Олега Табакова · Telegram @teatrolegatabakova",
+          "sentiment": "positive",
+          "id": "9e2b4c4f22acca3daf87",
+          "title": "Тройной аксель пока не тренировали, но лёд уже протестировали! ⛸ Вчера мы собрались большой компанией на «Театральном катке» в Парке Горького! Вместе с министром культуры города Москвы Алексеем Фурсиным, художественным р…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/teatrolegatabakova",
+          "engagement": {
+            "views": 744,
+            "reactions": 30
+          }
+        },
+        {
+          "url": "https://t.me/sem_sonafamily/1797",
+          "date": "2026-12-28T19:33:33+03:00",
+          "source": "Мама. Семья . Дети. Путешествия. · Telegram @sem_sonafamily",
+          "sentiment": "neutral",
+          "id": "5d9baeee0224ffd17f2a",
+          "title": "Девчонки, кто остаётся на новогодние каникулы в Москве, делюсь с вами интересным местечком. ❤️ В этом году Департамент культуры Москвы совместно с Парком Горького создали театральный каток. И самое любопытное, что среди …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/sem_sonafamily",
+          "engagement": {
+            "views": 43200,
+            "reactions": 1368
+          }
+        },
+        {
+          "url": "https://t.me/nagornyr/19797",
+          "date": "2026-12-28T19:32:01+03:00",
+          "source": "Нагорный район Москвы М125 · Telegram @nagornyr",
+          "sentiment": "neutral",
+          "id": "81b658a05c0c02123089",
+          "title": "Каток в Парке Горького был и остаётся одним из самых популярных мест столицы зимой ⛸ Его любят и посещают многие знаменитости: режиссер Алексей Франдетти, певицы Полина Гагарина и Мария Янковская, актеры Анна Михайловска…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/nagornyr",
+          "engagement": {
+            "views": 90,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/mskeventjob/135824",
+          "date": "2026-12-28T19:01:15+03:00",
+          "source": "Event hunter Москва - вся творческая работа · Telegram @mskeventjob",
+          "sentiment": "neutral",
+          "id": "7267219e01a8b68653e3",
+          "title": "STUDIO 68 ИЩЕТ СОТРУДНИКА НА КАТОК В ПАРКЕ ГОРЬКОГО! ❄️ Приглашаем в нашу команду сотрудника для работы в павильоне проката костюмов на Театральном катке в Парке Горького. Условия работы: • Оплата — 2500 ₽ за смену . • М…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mskeventjob",
+          "engagement": {
+            "views": 2230,
+            "reactions": 11
+          }
+        },
+        {
+          "url": "https://t.me/CulturMoscow/6396",
+          "date": "2026-12-28T18:59:41+03:00",
+          "source": "Культура Москвы · Telegram @culturmoscow",
+          "sentiment": "neutral",
+          "id": "7991d3626f6f15360778",
+          "title": "Прима-балерина Анастасия Лименько и ведущий солист балета МАМТ Евгений Жуков открыли для себя « Театральный каток » в Парке Горького с новой стороны! Знакомое пространство в этом году преобразилось до неузнаваемости. Сам…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/culturmoscow",
+          "engagement": {
+            "views": 568,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/kudapoitisrebenkom/31563",
+          "date": "2026-12-28T18:53:18+03:00",
+          "source": "КУДА ПОЙТИ С РЕБЁНКОМ В МОСКВЕ · Telegram @kudapoitisrebenkom",
+          "sentiment": "positive",
+          "id": "5df9549cf3ae651d265d",
+          "title": "🎁 Наши розыгрыши: Билеты в Альпака Парк, Сокольники Билеты на каток в Парке Горького Билеты на шоу «Время удивлять» Билеты на Big Love Show, Live Арена Мы в Мах 📲",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/kudapoitisrebenkom",
+          "engagement": {
+            "views": 678,
+            "reactions": 9
+          }
+        },
+        {
+          "url": "https://t.me/cultrf/14570",
+          "date": "2026-12-28T18:32:14+03:00",
+          "source": "Культура.РФ · Telegram @cultrf",
+          "sentiment": "neutral",
+          "id": "f4b3f7be1b0d0361bcf9",
+          "title": "На Театральном катке зазвучит новогодний плейлист С 1 по 10 января на Театральном катке в Парке Горького будет звучать праздничный «Народный плейлист», составленный вместе с посетителями. В него вошли любимые новогодние …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/cultrf",
+          "engagement": {
+            "views": 724,
+            "reactions": 5
+          }
         },
         {
           "url": "https://ru24.net/moscow/430986121/",
@@ -20120,6 +20735,36 @@
           }
         },
         {
+          "url": "https://t.me/mir24tv/62723",
+          "date": "2026-12-28T18:22:45+03:00",
+          "source": "МИР 24 | Первый Евразийский · Telegram @mir24tv",
+          "sentiment": "neutral",
+          "id": "3b759c483c0720aee9a8",
+          "title": "Главное, чтобы костюмчик сидел! 🎭 Вместе с телеканалом «МИР» запускаем фотоконкурс «Главная роль» на лучший сценический образ среди гостей «Театрального катка» Конкурс пройдет с 28 декабря по 23 января. Каждую субботу бу…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mir24tv",
+          "engagement": {
+            "views": 354,
+            "reactions": 4
+          }
+        },
+        {
+          "url": "https://t.me/moscowseefree/20025",
+          "date": "2026-12-28T18:18:20+03:00",
+          "source": "Секреты Насти в Москве | обзоры, афиша, куда сходить · Telegram @moscowseefree",
+          "sentiment": "negative",
+          "id": "e926de21f3b52e2343b8",
+          "title": "Красная площадь будет закрыта для посещения с 31 декабря 18:00 до 1 января 10:00 Попасть в новогоднюю ночь можно будет только по билету на ГУМ-каток. Зашла к ним на сайт проверить билеты. Цена вопроса - 12 тыщ. Если что,…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowseefree",
+          "engagement": {
+            "views": 1580,
+            "reactions": 18
+          }
+        },
+        {
           "url": "https://vk.ru/wall-145068926_48934",
           "date": "2026-12-28T18:13:44+03:00",
           "source": "Moscow DVlZH 2027 · VK @themovementofmoscow",
@@ -20134,6 +20779,36 @@
             "reactions": 0,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/cerebra_education/21127",
+          "date": "2026-12-28T18:05:03+03:00",
+          "source": "Церебра | Наука и Факты · Telegram @cerebra_education",
+          "sentiment": "neutral",
+          "id": "3c8a18177d26d424147e",
+          "title": "На катке в Парке Горького появилась атмосферная новогодняя фотозона бренда техники Hisense ❄️ Здесь можно сделать красивые праздничные кадры и выиграть технику в конкурсе от Hisense. Для участия достаточно опубликовать в…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/cerebra_education",
+          "engagement": {
+            "views": 11600,
+            "reactions": 20
+          }
+        },
+        {
+          "url": "https://t.me/gorkyparkmsk/15165",
+          "date": "2026-12-28T18:02:56+03:00",
+          "source": "Парк Горького · Telegram @gorkyparkmsk",
+          "sentiment": "neutral",
+          "id": "9c94fd698659b54a26da",
+          "title": "Главное, чтобы костюмчик сидел! 🎭 Вместе с телеканалом «МИР» запускаем фотоконкурс «Главная роль» на лучший сценический образ среди гостей «Театрального катка» Конкурс пройдет с 28 декабря по 23 января. Каждую субботу бу…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gorkyparkmsk",
+          "engagement": {
+            "views": 1650,
+            "reactions": 20
           }
         },
         {
@@ -20180,6 +20855,21 @@
           "platform": "sites",
           "via": "Агентство «Москва» RSS",
           "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://t.me/CulturMoscow/6393",
+          "date": "2026-12-28T16:09:23+03:00",
+          "source": "Культура Москвы · Telegram @culturmoscow",
+          "sentiment": "positive",
+          "id": "bb968bd4ccbcc845ba4a",
+          "title": "Неделя с культурой Москвы Провожаем 2026-й и встречаем новый год красиво: слушаем музыку, гуляем среди цветущих зимних оранжерей, создаём ёлочные украшения и катаемся на льду в окружении театральных декораций. А ещё — см…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/culturmoscow",
+          "engagement": {
+            "views": 603,
+            "reactions": 7
+          }
         },
         {
           "url": "https://typical-moscow.ru/v-mosfoto-poyavilsya-speczproekt-ob-aktivnom-zimnem-otdyhe/",
@@ -21440,6 +22130,21 @@
           "engagement": {
             "views": 9730,
             "reactions": 7
+          }
+        },
+        {
+          "url": "https://t.me/interesnayamsk/24676",
+          "date": "2026-12-26T10:00:00+03:00",
+          "source": "Интересная Москва · Telegram @interesnayamsk",
+          "sentiment": "positive",
+          "id": "8b14635e198b636fba4d",
+          "title": "«Приоритетный маршрут» ВТБ уже на катке Парка Горького Этой зимой «Приоритетный маршрут» от ВТБ впервые начал работу на городской площадке . Сервис, который уже действует в 11 аэропортах России, стал доступен на катке Па…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/interesnayamsk",
+          "engagement": {
+            "views": 4670,
+            "reactions": 6
           }
         },
         {
@@ -38214,6 +38919,36 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/XAH345345/199644",
+          "date": "2026-12-29T12:25:06+03:00",
+          "source": "⚡️⚡️⚡️ Дружим против Собянина, спасаем и улучшаем Москву ❗️❗️❗️ · Telegram @xah345345",
+          "sentiment": "positive",
+          "id": "74d260e0d087932b1837",
+          "title": "❗️ СПАСИТЕ БЕСПЛАТНЫЙ КАТОК В ПАРКЕ ОСТАНКИНО ❗️ Здесь дети учатся кататься на коньках, встречаются друзья, тренируются спортсмены и проводят выходные целыми семьями. Здесь бесплатные тренировки проекта «Мой спортивный р…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/xah345345",
+          "engagement": {
+            "views": 61,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/mmamosru/6573",
+          "date": "2026-12-29T12:16:40+03:00",
+          "source": "Московская Международная Академия · Telegram @mmamosru",
+          "sentiment": "neutral",
+          "id": "d926d4e4f9003a6cde07",
+          "title": "💡 Студфест 2027: карьерный день, который может изменить твою зиму 📆 27 января Москва, ВДНХ, павильон № 20 «Форум» — день карьеры фестиваля «Студфест». Приглашаются студенты и выпускники вузов и колледжей, молодые специал…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mmamosru",
+          "engagement": {
+            "views": 146,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-134114712_50995",
           "date": "2026-12-29T12:00:40+03:00",
           "source": "Москва|Интересные места Москвы · VK @int_moscow",
@@ -38242,6 +38977,66 @@
           "sourceUrl": "https://mel.fm/"
         },
         {
+          "url": "https://t.me/zarina_brand/19768",
+          "date": "2026-12-29T09:49:37+03:00",
+          "source": "ZARINA · Telegram @zarina_brand",
+          "sentiment": "neutral",
+          "id": "6dbfc6355675f1c9aa70",
+          "title": "Делимся атмосферой катка ВДНХ В начале зимы на самом большом искусственном катке страны открылся павильон ZARINA с фотозоной. Недавно мы встретились здесь с друзьями бренда: катались, общались и наслаждались зимней атмос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/zarina_brand",
+          "engagement": {
+            "views": 1900,
+            "reactions": 47
+          }
+        },
+        {
+          "url": "https://t.me/mama_vykhino/22023",
+          "date": "2026-12-29T09:40:27+03:00",
+          "source": "Мама Выхино | Досуг в Москве · Telegram @mama_vykhino",
+          "sentiment": "positive",
+          "id": "4e0401ffc392944271e4",
+          "title": "🎄 Новый год в парках Москвы: 18 мест с праздничной программой Если не хочется всю новогоднюю ночь сидеть за праздничным столом, отправляйтесь в один из столичных парков! Собрала для вас места, где можно встретить Новый г…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mama_vykhino",
+          "engagement": {
+            "views": 75,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/Naidytebya62/13417",
+          "date": "2026-12-29T09:36:01+03:00",
+          "source": "Ищу Тебя Рязань · Telegram @naidytebya62",
+          "sentiment": "neutral",
+          "id": "5ecf6cb4c114d9fe055d",
+          "title": "Ищу девочку 26 декабря в 21:00 на вднх ты гуляла с родителями, я в этот момент заходил на каток, мы с тобой переглянулись несколько раз, ты очень милая, анон",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/naidytebya62",
+          "engagement": {
+            "views": 629,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/testiruemigrushki/104724",
+          "date": "2026-12-29T07:02:01+03:00",
+          "source": "Тестируем Игрушки | Досуг в Москве · Telegram @testiruemigrushki",
+          "sentiment": "positive",
+          "id": "50b175d2251b2452eeae",
+          "title": "⛸ Новогодняя ночь на катках города: наша подборка Если Вам хочется встретить Новый год не за столом у телевизора, а активно рассекая лед, предлагаем обратить внимание на катки города. На некоторых пройдет праздничная про…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/testiruemigrushki",
+          "engagement": {
+            "views": 620,
+            "reactions": 21
+          }
+        },
+        {
           "url": "https://vk.ru/wall-50134525_34252",
           "date": "2026-12-28T23:10:05+03:00",
           "source": "Афиша МСК | Москва и Подмосковье | Мероприятия · VK @afisha777",
@@ -38259,6 +39054,276 @@
           }
         },
         {
+          "url": "https://t.me/shoppingsnastey/3291",
+          "date": "2026-12-28T21:17:03+03:00",
+          "source": "Шопинг с Настей · Telegram @shoppingsnastey",
+          "sentiment": "positive",
+          "id": "424ec5d39a81260438f2",
+          "title": "Заряжаюсь новогодним настроением несмотря на трудности 🎄 Под конец года мне решили сделать подарок и ломануть телефон 😅 Мне взломали TG, WhatsApp и ICloud Первые два удалось восстановить, с ICloud пока все плохо.. Старый…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/shoppingsnastey",
+          "engagement": {
+            "views": 2220,
+            "reactions": 43
+          }
+        },
+        {
+          "url": "https://t.me/wondermoscow/47379",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Красивые места Москвы и Подмосковья · Telegram @wondermoscow",
+          "sentiment": "positive",
+          "id": "dd5f47241d3d808e6772",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/wondermoscow",
+          "engagement": {
+            "views": 981,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/topmoscowvideo/28886",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Подсмотрено в Москве: ЧП, ДТП, московские новости · Telegram @topmoscowvideo",
+          "sentiment": "positive",
+          "id": "501a8be9d1db31ca5c22",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/topmoscowvideo",
+          "engagement": {
+            "views": 302,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/novostimskv/16690",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Происшествия и новости Москвы · Telegram @novostimskv",
+          "sentiment": "positive",
+          "id": "07b73d8ba31ba5cc361c",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/novostimskv",
+          "engagement": {
+            "views": 760,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/news_of_moscow/30088",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Москва News · Telegram @news_of_moscow",
+          "sentiment": "positive",
+          "id": "974ab52f17416dd70732",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/news_of_moscow",
+          "engagement": {
+            "views": 1490,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/msk_top1/15975",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Москва сегодня · Telegram @msk_top1",
+          "sentiment": "positive",
+          "id": "dd86f3a50774aede2d38",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/msk_top1",
+          "engagement": {
+            "views": 1500,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/mostrips/48200",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "MosTrips 🔸Афиша Москва🔸Интересные места Москвы и Подмосковья · Telegram @mostrips",
+          "sentiment": "positive",
+          "id": "21552bfb465e5750d5bc",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mostrips",
+          "engagement": {
+            "views": 1370,
+            "reactions": 8
+          }
+        },
+        {
+          "url": "https://t.me/mospressa/10468",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Московская пресса · Telegram @mospressa",
+          "sentiment": "positive",
+          "id": "1bfb679dee4b802ce0d0",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mospressa",
+          "engagement": {
+            "views": 2490,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/mosnovost/51974",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Москва сегодня · Telegram @mosnovost",
+          "sentiment": "positive",
+          "id": "358208cd1592c93e6da7",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mosnovost",
+          "engagement": {
+            "views": 501,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/moskva_tretiy_rim/41224",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Москва - новостная · Telegram @moskva_tretiy_rim",
+          "sentiment": "positive",
+          "id": "4d059dbb9ae6978c6c07",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moskva_tretiy_rim",
+          "engagement": {
+            "views": 3300,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/moshistory/16156",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "История Москвы · Telegram @moshistory",
+          "sentiment": "positive",
+          "id": "144a58c5085a8a9007dc",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moshistory",
+          "engagement": {
+            "views": 2150,
+            "reactions": 14
+          }
+        },
+        {
+          "url": "https://t.me/moscowtoplive/43033",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Москва с огоньком Live · Telegram @moscowtoplive",
+          "sentiment": "positive",
+          "id": "a32870cbdf061f8fb3de",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowtoplive",
+          "engagement": {
+            "views": 3730,
+            "reactions": 8
+          }
+        },
+        {
+          "url": "https://t.me/moscowtopafisha/27112",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Московская афиша · Telegram @moscowtopafisha",
+          "sentiment": "positive",
+          "id": "d41928e68ba0a4a73779",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowtopafisha",
+          "engagement": {
+            "views": 949,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/moscowinmyheart/42933",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Интересная Москва · Telegram @moscowinmyheart",
+          "sentiment": "positive",
+          "id": "bef49ea3a505c8ec6c28",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowinmyheart",
+          "engagement": {
+            "views": 1050,
+            "reactions": 4
+          }
+        },
+        {
+          "url": "https://t.me/moscowafishniy/28997",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Афиша Москвы · Telegram @moscowafishniy",
+          "sentiment": "positive",
+          "id": "9cc7ee81d8fd1fd891a0",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowafishniy",
+          "engagement": {
+            "views": 512,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/mosafishka/33193",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mosafishka",
+          "sentiment": "positive",
+          "id": "636215c0ee7abb7772b8",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mosafishka",
+          "engagement": {
+            "views": 2090,
+            "reactions": 6
+          }
+        },
+        {
+          "url": "https://t.me/afishamoskvy/13982",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Куда сходить в Москве? Афиша города · Telegram @afishamoskvy",
+          "sentiment": "positive",
+          "id": "06cf979ab9946be65dd7",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/afishamoskvy",
+          "engagement": {
+            "views": 310,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/AroundMos/11427",
+          "date": "2026-12-28T20:16:35+03:00",
+          "source": "Around Moscow · Telegram @aroundmos",
+          "sentiment": "positive",
+          "id": "e9156d416d13d2eeb25d",
+          "title": "Куда сходить в Москве на новогодних праздниках: топ-25 самых интересных событий и идей для досуга ❄️ Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы https://t.me/mscculture/39262 ❄️ Поезд Деда Мороза: как пос…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/aroundmos",
+          "engagement": {
+            "views": 1170,
+            "reactions": 5
+          }
+        },
+        {
           "url": "https://max.ru/detskiydosugmoskva/AaK9mdPYJGk",
           "date": "2026-12-28T20:01:44+03:00",
           "source": "ДЕТСКИЙ ДОСУГ МОСКВА",
@@ -38268,6 +39333,21 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/detskiydosugmoskva/"
+        },
+        {
+          "url": "https://t.me/mosrutop/63555",
+          "date": "2026-12-28T18:31:05+03:00",
+          "source": "Город Москва · Telegram @mosrutop",
+          "sentiment": "neutral",
+          "id": "a6bdd1600aa0f3725663",
+          "title": "⛸️ Как Новый год встретят на катке ВДНХ? В ночь на 1 января на главной сцене перед павильоном № 1 «Центральный» развернется шоу со световыми эффектами и яркой видеографикой на множестве экранов. Для посетителей подготови…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mosrutop",
+          "engagement": {
+            "views": 2310,
+            "reactions": 14
+          }
         },
         {
           "url": "https://vk.ru/wall-145068926_48934",
@@ -38284,6 +39364,36 @@
             "reactions": 0,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/healthy_clubbyLiza/15752",
+          "date": "2026-12-28T18:11:38+03:00",
+          "source": "Хэлфи Клуб · Telegram @healthy_clubbyliza",
+          "sentiment": "neutral",
+          "id": "31978080b69bd4b533fa",
+          "title": "Видео история как я оказалась на катке в Сокольниках и что думаю про зимний дофамин 🎅🏼 в Москве есть интересные катки помимо привычных ГУМа и ВДНХ. Вдруг, вы как и я в моменте захотите покататься на коньках (я как можно …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/healthy_clubbyliza",
+          "engagement": {
+            "views": 1030,
+            "reactions": 56
+          }
+        },
+        {
+          "url": "https://t.me/vdnh_moscow/25029",
+          "date": "2026-12-28T18:04:52+03:00",
+          "source": "ВДНХ · Telegram @vdnh_moscow",
+          "sentiment": "neutral",
+          "id": "aaef33fabde5f91ad46f",
+          "title": "⛸ Больше 160 тысяч человек посетили каток ВДНХ с момента открытия 💫 Один из крупнейших катков Москвы площадью 20 тысяч квадратных метров открылся 24 ноября, и в первый месяц работы его посетили больше 160 тысяч человек. …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vdnh_moscow",
+          "engagement": {
+            "views": 1660,
+            "reactions": 10
           }
         },
         {
@@ -51797,6 +52907,21 @@
     "gum": {
       "news": [
         {
+          "url": "https://t.me/mskaafisha/15100",
+          "date": "2026-12-29T12:04:40+03:00",
+          "source": "Куда сходить в Москве без кошелька · Telegram @mskaafisha",
+          "sentiment": "positive",
+          "id": "28a432f480461a36dd8e",
+          "title": "⛸ Бесплатные катания на ГУМ-катке 🗓 Пн–Пт 9:00–14:30 (акция не действует с 26 декабря по 10 января) Бесплатные сеансы в будние дни в первой половине дня. Билет можно получить только в кассе в день посещения — не раньше ч…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mskaafisha",
+          "engagement": {
+            "views": 519,
+            "reactions": 1
+          }
+        },
+        {
           "url": "https://vk.ru/wall-134114712_50995",
           "date": "2026-12-29T12:00:40+03:00",
           "source": "Москва|Интересные места Москвы · VK @int_moscow",
@@ -51811,6 +52936,66 @@
             "reactions": 1,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/calendar_kids/32215",
+          "date": "2026-12-29T08:05:09+03:00",
+          "source": "Календарь КИДС - клуб идей для досуга семьи · Telegram @calendar_kids",
+          "sentiment": "neutral",
+          "id": "7b95c569c84b0e77c1ef",
+          "title": "Подборка стильных катков Москвы 1️⃣ ГУМ-Каток 📍 Красная пл., 3 2️⃣ Каток Crystal Garden 📍 ул. Яузская, 10/2, стр. 4 3️⃣ La Raquette by Pinskiy&Co 📍 ул. Лужники 24, стр. 21 4️⃣ The Rink в Сколково 📍 ул. Новая, 100, уч. 4 …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/calendar_kids",
+          "engagement": {
+            "views": 227,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/serovglobus/48150",
+          "date": "2026-12-29T07:35:02+03:00",
+          "source": "Серов | Новости | serovglobus.ru | Газета «Глобус» · Telegram @serovglobus",
+          "sentiment": "neutral",
+          "id": "5f4fbaf798ef0f3268eb",
+          "title": "Серовский пожарный вышел на лед Красной площади Командир отделения 56-й пожарно-спасательной части Денис Останин сыграл за сборную МЧС России в товарищеском хоккейном матче против команды Республики Беларусь. Игра прошла…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/serovglobus",
+          "engagement": {
+            "views": 171,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/testiruemigrushki/104724",
+          "date": "2026-12-29T07:02:01+03:00",
+          "source": "Тестируем Игрушки | Досуг в Москве · Telegram @testiruemigrushki",
+          "sentiment": "positive",
+          "id": "50b175d2251b2452eeae",
+          "title": "⛸ Новогодняя ночь на катках города: наша подборка Если Вам хочется встретить Новый год не за столом у телевизора, а активно рассекая лед, предлагаем обратить внимание на катки города. На некоторых пройдет праздничная про…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/testiruemigrushki",
+          "engagement": {
+            "views": 620,
+            "reactions": 21
+          }
+        },
+        {
+          "url": "https://t.me/MoscowGlavnoe/82457",
+          "date": "2026-12-28T22:32:07+03:00",
+          "source": "Москва и Область. Главное · Telegram @moscowglavnoe",
+          "sentiment": "negative",
+          "id": "93c28ea861f18a8f4727",
+          "title": "Красную площадь закроют на новогоднюю ночь Об этом сообщили в МВД, площадь будет недоступна для посещения с 18:00 31 декабря и до 10:00 1 января. ГУМ-каток в последний день уходящего года аналогично закроется в шесть веч…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowglavnoe",
+          "engagement": {
+            "views": 364,
+            "reactions": 7
           }
         },
         {
@@ -51834,6 +53019,21 @@
           "platform": "sites",
           "via": "Лента новостей Смоленска RSS",
           "sourceUrl": "https://news67.ru/"
+        },
+        {
+          "url": "https://t.me/chehovvid/51154",
+          "date": "2026-12-28T20:05:03+03:00",
+          "source": "Чехов Вид · Telegram @chehovvid",
+          "sentiment": "negative",
+          "id": "16e66e03a6b621a9545a",
+          "title": "Красная площадь будет закрыта для посещения в новогоднюю ночь. Но не для всех Встретить Новый год в самом центре Москвы — идея, которая каждый год привлекает тысячи людей. Но в ночь с 31 декабря 2026 года на 1 января 202…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/chehovvid",
+          "engagement": {
+            "views": 2350,
+            "reactions": 19
+          }
         },
         {
           "url": "https://www.instagram.com/p/Dhf_dmdh7Bx/",
@@ -51885,6 +53085,21 @@
           "sourceUrl": "https://moskva-news.ru/"
         },
         {
+          "url": "https://t.me/kidsmsk/9661",
+          "date": "2026-12-28T19:01:01+03:00",
+          "source": "Детская Москва · Telegram @kidsmsk",
+          "sentiment": "positive",
+          "id": "64e9814647165a592875",
+          "title": "⛸️ 8 мест в Москве, где можно бесплатно покататься на коньках Зимний сезон в самом разгаре, а значит, самое время доставать коньки и отправляться на лёд! Причём тратить деньги на входной билет совсем необязательно. 📍 Кат…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/kidsmsk",
+          "engagement": {
+            "views": 217,
+            "reactions": 5
+          }
+        },
+        {
           "url": "https://vk.ru/wall-75172316_101290",
           "date": "2026-12-28T18:53:14+03:00",
           "source": "Замоскворечье и Якиманка | М125 · VK @public75172316",
@@ -51899,6 +53114,21 @@
             "reactions": 0,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/moscowseefree/20025",
+          "date": "2026-12-28T18:18:20+03:00",
+          "source": "Секреты Насти в Москве | обзоры, афиша, куда сходить · Telegram @moscowseefree",
+          "sentiment": "negative",
+          "id": "e926de21f3b52e2343b8",
+          "title": "Красная площадь будет закрыта для посещения с 31 декабря 18:00 до 1 января 10:00 Попасть в новогоднюю ночь можно будет только по билету на ГУМ-каток. Зашла к ним на сайт проверить билеты. Цена вопроса - 12 тыщ. Если что,…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowseefree",
+          "engagement": {
+            "views": 1580,
+            "reactions": 18
           }
         },
         {
@@ -51919,6 +53149,36 @@
           }
         },
         {
+          "url": "https://t.me/healthy_clubbyLiza/15752",
+          "date": "2026-12-28T18:11:38+03:00",
+          "source": "Хэлфи Клуб · Telegram @healthy_clubbyliza",
+          "sentiment": "neutral",
+          "id": "31978080b69bd4b533fa",
+          "title": "Видео история как я оказалась на катке в Сокольниках и что думаю про зимний дофамин 🎅🏼 в Москве есть интересные катки помимо привычных ГУМа и ВДНХ. Вдруг, вы как и я в моменте захотите покататься на коньках (я как можно …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/healthy_clubbyliza",
+          "engagement": {
+            "views": 1030,
+            "reactions": 56
+          }
+        },
+        {
+          "url": "https://t.me/snob_news/54291",
+          "date": "2026-12-28T18:06:37+03:00",
+          "source": "Сноб — Новости · Telegram @snob_news",
+          "sentiment": "negative",
+          "id": "eae09bf1c0edb3aa3226",
+          "title": "Красная площадь в Москве б удет закрыта с 18:00 31 декабря до 10:00 1 января. ГУМ-каток продолжит работу — новогодний сеанс начнётся в 22:00. Фото: Ivan Lapyrin / Unsplash",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/snob_news",
+          "engagement": {
+            "views": 509,
+            "reactions": 3
+          }
+        },
+        {
           "url": "https://serovglobus.ru/novosti/serovskiy-pozharnyy-sygral-v-khokkey-na-krasnoy-ploshchadi-v-sostave-sbornoy-mchs-rossii/",
           "date": "2026-12-28T16:00:00+03:00",
           "source": "Газета Глобус",
@@ -51928,6 +53188,21 @@
           "platform": "sites",
           "via": "Газета Глобус RSS",
           "sourceUrl": "https://serovglobus.ru/"
+        },
+        {
+          "url": "https://t.me/uletet_1/16556",
+          "date": "2026-12-28T15:49:54+03:00",
+          "source": "Улететь · Telegram @uletet_1",
+          "sentiment": "negative",
+          "id": "f1cc8e09dc70905d27e0",
+          "title": "🇷🇺 Встретить Новый год на Красной площади в Москве снова не получится. Столичное МВД объявило о закрытии главной площади страны на всю новогоднюю ночь. График ограничений: ➖ 31 декабря в 18:00 площадь закроют для посетит…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/uletet_1",
+          "engagement": {
+            "views": 8340,
+            "reactions": 106
+          }
         },
         {
           "url": "https://t-j.ru/news/closed-red-square-2027/",
