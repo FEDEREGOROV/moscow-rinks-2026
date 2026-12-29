@@ -82843,5 +82843,59 @@
     "listedAt": "https://srkvg.ru/media/novosti/v-luzhnikah-otkrylsya-dom-dlya-begunov-sportivnyy-kompleks-vorobevy-gory-i-uralhim-run-factory-zapuskayut-novoe-prostranstvo-dlya-sporta-i-rekordov/",
     "country": "RU",
     "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Проспект",
+    "site": "https://prospect.com.ru/",
+    "url": "https://prospect.com.ru/rss.xml",
+    "kind": "rss",
+    "listedAt": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQNlVDRG5vSERYeW1UZW1hdEdUb0JQYTV1N0pPd3A2clFBbjdOVzI2Mjc2VFhqblptNURUU3FmNy1EWTZkeU9jOE9nNVpLWmdOVTIwdWJBZk1heHdlWF9xZzUxMU5qS0p3UkNQalJWdDhZR2FBRWlmNDhPajRoRjBGLTlieExVYjZFTGtucnVnWi13SWM2REcta1VWQVEyOFJQc3c?oc=5",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "МУЗ-ТВ",
+    "site": "https://muz-tv.ru/",
+    "url": "https://muz-tv.ru/feed/",
+    "kind": "rss",
+    "listedAt": "https://muz-tv.ru/news/sergey-burunov-i-aleksandr-petrov-posetili-koncert-vani-dmitrienko-v-luzhnikah/",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Спорт Mail",
+    "site": "https://sportmail.ru/",
+    "url": "https://sportmail.ru/rss/",
+    "kind": "rss",
+    "listedAt": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9tS3NjT1JUZHJVQUdyU2pIZklLZHl0ZmJxendPVjBBRVlaRlRLUFZQdnBlOFM3Y0RUNm1BcXoyY2hRYmdBcHZ0Q2IyMEQzVmNVZU5kS2FXclA?oc=5",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Федерация бокса России",
+    "site": "https://rusboxing.ru/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Arusboxing.ru+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "listedAt": "https://rusboxing.ru/news/9197",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "ЦСКА",
+    "site": "https://cska.ru/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Acska.ru+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "listedAt": "https://cska.ru/club_news/tsska-regbi/224728/",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
+  },
+  {
+    "name": "Проспект Мира",
+    "site": "https://prmira.ru/",
+    "url": "https://news.google.com/rss/search?q=%D0%9B%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%B8+site%3Aprmira.ru+when%3A120d&hl=ru&gl=RU&ceid=RU%3Aru",
+    "kind": "google",
+    "listedAt": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNbWczblJHLVdlYTNQbTNEeG5jSlMyei1qbXE1cXR6VmIya3dGOV90UWlubG5yMTV3WWJ4aVM2NlRoOTdqR1JBZjVDa1hRSUQtczVxVlNmTGpybDJUSnNNZHdZaUNtajZQc1pLRDQ2dUlnV1VCZnZBSFlwQ3VzT2xoeHFEUjk1Y3dnQUJ3UzJSUFR1U0g2MGd2R0Q2NXRBWXpjM0NfTHZTRVJpdzV1NmVaOTRYWS1BTEJmUUlKV1dkY2x1UQ?oc=5",
+    "country": "RU",
+    "catalogueDate": "2026-12-29"
   }
 ]
