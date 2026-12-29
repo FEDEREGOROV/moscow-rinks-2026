@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T12:51:20Z",
+  "updatedAt": "2026-12-29T12:54:08Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -3069,7 +3069,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE80cVdKOGN2SEI0Vk1sNm1JNjkwcGJvWGFhR3dQOTIyNDl4eHJOUHowRXp1bGk0VWZibHVoSWdqS09TR3NkQkNlSTUwc2tCUTlS?oc=5",
           "date": "2026-12-24T13:40:08+03:00",
-          "source": "Официальный сайт Мэра Москвы",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "1f9170c831532b752e67",
           "title": "На мультимедийном катке «Лужники» пройдут творческие мастер-классы для детей и взрослых",
@@ -9921,7 +9921,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE80N3p1VDlWWDR2X2oyeXpaZlZsVWRuSUVCM2hMWnZ1VVpYbk9vWWRxbkk2eVVIMk5VZGx0UW9jOVpEdUU1UWRUd3dMeVJxVnEwOGhVV3pPZXQ4Z2U4dmY4bU5n?oc=5",
           "date": "2026-12-14T18:45:00+03:00",
-          "source": "N1 Media",
+          "source": "n1media.ru",
           "sentiment": "neutral",
           "id": "67f456d1a263b8fb57ce",
           "title": "Седокова, Водонаева, Азамасова и другие звёзды вышли на лёд: как прошло открытие катка «Лужники» - https://n1media.ru/",
@@ -21907,7 +21907,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9lT2RGSlVVMUhueFlGNm1KX2ZEd1VsV0lYV2Q5LS1fbUdadno0akNnVTJ1RHVxM0M1RHZZejlTcy1MMWRHeGFxZHFCcXNDYlFr?oc=5",
           "date": "2026-12-27T14:01:03+03:00",
-          "source": "Официальный сайт Мэра Москвы",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "d690290f1e5a29f8417d",
           "title": "На катке в Парке Горького можно встретить известных артистов и режиссеров / Новости города / Сайт Москвы",
@@ -36815,6 +36815,17 @@
           }
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNd3ZPTkowRTFCc3ByWU9MOWpZX19Ha0NScFFjbG1ETjd6cWZPZDR2bHlQX3dGOW43U0dNdTBqcHh2TjN6SnlUN3ZCUWlsM0p6YzVkTHUtZGIyV013TTFKWTBreFQwZ25oMXZ4aHFaZ0thQks5eWJnbl85SVBfZFpaVTFzSnE1TXJGZkpLR0xVVExJTlJad3VkRVE2ejNQYnFXZHhKRzJlZk9JZ0picnc?oc=5",
+          "date": "2026-12-05T08:35:23+03:00",
+          "source": "МосИнформ",
+          "sentiment": "neutral",
+          "id": "ed03ce041058744a66e2",
+          "title": "Сергей Собянин объявил об открытии легендарного катка в Парке Горького",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://xn--h1ahbddcoe3a.xn--p1ai"
+        },
+        {
           "url": "https://sportal.press/%d0%b2%d0%b5%d1%80%d0%bd%d1%83%d0%bb%d0%b8-%d1%82%d1%80%d0%b0%d0%b4%d0%b8%d1%86%d0%b8%d1%8e-%d1%81%d0%be%d0%b1%d1%8f%d0%bd%d0%b8%d0%bd-%d1%80%d0%b0%d1%81%d1%81%d0%ba%d0%b0%d0%b7%d0%b0%d0%bb-%d1%87/",
           "date": "2026-12-05T08:35:00+03:00",
           "source": "Спортал пресс",
@@ -37887,17 +37898,6 @@
             "views": 103,
             "reactions": 1
           }
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNd3ZPTkowRTFCc3ByWU9MOWpZX19Ha0NScFFjbG1ETjd6cWZPZDR2bHlQX3dGOW43U0dNdTBqcHh2TjN6SnlUN3ZCUWlsM0p6YzVkTHUtZGIyV013TTFKWTBreFQwZ25oMXZ4aHFaZ0thQks5eWJnbl85SVBfZFpaVTFzSnE1TXJGZkpLR0xVVExJTlJad3VkRVE2ejNQYnFXZHhKRzJlZk9JZ0picnc?oc=5",
-          "date": "2026-12-04T11:00:00+03:00",
-          "source": "МосИнформ",
-          "sentiment": "neutral",
-          "id": "ed03ce041058744a66e2",
-          "title": "Сергей Собянин объявил об открытии легендарного катка в Парке Горького",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://xn--h1ahbddcoe3a.xn--p1ai"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9VdVdpN1VYSzJaRVJJMlhQbFBGX0FDUmRIU3FTTk8wbjVDWHd0YVZZVkw0a1JJcHA5VFVwSTMyaDIzaHZiYjhSYnM2c1FoZmtuNmpKVA?oc=5",
@@ -40904,7 +40904,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1mZ1NVblBZWHl2T1Q1ZU1odTE0aFNkZGNScWczQzFVTzZQUUVPLUQxSnBadmc3TFJ5eWQwTklGV0VnMmlOTUFOZ2Jtd190Um5y?oc=5",
           "date": "2026-12-28T12:01:02+03:00",
-          "source": "Официальный сайт Мэра Москвы",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "6a57d65bc0f4248a81dd",
           "title": "Встреча Нового года и благотворительный день: какую программу подготовили для гостей катка на ВДНХ",
@@ -48275,7 +48275,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE92TmFOVUlYRG5NbEdkOUFUc0hvUXRVWXZiVEJlTm81bzNaMmFfaU40a3RGa2RqVXpKM0NZeWl3SkRjMHEzbnE4QVpUdTM3aFZs?oc=5",
           "date": "2026-12-11T11:00:00+03:00",
-          "source": "mos.ru",
+          "source": "Официальный сайт Мэра Москвы",
           "sentiment": "neutral",
           "id": "e67d92524e75aed640eb",
           "title": "Фестиваль «Всемирный день катания на коньках» пройдет на ВДНХ / Новости города / Сайт Москвы",
