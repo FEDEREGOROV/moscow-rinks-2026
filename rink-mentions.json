@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T16:54:15Z",
+  "updatedAt": "2026-12-29T19:06:37Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -3155,7 +3155,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE80cVdKOGN2SEI0Vk1sNm1JNjkwcGJvWGFhR3dQOTIyNDl4eHJOUHowRXp1bGk0VWZibHVoSWdqS09TR3NkQkNlSTUwc2tCUTlS?oc=5",
           "date": "2026-12-24T13:40:08+03:00",
-          "source": "mos.ru",
+          "source": "Официальный сайт Мэра Москвы",
           "sentiment": "neutral",
           "id": "1f9170c831532b752e67",
           "title": "На мультимедийном катке «Лужники» пройдут творческие мастер-классы для детей и взрослых",
@@ -8633,8 +8633,8 @@
         },
         {
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5PNGUtTm1yWGg0cDIteVNzQ3Buajl5V2NWeEZ5WjZQNHh0cDFrX0lTa1c0amxvRzhwRm1IaXl4TURQVnBnWXE2dmFkRl9GTnVG?oc=5",
-          "date": "2026-12-17T10:40:28+03:00",
-          "source": "Официальный сайт Мэра Москвы",
+          "date": "2026-12-17T11:00:00+03:00",
+          "source": "mos.ru",
           "sentiment": "neutral",
           "id": "cc67e7c4111011e08ea6",
           "title": "Встретить 2027-й под бой курантов москвичи смогут на катке олимпийского комплекса «Лужники»",
@@ -10007,7 +10007,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE80N3p1VDlWWDR2X2oyeXpaZlZsVWRuSUVCM2hMWnZ1VVpYbk9vWWRxbkk2eVVIMk5VZGx0UW9jOVpEdUU1UWRUd3dMeVJxVnEwOGhVV3pPZXQ4Z2U4dmY4bU5n?oc=5",
           "date": "2026-12-14T18:45:00+03:00",
-          "source": "N1 Media",
+          "source": "n1media.ru",
           "sentiment": "neutral",
           "id": "67f456d1a263b8fb57ce",
           "title": "Седокова, Водонаева, Азамасова и другие звёзды вышли на лёд: как прошло открытие катка «Лужники» - https://n1media.ru/",
@@ -20828,6 +20828,17 @@
     "gorky": {
       "news": [
         {
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5hM1l2RWNrNklVZjR0eDRDRkFGT0lNMm13Rll2ZE85MjlSRklzSjBzUjJVSU13NEs2ZlB0SjRjQ3ZtRHhod0hESzRJRzEyWWVwcG9XRlVsM3JXaV9lVnc?oc=5",
+          "date": "2026-12-29T20:38:27+03:00",
+          "source": "Узнай Москву",
+          "sentiment": "neutral",
+          "id": "1dade5a252c9f495afd6",
+          "title": "Каток в Парке Горького",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://um.mos.ru"
+        },
+        {
           "url": "https://t.me/gorkyparkmsk/15170",
           "date": "2026-12-29T16:04:43+03:00",
           "source": "Парк Горького · Telegram @gorkyparkmsk",
@@ -21612,17 +21623,6 @@
             "views": 1770,
             "reactions": 8
           }
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5hM1l2RWNrNklVZjR0eDRDRkFGT0lNMm13Rll2ZE85MjlSRklzSjBzUjJVSU13NEs2ZlB0SjRjQ3ZtRHhod0hESzRJRzEyWWVwcG9XRlVsM3JXaV9lVnc?oc=5",
-          "date": "2026-12-28T08:21:42+03:00",
-          "source": "Узнай Москву",
-          "sentiment": "neutral",
-          "id": "1dade5a252c9f495afd6",
-          "title": "Каток в Парке Горького",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://um.mos.ru"
         },
         {
           "url": "https://t.me/vkratce_msk/15757",
@@ -40738,7 +40738,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wZFI4a3dOR0N0MjZ1dXoyVVA2a1lEVVV0bWp2dWdxZWFOWnhNa1QxcHhoUFB1TS1ocWRDM1NuWQ?oc=5",
           "date": "2026-12-28T13:57:55+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "19ffc7d7cad475965945",
           "title": "Более 160 тыс. человек посетили каток ВДНХ с момента открытия",
@@ -48016,7 +48016,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "18564d585bef63801475",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
@@ -49978,7 +49978,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
           "date": "2026-12-09T15:36:46+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "9e92cfbb06cffe5c824b",
           "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
@@ -50568,7 +50568,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "b99b95654f14dab4f860",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
