@@ -1,8 +1,19 @@
 {
-  "updatedAt": "2026-12-30T16:46:06Z",
+  "updatedAt": "2026-12-30T16:53:14Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://max.ru/luzhniki_life/AaLHvPr2ZZA",
+          "date": "2026-12-30T19:16:20+03:00",
+          "source": "Лужники",
+          "sentiment": "neutral",
+          "id": "0d2a400b160376eddb4a",
+          "title": "Таким был наш 2026-й 😍 70-летие Лужников, большой футбол и громкие концерты, юбилейные выставки и фестиваль видеомэппинга «Сила в месте», жаркие матчи на летних кортах, зимние вечера на катке и многое-многое другое Спаси…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/luzhniki_life/"
+        },
         {
           "url": "https://www.instagram.com/p/Dhk987NAz6V/",
           "date": "2026-12-30T18:55:42+03:00",
@@ -43778,6 +43789,17 @@
           "platform": "sites",
           "via": "Новости Mail RSS",
           "sourceUrl": "https://news.mail.ru/"
+        },
+        {
+          "url": "https://max.ru/id7735128049_gos/AaK8EbzNCpk",
+          "date": "2026-12-28T12:53:28+03:00",
+          "source": "Политехнический колледж №50",
+          "sentiment": "positive",
+          "id": "62f9b96678bb12e213b6",
+          "title": "🎁 Подготовили подарки для вас заранее 🔹5 пар комбо-билетов от ВДНХ на каток и выставку «Искусство сцены. Академическая живопись»; 🔹Детская футболка, конструктор и пенал от «Московского образования»; 🔹Новогодние открытки,…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/id7735128049_gos/"
         },
         {
           "url": "https://t.me/mostransKMT/12458",
