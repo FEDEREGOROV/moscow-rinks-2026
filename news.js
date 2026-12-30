@@ -58,7 +58,7 @@
     search: byId('health-search'), platform: byId('health-platform'), status: byId('health-status'),
     list: byId('news-health-list'), count: byId('news-health-summary'), more: byId('health-more'),
     overview: byId('health-overview'), problems: byId('health-problems'), reasons: byId('health-reasons'),
-    refreshStatus: byId('health-refresh-status')
+    refreshStatus: byId('health-refresh-status'), download: byId('health-export'), exportStatus: byId('health-export-status')
   };
   const panels = [...document.querySelectorAll('[data-news-view]')];
   const sourceLinks = [...document.querySelectorAll('[data-news-source-view]')];
@@ -128,6 +128,8 @@
   let instagramTone = '';
   let sources = [];
   let healthOverviewSources;
+  let healthExportRows = [];
+  let exportingHealth = false;
   let publishers = [];
   let lastSnapshotAt = null;
   let lastSnapshot = null;
@@ -985,6 +987,8 @@
     const order = {failed: 0, deferred: 1, ok: 2};
     rows.sort((a, b) => order[a.status] - order[b.status]
       || recent(b.checkedAt) - recent(a.checkedAt) || collator.compare(a.name, b.name));
+    healthExportRows = rows;
+    health.download.disabled = exportingHealth || !rows.length;
     const displayed = rows.slice(0, limits.check);
     health.list.replaceChildren(...displayed.map(source => {
       const row = element('li', `news-health-row is-${source.status}`);
@@ -1015,6 +1019,43 @@
       : `Выгрузка от ${formatDate(lastSnapshotAt)}`;
     byId('health-empty').hidden = rows.length > 0;
     health.more.hidden = rows.length <= displayed.length;
+  }
+
+  async function downloadHealthSources() {
+    const rows = healthExportRows;
+    if (exportingHealth || !rows.length) return;
+    const exportedDay = dayKey(lastSnapshotAt);
+    exportingHealth = true;
+    health.download.disabled = true;
+    health.exportStatus.textContent = 'Готовим Excel…';
+    try {
+      const {makeSourcesWorkbook} = await import('./news-sources-excel.mjs?v=1');
+      const labels = {ok: 'Доступен', deferred: 'Проверка отложена', failed: 'Недоступен'};
+      const platforms = new Map([...health.platform.options].map(option => [option.value, option.textContent]));
+      const file = await makeSourcesWorkbook(rows, source => {
+        const checkedAt = source.status === 'deferred' ? source.lastAttemptedAt : source.checkedAt;
+        return [
+          publisherName(source), platforms.get(source.type) || source.type, source.site || source.url,
+          labels[source.status], source.ok ? source.count ?? 0 : null, checkedAt ? formatDate(checkedAt) : '',
+          source.lastPublishedAt ? formatDate(source.lastPublishedAt) : '',
+          source.ok ? '' : healthFailureReason(source, source.status)
+        ];
+      });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Источники новостей ${exportedDay}.xlsx`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 20000);
+      health.exportStatus.textContent = `Строк в файле · ${number.format(rows.length)}`;
+    } catch {
+      health.exportStatus.textContent = 'Не удалось создать файл. Попробуйте ещё раз.';
+    } finally {
+      exportingHealth = false;
+      health.download.disabled = !healthExportRows.length;
+    }
   }
 
   function statsDescription(day, counts) {
@@ -1640,6 +1681,7 @@
   }
   watchFilters([media.search, media.format, media.sort], 'media');
   watchFilters([health.search, health.platform, health.status], 'check');
+  health.download.addEventListener('click', downloadHealthSources);
   health.overview.addEventListener('click', event => {
     const button = event.target.closest('.news-health-platform');
     if (!button || health.platform.value === button.value) return;

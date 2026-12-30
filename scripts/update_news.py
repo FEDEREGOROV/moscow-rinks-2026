@@ -30,6 +30,7 @@ from pathlib import Path
 from statistics import median
 from functools import lru_cache
 from threading import Event, Lock
+from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 
 if __package__:
@@ -137,6 +138,7 @@ GOOGLE_QUERIES = (
 )
 NON_NEWS_HOSTS = {"kudamoscow.ru"}
 COLLECTION_WINDOW_SECONDS = 150 * 60
+OVERNIGHT_COLLECTION_WINDOW_SECONDS = 300 * 60
 INCREMENTAL_WINDOW_SECONDS = 35 * 60
 TELEGRAM_OVERLAP = timedelta(hours=6)
 OFFICIAL_SITEMAPS = (
@@ -1174,14 +1176,25 @@ def filter_snapshot_sources(snapshot: dict) -> dict:
     }
 
 
+def collection_windows(now: datetime, platform: str, incremental: bool) -> tuple[int, int]:
+    if incremental:
+        return INCREMENTAL_WINDOW_SECONDS, 30 * 60
+    if platform:
+        return COLLECTION_WINDOW_SECONDS, COLLECTION_WINDOW_SECONDS
+    if not 6 <= now.astimezone(ZoneInfo("Europe/Moscow")).hour < 19:
+        return OVERNIGHT_COLLECTION_WINDOW_SECONDS, OVERNIGHT_COLLECTION_WINDOW_SECONDS
+    return COLLECTION_WINDOW_SECONDS, 120 * 60
+
+
 def collect(
     now: datetime, existing: dict, platform: str = "", source_url: str = "",
     *, incremental: bool = False, on_batch=None,
 ) -> tuple[dict[str, list[dict]], list[dict]]:
     selected = select_sources(platform, source_url)
     started = time.monotonic()
-    deadline = started + (INCREMENTAL_WINDOW_SECONDS if incremental else COLLECTION_WINDOW_SECONDS)
-    max_deadline = min(deadline, started + (30 if incremental else 120) * 60) if not platform else deadline
+    window, max_window = collection_windows(now, platform, incremental)
+    deadline = started + window
+    max_deadline = min(deadline, started + max_window)
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
     feeds: dict[str, list[dict]] = {name: [] for name in FEED_NAMES}
     known_urls = {

@@ -223,6 +223,14 @@ class NewsFeedTest(unittest.TestCase):
         self.assertGreaterEqual(fetch.call_count, 1)
         self.assertTrue(all(source["deferred"] and not source["ok"] for source in statuses))
 
+    def test_only_overnight_full_scans_have_the_extended_window(self):
+        night = datetime(2026, 12, 10, 16, tzinfo=timezone.utc)
+        morning = datetime(2026, 12, 11, 3, tzinfo=timezone.utc)
+        self.assertEqual(news.collection_windows(night, "", False), (300 * 60, 300 * 60))
+        self.assertEqual(news.collection_windows(morning, "", False), (150 * 60, 120 * 60))
+        self.assertEqual(news.collection_windows(night, "max", False), (150 * 60, 150 * 60))
+        self.assertEqual(news.collection_windows(night, "", True), (35 * 60, 30 * 60))
+
     def test_collection_deadline_defers_sources_across_platforms(self):
         portal = ("Портал", "https://example.ru/", "https://example.ru/sitemap.xml")
         feed = ("СМИ", "https://news.example.ru/", "https://news.example.ru/feed", "rss")
@@ -235,7 +243,7 @@ class NewsFeedTest(unittest.TestCase):
             patch.object(news, "fetch") as fetch,
             patch.object(news, "fetch_instagram_embed") as fetch_instagram,
         ):
-            feeds, statuses = news.collect(datetime.now(timezone.utc), {})
+            feeds, statuses = news.collect(datetime(2026, 12, 10, 9, tzinfo=timezone.utc), {})
 
         self.assertEqual(len(statuses), 6)
         self.assertTrue(all(source["deferred"] and not source["ok"] for source in statuses))
@@ -485,7 +493,7 @@ class NewsFeedTest(unittest.TestCase):
         self.assertEqual(status["url"], source[2])
 
     def test_instagram_timeout_marks_unattempted_sources_as_deferred(self):
-        now = datetime(2026, 12, 10, tzinfo=timezone.utc)
+        now = datetime(2026, 12, 10, 3, tzinfo=timezone.utc)
         with (
             patch.multiple(news, PUBLISHER_FEEDS=(), ADDITIONAL_PUBLISHERS=(), GOOGLE_QUERIES=(),
                            TELEGRAM_CHANNELS=(), VK_COMMUNITIES=(), INSTAGRAM_PROFILES=(("Аккаунт", "account"),),

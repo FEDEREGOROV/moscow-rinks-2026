@@ -12,10 +12,10 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="rink-sections.css?v=1">
   <script src="rink-sections.js?v=2" defer></script>
-  <script src="news.js?v=expanded-catalogues" defer></script>
+  <script src="news.js?v=sources-excel" defer></script>
   <script src="instagram-search-log.js?v=3" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
-  <link rel="stylesheet" href="news.css?v=41">
+  <link rel="stylesheet" href="news.css?v=42">
 </head>
 <body data-news-feed="luzhniki">
   <a class="skip" href="#news-content">К новостям</a>
@@ -369,7 +369,7 @@
           <div class="news-filters news-filters-compact">
             <label class="news-search">Поиск<input id="health-search" type="search" placeholder="Найти источник"></label>
             <label>Площадка<select id="health-platform">
-              <option value="all">Все площадки</option><option>Telegram</option><option>VK</option><option>Instagram</option><option value="СМИ / RSS">СМИ и сайты</option>
+              <option value="all">Все площадки</option><option>Telegram</option><option>VK</option><option>MAX</option><option>Instagram</option><option value="СМИ / RSS">СМИ и сайты</option>
               <option value="Официальный сайт">Официальные сайты</option><option value="Google News">Запросы Google News</option>
             </select></label>
             <label>Доступность<select id="health-status">
@@ -377,8 +377,12 @@
             </select></label>
           </div>
         </div>
-        <div class="news-results-bar">
+        <div class="news-results-bar news-health-results">
           <p id="news-health-summary" aria-live="polite"></p>
+          <div class="news-health-export-actions">
+            <p id="health-export-status" role="status"></p>
+            <button id="health-export" class="news-button" type="button" disabled>Выгрузить Excel</button>
+          </div>
         </div>
         <details id="health-problems" class="news-health-problems" hidden>
           <summary>Причины ошибок и задержек</summary>
