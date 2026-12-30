@@ -3,7 +3,10 @@ set -euo pipefail
 
 message=$1
 shift
-git add .news-store/news.sqlite3 news-data.json "$@"
+git add .news-store/news.sqlite3.gz news-data.json "$@"
+if git ls-files --error-unmatch .news-store/news.sqlite3 >/dev/null 2>&1; then
+  git rm -- .news-store/news.sqlite3
+fi
 if [[ -f news-data-sources.json ]]; then
   git add news-data-sources.json
 fi
@@ -28,7 +31,7 @@ git commit -m "$message"
 
 for attempt in 1 2 3; do
   git fetch origin main
-  if ! git diff --quiet HEAD^ FETCH_HEAD -- .news-store/news.sqlite3 .news-store/instagram-discovery.json news-data.json news-data-sources.json news-version.json instagram-search-log.json instagram-mentions.json rink-mentions.json dashboard-news.json max-channel-catalogue.json 'news-*-sources.json'; then
+  if ! git diff --quiet HEAD^ FETCH_HEAD -- .news-store/news.sqlite3 .news-store/news.sqlite3.gz .news-store/instagram-discovery.json news-data.json news-data-sources.json news-version.json instagram-search-log.json instagram-mentions.json rink-mentions.json dashboard-news.json max-channel-catalogue.json 'news-*-sources.json'; then
     echo 'News data or the source catalogue changed after the scan started.'
     exit 1
   fi

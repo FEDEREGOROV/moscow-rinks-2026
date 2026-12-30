@@ -47,7 +47,7 @@ else:
 
 
 OUTPUT = Path(__file__).resolve().parents[1] / "news-data.json"
-DATABASE = OUTPUT.parent / ".news-store" / "news.sqlite3"
+DATABASE = OUTPUT.parent / ".news-store" / "news.sqlite3.gz"
 GOOGLE_RSS = "https://news.google.com/rss/search"
 RINK_WORD = re.compile(
     r"\b(?:кат(?:ок|ка|ку|ке|ки|ков|кам|ками|ках|ком)|"

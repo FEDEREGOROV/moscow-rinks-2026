@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import os
 import sqlite3
 import zlib
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
+from shutil import copyfileobj
 from tempfile import TemporaryDirectory
 
 
@@ -81,6 +83,20 @@ def open_readonly(path: Path) -> sqlite3.Connection:
     return connection
 
 
+@contextmanager
+def snapshot_database(database: Path):
+    if database.suffix != ".gz":
+        yield database
+    elif not database.exists():
+        yield database.with_suffix("")
+    else:
+        with TemporaryDirectory() as directory:
+            uncompressed = Path(directory) / database.stem
+            with gzip.open(database, "rb") as source, uncompressed.open("wb") as target:
+                copyfileobj(source, target)
+            yield uncompressed
+
+
 def read_snapshot(connection: sqlite3.Connection) -> dict:
     version = connection.execute("PRAGMA user_version").fetchone()[0]
     updated = connection.execute("SELECT MAX(started_at) FROM collection_run").fetchone()[0]
@@ -127,9 +143,10 @@ def read_snapshot(connection: sqlite3.Connection) -> dict:
 
 
 def load_snapshot(database: Path, export: Path) -> dict:
-    if database.exists():
-        with closing(open_readonly(database)) as connection:
-            return read_snapshot(connection)
+    with snapshot_database(database) as readable:
+        if readable.exists():
+            with closing(open_readonly(readable)) as connection:
+                return read_snapshot(connection)
     if export.exists():
         snapshot = json.loads(export.read_text(encoding="utf-8"))
         sources = export.with_name(export.stem + "-sources.json")
@@ -203,14 +220,15 @@ def save_snapshot(database: Path, export: Path, snapshot: dict, finished_at: str
     database.parent.mkdir(parents=True, exist_ok=True)
     source_export = export.with_name(export.stem + "-sources.json")
     with TemporaryDirectory(dir=database.parent) as directory:
-        staged_database = Path(directory) / database.name
+        staged_database = Path(directory) / (database.stem if database.suffix == ".gz" else database.name)
         staged_export = Path(directory) / export.name
         staged_sources = Path(directory) / source_export.name
         with closing(sqlite3.connect(staged_database)) as connection:
             connection.execute("PRAGMA foreign_keys = ON")
-            if database.exists():
-                with closing(open_readonly(database)) as previous:
-                    previous.backup(connection)
+            with snapshot_database(database) as readable:
+                if readable.exists():
+                    with closing(open_readonly(readable)) as previous:
+                        previous.backup(connection)
             if connection.execute("PRAGMA user_version").fetchone()[0] == 2:
                 connection.execute("ALTER TABLE instagram_video RENAME TO instagram_caption")
             connection.executescript(SCHEMA)
@@ -230,6 +248,12 @@ def save_snapshot(database: Path, export: Path, snapshot: dict, finished_at: str
                                           encoding="utf-8")
                 data["sourcesFile"] = source_export.name
             staged_export.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        if database.suffix == ".gz":
+            compressed = staged_database.with_suffix(staged_database.suffix + ".gz")
+            with staged_database.open("rb") as source, compressed.open("wb") as target:
+                with gzip.GzipFile(filename="", fileobj=target, mode="wb", compresslevel=5, mtime=0) as archive:
+                    copyfileobj(source, archive)
+            staged_database = compressed
         os.replace(staged_database, database)
         if split_sources:
             os.replace(staged_sources, source_export)

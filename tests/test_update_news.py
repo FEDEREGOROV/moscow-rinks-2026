@@ -407,6 +407,25 @@ class NewsFeedTest(unittest.TestCase):
             with news_store.open_readonly(db) as connection:
                 self.assertEqual(connection.execute("SELECT typeof(title) FROM publication").fetchone()[0], "blob")
 
+    def test_compressed_snapshot_migrates_existing_database(self):
+        first = "2026-12-27T09:00:00Z"
+        second = "2026-12-28T09:00:00Z"
+        source = {"url": "https://t.me/s/feed", "name": "Новости", "type": "Telegram",
+                  "checkedAt": first, "ok": True, "count": 1}
+        snapshot = {"schemaVersion": 1, "updatedAt": first, "feeds": {"rinks": []}, "sources": [source]}
+        with TemporaryDirectory() as directory:
+            legacy = Path(directory) / "news.sqlite3"
+            compressed = legacy.with_suffix(".sqlite3.gz")
+            export = Path(directory) / "news-data.json"
+            news_store.save_snapshot(legacy, export, snapshot, first, split_sources=True)
+            self.assertEqual(news_store.load_snapshot(compressed, export), snapshot)
+
+            updated = {**snapshot, "updatedAt": second}
+            news_store.save_snapshot(compressed, export, updated, second, split_sources=True)
+            self.assertEqual(news_store.load_snapshot(compressed, export), updated)
+            with news_store.snapshot_database(compressed) as readable, news_store.open_readonly(readable) as connection:
+                self.assertEqual(connection.execute("SELECT COUNT(*) FROM collection_run").fetchone(), (2,))
+
     def test_removed_publishers_do_not_return_from_archive_or_search(self):
         accepted = {"sourceUrl": "https://www.example.ru/", "title": "Каток открыт"}
         removed = {"sourceUrl": "https://removed.example/", "title": "Каток открыт"}
