@@ -20582,15 +20582,46 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-30T17:06:53+00:00"
+      "checkedAt": "2026-12-30T21:45:56+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 18338,
-    "checkedAt": "2026-12-30T17:06:53+00:00",
-    "change": 2
+    "reviewCount": 18339,
+    "checkedAt": "2026-12-30T21:45:56+00:00",
+    "change": 1
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-30T21:45:56+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "schedule",
+        "checkedAt": "2026-12-30T21:45:56+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 18339,
+        "checkedAt": "2026-12-30T21:45:57+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-30T21:46:21+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

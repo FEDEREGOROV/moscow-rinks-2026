@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "EiprSaA3dHft2GZ-0qCAUBrIyuHiOxn",
+      "rating": 1,
+      "date": "2026-12-30T20:03:50.475000+00:00",
+      "author": "Панголин",
+      "text": "Был 29.12.2026\nВместо наших любимых новогодних песен на катке играет музыка, созданная нейросетью. Часто звучит реклама, которая там еще и повсюду. Это очень омрачает времяпрепровождение у вас.",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "4CcDc9NdttiL8dDEvhSxo18xgNO_G2UHX",
       "rating": 5,
       "date": "2026-12-30T07:08:04.213000+00:00",
@@ -1096,24 +1105,6 @@
       "date": "2026-12-02T19:26:14.166000+00:00",
       "author": "Irina",
       "text": "Лёд хорошего качества, людей не много, музыка приятная. Красота! Спасибо!",
-      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
-    },
-    {
-      "provider": "yandex",
-      "review_id": "St6I7tpieIvLnFnNbd0ziPVNVew3PmOsS",
-      "rating": 5,
-      "date": "2026-12-01T16:59:33.380000+00:00",
-      "author": "ари",
-      "text": "Администратор,Андрей,очень вежливый и добрый человек, помог нам во всем разобраться и все четко объяснил, катком осталась очень довольна🙂",
-      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
-    },
-    {
-      "provider": "yandex",
-      "review_id": "nftQkLUb4mZxQWNvpLUWS0elinyfBw",
-      "rating": 5,
-      "date": "2026-12-01T16:58:56.328000+00:00",
-      "author": "Gunay",
-      "text": "Ставлю 5 звезд администратору Андрею, оперативно решил вопрос",
       "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
     },
     {
@@ -3324,24 +3315,58 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-30T17:06:24+00:00"
+      "checkedAt": "2026-12-30T21:45:30+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-30T17:06:34+00:00"
+      "checkedAt": "2026-12-30T21:45:33+00:00"
     },
     "afisha": {
-      "checkedAt": "2026-12-29T21:59:18+00:00"
+      "checkedAt": "2026-12-30T21:45:34+00:00"
     },
     "otzovik": {
       "checkedAt": "2026-12-28T17:06:59+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 8067,
-    "checkedAt": "2026-12-30T17:06:34+00:00",
-    "change": 3
+    "reviewCount": 8068,
+    "checkedAt": "2026-12-30T21:45:33+00:00",
+    "change": 1
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-30T21:45:30+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 6,
+        "added": 0,
+        "checkedAt": "2026-12-30T21:45:33+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 8068,
+        "checkedAt": "2026-12-30T21:45:34+00:00"
+      },
+      {
+        "source": "afisha",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "total": 0,
+        "checkedAt": "2026-12-30T21:45:36+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
