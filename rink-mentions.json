@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T16:44:42Z",
+  "updatedAt": "2026-12-30T16:46:06Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -21613,6 +21613,17 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://aif.ru/society/people/nado-videt-sestry-bekrickie-sozdali-skazochnye-kostyumy-dlya-parka-gorkogo",
+          "date": "2026-12-30T19:22:11+03:00",
+          "source": "Аргументы и факты",
+          "sentiment": "neutral",
+          "id": "adbd81d62a1ae68a315b",
+          "title": "Надо видеть! Сестры Бекрицкие создали сказочные костюмы для Парка Горького",
+          "platform": "sites",
+          "via": "Аргументы и факты RSS",
+          "sourceUrl": "https://aif.ru/"
+        },
         {
           "url": "https://vk.ru/wall-85351689_123730",
           "date": "2026-12-30T19:01:31+03:00",
