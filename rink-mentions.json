@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T14:43:32Z",
+  "updatedAt": "2026-12-30T14:44:27Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -11159,7 +11159,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE80N3p1VDlWWDR2X2oyeXpaZlZsVWRuSUVCM2hMWnZ1VVpYbk9vWWRxbkk2eVVIMk5VZGx0UW9jOVpEdUU1UWRUd3dMeVJxVnEwOGhVV3pPZXQ4Z2U4dmY4bU5n?oc=5",
           "date": "2026-12-14T11:00:00+03:00",
-          "source": "n1media.ru",
+          "source": "N1 Media",
           "sentiment": "neutral",
           "id": "67f456d1a263b8fb57ce",
           "title": "Седокова, Водонаева, Азамасова и другие звёзды вышли на лёд: как прошло открытие катка «Лужники» - https://n1media.ru/",
@@ -21324,15 +21324,15 @@
           "sourceUrl": "https://ren.tv/"
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE56YnBrTExUNDFLQXFSQkxMSTZ0NWJKczBITDQ5dktCckVfUVN5WmdFbTRYaFh2THZKUEwtQmcxZDFkVzVpbERTdzIydDlHYkpiZEZ1Z1pGQlNzX1NnQ0dMcA?oc=5",
+          "url": "https://msk1.ru/text/incidents/2026/12/30/76871075/",
           "date": "2026-12-30T14:00:00+03:00",
-          "source": "MSK1.RU",
+          "source": "Москва онлайн",
           "sentiment": "negative",
           "id": "4fd59b5d6e256a310020",
           "title": "Ограждение снесло ветром: в Москве на катке в Парке Горького пострадала 41-летняя посетительница",
           "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://msk1.ru"
+          "via": "Москва онлайн RSS",
+          "sourceUrl": "https://msk1.ru/"
         },
         {
           "url": "https://t.me/prospectver/178212",
@@ -21363,6 +21363,17 @@
             "views": 123,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://ura.news/news/1053157744",
+          "date": "2026-12-30T13:31:21+03:00",
+          "source": "Российское информационное агентство URA.RU",
+          "sentiment": "negative",
+          "id": "25e79bc3bd303a905878",
+          "title": "Навес катка рухнул на женщину в московском парке",
+          "platform": "sites",
+          "via": "Российское информационное агентство URA.RU RSS",
+          "sourceUrl": "https://ura.news/"
         },
         {
           "url": "https://t.me/maximum_news/1889",
@@ -42539,7 +42550,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wZFI4a3dOR0N0MjZ1dXoyVVA2a1lEVVV0bWp2dWdxZWFOWnhNa1QxcHhoUFB1TS1ocWRDM1NuWQ?oc=5",
           "date": "2026-12-28T13:57:55+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "19ffc7d7cad475965945",
           "title": "Более 160 тыс. человек посетили каток ВДНХ с момента открытия",
@@ -50304,7 +50315,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "18564d585bef63801475",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
@@ -52281,7 +52292,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
           "date": "2026-12-09T15:36:46+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "9e92cfbb06cffe5c824b",
           "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
@@ -52886,7 +52897,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "b99b95654f14dab4f860",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
@@ -56585,6 +56596,17 @@
             "views": 38,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQQW9ibFAxWEQ1M0RXZkJzVl96dUtMV3djSkFaT3NtakxORERvT0ZvTWUxZnFPeGJoRmxqWTgyQTYxTXZOWUU3QUxSbXk5ZVBrc3A0SE5Db081ZlZXc0lzVTB1UjJ5QnBZeTlZOG9fVGxGWHQyZ0xLMG12aUI3Q0c3aWhfbFUzZHRhb3RCalVzS0daaWR1LVpBLXVjdUNwYlZoRzRKNGNBbHZQcVJNaXlPdmN1bTVGU012cE5FcTVBYzNLV3NqdWJMNGc0MVgwMUlQM0FNajBUVW02MVhXMjNUYVlfMF9tYVJMaEhXMlBJOGJiNW1XQ3lYX1RuUndscEZSeFI0?oc=5",
+          "date": "2026-12-30T13:58:17+03:00",
+          "source": "Матч ТВ",
+          "sentiment": "neutral",
+          "id": "f7c1a51cc048a7c571f6",
+          "title": "Куснирович: «На Красной площади стоит каток. Если он будет носить имя Татьяны Анатольевны Тарасовой, это будет уместно»",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://matchtv.ru"
         },
         {
           "url": "https://t.me/wowhausarchitecture/2047",
