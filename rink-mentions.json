@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T15:23:10Z",
+  "updatedAt": "2026-12-30T15:41:28Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -13,6 +13,17 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/luzhniki_life/"
+        },
+        {
+          "url": "https://szaopressa.ru/v-moskve-obnovili-103-katka-i-pochti-dve-tysyachi-dvorov/",
+          "date": "2026-12-30T16:32:45+03:00",
+          "source": "Москва. Северо-Запад",
+          "sentiment": "neutral",
+          "id": "1cf6647124ba3588ab93",
+          "title": "В Москве обновили 103 катка и почти две тысячи дворов",
+          "platform": "sites",
+          "via": "Москва. Северо-Запад RSS",
+          "sourceUrl": "https://szaopressa.ru/"
         },
         {
           "url": "https://www.instagram.com/p/Dhkv21qAIys/",
@@ -21360,6 +21371,50 @@
     "gorky": {
       "news": [
         {
+          "url": "https://radio1.ru/news/proisshestviya/podrostok-iz-saranska-poluchil-7-let-kolonii-za-napadenie-na-16-letnyuyu-devushku/",
+          "date": "2026-12-30T16:31:16+03:00",
+          "source": "Радио 1",
+          "sentiment": "neutral",
+          "id": "1871773e2d1595e8229f",
+          "title": "Подросток из Саранска получил 7 лет колонии за нападение на 16-летнюю девушку",
+          "platform": "sites",
+          "via": "Радио 1 RSS",
+          "sourceUrl": "https://radio1.ru/"
+        },
+        {
+          "url": "https://radio1.ru/news/proisshestviya/v-magadane-feierverk-podzhyog-stenu-pyatietazhki/",
+          "date": "2026-12-30T16:09:14+03:00",
+          "source": "Радио 1",
+          "sentiment": "negative",
+          "id": "ecc1e2c607751f1679b1",
+          "title": "В Магадане фейерверк поджёг стену пятиэтажки",
+          "platform": "sites",
+          "via": "Радио 1 RSS",
+          "sourceUrl": "https://radio1.ru/"
+        },
+        {
+          "url": "https://radio1.ru/news/proisshestviya/moskvich-lishilsya-150-tis-rublei-posle-togo-kak-pomog-neznakomke-s-dvumya-detmi/",
+          "date": "2026-12-30T16:03:38+03:00",
+          "source": "Радио 1",
+          "sentiment": "negative",
+          "id": "6645fe1c3a1cbcd0845e",
+          "title": "Москвич лишился 150 тыс. рублей после того, как помог незнакомке с двумя детьми",
+          "platform": "sites",
+          "via": "Радио 1 RSS",
+          "sourceUrl": "https://radio1.ru/"
+        },
+        {
+          "url": "https://news.rambler.ru/incidents/57695355-ograzhdenie-ledovogo-katka-v-moskovskom-parke-gorkogo-ruhnulo-na-zhenschinu/",
+          "date": "2026-12-30T15:31:44+03:00",
+          "source": "news.rambler.ru",
+          "sentiment": "neutral",
+          "id": "920b968b01b34a50ab6d",
+          "title": "Ограждение ледового катка в московском парке Горького рухнуло на женщину",
+          "platform": "sites",
+          "via": "news.rambler.ru RSS",
+          "sourceUrl": "https://news.rambler.ru/"
+        },
+        {
           "url": "https://t.me/ulizabalabanova/39515",
           "date": "2026-12-30T15:27:01+03:00",
           "source": "ulizabalabanova · Telegram @ulizabalabanova",
@@ -21373,6 +21428,50 @@
             "views": 140,
             "reactions": 2
           }
+        },
+        {
+          "url": "https://radio1.ru/news/proisshestviya/zhenschina-ugovorila-11-letnego-malchika-utopit-dvuhletnego-rebyonka-za-shokolad/",
+          "date": "2026-12-30T15:01:48+03:00",
+          "source": "Радио 1",
+          "sentiment": "negative",
+          "id": "36c2bfefb44d67b058d8",
+          "title": "Женщина уговорила 11-летнего мальчика утопить двухлетнего ребёнка за шоколад",
+          "platform": "sites",
+          "via": "Радио 1 RSS",
+          "sourceUrl": "https://radio1.ru/"
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3581419",
+          "date": "2026-12-30T15:01:44+03:00",
+          "source": "Агентство «Москва»: культура",
+          "sentiment": "positive",
+          "id": "4110d2ad8dd345b944af",
+          "title": "Концерты и флешмоб пройдут в парках Москвы в новогоднюю ночь",
+          "platform": "sites",
+          "via": "Агентство «Москва»: культура RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://krasnodar-news.net/incident/2026/12/30/851979.html",
+          "date": "2026-12-30T14:53:52+03:00",
+          "source": "Новости Краснодара",
+          "sentiment": "negative",
+          "id": "09f79b0fbfd8e1a7f60f",
+          "title": "На женщину упало ограждение ледового катка в парке Горького в Москве",
+          "platform": "sites",
+          "via": "Новости Краснодара RSS",
+          "sourceUrl": "https://krasnodar-news.net/"
+        },
+        {
+          "url": "https://radio1.ru/news/proisshestviya/zhiteli-chukotki-ostalis-bez-produktov-k-novomu-godu-iz-za-polomki-samolyota/",
+          "date": "2026-12-30T14:46:34+03:00",
+          "source": "Радио 1",
+          "sentiment": "negative",
+          "id": "dd176c93fcd5a73823d8",
+          "title": "Жители Чукотки остались без продуктов к Новому году из-за поломки самолёта",
+          "platform": "sites",
+          "via": "Радио 1 RSS",
+          "sourceUrl": "https://radio1.ru/"
         },
         {
           "url": "https://censury.net/regions/34985-v-parke-gorkogo-v-moskve-na-zhenshchinu-upala-chast-navesa-u-katka-b498ee.html",
@@ -21408,6 +21507,17 @@
           "sourceUrl": "https://msk1.ru/"
         },
         {
+          "url": "https://www.5-tv.ru/news/5102149/nevyderzala-vetra-vparke-gorkogo-vmoskve-nazensinu-upala-cast-navesa-nakatke/",
+          "date": "2026-12-30T13:57:00+03:00",
+          "source": "Пятый канал",
+          "sentiment": "neutral",
+          "id": "65b609db24cadc17ce9b",
+          "title": "Не выдержала ветра: в Парке Горького в Москве на женщину упала часть навеса на катке",
+          "platform": "sites",
+          "via": "Карта новостей",
+          "sourceUrl": "https://www.5-tv.ru/"
+        },
+        {
           "url": "https://t.me/prospectver/178212",
           "date": "2026-12-30T13:46:53+03:00",
           "source": "prospectver · Telegram @prospectver",
@@ -21421,6 +21531,17 @@
             "views": 28,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://radio1.ru/news/proisshestviya/v-moskve-chast-navesa-katka-upala-na-zhenschinu-v-parke-gorkogo/",
+          "date": "2026-12-30T13:39:32+03:00",
+          "source": "Радио 1",
+          "sentiment": "negative",
+          "id": "1d302433bf472a374ac0",
+          "title": "В Москве часть навеса катка упала на женщину в парке Горького",
+          "platform": "sites",
+          "via": "Радио 1 RSS",
+          "sourceUrl": "https://radio1.ru/"
         },
         {
           "url": "https://t.me/zamoskvorechie_news/8229",
@@ -41068,6 +41189,39 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://www.ok-magazine.ru/stars/report/594081-dorozhnoe-radio-prazdnik",
+          "date": "2026-12-30T14:30:14+03:00",
+          "source": "Сайт \"Русского издания журнала ОК!\" www.ok-magazine.ru",
+          "sentiment": "neutral",
+          "id": "4d9a840fc1a9fea62403",
+          "title": "«Дорожное радио» провело большой семейный праздник",
+          "platform": "sites",
+          "via": "Сайт \"Русского издания журнала ОК!\" www.ok-magazine.ru RSS",
+          "sourceUrl": "https://www.ok-magazine.ru/"
+        },
+        {
+          "url": "https://gazeta-alekseevsky.ru/novogodnie-kanikuly-na-vdnh-ot-master-klassov-do-ledovyh-shou/",
+          "date": "2026-12-30T14:24:09+03:00",
+          "source": "Алексеевский Вестник",
+          "sentiment": "neutral",
+          "id": "1cdd04422d3ce560cadb",
+          "title": "Новогодние каникулы на ВДНХ: от мастер-классов до ледовых шоу",
+          "platform": "sites",
+          "via": "Алексеевский Вестник RSS",
+          "sourceUrl": "https://gazeta-alekseevsky.ru/"
+        },
+        {
+          "url": "https://gazeta-ostankino.ru/novogodnie-kanikuly-na-vdnh-master-klassy-spektakli-i-ledovye-shou/",
+          "date": "2026-12-30T14:20:22+03:00",
+          "source": "Останкинские Ведомости",
+          "sentiment": "neutral",
+          "id": "9352c3aa31f4042d3201",
+          "title": "Новогодние каникулы на ВДНХ: мастер-классы, спектакли и ледовые шоу",
+          "platform": "sites",
+          "via": "Останкинские Ведомости RSS",
+          "sourceUrl": "https://gazeta-ostankino.ru/"
+        },
+        {
           "url": "https://vk.ru/wall-18517041_139236",
           "date": "2026-12-30T14:00:40+03:00",
           "source": "ВДНХ · VK @vdnh",
@@ -56650,6 +56804,17 @@
           }
         },
         {
+          "url": "https://mirtesen.ru/pad/43375601577",
+          "date": "2026-12-30T16:03:17+03:00",
+          "source": "Новости России и мира",
+          "sentiment": "neutral",
+          "id": "d6ad1ff98a73bf674dec",
+          "title": "На «Охотном Ряду» и «Театральной» ограничат работу выходов с 31 декабря",
+          "platform": "sites",
+          "via": "Новости России и мира RSS",
+          "sourceUrl": "https://noviy.mirtesen.ru/"
+        },
+        {
           "url": "https://t.me/spleteno/3669",
           "date": "2026-12-30T15:15:25+03:00",
           "source": "spleteno · Telegram @spleteno",
@@ -56695,6 +56860,28 @@
             "views": 38,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://www.osnmedia.ru/sport/kusnirovich-predlozhil-prisvoit-katku-na-krasnoj-ploshhadi-imya-tatyany-tarasovoj/",
+          "date": "2026-12-30T14:18:56+03:00",
+          "source": "Общественная служба новостей",
+          "sentiment": "neutral",
+          "id": "539a83b1855447098fc4",
+          "title": "Куснирович предложил присвоить катку на Красной площади имя Татьяны Тарасовой",
+          "platform": "sites",
+          "via": "Общественная служба новостей RSS",
+          "sourceUrl": "https://osnmedia.ru/"
+        },
+        {
+          "url": "https://sport.rambler.ru/figureskating/57695358-kusnirovich-na-krasnoy-ploschadi-stoit-katok-esli-on-budet-nosit-imya-tatyany-anatolevny-tarasovoy-eto-budet-umestno/",
+          "date": "2026-12-30T14:13:06+03:00",
+          "source": "Рамблер/спорт — расписание матчей и новости спорта",
+          "sentiment": "neutral",
+          "id": "9a17fa333bec9fd96904",
+          "title": "Куснирович: «На Красной площади стоит каток. Если он будет носить имя Татьяны Анатольевны Тарасовой, это будет уместно»",
+          "platform": "sites",
+          "via": "Рамблер/спорт — расписание матчей и новости спорта RSS",
+          "sourceUrl": "https://sport.rambler.ru/"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQQW9ibFAxWEQ1M0RXZkJzVl96dUtMV3djSkFaT3NtakxORERvT0ZvTWUxZnFPeGJoRmxqWTgyQTYxTXZOWUU3QUxSbXk5ZVBrc3A0SE5Db081ZlZXc0lzVTB1UjJ5QnBZeTlZOG9fVGxGWHQyZ0xLMG12aUI3Q0c3aWhfbFUzZHRhb3RCalVzS0daaWR1LVpBLXVjdUNwYlZoRzRKNGNBbHZQcVJNaXlPdmN1bTVGU012cE5FcTVBYzNLV3NqdWJMNGc0MVgwMUlQM0FNajBUVW02MVhXMjNUYVlfMF9tYVJMaEhXMlBJOGJiNW1XQ3lYX1RuUndscEZSeFI0?oc=5",
