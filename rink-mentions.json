@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T12:53:49Z",
+  "updatedAt": "2026-12-30T14:10:28Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -62,6 +62,17 @@
           "platform": "sites",
           "via": "Лента новостей Москвы RSS",
           "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
+          "url": "https://max.ru/luzhniki_life/AaLCn20tAJk",
+          "date": "2026-12-29T19:25:57+03:00",
+          "source": "Лужники",
+          "sentiment": "positive",
+          "id": "47b752bee9f6e0d9765e",
+          "title": "🔥 5 посещений — 5 подарков: гастроквест Pinskiy&amp;Co в Лужниках В гастропарке Pinskiy&amp;Co у Катка «Лужники» стартует гастроквест. Посещайте рестораны с чеком от 1 500 рублей и получайте подарки! Как участвовать: 📍 З…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/luzhniki_life/"
         },
         {
           "url": "https://proactions.ru/actions/zhivotnye-rasteniya/whiskas/murr-novyj-god-v-magnit.html",
@@ -30037,6 +30048,17 @@
           "sourceUrl": "https://max.ru/id615311790427_biz/"
         },
         {
+          "url": "https://max.ru/id7734506918_biz/AaKE3sVqT3o",
+          "date": "2026-12-17T19:38:41+03:00",
+          "source": "Теремок ❤️🥞❤️",
+          "sentiment": "positive",
+          "id": "c9470fbc7fe31d68362a",
+          "title": "Судари и сударыни! ⛸️ На катке в Парке Горького теперь есть свой «Теремок» 🎄 Новогодние каникулы — лучшее время, чтобы встать на коньки: огни гирлянд, музыка, морозный воздух и атмосфера праздника, ради которой хочется в…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/id7734506918_biz/"
+        },
+        {
           "url": "https://max.ru/id7710324108_gos9/AaKEsDqrE3o",
           "date": "2026-12-17T18:47:51+03:00",
           "source": "Крымский филиал РГУП им. В.М. Лебедева",
@@ -30186,6 +30208,17 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/id7710324108_biz/"
+        },
+        {
+          "url": "https://max.ru/id7710324108_gos58/AaKCXoquNnA",
+          "date": "2026-12-17T07:59:23+03:00",
+          "source": "Студенческий совет ВСФ РГУП им. В.М. Лебедева",
+          "sentiment": "neutral",
+          "id": "7ed8d5fa81dff819785f",
+          "title": "В РГУП ИМЕНИ В.М. ЛЕБЕДЕВА СОСТОЯЛАСЬ ЦЕРЕМОНИЯ ОТКРЫТИЯ МЕЖФИЛИАЛЬНОГО КОНКУРСА «СТУДЕНТ ГОДА РГУП – 2026»! Сегодня в Университете правосудия имени В.М. Лебедева состоялась церемония открытия Межфилиального конкурса «Ст…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/id7710324108_gos58/"
         },
         {
           "url": "https://t.me/dvfrgup/3800",
