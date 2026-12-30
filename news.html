@@ -12,10 +12,10 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="rink-sections.css?v=1">
   <script src="rink-sections.js?v=2" defer></script>
-  <script src="news.js?v=sources-excel" defer></script>
+  <script src="news.js?v=platform-excel" defer></script>
   <script src="instagram-search-log.js?v=3" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
-  <link rel="stylesheet" href="news.css?v=42">
+  <link rel="stylesheet" href="news.css?v=43">
 </head>
 <body data-news-feed="luzhniki">
   <a class="skip" href="#news-content">К новостям</a>
@@ -365,6 +365,7 @@
           </table>
         </div>
         <p id="health-refresh-status" class="news-health-refresh-status" role="status" hidden></p>
+        <p id="health-export-status" class="news-health-refresh-status" role="status" hidden></p>
         <div class="news-filter-panel">
           <div class="news-filters news-filters-compact">
             <label class="news-search">Поиск<input id="health-search" type="search" placeholder="Найти источник"></label>
@@ -377,12 +378,8 @@
             </select></label>
           </div>
         </div>
-        <div class="news-results-bar news-health-results">
+        <div class="news-results-bar">
           <p id="news-health-summary" aria-live="polite"></p>
-          <div class="news-health-export-actions">
-            <p id="health-export-status" role="status"></p>
-            <button id="health-export" class="news-button" type="button" disabled>Выгрузить Excel</button>
-          </div>
         </div>
         <details id="health-problems" class="news-health-problems" hidden>
           <summary>Причины ошибок и задержек</summary>

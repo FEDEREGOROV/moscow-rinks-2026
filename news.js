@@ -58,7 +58,7 @@
     search: byId('health-search'), platform: byId('health-platform'), status: byId('health-status'),
     list: byId('news-health-list'), count: byId('news-health-summary'), more: byId('health-more'),
     overview: byId('health-overview'), problems: byId('health-problems'), reasons: byId('health-reasons'),
-    refreshStatus: byId('health-refresh-status'), download: byId('health-export'), exportStatus: byId('health-export-status')
+    refreshStatus: byId('health-refresh-status'), exportStatus: byId('health-export-status')
   };
   const panels = [...document.querySelectorAll('[data-news-view]')];
   const sourceLinks = [...document.querySelectorAll('[data-news-source-view]')];
@@ -77,7 +77,7 @@
   const fullSyncWaitMinutes = 180;
   const refreshBusyMessage = 'Уже идёт обновление новостей. Дождитесь его завершения.';
   const refreshPlatforms = new Map([
-    ['Telegram', 'telegram'], ['VK', 'vk'], ['Instagram', 'instagram'],
+    ['Telegram', 'telegram'], ['VK', 'vk'], ['MAX', 'max'], ['Instagram', 'instagram'],
     ['СМИ / RSS', 'media'], ['Официальный сайт', 'official'], ['Google News', 'google']
   ]);
   const workflowRuns = 'https://api.github.com/repos/FEDEREGOROV/moscow-rinks-2026/actions/workflows/update-news.yml/runs?branch=main&per_page=10';
@@ -128,8 +128,7 @@
   let instagramTone = '';
   let sources = [];
   let healthOverviewSources;
-  let healthExportRows = [];
-  let exportingHealth = false;
+  let healthExportPlatform = '';
   let publishers = [];
   let lastSnapshotAt = null;
   let lastSnapshot = null;
@@ -883,6 +882,11 @@
     button.textContent = newsRefreshKey === button.dataset.refreshKey ? 'В работе…' : 'Обновить';
   }
 
+  function setHealthExportState(button) {
+    button.disabled = Boolean(healthExportPlatform);
+    button.textContent = healthExportPlatform === button.dataset.exportPlatform ? 'Готовим Excel…' : 'Выгрузить Excel';
+  }
+
   function setRefreshLabel() {
     const instagramView = view === 'sources' && sourceView === 'instagram';
     if (newsRefreshKey === 'full') refresh.textContent = 'Проверка…';
@@ -931,8 +935,18 @@
       button.setAttribute('aria-controls', health.list.id);
       const controls = element('div', 'news-health-platform-controls');
       controls.append(button);
-      if (total && refreshPlatforms.has(option.value)) {
-        controls.append(healthRefreshButton(option.value, option.textContent));
+      if (total) {
+        const actions = element('div', 'news-health-platform-actions');
+        if (refreshPlatforms.has(option.value)) actions.append(healthRefreshButton(option.value, option.textContent));
+        const download = element('button', 'news-button news-health-export');
+        const label = option.value === 'all' ? 'Все площадки' : option.textContent;
+        download.type = 'button';
+        download.dataset.exportPlatform = option.value;
+        download.setAttribute('aria-label', `Выгрузить Excel · ${label}`);
+        download.addEventListener('click', () => downloadHealthSources(option.value, label));
+        setHealthExportState(download);
+        actions.append(download);
+        controls.append(actions);
       }
       name.append(controls);
       const available = element('td', 'news-health-available', number.format(ok));
@@ -963,32 +977,35 @@
     return 'Другие причины';
   }
 
-  function renderHealth() {
-    renderHealthOverview();
-    for (const button of health.overview.querySelectorAll('.news-health-platform')) {
-      button.setAttribute('aria-pressed', String(button.value === health.platform.value));
-    }
+  function healthRows(platform) {
     const query = normalize(health.search.value);
-    const platform = health.platform.value;
     const selectedStatus = health.status.value;
     const rows = [];
-    const reasons = new Map();
     for (const source of sources) {
       if (platform !== 'all' && platform !== source.type) continue;
       const status = healthStatus(source);
       if (selectedStatus !== 'all' && selectedStatus !== status) continue;
       if (query && !normalize(`${source.name} ${source.url}`).includes(query)) continue;
-      if (status !== 'ok') {
-        const label = healthFailureReason(source, status);
-        reasons.set(label, 1 + (reasons.get(label) || 0));
-      }
       rows.push({...source, status});
     }
     const order = {failed: 0, deferred: 1, ok: 2};
     rows.sort((a, b) => order[a.status] - order[b.status]
       || recent(b.checkedAt) - recent(a.checkedAt) || collator.compare(a.name, b.name));
-    healthExportRows = rows;
-    health.download.disabled = exportingHealth || !rows.length;
+    return rows;
+  }
+
+  function renderHealth() {
+    renderHealthOverview();
+    for (const button of health.overview.querySelectorAll('.news-health-platform')) {
+      button.setAttribute('aria-pressed', String(button.value === health.platform.value));
+    }
+    const rows = healthRows(health.platform.value);
+    const reasons = new Map();
+    for (const source of rows) {
+      if (source.status === 'ok') continue;
+      const label = healthFailureReason(source, source.status);
+      reasons.set(label, 1 + (reasons.get(label) || 0));
+    }
     const displayed = rows.slice(0, limits.check);
     health.list.replaceChildren(...displayed.map(source => {
       const row = element('li', `news-health-row is-${source.status}`);
@@ -1021,13 +1038,19 @@
     health.more.hidden = rows.length <= displayed.length;
   }
 
-  async function downloadHealthSources() {
-    const rows = healthExportRows;
-    if (exportingHealth || !rows.length) return;
+  async function downloadHealthSources(platform, label) {
+    if (healthExportPlatform) return;
+    const rows = healthRows(platform);
+    health.exportStatus.hidden = false;
+    health.exportStatus.classList.remove('is-error');
+    if (!rows.length) {
+      health.exportStatus.textContent = `${label} · Нет источников по заданным условиям.`;
+      return;
+    }
     const exportedDay = dayKey(lastSnapshotAt);
-    exportingHealth = true;
-    health.download.disabled = true;
-    health.exportStatus.textContent = 'Готовим Excel…';
+    healthExportPlatform = platform;
+    health.overview.querySelectorAll('.news-health-export').forEach(setHealthExportState);
+    health.exportStatus.textContent = `${label} · Готовим Excel…`;
     try {
       const {makeSourcesWorkbook} = await import('./news-sources-excel.mjs?v=1');
       const labels = {ok: 'Доступен', deferred: 'Проверка отложена', failed: 'Недоступен'};
@@ -1044,17 +1067,19 @@
       const url = URL.createObjectURL(file);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `Источники новостей ${exportedDay}.xlsx`;
+      const filename = platform === 'all' ? 'Источники новостей' : `Источники новостей — ${label.replace(/[\\/:*?"<>|]/g, ' ')}`;
+      link.download = `${filename} ${exportedDay}.xlsx`;
       document.body.append(link);
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 20000);
-      health.exportStatus.textContent = `Строк в файле · ${number.format(rows.length)}`;
+      health.exportStatus.textContent = `${label} · Строк в файле ${number.format(rows.length)}`;
     } catch {
-      health.exportStatus.textContent = 'Не удалось создать файл. Попробуйте ещё раз.';
+      health.exportStatus.classList.add('is-error');
+      health.exportStatus.textContent = `${label} · Не удалось создать файл. Попробуйте ещё раз.`;
     } finally {
-      exportingHealth = false;
-      health.download.disabled = !healthExportRows.length;
+      healthExportPlatform = '';
+      health.overview.querySelectorAll('.news-health-export').forEach(setHealthExportState);
     }
   }
 
@@ -1681,7 +1706,6 @@
   }
   watchFilters([media.search, media.format, media.sort], 'media');
   watchFilters([health.search, health.platform, health.status], 'check');
-  health.download.addEventListener('click', downloadHealthSources);
   health.overview.addEventListener('click', event => {
     const button = event.target.closest('.news-health-platform');
     if (!button || health.platform.value === button.value) return;
