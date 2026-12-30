@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:18:20Z",
+  "updatedAt": "2026-12-30T12:16:45Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -10049,17 +10049,6 @@
           }
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE80N3p1VDlWWDR2X2oyeXpaZlZsVWRuSUVCM2hMWnZ1VVpYbk9vWWRxbkk2eVVIMk5VZGx0UW9jOVpEdUU1UWRUd3dMeVJxVnEwOGhVV3pPZXQ4Z2U4dmY4bU5n?oc=5",
-          "date": "2026-12-14T18:45:00+03:00",
-          "source": "n1media.ru",
-          "sentiment": "neutral",
-          "id": "67f456d1a263b8fb57ce",
-          "title": "Седокова, Водонаева, Азамасова и другие звёзды вышли на лёд: как прошло открытие катка «Лужники» - https://n1media.ru/",
-          "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://n1media.ru"
-        },
-        {
           "url": "https://max.ru/shkola_ostankino/AaJ1M1VmLPw",
           "date": "2026-12-14T18:37:08+03:00",
           "source": "Высшая Школа «Останкино»",
@@ -10818,6 +10807,17 @@
             "views": 1120,
             "reactions": 7
           }
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE80N3p1VDlWWDR2X2oyeXpaZlZsVWRuSUVCM2hMWnZ1VVpYbk9vWWRxbkk2eVVIMk5VZGx0UW9jOVpEdUU1UWRUd3dMeVJxVnEwOGhVV3pPZXQ4Z2U4dmY4bU5n?oc=5",
+          "date": "2026-12-14T11:00:00+03:00",
+          "source": "n1media.ru",
+          "sentiment": "neutral",
+          "id": "67f456d1a263b8fb57ce",
+          "title": "Седокова, Водонаева, Азамасова и другие звёзды вышли на лёд: как прошло открытие катка «Лужники» - https://n1media.ru/",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://n1media.ru"
         },
         {
           "url": "https://t.me/moms_pro_dosugN1/41403",
@@ -20871,6 +20871,17 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE56YnBrTExUNDFLQXFSQkxMSTZ0NWJKczBITDQ5dktCckVfUVN5WmdFbTRYaFh2THZKUEwtQmcxZDFkVzVpbERTdzIydDlHYkpiZEZ1Z1pGQlNzX1NnQ0dMcA?oc=5",
+          "date": "2026-12-30T14:00:00+03:00",
+          "source": "MSK1.RU",
+          "sentiment": "negative",
+          "id": "4fd59b5d6e256a310020",
+          "title": "Ограждение снесло ветром: в Москве на катке в Парке Горького пострадала 41-летняя посетительница",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://msk1.ru"
+        },
         {
           "url": "https://xn--d1ask.press/%d1%81%d0%bf%d0%bb%d0%be%d1%88%d0%bd%d1%8b%d0%b5-%d0%bf%d0%bb%d1%8e%d1%81%d1%8b-%d0%ba%d0%b0%d0%ba-%d0%bc%d0%bd%d0%be%d0%b3%d0%be%d0%b4%d0%b5%d1%82%d0%bd%d0%b0%d1%8f-%d1%81%d0%b5%d0%bc%d1%8c%d1%8f/",
           "date": "2026-12-30T02:58:00+03:00",
@@ -36816,6 +36827,17 @@
           }
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRmVqQ00wLW9kZnBpUEpNWEdjRlYwbmFuekFoUFU5Szk5RllTU3pkdEp3MkF3OHB3UExrT09KMk9tTmoxTlJDaHpJVThjbjhYc2o2ZzZ2T0lVZmVsTGJJSDlwcEF5MHpQVjY0cHZyRUE0UngwcXVDeFR3RXlDOTlwV0RHTlBuLVNON0lWYlA3aUk2YWNMOXdnLTlBcm9aZDNtRWZuZm91V1IyTldTVlE?oc=5",
+          "date": "2026-12-05T11:00:00+03:00",
+          "source": "saomos.news",
+          "sentiment": "neutral",
+          "id": "13fa7c7c3dce97d2a8cd",
+          "title": "«Зима в Москве» приглашает на спектакли на льду и диджей-сеты в Парке Горького - https://saomos.news/",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://saomos.news"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOcDBQb1ljRWp0MHViZjAxdVVRQXNwZkhRR21FdVU3d05BVWlFSlRCX0ZrTkZReURqY1RLMURJRy13bzZPRjgyRkRTS1g5TkpaWFdvR0JCdWowS1NiNlZUZFhtcHQyTnJrWkpZVUZyRW00YnBGNkdYVTdxbVVGSldISzlya3F3dFUyQzVYckNVS2dmbENaWERZX0RzMng?oc=5",
           "date": "2026-12-05T11:00:00+03:00",
           "source": "АБН24",
@@ -38106,7 +38128,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9RMlVJNzhoMmN2Y1lVR2U0WWNweFpSUFhmSUZrV2ZSV0ExT05kNlBSZFZtRmpuVk9LeTNkT05CNW12dW9qQlJVVUxLMHh3NkNrQnFF?oc=5",
           "date": "2026-12-04T11:00:00+03:00",
-          "source": "mos.ru",
+          "source": "Официальный сайт Мэра Москвы",
           "sentiment": "neutral",
           "id": "4488e7f01b8b057aceb7",
           "title": "Сергей Собянин сообщил об открытии «Театрального катка» в Парке Горького / Новости города / Сайт Москвы",
