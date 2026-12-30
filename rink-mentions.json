@@ -1,8 +1,19 @@
 {
-  "updatedAt": "2026-12-30T15:42:19Z",
+  "updatedAt": "2026-12-30T15:44:57Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbzhILUEwT1ptUWRXRVo2aTVPNm9FQkRvNUQxOXEwMjZCVVdmRWNyemZrRThoNzVVcnAzckw3ZXBXLVYybFhnZXZhN1JkNDluYnFWOHltYTF0WExncGdKTDRLU0hLV05rYlNOT2gyS09FNEx5LTFRYnlrUXVXcXRmRjdtNXFpOGFNZXd4WTFyWFFySzlGdGZQZ0Ywaw?oc=5",
+          "date": "2026-12-30T17:00:00+03:00",
+          "source": "Daily Moscow",
+          "sentiment": "neutral",
+          "id": "053e136aae99fe2e66f3",
+          "title": "На катке «Лужники» в новогодние каникулы покажут кукольные спектакли",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://dailymoscow.ru"
+        },
         {
           "url": "https://max.ru/luzhniki_life/AaLHLVpZelc",
           "date": "2026-12-30T16:39:27+03:00",
@@ -10700,6 +10711,17 @@
             "views": 3000,
             "reactions": 5
           }
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdXpCV3pYVWU5VndabG0zSUoyYUFCdVMxUEJRdS1sV18yT3ExUGpIeDlfRTV3dnRGcUFiT1hGdnUwLWZnVE0zc1p4SnBhTVJtUVFXdFdtTlNyRktfaFhqQVdfb3AzLVhFVTFTX0F0N0JrNF9tY0pncF9BRGJndGdYWGNULUtUdWVLYUZtc2tBaWlHM2dkOUhn?oc=5",
+          "date": "2026-12-14T16:14:59+03:00",
+          "source": "РУ.ТВ",
+          "sentiment": "neutral",
+          "id": "4d2bc8667efb2fa576da",
+          "title": "В «Лужниках» состоялось праздничное открытие мультимедийного катка - новость канала РУ.ТВ",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://ru.tv"
         },
         {
           "url": "https://t.me/mskdetyam/13851",
