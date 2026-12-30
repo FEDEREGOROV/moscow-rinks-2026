@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T07:39:52Z",
+  "updatedAt": "2026-12-30T09:40:46Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -10051,7 +10051,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE80N3p1VDlWWDR2X2oyeXpaZlZsVWRuSUVCM2hMWnZ1VVpYbk9vWWRxbkk2eVVIMk5VZGx0UW9jOVpEdUU1UWRUd3dMeVJxVnEwOGhVV3pPZXQ4Z2U4dmY4bU5n?oc=5",
           "date": "2026-12-14T18:45:00+03:00",
-          "source": "N1 Media",
+          "source": "n1media.ru",
           "sentiment": "neutral",
           "id": "67f456d1a263b8fb57ce",
           "title": "Седокова, Водонаева, Азамасова и другие звёзды вышли на лёд: как прошло открытие катка «Лужники» - https://n1media.ru/",
@@ -38117,7 +38117,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9RSlpXbFpQWjFWNmdjNk1rb2hQV1padkhxeXBoZGxlSG1kM2ZTSnptcUNYa29xUWE3S2t2Rm5Odkh0ampnVXg1eF9DVWhiclE?oc=5",
           "date": "2026-12-04T11:00:00+03:00",
-          "source": "mos.ru",
+          "source": "Официальный сайт Мэра Москвы",
           "sentiment": "neutral",
           "id": "61f4d5cf81ac294695e1",
           "title": "Открытие катка в Парке Горького / Фото / Общее / Сайт Москвы",
@@ -39682,6 +39682,17 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNU2dpN0E3c2tsR2lFYXpINkZfSGtwd1JMWnNZdG5YZ3dFMEcxRHFFcExDbEY1TlVJZkhFdy1wV1pVVmNIWHdTV2tSVkNQWHI4X1J3UDdJWFFKR2kwVllzdzBFcnl0MDREaklTcXp5WlgteVZZY2duUThQbThxRlZ3R3oyN2N6VnhWdF9IZWpiYnlJNGRPVGI0c0JMRGhocGltVFpyUmwyOWZaTVk2OVpPNHBWYTBFMmc5ZzVlYjRXZDlSUDZFRG9Cb25QeEpLb3VtLVpFS2xHUEtUdw?oc=5",
+          "date": "2026-12-30T12:22:40+03:00",
+          "source": "prospect.com.ru",
+          "sentiment": "neutral",
+          "id": "d785cf68b8be8cf19fad",
+          "title": "Большой семейный праздник «Дорожного радио»: встреча с Ольгой Кузьминой на катке ВДНХ и предпремьерный показ фильма «Чебурашка 3»",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://prospect.com.ru"
+        },
+        {
           "url": "https://molnet.ru/mos/ru/culture/o_896406",
           "date": "2026-12-30T08:54:43+03:00",
           "source": "МОЛНЕТ.РУ (MOLNET.RU)",
@@ -40848,7 +40859,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wZFI4a3dOR0N0MjZ1dXoyVVA2a1lEVVV0bWp2dWdxZWFOWnhNa1QxcHhoUFB1TS1ocWRDM1NuWQ?oc=5",
           "date": "2026-12-28T13:57:55+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "19ffc7d7cad475965945",
           "title": "Более 160 тыс. человек посетили каток ВДНХ с момента открытия",
@@ -48148,7 +48159,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "18564d585bef63801475",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
@@ -50110,7 +50121,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
           "date": "2026-12-09T15:36:46+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "9e92cfbb06cffe5c824b",
           "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
@@ -50700,7 +50711,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "ВДНХ",
+          "source": "Официальный сайт ВДНХ",
           "sentiment": "neutral",
           "id": "b99b95654f14dab4f860",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
