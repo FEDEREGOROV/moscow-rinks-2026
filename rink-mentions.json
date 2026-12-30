@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T14:45:14Z",
+  "updatedAt": "2026-12-30T14:47:49Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -50,6 +50,17 @@
             "views": 22,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://www.luzhniki.ru/news/pervyj-start-v-luzhnikah-novogodnij-zabeg-lyzhnye-gonki-i-katok/",
+          "date": "2026-12-30T03:00:00+03:00",
+          "source": "Лужники",
+          "sentiment": "neutral",
+          "id": "afdae5284ac29932aeb2",
+          "title": "«Первый старт» в Лужниках: новогодний забег, лыжные гонки и каток",
+          "platform": "sites",
+          "via": "Лужники sitemap",
+          "sourceUrl": "https://www.luzhniki.ru/"
         },
         {
           "url": "https://vk.ru/wall-50134525_34261",
