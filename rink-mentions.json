@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T12:18:11Z",
+  "updatedAt": "2026-12-30T12:53:49Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -20894,6 +20894,28 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://censury.net/regions/34985-v-parke-gorkogo-v-moskve-na-zhenshchinu-upala-chast-navesa-u-katka-b498ee.html",
+          "date": "2026-12-30T14:33:09+03:00",
+          "source": "Цензуры.Нет",
+          "sentiment": "negative",
+          "id": "92c5793cce76d9f0011f",
+          "title": "В Парке Горького в Москве на женщину упала часть навеса у катка",
+          "platform": "sites",
+          "via": "Цензуры.Нет RSS",
+          "sourceUrl": "https://censury.net/"
+        },
+        {
+          "url": "https://ren.tv/news/proisshestviia/1488655-na-zhenshchinu-rukhnul-naves-ledovogo-katka-v-parke-gorkogo-rii",
+          "date": "2026-12-30T14:04:17+03:00",
+          "source": "REN.TV",
+          "sentiment": "neutral",
+          "id": "a0890785db19e6c2f87b",
+          "title": "Ограждение ледового катка в парке Горького рухнуло на женщину",
+          "platform": "sites",
+          "via": "REN.TV RSS",
+          "sourceUrl": "https://ren.tv/"
+        },
         {
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE56YnBrTExUNDFLQXFSQkxMSTZ0NWJKczBITDQ5dktCckVfUVN5WmdFbTRYaFh2THZKUEwtQmcxZDFkVzVpbERTdzIydDlHYkpiZEZ1Z1pGQlNzX1NnQ0dMcA?oc=5",
           "date": "2026-12-30T14:00:00+03:00",
