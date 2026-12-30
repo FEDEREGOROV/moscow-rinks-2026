@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T22:06:14Z",
+  "updatedAt": "2026-12-30T22:07:42Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -41,10 +41,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moscograd",
           "engagement": {
-            "views": 64,
-            "reactions": 0,
+            "views": 204,
+            "reactions": 1,
             "forwards": 0,
-            "comments": 0
+            "comments": 1
           }
         },
         {
@@ -58,9 +58,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/historyofmoscow1",
           "engagement": {
-            "views": 437,
-            "reactions": 2,
-            "forwards": 1,
+            "views": 1092,
+            "reactions": 8,
+            "forwards": 2,
             "comments": 0
           }
         },
@@ -75,9 +75,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moscowtop1",
           "engagement": {
-            "views": 622,
-            "reactions": 0,
-            "forwards": 1,
+            "views": 1407,
+            "reactions": 6,
+            "forwards": 2,
             "comments": 0
           }
         },
@@ -92,9 +92,26 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/viewmoscow",
           "engagement": {
-            "views": 1206,
-            "reactions": 9,
-            "forwards": 4,
+            "views": 3339,
+            "reactions": 32,
+            "forwards": 7,
+            "comments": 1
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-172959188_112283",
+          "date": "2026-12-30T18:26:45+03:00",
+          "source": "Esthétique Moscow (Интересные места Москвы) · VK @esthtique_moscow",
+          "sentiment": "positive",
+          "id": "8e17ce0b151e3288cadb",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/esthtique_moscow",
+          "engagement": {
+            "views": 55,
+            "reactions": 0,
+            "forwards": 0,
             "comments": 0
           }
         },
@@ -116,6 +133,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-162260077_124767",
+          "date": "2026-12-30T18:25:18+03:00",
+          "source": "Куда сходить в Москве? Афиша Москвы! · VK @moscgo",
+          "sentiment": "positive",
+          "id": "537b09d04b630ab0023f",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/moscgo",
+          "engagement": {
+            "views": 651,
+            "reactions": 3,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-142918777_1010025",
           "date": "2026-12-30T18:24:51+03:00",
           "source": "Москва online · VK @mskonline1",
@@ -126,8 +160,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mskonline1",
           "engagement": {
-            "views": 243,
-            "reactions": 0,
+            "views": 707,
+            "reactions": 1,
             "forwards": 0,
             "comments": 0
           }
@@ -143,10 +177,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/afishamsk1",
           "engagement": {
-            "views": 902,
-            "reactions": 5,
-            "forwards": 5,
-            "comments": 0
+            "views": 2402,
+            "reactions": 11,
+            "forwards": 11,
+            "comments": 1
           }
         },
         {
@@ -160,7 +194,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moscow24online",
           "engagement": {
-            "views": 301,
+            "views": 754,
             "reactions": 2,
             "forwards": 0,
             "comments": 0
@@ -177,8 +211,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/zavtra_v_moskve",
           "engagement": {
-            "views": 320,
-            "reactions": 1,
+            "views": 967,
+            "reactions": 6,
             "forwards": 0,
             "comments": 0
           }
@@ -193,6 +227,23 @@
           "platform": "sites",
           "via": "Агентство «Москва» RSS",
           "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://vk.ru/wall-210828620_4230",
+          "date": "2026-12-30T17:45:00+03:00",
+          "source": "Подслушано Гагаринский | Академический | Москва · VK @podslushano_afisha_moskva10",
+          "sentiment": "neutral",
+          "id": "2152532c102e3925f8a9",
+          "title": "⛸ Тренировки со звездными фигуристами, выступления артистов, мастер-классы — все это ждет гостей в «Лужниках» 16 января. На катке «Южный» там пройдет программа «День фигурного катания». Вы сможете покататься вместе с Але…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/podslushano_afisha_moskva10",
+          "engagement": {
+            "views": 3026,
+            "reactions": 25,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbzhILUEwT1ptUWRXRVo2aTVPNm9FQkRvNUQxOXEwMjZCVVdmRWNyemZrRThoNzVVcnAzckw3ZXBXLVYybFhnZXZhN1JkNDluYnFWOHltYTF0WExncGdKTDRLU0hLV05rYlNOT2gyS09FNEx5LTFRYnlrUXVXcXRmRjdtNXFpOGFNZXd4WTFyWFFySzlGdGZQZ0Ywaw?oc=5",
@@ -254,8 +305,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/luzniki",
           "engagement": {
-            "views": 148,
-            "reactions": 2,
+            "views": 371,
+            "reactions": 6,
             "forwards": 0,
             "comments": 0
           }
@@ -309,6 +360,57 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-210646242_4307",
+          "date": "2026-12-30T13:46:30+03:00",
+          "source": "Подслушано Таганский | Басманный | Афиша Москва · VK @podslushano_afisha_moskva7",
+          "sentiment": "neutral",
+          "id": "524e9a3dc72b45f5239c",
+          "title": "⛸ Тренировки со звездными фигуристами, выступления артистов, мастер-классы — все это ждет гостей в «Лужниках» 16 января. На катке «Южный» там пройдет программа «День фигурного катания». Вы сможете покататься вместе с Але…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/podslushano_afisha_moskva7",
+          "engagement": {
+            "views": 4167,
+            "reactions": 34,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-211879271_4452",
+          "date": "2026-12-30T13:45:01+03:00",
+          "source": "Подслушано Даниловский| Донской | Новости Москва · VK @podslushano_afisha_moskva9",
+          "sentiment": "neutral",
+          "id": "44e7d6bee6ad1b91d85d",
+          "title": "⛸ Тренировки со звездными фигуристами, выступления артистов, мастер-классы — все это ждет гостей в «Лужниках» 16 января. На катке «Южный» там пройдет программа «День фигурного катания». Вы сможете покататься вместе с Але…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/podslushano_afisha_moskva9",
+          "engagement": {
+            "views": 4268,
+            "reactions": 32,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-210828449_4880",
+          "date": "2026-12-30T11:47:00+03:00",
+          "source": "Подслушано Хорошёвский | Беговой | Афиша Москва · VK @podslushano_afisha_moskva3",
+          "sentiment": "neutral",
+          "id": "f99618a1235f078ed387",
+          "title": "⛸ Тренировки со звездными фигуристами, выступления артистов, мастер-классы — все это ждет гостей в «Лужниках» 16 января. На катке «Южный» там пройдет программа «День фигурного катания». Вы сможете покататься вместе с Але…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/podslushano_afisha_moskva3",
+          "engagement": {
+            "views": 3892,
+            "reactions": 28,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-210828689_2949",
           "date": "2026-12-30T08:26:01+03:00",
           "source": "Подслушано Балашиха | Реутов | Железнодорожный · VK @podslushano_afisha_moskvavao",
@@ -337,6 +439,40 @@
           "sourceUrl": "https://www.luzhniki.ru/"
         },
         {
+          "url": "https://vk.ru/wall-84375310_26654",
+          "date": "2026-12-29T22:47:40+03:00",
+          "source": "МСК - Москва и Подмосковье · VK @msk3rim",
+          "sentiment": "neutral",
+          "id": "05223cafe872250fc553",
+          "title": "⛸ Тренировки со звездными фигуристами, выступления артистов, мастер-классы — все это ждет гостей в «Лужниках» 16 января. На катке «Южный» пройдет программа «День фигурного катания». Вы сможете покататься вместе с Алексее…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/msk3rim",
+          "engagement": {
+            "views": 31,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-13933199_31713",
+          "date": "2026-12-29T22:47:25+03:00",
+          "source": "МСК (Москва и Подмосковье) · VK @moskva3rim",
+          "sentiment": "neutral",
+          "id": "338e62438261008c07d0",
+          "title": "⛸ Тренировки со звездными фигуристами, выступления артистов, мастер-классы — все это ждет гостей в «Лужниках» 16 января. На катке «Южный» пройдет программа «День фигурного катания». Вы сможете покататься вместе с Алексее…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/moskva3rim",
+          "engagement": {
+            "views": 38,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-50134525_34261",
           "date": "2026-12-29T22:47:10+03:00",
           "source": "Афиша МСК | Москва и Подмосковье | Мероприятия · VK @afisha777",
@@ -347,7 +483,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/afisha777",
           "engagement": {
-            "views": 39,
+            "views": 48,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -419,7 +555,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/luzniki",
           "engagement": {
-            "views": 420,
+            "views": 489,
             "reactions": 5,
             "forwards": 0,
             "comments": 0
@@ -436,8 +572,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/vyzma",
           "engagement": {
-            "views": 1511,
-            "reactions": 1,
+            "views": 1797,
+            "reactions": 3,
             "forwards": 2,
             "comments": 0
           }
@@ -468,8 +604,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/podclyxanovcafonovo",
           "engagement": {
-            "views": 1129,
-            "reactions": 4,
+            "views": 1244,
+            "reactions": 5,
             "forwards": 0,
             "comments": 0
           }
@@ -485,7 +621,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/yarzevo67",
           "engagement": {
-            "views": 3263,
+            "views": 3676,
             "reactions": 4,
             "forwards": 0,
             "comments": 0
@@ -751,7 +887,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/tat_online",
           "engagement": {
-            "views": 51,
+            "views": 181,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -1148,6 +1284,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-52488380_8083",
+          "date": "2026-12-28T20:01:01+03:00",
+          "source": "Moscowmap.ru · VK @moscowmapru",
+          "sentiment": "positive",
+          "id": "18ccfcc6d80b79e4ad11",
+          "title": "В Москве продолжается цикл бесплатных тренировок на льду от звёзд фигурного катания — они включены в программу проекта «Зима в Москве». Например, 9 и 10 января каток «Южный» в олимпийском комплексе «Лужники» примет два у…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/moscowmapru",
+          "engagement": {
+            "views": 21,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/aifonline/206251",
           "date": "2026-12-28T19:14:52+03:00",
           "source": "Аргументы и Факты — АиФ.ru · Telegram @aifonline",
@@ -1173,9 +1326,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/kidsmsk",
           "engagement": {
-            "views": 765,
-            "reactions": 10,
-            "forwards": 10,
+            "views": 2637,
+            "reactions": 22,
+            "forwards": 18,
             "comments": 0
           }
         },
@@ -2059,8 +2212,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/krugosvetca",
           "engagement": {
-            "views": 1176,
-            "reactions": 6,
+            "views": 1798,
+            "reactions": 7,
             "forwards": 2,
             "comments": 1
           }
@@ -2548,7 +2701,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/luzniki",
           "engagement": {
-            "views": 1125,
+            "views": 1145,
             "reactions": 3,
             "forwards": 0,
             "comments": 0
@@ -5477,8 +5630,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/museumkalina",
           "engagement": {
-            "views": 207,
-            "reactions": 10,
+            "views": 229,
+            "reactions": 11,
             "forwards": 0,
             "comments": 0
           }
@@ -10888,7 +11041,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/club140386686",
           "engagement": {
-            "views": 1219,
+            "views": 1293,
             "reactions": 7,
             "forwards": 0,
             "comments": 0
@@ -18281,7 +18434,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/typical_msk",
           "engagement": {
-            "views": 676,
+            "views": 687,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -21701,8 +21854,25 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/kidsmsk",
           "engagement": {
-            "views": 19,
-            "reactions": 0,
+            "views": 421,
+            "reactions": 1,
+            "forwards": 3,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-211471587_8127",
+          "date": "2026-12-30T16:55:50+03:00",
+          "source": "MycityofMoscow/Мой город Москва · VK @mycityofmoscow",
+          "sentiment": "negative",
+          "id": "b28d1ff0312c6fd5d53a",
+          "title": "Часть навеса катка рухнула на женщину в парке Горького. Сообщается, что пострадавшей оказывают медицинскую помощ.",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/mycityofmoscow",
+          "engagement": {
+            "views": 6,
+            "reactions": 1,
             "forwards": 0,
             "comments": 0
           }
@@ -21958,8 +22128,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/afisha",
           "engagement": {
-            "views": 2530,
-            "reactions": 1,
+            "views": 3225,
+            "reactions": 2,
             "forwards": 0,
             "comments": 0
           }
@@ -22087,7 +22257,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/gorkypark",
           "engagement": {
-            "views": 781,
+            "views": 838,
             "reactions": 5,
             "forwards": 1,
             "comments": 0
@@ -22168,6 +22338,23 @@
           "engagement": {
             "views": 1320,
             "reactions": 6
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-62081834_25867",
+          "date": "2026-12-29T13:55:03+03:00",
+          "source": "Подслушано Восточное Измайлово | Измайлово | ВАО · VK @izmailovolove",
+          "sentiment": "neutral",
+          "id": "d6a9c8581240768de3a7",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/izmailovolove",
+          "engagement": {
+            "views": 16,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
@@ -22451,8 +22638,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ttabakova",
           "engagement": {
-            "views": 66,
-            "reactions": 25,
+            "views": 99,
+            "reactions": 42,
             "forwards": 0,
             "comments": 2
           }
@@ -22676,7 +22863,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/cultrf",
           "engagement": {
-            "views": 8229,
+            "views": 8353,
             "reactions": 61,
             "forwards": 1,
             "comments": 1
@@ -22873,7 +23060,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/gorkypark",
           "engagement": {
-            "views": 1749,
+            "views": 1797,
             "reactions": 15,
             "forwards": 4,
             "comments": 0
@@ -23069,6 +23256,23 @@
           "sourceUrl": "https://vk.ru/club68442213",
           "engagement": {
             "views": 365,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-62081834_25858",
+          "date": "2026-12-28T15:03:34+03:00",
+          "source": "Подслушано Восточное Измайлово | Измайлово | ВАО · VK @izmailovolove",
+          "sentiment": "neutral",
+          "id": "abed0cc6c58d004f26b6",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/izmailovolove",
+          "engagement": {
+            "views": 16,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -26403,8 +26607,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ilovemsk",
           "engagement": {
-            "views": 120,
-            "reactions": 1,
+            "views": 169,
+            "reactions": 2,
             "forwards": 0,
             "comments": 0
           }
@@ -26435,8 +26639,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/sbaumana",
           "engagement": {
-            "views": 345,
-            "reactions": 2,
+            "views": 440,
+            "reactions": 3,
             "forwards": 0,
             "comments": 0
           }
@@ -26482,8 +26686,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/gid_moskvich",
           "engagement": {
-            "views": 670,
-            "reactions": 16,
+            "views": 712,
+            "reactions": 17,
             "forwards": 0,
             "comments": 0
           }
@@ -26525,8 +26729,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mirpaustowskogo",
           "engagement": {
-            "views": 235,
-            "reactions": 6,
+            "views": 256,
+            "reactions": 7,
             "forwards": 0,
             "comments": 0
           }
@@ -27503,7 +27707,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/museum_sosloviy_rossii",
           "engagement": {
-            "views": 70,
+            "views": 83,
             "reactions": 2,
             "forwards": 0,
             "comments": 0
@@ -27612,7 +27816,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/club211035359",
           "engagement": {
-            "views": 95,
+            "views": 110,
             "reactions": 15,
             "forwards": 0,
             "comments": 0
@@ -27644,7 +27848,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/scriabinmuseum",
           "engagement": {
-            "views": 179,
+            "views": 220,
             "reactions": 4,
             "forwards": 0,
             "comments": 0
@@ -27687,8 +27891,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/parkkuzminki",
           "engagement": {
-            "views": 851,
-            "reactions": 5,
+            "views": 875,
+            "reactions": 6,
             "forwards": 0,
             "comments": 0
           }
@@ -27877,7 +28081,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/parkoctober",
           "engagement": {
-            "views": 196,
+            "views": 268,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -28014,7 +28218,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/gmom_museum",
           "engagement": {
-            "views": 82,
+            "views": 90,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -28203,7 +28407,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mosgortur",
           "engagement": {
-            "views": 497,
+            "views": 501,
             "reactions": 3,
             "forwards": 0,
             "comments": 0
@@ -29020,10 +29224,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/viki_trap",
           "engagement": {
-            "views": 63859,
-            "reactions": 614,
+            "views": 69414,
+            "reactions": 661,
             "forwards": 15,
-            "comments": 47
+            "comments": 49
           }
         },
         {
@@ -29213,7 +29417,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/russians4",
           "engagement": {
-            "views": 5963,
+            "views": 5964,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -29955,8 +30159,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ozon_bank_official",
           "engagement": {
-            "views": 41278,
-            "reactions": 1325,
+            "views": 41546,
+            "reactions": 1330,
             "forwards": 42,
             "comments": 0
           }
@@ -33994,7 +34198,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/gorog_moskva",
           "engagement": {
-            "views": 665,
+            "views": 669,
             "reactions": 7,
             "forwards": 0,
             "comments": 0
@@ -39878,7 +40082,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ekskursiinaavtobuse",
           "engagement": {
-            "views": 690,
+            "views": 693,
             "reactions": 22,
             "forwards": 5,
             "comments": 0
@@ -41638,6 +41842,23 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://vk.ru/wall-47938532_10488",
+          "date": "2026-12-30T19:36:30+03:00",
+          "source": "KudaMoscow — Афиша Москвы · VK @kudamoscow",
+          "sentiment": "neutral",
+          "id": "a7856e546afecff9cb45",
+          "title": "Новогодняя ночь на ВДНХ 2027 В новогоднюю ночь с 31 декабря 2026 года на 1 января 2027 года ВДНХ подарит москвичам и гостям столицы незабываемое праздничное настроение. Новый год на ВДНХ — интерактивное событие, создающе…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/kudamoscow",
+          "engagement": {
+            "views": 34,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-191125346_72664",
           "date": "2026-12-30T18:28:09+03:00",
           "source": "Москва Live · VK @moscograd",
@@ -41648,10 +41869,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moscograd",
           "engagement": {
-            "views": 64,
-            "reactions": 0,
+            "views": 204,
+            "reactions": 1,
             "forwards": 0,
-            "comments": 0
+            "comments": 1
           }
         },
         {
@@ -41665,9 +41886,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/historyofmoscow1",
           "engagement": {
-            "views": 437,
-            "reactions": 2,
-            "forwards": 1,
+            "views": 1092,
+            "reactions": 8,
+            "forwards": 2,
             "comments": 0
           }
         },
@@ -41682,9 +41903,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moscowtop1",
           "engagement": {
-            "views": 622,
-            "reactions": 0,
-            "forwards": 1,
+            "views": 1407,
+            "reactions": 6,
+            "forwards": 2,
             "comments": 0
           }
         },
@@ -41699,9 +41920,26 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/viewmoscow",
           "engagement": {
-            "views": 1206,
-            "reactions": 9,
-            "forwards": 4,
+            "views": 3339,
+            "reactions": 32,
+            "forwards": 7,
+            "comments": 1
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-172959188_112283",
+          "date": "2026-12-30T18:26:45+03:00",
+          "source": "Esthétique Moscow (Интересные места Москвы) · VK @esthtique_moscow",
+          "sentiment": "positive",
+          "id": "8e17ce0b151e3288cadb",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/esthtique_moscow",
+          "engagement": {
+            "views": 55,
+            "reactions": 0,
+            "forwards": 0,
             "comments": 0
           }
         },
@@ -41723,6 +41961,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-162260077_124767",
+          "date": "2026-12-30T18:25:18+03:00",
+          "source": "Куда сходить в Москве? Афиша Москвы! · VK @moscgo",
+          "sentiment": "positive",
+          "id": "537b09d04b630ab0023f",
+          "title": "Куда сходить в Москве на новогодних праздниках: самые интересные события, которые нельзя пропустить ❄Фестиваль «Ледовая Москва. Школа волшебства» в парке Победы [#alias|max.ru/moscowtop/...|https://max.ru/moscowtop/AaKnD…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/moscgo",
+          "engagement": {
+            "views": 651,
+            "reactions": 3,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-142918777_1010025",
           "date": "2026-12-30T18:24:51+03:00",
           "source": "Москва online · VK @mskonline1",
@@ -41733,8 +41988,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mskonline1",
           "engagement": {
-            "views": 243,
-            "reactions": 0,
+            "views": 707,
+            "reactions": 1,
             "forwards": 0,
             "comments": 0
           }
@@ -41750,10 +42005,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/afishamsk1",
           "engagement": {
-            "views": 902,
-            "reactions": 5,
-            "forwards": 5,
-            "comments": 0
+            "views": 2402,
+            "reactions": 11,
+            "forwards": 11,
+            "comments": 1
           }
         },
         {
@@ -41767,7 +42022,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moscow24online",
           "engagement": {
-            "views": 301,
+            "views": 754,
             "reactions": 2,
             "forwards": 0,
             "comments": 0
@@ -41784,8 +42039,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/zavtra_v_moskve",
           "engagement": {
-            "views": 320,
-            "reactions": 1,
+            "views": 967,
+            "reactions": 6,
             "forwards": 0,
             "comments": 0
           }
@@ -41816,10 +42071,27 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/zarinaofficial",
           "engagement": {
-            "views": 2124,
-            "reactions": 10,
+            "views": 2372,
+            "reactions": 12,
             "forwards": 1,
             "comments": 1
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-25228956_19076286",
+          "date": "2026-12-30T15:11:06+03:00",
+          "source": "LADA · VK @lada",
+          "sentiment": "positive",
+          "id": "21e8c878638060ed805a",
+          "title": "Признавайтесь, замёрзли? Тогда скорее собирайтесь на каток ВДНХ! Нет, мы ничего не перепутали! В этом году на катке будет ещё больше тепла — благодаря интерактивной зоне LADA. Вас уже ждёт уютная фотозона, огненные розыг…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/lada",
+          "engagement": {
+            "views": 11812,
+            "reactions": 63,
+            "forwards": 7,
+            "comments": 18
           }
         },
         {
@@ -41877,8 +42149,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/vdnh",
           "engagement": {
-            "views": 1031,
-            "reactions": 6,
+            "views": 1512,
+            "reactions": 10,
             "forwards": 1,
             "comments": 0
           }
@@ -41894,9 +42166,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/vdnh",
           "engagement": {
-            "views": 2476,
-            "reactions": 19,
-            "forwards": 4,
+            "views": 10077,
+            "reactions": 75,
+            "forwards": 11,
             "comments": 0
           }
         },
@@ -41926,9 +42198,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/moscgo",
           "engagement": {
-            "views": 531,
+            "views": 685,
             "reactions": 3,
-            "forwards": 0,
+            "forwards": 2,
             "comments": 0
           }
         },
@@ -41943,8 +42215,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/vdnh",
           "engagement": {
-            "views": 1589,
-            "reactions": 17,
+            "views": 3178,
+            "reactions": 30,
             "forwards": 2,
             "comments": 0
           }
@@ -42043,7 +42315,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/club43606620",
           "engagement": {
-            "views": 11960,
+            "views": 11961,
             "reactions": 0,
             "forwards": 1,
             "comments": 0
@@ -42211,6 +42483,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-62081834_25867",
+          "date": "2026-12-29T13:55:03+03:00",
+          "source": "Подслушано Восточное Измайлово | Измайлово | ВАО · VK @izmailovolove",
+          "sentiment": "neutral",
+          "id": "d6a9c8581240768de3a7",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/izmailovolove",
+          "engagement": {
+            "views": 16,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-28863808_334532",
           "date": "2026-12-29T13:21:17+03:00",
           "source": "ZARINA · VK @zarinaofficial",
@@ -42221,9 +42510,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/zarinaofficial",
           "engagement": {
-            "views": 850,
-            "reactions": 9,
-            "forwards": 0,
+            "views": 9891,
+            "reactions": 90,
+            "forwards": 2,
             "comments": 0
           }
         },
@@ -43220,8 +43509,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/sportvoice",
           "engagement": {
-            "views": 149,
-            "reactions": 4,
+            "views": 189,
+            "reactions": 5,
             "forwards": 0,
             "comments": 0
           }
@@ -43284,6 +43573,23 @@
           "engagement": {
             "views": 195,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-62081834_25858",
+          "date": "2026-12-28T15:03:34+03:00",
+          "source": "Подслушано Восточное Измайлово | Измайлово | ВАО · VK @izmailovolove",
+          "sentiment": "neutral",
+          "id": "abed0cc6c58d004f26b6",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/izmailovolove",
+          "engagement": {
+            "views": 16,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
@@ -43432,7 +43738,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/vdnh_online",
           "engagement": {
-            "views": 2045,
+            "views": 2047,
             "reactions": 18,
             "forwards": 0,
             "comments": 0
@@ -44157,10 +44463,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/sashabelkovich",
           "engagement": {
-            "views": 94358,
-            "reactions": 871,
-            "forwards": 102,
-            "comments": 60
+            "views": 97584,
+            "reactions": 900,
+            "forwards": 105,
+            "comments": 61
           }
         },
         {
@@ -44994,9 +45300,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/zarinaofficial",
           "engagement": {
-            "views": 5820,
-            "reactions": 25,
-            "forwards": 2,
+            "views": 6599,
+            "reactions": 27,
+            "forwards": 3,
             "comments": 0
           }
         },
@@ -45611,7 +45917,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/arenaplayicenight",
           "engagement": {
-            "views": 108,
+            "views": 123,
             "reactions": 2,
             "forwards": 0,
             "comments": 0
@@ -46826,10 +47132,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/viki_trap",
           "engagement": {
-            "views": 63859,
-            "reactions": 614,
+            "views": 69414,
+            "reactions": 661,
             "forwards": 15,
-            "comments": 47
+            "comments": 49
           }
         },
         {
@@ -48322,8 +48628,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/katoknavdnh",
           "engagement": {
-            "views": 205,
-            "reactions": 13,
+            "views": 236,
+            "reactions": 16,
             "forwards": 4,
             "comments": 3
           }
@@ -48621,7 +48927,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/arenaplayicenight",
           "engagement": {
-            "views": 104,
+            "views": 105,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -50295,7 +50601,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/katoknavdnh",
           "engagement": {
-            "views": 193,
+            "views": 210,
             "reactions": 4,
             "forwards": 1,
             "comments": 2
@@ -55438,7 +55744,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/katoknavdnh",
           "engagement": {
-            "views": 167,
+            "views": 173,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -55577,7 +55883,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/typical_msk",
           "engagement": {
-            "views": 753,
+            "views": 763,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -56609,7 +56915,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/amateursportand",
           "engagement": {
-            "views": 9,
+            "views": 13,
             "reactions": 1,
             "forwards": 1,
             "comments": 0
@@ -56976,10 +57282,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/cosmosvdnh",
           "engagement": {
-            "views": 2876,
+            "views": 2982,
             "reactions": 25,
             "forwards": 3,
-            "comments": 1
+            "comments": 2
           }
         },
         {
@@ -57474,10 +57780,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/zelenogradru",
           "engagement": {
-            "views": 264,
-            "reactions": 0,
-            "forwards": 1,
-            "comments": 0
+            "views": 1254,
+            "reactions": 5,
+            "forwards": 3,
+            "comments": 1
           }
         },
         {
@@ -57521,10 +57827,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/public59804801",
           "engagement": {
-            "views": 2174,
-            "reactions": 0,
-            "forwards": 0,
-            "comments": 13
+            "views": 4345,
+            "reactions": 2,
+            "forwards": 1,
+            "comments": 17
           }
         },
         {
@@ -57564,9 +57870,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mosc1",
           "engagement": {
-            "views": 1259,
-            "reactions": 6,
-            "forwards": 1,
+            "views": 2058,
+            "reactions": 12,
+            "forwards": 2,
             "comments": 0
           }
         },
@@ -57694,6 +58000,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-211634713_13735",
+          "date": "2026-12-30T08:08:00+03:00",
+          "source": "Питомник AXEL | девон-рекс и бурма · VK @cats_of_moscow",
+          "sentiment": "positive",
+          "id": "4e4dadf1e0703e756924",
+          "title": "НОВЫЙ ГОД НЕ ПО ПЛАНУ За завтраком Аксель и Шарлиз наперебой рассказывали Клементине о вчерашних приключениях. — Настоящий снег в чемодане? И конь заржал? Шахматный?! Клементина так разволновалась, что совершенно забыла …",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/cats_of_moscow",
+          "engagement": {
+            "views": 668,
+            "reactions": 86,
+            "forwards": 1,
+            "comments": 1
+          }
+        },
+        {
           "url": "https://rg.ru/2026/12/30/reg-cfo/zimnie-marshruty.html",
           "date": "2026-12-30T07:00:22+03:00",
           "source": "Российская газета",
@@ -57715,7 +58038,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/club43606620",
           "engagement": {
-            "views": 7771,
+            "views": 7772,
             "reactions": 0,
             "forwards": 1,
             "comments": 0
@@ -57743,8 +58066,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/kadetvesti",
           "engagement": {
-            "views": 3080,
-            "reactions": 94,
+            "views": 3535,
+            "reactions": 98,
             "forwards": 6,
             "comments": 1
           }
@@ -57851,6 +58174,23 @@
           }
         },
         {
+          "url": "https://vk.ru/wall-62081834_25867",
+          "date": "2026-12-29T13:55:03+03:00",
+          "source": "Подслушано Восточное Измайлово | Измайлово | ВАО · VK @izmailovolove",
+          "sentiment": "neutral",
+          "id": "d6a9c8581240768de3a7",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/izmailovolove",
+          "engagement": {
+            "views": 16,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/pillfromboring/11236",
           "date": "2026-12-29T13:45:37+03:00",
           "source": "pillfromboring · Telegram @pillfromboring",
@@ -57878,6 +58218,23 @@
           "engagement": {
             "views": 3250,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-143695131_42521",
+          "date": "2026-12-29T13:45:00+03:00",
+          "source": "Единая Россия | Москва · VK @ermoscow",
+          "sentiment": "neutral",
+          "id": "3f32639d53e1deaccf93",
+          "title": "Каток на Красной площади для семей участников СВО. Накануне Нового года «Женское движение Единой России» пригласило на ГУМ-каток на Красной площади участников и ветеранов СВО вместе с семьями. Для жён и детей военнослужа…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/ermoscow",
+          "engagement": {
+            "views": 256,
+            "reactions": 12,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
@@ -58126,8 +58483,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/aashine",
           "engagement": {
-            "views": 6536,
-            "reactions": 33,
+            "views": 8596,
+            "reactions": 60,
             "forwards": 1,
             "comments": 0
           }
@@ -58276,9 +58633,9 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/kidsmsk",
           "engagement": {
-            "views": 765,
-            "reactions": 10,
-            "forwards": 10,
+            "views": 2637,
+            "reactions": 22,
+            "forwards": 18,
             "comments": 0
           }
         },
@@ -58527,6 +58884,23 @@
           "engagement": {
             "views": 8840,
             "reactions": 148
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-62081834_25858",
+          "date": "2026-12-28T15:03:34+03:00",
+          "source": "Подслушано Восточное Измайлово | Измайлово | ВАО · VK @izmailovolove",
+          "sentiment": "neutral",
+          "id": "abed0cc6c58d004f26b6",
+          "title": "⛸Где покататься на коньках в Москве этой зимой Столичные катки предлагают разные форматы зимнего отдыха: ❄️ВДНХ - ледовые дорожки вокруг знаменитых фонтанов. ❄️«Коломенское» - два катка с праздничными декорациями и фотоз…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/izmailovolove",
+          "engagement": {
+            "views": 16,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
@@ -59342,8 +59716,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/krugosvetca",
           "engagement": {
-            "views": 1176,
-            "reactions": 6,
+            "views": 1798,
+            "reactions": 7,
             "forwards": 2,
             "comments": 1
           }
@@ -59539,7 +59913,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/tutaev_novosti",
           "engagement": {
-            "views": 464,
+            "views": 531,
             "reactions": 8,
             "forwards": 1,
             "comments": 0
@@ -59556,7 +59930,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/rybinsk_novosti",
           "engagement": {
-            "views": 587,
+            "views": 620,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -59844,8 +60218,8 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/slimburova_yu",
           "engagement": {
-            "views": 30364,
-            "reactions": 104,
+            "views": 34408,
+            "reactions": 117,
             "forwards": 1,
             "comments": 0
           }
@@ -60342,7 +60716,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/mycityofmoscow",
           "engagement": {
-            "views": 64,
+            "views": 65,
             "reactions": 3,
             "forwards": 0,
             "comments": 0
@@ -60359,7 +60733,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/agzmchsrf",
           "engagement": {
-            "views": 8985,
+            "views": 9122,
             "reactions": 114,
             "forwards": 3,
             "comments": 1
@@ -60941,7 +61315,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/wtc.moscow",
           "engagement": {
-            "views": 209,
+            "views": 224,
             "reactions": 4,
             "forwards": 0,
             "comments": 0
@@ -61102,7 +61476,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/lsd_nnovgorod",
           "engagement": {
-            "views": 270,
+            "views": 289,
             "reactions": 3,
             "forwards": 0,
             "comments": 2
@@ -61119,7 +61493,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/lsdmoskva",
           "engagement": {
-            "views": 32,
+            "views": 35,
             "reactions": 0,
             "forwards": 0,
             "comments": 0
@@ -61198,7 +61572,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/kckk.uralchem",
           "engagement": {
-            "views": 113,
+            "views": 121,
             "reactions": 29,
             "forwards": 0,
             "comments": 0
@@ -61514,10 +61888,10 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/viki_trap",
           "engagement": {
-            "views": 63859,
-            "reactions": 614,
+            "views": 69414,
+            "reactions": 661,
             "forwards": 15,
-            "comments": 47
+            "comments": 49
           }
         },
         {
@@ -65895,7 +66269,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ugexpress2008",
           "engagement": {
-            "views": 96,
+            "views": 97,
             "reactions": 2,
             "forwards": 1,
             "comments": 0
@@ -69341,7 +69715,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/zasluzhennyiyotdyih",
           "engagement": {
-            "views": 1899,
+            "views": 1911,
             "reactions": 60,
             "forwards": 1,
             "comments": 15
@@ -70160,7 +70534,7 @@
           "via": "VK",
           "sourceUrl": "https://vk.ru/ekskursiinaavtobuse",
           "engagement": {
-            "views": 690,
+            "views": 693,
             "reactions": 22,
             "forwards": 5,
             "comments": 0
