@@ -1,8 +1,19 @@
 {
-  "updatedAt": "2026-12-30T16:03:11Z",
+  "updatedAt": "2026-12-30T16:13:17Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://www.mskagency.ru/materials/3581448",
+          "date": "2026-12-30T18:02:38+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "neutral",
+          "id": "68294c46452839cd2f65",
+          "title": "Мероприятия, которые Агентство «Москва» планирует освещать 31 декабря – 10 января",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
         {
           "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbzhILUEwT1ptUWRXRVo2aTVPNm9FQkRvNUQxOXEwMjZCVVdmRWNyemZrRThoNzVVcnAzckw3ZXBXLVYybFhnZXZhN1JkNDluYnFWOHltYTF0WExncGdKTDRLU0hLV05rYlNOT2gyS09FNEx5LTFRYnlrUXVXcXRmRjdtNXFpOGFNZXd4WTFyWFFySzlGdGZQZ0Ywaw?oc=5",
           "date": "2026-12-30T17:00:00+03:00",
@@ -21472,6 +21483,17 @@
           "platform": "sites",
           "via": "Агентство «Москва»: культура RSS",
           "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://news-krd.ru/incident/2026/12/30/851979.html",
+          "date": "2026-12-30T14:53:52+03:00",
+          "source": "Лента новостей Краснодара",
+          "sentiment": "negative",
+          "id": "978a27b264aac119b09f",
+          "title": "На женщину упало ограждение ледового катка в парке Горького в Москве",
+          "platform": "sites",
+          "via": "Лента новостей Краснодара RSS",
+          "sourceUrl": "https://news-krd.ru/"
         },
         {
           "url": "https://krasnodar-news.net/incident/2026/12/30/851979.html",
