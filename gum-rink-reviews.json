@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "q3qpB9Qi9DCoNDIA8P7t0vMsFE765XB",
+      "rating": 1,
+      "date": "2026-12-30T08:31:21.083000+00:00",
+      "author": "Мирон Усмонов",
+      "text": "Нас не пропустили",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "Pqj8y7RdSldcKcyQ01u5R7R_c7sIUUC52",
       "rating": 1,
       "date": "2026-12-29T13:53:01.496000+00:00",
@@ -1191,10 +1200,10 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-29T21:59:23+00:00"
+      "checkedAt": "2026-12-30T17:06:43+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-29T17:16:49+00:00"
+      "checkedAt": "2026-12-30T17:06:45+00:00"
     },
     "afisha": {
       "checkedAt": "2026-12-29T21:59:25+00:00"
@@ -1205,10 +1214,35 @@
   },
   "yandexWidget": {
     "reviewCount": 3901,
-    "checkedAt": "2026-12-29T21:59:24+00:00",
-    "change": 2
+    "checkedAt": "2026-12-30T17:06:45+00:00",
+    "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-30T17:06:43+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 9,
+        "added": 0,
+        "checkedAt": "2026-12-30T17:06:45+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 3901,
+        "checkedAt": "2026-12-30T17:06:46+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
