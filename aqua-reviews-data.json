@@ -13834,6 +13834,15 @@
       "url": "https://2gis.ru/moscow/firm/70000001040359567/tab/reviews"
     },
     {
+      "provider": "yandex",
+      "review_id": "UC4-1-YvzsBG5gxvTomyTFsZR-wMzh4Ft",
+      "rating": 5,
+      "date": "2025-01-10T18:18:20.081000+00:00",
+      "author": "Pticevod Pticevodov",
+      "text": "Комплекс действительно Олимпийский. Неописуемо место по красоте и удобству. Чистейшая вода, удобные раздевалки, везде убрано и чисто. Охрана, парковка, кафе, магазины, акробатический зал, где можно и индивидуально и в группе детям и подросткам. Аквапарк безопасный и весёлый. И парные с индивидуальным и  коллективным парением! Персонал приветливый и высокоорганизованный.Так держать всегда!",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
       "provider": "2gis",
       "review_id": "manual-2gis-7a70dae4203f63d941ccdc42e48750e5",
       "rating": 1,
@@ -20600,15 +20609,46 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-31T17:03:34+00:00"
+      "checkedAt": "2026-12-31T21:40:49+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 18339,
-    "checkedAt": "2026-12-31T17:03:14+00:00",
-    "change": 0
+    "reviewCount": 18338,
+    "checkedAt": "2026-12-31T21:40:32+00:00",
+    "change": -1
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-31T21:40:32+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "schedule",
+        "checkedAt": "2026-12-31T21:40:32+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 18338,
+        "checkedAt": "2026-12-31T21:40:33+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-31T21:40:49+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

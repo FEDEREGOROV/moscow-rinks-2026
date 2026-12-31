@@ -6246,24 +6246,58 @@
   ],
   "yandexWidget": {
     "reviewCount": 643,
-    "checkedAt": "2026-12-31T17:02:40+00:00",
-    "change": 3
+    "checkedAt": "2026-12-31T21:39:57+00:00",
+    "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-31T17:02:38+00:00"
+      "checkedAt": "2026-12-31T21:39:55+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-31T17:02:40+00:00"
+      "checkedAt": "2026-12-31T21:39:57+00:00"
     },
     "afisha": {
-      "checkedAt": "2026-12-30T21:45:08+00:00"
+      "checkedAt": "2026-12-31T21:39:58+00:00"
     },
     "otzovik": {
       "checkedAt": "2026-12-28T11:43:18+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "checkedAt": "2026-12-31T21:39:55+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 6,
+        "added": 0,
+        "checkedAt": "2026-12-31T21:39:57+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 643,
+        "checkedAt": "2026-12-31T21:39:58+00:00"
+      },
+      {
+        "source": "afisha",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 8,
+        "added": 0,
+        "total": 8,
+        "checkedAt": "2026-12-31T21:39:59+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",

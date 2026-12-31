@@ -2,6 +2,33 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "HSZTlRuA2LNn48c8fA_wiBJ3fSZHvHY",
+      "rating": 2,
+      "date": "2026-12-31T17:47:07.072000+00:00",
+      "author": "Мария Руденко",
+      "text": "Огромная очередь, касса как на речном как киоск достоеш документы и их засыпает снегом( мы многодетные), да каток бесплатно в определённое время и дни но прокат 800 р хотя везде 300-500 р☝️!один плюс красивый второй большой",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "JTTDNSKCWAx9QVCbCCvMzWauFZC8BHcJs",
+      "rating": 5,
+      "date": "2026-12-31T17:40:40.332000+00:00",
+      "author": "Козлова Ангелина",
+      "text": "хороший, большой, просторный каток, понравился больше чем гум и в парке горького, но людей многовато.",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "zBUMQrcpiC0Y12hp_UmuP80ht1Ey6-",
+      "rating": 5,
+      "date": "2026-12-31T17:28:01.448000+00:00",
+      "author": "Саша Шмакова",
+      "text": "большой, это классно, там очень красиво",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "qC_WCmhJNzDe3mTI9dJ83gUJImBa2put",
       "rating": 4,
       "date": "2026-12-31T12:27:04.366000+00:00",
@@ -1106,15 +1133,6 @@
       "author": "lidawj",
       "text": "",
       "url": "https://otzovik.com/review_18860885.html"
-    },
-    {
-      "provider": "yandex",
-      "review_id": "7HCniQIUJLCgVshZXL9GXKV9e7PdkL-",
-      "rating": 5,
-      "date": "2026-12-02T19:26:14.166000+00:00",
-      "author": "Irina",
-      "text": "Лёд хорошего качества, людей не много, музыка приятная. Красота! Спасибо!",
-      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
     },
     {
       "provider": "otzovik",
@@ -3324,13 +3342,13 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-31T17:02:54+00:00"
+      "checkedAt": "2026-12-31T21:40:14+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-31T17:02:57+00:00"
+      "checkedAt": "2026-12-31T21:40:17+00:00"
     },
     "afisha": {
-      "checkedAt": "2026-12-30T21:45:34+00:00"
+      "checkedAt": "2026-12-31T21:40:17+00:00"
     },
     "otzovik": {
       "checkedAt": "2026-12-28T17:06:59+00:00"
@@ -3338,10 +3356,44 @@
   },
   "yandexWidget": {
     "reviewCount": 8069,
-    "checkedAt": "2026-12-31T17:02:57+00:00",
-    "change": 1
+    "checkedAt": "2026-12-31T21:40:17+00:00",
+    "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 3,
+        "added": 3,
+        "checkedAt": "2026-12-31T21:40:14+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 6,
+        "added": 0,
+        "checkedAt": "2026-12-31T21:40:17+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 8069,
+        "checkedAt": "2026-12-31T21:40:17+00:00"
+      },
+      {
+        "source": "afisha",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "total": 0,
+        "checkedAt": "2026-12-31T21:40:19+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
