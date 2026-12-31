@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T11:36:20Z",
+  "updatedAt": "2026-12-31T11:40:53Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -29,6 +29,17 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/luzhniki_life/"
+        },
+        {
+          "url": "https://www.bfm.ru/news/628625",
+          "date": "2026-12-31T12:39:44+03:00",
+          "source": "Бизнес ФМ",
+          "sentiment": "neutral",
+          "id": "5e6d1557fa50afd77e2b",
+          "title": "Оттепель не помешает новогодним праздникам на московских катках",
+          "platform": "sites",
+          "via": "Бизнес ФМ RSS",
+          "sourceUrl": "https://www.bfm.ru/"
         },
         {
           "url": "https://www.mskagency.ru/materials/3581431",
@@ -62036,6 +62047,17 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://www.sport.ru/figurnoe_katanie/v-chest-tarasovoy-predlojeno-nazvat-katok-na-krasnoy-ploschadi/article667592/",
+          "date": "2026-12-31T12:26:50+03:00",
+          "source": "Sport.ru",
+          "sentiment": "neutral",
+          "id": "f21726197774111da679",
+          "title": "В честь Тарасовой предложено назвать каток на Красной площади",
+          "platform": "sites",
+          "via": "Sport.ru RSS",
+          "sourceUrl": "https://www.sport.ru/"
+        },
         {
           "url": "https://t.me/barhatnykonek777/26210",
           "date": "2026-12-31T10:56:56+03:00",
