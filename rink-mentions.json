@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:38:24Z",
+  "updatedAt": "2026-12-31T11:07:36Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -59074,6 +59074,17 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://www.mos.ru"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE5paVZHdTlrcFRTcFpKTnVMWDhjczhhOXBjSzhtLWY5NU1jLXZGNmg5c1dhODV3OWo2X09ITQ?oc=5",
+          "date": "2026-12-08T11:00:00+03:00",
+          "source": "Московский часовой",
+          "sentiment": "neutral",
+          "id": "34e925325feeb24b52f0",
+          "title": "На ВДНХ проведут пять ночных сеансов катания на коньках",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://moschas.ru"
         },
         {
           "url": "https://t.me/ritmMoscow/1560",
