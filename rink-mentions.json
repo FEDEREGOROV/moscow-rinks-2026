@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:18:38Z",
+  "updatedAt": "2026-12-31T09:27:13Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -17,6 +17,17 @@
             "views": 301,
             "reactions": 2
           }
+        },
+        {
+          "url": "https://max.ru/centralchannel/AaLH_P2vd2g",
+          "date": "2026-12-30T20:26:15+03:00",
+          "source": "ЦК | ЦЕНТРАЛЬНЫЙ КАНАЛ",
+          "sentiment": "neutral",
+          "id": "d7f809fe6a20d44cb3a0",
+          "title": "⛸️ Тренировки со звездными фигуристами, выступления артистов, мастер-классы — все это ждет гостей в «Лужниках» 16 января. На катке «Южный» пройдет программа «День фигурного катания». Вы сможете покататься вместе с Алексе…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/centralchannel/"
         },
         {
           "url": "https://t.me/mosrutop/63682",
@@ -24433,6 +24444,17 @@
           }
         },
         {
+          "url": "https://max.ru/annamarialive/AaK-BXBbYo4",
+          "date": "2026-12-28T21:59:17+03:00",
+          "source": "Мария Янковская LIVE",
+          "sentiment": "neutral",
+          "id": "bad0cec825b2b74652b8",
+          "title": "Театральный каток или место встречи изменить нельзя! Собираюсь с друзьями на свой любимый каток в Парке Горького. Кто со мной? А кого еще там можно встретить, читайте здесь!",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/annamarialive/"
+        },
+        {
           "url": "https://vk.ru/wall-115718282_210963",
           "date": "2026-12-28T21:58:00+03:00",
           "source": "Афиша Москвы · VK @interestingmoscowafisha",
@@ -48201,6 +48223,17 @@
             "views": 388,
             "reactions": 11
           }
+        },
+        {
+          "url": "https://max.ru/tikandelaki/AaK7zW86Eyk",
+          "date": "2026-12-28T11:38:52+03:00",
+          "source": "Тина Канделаки",
+          "sentiment": "neutral",
+          "id": "5cbe60412c7c2ac98203",
+          "title": "Наши герои не стали ждать кинопремьеры и решили выйти на лёд. В буквальном смысле 🌟 На катке ВДНХ уже можно встретить Умку и героев «Волшебника Изумрудного города». Так мы начинаем знакомить зрителей с нашими фильмами ещ…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/tikandelaki/"
         },
         {
           "url": "https://vk.ru/wall-39128795_156992",
