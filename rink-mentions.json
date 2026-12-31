@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T17:24:16Z",
+  "updatedAt": "2026-12-31T17:56:08Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -76,12 +76,12 @@
         {
           "url": "https://www.mskagency.ru/materials/3581431",
           "date": "2026-12-31T12:08:02+03:00",
-          "source": "Агентство «Москва»",
+          "source": "Агентство «Москва»: культура",
           "sentiment": "neutral",
           "id": "e035e8004ac1b0b4a602",
           "title": "Сергунина: Новые общественные пространства Москвы становятся точками притяжения туристов",
           "platform": "sites",
-          "via": "Агентство «Москва» RSS",
+          "via": "Агентство «Москва»: культура RSS",
           "sourceUrl": "https://www.mskagency.ru/"
         },
         {
@@ -12993,7 +12993,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE80N3p1VDlWWDR2X2oyeXpaZlZsVWRuSUVCM2hMWnZ1VVpYbk9vWWRxbkk2eVVIMk5VZGx0UW9jOVpEdUU1UWRUd3dMeVJxVnEwOGhVV3pPZXQ4Z2U4dmY4bU5n?oc=5",
           "date": "2026-12-14T11:00:00+03:00",
-          "source": "n1media.ru",
+          "source": "N1 Media",
           "sentiment": "neutral",
           "id": "67f456d1a263b8fb57ce",
           "title": "Седокова, Водонаева, Азамасова и другие звёзды вышли на лёд: как прошло открытие катка «Лужники» - https://n1media.ru/",
@@ -23765,6 +23765,17 @@
           "platform": "sites",
           "via": "Радио 1 RSS",
           "sourceUrl": "https://radio1.ru/"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9DS3lXWlJ0ald1S1VlVXRBMjhkQ2RNdmRuUXRoVFlhd3MtYzI3UG0wMTJMNEZuSlRkYVMwYVo5anFLdmlh?oc=5",
+          "date": "2026-12-30T13:36:00+03:00",
+          "source": "ИА Регнум",
+          "sentiment": "neutral",
+          "id": "be0c9e9ed63c0746411e",
+          "title": "Причиной падения ограждения катка на женщину в парке Горького стал ветер",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://regnum.ru"
         },
         {
           "url": "https://t.me/shamovniki/7791",
@@ -44358,6 +44369,17 @@
           }
         },
         {
+          "url": "https://onair.ru/2026/12/31/dorozhnoe-radio-ustroilo-prazdnik-dlya-poklonnikov-filma-cheburashka/",
+          "date": "2026-12-31T00:07:33+03:00",
+          "source": "OnAir.ru",
+          "sentiment": "neutral",
+          "id": "8b6d54a1566ab75d9a8f",
+          "title": "«Дорожное радио» устроило праздник для поклонников фильма «Чебурашка»",
+          "platform": "sites",
+          "via": "OnAir.ru RSS",
+          "sourceUrl": "https://onair.ru/"
+        },
+        {
           "url": "https://vk.ru/wall-10859965_8333",
           "date": "2026-12-30T21:30:03+03:00",
           "source": "Прогулки по Москве: АФИША, Локации, Знакомства · VK @travel_in_moscow",
@@ -47395,7 +47417,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wZFI4a3dOR0N0MjZ1dXoyVVA2a1lEVVV0bWp2dWdxZWFOWnhNa1QxcHhoUFB1TS1ocWRDM1NuWQ?oc=5",
           "date": "2026-12-28T13:57:55+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "19ffc7d7cad475965945",
           "title": "Более 160 тыс. человек посетили каток ВДНХ с момента открытия",
@@ -53656,7 +53678,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE05VGU2ZmxIMXlpMFJXb29NX3JqUjVXWm81V1ZpV1JvU2wzSmQ5S1VDV1R3QjZqUjJFNm11X09lUQ?oc=5",
           "date": "2026-12-17T19:02:45+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "6cf5d4500aa207b80cd8",
           "title": "«Дорожное радио» познакомит слушателей с Чебурашкой на катке ВДНХ",
@@ -56030,7 +56052,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "18564d585bef63801475",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
@@ -58022,7 +58044,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
           "date": "2026-12-09T15:36:46+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "9e92cfbb06cffe5c824b",
           "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
@@ -58627,7 +58649,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "b99b95654f14dab4f860",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
