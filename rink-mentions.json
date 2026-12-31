@@ -1,8 +1,19 @@
 {
-  "updatedAt": "2026-12-31T09:34:03Z",
+  "updatedAt": "2026-12-31T09:37:31Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://www.mskagency.ru/materials/3581431",
+          "date": "2026-12-31T12:08:02+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "neutral",
+          "id": "e035e8004ac1b0b4a602",
+          "title": "Сергунина: Новые общественные пространства Москвы становятся точками притяжения туристов",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
         {
           "url": "https://t.me/veteranrossii_online/33343",
           "date": "2026-12-31T11:31:21+03:00",
@@ -32,6 +43,17 @@
             "views": 1420,
             "reactions": 64
           }
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3581467",
+          "date": "2026-12-31T07:00:02+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "neutral",
+          "id": "68294c46452839cd2f65",
+          "title": "Мероприятия, которые Агентство «Москва» планирует освещать 31 декабря – 10 января",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
         },
         {
           "url": "https://t.me/i_moskva/30191",
@@ -475,7 +497,7 @@
           "date": "2026-12-30T18:02:38+03:00",
           "source": "Агентство «Москва»",
           "sentiment": "neutral",
-          "id": "68294c46452839cd2f65",
+          "id": "d84303a75a827a91bbd431c422cadc173827a3b489dd16ade9a2d3e83b58a32a",
           "title": "Мероприятия, которые Агентство «Москва» планирует освещать 31 декабря – 10 января",
           "platform": "sites",
           "via": "Агентство «Москва» RSS",
@@ -10626,6 +10648,17 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/moscowsport/"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBpeVlpeWRwUE1Mek5DdEFnc1p5WGlTR0MtbEZqWVFRZkZFYnZiX0N5cHI1ZEhiMk1NM01lRVE5bzI0VFVudWp3NGZhUC0xYkZhMGVUMVlJd1ZQOWlZMk04YkdOZmNEb3VVZ3U5ckVrN1BxdldYZlAxb2x1dw?oc=5",
+          "date": "2026-12-17T12:06:18+03:00",
+          "source": "Афиша",
+          "sentiment": "neutral",
+          "id": "7d5dea6c14c4fddf9158",
+          "title": "Новогодняя ночь на Катке «Лужники», отзывы на спортивное мероприятие",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.afisha.ru"
         },
         {
           "url": "https://vk.ru/wall-29357706_18620",
