@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "a3mnpP7-9gE4LPdca9V_tjRk_a4fkj7pz",
+      "rating": 5,
+      "date": "2026-12-31T11:54:48.470000+00:00",
+      "author": "Карина",
+      "text": "Хороший аквапарк, всё понравилось! Большой выбор горок, приятная атмосфера, можно отлично провести время с друзьями или семьёй. Везде чисто, персонал приветливый. Остались хорошие впечатления, обязательно хотелось бы посетить ещё раз!",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "tngNH6nPwW5RdJD_YtRUmktbT9fxBA",
       "rating": 1,
       "date": "2026-12-30T08:52:50.646000+00:00",
@@ -9292,6 +9301,15 @@
       "date": "2025-12-05T12:53:59.656000+00:00",
       "author": "Влад Калугин",
       "text": "Здравствуйте. Посетил аквапарк, был доволен. Хорошие водные горки, доброй персонал, вкусная еда. Отмечу термальные зоны, великолепная сауна. Также попробовал пилинг рыбками Гара-Руфу, остался с отличными впечатлениями. Бассейны комфортной температуры.",
+      "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "xWCrAFPFSer2IIr1YbERQX_upCzM8u",
+      "rating": 4,
+      "date": "2025-12-04T17:12:21.523000+00:00",
+      "author": "Саша М",
+      "text": "Хорошие горки , а так же басейны .\nЕсть и холодные и горячие с открытый и  морским течением , а так же с волнами .\nЕсть бани , хамам и комната с снегом . \nВкусно кафе . Но очень долго ждать очереть на горки , а так же большие толпы в бассейнах",
       "url": "https://yandex.ru/maps/org/akvakompleks_luzhniki/184720394032/reviews/"
     },
     {
@@ -20582,15 +20600,46 @@
       "checkedAt": "2026-12-15T09:54:19+00:00"
     },
     "yandex": {
-      "checkedAt": "2026-12-30T21:45:56+00:00"
+      "checkedAt": "2026-12-31T17:03:34+00:00"
     }
   },
   "yandexWidget": {
     "reviewCount": 18339,
-    "checkedAt": "2026-12-30T21:45:56+00:00",
-    "change": 1
+    "checkedAt": "2026-12-31T17:03:14+00:00",
+    "change": 0
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-31T17:03:14+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "not_configured",
+        "trigger": "recovery",
+        "checkedAt": "2026-12-31T17:03:14+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 18339,
+        "checkedAt": "2026-12-31T17:03:14+00:00"
+      },
+      {
+        "source": "yandexBackfill",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2026-12-31T17:03:34+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
