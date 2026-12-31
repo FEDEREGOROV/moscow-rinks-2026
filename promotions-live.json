@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T06:04:49Z",
+  "checkedAt": "2026-12-31T06:16:57Z",
   "items": [
     {
       "id": "f8b9ef7f677b9c8a7a6f",
@@ -265,7 +265,7 @@
       "state": "removed",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-30T06:20:55Z",
-      "missingChecks": 8
+      "missingChecks": 9
     },
     {
       "id": "767799e7c6caf6e7e45b",
@@ -278,7 +278,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-30T10:03:24Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -293,7 +293,7 @@
       "state": "removed",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-30T06:20:55Z",
-      "missingChecks": 8
+      "missingChecks": 9
     },
     {
       "id": "186d36c8aaff5740741f",
@@ -306,7 +306,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -320,7 +320,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-02T06:54:09Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -334,7 +334,7 @@
       "expiresOn": "2026-01-31",
       "state": "expired",
       "firstSeen": "2026-12-22T09:40:58Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -363,7 +363,7 @@
       "state": "removed",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-30T06:20:55Z",
-      "missingChecks": 8
+      "missingChecks": 9
     },
     {
       "id": "781a5d563f671d29e495",
@@ -376,7 +376,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -390,7 +390,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-30T10:03:24Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -402,9 +402,9 @@
       "source": "https://fpark.ru/sales/akvaset/",
       "origin": "https://fpark.ru/sales/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -416,9 +416,9 @@
       "source": "https://fpark.ru/sales/skidki-lgotnikam-akvapark/",
       "origin": "https://fpark.ru/sales/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -430,9 +430,9 @@
       "source": "https://fpark.ru/sales/akciya-dlya-bolshih-kompanii/",
       "origin": "https://fpark.ru/sales/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -444,9 +444,9 @@
       "source": "https://fpark.ru/sales/morning/",
       "origin": "https://fpark.ru/sales/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -458,9 +458,9 @@
       "source": "https://fpark.ru/sales/hpb/",
       "origin": "https://fpark.ru/sales/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -472,9 +472,9 @@
       "source": "https://fpark.ru/sales/evening/",
       "origin": "https://fpark.ru/sales/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -486,9 +486,9 @@
       "source": "https://fpark.ru/sales/podarok-k-semeynomu-tarifu-2/",
       "origin": "https://fpark.ru/sales/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -500,9 +500,9 @@
       "source": "https://fpark.ru/sales/malisham-besplatno/",
       "origin": "https://fpark.ru/sales/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -516,7 +516,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -530,7 +530,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -544,7 +544,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -558,7 +558,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -572,7 +572,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -586,7 +586,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -600,7 +600,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -615,7 +615,7 @@
       "state": "removed",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-17T12:59:52Z",
-      "missingChecks": 107
+      "missingChecks": 108
     },
     {
       "id": "261c38cb12d26e6703e8",
@@ -629,7 +629,7 @@
       "state": "removed",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-17T12:59:52Z",
-      "missingChecks": 107
+      "missingChecks": 108
     },
     {
       "id": "f44f4c5fcad6cc72e16e",
@@ -642,7 +642,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -656,7 +656,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -671,7 +671,7 @@
       "state": "removed",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-17T12:59:52Z",
-      "missingChecks": 107
+      "missingChecks": 108
     },
     {
       "id": "0bd155556231ab74a66b",
@@ -684,7 +684,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -698,7 +698,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -712,7 +712,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -727,7 +727,7 @@
       "state": "removed",
       "firstSeen": "2026-12-01T07:00:30Z",
       "lastSeen": "2026-12-17T12:59:52Z",
-      "missingChecks": 107
+      "missingChecks": 108
     },
     {
       "id": "55be036250329479fad3",
@@ -740,7 +740,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -754,7 +754,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -768,7 +768,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -782,7 +782,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -796,7 +796,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -808,9 +808,9 @@
       "source": "https://parkgorkogo.ru/rinks/",
       "origin": "https://parkgorkogo.ru/rinks/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-25T10:28:10Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -822,9 +822,9 @@
       "source": "https://vdnh.ru/katok/",
       "origin": "https://vdnh.ru/katok/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-16T11:58:41Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -836,9 +836,9 @@
       "source": "https://vdnh.ru/katok/",
       "origin": "https://vdnh.ru/katok/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-11T11:59:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -850,9 +850,9 @@
       "source": "https://vdnh.ru/katok/",
       "origin": "https://vdnh.ru/katok/",
       "expiresOn": "2027-02-27",
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -864,9 +864,9 @@
       "source": "https://vdnh.ru/katok/",
       "origin": "https://vdnh.ru/katok/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -878,9 +878,9 @@
       "source": "https://vdnh.ru/katok/",
       "origin": "https://vdnh.ru/katok/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -892,9 +892,9 @@
       "source": "https://vdnh.ru/katok/",
       "origin": "https://vdnh.ru/katok/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -906,9 +906,9 @@
       "source": "https://vdnh.ru/katok/",
       "origin": "https://vdnh.ru/katok/",
       "expiresOn": "2027-02-27",
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -920,9 +920,9 @@
       "source": "https://vdnh.ru/katok/",
       "origin": "https://vdnh.ru/katok/",
       "expiresOn": "2027-02-27",
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -934,9 +934,9 @@
       "source": "https://vdnh.ru/katok/",
       "origin": "https://vdnh.ru/katok/",
       "expiresOn": "2027-02-27",
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-18T16:00:27Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -948,9 +948,9 @@
       "source": "https://vdnh.ru/katok/",
       "origin": "https://vdnh.ru/katok/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:02:11Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -962,10 +962,10 @@
       "source": "https://vdnh.ru/katok/",
       "origin": "https://vdnh.ru/katok/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "removed",
       "firstSeen": "2026-12-01T07:02:11Z",
       "lastSeen": "2026-12-16T09:03:18Z",
-      "missingChecks": 110
+      "missingChecks": 111
     },
     {
       "id": "35a9952f7b0f94e7f51b",
@@ -976,9 +976,9 @@
       "source": "https://tennisclubstrogino.ru/arenda/",
       "origin": "https://tennisclubstrogino.ru/arenda/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -990,9 +990,9 @@
       "source": "https://tennisclubstrogino.ru/arenda/",
       "origin": "https://tennisclubstrogino.ru/arenda/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -1004,9 +1004,9 @@
       "source": "https://tennisclubstrogino.ru/arenda/",
       "origin": "https://tennisclubstrogino.ru/arenda/",
       "expiresOn": null,
-      "state": "unavailable",
+      "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T03:05:26Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -1020,7 +1020,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     },
     {
@@ -1034,7 +1034,7 @@
       "expiresOn": null,
       "state": "on-page",
       "firstSeen": "2026-12-01T07:00:30Z",
-      "lastSeen": "2026-12-31T06:04:49Z",
+      "lastSeen": "2026-12-31T06:16:57Z",
       "missingChecks": 0
     }
   ],
@@ -1049,13 +1049,13 @@
       "section": "rinks",
       "venue": "Каток на ВДНХ",
       "url": "https://vdnh.ru/katok/",
-      "status": "unavailable"
+      "status": "checked"
     },
     {
       "section": "rinks",
       "venue": "Каток Парка Горького",
       "url": "https://parkgorkogo.ru/rinks/",
-      "status": "unavailable"
+      "status": "checked"
     },
     {
       "section": "rinks",
@@ -1079,13 +1079,13 @@
       "section": "aquaparks",
       "venue": "Аквапарк «Карибия»",
       "url": "https://karibiya.ru/news/",
-      "status": "unavailable"
+      "status": "checked"
     },
     {
       "section": "aquaparks",
       "venue": "Аквапарк «Фэнтази»",
       "url": "https://fpark.ru/sales/",
-      "status": "unavailable"
+      "status": "checked"
     },
     {
       "section": "aquaparks",
@@ -1133,7 +1133,7 @@
       "section": "tennis",
       "venue": "«СпортВсегда Янтарь»",
       "url": "https://tennisclubstrogino.ru/arenda/",
-      "status": "unavailable"
+      "status": "checked"
     }
   ]
 }
