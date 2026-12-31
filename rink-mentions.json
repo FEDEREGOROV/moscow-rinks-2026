@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T03:25:02Z",
+  "updatedAt": "2026-12-31T04:00:32Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -486,15 +486,15 @@
           }
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbzhILUEwT1ptUWRXRVo2aTVPNm9FQkRvNUQxOXEwMjZCVVdmRWNyemZrRThoNzVVcnAzckw3ZXBXLVYybFhnZXZhN1JkNDluYnFWOHltYTF0WExncGdKTDRLU0hLV05rYlNOT2gyS09FNEx5LTFRYnlrUXVXcXRmRjdtNXFpOGFNZXd4WTFyWFFySzlGdGZQZ0Ywaw?oc=5",
+          "url": "https://dailymoscow.ru/news/na-katke-luzhniki-v-novogodnie-kanikuly-pokazhut-kukolnye-spektakli",
           "date": "2026-12-30T17:00:00+03:00",
           "source": "Daily Moscow",
           "sentiment": "neutral",
           "id": "053e136aae99fe2e66f3",
           "title": "На катке «Лужники» в новогодние каникулы покажут кукольные спектакли",
           "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://dailymoscow.ru"
+          "via": "Daily Moscow RSS",
+          "sourceUrl": "https://dailymoscow.ru/"
         },
         {
           "url": "https://max.ru/luzhniki_life/AaLHLVpZelc",
@@ -12007,7 +12007,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE80N3p1VDlWWDR2X2oyeXpaZlZsVWRuSUVCM2hMWnZ1VVpYbk9vWWRxbkk2eVVIMk5VZGx0UW9jOVpEdUU1UWRUd3dMeVJxVnEwOGhVV3pPZXQ4Z2U4dmY4bU5n?oc=5",
           "date": "2026-12-14T18:45:00+03:00",
-          "source": "n1media.ru",
+          "source": "N1 Media",
           "sentiment": "neutral",
           "id": "67f456d1a263b8fb57ce",
           "title": "Седокова, Водонаева, Азамасова и другие звёзды вышли на лёд: как прошло открытие катка «Лужники» - https://n1media.ru/",
@@ -46626,7 +46626,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wZFI4a3dOR0N0MjZ1dXoyVVA2a1lEVVV0bWp2dWdxZWFOWnhNa1QxcHhoUFB1TS1ocWRDM1NuWQ?oc=5",
           "date": "2026-12-28T13:57:55+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "19ffc7d7cad475965945",
           "title": "Более 160 тыс. человек посетили каток ВДНХ с момента открытия",
@@ -54799,7 +54799,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1wdDYwTmRsQUJlNUwxX2c1TFpibWlwbmJnbTdoTVdlR2x1eE5mRFJkQjlGRUdQekt3UmdhTUVVSQ?oc=5",
           "date": "2026-12-11T16:27:52+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "18564d585bef63801475",
           "title": "Установить новогоднюю ель или оформить каток: возможности для бизнеса на ВДНХ",
@@ -56791,7 +56791,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE1EcHdVYnJPRWV6YnkxWHFOMmVKSmxoREZmd3hvcW9lYVUyZHlocUw2VGd0XzVoWjJOeFI0YzhkMA?oc=5",
           "date": "2026-12-09T15:36:46+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "9e92cfbb06cffe5c824b",
           "title": "От ярких кадров до новых развлечений: что ждет гостей катка ВДНХ",
@@ -57396,7 +57396,7 @@
         {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE91M25KYV9ZZVUzVDI2Sno3QXBxdHVLOVV6bGVTMmt5WVJmRzFTZGZ3Ty1oc2twYkJhOFZQVm1kOA?oc=5",
           "date": "2026-12-08T16:37:49+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "b99b95654f14dab4f860",
           "title": "ВДНХ под звездами: на катке пройдут ночные сеансы катания",
@@ -61064,6 +61064,17 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://www.mskagency.ru/materials/3581483",
+          "date": "2026-12-31T06:00:03+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "negative",
+          "id": "6a8561c720cd9e6b36e8",
+          "title": "Обзор московских событий в СМИ за 31 декабря",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
         {
           "url": "https://t.me/rf_krs/6871",
           "date": "2026-12-30T23:55:18+03:00",
