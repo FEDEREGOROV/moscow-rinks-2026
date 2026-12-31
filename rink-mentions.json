@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T00:14:44Z",
+  "updatedAt": "2026-12-31T00:15:45Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -43847,6 +43847,23 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://vk.ru/wall-10859965_8333",
+          "date": "2026-12-30T21:30:03+03:00",
+          "source": "Прогулки по Москве: АФИША, Локации, Знакомства · VK @travel_in_moscow",
+          "sentiment": "neutral",
+          "id": "41dd4308c8c1cff22b2c",
+          "title": "Ночь на льду: необычный способ провести каникулы 🗓️ с 6 на 7 января и с 23 на 24 января 00:00–03:00 📍 Каток на ВДНХ ([#alias|yandex.ru/maps/-/CXt...|https://yandex.ru/maps/-/CXtDjM7g]) 🎟️ от 1000 ₽ На ВДНХ пройдут специа…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/travel_in_moscow",
+          "engagement": {
+            "views": 779,
+            "reactions": 130,
+            "forwards": 0,
+            "comments": 0
+          }
+        },
         {
           "url": "https://t.me/mosrutop/63682",
           "date": "2026-12-30T20:05:08+03:00",
