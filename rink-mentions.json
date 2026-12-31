@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T07:15:04Z",
+  "updatedAt": "2026-12-31T07:16:02Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -61864,6 +61864,17 @@
             "views": 13,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://www.newsvl.ru/photos/2026/12/31/242361/",
+          "date": "2026-12-31T06:15:00+03:00",
+          "source": "Новости Владивостока (VL.ru)",
+          "sentiment": "negative",
+          "id": "4059e1306ccb73743cd8",
+          "title": "Катки, лыжи, ёлочные игрушки и грифоны – фотоитоги декабря",
+          "platform": "sites",
+          "via": "Новости Владивостока (VL.ru) RSS",
+          "sourceUrl": "https://www.newsvl.ru/"
         },
         {
           "url": "https://www.mskagency.ru/materials/3581483",
