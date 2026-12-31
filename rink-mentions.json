@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-31T00:11:39Z",
+  "updatedAt": "2026-12-31T00:14:44Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/i_moskva/30191",
+          "date": "2026-12-31T00:56:26+03:00",
+          "source": "Москва | Куда сходить? · Telegram @i_moskva",
+          "sentiment": "neutral",
+          "id": "25742a1a236461b1f9e4",
+          "title": "Мультимедийный каток в Лужниках 📸 moanneta Москва. Куда сходить/Новости / 📲 Мы в MAX",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/i_moskva",
+          "engagement": {
+            "views": 301,
+            "reactions": 2
+          }
+        },
         {
           "url": "https://t.me/mosrutop/63682",
           "date": "2026-12-30T20:05:08+03:00",
@@ -22928,6 +22943,21 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/osdru/51117",
+          "date": "2026-12-30T22:43:01+03:00",
+          "source": "OSD.RU |Отдых с детьми |Афиша для заботливых родителей: рекомендации, отзывы · Telegram @osdru",
+          "sentiment": "neutral",
+          "id": "a54da8e673a8ed2ad01c",
+          "title": "Дайджест ваших отзывов ✅ Шоу \"Алиса: время чудес\" 🖍️ Анна 🖍️ Александра 🖍️ Анастасия 🖍️ Евгения 🖍️ Ольга 🖍️ Ирина ✅ Ледовое Шоу Татьяны Навки \"Щелкунчик\" ✅ Навка шоу, Мегаспорт, \"Орфей и Эвридика\" ✅ Фестиваль орхидей в А…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/osdru",
+          "engagement": {
+            "views": 402,
+            "reactions": 19
+          }
+        },
+        {
           "url": "https://shnyagi.net/782710-novyy-god-po-sovetski-kak-prazdnovali-v-50-h.html",
           "date": "2026-12-30T22:38:57+03:00",
           "source": "Шняги.Нет - Вселенная досуга. Приколы, Юмор. Развлекуха!",
@@ -22937,6 +22967,21 @@
           "platform": "sites",
           "via": "Шняги.Нет - Вселенная досуга. Приколы, Юмор. Развлекуха! RSS",
           "sourceUrl": "https://shnyagi.net/"
+        },
+        {
+          "url": "https://t.me/ENews112/31074",
+          "date": "2026-12-30T22:15:38+03:00",
+          "source": "112 · Telegram @enews112",
+          "sentiment": "negative",
+          "id": "2635a75ef2747b6d0b26",
+          "title": "В московском Парке Горького на 41-летнюю женщину упало ограждение у катка . Сильный ветер повалил конструкцию, которой ограничили место ремонта. У пострадавшей диагностировали черепно-мозговую травму. Другие события дня:…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/enews112",
+          "engagement": {
+            "views": 20000,
+            "reactions": 0
+          }
         },
         {
           "url": "https://t.me/frandettiumnichaet/4370",
@@ -22951,6 +22996,21 @@
           "engagement": {
             "views": 332,
             "reactions": 43
+          }
+        },
+        {
+          "url": "https://t.me/themska/18912",
+          "date": "2026-12-30T20:35:03+03:00",
+          "source": "The Москва · Telegram @themska",
+          "sentiment": "negative",
+          "id": "8c35f512f4322485db55",
+          "title": "Навес катка обрушился на женщину в парке Горького Пострадавшей оказывают медицинскую помощь на месте происшествия. The Москва",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/themska",
+          "engagement": {
+            "views": 2890,
+            "reactions": 32
           }
         },
         {
@@ -60989,6 +61049,21 @@
           "engagement": {
             "views": 96,
             "reactions": 4
+          }
+        },
+        {
+          "url": "https://t.me/turkoholic/4037",
+          "date": "2026-12-30T22:47:10+03:00",
+          "source": "Восторг — дело тонкое · Telegram @turkoholic",
+          "sentiment": "neutral",
+          "id": "c362df872e8248d43925",
+          "title": "Простите, но вчера был идеальный, прямо каноничный декабрьский день накануне Нового года! Пока делала видео, сама себе позавидовала 😁 Оцените программу: каток и ярмарка у ГУМа, «Щелкунчик» в МАМТ, наряжали ёлку. К моему …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/turkoholic",
+          "engagement": {
+            "views": 587,
+            "reactions": 20
           }
         },
         {
