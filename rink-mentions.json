@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:16:25Z",
+  "updatedAt": "2026-12-31T13:34:54Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -62064,6 +62064,17 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://nao-info.ru/2026/12/31/katok-na-krasnoy-ploschadi-mogut-nazvat-v-chest-tatyany-tarasovoy.html",
+          "date": "2026-12-31T14:04:00+03:00",
+          "source": "Информационное агентство \"НАО-ИНФО\"",
+          "sentiment": "neutral",
+          "id": "06fdac086d56b778a733",
+          "title": "Каток на Красной площади могут назвать в честь Татьяны Тарасовой",
+          "platform": "sites",
+          "via": "Информационное агентство \"НАО-ИНФО\" RSS",
+          "sourceUrl": "https://nao-info.ru/"
+        },
         {
           "url": "https://www.sport.ru/figurnoe_katanie/v-chest-tarasovoy-predlojeno-nazvat-katok-na-krasnoy-ploschadi/article667592/",
           "date": "2026-12-31T12:26:50+03:00",
