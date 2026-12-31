@@ -1,8 +1,38 @@
 {
-  "updatedAt": "2026-12-31T09:27:13Z",
+  "updatedAt": "2026-12-31T09:33:01Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/veteranrossii_online/33343",
+          "date": "2026-12-31T11:31:21+03:00",
+          "source": "ВЕТЕРАНЫ России on-line · Telegram @veteranrossii_online",
+          "sentiment": "negative",
+          "id": "e4aa3abcebf4a76a37b6",
+          "title": "#Подборка #новостей #СМИ к обеду 31 декабря 2026 г. 🔴 Новогоднее перемирие. С 00:01 мск 31 декабря в зоне СВО действует режим прекращения огня до 00:01 мск 2 января. Минобороны предупредило об ответе на нарушения. 🔴 Обме…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/veteranrossii_online",
+          "engagement": {
+            "views": 1750,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/MoscowSportOfficial/14338",
+          "date": "2026-12-31T09:01:01+03:00",
+          "source": "Московский спорт · Telegram @moscowsportofficial",
+          "sentiment": "neutral",
+          "id": "5ccb2962f77ce25024ff",
+          "title": "Доброе утро тем, кто готов забежать в Новый год! 🎄 Дорезаем праздничные салатики и отправляемся в «Лужники» встречать 2027 год в движении. Ночью здесь пройдет фестиваль «Первый старт »! Кто планирует участвовать в Нового…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowsportofficial",
+          "engagement": {
+            "views": 1420,
+            "reactions": 64
+          }
+        },
         {
           "url": "https://t.me/i_moskva/30191",
           "date": "2026-12-31T00:56:26+03:00",
@@ -22982,6 +23012,36 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/mscafisha/10889",
+          "date": "2026-12-31T09:09:59+03:00",
+          "source": "Афиша бесплатных событий Москвы · Telegram @mscafisha",
+          "sentiment": "neutral",
+          "id": "b7bec42a448086825048",
+          "title": "Новогодний маршрут по самым красивым локациям Москвы 2026-2027 🎅 Новогодние декорации на Поварской улице https://t.me/wondermoscow/47411 🎅 “Зефирный” Столешников переулок https://t.me/AroundMos/11326 🎅 Елка в стиле хай-т…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscafisha",
+          "engagement": {
+            "views": 24,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/XAH345345/199828",
+          "date": "2026-12-31T08:38:08+03:00",
+          "source": "⚡️⚡️⚡️ Дружим против Собянина, спасаем и улучшаем Москву ❗️❗️❗️ · Telegram @xah345345",
+          "sentiment": "neutral",
+          "id": "856bab7e0fc750838c60",
+          "title": "Новогодний маршрут по самым красивым локациям Москвы 2026-2027 🎅 Елка из плюшевых козочек https://t.me/moscowafishi/18289 🎅 Новогодние декорации на Поварской улице https://t.me/wondermoscow/47411 🎅 “Северное сияние» на Т…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/xah345345",
+          "engagement": {
+            "views": 124,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://t.me/osdru/51117",
           "date": "2026-12-30T22:43:01+03:00",
           "source": "OSD.RU |Отдых с детьми |Афиша для заботливых родителей: рекомендации, отзывы · Telegram @osdru",
@@ -43946,6 +44006,21 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/moscowtripps/4599",
+          "date": "2026-12-31T11:06:43+03:00",
+          "source": "Moscow Trip · Telegram @moscowtripps",
+          "sentiment": "neutral",
+          "id": "5d40147de2fd85d454e2",
+          "title": "2027 год на ВДНХ встретят на Звёздном катке. В новогоднюю ночь здесь зазвучат хиты «Города 312», «Орлов Бенд» и Газана. У фонтана «Каменный цветок» фигуристы покажут номера. Запланированы мастер-классы, танцевальные флеш…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowtripps",
+          "engagement": {
+            "views": 3,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-10859965_8333",
           "date": "2026-12-30T21:30:03+03:00",
           "source": "Прогулки по Москве: АФИША, Локации, Знакомства · VK @travel_in_moscow",
@@ -61883,6 +61958,21 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://t.me/barhatnykonek777/26210",
+          "date": "2026-12-31T10:56:56+03:00",
+          "source": "БАРХАТНЫЙ КОНЁК · Telegram @barhatnykonek777",
+          "sentiment": "neutral",
+          "id": "43dd6baf8986db75df47",
+          "title": "В честь Татьяны Тарасовой предложено назвать каток на Красной площади: «Она мечтала о своем льду» Идею предложил российский предприниматель Михаил Куснирович «Хочется сказать Татьяне Анатольевне, что в суете не сказали п…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/barhatnykonek777",
+          "engagement": {
+            "views": 1650,
+            "reactions": 78
+          }
+        },
         {
           "url": "https://t.me/vladivostokkstati/20715",
           "date": "2026-12-31T06:15:15+03:00",
