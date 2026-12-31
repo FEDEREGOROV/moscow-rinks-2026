@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T17:06:05Z",
+  "updatedAt": "2026-12-31T17:24:16Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -44235,6 +44235,17 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://svaomos.news/news/svao/gorod-312-i-gazan-vystupyat-na-katke-vdnh-v-novogodnyuyu-noch/",
+          "date": "2026-12-31T18:38:30+03:00",
+          "source": "Новости северо-востока столицы",
+          "sentiment": "neutral",
+          "id": "5d4189a39b13d5ff5f5a",
+          "title": "«Город 312» и Gazan выступят на катке ВДНХ в новогоднюю ночь",
+          "platform": "sites",
+          "via": "Новости северо-востока столицы RSS",
+          "sourceUrl": "https://svaomos.news/"
+        },
         {
           "url": "https://vk.ru/wall-53895352_139093",
           "date": "2026-12-31T15:39:00+03:00",
