@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T17:56:08Z",
+  "updatedAt": "2026-12-31T22:02:55Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -23150,6 +23150,17 @@
     "gorky": {
       "news": [
         {
+          "url": "https://max.ru/entertainmentforkids/AaLM1UOATdQ",
+          "date": "2026-12-31T19:00:58+03:00",
+          "source": "Нарядные обстоятельства | Мама Настя и сын Матвей",
+          "sentiment": "neutral",
+          "id": "3fb425f8a6f976469de1",
+          "title": "Этим последним постом уходящего года хочу сказать: гулять семь часов по Москве перед походом на каток было, пожалуй, не самой лучшей идеей 😂 Время мы, конечно, провели суперклассно, но устали очень сильно! Поэтому сейчас…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/entertainmentforkids/"
+        },
+        {
           "url": "https://typical-moscow.ru/pesni-pod-gitaru-s-akterami-i-karnaval-na-ldu-chto-proishodit-na-teatralnom-katke-v-parke-gorkogo/",
           "date": "2026-12-31T17:14:05+03:00",
           "source": "Типичная Москва",
@@ -24059,6 +24070,17 @@
           }
         },
         {
+          "url": "https://max.ru/hisense_russia/AaLGbs64A5Q",
+          "date": "2026-12-30T13:11:20+03:00",
+          "source": "Hisense",
+          "sentiment": "positive",
+          "id": "723dcd9bf50dff7573b7",
+          "title": "Спасибо, что этот год вы провели с Hisense ❤️ Вот и подходит к концу 2026 год. И, честно говоря, нам есть что вспомнить! Он получился невероятно насыщенным: — Стали официальными партнёрами и спонсорами чемпионата мира по…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/hisense_russia/"
+        },
+        {
           "url": "https://t.me/oimaskva/9155",
           "date": "2026-12-30T13:05:37+03:00",
           "source": "Ой, Москва · Telegram @oimaskva",
@@ -24087,6 +24109,17 @@
             "views": 810,
             "reactions": 26
           }
+        },
+        {
+          "url": "https://max.ru/gorkypark/AaLGZJ6Rffg",
+          "date": "2026-12-30T13:00:12+03:00",
+          "source": "Парк Горького",
+          "sentiment": "neutral",
+          "id": "2cf31bf3ebd29a286826",
+          "title": "Красоты в вашу ленту: чемпионки мира по художественной гимнастике Дина и Арина Аверины и олимпийский чемпион по фигурному катанию Дмитрий Соловьев на «Театральном катке» 😍 Кого только не встретишь на льду Парка Горького …",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/gorkypark/"
         },
         {
           "url": "https://vk.ru/wall-1672730_515355",
@@ -24445,6 +24478,17 @@
           }
         },
         {
+          "url": "https://max.ru/gorkypark/AaLB4uuja6s",
+          "date": "2026-12-29T16:00:03+03:00",
+          "source": "Парк Горького",
+          "sentiment": "positive",
+          "id": "deaa0fba6a5ade9a7c68",
+          "title": "Новогодние мастер-классы в Парке Горького 🎨 Подарок, украшение на елку или маску для «Театрального катка» можно сделать своими руками. С 30 декабря по 10 января расписываем, вырезаем и собираем: выбирайте день и приходит…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/gorkypark/"
+        },
+        {
           "url": "https://t.me/kate_pro_dosugNEW/129961",
           "date": "2026-12-29T14:50:32+03:00",
           "source": "🎏Kate_pro_dosug🎏 I Кейт_про_досуг| Афиша, дети и Москва · Telegram @kate_pro_dosugnew",
@@ -24603,6 +24647,17 @@
           }
         },
         {
+          "url": "https://max.ru/id7722000820_gos1/AaLA21A5cCc",
+          "date": "2026-12-29T11:12:08+03:00",
+          "source": "Активист|МТУСИ",
+          "sentiment": "neutral",
+          "id": "378bbcbd11c7ccf86642",
+          "title": "• Новогодняя акция • 🎄Студенты МТУСИ, поздравляем вас с приближающимися праздниками! Пусть ваши выходные пройдут ярко, уютно и максимально активно. А чтобы провести их с двойной пользой, мы запускаем зимнюю фотоакцию, пр…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/id7722000820_gos1/"
+        },
+        {
           "url": "https://t.me/activist_mtuci/2752",
           "date": "2026-12-29T11:06:10+03:00",
           "source": "activist_mtuci · Telegram @activist_mtuci",
@@ -24743,6 +24798,17 @@
             "views": 765,
             "reactions": 31
           }
+        },
+        {
+          "url": "https://max.ru/ttabakova/AaK-DgmMMRc",
+          "date": "2026-12-28T22:08:40+03:00",
+          "source": "Театр Олега Табакова",
+          "sentiment": "neutral",
+          "id": "63fdf9fa3ba8fc74015d",
+          "title": "Встретили актрису Яну Сексте в образе из «Гарри Поттера» на катке в Парке Горького. Звезда уверенно держится на коньках, хотя, признается, что научилась кататься на коньках всего год назад. «Обычно в Новый год я играю сп…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/ttabakova/"
         },
         {
           "url": "https://max.ru/annamarialive/AaK-BXBbYo4",
@@ -25313,6 +25379,17 @@
             "forwards": 4,
             "comments": 0
           }
+        },
+        {
+          "url": "https://max.ru/gorkypark/AaK9KoHqfrU",
+          "date": "2026-12-28T18:00:09+03:00",
+          "source": "Парк Горького",
+          "sentiment": "neutral",
+          "id": "acc86c63382987d11aaf",
+          "title": "Главное, чтобы костюмчик сидел! 🎭 Вместе с телеканалом «МИР» запускаем фотоконкурс «Главная роль» на лучший сценический образ среди гостей «Театрального катка» Конкурс пройдет с 28 декабря по 23 января. Каждую субботу бу…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/gorkypark/"
         },
         {
           "url": "https://vk.ru/wall-172959188_112239",
@@ -27326,6 +27403,17 @@
             "views": 1420,
             "reactions": 77
           }
+        },
+        {
+          "url": "https://max.ru/hisense_russia/AaKw71bGAdg",
+          "date": "2026-12-26T09:00:05+03:00",
+          "source": "Hisense",
+          "sentiment": "positive",
+          "id": "3282b1452e2fa5bd7f78",
+          "title": "Новогоднее волшебство вместе с Hisense! Мы открыли праздничную фотозону на катке в Парке Горького в Москве ✨ Обязательно приходите покататься на коньках, сделать красивые фотографии, зарядиться новогодним настроением и, …",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/hisense_russia/"
         },
         {
           "url": "https://vk.ru/wall-51023203_22783",
@@ -45954,6 +46042,17 @@
           }
         },
         {
+          "url": "https://max.ru/id7722000820_gos1/AaLA21A5cCc",
+          "date": "2026-12-29T11:12:08+03:00",
+          "source": "Активист|МТУСИ",
+          "sentiment": "neutral",
+          "id": "378bbcbd11c7ccf86642",
+          "title": "• Новогодняя акция • 🎄Студенты МТУСИ, поздравляем вас с приближающимися праздниками! Пусть ваши выходные пройдут ярко, уютно и максимально активно. А чтобы провести их с двойной пользой, мы запускаем зимнюю фотоакцию, пр…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/id7722000820_gos1/"
+        },
+        {
           "url": "https://t.me/activist_mtuci/2752",
           "date": "2026-12-29T11:06:10+03:00",
           "source": "activist_mtuci · Telegram @activist_mtuci",
@@ -48391,6 +48490,17 @@
           "sourceUrl": "https://news.mail.ru/"
         },
         {
+          "url": "https://max.ru/id7731281039_gos/AaK8EfMNYrM",
+          "date": "2026-12-28T12:53:42+03:00",
+          "source": "⚡️МИК - Московский индустриальный колледж",
+          "sentiment": "positive",
+          "id": "654bea69444d192577fe",
+          "title": "🎁 Подготовили подарки для вас заранее 🔹5 пар комбо-билетов от ВДНХ на каток и выставку «Искусство сцены. Академическая живопись»; 🔹Детская футболка, конструктор и пенал от «Московского образования»; 🔹Новогодние открытки,…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/id7731281039_gos/"
+        },
+        {
           "url": "https://max.ru/id7735128049_gos/AaK8EbzNCpk",
           "date": "2026-12-28T12:53:28+03:00",
           "source": "Политехнический колледж №50",
@@ -48546,6 +48656,17 @@
             "views": 729,
             "reactions": 19
           }
+        },
+        {
+          "url": "https://max.ru/id7721222323_gos/AaK79DtKaCM",
+          "date": "2026-12-28T12:21:15+03:00",
+          "source": "Московский педагогический колледж",
+          "sentiment": "positive",
+          "id": "1605fbbef6c2217c4e2c",
+          "title": "🎁 Подготовили подарки для вас заранее 🔹5 пар комбо-билетов от ВДНХ на каток и выставку «Искусство сцены. Академическая живопись»; 🔹Детская футболка, конструктор и пенал от «Московского образования»; 🔹Новогодние открытки,…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/id7721222323_gos/"
         },
         {
           "url": "https://t.me/gapou_tk_24/13369",
@@ -50034,6 +50155,17 @@
             "views": 691,
             "reactions": 7
           }
+        },
+        {
+          "url": "https://max.ru/onetwotrip/AaKtt3cqX1I",
+          "date": "2026-12-25T18:00:11+03:00",
+          "source": "OneTwoTrip",
+          "sentiment": "positive",
+          "id": "fe50ed5636f464a8c39f",
+          "title": "🗒 Культурная программа на каникулы Десять свободных от работы январских дней — это ж сколько всего можно успеть! Даже если первые трое суток официально провести в пижаме, шансы на насыщенные каникулы всё равно очень высо…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/onetwotrip/"
         },
         {
           "url": "https://t.me/OneTwoTrip/6996",
@@ -62587,6 +62719,17 @@
           }
         },
         {
+          "url": "https://max.ru/cdek/AaLHe6iYTCM",
+          "date": "2026-12-30T18:04:59+03:00",
+          "source": "СДЭК",
+          "sentiment": "positive",
+          "id": "06a76c1b171604e95e74",
+          "title": "Доставим новогоднее настроение прямо на Красную площадь! Кататься за руку, кружиться под праздничные огни или вместе осваивать лёд — у каждой пары свой маршрут. Разыгрываем 10 пар билетов на ГУМ-Каток! Представьте, что в…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/cdek/"
+        },
+        {
           "url": "https://t.me/we_travelers/12735",
           "date": "2026-12-30T17:11:59+03:00",
           "source": "we_travelers · Telegram @we_travelers",
@@ -62830,6 +62973,17 @@
           }
         },
         {
+          "url": "https://max.ru/shumbrat_mordovia/AaLGci7GQlE",
+          "date": "2026-12-30T13:15:01+03:00",
+          "source": "Шумбрат, Мордовия!",
+          "sentiment": "neutral",
+          "id": "ea19d9f47463f0981d42",
+          "title": "🎀Мечта сбылась: девочка из Мордовии побывала на Первом канале! Алёна Шукшина из Саранска загадала на «Ёлке желаний» попасть в эфир программы «Доброе утро», и под Новый год её мечта исполнилась! При поддержке министра кул…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/shumbrat_mordovia/"
+        },
+        {
           "url": "https://t.me/ostrovok_travel/8797",
           "date": "2026-12-30T13:10:35+03:00",
           "source": "Островок! · Telegram @ostrovok_travel",
@@ -62888,6 +63042,17 @@
             "views": 283,
             "reactions": 3
           }
+        },
+        {
+          "url": "https://max.ru/turoperator_delfin/AaLGOIIBHYg",
+          "date": "2026-12-30T12:12:01+03:00",
+          "source": "Дельфин",
+          "sentiment": "negative",
+          "id": "9830c8b66ff465645c64",
+          "title": "Красную площадь закроют в новогоднюю ночь Как сообщили в столичном управлении МВД, Красная площадь будет закрыта для свободного посещения с 18:00 31 декабря до 10:00 1 января. ⛸ Исключение сделают для посетителей ГУМ-кат…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/turoperator_delfin/"
         },
         {
           "url": "https://max.ru/bar_kosmetika/AaLGNpPBXEQ",
@@ -63238,6 +63403,17 @@
             "forwards": 7,
             "comments": 2
           }
+        },
+        {
+          "url": "https://max.ru/logikamoloka/AaLCLUdvCtg",
+          "date": "2026-12-29T17:21:17+03:00",
+          "source": "Логика молока",
+          "sentiment": "neutral",
+          "id": "cc0cfb1457e1dc38e30e",
+          "title": "На ГУМ-Катке открылась наша инсталляция! Батарею мы топим — так что можно погреться, не снимая коньки ❤️ «Логика молока».",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/logikamoloka/"
         },
         {
           "url": "https://t.me/logikamoloka/2318",
@@ -64181,6 +64357,17 @@
             "views": 239,
             "reactions": 8
           }
+        },
+        {
+          "url": "https://max.ru/ybaranovskaya_tv/AaK8hwEpGhw",
+          "date": "2026-12-28T15:01:33+03:00",
+          "source": "Барановская Юлия",
+          "sentiment": "neutral",
+          "id": "1beee5a2e418ab637f3f",
+          "title": "Как всегда: открывается любимый ГУМ-каток, появляется новогоднее настроение 😉🥰 Кто уже с нетерпением ждёт Новый год?)",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/ybaranovskaya_tv/"
         },
         {
           "url": "https://vk.ru/wall-45049727_1460906",
