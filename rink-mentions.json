@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T15:17:13Z",
+  "updatedAt": "2026-12-31T15:18:22Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -44,6 +44,23 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/luzhniki_life/"
+        },
+        {
+          "url": "https://vk.ru/wall-29357706_18672",
+          "date": "2026-12-31T12:43:18+03:00",
+          "source": "Олимпийский комплекс «Лужники» · VK @luzhniki",
+          "sentiment": "neutral",
+          "id": "4247cd165fec82a9c61a",
+          "title": "Праздничный дайджест событий с 1 по 10 января в Лужниках 🎄😍 1-10 января ⛸ Каток «Лужники» Гостей ждут более 16 000 квадратных метров льда, 16-метровая новогодняя ёлка со световым оформлением и подлёдный экран с подсветко…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/luzhniki",
+          "engagement": {
+            "views": 276,
+            "reactions": 5,
+            "forwards": 0,
+            "comments": 0
+          }
         },
         {
           "url": "https://www.bfm.ru/news/628625",
@@ -23133,6 +23150,23 @@
           "sourceUrl": "https://typical-moscow.ru/"
         },
         {
+          "url": "https://vk.ru/wall-53895352_139093",
+          "date": "2026-12-31T15:39:00+03:00",
+          "source": "Завтра в Москве · VK @imosc1",
+          "sentiment": "positive",
+          "id": "c3750b318d256a3ab952",
+          "title": "Семейный навигатор на новогодние каникулы Каникулы длинные, а выбрать, куда идти с ребенком, бывает непросто. Гид по возрасту: 0–3 года ⚫️ Усадьба Деда Мороза в Кузьминках — можно просто погулять по территории и посмотре…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/imosc1",
+          "engagement": {
+            "views": 639,
+            "reactions": 3,
+            "forwards": 1,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://vk.ru/wall-38834885_386517",
           "date": "2026-12-31T14:26:21+03:00",
           "source": "Интересная Москва | События, Места, Афиша · VK @bestmoscow",
@@ -23146,6 +23180,23 @@
             "views": 5501,
             "reactions": 125,
             "forwards": 45,
+            "comments": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-33118325_27647",
+          "date": "2026-12-31T12:30:36+03:00",
+          "source": "Парки Москвы · VK @parki_mos",
+          "sentiment": "neutral",
+          "id": "35608caf74c1a6e230ac",
+          "title": "Музыкальные вечера на катке в Парке Горького под музыку LAB 🩵 🎤 С 30 декабря по 10 января у гостей катка есть возможность выиграть билеты на летний концерт Антона Беляева, который пройдёт 5 июня. Каждый день с 20:00 до 2…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/parki_mos",
+          "engagement": {
+            "views": 452,
+            "reactions": 3,
+            "forwards": 0,
             "comments": 0
           }
         },
@@ -44174,6 +44225,23 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://vk.ru/wall-53895352_139093",
+          "date": "2026-12-31T15:39:00+03:00",
+          "source": "Завтра в Москве · VK @imosc1",
+          "sentiment": "positive",
+          "id": "c3750b318d256a3ab952",
+          "title": "Семейный навигатор на новогодние каникулы Каникулы длинные, а выбрать, куда идти с ребенком, бывает непросто. Гид по возрасту: 0–3 года ⚫️ Усадьба Деда Мороза в Кузьминках — можно просто погулять по территории и посмотре…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/imosc1",
+          "engagement": {
+            "views": 639,
+            "reactions": 3,
+            "forwards": 1,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/moscow_togo/593",
           "date": "2026-12-31T13:01:31+03:00",
           "source": "moscow_togo · Telegram @moscow_togo",
@@ -44248,6 +44316,23 @@
           "engagement": {
             "views": 3,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-74947714_25174",
+          "date": "2026-12-31T09:06:31+03:00",
+          "source": "Кинотеатр Юность Отрадный · VK @kinoteatr_unost",
+          "sentiment": "neutral",
+          "id": "f34dbdc224917550c2f7",
+          "title": "Наши герои, не дождавшись премьеры, решили выйти на лёд. В буквальном смысле🌟 На катке ВДНХ уже можно встретить Умку и героев \"Волшебника Изумрудного города\". Так зрители знакомятся с фильмами ещё до премьеры. Сначала пе…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/kinoteatr_unost",
+          "engagement": {
+            "views": 353,
+            "reactions": 1,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
@@ -62224,6 +62309,23 @@
           "platform": "sites",
           "via": "Информационное агентство \"НАО-ИНФО\" RSS",
           "sourceUrl": "https://nao-info.ru/"
+        },
+        {
+          "url": "https://vk.ru/wall-160486858_923194",
+          "date": "2026-12-31T13:05:01+03:00",
+          "source": "Подслушано Старый Оскол · VK @podslyshano_oskol",
+          "sentiment": "positive",
+          "id": "3d783268e6b6b554a0c1",
+          "title": "Развелись с мужем три года назад, сыну десять. Новый год всегда встречали так: сын со мной тридцать первого, а с отцом первого января. Это наша договорённость. А вчера бывший позвонил и сказал, что хочет забрать сына на …",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/podslyshano_oskol",
+          "engagement": {
+            "views": 3263,
+            "reactions": 2,
+            "forwards": 0,
+            "comments": 13
+          }
         },
         {
           "url": "https://www.sport.ru/figurnoe_katanie/v-chest-tarasovoy-predlojeno-nazvat-katok-na-krasnoy-ploschadi/article667592/",
