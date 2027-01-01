@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2027-01-01T15:27:35Z",
+  "updatedAt": "2027-01-01T15:33:30Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/MoscowSportOfficial/14346",
+          "date": "2027-01-01T15:35:25+03:00",
+          "source": "Московский спорт · Telegram @moscowsportofficial",
+          "sentiment": "neutral",
+          "id": "17c9a557bf7563e4efc0",
+          "title": "🎊 На старт под бой курантов: более 10 тысяч человек встретили 2027 год в движении! 31 декабря в «Лужниках» прошел новогодний забег «Первый старт» . Для взрослых и детей подготовили семейный забег и массовую дистанцию на …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowsportofficial",
+          "engagement": {
+            "views": 4680,
+            "reactions": 76
+          }
+        },
         {
           "url": "https://max.ru/luzhniki_life/AaLQyZfnQsk",
           "date": "2027-01-01T13:26:42+03:00",
@@ -23640,6 +23655,21 @@
     },
     "gorky": {
       "news": [
+        {
+          "url": "https://t.me/MoscowAcademicMusicTheatre/4699",
+          "date": "2027-01-01T16:30:38+03:00",
+          "source": "МАМТ · Telegram @moscowacademicmusictheatre",
+          "sentiment": "neutral",
+          "id": "7bb89944e944dffb6a5d",
+          "title": "Открываем новогодний «Занавес» с Культурой Москвы Об итогах года, трендах в культуре, премьерах, закулисье и новогодних традициях. В гостях: Алексей Фурсин, Владислав Миллер, Полина Агуреева, Дмитрий Бикбаев, Алексей Фра…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowacademicmusictheatre",
+          "engagement": {
+            "views": 530,
+            "reactions": 7
+          }
+        },
         {
           "url": "https://www.mskagency.ru/materials/3581556",
           "date": "2027-01-01T13:40:27+03:00",
@@ -64585,6 +64615,21 @@
     "gum": {
       "news": [
         {
+          "url": "https://t.me/izvestia_ru/8640",
+          "date": "2027-01-01T18:16:05+03:00",
+          "source": "izvestia_ru · Telegram @izvestia_ru",
+          "sentiment": "neutral",
+          "id": "98bdf42c9c5b1cb17de2",
+          "title": "🤩 \"Это была наша мечта\": москвичи и гости столицы рассказали \"Известиям\", как проводят первый день 2027 года на Красной площади. Мария прилетела в Москву из Удмуртии накануне праздника, а Дмитрий и Илья приехали погостит…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/izvestia_ru",
+          "engagement": {
+            "views": 9,
+            "reactions": 0
+          }
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPLWd5Qkx5blppWXRHcER3OE5UM3ZlWEk1eGNGVnYtTHZrQ0N5R3Q5UTV0NmJvTFJXTlFqWFBReFp1enJYLWZRbVY4ckxvc1lDN2N1eWdjZ3pEWHVyNXQ5N3pLNTBBWXBNaU5jeU5ZVnhDMnl2bllZMVoyZHFTUWlNNGhNcllyd1FFaVBiZjRGT0JEeXlrajhrRXZHTmdtNXJsUDVDWHlQQmxsbHZFZGJBeFdjT04wZkU?oc=5",
           "date": "2027-01-01T15:39:35+03:00",
           "source": "TVCenter.ru",
@@ -64594,6 +64639,21 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://tvcenter.ru"
+        },
+        {
+          "url": "https://t.me/worldpodium/756",
+          "date": "2027-01-01T14:02:37+03:00",
+          "source": "World Podium · Telegram @worldpodium",
+          "sentiment": "neutral",
+          "id": "c1223f1a85b91399d4b1",
+          "title": "🎿 1 января без телевизора: четыре способа провести день на воздухе Оливье подождёт. Собрали день для тех, кто первого числа хочет не лежать, а двигаться — и всё это в пределах города, без загородных пробок. ⛸ Каток на Кр…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/worldpodium",
+          "engagement": {
+            "views": 3,
+            "reactions": 28
+          }
         },
         {
           "url": "https://msk-news.net/tg/2027/01/01/946286.html",
@@ -64627,6 +64687,21 @@
           "platform": "sites",
           "via": "Лента новостей Москвы RSS",
           "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
+          "url": "https://t.me/gitr_institute/8306",
+          "date": "2027-01-01T13:35:23+03:00",
+          "source": "gitr_institute · Telegram @gitr_institute",
+          "sentiment": "neutral",
+          "id": "faaa2c0e19ec7193dfd4",
+          "title": "🎄 Начните 2027 год с новогоднего настроения! Красная площадь, нарядная ёлка, праздничная ярмарка и знаменитый ГУМ-каток — в самом центре Москвы продолжается зимняя сказка. Студенты журфака ГИТР побывали на Красной площад…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/gitr_institute",
+          "engagement": {
+            "views": 587,
+            "reactions": 22
+          }
         },
         {
           "url": "https://squarenews.ru/news/obschestvo/vstrecha-novogo-goda-v-stolice-obernulas-tishinoy/",
