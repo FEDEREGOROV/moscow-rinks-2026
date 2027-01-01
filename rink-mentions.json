@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:44:42Z",
+  "updatedAt": "2027-01-01T14:58:41Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -45931,6 +45931,17 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://vdnh.ru"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSDRrN1JOeTNxNUNfQ1pUN1ZHZXVBd2o5Yms0THRDV0k4OHdiT0ZDLUJjV2hOX2lkejR3QW1yY0w3YjdjaEdKSXI3d2F0MzlBaWRfUjJYMGhNbWVQOFNEMnNIdjV3WjBQZFo4ZjVLeW9oVnBtbEtxYURZYjZKdGJ1ZjRjVlg3dmY1Q1A5Y2xnSWJzb0V4LU5Zcw?oc=5",
+          "date": "2027-01-01T12:41:05+03:00",
+          "source": "prospect.com.ru",
+          "sentiment": "neutral",
+          "id": "2c39d3eb38cd2360539e",
+          "title": "«Зима в Москве»: какие спектакли покажут на катке ВДНХ",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://prospect.com.ru"
         },
         {
           "url": "https://msk-news.net/society/2027/01/01/946238.html",
