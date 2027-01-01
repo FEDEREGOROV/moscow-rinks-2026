@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T00:17:37Z",
+  "updatedAt": "2027-01-01T00:19:42Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -23442,6 +23442,21 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/sorority77/15516",
+          "date": "2026-12-31T21:28:04+03:00",
+          "source": "Москвичка на стиле! · Telegram @sorority77",
+          "sentiment": "neutral",
+          "id": "2951ff3bffef696758b2",
+          "title": "❄️ В Парке Горького пройдут ночные гуляния — каток будет работать до 3 утра, а москвичей будет радовать праздничная программа барабанщиков, группа «Браво», караоке, спектакли и другие активности Для тех, кто хочет встрет…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/sorority77",
+          "engagement": {
+            "views": 110,
+            "reactions": 5
+          }
+        },
+        {
           "url": "https://vk.ru/wall-191125346_72675",
           "date": "2026-12-31T20:08:25+03:00",
           "source": "Москва Live · VK @moscograd",
@@ -45435,6 +45450,36 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/vdnh_moscow/25103",
+          "date": "2027-01-01T01:01:07+03:00",
+          "source": "ВДНХ · Telegram @vdnh_moscow",
+          "sentiment": "neutral",
+          "id": "78a3dc57cc7102f7a9b3",
+          "title": "🎉 Мы уже в 2027-м! На Звездном катке ВДНХ тепло от ваших улыбок и зажигательных танцев под композиции группы «Орлов Бэнд»! Спасибо, что этой ночью вы с нами!",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vdnh_moscow",
+          "engagement": {
+            "views": 1300,
+            "reactions": 19
+          }
+        },
+        {
+          "url": "https://t.me/vdnh_moscow/25099",
+          "date": "2026-12-31T23:33:29+03:00",
+          "source": "ВДНХ · Telegram @vdnh_moscow",
+          "sentiment": "neutral",
+          "id": "135a2400dc808779a61a",
+          "title": "💫 На сцене Звездного катка ВДНХ группа «Город 312» ❤️ Настоящее новогоднее чудо уже случилось — мы встречаем 2027-й год вместе с любимыми артистами под любимые хиты!",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vdnh_moscow",
+          "engagement": {
+            "views": 1310,
+            "reactions": 20
+          }
+        },
+        {
           "url": "https://svaomos.news/news/svao/gorod-312-i-gazan-vystupyat-na-katke-vdnh-v-novogodnyuyu-noch/",
           "date": "2026-12-31T18:38:30+03:00",
           "source": "Новости северо-востока столицы",
@@ -63741,6 +63786,21 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://t.me/mosk_1147/11566",
+          "date": "2026-12-31T21:05:34+03:00",
+          "source": "НейроМосква · Telegram @mosk_1147",
+          "sentiment": "neutral",
+          "id": "2f2fc69e21ad4bf93396",
+          "title": "🎄 Сегодня на ГУМ-катке можно встретить Новый год за 12 тысяч 31 декабря с 22:00 до 02:00 на льду на Красной площади пройдёт праздничный сеанс. Билет стоит 12 027 рублей и продаётся только в кассах ГУМ-Катка без предварит…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mosk_1147",
+          "engagement": {
+            "views": 301,
+            "reactions": 0
+          }
+        },
         {
           "url": "https://t.me/gumkatok/991",
           "date": "2026-12-31T20:53:25+03:00",
