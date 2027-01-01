@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T09:04:15Z",
+  "updatedAt": "2027-01-01T09:20:17Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -45665,6 +45665,17 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://svaomos.news/news/svao/na-katke-vdnh-3-yanvarya-nachnyotsya-seriya-ledovyh-spektakley/",
+          "date": "2027-01-01T10:23:24+03:00",
+          "source": "Новости северо-востока столицы",
+          "sentiment": "neutral",
+          "id": "38d761003b95039d90d3",
+          "title": "На катке ВДНХ 3 января начнётся серия ледовых спектаклей",
+          "platform": "sites",
+          "via": "Новости северо-востока столицы RSS",
+          "sourceUrl": "https://svaomos.news/"
+        },
         {
           "url": "https://msk-news.net/smi/2027/01/01/946180.html",
           "date": "2027-01-01T10:01:35+03:00",
