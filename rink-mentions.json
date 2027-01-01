@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T09:38:12Z",
+  "updatedAt": "2027-01-01T09:39:35Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -23592,6 +23592,17 @@
           "sourceUrl": "https://msknews77.ru/"
         },
         {
+          "url": "https://moskva-news.ru/smi/2027/01/01/145302.html",
+          "date": "2027-01-01T10:00:44+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "positive",
+          "id": "3d05cb125d3cd9633702",
+          "title": "2027-й официально начался! И если вы не собираетесь сбавлять праздничный темп, то мы знаем, куда можно отправиться за отличным настроением",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
           "url": "https://www.mskagency.ru/materials/3581303",
           "date": "2027-01-01T10:00:06+03:00",
           "source": "Агентство «Москва»: культура",
@@ -45716,6 +45727,39 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://msk-news.net/society/2027/01/01/946238.html",
+          "date": "2027-01-01T12:02:11+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "81122aec2467e0c2b91c",
+          "title": "Тройки, «Петрушка» и котлеты «Колос»: чем удивляла ВДНХ в новогодние праздники в разные годы",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://www.m24.ru/news/01012027/982425",
+          "date": "2027-01-01T10:45:00+03:00",
+          "source": "Москва 24",
+          "sentiment": "neutral",
+          "id": "9996c0a5b79a60db4c63",
+          "title": "Праздничные ледовые спектакли пройдут на катке ВДНХ с 3 января по 14 февраля",
+          "platform": "sites",
+          "via": "Москва 24 RSS",
+          "sourceUrl": "https://www.m24.ru/"
+        },
+        {
+          "url": "https://troitsk-smi.ru/archives/8337",
+          "date": "2027-01-01T10:40:39+03:00",
+          "source": "Городской ритм",
+          "sentiment": "positive",
+          "id": "14cd9577fac10c5d3e4d",
+          "title": "ВДНХ приглашает гостей на театральные шоу",
+          "platform": "sites",
+          "via": "Городской ритм RSS",
+          "sourceUrl": "https://troitsk-smi.ru/"
+        },
+        {
           "url": "https://svaomos.news/news/svao/na-katke-vdnh-3-yanvarya-nachnyotsya-seriya-ledovyh-spektakley/",
           "date": "2027-01-01T10:23:24+03:00",
           "source": "Новости северо-востока столицы",
@@ -45725,6 +45769,28 @@
           "platform": "sites",
           "via": "Новости северо-востока столицы RSS",
           "sourceUrl": "https://svaomos.news/"
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3581543",
+          "date": "2027-01-01T10:18:28+03:00",
+          "source": "Агентство «Москва»: культура",
+          "sentiment": "positive",
+          "id": "0c5f073274d1d0e9a9b9",
+          "title": "Праздничные спектакли пройдут на катке ВДНХ с 3 января по 14 февраля",
+          "platform": "sites",
+          "via": "Агентство «Москва»: культура RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://msk-news.net/society/2027/01/01/946184.html",
+          "date": "2027-01-01T10:06:53+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "21ad33774eb72b54f075",
+          "title": "«Зима в Москве»: какие спектакли покажут на катке ВДНХ",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
         },
         {
           "url": "https://msk-news.net/smi/2027/01/01/946180.html",
@@ -45758,6 +45824,17 @@
           "platform": "sites",
           "via": "Google News RSS",
           "sourceUrl": "https://www.mos.ru"
+        },
+        {
+          "url": "https://moskva-news.ru/smi/2027/01/01/145302.html",
+          "date": "2027-01-01T10:00:44+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "positive",
+          "id": "3d05cb125d3cd9633702",
+          "title": "2027-й официально начался! И если вы не собираетесь сбавлять праздничный темп, то мы знаем, куда можно отправиться за отличным настроением",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
         },
         {
           "url": "https://max.ru/m24/AaLQCZ5ge9k",
@@ -64223,6 +64300,17 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://squarenews.ru/news/obschestvo/vstrecha-novogo-goda-v-stolice-obernulas-tishinoy/",
+          "date": "2027-01-01T11:04:49+03:00",
+          "source": "Square News",
+          "sentiment": "negative",
+          "id": "8fb1f5dfc492221546c5",
+          "title": "Встреча Нового года в столице обернулась тишиной",
+          "platform": "sites",
+          "via": "Square News RSS",
+          "sourceUrl": "https://squarenews.ru/"
+        },
         {
           "url": "https://t.me/volunteer_mgppu/1402",
           "date": "2027-01-01T08:04:34+03:00",
