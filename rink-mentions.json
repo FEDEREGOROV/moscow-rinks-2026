@@ -1,8 +1,38 @@
 {
-  "updatedAt": "2027-01-01T23:36:05Z",
+  "updatedAt": "2027-01-01T23:41:45Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/MosChildren/13858",
+          "date": "2027-01-01T20:30:28+03:00",
+          "source": "Москвичата | Детский гид Москвы · Telegram @moschildren",
+          "sentiment": "neutral",
+          "id": "3cea07a4a66cf1568d28",
+          "title": "⛸ Открываем сезон на огромном мультимедийном катке Целых 16 500 м² пространства для катания и отдыха: ледовые дорожки, ёлка высотой 16 метров, 24 световые инсталляции, кафе, детская зона и другие развлечения. А вечером ф…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moschildren",
+          "engagement": {
+            "views": 160,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/mosgul/26983",
+          "date": "2027-01-01T20:13:06+03:00",
+          "source": "Московские Гуляки | Афиша Москва · Telegram @mosgul",
+          "sentiment": "positive",
+          "id": "5eff98129948feff4894",
+          "title": "🟢 АФИША НА НОВОГОДНИЕ ПРАЗДНИКИ ▪️ 2-3 января Бесплатный стендап с ТВ-комиками в центре Москвы, подготовка к съёмкам ЗДЕСЬ ▪️ 3 января Бесплатный стендап в Ирландском пабе от комиков ТНТ ЗДЕСЬ ▪️ 8 января Захватывающее и…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mosgul",
+          "engagement": {
+            "views": 2460,
+            "reactions": 32
+          }
+        },
         {
           "url": "https://t.me/mosdeti/21222",
           "date": "2027-01-01T20:05:02+03:00",
@@ -16,6 +46,21 @@
           "engagement": {
             "views": 105,
             "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/mosdetail/2411",
+          "date": "2027-01-01T20:05:01+03:00",
+          "source": "Москва в деталях • Афиша · Telegram @mosdetail",
+          "sentiment": "neutral",
+          "id": "c626100acac615942807",
+          "title": "⛸ В Лужниках работает большой мультимедийный каток На территории площадью 16 500 м² расположились ледовые дорожки, 24 световые инсталляции и 16-метровая ёлка. А по вечерам на фасаде Большой спортивной арены показывают кр…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mosdetail",
+          "engagement": {
+            "views": 16400,
+            "reactions": 132
           }
         },
         {
@@ -47514,6 +47559,36 @@
           }
         },
         {
+          "url": "https://t.me/vdnh_moscow/25120",
+          "date": "2027-01-01T22:00:27+03:00",
+          "source": "ВДНХ · Telegram @vdnh_moscow",
+          "sentiment": "neutral",
+          "id": "68844f9ebd0aab637d06",
+          "title": "🏛 Уважаемые гости! ⛸ Обращаем ваше внимание, что завтра, 02.01.2027, утренний сеанс на катке будет проходить с 10:00 до 13:00! На сеансы доступны билеты в следующие павильоны катка: • Остаток билетов в Павильон №1 утренн…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vdnh_moscow",
+          "engagement": {
+            "views": 2150,
+            "reactions": 18
+          }
+        },
+        {
+          "url": "https://t.me/mosgul/26983",
+          "date": "2027-01-01T20:13:06+03:00",
+          "source": "Московские Гуляки | Афиша Москва · Telegram @mosgul",
+          "sentiment": "positive",
+          "id": "5eff98129948feff4894",
+          "title": "🟢 АФИША НА НОВОГОДНИЕ ПРАЗДНИКИ ▪️ 2-3 января Бесплатный стендап с ТВ-комиками в центре Москвы, подготовка к съёмкам ЗДЕСЬ ▪️ 3 января Бесплатный стендап в Ирландском пабе от комиков ТНТ ЗДЕСЬ ▪️ 8 января Захватывающее и…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mosgul",
+          "engagement": {
+            "views": 2460,
+            "reactions": 32
+          }
+        },
+        {
           "url": "https://vk.ru/wall-18517041_139348",
           "date": "2027-01-01T20:00:30+03:00",
           "source": "ВДНХ · VK @vdnh",
@@ -67084,6 +67159,21 @@
           "engagement": {
             "views": 104,
             "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/moscowach/45676",
+          "date": "2027-01-01T22:52:34+03:00",
+          "source": "Москвач • Новости Москвы · Telegram @moscowach",
+          "sentiment": "negative",
+          "id": "e2912b9e556925984010",
+          "title": "🫠 На Красной площади сегодня вечером ожидаемо выстроились огромные очереди на карусели, каток и даже в туалет.",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowach",
+          "engagement": {
+            "views": 99200,
+            "reactions": 1340
           }
         },
         {
