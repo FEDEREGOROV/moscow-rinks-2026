@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T11:38:35Z",
+  "updatedAt": "2027-01-01T11:40:21Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -23634,6 +23634,21 @@
           "platform": "sites",
           "via": "Лента новостей Москвы RSS",
           "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
+          "url": "https://t.me/zamoskvorechie_news/8249",
+          "date": "2027-01-01T11:08:12+03:00",
+          "source": "zamoskvorechie_news · Telegram @zamoskvorechie_news",
+          "sentiment": "neutral",
+          "id": "2579cca098e7b1ae655d",
+          "title": "🏃 Каток в Парке Горького: лучше приходить утром Тихий час на льду наступает утром: народа здесь меньше. С темнотой на площадке зажигают огни, включают музыку и начинают спектакли. Режим работы — с 10:00 до 23:00, с двухч…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/zamoskvorechie_news",
+          "engagement": {
+            "views": 164,
+            "reactions": 0
+          }
         },
         {
           "url": "https://msk-news.net/smi/2027/01/01/946180.html",
