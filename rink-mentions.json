@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T00:01:30Z",
+  "updatedAt": "2027-01-01T00:12:00Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -23656,6 +23656,17 @@
           }
         },
         {
+          "url": "https://pulsfid.ru/news/kiritimati-pervym-vstretil-2027-god-v-13-00-po-moskve-587968917",
+          "date": "2026-12-31T17:40:02+03:00",
+          "source": "Пульсфид - Интеллектуальная новостная платформа",
+          "sentiment": "neutral",
+          "id": "721c28074edbfe7b1b70",
+          "title": "Новогодняя эстафета идёт по планете: Киритимати уже встретил 2027 год, Москва готовится к празднику",
+          "platform": "sites",
+          "via": "Пульсфид - Интеллектуальная новостная платформа RSS",
+          "sourceUrl": "https://pulsfid.ru/"
+        },
+        {
           "url": "https://typical-moscow.ru/pesni-pod-gitaru-s-akterami-i-karnaval-na-ldu-chto-proishodit-na-teatralnom-katke-v-parke-gorkogo/",
           "date": "2026-12-31T17:14:05+03:00",
           "source": "Типичная Москва",
@@ -24972,6 +24983,17 @@
             "views": 7640,
             "reactions": 109
           }
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBNalB6VVI1NldXQmo0SjhlSnZpZjI3REJXYUgzYTNNUzVacDlhdGJjN19ZNTZ0MjFHUW15TXVGWVVQRm8?oc=5",
+          "date": "2026-12-30T13:23:00+03:00",
+          "source": "ИА Регнум",
+          "sentiment": "negative",
+          "id": "b51dbbbd4224fe65c5c3",
+          "title": "Часть навеса катка обрушилась на женщину в Парке Горького в Москве",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://regnum.ru"
         },
         {
           "url": "https://t.me/tassovkaru/109819",
