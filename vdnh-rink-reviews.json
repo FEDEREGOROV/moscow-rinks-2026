@@ -2,6 +2,24 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "tcmqguTzWoN1N9Qh6RtZGtv4ZNwN5Y",
+      "rating": 5,
+      "date": "2027-01-01T12:01:57.129000+00:00",
+      "author": "Road to The Sky",
+      "text": "Так получилось, что встречал Новый Год 2027 как раз на этом катке.  Впечатления просто отличные.   Отличная программа, очень красивое и ярко освещенное место.  Очень много льда, развитая инфраструктура.  Очередей не было, так как взял билет в Павильон №3 (Комфорт). \nЛед хороший и его очень очень много даже для такого количества людей. \n\nПрограмма была интересная, и неожиданно был удивлен выступлением группы ГОРОД 312.  \n\nОбязательно пойду еще раз",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "UraubuxhzGXw43chYo3UCHQ0TWWAvLjG",
+      "rating": 5,
+      "date": "2027-01-01T07:09:46.118000+00:00",
+      "author": "Роман Малышев",
+      "text": "Отличный каток. Удобное расположение павильонов для переодевания. Лёд отличный. Скользкий только, почему то.\nНовогодняя программа была шикарная. Спасибо тем кто организовал всё и, отдельное спасибо тем людям, которые непосредственно на катке обеспечивали его работу и все мероприятия",
+      "url": "https://yandex.ru/maps/org/katok_na_vdnkh/28838459376/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "HSZTlRuA2LNn48c8fA_wiBJ3fSZHvHY",
       "rating": 2,
       "date": "2026-12-31T17:47:07.072000+00:00",
@@ -3342,10 +3360,10 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2026-12-31T21:40:14+00:00"
+      "checkedAt": "2027-01-01T17:23:49+00:00"
     },
     "2gis": {
-      "checkedAt": "2026-12-31T21:40:17+00:00"
+      "checkedAt": "2027-01-01T17:23:53+00:00"
     },
     "afisha": {
       "checkedAt": "2026-12-31T21:40:17+00:00"
@@ -3355,11 +3373,36 @@
     }
   },
   "yandexWidget": {
-    "reviewCount": 8069,
-    "checkedAt": "2026-12-31T21:40:17+00:00",
-    "change": 0
+    "reviewCount": 8073,
+    "checkedAt": "2027-01-01T17:23:53+00:00",
+    "change": 4
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 2,
+        "added": 2,
+        "checkedAt": "2027-01-01T17:23:49+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "recovery",
+        "received": 6,
+        "added": 0,
+        "checkedAt": "2027-01-01T17:23:53+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "recovery",
+        "total": 8073,
+        "checkedAt": "2027-01-01T17:23:54+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
@@ -3996,31 +4039,6 @@
         "trigger": "manual",
         "total": 8035,
         "checkedAt": "2026-12-21T07:56:38+00:00"
-      }
-    ],
-    [
-      {
-        "source": "yandex",
-        "status": "ok",
-        "trigger": "manual",
-        "received": 0,
-        "added": 0,
-        "checkedAt": "2026-12-21T07:53:02+00:00"
-      },
-      {
-        "source": "2gis",
-        "status": "ok",
-        "trigger": "manual",
-        "received": 7,
-        "added": 0,
-        "checkedAt": "2026-12-21T07:53:05+00:00"
-      },
-      {
-        "source": "yandexCounter",
-        "status": "ok",
-        "trigger": "manual",
-        "total": 8035,
-        "checkedAt": "2026-12-21T07:53:06+00:00"
       }
     ]
   ]
