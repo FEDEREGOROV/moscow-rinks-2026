@@ -1,8 +1,19 @@
 {
-  "updatedAt": "2027-01-01T23:42:42Z",
+  "updatedAt": "2027-01-01T23:50:54Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://www.mskagency.ru/materials/3581568",
+          "date": "2027-01-02T01:02:44+03:00",
+          "source": "Агентство «Москва»: общество",
+          "sentiment": "neutral",
+          "id": "857b7b025bd25f694d0b",
+          "title": "Столичные росгвардейцы встретили Новый год на беговой дистанции в «Лужниках»",
+          "platform": "sites",
+          "via": "Агентство «Москва»: общество RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
         {
           "url": "https://t.me/MosChildren/13858",
           "date": "2027-01-01T20:30:28+03:00",
@@ -109,6 +120,17 @@
             "forwards": 6,
             "comments": 2
           }
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3581575",
+          "date": "2027-01-01T19:39:17+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "neutral",
+          "id": "9acfd24cce0a0b50f574",
+          "title": "Заммэра Горбенко отметил важную роль «Первого старта» в развитии спорта",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
         },
         {
           "url": "https://t.me/Moscow_happy/15801",
@@ -47608,6 +47630,39 @@
           }
         },
         {
+          "url": "https://msknews77.ru/tg/2027/01/01/266857.html",
+          "date": "2027-01-01T20:21:34+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "152c821ae0718d291ae0",
+          "title": "Плюс одна причина сходить на каток ВДНХ: там начнут показывать ледовые спектакли",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://msk-news.net/tg/2027/01/01/946389.html",
+          "date": "2027-01-01T20:21:31+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "8599f85e5f1330491ccc",
+          "title": "Плюс одна причина сходить на каток ВДНХ: там начнут показывать ледовые спектакли",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://moskva-news.ru/tg/2027/01/01/145489.html",
+          "date": "2027-01-01T20:21:10+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "910b620f637c6f16994a",
+          "title": "Плюс одна причина сходить на каток ВДНХ: там начнут показывать ледовые спектакли",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
           "url": "https://t.me/mosgul/26983",
           "date": "2027-01-01T20:13:06+03:00",
           "source": "Московские Гуляки | Афиша Москва · Telegram @mosgul",
@@ -67484,6 +67539,17 @@
           "sourceUrl": "https://udmurt-news.ru/"
         },
         {
+          "url": "https://msknews77.ru/smi/2027/01/01/266840.html",
+          "date": "2027-01-01T18:19:09+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "21f44c3f64ab25579886",
+          "title": "•\"Это была наша мечта\": москвичи и гости столицы рассказали \"Известиям\", как проводят первый день 2027 года на Красной площади",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
           "url": "https://izhevsk-news.ru/other/2027/01/01/46912.html",
           "date": "2027-01-01T18:19:06+03:00",
           "source": "Лента новостей Ижевска",
@@ -67504,6 +67570,28 @@
           "platform": "sites",
           "via": "Лента новостей Удмуртии RSS",
           "sourceUrl": "https://udmurtia-news.ru/"
+        },
+        {
+          "url": "https://moskva-news.ru/smi/2027/01/01/145472.html",
+          "date": "2027-01-01T18:18:08+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "632903371752f3946c31",
+          "title": "•\"Это была наша мечта\": москвичи и гости столицы рассказали \"Известиям\", как проводят первый день 2027 года на Красной площади",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
+          "url": "https://news-izhevsk.ru/society/2027/01/01/21419.html",
+          "date": "2027-01-01T18:18:05+03:00",
+          "source": "Лента новостей Ижевска",
+          "sentiment": "neutral",
+          "id": "b9bf560b0a5a1ff940ae",
+          "title": "•\"Это была наша мечта\": москвичи и гости столицы рассказали \"Известиям\", как проводят первый день 2027 года на Красной площади",
+          "platform": "sites",
+          "via": "Лента новостей Ижевска RSS",
+          "sourceUrl": "https://news-izhevsk.ru/"
         },
         {
           "url": "https://t.me/izvestia_ru/8640",
