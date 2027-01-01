@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T15:34:42Z",
+  "updatedAt": "2027-01-01T15:36:05Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -34,6 +34,39 @@
             "views": 4680,
             "reactions": 76
           }
+        },
+        {
+          "url": "https://msknews77.ru/tg/2027/01/01/266777.html",
+          "date": "2027-01-01T14:49:07+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "positive",
+          "id": "26e8b1cbdadce246e8e9",
+          "title": "2027-й официально вступил в свои права, и Москва встретила его ярко, громко и активно",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://msk-news.net/tg/2027/01/01/946304.html",
+          "date": "2027-01-01T14:48:47+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "positive",
+          "id": "9cd3a32db33b95a8e090",
+          "title": "2027-й официально вступил в свои права, и Москва встретила его ярко, громко и активно",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://moskva-news.ru/tg/2027/01/01/145409.html",
+          "date": "2027-01-01T14:48:37+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "positive",
+          "id": "f465071864ebe99f0466",
+          "title": "2027-й официально вступил в свои права, и Москва встретила его ярко, громко и активно",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
         },
         {
           "url": "https://vk.ru/wall-88411018_307988",
@@ -46219,6 +46252,39 @@
           }
         },
         {
+          "url": "https://msknews77.ru/official/2027/01/01/266779.html",
+          "date": "2027-01-01T15:03:15+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "2c4716fadce8abff100b",
+          "title": "Ледовые спектакли покажут на катке ВДНХ с 3 января по 14 февраля",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://msk-news.net/official/2027/01/01/946306.html",
+          "date": "2027-01-01T15:02:48+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "fc6bca63d6de58e50ce6",
+          "title": "Ледовые спектакли покажут на катке ВДНХ с 3 января по 14 февраля",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://moskva-news.ru/official/2027/01/01/145411.html",
+          "date": "2027-01-01T15:00:55+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "91d74f2008e36ee63085",
+          "title": "Ледовые спектакли покажут на катке ВДНХ с 3 января по 14 февраля",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
           "url": "https://msk-news.net/official/2027/01/01/946284.html",
           "date": "2027-01-01T13:40:15+03:00",
           "source": "Лента новостей Москвы",
@@ -65108,6 +65174,61 @@
     "gum": {
       "news": [
         {
+          "url": "https://msk-news.net/smi/2027/01/01/946372.html",
+          "date": "2027-01-01T18:19:23+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "f16e1c3dce765b1797bd",
+          "title": "•\"Это была наша мечта\": москвичи и гости столицы рассказали \"Известиям\", как проводят первый день 2027 года на Красной площади",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://udmurt-news.net/society/2027/01/01/140243.html",
+          "date": "2027-01-01T18:19:18+03:00",
+          "source": "Лента новостей Удмуртии",
+          "sentiment": "neutral",
+          "id": "013b8e485cf556063349",
+          "title": "•\"Это была наша мечта\": москвичи и гости столицы рассказали \"Известиям\", как проводят первый день 2027 года на Красной площади",
+          "platform": "sites",
+          "via": "Лента новостей Удмуртии RSS",
+          "sourceUrl": "https://udmurt-news.net/"
+        },
+        {
+          "url": "https://udmurt-news.ru/society/2027/01/01/53209.html",
+          "date": "2027-01-01T18:19:11+03:00",
+          "source": "Лента новостей Удмуртии",
+          "sentiment": "neutral",
+          "id": "c5476d49764c54f7bd6f",
+          "title": "•\"Это была наша мечта\": москвичи и гости столицы рассказали \"Известиям\", как проводят первый день 2027 года на Красной площади",
+          "platform": "sites",
+          "via": "Лента новостей Удмуртии RSS",
+          "sourceUrl": "https://udmurt-news.ru/"
+        },
+        {
+          "url": "https://izhevsk-news.ru/other/2027/01/01/46912.html",
+          "date": "2027-01-01T18:19:06+03:00",
+          "source": "Лента новостей Ижевска",
+          "sentiment": "neutral",
+          "id": "20c0b88e75bf00735ff9",
+          "title": "•\"Это была наша мечта\": москвичи и гости столицы рассказали \"Известиям\", как проводят первый день 2027 года на Красной площади",
+          "platform": "sites",
+          "via": "Лента новостей Ижевска RSS",
+          "sourceUrl": "https://izhevsk-news.ru/"
+        },
+        {
+          "url": "https://udmurtia-news.ru/society/2027/01/01/28555.html",
+          "date": "2027-01-01T18:18:29+03:00",
+          "source": "Лента новостей Удмуртии",
+          "sentiment": "neutral",
+          "id": "f566c8917e5ad33ce51b",
+          "title": "•\"Это была наша мечта\": москвичи и гости столицы рассказали \"Известиям\", как проводят первый день 2027 года на Красной площади",
+          "platform": "sites",
+          "via": "Лента новостей Удмуртии RSS",
+          "sourceUrl": "https://udmurtia-news.ru/"
+        },
+        {
           "url": "https://t.me/izvestia_ru/8640",
           "date": "2027-01-01T18:16:05+03:00",
           "source": "izvestia_ru · Telegram @izvestia_ru",
@@ -65121,6 +65242,17 @@
             "views": 9,
             "reactions": 0
           }
+        },
+        {
+          "url": "https://mir74.ru/38950-novogodnyaya-moskva-vstrechaet-gostey-karuselyami-i-kuznitsey-schastya.html",
+          "date": "2027-01-01T17:40:23+03:00",
+          "source": "Мир74 - Современный портал Челябинска",
+          "sentiment": "neutral",
+          "id": "097101b0577ed38adee6",
+          "title": "Новогодняя Москва встречает гостей каруселями и кузницей счастья",
+          "platform": "sites",
+          "via": "Мир74 - Современный портал Челябинска RSS",
+          "sourceUrl": "https://mir74.ru/"
         },
         {
           "url": "https://vk.ru/wall-24432306_128101",
@@ -65140,15 +65272,15 @@
           }
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPLWd5Qkx5blppWXRHcER3OE5UM3ZlWEk1eGNGVnYtTHZrQ0N5R3Q5UTV0NmJvTFJXTlFqWFBReFp1enJYLWZRbVY4ckxvc1lDN2N1eWdjZ3pEWHVyNXQ5N3pLNTBBWXBNaU5jeU5ZVnhDMnl2bllZMVoyZHFTUWlNNGhNcllyd1FFaVBiZjRGT0JEeXlrajhrRXZHTmdtNXJsUDVDWHlQQmxsbHZFZGJBeFdjT04wZkU?oc=5",
-          "date": "2027-01-01T15:39:35+03:00",
-          "source": "TVCenter.ru",
+          "url": "https://tvcenter.ru/zvezdy/stas-mihaylov-s-dochermi-u-gum-katka-inna-v-gonkonge-semeynye-kadry-nakanune-novogo-goda/",
+          "date": "2027-01-01T15:39:21+03:00",
+          "source": "ТВ Центр (Оф. СМИ) + бонус",
           "sentiment": "neutral",
           "id": "aa51adc0f6ec88d06eb8",
           "title": "Стас Михайлов с дочерьми — у ГУМ-катка, Инна — в Гонконге: семейные кадры накануне Нового года",
           "platform": "sites",
-          "via": "Google News RSS",
-          "sourceUrl": "https://tvcenter.ru"
+          "via": "ТВ Центр (Оф. СМИ) + бонус RSS",
+          "sourceUrl": "https://tvcenter.ru/"
         },
         {
           "url": "https://t.me/worldpodium/756",
