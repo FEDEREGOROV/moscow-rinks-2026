@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T11:34:43Z",
+  "updatedAt": "2027-01-01T11:38:35Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -13,6 +13,17 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/luzhniki_life/"
+        },
+        {
+          "url": "https://www.mskagency.ru/materials/3581552",
+          "date": "2027-01-01T12:52:55+03:00",
+          "source": "Агентство «Москва»",
+          "sentiment": "neutral",
+          "id": "6c0fed084070f97128f9",
+          "title": "Более 10 тыс. человек приняли участие в новогоднем забеге в «Лужниках»",
+          "platform": "sites",
+          "via": "Агентство «Москва» RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
         },
         {
           "url": "https://vk.ru/wall-29357706_18678",
@@ -23581,6 +23592,50 @@
     "gorky": {
       "news": [
         {
+          "url": "https://www.mskagency.ru/materials/3581556",
+          "date": "2027-01-01T13:40:27+03:00",
+          "source": "Агентство «Москва»: общество",
+          "sentiment": "positive",
+          "id": "aa59a9b4ebe74404f5e9",
+          "title": "Собянин: Проект «Зима в Москве» продолжает добрые новогодние традиции",
+          "platform": "sites",
+          "via": "Агентство «Москва»: общество RSS",
+          "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://msknews77.ru/hot/2027/01/01/266758.html",
+          "date": "2027-01-01T13:39:12+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "f909bc4b431399cd3edf",
+          "title": "Сергей Собянин: Новый год на старых фотографиях",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://msk-news.net/hot/2027/01/01/946283.html",
+          "date": "2027-01-01T13:38:16+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "c78eb2aa13b58aea3eee",
+          "title": "Сергей Собянин: Новый год на старых фотографиях",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://moskva-news.ru/official/2027/01/01/145389.html",
+          "date": "2027-01-01T13:36:47+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "418d2e7692858b4d3cc2",
+          "title": "Сергей Собянин: Новый год на старых фотографиях",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
           "url": "https://msk-news.net/smi/2027/01/01/946180.html",
           "date": "2027-01-01T10:01:35+03:00",
           "source": "Лента новостей Москвы",
@@ -45749,9 +45804,31 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://msk-news.net/official/2027/01/01/946284.html",
+          "date": "2027-01-01T13:40:15+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "e725adf09184ab1f8593",
+          "title": "Проведен мониторинг по контролю за организацией противоэпидемических мер на \"Катке ВДНХ\"",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://moskva-news.ru/official/2027/01/01/145390.html",
+          "date": "2027-01-01T13:39:42+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "1fbf2491486ba37c74bc",
+          "title": "Проведен мониторинг по контролю за организацией противоэпидемических мер на \"Катке ВДНХ\"",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE85ckFsUG1rc1lRYnBrei12ZkNWSmFrUXhLTWxmQVBqOUdJbkZXcWNWek1lWUxxS2pCZ1NmN3AzVQ?oc=5",
           "date": "2027-01-01T13:03:07+03:00",
-          "source": "Официальный сайт ВДНХ",
+          "source": "ВДНХ",
           "sentiment": "neutral",
           "id": "d3d88fe5c2e5c6e0c6b2",
           "title": "На катке ВДНХ пройдут ледовые спектакли Татьяны Навки и Петра Чернышева",
@@ -64344,6 +64421,39 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://msk-news.net/tg/2027/01/01/946286.html",
+          "date": "2027-01-01T13:50:21+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "47f0cf64251969cac542",
+          "title": "Москвичи и гости столицы вышли на лед ГУМ-катка на Красной площади в первый день нового года, многие пришли семьями",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msk-news.net/"
+        },
+        {
+          "url": "https://msknews77.ru/tg/2027/01/01/266760.html",
+          "date": "2027-01-01T13:49:42+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "188fe16cbe1ae576235a",
+          "title": "Москвичи и гости столицы вышли на лед ГУМ-катка на Красной площади в первый день нового года, многие пришли семьями",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://moskva-news.ru/tg/2027/01/01/145392.html",
+          "date": "2027-01-01T13:48:11+03:00",
+          "source": "Лента новостей Москвы",
+          "sentiment": "neutral",
+          "id": "074372b2113439124638",
+          "title": "Москвичи и гости столицы вышли на лед ГУМ-катка на Красной площади в первый день нового года, многие пришли семьями",
+          "platform": "sites",
+          "via": "Лента новостей Москвы RSS",
+          "sourceUrl": "https://moskva-news.ru/"
+        },
         {
           "url": "https://squarenews.ru/news/obschestvo/vstrecha-novogo-goda-v-stolice-obernulas-tishinoy/",
           "date": "2027-01-01T11:04:49+03:00",
