@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T15:20:07Z",
+  "updatedAt": "2027-01-01T15:27:35Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -48124,6 +48124,17 @@
             "views": 362,
             "reactions": 3
           }
+        },
+        {
+          "url": "https://max.ru/moscow_masters/AaLA0DjQTNg",
+          "date": "2026-12-29T11:00:01+03:00",
+          "source": "Московские мастера",
+          "sentiment": "neutral",
+          "id": "0cca4977077ac2942425",
+          "title": "У Северного розария на ВДНХ открылась новогодняя фотовыставка «Московские мастера» 🎉 На снимках запечатлены победители конкурса, а рядом с каждым портретом размещены праздничные пожелания, которые мастера адресуют москви…",
+          "platform": "MAX",
+          "via": "MAX",
+          "sourceUrl": "https://max.ru/moscow_masters/"
         },
         {
           "url": "https://max.ru/id7710640209_gos/AaLAnDFpb1w",
