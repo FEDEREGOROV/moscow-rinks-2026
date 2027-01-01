@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "BcUn_0DO3_UbdBcqsMuKtVJzw4q7v2Y",
+      "rating": 2,
+      "date": "2027-01-01T19:47:37.870000+00:00",
+      "author": "Евгений",
+      "text": "Очень красиво украшена территория вокруг, павильоны, главная ёлка, но на этом плюсы заканчиваются.\nКачество льда даже не хочется комментировать, посетители катка двигаются навстречу друг другу, создавая угрозы столкновения, наверное, можно было бы организовать схему движения лучше. Прокатные коньки дешевые китайские, получил нормальные со второго раза, а первые оказались катастрофически заваливающимся на внешнюю сторону, чего я лично никогда не встречал.\nК персоналу претензий нет, все молодцы",
+      "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "K0v9X_CtyxtXls40Hq3oTSCeo7ggb2f",
       "rating": 3,
       "date": "2027-01-01T13:00:40.792000+00:00",
@@ -17,6 +26,15 @@
       "author": "Сати",
       "text": "Пришли к началу сеанса. Лед хороший, коньки тоже. Очень красивая территория вокруг катка. Эмоции положительные. Единственная БОЛЬШАЯ ПРОСЬБА к организаторам. Неужели нельзя сделать так чтоб один работник сканировал и выдавал коньки, другой работник ТОЖЕ имел возможность сканировать и ЗАБИРАТЬ коньки. Ужасный поток людей и пришлось отстоять большую очередь (ОДНА ОЧЕРЕДЬ НА ПОЛУЧЕНИЕ И ВЫДАЧУ КОНЬКОВ) чтоб Выдать свои коньки. Данная ситуация омрачила поход на каток.",
       "url": "https://yandex.ru/maps/org/teatralny_katok_v_parke_gorkogo/43294988865/reviews/"
+    },
+    {
+      "provider": "afisha",
+      "review_id": "eac153b77514b28ab5c62a97",
+      "rating": 5,
+      "date": "2026-12-31T16:55:12+00:00",
+      "author": "Людмила Савельева",
+      "text": "",
+      "url": "https://afisha.yandex.ru/moscow/rinks/katok-park-gorkogo/reviews"
     },
     {
       "provider": "yandex",
@@ -1213,7 +1231,7 @@
       "date": "2026-12-08T20:22:02+00:00",
       "author": "E Q",
       "text": "",
-      "url": "https://afisha.yandex.ru/moscow/rinks/katok-park-gorkogo/reviews"
+      "url": "https://afisha.yandex.ru/moscow/rinks/katok-park-gorkogo/reviews?page=2"
     },
     {
       "provider": "yandex",
@@ -2928,24 +2946,58 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2027-01-01T17:23:42+00:00"
+      "checkedAt": "2027-01-01T21:54:33+00:00"
     },
     "2gis": {
-      "checkedAt": "2027-01-01T17:23:43+00:00"
+      "checkedAt": "2027-01-01T21:54:35+00:00"
     },
     "afisha": {
-      "checkedAt": "2026-12-31T21:40:05+00:00"
+      "checkedAt": "2027-01-01T21:54:36+00:00"
     },
     "otzovik": {
       "checkedAt": "2026-12-28T17:06:40+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 2714,
-    "checkedAt": "2027-01-01T17:23:43+00:00",
+    "reviewCount": 2716,
+    "checkedAt": "2027-01-01T21:54:35+00:00",
     "change": 2
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2027-01-01T21:54:33+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 2,
+        "added": 0,
+        "checkedAt": "2027-01-01T21:54:35+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 2716,
+        "checkedAt": "2027-01-01T21:54:36+00:00"
+      },
+      {
+        "source": "afisha",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 21,
+        "added": 1,
+        "total": 21,
+        "checkedAt": "2027-01-01T21:54:40+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
@@ -3582,31 +3634,6 @@
         "trigger": "recovery",
         "total": 2666,
         "checkedAt": "2026-12-21T18:01:05+00:00"
-      }
-    ],
-    [
-      {
-        "source": "yandex",
-        "status": "ok",
-        "trigger": "manual",
-        "received": 0,
-        "added": 0,
-        "checkedAt": "2026-12-21T07:56:27+00:00"
-      },
-      {
-        "source": "2gis",
-        "status": "ok",
-        "trigger": "manual",
-        "received": 2,
-        "added": 0,
-        "checkedAt": "2026-12-21T07:56:28+00:00"
-      },
-      {
-        "source": "yandexCounter",
-        "status": "ok",
-        "trigger": "manual",
-        "total": 2666,
-        "checkedAt": "2026-12-21T07:56:29+00:00"
       }
     ]
   ]

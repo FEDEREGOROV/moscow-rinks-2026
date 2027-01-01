@@ -2,6 +2,15 @@
   "reviews": [
     {
       "provider": "yandex",
+      "review_id": "HsnvILUM7JgtnfwVsCQ_sWNuZw-0--JN-",
+      "rating": 5,
+      "date": "2027-01-01T18:03:59.581000+00:00",
+      "author": "Юлия Ю.",
+      "text": "Каток классный, очень понравился формат катка: дорожки+большая площадь, много зон для перекуса и кофе, раздевалки удобные с ящичками по куэру с билета и не надо стоять в очереди. На площади ко льду нет претензий, а вот на дорожках местами он ушатался и углубился от полозьев так, что кататься было не очень приятно, даже хорошо заточенные коньки ехать не хотели и плюс вода сверху у одного из павильонов. Но ставлю 5 все равно и надеюсь, что этой проблемы больше не увижу.",
+      "url": "https://yandex.ru/maps/org/katok_luzhniki/213700526687/reviews/"
+    },
+    {
+      "provider": "yandex",
       "review_id": "_sGwLTSVI9GmzJFHy_iKVw6H1C4cLsJ",
       "rating": 3,
       "date": "2026-12-30T22:22:03.875000+00:00",
@@ -6246,24 +6255,58 @@
   ],
   "yandexWidget": {
     "reviewCount": 643,
-    "checkedAt": "2027-01-01T17:23:36+00:00",
+    "checkedAt": "2027-01-01T21:54:27+00:00",
     "change": 0
   },
   "sources": {
     "yandex": {
-      "checkedAt": "2027-01-01T17:23:34+00:00"
+      "checkedAt": "2027-01-01T21:54:25+00:00"
     },
     "2gis": {
-      "checkedAt": "2027-01-01T17:23:36+00:00"
+      "checkedAt": "2027-01-01T21:54:27+00:00"
     },
     "afisha": {
-      "checkedAt": "2026-12-31T21:39:58+00:00"
+      "checkedAt": "2027-01-01T21:54:28+00:00"
     },
     "otzovik": {
       "checkedAt": "2026-12-28T11:43:18+00:00"
     }
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 1,
+        "added": 1,
+        "checkedAt": "2027-01-01T21:54:25+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 6,
+        "added": 0,
+        "checkedAt": "2027-01-01T21:54:27+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 643,
+        "checkedAt": "2027-01-01T21:54:28+00:00"
+      },
+      {
+        "source": "afisha",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 8,
+        "added": 0,
+        "total": 8,
+        "checkedAt": "2027-01-01T21:54:29+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
@@ -6889,31 +6932,6 @@
         "trigger": "recovery",
         "total": 624,
         "checkedAt": "2026-12-21T18:00:10+00:00"
-      }
-    ],
-    [
-      {
-        "source": "yandex",
-        "status": "ok",
-        "trigger": "manual",
-        "received": 0,
-        "added": 0,
-        "checkedAt": "2026-12-21T07:55:08+00:00"
-      },
-      {
-        "source": "2gis",
-        "status": "ok",
-        "trigger": "manual",
-        "received": 5,
-        "added": 0,
-        "checkedAt": "2026-12-21T07:55:09+00:00"
-      },
-      {
-        "source": "yandexCounter",
-        "status": "ok",
-        "trigger": "manual",
-        "total": 624,
-        "checkedAt": "2026-12-21T07:55:10+00:00"
       }
     ]
   ]

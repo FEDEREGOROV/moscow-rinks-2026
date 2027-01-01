@@ -1,6 +1,33 @@
 {
   "reviews": [
     {
+      "provider": "yandex",
+      "review_id": "8wG5ljAblc5veDB1aKpo9KXeGvrIYiX6a",
+      "rating": 5,
+      "date": "2027-01-01T20:48:59.334000+00:00",
+      "author": "Наталия Бусуёк",
+      "text": "Отличный каток, лед гладкий - легко скользить тем кто не идеален в катании . Благодарю всех кто дарит нам радости  зимы и новогоднего настроения! 😍🎄☃️❄️",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "Pv0jfIeFVKmnVxMUl1LdRvi5S4z0H4eT",
+      "rating": 1,
+      "date": "2027-01-01T19:26:37.138000+00:00",
+      "author": "Осипчук Евгения",
+      "text": "Это не первый наш каток. \nМаленький, много народу, не разогнаться и наоборот не расслабиться.\nКоньки самые дешевые на шнурках и очень неудобные, ноги болят после них.\nКататься только по кругу как на любом катке под очень громкую музыку и пару реклам.\nСвоих денег не стоит.",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
+      "provider": "yandex",
+      "review_id": "iIQeuBNuiYtmp9dXDhX59gVvqFKK59B",
+      "rating": 5,
+      "date": "2027-01-01T16:43:54.717000+00:00",
+      "author": "Евгения Рогачева",
+      "text": "Были первого января на дневном сеансе, понравилось, чудесная атмосфера. Особенно понравилось, что также есть наблюдатели, катаются,смотрят, помогают если нужна помощь. Спасибо большое)",
+      "url": "https://yandex.ru/maps/org/gum_katok/1008627065/reviews/"
+    },
+    {
       "provider": "2gis",
       "review_id": "335994031",
       "rating": 2,
@@ -1245,24 +1272,58 @@
   ],
   "sources": {
     "yandex": {
-      "checkedAt": "2027-01-01T17:24:00+00:00"
+      "checkedAt": "2027-01-01T21:54:54+00:00"
     },
     "2gis": {
-      "checkedAt": "2027-01-01T17:24:04+00:00"
+      "checkedAt": "2027-01-01T21:54:56+00:00"
     },
     "afisha": {
-      "checkedAt": "2026-12-31T21:40:27+00:00"
+      "checkedAt": "2027-01-01T21:54:57+00:00"
     },
     "otzovik": {
       "checkedAt": "2026-12-29T17:16:50+00:00"
     }
   },
   "yandexWidget": {
-    "reviewCount": 3908,
-    "checkedAt": "2027-01-01T17:24:04+00:00",
-    "change": 3
+    "reviewCount": 3909,
+    "checkedAt": "2027-01-01T21:54:56+00:00",
+    "change": 1
   },
   "updateHistory": [
+    [
+      {
+        "source": "yandex",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 3,
+        "added": 3,
+        "checkedAt": "2027-01-01T21:54:54+00:00"
+      },
+      {
+        "source": "2gis",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 9,
+        "added": 0,
+        "checkedAt": "2027-01-01T21:54:56+00:00"
+      },
+      {
+        "source": "yandexCounter",
+        "status": "ok",
+        "trigger": "schedule",
+        "total": 3909,
+        "checkedAt": "2027-01-01T21:54:57+00:00"
+      },
+      {
+        "source": "afisha",
+        "status": "ok",
+        "trigger": "schedule",
+        "received": 0,
+        "added": 0,
+        "total": 0,
+        "checkedAt": "2027-01-01T21:54:58+00:00"
+      }
+    ],
     [
       {
         "source": "yandex",
@@ -1909,31 +1970,6 @@
         "trigger": "recovery",
         "total": 3887,
         "checkedAt": "2026-12-21T18:01:22+00:00"
-      }
-    ],
-    [
-      {
-        "source": "yandex",
-        "status": "ok",
-        "trigger": "manual",
-        "received": 0,
-        "added": 0,
-        "checkedAt": "2026-12-21T07:56:44+00:00"
-      },
-      {
-        "source": "2gis",
-        "status": "ok",
-        "trigger": "manual",
-        "received": 5,
-        "added": 0,
-        "checkedAt": "2026-12-21T07:56:46+00:00"
-      },
-      {
-        "source": "yandexCounter",
-        "status": "ok",
-        "trigger": "manual",
-        "total": 3886,
-        "checkedAt": "2026-12-21T07:56:47+00:00"
       }
     ]
   ]
