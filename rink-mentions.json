@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T07:28:46Z",
+  "updatedAt": "2027-01-01T09:02:29Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -24942,6 +24942,17 @@
           }
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBlWUt6UEZMcEc2LUtXaEY5N2FEMUhZLU43WWVjRkRpR1dkelNMN3BTWV9fWjFtU2NsbWVsNE45R2pEU0xRbmthSGJxcENweldaZElKS2tscS15LXp4ekVDV2NFYVhYN09ncDJoRw?oc=5",
+          "date": "2026-12-30T14:00:00+03:00",
+          "source": "MSK1.RU",
+          "sentiment": "negative",
+          "id": "e93ba121067b8f3f643f",
+          "title": "В Москве на катке в Парке Горького ветром снесло забор, пострадала 41-летняя посетительница",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://msk1.ru"
+        },
+        {
           "url": "https://msk1.ru/text/incidents/2026/12/30/76871075/",
           "date": "2026-12-30T14:00:00+03:00",
           "source": "Москва онлайн",
@@ -45652,6 +45663,17 @@
           "platform": "sites",
           "via": "Лента новостей Москвы RSS",
           "sourceUrl": "https://msknews77.ru/"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5TV2lSeTZtRDBkNU5HbU5sMmVrc25tNFBTMTR1c1dGZVlSakdmRnZ5NjRlZUgyaUdvTWpjcGNMWERTQUhSbWZ0dTJxTXJVUXdJ?oc=5",
+          "date": "2027-01-01T10:01:06+03:00",
+          "source": "mos.ru",
+          "sentiment": "neutral",
+          "id": "3a15940ae4d0de0ab4b7",
+          "title": "«Зима в Москве»: какие спектакли покажут на катке ВДНХ / Новости города / Сайт Москвы",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://www.mos.ru"
         },
         {
           "url": "https://max.ru/m24/AaLQCZ5ge9k",
