@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T23:41:45Z",
+  "updatedAt": "2027-01-01T23:42:42Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -24368,6 +24368,23 @@
     "gorky": {
       "news": [
         {
+          "url": "https://vk.ru/wall-92806376_9677",
+          "date": "2027-01-01T22:40:01+03:00",
+          "source": "Театр на Таганке · VK @tagankatheatre",
+          "sentiment": "neutral",
+          "id": "a652211c373ca3ac8857",
+          "title": "Открываем новогодний «Занавес» с Культурой Москвы Об итогах года, трендах в культуре, премьерах, закулисье и новогодних традициях. В гостях: Алексей Фурсин, Владислав Миллер, Полина Агуреева, Дмитрий Бикбаев, Алексей Фра…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/tagankatheatre",
+          "engagement": {
+            "views": 384,
+            "reactions": 5,
+            "forwards": 1,
+            "comments": 0
+          }
+        },
+        {
           "url": "https://t.me/tagankatheatre/5533",
           "date": "2027-01-01T21:45:02+03:00",
           "source": "tagankatheatre · Telegram @tagankatheatre",
@@ -24410,6 +24427,23 @@
           "engagement": {
             "views": 85,
             "reactions": 3
+          }
+        },
+        {
+          "url": "https://vk.ru/wall-130235539_14869",
+          "date": "2027-01-01T21:26:24+03:00",
+          "source": "Театр ЦДР · VK @cdr_theatre",
+          "sentiment": "neutral",
+          "id": "ee912671a98ddce81778",
+          "title": "Открываем новогодний «Занавес» с Культурой Москвы Об итогах года, трендах в культуре, премьерах, закулисье и новогодних традициях. В гостях: Алексей Фурсин, Владислав Миллер, Полина Агуреева, Дмитрий Бикбаев, Алексей Фра…",
+          "platform": "VK",
+          "via": "VK",
+          "sourceUrl": "https://vk.ru/cdr_theatre",
+          "engagement": {
+            "views": 101,
+            "reactions": 0,
+            "forwards": 0,
+            "comments": 0
           }
         },
         {
