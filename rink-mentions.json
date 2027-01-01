@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T09:40:37Z",
+  "updatedAt": "2027-01-01T11:06:04Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -45726,6 +45726,17 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE85ckFsUG1rc1lRYnBrei12ZkNWSmFrUXhLTWxmQVBqOUdJbkZXcWNWek1lWUxxS2pCZ1NmN3AzVQ?oc=5",
+          "date": "2027-01-01T13:03:07+03:00",
+          "source": "Официальный сайт ВДНХ",
+          "sentiment": "neutral",
+          "id": "d3d88fe5c2e5c6e0c6b2",
+          "title": "На катке ВДНХ пройдут ледовые спектакли Татьяны Навки и Петра Чернышева",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://vdnh.ru"
+        },
         {
           "url": "https://msk-news.net/society/2027/01/01/946238.html",
           "date": "2027-01-01T12:02:11+03:00",
