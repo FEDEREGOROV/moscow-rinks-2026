@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T06:57:07Z",
+  "updatedAt": "2027-01-02T07:00:21Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -59375,6 +59375,17 @@
           "platform": "MAX",
           "via": "MAX",
           "sourceUrl": "https://max.ru/id7724068140_gos16/"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9YRGtoZ2otUmNqZ0xBaldLaHhEM3lZVk5FNERkTmcwcXRuNnFmcFAzYWxQaEMtSk5HaC1EQ0w0S3FHdw?oc=5",
+          "date": "2026-12-15T10:38:21+03:00",
+          "source": "ВДНХ",
+          "sentiment": "neutral",
+          "id": "dcdccfb0b9731c44bd47",
+          "title": "Комбо-билет: «Каток на ВДНХ + Интерактивное арт-пространство Futurione»",
+          "platform": "sites",
+          "via": "Google News RSS",
+          "sourceUrl": "https://vdnh.ru"
         },
         {
           "url": "https://t.me/mephi_of/21885",
