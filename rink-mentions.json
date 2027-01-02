@@ -1,8 +1,53 @@
 {
-  "updatedAt": "2027-01-02T09:37:18Z",
+  "updatedAt": "2027-01-02T09:39:32Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/MoskvanaSporte24/5230",
+          "date": "2027-01-02T12:02:05+03:00",
+          "source": "moskvanasporte24 · Telegram @moskvanasporte24",
+          "sentiment": "neutral",
+          "id": "cb9d4e61753def6abc3c",
+          "title": "💪 Могли бы объедаться салатами, но они — спортивные москвичи: больше 10 тысяч человек встретили Новый год забегом в «Лужниках». Сначала на старт вышли семьи с детьми. А под бой курантов начался массовый забег на 5 киломе…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moskvanasporte24",
+          "engagement": {
+            "views": 15,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/interesingmoscow/2910",
+          "date": "2027-01-02T10:36:06+03:00",
+          "source": "interesingmoscow · Telegram @interesingmoscow",
+          "sentiment": "neutral",
+          "id": "b254276e32c7b53eb625",
+          "title": "Катаемся на огромном мультимедийном катке в «Лужниках» ⛸ Там разместились ледовые дорожки, 16-метровая ёлка, 24 световые инсталляции, уютные кафе и отдельная детская зона. А по вечерам на фасаде Большой спортивной арены …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/interesingmoscow",
+          "engagement": {
+            "views": 91,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/moscowkidsadventures/4090",
+          "date": "2027-01-02T08:04:50+03:00",
+          "source": "moscowkidsadventures · Telegram @moscowkidsadventures",
+          "sentiment": "neutral",
+          "id": "8d82c402e28d1f042690",
+          "title": "В «Лужниках» заработал мультимедийный каток: пространство украсили 24 световые инсталляции. Здесь оборудованы ледовые дорожки, установлена 16-метровая ёлка, работают кафе и детская зона. По вечерам на фасаде Большой спор…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowkidsadventures",
+          "engagement": {
+            "views": 154,
+            "reactions": 0
+          }
+        },
         {
           "url": "https://www.mskagency.ru/materials/3581568",
           "date": "2027-01-02T01:02:44+03:00",
@@ -24420,6 +24465,21 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/vedogon_t/2835",
+          "date": "2027-01-02T11:58:41+03:00",
+          "source": "vedogon_t · Telegram @vedogon_t",
+          "sentiment": "neutral",
+          "id": "6b28a9427b46f01e9f67",
+          "title": "Открываем новогодний «Занавес» с Культурой Москвы Об итогах года, трендах в культуре, премьерах, закулисье и новогодних традициях. В гостях: Алексей Фурсин, Владислав Миллер, Полина Агуреева, Дмитрий Бикбаев, Алексей Фра…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/vedogon_t",
+          "engagement": {
+            "views": 39,
+            "reactions": 3
+          }
+        },
+        {
           "url": "https://snob.ru/society/katatsia-vsem-gorodom-kak-moskva-poliubila-konki/?utm_source=rss&utm_medium=rss&utm_campaign=rss",
           "date": "2027-01-02T11:14:48+03:00",
           "source": "Сноб",
@@ -47723,6 +47783,21 @@
           "platform": "sites",
           "via": "Российская газета RSS",
           "sourceUrl": "https://rg.ru/"
+        },
+        {
+          "url": "https://t.me/detiinmoscow/9684",
+          "date": "2027-01-02T10:04:11+03:00",
+          "source": "detiinmoscow · Telegram @detiinmoscow",
+          "sentiment": "positive",
+          "id": "92b031517d97dedfe675",
+          "title": "⛸️ Ледовые сказки от Татьяны Навки и Петра Чернышёва на ВДНХ — бесплатно С 3 января по 14 февраля на катке ВДНХ покажут ледовые спектакли для всей семьи. Среди участников — олимпийская чемпионка Аделина Сотникова и фигур…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/detiinmoscow",
+          "engagement": {
+            "views": 111,
+            "reactions": 5
+          }
         },
         {
           "url": "https://molnet.ru/mos/ru/culture/o_896448",
