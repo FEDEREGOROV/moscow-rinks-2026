@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css?v=83">
   <link rel="stylesheet" href="rink-sections.css?v=1">
   <script src="rink-sections.js?v=2" defer></script>
-  <script src="news.js?v=full-collection-window" defer></script>
+  <script src="news.js?v=promotions-tab" defer></script>
   <script src="instagram-search-log.js?v=3" defer></script>
   <link rel="stylesheet" href="design.css?v=6">
   <link rel="stylesheet" href="news.css?v=43">
@@ -35,6 +35,7 @@
     <div class="news-toolbar">
       <div class="news-views" role="tablist" aria-label="Разделы мониторинга">
         <button id="news-feed-tab" type="button" role="tab" aria-selected="true" aria-controls="news-feed-panel" data-news-view="feed">Лента</button>
+        <button id="news-promotions-tab" type="button" role="tab" aria-selected="false" aria-controls="news-feed-panel" tabindex="-1" data-news-view="promotions">Акции</button>
         <button id="news-sources-tab" type="button" role="tab" aria-selected="false" aria-controls="news-sources-panel" tabindex="-1" data-news-view="sources">Источники</button>
       </div>
       <div class="news-update-actions">
@@ -77,6 +78,7 @@
     </dialog>
 
     <section id="news-feed-panel" class="news-panel" role="tabpanel" aria-labelledby="news-feed-tab">
+      <nav id="news-promotion-topics" class="news-views rink-section-tabs" aria-label="Темы акций" hidden></nav>
       <div id="news-stats" class="news-stats" hidden>
         <div class="news-stats-header">
           <div>
@@ -125,7 +127,7 @@
       <div id="news-feed-filters" class="news-filter-panel news-feed-filters">
         <div class="news-feed-filter-bar">
           <label class="news-feed-search">
-            <span class="sr-only">Поиск по новостям</span>
+            <span id="news-search-label" class="sr-only">Поиск по новостям</span>
             <input id="news-search" type="search" placeholder="Поиск по новостям">
           </label>
           <button id="news-filter-toggle" class="news-button news-filter-toggle" type="button" aria-expanded="false" aria-controls="news-feed-filter-fields">Фильтры <span id="news-filters-active" hidden>Активны</span></button>

@@ -20,6 +20,7 @@
   const list = byId('news-list');
   if (!list) return;
   const topicLinks = [...document.querySelectorAll('[data-news-topic]')];
+  const promotionTopics = byId('news-promotion-topics');
   const objectFilters = byId('news-object-filters');
   const topicButtons = [...document.querySelectorAll('[data-news-object]')];
 
@@ -108,6 +109,7 @@
   const statsPeriodButtons = [...byId('news-stats-period').querySelectorAll('button')];
   const statsSelections = {
     feed: {period: '7', day: '', storageKey: 'luzhniki-news-stats-period'},
+    promotions: {period: '7', day: '', storageKey: 'luzhniki-news-promotions-stats-period'},
     sources: {period: '30', day: '', storageKey: 'luzhniki-news-source-stats-period'},
     instagram: {period: '30', day: '', storageKey: 'luzhniki-news-instagram-stats-period'}
   };
@@ -116,6 +118,15 @@
   const statsResetDay = byId('news-stats-reset-day');
   const metricNames = {views: 'просм.', reactions: 'реакций', forwards: 'репостов', comments: 'комментариев'};
   const statsMetrics = {views: 'Просмотры', forwards: 'Репосты', reactions: 'Реакции', comments: 'Комментарии'};
+  // «Акция» alone also describes public events and shares, so look for a visitor benefit.
+  const promotionSignals = /(?:промо[ -]?код|спецпредложени|специальн[а-я]* предложени|распродаж|кешб[эе]к|скидк[а-я]*[^.!?·]{0,20}\d+\s*%|\d+\s*%[^.!?·]{0,20}скидк|(?:дарим|получите|действу[а-я]*|предлага[а-я]*)\s+скидк)/u;
+  const visitorOffer = '(?:вход|билет|абонемент|сеанс|посещени|катани|прокат|тренировк|мастер[- ]класс|экскурси|концерт|фестивал|кат(?:ок|к)|аквапарк|ледов[а-я]+ шоу)[а-я]*';
+  const benefit = '(?:(?<![а-я])(?:бесплатн|льготн|скидк)[а-я]*|в подарок)';
+  const nearby = '[^.!?·]{0,26}';
+  const visitorPromotion = new RegExp([
+    `${benefit}${nearby}${visitorOffer}`, `${visitorOffer}${nearby}${benefit}`,
+    `(?:розыгрыш[а-я]*|разыгрыва[а-я]*)${nearby}(?:билет|пригласительн|абонемент|сертификат)`
+  ].join('|'), 'u');
   const luzhnikiChannels = new Set([
     'Telegram:luzhniki_life', 'Telegram:aqualuzhniki_live', 'Telegram:tennis_luzhniki', 'VK:luzhniki', 'VK:aqualuzhniki',
     'Instagram:luzhniki_official', 'Instagram:aqua.luzhniki', 'Instagram:tennis_luzhniki',
@@ -125,6 +136,7 @@
   const sourceRatingPageSize = 6;
 
   let items = [];
+  let promotionItems;
   let publisherMentions = new Map();
   let instagramTone = '';
   let sources = [];
@@ -389,14 +401,23 @@
         sentiment: Object.hasOwn(toneLabels, item.sentiment) ? item.sentiment : 'neutral'};
     };
     items = mergeMirrorPosts(articles.map(toNewsItem));
+    promotionItems = undefined;
     publishers = [...groups.values()];
     publisherMentions = new Map();
+    for (const {publisher} of items) {
+      publisherMentions.set(publisher, (publisherMentions.get(publisher) || 0) + 1);
+    }
+    updateFeedSources();
+    render();
+    if (logDialog.open) renderLogSnapshot();
+  }
+
+  function updateFeedSources() {
+    const labels = new Map(publishers.map(row => [row.key, row.label]));
     const selected = filter.source.value;
     const names = new Map();
-    for (const item of items) {
-      const publisher = item.publisher;
-      names.set(publisher, groups.get(publisher)?.label || item.source);
-      publisherMentions.set(publisher, (publisherMentions.get(publisher) || 0) + 1);
+    for (const {publisher, source} of articlesForView()) {
+      names.set(publisher, labels.get(publisher) || source);
     }
     const options = [...names.entries()].sort((a, b) => collator.compare(a[1], b[1]));
     filter.source.replaceChildren(new Option('Все источники', 'all'), ...options.map(([key, name]) => {
@@ -404,8 +425,6 @@
       return new Option(socialPlatform(platform) ? `${name} · ${platform}` : name, key);
     }));
     if (names.has(selected)) filter.source.value = selected;
-    render();
-    if (logDialog.open) renderLogSnapshot();
   }
 
   function isNewsSnapshot(snapshot) {
@@ -416,12 +435,14 @@
     for (const link of topicLinks) {
       if (link.dataset.newsTopic === feed) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
+      const promotionLink = element('a', '', link.textContent);
+      promotionLink.href = `${link.href}#promotions`;
+      if (link.dataset.newsTopic === feed) promotionLink.setAttribute('aria-current', 'page');
+      promotionTopics.append(promotionLink);
     }
     if (objectFilters) objectFilters.hidden = feed !== 'luzhniki';
     rinkTabs.hidden = feed !== 'rinks';
     if (!rinkTabs.hidden) rinkSections.showTabs(rinkTabs, 'news', rink, true);
-    document.title = rinkName ? 'Новости · ' + rinkName : `Новости ${topicLabels[feed]}`;
-    list.setAttribute('aria-label', rinkName ? 'Публикации · ' + rinkName : `Публикации ${topicLabels[feed]}`);
   }
 
   function updateObjectButtons() {
@@ -441,8 +462,18 @@
     updateObjectButtons();
   }
 
-  function articlesForObject() {
-    return objectFilter === 'all' ? items : items.filter(item => item.topics.has(objectFilter));
+  function articlesForObject(articles = items) {
+    return objectFilter === 'all' ? articles : articles.filter(item => item.topics.has(objectFilter));
+  }
+
+  function isPromotion(item) {
+    const text = normalize([item.title, item.description].filter(Boolean).join(' · ')).replace(/\s+/g, ' ');
+    return promotionSignals.test(text) || visitorPromotion.test(text);
+  }
+
+  function articlesForView() {
+    if (view !== 'promotions') return items;
+    return promotionItems ??= items.filter(isPromotion);
   }
 
   function createArticle(item, grouped, sort) {
@@ -500,7 +531,7 @@
     byId('news-reset').hidden = !filtersActive && !term;
     byId('news-filters-active').hidden = !filtersActive;
 
-    const matching = invalidRange ? [] : articlesForObject().filter(item => {
+    const matching = invalidRange ? [] : articlesForObject(articlesForView()).filter(item => {
       if (lower && (!item.day || item.day < lower)) return false;
       if (upper && (!item.day || item.day > upper)) return false;
       if (filter.platform.value !== 'all' && item.platform !== filter.platform.value) return false;
@@ -1100,7 +1131,7 @@
       renderInstagramPosts();
       return;
     }
-    if (view === 'feed') followStatsPeriod = true;
+    if (view !== 'sources') followStatsPeriod = true;
     else sourceMentionsLimit = sourceMentionsPageSize;
     render();
   }
@@ -1136,7 +1167,7 @@
     if (!last) return;
     const platform = view === 'sources' ? sourcePlatforms[sourceView] : '';
     const sort = filter.sort.value;
-    resetFeed(view === 'feed');
+    resetFeed(view !== 'sources');
     filter.sort.value = sort;
     tone = group === 'total' ? 'all' : group;
     followStatsPeriod = !platform;
@@ -1198,7 +1229,7 @@
       }
     }
 
-    if (view === 'feed' && followStatsPeriod) setFeedDates(selectedDay || first, selectedDay || last);
+    if (view !== 'sources' && followStatsPeriod) setFeedDates(selectedDay || first, selectedDay || last);
     byId('news-stats-range').textContent = selectedDay
       ? dayFormat.format(new Date(selectedDay))
       : `${dayFormat.format(new Date(first))} — ${dayFormat.format(new Date(last))}`;
@@ -1228,7 +1259,7 @@
       button.title = statsDescription(day, counts);
       button.setAttribute('aria-label', button.title);
       button.setAttribute('aria-controls', selection === statsSelections.instagram
-        ? instagramPosts.list.id : view === 'feed' ? list.id : sourceMentions.panel.id);
+        ? instagramPosts.list.id : view !== 'sources' ? list.id : sourceMentions.panel.id);
       button.setAttribute('aria-pressed', String(day === selectedDay));
       button.addEventListener('click', () => openStatsDay(day));
       if (day === activeDay) activeButton = button;
@@ -1264,11 +1295,13 @@
 
   function render() {
     if (!lastSnapshotAt) return;
-    if (view === 'feed') {
+    if (view !== 'sources') {
       const selectedObject = objectFilter === 'all' ? null : topicButtons.find(button => button.dataset.newsObject === objectFilter);
-      const subject = rinkName || selectedObject?.textContent;
-      statsTitle.textContent = subject ? `Публикации по дням · ${subject}` : 'Публикации по дням';
-      renderStats(articlesForObject());
+      const topic = view === 'promotions' && feed !== 'luzhniki' ? topicLinks.find(link => link.dataset.newsTopic === feed) : null;
+      const subject = rinkName || selectedObject?.textContent || topic?.textContent;
+      const title = view === 'promotions' ? 'Акции по дням' : 'Публикации по дням';
+      statsTitle.textContent = subject ? `${title} · ${subject}` : title;
+      renderStats(articlesForObject(articlesForView()));
       renderFeed();
     } else if (sourceView === 'check') renderHealth();
     else if (sourceView === 'rating') renderSourceMentions();
@@ -1285,7 +1318,18 @@
   }
 
   function selectView(next, updateUrl, section = sourceView) {
+    const promotions = next === 'promotions';
+    const promotionsChanged = promotions !== (view === 'promotions');
+    if (promotionsChanged) {
+      limits.feed = pageSize.feed;
+      if (followStatsPeriod) {
+        filter.period.value = 'all';
+        filter.from.value = filter.to.value = '';
+        followStatsPeriod = false;
+      }
+    }
     view = next;
+    if (promotionsChanged && lastSnapshotAt) updateFeedSources();
     const instagram = section === 'instagram';
     if (section !== sourceView) resetSourceLimits();
     sourceView = section;
@@ -1294,8 +1338,8 @@
     sourceMentions.panel.hidden = section === 'check' || instagram;
     sourceMentions.platform.hidden = section !== 'rating';
     sourceMentions.sort.closest('label').hidden = section === 'rating';
-    const statsHome = next === 'feed' ? statsFeedHome : sourceMentions.panel.parentElement;
-    const statsAnchor = next === 'feed' ? statsHome.firstElementChild : sourceMentions.panel;
+    const statsHome = next === 'sources' ? sourceMentions.panel.parentElement : statsFeedHome;
+    const statsAnchor = next === 'sources' ? sourceMentions.panel : byId('news-feed-filters');
     if (statsCard !== statsAnchor && (statsCard.parentElement !== statsHome || statsCard.nextElementSibling !== statsAnchor)) {
       statsHome.insertBefore(statsCard, statsAnchor);
       delete statsChart.dataset.period;
@@ -1310,8 +1354,19 @@
       const selected = tab.dataset.newsView === next;
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
-      byId(tab.getAttribute('aria-controls')).hidden = !selected;
     }
+    statsFeedHome.hidden = next === 'sources';
+    promotionTopics.hidden = !promotions;
+    byId('news-sources-panel').hidden = next !== 'sources';
+    statsFeedHome.setAttribute('aria-labelledby', promotions ? 'news-promotions-tab' : 'news-feed-tab');
+    const searchLabel = promotions ? 'Поиск по акциям' : 'Поиск по новостям';
+    filter.search.placeholder = searchLabel;
+    byId('news-search-label').textContent = searchLabel;
+    byId('news-empty').textContent = promotions ? 'Публикаций об акциях по заданным условиям нет.' : 'Публикаций по заданным условиям нет.';
+    const pageTitle = promotions ? 'Акции' : 'Новости';
+    document.title = rinkName ? `${pageTitle} · ${rinkName}` : `${pageTitle} ${topicLabels[feed]}`;
+    const listTitle = promotions ? 'Публикации об акциях' : 'Публикации';
+    list.setAttribute('aria-label', rinkName ? `${listTitle} · ${rinkName}` : `${listTitle} ${topicLabels[feed]}`);
     const currentLink = sourceLinks.find(link => link.dataset.newsSourceView === sourceView);
     statsTitle.textContent = next === 'feed' ? 'Публикации по дням' : `Публикации по дням · ${currentLink.textContent.trim()}`;
     for (const link of sourceLinks) {
@@ -1322,7 +1377,7 @@
     if (sourceSections[sourceView] === byId('news-rank-panel')) {
       byId('news-rank-panel').setAttribute('aria-labelledby', currentLink.id);
     }
-    const sectionHash = next === 'feed' ? '' : currentLink.hash;
+    const sectionHash = next === 'sources' ? currentLink.hash : promotions ? '#promotions' : '';
     for (const link of [...topicLinks, ...rinkTabs.querySelectorAll('a')]) link.hash = sectionHash;
     if (updateUrl) {
       const url = new URL(location.href);
@@ -1690,6 +1745,7 @@
     if (link) selectView('sources', false, link.dataset.newsSourceView);
     else if (location.hash === '#publishers') selectView('sources', false, 'telegram');
     else if (location.hash === '#sources') selectView('sources', false, 'check');
+    else if (location.hash === '#promotions') selectView('promotions', false);
     else selectView('feed', location.hash === '#stats');
   }
 
