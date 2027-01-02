@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T09:34:02Z",
+  "updatedAt": "2027-01-02T09:37:18Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -24420,6 +24420,17 @@
     "gorky": {
       "news": [
         {
+          "url": "https://snob.ru/society/katatsia-vsem-gorodom-kak-moskva-poliubila-konki/?utm_source=rss&utm_medium=rss&utm_campaign=rss",
+          "date": "2027-01-02T11:14:48+03:00",
+          "source": "Сноб",
+          "sentiment": "neutral",
+          "id": "43b5c1a9604052180b9a",
+          "title": "Как Москва полюбила коньки — история городских катков",
+          "platform": "sites",
+          "via": "Сноб RSS",
+          "sourceUrl": "https://snob.ru/"
+        },
+        {
           "url": "https://vk.ru/wall-2944117_9755",
           "date": "2027-01-02T00:39:53+03:00",
           "source": "Театр на Бронной · VK @mbronnaya",
@@ -47702,6 +47713,17 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://rg.ru/2027/01/02/reg-cfo/kuda-shodit-na-novogodnih-kanikulah-na-vdnh-daty-i-lokacii.html",
+          "date": "2027-01-02T10:53:06+03:00",
+          "source": "Российская газета",
+          "sentiment": "neutral",
+          "id": "036bb1ee77934a6b5d40",
+          "title": "Куда сходить на новогодних каникулах на ВДНХ: даты и локации",
+          "platform": "sites",
+          "via": "Российская газета RSS",
+          "sourceUrl": "https://rg.ru/"
+        },
         {
           "url": "https://molnet.ru/mos/ru/culture/o_896448",
           "date": "2027-01-02T09:43:41+03:00",
