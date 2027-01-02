@@ -223,19 +223,30 @@ class NewsFeedTest(unittest.TestCase):
         self.assertGreaterEqual(fetch.call_count, 1)
         self.assertTrue(all(source["deferred"] and not source["ok"] for source in statuses))
 
-    def test_only_overnight_full_scans_have_the_extended_window(self):
-        night = datetime(2026, 12, 10, 16, tzinfo=timezone.utc)
-        morning = datetime(2026, 12, 11, 3, tzinfo=timezone.utc)
-        self.assertEqual(news.collection_windows(night, "", False), (300 * 60, 300 * 60))
-        self.assertEqual(news.collection_windows(morning, "", False), (150 * 60, 120 * 60))
-        self.assertEqual(news.collection_windows(night, "max", False), (150 * 60, 150 * 60))
-        self.assertEqual(news.collection_windows(night, "", True), (35 * 60, 30 * 60))
+    def test_full_scans_have_the_extended_window(self):
+        self.assertEqual(news.collection_windows("", False), (300 * 60, 300 * 60))
+        self.assertEqual(news.collection_windows("max", False), (150 * 60, 150 * 60))
+        self.assertEqual(news.collection_windows("", True), (35 * 60, 30 * 60))
+
+    def test_quick_social_scans_prioritize_waiting_sources_without_starving_regular_checks(self):
+        prior = {
+            "regular-first": {"checkedAt": "2027-01-02T03:01:00Z"},
+            "regular-second": {"checkedAt": "2027-01-02T03:02:00Z"},
+            "waiting-first": {"checkedAt": "2027-01-02T05:30:01Z", "deferred": True},
+            "waiting-second": {"checkedAt": "2027-01-02T05:30:02Z", "deferred": True},
+            "waiting-third": {"checkedAt": "2027-01-02T05:30:03Z", "deferred": True},
+            "waiting-fourth": {"checkedAt": "2027-01-02T05:30:04Z", "deferred": True},
+        }
+        sources = list(reversed(prior)) + ["new"]
+        scheduled = news.schedule_social_checks(sources, lambda name: name, prior, incremental=True)
+        self.assertEqual(scheduled, ["new", "waiting-first", "waiting-second", "regular-first",
+                                     "waiting-third", "waiting-fourth", "regular-second"])
 
     def test_collection_deadline_defers_sources_across_platforms(self):
         portal = ("Портал", "https://example.ru/", "https://example.ru/sitemap.xml")
         feed = ("СМИ", "https://news.example.ru/", "https://news.example.ru/feed", "rss")
         with (
-            patch.multiple(news, COLLECTION_WINDOW_SECONDS=0, OFFICIAL_SITEMAPS=(portal,),
+            patch.multiple(news, FULL_COLLECTION_WINDOW_SECONDS=0, OFFICIAL_SITEMAPS=(portal,),
                            GOOGLE_QUERIES=(("каток", "rinks"),), PUBLISHER_FEEDS=(),
                            ADDITIONAL_PUBLISHERS=(feed,), TELEGRAM_CHANNELS=(("Канал", "channel"),),
                            VK_COMMUNITIES=(("Паблик", "community"),), INSTAGRAM_PROFILES=(("Страница", "profile"),),
@@ -502,7 +513,7 @@ class NewsFeedTest(unittest.TestCase):
             patch.object(news, "time") as clock,
             patch.object(news, "fetch_instagram_embed") as fetch,
         ):
-            clock.monotonic.side_effect = [0, news.COLLECTION_WINDOW_SECONDS + 1]
+            clock.monotonic.side_effect = [0, news.FULL_COLLECTION_WINDOW_SECONDS + 1]
             _, statuses = news.collect(now, {})
         fetch.assert_not_called()
         self.assertEqual(len(statuses), 1)

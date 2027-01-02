@@ -74,7 +74,8 @@
   const updated = byId('news-updated');
   const logDialog = byId('news-logs');
   const logHistoryKey = 'luzhniki-news-refresh-history';
-  const fullSyncWaitMinutes = 180;
+  const fullSyncWaitMinutes = 340;
+  const sourceSyncWaitMinutes = 180;
   const refreshBusyMessage = 'Уже идёт обновление новостей. Дождитесь его завершения.';
   const refreshPlatforms = new Map([
     ['Telegram', 'telegram'], ['VK', 'vk'], ['MAX', 'max'], ['Instagram', 'instagram'],
@@ -1517,8 +1518,8 @@
     return data.workflow_runs;
   }
 
-  async function waitForPublishedNews(isReady, requestedAt) {
-    const deadline = requestedAt + fullSyncWaitMinutes * 60_000;
+  async function waitForPublishedNews(isReady, requestedAt, waitMinutes) {
+    const deadline = requestedAt + waitMinutes * 60_000;
     let checksWithoutStatus = 0;
     while (Date.now() < deadline) {
       await new Promise(resolve => setTimeout(resolve, 90000));
@@ -1542,7 +1543,9 @@
   }
 
   async function waitForFullSync(since, attemptId, requestedAt) {
-    const snapshot = await waitForPublishedNews(data => recent(fullSnapshotAt(data)) > (since ? recent(since) : 0), requestedAt);
+    const snapshot = await waitForPublishedNews(
+      data => recent(fullSnapshotAt(data)) > (since ? recent(since) : 0), requestedAt, fullSyncWaitMinutes
+    );
     if (snapshot) {
       if (recent(snapshot.updatedAt) >= recent(lastSnapshotAt)) await setData(snapshot);
       const {deferred} = sourceCoverage(snapshot.sources);
@@ -1588,7 +1591,9 @@
       report(platform === 'Instagram' && !source
         ? 'Запрос принят. Ожидаю поиск публикаций и проверку источников.'
         : 'Запрос принят. Ожидаю завершения проверки.');
-      const snapshot = await waitForPublishedNews(data => data.sourceRefreshes?.some(row => row.id === requestId), requestedAt);
+      const snapshot = await waitForPublishedNews(
+        data => data.sourceRefreshes?.some(row => row.id === requestId), requestedAt, sourceSyncWaitMinutes
+      );
       if (!snapshot) {
         report(`Результат ещё не опубликован. Последний запуск можно посмотреть в логах.`, true);
         return;

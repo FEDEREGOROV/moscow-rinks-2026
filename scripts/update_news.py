@@ -25,12 +25,11 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from http.client import HTTPException
 from html.parser import HTMLParser
-from itertools import chain
+from itertools import chain, islice
 from pathlib import Path
 from statistics import median
 from functools import lru_cache
 from threading import Event, Lock
-from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 
 if __package__:
@@ -138,7 +137,7 @@ GOOGLE_QUERIES = (
 )
 NON_NEWS_HOSTS = {"kudamoscow.ru"}
 COLLECTION_WINDOW_SECONDS = 150 * 60
-OVERNIGHT_COLLECTION_WINDOW_SECONDS = 300 * 60
+FULL_COLLECTION_WINDOW_SECONDS = 300 * 60
 INCREMENTAL_WINDOW_SECONDS = 35 * 60
 TELEGRAM_OVERLAP = timedelta(hours=6)
 OFFICIAL_SITEMAPS = (
@@ -1176,14 +1175,34 @@ def filter_snapshot_sources(snapshot: dict) -> dict:
     }
 
 
-def collection_windows(now: datetime, platform: str, incremental: bool) -> tuple[int, int]:
+def collection_windows(platform: str, incremental: bool) -> tuple[int, int]:
     if incremental:
         return INCREMENTAL_WINDOW_SECONDS, 30 * 60
     if platform:
         return COLLECTION_WINDOW_SECONDS, COLLECTION_WINDOW_SECONDS
-    if not 6 <= now.astimezone(ZoneInfo("Europe/Moscow")).hour < 19:
-        return OVERNIGHT_COLLECTION_WINDOW_SECONDS, OVERNIGHT_COLLECTION_WINDOW_SECONDS
-    return COLLECTION_WINDOW_SECONDS, 120 * 60
+    return FULL_COLLECTION_WINDOW_SECONDS, FULL_COLLECTION_WINDOW_SECONDS
+
+
+def schedule_social_checks(rows, address, previous_sources: dict, incremental: bool) -> list:
+    waiting, regular = [], []
+    ordered = sorted(rows, key=lambda row: previous_sources.get(address(row), {}).get("checkedAt", ""))
+    for row in ordered:
+        previous = previous_sources.get(address(row))
+        if not previous or previous.get("deferred"):
+            waiting.append(row)
+        else:
+            regular.append(row)
+    if not incremental or not waiting or not regular:
+        return waiting + regular
+
+    # Quick scans advance the queue while still revisiting previously checked sources.
+    backlog = iter(waiting)
+    scheduled = []
+    for row in regular:
+        scheduled.extend(islice(backlog, 3))
+        scheduled.append(row)
+    scheduled.extend(backlog)
+    return scheduled
 
 
 def collect(
@@ -1192,7 +1211,7 @@ def collect(
 ) -> tuple[dict[str, list[dict]], list[dict]]:
     selected = select_sources(platform, source_url)
     started = time.monotonic()
-    window, max_window = collection_windows(now, platform, incremental)
+    window, max_window = collection_windows(platform, incremental)
     deadline = started + window
     max_deadline = min(deadline, started + max_window)
     cutoff = (now - timedelta(days=120)).isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -1422,8 +1441,12 @@ def collect(
         retry_first = not incremental and not previous.get("deferred", False)
         return retry_first, previous.get("checkedAt", "")
 
-    telegram_channels = sorted(selected["telegram"], key=lambda row: social_priority(f"https://t.me/s/{row[1]}"))
-    vk_communities = sorted(selected["vk"], key=lambda row: social_priority(f"https://vk.ru/{row[1]}"))
+    telegram_channels = schedule_social_checks(
+        selected["telegram"], lambda row: f"https://t.me/s/{row[1]}", previous_sources, incremental,
+    )
+    vk_communities = schedule_social_checks(
+        selected["vk"], lambda row: f"https://vk.ru/{row[1]}", previous_sources, incremental,
+    )
     instagram_pages = sorted(selected["instagram"], key=lambda row: social_priority(f"{INSTAGRAM_BASE}/{row[1]}/"))
     max_channels = sorted(
         selected["max"],
