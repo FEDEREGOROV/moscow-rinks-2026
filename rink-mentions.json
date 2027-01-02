@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T05:03:16Z",
+  "updatedAt": "2027-01-02T05:35:20Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -13,6 +13,36 @@
           "platform": "sites",
           "via": "Агентство «Москва»: общество RSS",
           "sourceUrl": "https://www.mskagency.ru/"
+        },
+        {
+          "url": "https://t.me/MoskvanaSporte24/5228",
+          "date": "2027-01-01T23:35:06+03:00",
+          "source": "moskvanasporte24 · Telegram @moskvanasporte24",
+          "sentiment": "positive",
+          "id": "a0f7dd1fb531eb02f52e",
+          "title": "❎ 2027-й официально вступил в свои права, и Москва встретила его ярко, громко и активно. Пока одни загадывали желания под бой курантов на Манежной площади и гуляли по центру, другие начали год со спортивного рекорда на н…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moskvanasporte24",
+          "engagement": {
+            "views": 48,
+            "reactions": 1
+          }
+        },
+        {
+          "url": "https://t.me/ekelchik/1467",
+          "date": "2027-01-01T22:31:23+03:00",
+          "source": "ekelchik · Telegram @ekelchik",
+          "sentiment": "neutral",
+          "id": "e53da54eae593852de25",
+          "title": "Как же красиво на катке в Лужниках ♥️ 💜",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/ekelchik",
+          "engagement": {
+            "views": 324,
+            "reactions": 15
+          }
         },
         {
           "url": "https://t.me/MosChildren/13858",
@@ -173,8 +203,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/weekendfm",
           "engagement": {
-            "views": 259,
-            "reactions": 3
+            "views": 350,
+            "reactions": 7
           }
         },
         {
@@ -971,7 +1001,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow_togo",
           "engagement": {
-            "views": 7,
+            "views": 8,
             "reactions": 0
           }
         },
@@ -1092,7 +1122,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/theandreground",
           "engagement": {
-            "views": 154,
+            "views": 157,
             "reactions": 40
           }
         },
@@ -1342,7 +1372,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/hamovniki_news24",
           "engagement": {
-            "views": 383,
+            "views": 428,
             "reactions": 0
           }
         },
@@ -1749,8 +1779,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/fonbet_official",
           "engagement": {
-            "views": 8780,
-            "reactions": 248
+            "views": 8870,
+            "reactions": 250
           }
         },
         {
@@ -1888,7 +1918,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/festmos",
           "engagement": {
-            "views": 90,
+            "views": 92,
             "reactions": 9
           }
         },
@@ -2974,7 +3004,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/vechermsk1",
           "engagement": {
-            "views": 1010,
+            "views": 1020,
             "reactions": 0
           }
         },
@@ -3759,7 +3789,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/shkola_ostankino",
           "engagement": {
-            "views": 686,
+            "views": 692,
             "reactions": 11
           }
         },
@@ -3785,7 +3815,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/improculture",
           "engagement": {
-            "views": 249,
+            "views": 253,
             "reactions": 11
           }
         },
@@ -4435,7 +4465,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/improculture",
           "engagement": {
-            "views": 289,
+            "views": 295,
             "reactions": 9
           }
         },
@@ -4855,8 +4885,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/tourcultureee",
           "engagement": {
-            "views": 726,
-            "reactions": 148
+            "views": 729,
+            "reactions": 151
           }
         },
         {
@@ -5264,7 +5294,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/ramenki1",
           "engagement": {
-            "views": 440,
+            "views": 443,
             "reactions": 2
           }
         },
@@ -6982,7 +7012,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/e_m_g_fm",
           "engagement": {
-            "views": 398,
+            "views": 400,
             "reactions": 9
           }
         },
@@ -7375,7 +7405,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/uralchem_official",
           "engagement": {
-            "views": 597,
+            "views": 598,
             "reactions": 16
           }
         },
@@ -9264,7 +9294,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/fromnevatoamur",
           "engagement": {
-            "views": 589,
+            "views": 590,
             "reactions": 18
           }
         },
@@ -9743,7 +9773,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/recomenduetmaster",
           "engagement": {
-            "views": 97,
+            "views": 98,
             "reactions": 0
           }
         },
@@ -11194,7 +11224,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sambo_70_moscow",
           "engagement": {
-            "views": 1850,
+            "views": 1870,
             "reactions": 3
           }
         },
@@ -12365,7 +12395,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/no_judgments",
           "engagement": {
-            "views": 6460,
+            "views": 6470,
             "reactions": 23
           }
         },
@@ -24390,6 +24420,21 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/folkteatr/6960",
+          "date": "2027-01-01T23:15:42+03:00",
+          "source": "folkteatr · Telegram @folkteatr",
+          "sentiment": "neutral",
+          "id": "63cd342820f6b63b73dd",
+          "title": "Открываем новогодний «Занавес» с Культурой Москвы Об итогах года, трендах в культуре, премьерах, закулисье и новогодних традициях. В гостях: Алексей Фурсин, Владислав Миллер, Полина Агуреева, Дмитрий Бикбаев, Алексей Фра…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/folkteatr",
+          "engagement": {
+            "views": 116,
+            "reactions": 4
+          }
+        },
+        {
           "url": "https://vk.ru/wall-92806376_9677",
           "date": "2027-01-01T22:40:01+03:00",
           "source": "Театр на Таганке · VK @tagankatheatre",
@@ -24417,8 +24462,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/tagankatheatre",
           "engagement": {
-            "views": 109,
-            "reactions": 2
+            "views": 434,
+            "reactions": 9
           }
         },
         {
@@ -24432,8 +24477,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/theatredurov",
           "engagement": {
-            "views": 48,
-            "reactions": 5
+            "views": 139,
+            "reactions": 7
           }
         },
         {
@@ -24447,8 +24492,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/dmtya_online",
           "engagement": {
-            "views": 85,
-            "reactions": 3
+            "views": 266,
+            "reactions": 9
           }
         },
         {
@@ -24479,7 +24524,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/teatrlenkom",
           "engagement": {
-            "views": 159,
+            "views": 287,
             "reactions": 0
           }
         },
@@ -24494,8 +24539,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/ordynka_live",
           "engagement": {
-            "views": 76,
-            "reactions": 2
+            "views": 115,
+            "reactions": 3
           }
         },
         {
@@ -24569,8 +24614,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/mskcctg",
           "engagement": {
-            "views": 35,
-            "reactions": 3
+            "views": 75,
+            "reactions": 5
           }
         },
         {
@@ -24614,7 +24659,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/uprava_raiona_begovoi1",
           "engagement": {
-            "views": 29,
+            "views": 47,
             "reactions": 0
           }
         },
@@ -24631,6 +24676,21 @@
           "engagement": {
             "views": 105,
             "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/helikonopera/9806",
+          "date": "2027-01-01T20:02:41+03:00",
+          "source": "helikonopera · Telegram @helikonopera",
+          "sentiment": "neutral",
+          "id": "7774ce29cd77cc84fa2b",
+          "title": "Открываем новогодний «Занавес» с Культурой Москвы Об итогах года, трендах в культуре, премьерах, закулисье и новогодних традициях. В гостях: Алексей Фурсин, Владислав Миллер, Полина Агуреева, Дмитрий Бикбаев, Алексей Фра…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/helikonopera",
+          "engagement": {
+            "views": 406,
+            "reactions": 2
           }
         },
         {
@@ -24693,7 +24753,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/eseninmuseum",
           "engagement": {
-            "views": 38,
+            "views": 57,
             "reactions": 0
           }
         },
@@ -24772,8 +24832,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/statedarwinmuseum",
           "engagement": {
-            "views": 530,
-            "reactions": 14
+            "views": 749,
+            "reactions": 24
           }
         },
         {
@@ -24802,7 +24862,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gagarinlib",
           "engagement": {
-            "views": 55,
+            "views": 78,
             "reactions": 0
           }
         },
@@ -24817,8 +24877,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/vzmoscow",
           "engagement": {
-            "views": 90,
-            "reactions": 1
+            "views": 119,
+            "reactions": 3
           }
         },
         {
@@ -24847,7 +24907,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/pushkinmoslib",
           "engagement": {
-            "views": 62,
+            "views": 77,
             "reactions": 0
           }
         },
@@ -25861,7 +25921,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/pogosyangrigoriold",
           "engagement": {
-            "views": 154,
+            "views": 162,
             "reactions": 3
           }
         },
@@ -26041,7 +26101,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moskvanasporte24",
           "engagement": {
-            "views": 160,
+            "views": 162,
             "reactions": 4
           }
         },
@@ -26502,8 +26562,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/frandettiumnichaet",
           "engagement": {
-            "views": 875,
-            "reactions": 108
+            "views": 927,
+            "reactions": 113
           }
         },
         {
@@ -26929,7 +26989,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/hamovniki_news24",
           "engagement": {
-            "views": 434,
+            "views": 460,
             "reactions": 0
           }
         },
@@ -27447,7 +27507,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/rushouseosh",
           "engagement": {
-            "views": 210,
+            "views": 211,
             "reactions": 5
           }
         },
@@ -27759,7 +27819,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/uchimsyauchitinache",
           "engagement": {
-            "views": 505,
+            "views": 512,
             "reactions": 40
           }
         },
@@ -27913,7 +27973,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/thelinguisticnotes",
           "engagement": {
-            "views": 105,
+            "views": 108,
             "reactions": 13
           }
         },
@@ -28362,7 +28422,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/fursinaleksei",
           "engagement": {
-            "views": 701,
+            "views": 706,
             "reactions": 21
           }
         },
@@ -33352,7 +33412,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/dosugvparke",
           "engagement": {
-            "views": 86,
+            "views": 87,
             "reactions": 7
           }
         },
@@ -33523,7 +33583,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/domgogolya",
           "engagement": {
-            "views": 107,
+            "views": 108,
             "reactions": 7
           }
         },
@@ -33630,7 +33690,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/tsvetaevamuseum",
           "engagement": {
-            "views": 297,
+            "views": 299,
             "reactions": 1
           }
         },
@@ -35367,7 +35427,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/walk_and_travel",
           "engagement": {
-            "views": 296,
+            "views": 298,
             "reactions": 11
           }
         },
@@ -36708,7 +36768,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/fromnevatoamur",
           "engagement": {
-            "views": 589,
+            "views": 590,
             "reactions": 18
           }
         },
@@ -37220,7 +37280,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/recomenduetmaster",
           "engagement": {
-            "views": 97,
+            "views": 98,
             "reactions": 0
           }
         },
@@ -37799,7 +37859,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/teremok_ru",
           "engagement": {
-            "views": 675,
+            "views": 678,
             "reactions": 34
           }
         },
@@ -40685,7 +40745,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/a_day_to_enjoy",
           "engagement": {
-            "views": 315,
+            "views": 316,
             "reactions": 28
           }
         },
@@ -47742,8 +47802,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/podvigculture",
           "engagement": {
-            "views": 66,
-            "reactions": 5
+            "views": 79,
+            "reactions": 6
           }
         },
         {
@@ -47787,7 +47847,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moskvanasporte24",
           "engagement": {
-            "views": 145,
+            "views": 237,
             "reactions": 3
           }
         },
@@ -47941,8 +48001,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/osinainmsk",
           "engagement": {
-            "views": 21,
-            "reactions": 6
+            "views": 25,
+            "reactions": 10
           }
         },
         {
@@ -48273,7 +48333,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscowsecretspots",
           "engagement": {
-            "views": 406,
+            "views": 462,
             "reactions": 0
           }
         },
@@ -48960,7 +49020,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moscow_togo",
           "engagement": {
-            "views": 7,
+            "views": 8,
             "reactions": 0
           }
         },
@@ -48975,7 +49035,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/moskvanasporte24",
           "engagement": {
-            "views": 160,
+            "views": 162,
             "reactions": 4
           }
         },
@@ -50972,7 +51032,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/school_1542",
           "engagement": {
-            "views": 254,
+            "views": 256,
             "reactions": 0
           }
         },
@@ -51313,7 +51373,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/e_m_g_fm",
           "engagement": {
-            "views": 147,
+            "views": 151,
             "reactions": 6
           }
         },
@@ -51824,7 +51884,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/school_109",
           "engagement": {
-            "views": 458,
+            "views": 459,
             "reactions": 1
           }
         },
@@ -52045,7 +52105,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/filmcollege40",
           "engagement": {
-            "views": 1080,
+            "views": 1090,
             "reactions": 18
           }
         },
@@ -52097,7 +52157,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/vash_exkursovod",
           "engagement": {
-            "views": 589,
+            "views": 599,
             "reactions": 4
           }
         },
@@ -52594,7 +52654,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/school17_moscow",
           "engagement": {
-            "views": 482,
+            "views": 488,
             "reactions": 0
           }
         },
@@ -52609,7 +52669,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sch814",
           "engagement": {
-            "views": 276,
+            "views": 278,
             "reactions": 0
           }
         },
@@ -52728,7 +52788,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sch171",
           "engagement": {
-            "views": 435,
+            "views": 437,
             "reactions": 0
           }
         },
@@ -52758,7 +52818,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/school1694uzao",
           "engagement": {
-            "views": 133,
+            "views": 134,
             "reactions": 0
           }
         },
@@ -53238,7 +53298,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/news26college",
           "engagement": {
-            "views": 734,
+            "views": 737,
             "reactions": 0
           }
         },
@@ -53357,7 +53417,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/tekhnikum_krasina",
           "engagement": {
-            "views": 404,
+            "views": 407,
             "reactions": 1
           }
         },
@@ -53398,7 +53458,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/okgstolitsa",
           "engagement": {
-            "views": 723,
+            "views": 726,
             "reactions": 7
           }
         },
@@ -53670,7 +53730,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/rushouseosh",
           "engagement": {
-            "views": 238,
+            "views": 240,
             "reactions": 7
           }
         },
@@ -54454,7 +54514,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/ramenki1",
           "engagement": {
-            "views": 440,
+            "views": 443,
             "reactions": 2
           }
         },
@@ -55140,7 +55200,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/heroleaguetraining",
           "engagement": {
-            "views": 350,
+            "views": 357,
             "reactions": 0
           }
         },
@@ -55170,7 +55230,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/heroleaguerunning",
           "engagement": {
-            "views": 675,
+            "views": 690,
             "reactions": 1
           }
         },
@@ -56080,7 +56140,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/tekhnikum_krasina",
           "engagement": {
-            "views": 634,
+            "views": 637,
             "reactions": 0
           }
         },
@@ -56263,7 +56323,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/filmcollege40",
           "engagement": {
-            "views": 1580,
+            "views": 1590,
             "reactions": 23
           }
         },
@@ -57110,7 +57170,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/heroleaguetraining",
           "engagement": {
-            "views": 429,
+            "views": 435,
             "reactions": 2
           }
         },
@@ -57125,7 +57185,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/heroleaguerunning",
           "engagement": {
-            "views": 5540,
+            "views": 5630,
             "reactions": 5
           }
         },
@@ -57948,7 +58008,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/fromnevatoamur",
           "engagement": {
-            "views": 589,
+            "views": 590,
             "reactions": 18
           }
         },
@@ -58156,7 +58216,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/recomenduetmaster",
           "engagement": {
-            "views": 97,
+            "views": 98,
             "reactions": 0
           }
         },
@@ -59108,7 +59168,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/rent_a_part",
           "engagement": {
-            "views": 154,
+            "views": 155,
             "reactions": 3
           }
         },
@@ -61470,7 +61530,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/a_day_to_enjoy",
           "engagement": {
-            "views": 315,
+            "views": 316,
             "reactions": 28
           }
         },
@@ -67336,7 +67396,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sosedi_airport",
           "engagement": {
-            "views": 13,
+            "views": 19,
             "reactions": 0
           }
         },
@@ -67351,7 +67411,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sosedi_golovinsky",
           "engagement": {
-            "views": 23,
+            "views": 31,
             "reactions": 0
           }
         },
@@ -67366,7 +67426,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sosedi_voikovskiy",
           "engagement": {
-            "views": 27,
+            "views": 38,
             "reactions": 0
           }
         },
@@ -67381,7 +67441,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sosedi_hovrino",
           "engagement": {
-            "views": 22,
+            "views": 26,
             "reactions": 0
           }
         },
@@ -67396,7 +67456,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sosedi_levoberezhnyy",
           "engagement": {
-            "views": 33,
+            "views": 39,
             "reactions": 0
           }
         },
@@ -67411,7 +67471,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sosedi_dmitrovsky",
           "engagement": {
-            "views": 18,
+            "views": 23,
             "reactions": 0
           }
         },
@@ -67426,7 +67486,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sosedi_zapadnoye_degunino",
           "engagement": {
-            "views": 23,
+            "views": 30,
             "reactions": 0
           }
         },
@@ -67441,7 +67501,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sosedi_gagarinskiy",
           "engagement": {
-            "views": 22,
+            "views": 34,
             "reactions": 1
           }
         },
@@ -67456,7 +67516,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sosedi_lomonosovsky",
           "engagement": {
-            "views": 63,
+            "views": 99,
             "reactions": 0
           }
         },
@@ -67471,7 +67531,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sosedi_yasenevo",
           "engagement": {
-            "views": 17,
+            "views": 24,
             "reactions": 0
           }
         },
@@ -67615,8 +67675,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/izvestia_ru",
           "engagement": {
-            "views": 9,
-            "reactions": 0
+            "views": 48,
+            "reactions": 1
           }
         },
         {
@@ -67781,7 +67841,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/gitr_institute",
           "engagement": {
-            "views": 587,
+            "views": 752,
             "reactions": 22
           }
         },
@@ -67865,7 +67925,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/volunteer_mgppu",
           "engagement": {
-            "views": 146,
+            "views": 153,
             "reactions": 15
           }
         },
@@ -67972,7 +68032,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/paraicehockeyrus",
           "engagement": {
-            "views": 98,
+            "views": 101,
             "reactions": 9
           }
         },
@@ -68221,8 +68281,8 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/veterbrand",
           "engagement": {
-            "views": 177,
-            "reactions": 14
+            "views": 192,
+            "reactions": 15
           }
         },
         {
@@ -68359,7 +68419,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/rf_krs",
           "engagement": {
-            "views": 338,
+            "views": 345,
             "reactions": 12
           }
         },
@@ -68492,7 +68552,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/we_travelers",
           "engagement": {
-            "views": 789,
+            "views": 802,
             "reactions": 10
           }
         },
@@ -68580,7 +68640,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/spleteno",
           "engagement": {
-            "views": 128,
+            "views": 129,
             "reactions": 28
           }
         },
@@ -68813,7 +68873,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/delfinto",
           "engagement": {
-            "views": 344,
+            "views": 347,
             "reactions": 3
           }
         },
@@ -68947,7 +69007,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/voshodrest",
           "engagement": {
-            "views": 168,
+            "views": 171,
             "reactions": 0
           }
         },
@@ -70161,7 +70221,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/district_01",
           "engagement": {
-            "views": 400,
+            "views": 446,
             "reactions": 12
           }
         },
@@ -70627,7 +70687,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/geoinfonews",
           "engagement": {
-            "views": 192,
+            "views": 193,
             "reactions": 5
           }
         },
@@ -70885,7 +70945,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/sk_lifeee",
           "engagement": {
-            "views": 9980,
+            "views": 10300,
             "reactions": 66
           }
         },
@@ -71560,7 +71620,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/debutmoscow",
           "engagement": {
-            "views": 171,
+            "views": 178,
             "reactions": 4
           }
         },
@@ -72960,7 +73020,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/valeriiaharchenko",
           "engagement": {
-            "views": 607,
+            "views": 620,
             "reactions": 26
           }
         },
@@ -73371,7 +73431,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/uralchem_official",
           "engagement": {
-            "views": 597,
+            "views": 598,
             "reactions": 16
           }
         },
@@ -73459,7 +73519,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/freeartnewsletter",
           "engagement": {
-            "views": 494,
+            "views": 495,
             "reactions": 6
           }
         },
@@ -74898,7 +74958,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/fromnevatoamur",
           "engagement": {
-            "views": 589,
+            "views": 590,
             "reactions": 18
           }
         },
@@ -75115,7 +75175,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/recomenduetmaster",
           "engagement": {
-            "views": 97,
+            "views": 98,
             "reactions": 0
           }
         },
@@ -75289,7 +75349,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/togetherwithmasha",
           "engagement": {
-            "views": 303,
+            "views": 305,
             "reactions": 31
           }
         },
@@ -77550,7 +77610,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/valeriiaharchenko",
           "engagement": {
-            "views": 965,
+            "views": 975,
             "reactions": 43
           }
         },
@@ -77636,7 +77696,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/debutmoscow",
           "engagement": {
-            "views": 93,
+            "views": 95,
             "reactions": 11
           }
         },
@@ -79542,7 +79602,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/a_day_to_enjoy",
           "engagement": {
-            "views": 315,
+            "views": 316,
             "reactions": 28
           }
         },
@@ -81569,7 +81629,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/valeriiaharchenko",
           "engagement": {
-            "views": 820,
+            "views": 827,
             "reactions": 27
           }
         },
@@ -82585,7 +82645,7 @@
           "via": "Telegram",
           "sourceUrl": "https://t.me/dickdialog",
           "engagement": {
-            "views": 1000,
+            "views": 1010,
             "reactions": 13
           }
         },
