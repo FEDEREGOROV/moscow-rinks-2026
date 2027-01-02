@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T06:41:42Z",
+  "updatedAt": "2027-01-02T06:57:07Z",
   "rinks": {
     "luzhniki": {
       "news": [
@@ -47702,6 +47702,17 @@
     },
     "vdnh": {
       "news": [
+        {
+          "url": "https://molnet.ru/mos/ru/culture/o_896448",
+          "date": "2027-01-02T09:43:41+03:00",
+          "source": "МОЛНЕТ.РУ (MOLNET.RU)",
+          "sentiment": "positive",
+          "id": "7091d3fec56e6def339e",
+          "title": "На катке ВДНХ пройдут праздничные ледовые спектакли",
+          "platform": "sites",
+          "via": "МОЛНЕТ.РУ (MOLNET.RU) RSS",
+          "sourceUrl": "https://molnet.ru/"
+        },
         {
           "url": "https://vk.ru/wall-99937016_168211",
           "date": "2027-01-01T22:30:26+03:00",
