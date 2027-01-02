@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2027-01-02T10:12:37Z",
+  "updatedAt": "2027-01-02T10:18:17Z",
   "rinks": {
     "luzhniki": {
       "news": [
+        {
+          "url": "https://t.me/mos_daily/8746",
+          "date": "2027-01-02T12:24:01+03:00",
+          "source": "Москва Daily / Афиша · Telegram @mos_daily",
+          "sentiment": "neutral",
+          "id": "d0004be82af73f2a49fb",
+          "title": "😍 В Лужниках работает гигантский мультимедийный каток По вечерам на фасаде Большой спортивной арены показывают красочные 3D-шоу. Также здесь работают кафе, рестораны, прокат коньков и детская зона. Москва Daily. Подписат…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mos_daily",
+          "engagement": {
+            "views": 453,
+            "reactions": 0
+          }
+        },
         {
           "url": "https://t.me/MoskvanaSporte24/5230",
           "date": "2027-01-02T12:02:05+03:00",
@@ -19,6 +34,21 @@
           }
         },
         {
+          "url": "https://t.me/samokatwithlove/5257",
+          "date": "2027-01-02T11:22:01+03:00",
+          "source": "Самокат · Telegram @samokatwithlove",
+          "sentiment": "positive",
+          "id": "46c8715086fd376d9cdf",
+          "title": "Степень очарования этого кукольного спектакля способна растопить буквально все сердца 🥺 Приходите в нашу бренд-зону в Лужниках, чтобы познакомиться с героями сказочной постановки, выиграть приятные подарки и сделать крас…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/samokatwithlove",
+          "engagement": {
+            "views": 1240,
+            "reactions": 29
+          }
+        },
+        {
           "url": "https://t.me/interesingmoscow/2910",
           "date": "2027-01-02T10:36:06+03:00",
           "source": "interesingmoscow · Telegram @interesingmoscow",
@@ -31,6 +61,21 @@
           "engagement": {
             "views": 91,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/moscu/10367",
+          "date": "2027-01-02T10:06:01+03:00",
+          "source": "Москва впечатляет · Telegram @moscu",
+          "sentiment": "neutral",
+          "id": "6615c71bbdfcb3c5bfab",
+          "title": "⛸ В Лужниках открыт большой мультимедийный каток Здесь есть ледовые дорожки, 24 световые инсталляции и красивая ёлка. А вечерами на фасаде Большой спортивной арены показывают красочные 3D-шоу. 🎆 Москва впечатляет",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscu",
+          "engagement": {
+            "views": 3210,
+            "reactions": 54
           }
         },
         {
@@ -80,6 +125,36 @@
           "engagement": {
             "views": 154,
             "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/detstvo_msk/13210",
+          "date": "2027-01-02T07:36:01+03:00",
+          "source": "Москва для детей • Афиша · Telegram @detstvo_msk",
+          "sentiment": "neutral",
+          "id": "99739a1456e1bff50a49",
+          "title": "Катаемся на огромном мультимедийном катке в «Лужниках» ⛸️ Там разместились ледовые дорожки, 16-метровая ёлка, 24 световые инсталляции, уютные кафе и отдельная детская зона. А по вечерам на фасаде Большой спортивной арены…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/detstvo_msk",
+          "engagement": {
+            "views": 5310,
+            "reactions": 37
+          }
+        },
+        {
+          "url": "https://t.me/kudamos/23086",
+          "date": "2027-01-02T07:02:21+03:00",
+          "source": "Куда сходить с ребёнком в Москве · Telegram @kudamos",
+          "sentiment": "positive",
+          "id": "cbacf4d08c96523edc1c",
+          "title": "⛄️ Большая афиша на каникулы 🗓 2 января 🆓 Бесплатное новогоднее крио-шоу с Эльфом на фудмолле «ПРИВОЗ» 🗓 2–3 января 🆓 Бесплатные мастер-классы на «Снежной фабрике» 🎟 Поезд Деда Мороза 🗓 2–10 января 🆓 Проект «Зима в Москв…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/kudamos",
+          "engagement": {
+            "views": 244,
+            "reactions": 7
           }
         },
         {
@@ -24499,6 +24574,66 @@
     "gorky": {
       "news": [
         {
+          "url": "https://t.me/govoritmoskino/11209",
+          "date": "2027-01-02T12:55:25+03:00",
+          "source": "Говорит Москино · Telegram @govoritmoskino",
+          "sentiment": "neutral",
+          "id": "3018c8b053c3df96f19b",
+          "title": "Открываем новогодний «Занавес» с Культурой Москвы Об итогах года, трендах в культуре, премьерах, закулисье и новогодних традициях. В гостях: Алексей Фурсин, Владислав Миллер, Полина Агуреева, Дмитрий Бикбаев, Алексей Фра…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/govoritmoskino",
+          "engagement": {
+            "views": 83,
+            "reactions": 3
+          }
+        },
+        {
+          "url": "https://t.me/moscowafishniy/29063",
+          "date": "2027-01-02T12:51:26+03:00",
+          "source": "Афиша Москвы · Telegram @moscowafishniy",
+          "sentiment": "neutral",
+          "id": "eb903f912c53088824b1",
+          "title": "Театральный каток в Парке Горького ⛸ В этом сезоне каток превратился в огромную театральную сцену под открытым небом. Ледовое пространство площадью более 18 000 м² объединило Фигурный фонтан, парковые аллеи и Пушкинскую …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowafishniy",
+          "engagement": {
+            "views": 62,
+            "reactions": 0
+          }
+        },
+        {
+          "url": "https://t.me/mosrutop/63754",
+          "date": "2027-01-02T12:31:36+03:00",
+          "source": "Город Москва · Telegram @mosrutop",
+          "sentiment": "neutral",
+          "id": "c10a7e4b218709ff642a",
+          "title": "Открываем новогодний «Занавес» с Культурой Москвы Об итогах года, трендах в культуре, премьерах, закулисье и новогодних традициях. В гостях: Алексей Фурсин, Владислав Миллер, Полина Агуреева, Дмитрий Бикбаев, Алексей Фра…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mosrutop",
+          "engagement": {
+            "views": 380,
+            "reactions": 5
+          }
+        },
+        {
+          "url": "https://t.me/teatrkuklacheva/919",
+          "date": "2027-01-02T12:11:02+03:00",
+          "source": "teatrkuklacheva · Telegram @teatrkuklacheva",
+          "sentiment": "neutral",
+          "id": "df10ea0714ad7437dd14",
+          "title": "Открываем новогодний «Занавес» с Культурой Москвы Об итогах года, трендах в культуре, премьерах, закулисье и новогодних традициях. В гостях: Алексей Фурсин, Владислав Миллер, Полина Агуреева, Дмитрий Бикбаев, Алексей Фра…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/teatrkuklacheva",
+          "engagement": {
+            "views": 19,
+            "reactions": 2
+          }
+        },
+        {
           "url": "https://t.me/vedogon_t/2835",
           "date": "2027-01-02T11:58:41+03:00",
           "source": "vedogon_t · Telegram @vedogon_t",
@@ -24514,6 +24649,21 @@
           }
         },
         {
+          "url": "https://t.me/TeatrTerezaDurova/2951",
+          "date": "2027-01-02T11:46:13+03:00",
+          "source": "teatrterezadurova · Telegram @teatrterezadurova",
+          "sentiment": "neutral",
+          "id": "072679d3d4a4ff3f5858",
+          "title": "Открываем новогодний «Занавес» с Культурой Москвы Об итогах года, трендах в культуре, премьерах, закулисье и новогодних традициях. В гостях: Алексей Фурсин, Владислав Миллер, Полина Агуреева, Дмитрий Бикбаев, Алексей Фра…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/teatrterezadurova",
+          "engagement": {
+            "views": 128,
+            "reactions": 1
+          }
+        },
+        {
           "url": "https://snob.ru/society/katatsia-vsem-gorodom-kak-moskva-poliubila-konki/?utm_source=rss&utm_medium=rss&utm_campaign=rss",
           "date": "2027-01-02T11:14:48+03:00",
           "source": "Сноб",
@@ -24523,6 +24673,21 @@
           "platform": "sites",
           "via": "Сноб RSS",
           "sourceUrl": "https://snob.ru/"
+        },
+        {
+          "url": "https://t.me/teatr_mayakovskogo/8277",
+          "date": "2027-01-02T11:00:01+03:00",
+          "source": "Театр Маяковского · Telegram @teatr_mayakovskogo",
+          "sentiment": "neutral",
+          "id": "d1d1aa895e55150cee2e",
+          "title": "Открываем новогодний «Занавес» с Культурой Москвы Об итогах года, трендах в культуре, премьерах, закулисье и новогодних традициях. В гостях: Алексей Фурсин, Владислав Миллер, Полина Агуреева, Дмитрий Бикбаев, Алексей Фра…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/teatr_mayakovskogo",
+          "engagement": {
+            "views": 269,
+            "reactions": 7
+          }
         },
         {
           "url": "https://vk.ru/wall-36503564_5690",
@@ -24539,6 +24704,21 @@
             "reactions": 1,
             "forwards": 0,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/hisenserussia/1252",
+          "date": "2027-01-02T10:00:37+03:00",
+          "source": "Hisense Russia Official · Telegram @hisenserussia",
+          "sentiment": "positive",
+          "id": "504652d535fd61c28f68",
+          "title": "Ну что, любимые наши, с Новым 2027 годом 🥳 🥂 Наконец-то можно никуда не спешить, забыть о будильниках, подольше поваляться в кровати, доесть любимые салатики и провести время с теми, кого так хочется почаще видеть рядом.…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/hisenserussia",
+          "engagement": {
+            "views": 253,
+            "reactions": 14
           }
         },
         {
@@ -47859,6 +48039,66 @@
     "vdnh": {
       "news": [
         {
+          "url": "https://t.me/voronczova1970/4674",
+          "date": "2027-01-02T11:41:00+03:00",
+          "source": "Досуг в Москве · Telegram @voronczova1970",
+          "sentiment": "positive",
+          "id": "20e0faf64e187ac7f4eb",
+          "title": "🎁 Ледовые спектакли Татьяны Навки и Петра Чернышева на катке ВДНХ В спектаклях примет участие олимпийская чемпионка Аделина Сотникова и фигурист Петр Чернышев Продолжительность от 45 минут до 1 часа 10 минут. Вход по бил…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/voronczova1970",
+          "engagement": {
+            "views": 174,
+            "reactions": 6
+          }
+        },
+        {
+          "url": "https://t.me/Mskmeet/8014",
+          "date": "2027-01-02T11:16:37+03:00",
+          "source": "Москва встречает / Афиша · Telegram @mskmeet",
+          "sentiment": "positive",
+          "id": "aebcc5950ec0993f44ab",
+          "title": "❄️ Ледовые спектакли Навки и Чернышева на катке ВДНХ с января по февраль На катке ВДНХ покажут ледовые спектакли Татьяны Навки и Петра Чернышева с участием олимпийской чемпионки Аделины Сотниковой. В программе — «Зимы чу…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mskmeet",
+          "engagement": {
+            "views": 802,
+            "reactions": 2
+          }
+        },
+        {
+          "url": "https://t.me/idemmsk/21718",
+          "date": "2027-01-02T11:11:57+03:00",
+          "source": "Идем Москва · Telegram @idemmsk",
+          "sentiment": "neutral",
+          "id": "53087e6823f2103bfaf6",
+          "title": "Москва 2 января: что уже работает Пока часть города еще в режиме «после праздника», музеи и катки возвращаются к обычному графику. Музеи ⚫️ Музеи Московского Кремля: Соборная площадь 10:00–17:00, Оружейная палата 10:00–1…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/idemmsk",
+          "engagement": {
+            "views": 1540,
+            "reactions": 6
+          }
+        },
+        {
+          "url": "https://t.me/moscowafishniy/29061",
+          "date": "2027-01-02T11:01:34+03:00",
+          "source": "Афиша Москвы · Telegram @moscowafishniy",
+          "sentiment": "neutral",
+          "id": "3d282678cf0a8250158c",
+          "title": "С 3 по 5 января на катке ВДНХ будут показывать спектакль «Зимы чудесные мгновенья», в котором объединены традиции русской народной музыки и искусство фигурного катания. В основе постановки — образы русской зимы, самобытн…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/moscowafishniy",
+          "engagement": {
+            "views": 569,
+            "reactions": 3
+          }
+        },
+        {
           "url": "https://rg.ru/2027/01/02/reg-cfo/kuda-shodit-na-novogodnih-kanikulah-na-vdnh-daty-i-lokacii.html",
           "date": "2027-01-02T10:53:06+03:00",
           "source": "Российская газета",
@@ -47868,6 +48108,36 @@
           "platform": "sites",
           "via": "Российская газета RSS",
           "sourceUrl": "https://rg.ru/"
+        },
+        {
+          "url": "https://t.me/testiruemigrushki/104900",
+          "date": "2027-01-02T10:29:01+03:00",
+          "source": "Тестируем Игрушки | Досуг в Москве · Telegram @testiruemigrushki",
+          "sentiment": "positive",
+          "id": "760386a88ab8274cd95e",
+          "title": "⛸ Ледовые спектакли для всей семьи на катке ВДНХ: изучаем расписание Уже с 3 января на катке ВДНХ гостей ожидает показ ледовых спектаклей для всей семьи. Постановки будут меняться - всего покажут 5 спектаклей. В шоу прим…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/testiruemigrushki",
+          "engagement": {
+            "views": 478,
+            "reactions": 8
+          }
+        },
+        {
+          "url": "https://t.me/mama_kisonka/30576",
+          "date": "2027-01-02T10:25:06+03:00",
+          "source": "Досуг и точка. Зовём с нами 🐾 · Telegram @mama_kisonka",
+          "sentiment": "positive",
+          "id": "4302b7ed73c16fc98fec",
+          "title": "⛸️ Сказки на льду: на катке ВДНХ покажут спектакли Татьяны Навки и Петра Чернышева С 3 января по 14 февраля Знакомые сказки, истории о любви и зимних чудесах представят олимпийская чемпионка Аделина Сотникова и фигурист …",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mama_kisonka",
+          "engagement": {
+            "views": 216,
+            "reactions": 10
+          }
         },
         {
           "url": "https://t.me/detiinmoscow/9684",
@@ -47927,6 +48197,51 @@
             "reactions": 4,
             "forwards": 4,
             "comments": 0
+          }
+        },
+        {
+          "url": "https://t.me/TopInMoscow/3526",
+          "date": "2027-01-02T09:01:39+03:00",
+          "source": "Top In Moscow - Афиша лучших мест для посещения в Москве · Telegram @topinmoscow",
+          "sentiment": "positive",
+          "id": "82d5b50043a6ec57399b",
+          "title": "С 3 января по 14 февраля на катке ВДНХ покажут ледовые спектакли Татьяны Навки и Петра Чернышева В спектаклях принимают участие олимпийская чемпионка Аделина Сотникова и фигурист Петр Чернышев. Расписание : ❄️ 3–5 января…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/topinmoscow",
+          "engagement": {
+            "views": 2760,
+            "reactions": 117
+          }
+        },
+        {
+          "url": "https://t.me/mscculture/39592",
+          "date": "2027-01-02T09:01:31+03:00",
+          "source": "Куда сходить в Москве · Telegram @mscculture",
+          "sentiment": "positive",
+          "id": "95de7ac5be498953ede5",
+          "title": "С 3 января по 14 февраля на катке ВДНХ покажут ледовые спектакли Татьяны Навки и Петра Чернышева В спектаклях принимают участие олимпийская чемпионка Аделина Сотникова и фигурист Петр Чернышев. Расписание : ❄️ 3–5 января…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/mscculture",
+          "engagement": {
+            "views": 3170,
+            "reactions": 18
+          }
+        },
+        {
+          "url": "https://t.me/kudamos/23086",
+          "date": "2027-01-02T07:02:21+03:00",
+          "source": "Куда сходить с ребёнком в Москве · Telegram @kudamos",
+          "sentiment": "positive",
+          "id": "cbacf4d08c96523edc1c",
+          "title": "⛄️ Большая афиша на каникулы 🗓 2 января 🆓 Бесплатное новогоднее крио-шоу с Эльфом на фудмолле «ПРИВОЗ» 🗓 2–3 января 🆓 Бесплатные мастер-классы на «Снежной фабрике» 🎟 Поезд Деда Мороза 🗓 2–10 января 🆓 Проект «Зима в Москв…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/kudamos",
+          "engagement": {
+            "views": 244,
+            "reactions": 7
           }
         },
         {
@@ -67578,6 +67893,21 @@
     },
     "gum": {
       "news": [
+        {
+          "url": "https://t.me/idemmsk/21718",
+          "date": "2027-01-02T11:11:57+03:00",
+          "source": "Идем Москва · Telegram @idemmsk",
+          "sentiment": "neutral",
+          "id": "53087e6823f2103bfaf6",
+          "title": "Москва 2 января: что уже работает Пока часть города еще в режиме «после праздника», музеи и катки возвращаются к обычному графику. Музеи ⚫️ Музеи Московского Кремля: Соборная площадь 10:00–17:00, Оружейная палата 10:00–1…",
+          "platform": "Telegram",
+          "via": "Telegram",
+          "sourceUrl": "https://t.me/idemmsk",
+          "engagement": {
+            "views": 1540,
+            "reactions": 6
+          }
+        },
         {
           "url": "https://vk.ru/wall-58403577_4627",
           "date": "2027-01-02T07:20:04+03:00",
